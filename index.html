@@ -17,10 +17,12 @@
     <header><h1 id="crumb">Library</h1><button id="btnSettings" aria-label="Settings">⚙</button></header>
     <main>
       <div id="connect" class="card hidden">
-        <b>Connect to your private repository</b>
+        <b>Connect to your private repository (the one the app pushes to)</b>
         <p class="muted">Paste a fine-grained GitHub token that can only <i>read contents</i> of your data repository. It stays in this browser and is sent only to api.github.com.</p>
         <label class="f" for="repo">Data repository (owner/name)</label>
         <input id="repo" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <label class="f" for="folder">Folder inside the repository</label>
+        <input id="folder" autocomplete="off" autocapitalize="none" spellcheck="false">
         <label class="f" for="token">Token</label>
         <input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_...">
         <div class="row"><button id="btnConnect" class="primary">Connect and load library</button><button id="btnForget">Forget token</button></div>

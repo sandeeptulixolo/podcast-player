@@ -7,14 +7,15 @@ const hm = (s) => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m 
 
 // ---- where the files come from: a private GitHub repository (with the token), or, for trying it out on this PC, ?data=http://127.0.0.1:8124/
 const DATA = new URLSearchParams(location.search).get("data");
-let repo = LS.get("pp.repo", "sandeeptulixolo/podcast-data"), token = LS.get("pp.token", ""), lib = null, saved = new Set();
+let repo = LS.get("pp.repo2", "sandeeptulixolo/Tech"), folder = LS.get("pp.folder", "Becoming-LLM-Engineer/book/podcast"), token = LS.get("pp.token", ""), lib = null, saved = new Set();
 async function getFile(path) {
   if (DATA) { const r = await fetch(DATA.replace(/\/?$/, "/") + path.split("/").map(encodeURIComponent).join("/")); if (!r.ok) throw new Error(r.status + " " + r.statusText + " for " + path); return r; }
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}`, {
+  const full = (folder ? folder.replace(/^\/+|\/+$/g, "") + "/" : "") + path;                 // the files stay where the app made them, inside the repository
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
   if (!r.ok) {
     let why = r.status + " " + r.statusText;
-    if (r.status === 401) why += " (the token is wrong or expired)"; else if (r.status === 403) why += " (rate limit, or the token may not read this repository)"; else if (r.status === 404) why += " (file not found, or the token cannot see the repository)";
+    if (r.status === 401) why += " (the token is wrong or expired)"; else if (r.status === 403) why += " (rate limit, or the token may not read this repository)"; else if (r.status === 404) why += " (not on GitHub yet: push the repository from your PC; or the token cannot see it)";
     throw new Error(why + " for " + path);
   }
   return r;
@@ -85,7 +86,7 @@ async function audioBlob(e) {
   const key = new Request("https://pp.local/audio/" + encodeURIComponent(e.id)), c = await caches.open("pp-audio");
   const hit = await c.match(key);
   if (hit) return { blob: await hit.blob(), cached: true };
-  const r = await getFile(`episodes/${e.id}/audio.m4a`), total = e.bytes || +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0; const t0 = performance.now();
+  const r = await getFile(`${e.id}.m4a`), total = e.bytes || +r.headers.get("content-length") || 0, rd = r.body.getReader(), parts = []; let got = 0; const t0 = performance.now();
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
     $("loadBar").value = total ? got / total * 100 : 0; $("loadTxt").textContent = `Downloading the audio… ${(got / 1e6).toFixed(1)} of ${(total / 1e6).toFixed(1)} MB`; }
   const blob = new Blob(parts, { type: "audio/mp4" });
@@ -127,9 +128,9 @@ async function openEpisode(id) {
   const sib = e.chapter.episodes.filter((x) => x.published), i = sib.findIndex((x) => x.id === e.id);
   $("btnPrev").disabled = i <= 0; $("btnNext").disabled = i < 0 || i >= sib.length - 1; $("btnPrev").dataset.to = (sib[i - 1] || {}).id || ""; $("btnNext").dataset.to = (sib[i + 1] || {}).id || "";
   try {
-    const [t, md, an] = await Promise.all([getFile(`episodes/${e.id}/turns.json`).then((r) => r.json()), getFile(`episodes/${e.id}/section.md`).then((r) => r.text()), getFile(`episodes/${e.id}/anchors.json`).then((r) => r.json()).catch(() => ({}))]);
+    const [t, md, an] = await Promise.all([getFile(`${e.id}.turns.json`).then((r) => r.json()), getFile(`${e.id}.section.md`).then((r) => r.text()), getFile(`${e.id}.anchors.json`).then((r) => r.json()).catch(() => ({}))]);
     if (seq !== loadSeq) return;
-    turns = t.turns; chaps = t.chapters || [];
+    turns = (t.turns || []).filter((x) => x.text); chaps = t.chapters || [];
     $("read").innerHTML = renderMarkdown(md); buildAnchors(an); drawDiagrams(); renderCaps(); fillJump();
     const got = await audioBlob(e); if (seq !== loadSeq) return;
     if (objUrl) URL.revokeObjectURL(objUrl);
@@ -188,8 +189,8 @@ function mediaSession() {
   navigator.mediaSession.setActionHandler("seekbackward", () => $("b15").click()); navigator.mediaSession.setActionHandler("seekforward", () => $("f30").click());
 }
 // ---- connect / settings
-$("btnConnect").onclick = () => { repo = $("repo").value.trim(); token = $("token").value.trim() || token; LS.set("pp.repo", repo); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
+$("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("folder").value.trim(); token = $("token").value.trim() || token; LS.set("pp.repo2", repo); LS.set("pp.folder", folder); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
 $("btnForget").onclick = async () => { LS.del("pp.token"); token = ""; try { await caches.delete("pp-audio"); } catch (_) {} saved = new Set(); $("msg").textContent = "Token and saved episodes removed from this phone."; };
 $("btnSettings").onclick = () => $("connect").classList.toggle("hidden");
-$("speed").value = LS.get("pp.speed", "1"); $("repo").value = repo; showTab(LS.get("pp.tab", "read"));
+$("speed").value = LS.get("pp.speed", "1"); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
 if (DATA || token) loadLibrary(); else $("connect").classList.remove("hidden");
