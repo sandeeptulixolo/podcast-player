@@ -148,7 +148,7 @@ async function openEpisode(id) {
 function renderCaps() {
   $("caps").innerHTML = turns.map((t, i) => `<div class="cap ${t.speaker}" data-i="${i}"><div class="sp">${t.speaker === "HOST" ? "HOST" : "EXPERT"}</div>${esc(t.text)}</div>`).join("");
 }
-function fillJump() { $("jump").innerHTML = '<option value="">Jump to a part of this section…</option>' + chaps.map((c, i) => `<option value="${c[0]}">${esc(c[2])} (${fmt(c[0])})</option>`).join(""); }
+function fillJump() { $("jump").innerHTML = '<option value="">Jump to a part…</option>' + chaps.map((c, i) => `<option value="${c[0]}">${esc(c[2])} (${fmt(c[0])})</option>`).join(""); }
 $("jump").onchange = () => { if ($("jump").value !== "") { A.currentTime = +$("jump").value; $("jump").value = ""; } };
 $("caps").addEventListener("click", (ev) => { const c = ev.target.closest(".cap"); if (c) { A.currentTime = turns[+c.dataset.i].start; A.play(); } });
 $("read").addEventListener("click", (ev) => {                       // tap a paragraph: hear what the hosts say about it
@@ -180,6 +180,7 @@ $("follow").checked = LS.get("pp.follow", "1") === "1"; $("follow").onchange = (
 function showTab(t) { $("read").classList.toggle("hidden", t !== "read"); $("caps").classList.toggle("hidden", t !== "listen"); $("tabRead").classList.toggle("on", t === "read"); $("tabListen").classList.toggle("on", t === "listen"); LS.set("pp.tab", t);
   const el = t === "read" ? $("read").children[curBlk] : $("caps").children[curCap]; if (el) el.scrollIntoView({ block: "center" }); }
 $("tabRead").onclick = () => showTab("read"); $("tabListen").onclick = () => showTab("listen");
+$("btnMore").onclick = () => { const m = $("more"); m.classList.toggle("hidden"); $("btnMore").setAttribute("aria-expanded", String(!m.classList.contains("hidden"))); };
 $("btnPrev").onclick = () => $("btnPrev").dataset.to && openEpisode($("btnPrev").dataset.to); $("btnNext").onclick = () => $("btnNext").dataset.to && openEpisode($("btnNext").dataset.to);
 $("btnBack").onclick = () => { A.pause(); $("episode").classList.add("hidden"); $("home").classList.remove("hidden"); if (ep) openCh.add(ep.chapter.id); curBook = ep ? ep.book.id : curBook; renderLibrary(); };
 function mediaSession() {

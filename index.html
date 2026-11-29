@@ -47,14 +47,16 @@
     <div id="read" class="md"></div>
     <div id="caps" class="hidden"></div>
     <div class="bar">
-      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position">
-      <div class="times"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+      <div class="seekRow"><span id="tNow">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="tLen">0:00</span></div>
       <div class="ctl">
         <select id="speed" aria-label="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select>
         <button id="b15" aria-label="Back 15 seconds">−15</button><button id="play" class="play primary" aria-label="Play or pause">▶</button><button id="f30" aria-label="Forward 30 seconds">+30</button>
-        <select id="sleep" aria-label="Sleep timer"><option value="0">Sleep</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+        <button id="btnMore" aria-label="More: sleep timer and jump" aria-expanded="false">⋯</button>
       </div>
-      <select id="jump" aria-label="Jump to a part of this section" class="jumpSel"><option value="">Jump to a part of this section…</option></select>
+      <div id="more" class="more hidden">
+        <select id="sleep" aria-label="Sleep timer"><option value="0">Sleep timer: off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+        <select id="jump" aria-label="Jump to a part of this section"><option value="">Jump to a part…</option></select>
+      </div>
     </div>
   </section>
 </div>
