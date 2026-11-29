@@ -97,20 +97,29 @@ function renderMarkdown(md) {                                       // every top
   const tokens = marked.lexer(md); let line = 0, html = "";
   for (const t of tokens) {
     const n = (t.raw.match(/\n/g) || []).length, one = [t]; one.links = tokens.links;
-    const body = t.type === "code" && t.lang === "mermaid" ? `<pre class="mermaid">${esc(t.text)}</pre>` : marked.parser(one);
+    const body = t.type === "code" && t.lang === "mermaid" ? `<pre class="mermaid" data-src="${esc(t.text)}">${esc(t.text)}</pre>` : marked.parser(one);
     if (t.type !== "space") html += `<div class="blk" data-l0="${line}" data-l1="${line + n}">${body}</div>`;      // blank lines only move the line counter
     line += n;
   }
   return html;
 }
 async function drawDiagrams() {
+  // Each diagram is drawn with mermaid.render, which builds it in its own off-screen box, so it works even while the Read tab is hidden
+  // (drawing inside a hidden box made some diagrams fail and fall back to their text). A failure is shown as text for that diagram only.
   const nodes = [...document.querySelectorAll("#read pre.mermaid:not([data-done])")]; if (!nodes.length) return;
   try {
     mermaidReady = mermaidReady || new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     await mermaidReady;
     mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default", securityLevel: "strict" });
-    for (const n of nodes) { n.dataset.done = "1"; try { await mermaid.run({ nodes: [n] }); } catch (_) { n.classList.remove("mermaid"); n.innerHTML = "<code>" + n.textContent + "</code>"; } }
-  } catch (_) { nodes.forEach((n) => { n.dataset.done = "1"; n.classList.remove("mermaid"); }); }   // offline or blocked: the diagram stays as its text
+  } catch (_) {                                              // offline or blocked: the diagrams stay as their text
+    mermaidReady = null; nodes.forEach((n) => { n.dataset.done = "1"; n.classList.remove("mermaid"); n.title = "The diagram library could not be loaded (offline or blocked), so the diagram is shown as text."; }); return;
+  }
+  let i = 0;
+  for (const n of nodes) {
+    n.dataset.done = "1"; const code = n.dataset.src || n.textContent, id = "mmd" + Date.now() + "_" + (i++);
+    try { const { svg } = await mermaid.render(id, code); n.innerHTML = svg; n.classList.add("drawn"); }
+    catch (_) { n.classList.remove("mermaid"); n.innerHTML = "<code></code>"; n.firstChild.textContent = code; const junk = document.getElementById("d" + id); if (junk) junk.remove(); }
+  }
 }
 function buildAnchors(a) {                                          // turn -> the block of text it is about (only anchors the app is confident about)
   anchors = a.turns || []; blkOfTurn = [];
@@ -177,7 +186,7 @@ $("seek").oninput = () => { if (A.duration) A.currentTime = $("seek").value / 10
 $("speed").onchange = () => { A.playbackRate = +$("speed").value; LS.set("pp.speed", $("speed").value); };
 $("sleep").onchange = () => { clearTimeout(sleepT); const m = +$("sleep").value; if (m) sleepT = setTimeout(() => A.pause(), m * 60000); };
 $("follow").checked = LS.get("pp.follow", "1") === "1"; $("follow").onchange = () => LS.set("pp.follow", $("follow").checked ? "1" : "0");
-function showTab(t) { $("read").classList.toggle("hidden", t !== "read"); $("caps").classList.toggle("hidden", t !== "listen"); $("tabRead").classList.toggle("on", t === "read"); $("tabListen").classList.toggle("on", t === "listen"); LS.set("pp.tab", t);
+function showTab(t) { if (t === "read") drawDiagrams(); $("read").classList.toggle("hidden", t !== "read"); $("caps").classList.toggle("hidden", t !== "listen"); $("tabRead").classList.toggle("on", t === "read"); $("tabListen").classList.toggle("on", t === "listen"); LS.set("pp.tab", t);
   const el = t === "read" ? $("read").children[curBlk] : $("caps").children[curCap]; if (el) el.scrollIntoView({ block: "center" }); }
 $("tabRead").onclick = () => showTab("read"); $("tabListen").onclick = () => showTab("listen");
 $("btnMore").onclick = () => { const m = $("more"); m.classList.toggle("hidden"); $("btnMore").setAttribute("aria-expanded", String(!m.classList.contains("hidden"))); };
