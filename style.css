@@ -83,3 +83,18 @@ header button, .nav button { padding: 3px 9px; font-size: 14px; border-radius: 8
 .ctl select { padding: 4px 2px; font-size: 12px; max-width: 58px; border-radius: 8px; }
 .more { display: flex; gap: 6px; margin-top: 4px; } .more select { flex: 1; padding: 4px 6px; font-size: 12px; margin: 0; }
 .jumpSel { display: none; }
+
+/* even smaller controls (second pass) */
+header { padding: calc(4px + env(safe-area-inset-top)) 10px 2px; gap: 5px; }
+header h1 { font-size: 14px; } header .sub { font-size: 10.5px; }
+header button, .nav button { padding: 1px 7px; font-size: 13px; min-height: 26px; border-radius: 7px; line-height: 1.1; }
+.tabs { padding: 0 10px 3px; gap: 4px; } .tabs button { padding: 1px 6px; font-size: 12px; min-height: 24px; border-radius: 7px; line-height: 1.1; } .tabs .fol { font-size: 11px; }
+#nowChap { padding: 0 10px 2px; font-size: 11px; }
+.bar { padding: 2px 10px calc(4px + env(safe-area-inset-bottom)); }
+.seekRow { font-size: 10px; gap: 6px; } .seekRow input { height: 16px; } .seekRow span { min-width: 30px; }
+.ctl { gap: 5px; margin-top: 0; }
+.ctl button { min-width: 36px; min-height: 28px; padding: 1px 5px; font-size: 12px; border-radius: 7px; }
+.ctl .play { min-width: 38px; min-height: 32px; border-radius: 16px; font-size: 14px; padding: 1px 8px; }
+.ctl select { padding: 2px 1px; font-size: 11px; max-width: 52px; min-height: 28px; border-radius: 7px; }
+.more { margin-top: 3px; gap: 5px; } .more select { padding: 2px 5px; font-size: 11px; min-height: 28px; }
+#read, #caps { padding: 0 10px 6px; }
