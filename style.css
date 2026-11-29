@@ -106,3 +106,5 @@ header button, .nav button { padding: 1px 7px; font-size: 13px; min-height: 26px
   #nowChap { padding-left: 24px; padding-right: 24px; } #read, #caps { padding-left: 24px; padding-right: 24px; } .bar { padding-left: 24px; padding-right: 24px; }
   .md { font-size: 17px; }
 }
+.md img { max-width: 100%; height: auto; border-radius: 8px; cursor: zoom-in; }
+.md img:not([src]) { display: block; min-height: 64px; width: 100%; background: var(--code); border: 1px dashed var(--line); color: var(--mute); font-size: 13px; padding: 8px; cursor: default; }

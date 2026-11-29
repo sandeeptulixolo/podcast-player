@@ -8,9 +8,10 @@ const hm = (s) => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m 
 // ---- where the files come from: a private GitHub repository (with the token), or, for trying it out on this PC, ?data=http://127.0.0.1:8124/
 const DATA = new URLSearchParams(location.search).get("data");
 let repo = LS.get("pp.repo2", "sandeeptulixolo/Tech"), folder = LS.get("pp.folder", "Becoming-LLM-Engineer/book/podcast"), token = LS.get("pp.token", ""), lib = null, saved = new Set();
+const norm = (p) => { const out = []; for (const x of p.split("/")) { if (x === "..") out.pop(); else if (x && x !== ".") out.push(x); } return out.join("/"); };
 async function getFile(path) {
   if (DATA) { const r = await fetch(DATA.replace(/\/?$/, "/") + path.split("/").map(encodeURIComponent).join("/")); if (!r.ok) throw new Error(r.status + " " + r.statusText + " for " + path); return r; }
-  const full = (folder ? folder.replace(/^\/+|\/+$/g, "") + "/" : "") + path;                 // the files stay where the app made them, inside the repository
+  const full = norm((folder ? folder.replace(/^\/+|\/+$/g, "") + "/" : "") + path);                 // the files stay where the app made them, inside the repository
   const r = await fetch(`https://api.github.com/repos/${repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
   if (!r.ok) {
@@ -93,6 +94,32 @@ async function audioBlob(e) {
   try { await c.put(key, new Response(blob, { headers: { "Content-Type": "audio/mp4" } })); saved.add(e.id); } catch (_) {}
   return { blob, cached: false, secs: (performance.now() - t0) / 1000, mb: got / 1e6 };
 }
+marked.use({ renderer: { image(href, title, text) { href = typeof href === "object" && href ? href.href : href; text = typeof href === "object" ? "" : text; return `<img data-src="${esc(href || "")}" alt="${esc(text || "")}">`; } } });
+const MIME = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", svg: "image/svg+xml", webp: "image/webp" };
+let imgSeq = 0;
+async function loadImages() {                                       // the book's pictures come from the repository like everything else (a private repository cannot be an <img> address)
+  const seq = ++imgSeq, imgs = [...document.querySelectorAll("#read img[data-src]")];
+  const c = await caches.open("pp-img").catch(() => null);
+  let next = 0;
+  const one = async () => {
+    while (next < imgs.length && seq === imgSeq) {
+      const im = imgs[next++], src = im.dataset.src; im.removeAttribute("data-src");
+      if (!src || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(src)) { im.title = "An image from another web site is not loaded."; im.alt = "[external image not loaded] " + im.alt; continue; }
+      const key = new Request("https://pp.local/img/" + encodeURIComponent(src));
+      try {
+        let blob; const hit = c && await c.match(key);
+        if (hit) blob = await hit.blob();
+        else {
+          const r = await getFile("../" + src.replace(/^\.?\//, ""));                  // relative to the book folder, which is the podcast folder's parent
+          blob = new Blob([await r.arrayBuffer()], { type: MIME[(src.split(".").pop() || "").toLowerCase()] || "image/png" });
+          if (c) c.put(key, new Response(blob, { headers: { "Content-Type": blob.type } })).catch(() => {});
+        }
+        if (seq === imgSeq) { im.src = URL.createObjectURL(blob); im.onclick = () => window.open(im.src, "_blank"); }
+      } catch (e) { im.title = "Could not load " + src + ": " + e.message; im.alt = "[image not available: " + src.split("/").pop() + "] " + im.alt; }
+    }
+  };
+  await Promise.all([one(), one(), one()]);
+}
 function renderMarkdown(md) {                                       // every top-level block remembers which source lines it covers, so the voice can point at it
   const tokens = marked.lexer(md); let line = 0, html = "";
   for (const t of tokens) {
@@ -140,7 +167,7 @@ async function openEpisode(id) {
     const [t, md, an] = await Promise.all([getFile(`${e.id}.turns.json`).then((r) => r.json()), getFile(`${e.id}.section.md`).then((r) => r.text()), getFile(`${e.id}.anchors.json`).then((r) => r.json()).catch(() => ({}))]);
     if (seq !== loadSeq) return;
     turns = (t.turns || []).filter((x) => x.text); chaps = t.chapters || [];
-    $("read").innerHTML = renderMarkdown(md); buildAnchors(an); drawDiagrams(); renderCaps(); fillJump();
+    $("read").innerHTML = renderMarkdown(md); buildAnchors(an); drawDiagrams(); loadImages(); renderCaps(); fillJump();
     const got = await audioBlob(e); if (seq !== loadSeq) return;
     if (objUrl) URL.revokeObjectURL(objUrl);
     objUrl = URL.createObjectURL(got.blob); A.src = objUrl; A.playbackRate = +$("speed").value;
