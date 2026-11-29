@@ -98,3 +98,11 @@ header button, .nav button { padding: 1px 7px; font-size: 13px; min-height: 26px
 .ctl select { padding: 2px 1px; font-size: 11px; max-width: 52px; min-height: 28px; border-radius: 7px; }
 .more { margin-top: 3px; gap: 5px; } .more select { padding: 2px 5px; font-size: 11px; min-height: 28px; }
 #read, #caps { padding: 0 10px 6px; }
+
+/* wide screens (desktop browsers): use the whole width. Phones are narrower than 900 px and keep the layout above unchanged. */
+@media (min-width: 900px) {
+  .app { max-width: none; width: 100%; }
+  header { padding-left: 24px; padding-right: 24px; } main { padding-left: 24px; padding-right: 24px; } .tabs { padding-left: 24px; padding-right: 24px; }
+  #nowChap { padding-left: 24px; padding-right: 24px; } #read, #caps { padding-left: 24px; padding-right: 24px; } .bar { padding-left: 24px; padding-right: 24px; }
+  .md { font-size: 17px; }
+}
