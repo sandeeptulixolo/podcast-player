@@ -43,11 +43,20 @@ async function loadLibrary() {
 }
 async function refreshSaved() { saved = new Set(); try { const c = await caches.open("pp-audio"); for (const k of await c.keys()) saved.add(decodeURIComponent(new URL(k.url).pathname.replace("/audio/", ""))); } catch (_) {} }
 function depthTag(e) { return e.depth === "essentials" ? '<span class="tag ess">⚡ Essentials</span>' : '<span class="tag">Deep Dive</span>'; }
+// which voice engine made a section (index.json "engine", 6 Dec 2026)
+const ENGINES = { voicestudio: "VoiceStudio", kokoro: "Kokoro", chirp: "Google Chirp", edge: "Edge", polly: "Amazon Polly", gemini: "Gemini" };
+function engName(k) { return k ? ENGINES[k] || k.charAt(0).toUpperCase() + k.slice(1) : ""; }
+function voiceSummary(eps) {                                          // "voice: VoiceStudio" or "voices: VoiceStudio 18 · Kokoro 3"
+  const n = {}; eps.forEach((e) => { if (e.engine) n[e.engine] = (n[e.engine] || 0) + 1; });
+  const ks = Object.keys(n).sort((a, b) => n[b] - n[a]);
+  if (!ks.length) return "";
+  return ks.length === 1 ? `🎙 voice: ${engName(ks[0])}` : "🎙 voices: " + ks.map((k) => `${engName(k)} ${n[k]}`).join(" · ");
+}
 function secRow(e) {
   const pos = +LS.get("pp.pos." + e.id, 0), done = pos > 0 && e.duration ? Math.min(99, Math.round(pos / e.duration * 100)) : 0;
   const dot = saved.has(e.id) ? "saved" : done ? "part" : e.published ? "pub" : "";
   const meta = e.published ? `${hm(e.duration)}${done ? " · " + done + "% played" : ""}${saved.has(e.id) ? " · saved on this phone" : ""}` : `${hm(e.duration)} · not published yet`;
-  const vid = e.videos && e.videos.length ? " · 🎬 video" : "";
+  const vid = (e.engine ? " · 🎙 " + esc(engName(e.engine)) : "") + (e.videos && e.videos.length ? " · 🎬 video" : "");
   return `<button class="sec ${e.published ? "" : "off"}" ${e.published ? `data-ep="${esc(e.id)}"` : "disabled"}><span class="dot ${dot}"></span><span class="t"><b>${esc(e.title)}</b><span class="m">${meta}${vid}</span></span>${depthTag(e)}</button>`;
 }
 function chapterVideoRow(c) {                                      // a chapter's own video, at the top of its sections
@@ -70,7 +79,7 @@ function renderLibrary() {
     const eps = q ? c.episodes.filter((e) => (e.title + " " + c.title).toLowerCase().includes(q)) : c.episodes;
     if (!eps.length) return "";
     const open = q || openCh.has(c.id), dur = c.episodes.reduce((a, e) => a + e.duration, 0), pub = c.episodes.filter((e) => e.published).length;
-    return `<div class="chap ${open ? "open" : ""}" data-chap="${esc(c.id)}"><button class="chead" data-toggle="${esc(c.id)}"><span class="car">▶</span><span class="ct">${esc(c.title)}<span class="cs">${c.episodes.length} sections · ${hm(dur)} · ${pub} published</span></span></button><div class="secs">${chapterVideoRow(c)}${eps.map((e) => secRow({ ...e })).join("")}</div></div>`;
+    return `<div class="chap ${open ? "open" : ""}" data-chap="${esc(c.id)}"><button class="chead" data-toggle="${esc(c.id)}"><span class="car">▶</span><span class="ct">${esc(c.title)}<span class="cs">${c.episodes.length} sections · ${hm(dur)} · ${pub} published</span>${voiceSummary(c.episodes) ? `<span class="cs cv">${esc(voiceSummary(c.episodes))}</span>` : ""}</span></button><div class="secs">${chapterVideoRow(c)}${eps.map((e) => secRow({ ...e })).join("")}</div></div>`;
   }).join("") || '<p class="muted">Nothing matches.</p>';
   renderResume();
 }
@@ -164,7 +173,7 @@ async function openEpisode(id) {
   const e = findEp(id); if (!e) return;
   const seq = ++loadSeq; ep = e; LS.set("pp.last", id);
   $("home").classList.add("hidden"); $("episode").classList.remove("hidden");
-  $("nowTitle").textContent = e.title; $("nowSub").textContent = e.book.title + " › " + e.chapter.title; $("nowChap").textContent = "";
+  $("nowTitle").textContent = e.title; $("nowSub").textContent = (e.engine ? "🎙 " + engName(e.engine) + " · " : "") + e.book.title + " › " + e.chapter.title; $("nowChap").textContent = "";
   $("read").innerHTML = '<p class="muted">Loading the text…</p>'; $("caps").innerHTML = ""; A.pause(); setPlayIcon(false); turns = []; chaps = []; curCap = curBlk = -1;
   $("loading").classList.remove("hidden"); $("loadTxt").className = "muted"; $("loadBar").classList.remove("hidden"); $("loadTxt").textContent = "Loading…"; $("loadBar").value = 0;
   const sib = e.chapter.episodes.filter((x) => x.published), i = sib.findIndex((x) => x.id === e.id);
