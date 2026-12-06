@@ -311,6 +311,19 @@ V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); close
 $("vclose").onclick = closeVideo;
 $("btnVideo").onclick = () => playVideo($("btnVideo").dataset.video, $("btnVideo").dataset.vtitle);
 function fsIcon() { const on = !!document.fullscreenElement && document.fullscreenElement !== V && document.fullscreenElement !== DV; document.querySelectorAll(".btnFs").forEach((b) => { b.textContent = on ? "🗗" : "⛶"; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }); }
+// ---- keep the screen on while the player is full screen (Screen Wake Lock, 6 Dec 2026) ----
+let wakeLock = null;
+async function syncWake() {
+  const want = !!document.fullscreenElement && document.visibilityState === "visible";
+  try {
+    if (want && !wakeLock && navigator.wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });      // Android lets go when the page is hidden
+    } else if (!want && wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch (_) { wakeLock = null; }                                            // refused (battery saver): the screen dims as usual
+}
+document.addEventListener("visibilitychange", syncWake);                     // back to the player, still full screen: ask again
+document.addEventListener("fullscreenchange", syncWake);
 document.addEventListener("fullscreenchange", () => {
   if (document.fullscreenElement !== V && !$("vwrap").classList.contains("hidden")) closeVideo();   // Back or swipe left the video's full screen
   if (document.fullscreenElement !== DV && !DV.classList.contains("hidden") && document.fullscreenEnabled) closeViewer();
