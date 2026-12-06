@@ -47,7 +47,12 @@ function secRow(e) {
   const pos = +LS.get("pp.pos." + e.id, 0), done = pos > 0 && e.duration ? Math.min(99, Math.round(pos / e.duration * 100)) : 0;
   const dot = saved.has(e.id) ? "saved" : done ? "part" : e.published ? "pub" : "";
   const meta = e.published ? `${hm(e.duration)}${done ? " · " + done + "% played" : ""}${saved.has(e.id) ? " · saved on this phone" : ""}` : `${hm(e.duration)} · not published yet`;
-  return `<button class="sec ${e.published ? "" : "off"}" ${e.published ? `data-ep="${esc(e.id)}"` : "disabled"}><span class="dot ${dot}"></span><span class="t"><b>${esc(e.title)}</b><span class="m">${meta}</span></span>${depthTag(e)}</button>`;
+  const vid = e.videos && e.videos.length ? " · 🎬 video" : "";
+  return `<button class="sec ${e.published ? "" : "off"}" ${e.published ? `data-ep="${esc(e.id)}"` : "disabled"}><span class="dot ${dot}"></span><span class="t"><b>${esc(e.title)}</b><span class="m">${meta}${vid}</span></span>${depthTag(e)}</button>`;
+}
+function chapterVideoRow(c) {                                      // a chapter's own video, at the top of its sections
+  const v = c.videos && c.videos[0]; if (!v) return "";
+  return `<button class="sec vrow" data-video="${esc(v.url)}" data-vtitle="${esc(c.title)}"><span class="dot vid"></span><span class="t"><b>🎬 Chapter video</b><span class="m">${v.mb ? v.mb + " MB · " : ""}plays full screen</span></span></button>`;
 }
 function renderLibrary() {
   const q = $("q").value.trim().toLowerCase();
@@ -65,7 +70,7 @@ function renderLibrary() {
     const eps = q ? c.episodes.filter((e) => (e.title + " " + c.title).toLowerCase().includes(q)) : c.episodes;
     if (!eps.length) return "";
     const open = q || openCh.has(c.id), dur = c.episodes.reduce((a, e) => a + e.duration, 0), pub = c.episodes.filter((e) => e.published).length;
-    return `<div class="chap ${open ? "open" : ""}" data-chap="${esc(c.id)}"><button class="chead" data-toggle="${esc(c.id)}"><span class="car">▶</span><span class="ct">${esc(c.title)}<span class="cs">${c.episodes.length} sections · ${hm(dur)} · ${pub} published</span></span></button><div class="secs">${eps.map((e) => secRow({ ...e })).join("")}</div></div>`;
+    return `<div class="chap ${open ? "open" : ""}" data-chap="${esc(c.id)}"><button class="chead" data-toggle="${esc(c.id)}"><span class="car">▶</span><span class="ct">${esc(c.title)}<span class="cs">${c.episodes.length} sections · ${hm(dur)} · ${pub} published</span></span></button><div class="secs">${chapterVideoRow(c)}${eps.map((e) => secRow({ ...e })).join("")}</div></div>`;
   }).join("") || '<p class="muted">Nothing matches.</p>';
   renderResume();
 }
@@ -76,6 +81,7 @@ function renderResume() {
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-book]"); if (b) { curBook = b.dataset.book; LS.set("pp.book", curBook); renderLibrary(); return; }
   const t = ev.target.closest("[data-toggle]"); if (t) { const id = t.dataset.toggle; openCh.has(id) ? openCh.delete(id) : openCh.add(id); LS.set("pp.open", JSON.stringify([...openCh])); renderLibrary(); return; }
+  const v = ev.target.closest("[data-video]"); if (v) { playVideo(v.dataset.video, v.dataset.vtitle || ""); return; }
   const e = ev.target.closest("[data-ep]"); if (e) openEpisode(e.dataset.ep);
 });
 $("q").addEventListener("input", renderLibrary);
@@ -114,7 +120,7 @@ async function loadImages() {                                       // the book'
           blob = new Blob([await r.arrayBuffer()], { type: MIME[(src.split(".").pop() || "").toLowerCase()] || "image/png" });
           if (c) c.put(key, new Response(blob, { headers: { "Content-Type": blob.type } })).catch(() => {});
         }
-        if (seq === imgSeq) { im.src = URL.createObjectURL(blob); im.onclick = () => window.open(im.src, "_blank"); }
+        if (seq === imgSeq) { im.src = URL.createObjectURL(blob); im.onclick = (ev) => { ev.stopPropagation(); openViewer(im); }; }
       } catch (e) { im.title = "Could not load " + src + ": " + e.message; im.alt = "[image not available: " + src.split("/").pop() + "] " + im.alt; }
     }
   };
@@ -144,7 +150,7 @@ async function drawDiagrams() {
   let i = 0;
   for (const n of nodes) {
     n.dataset.done = "1"; const code = n.dataset.src || n.textContent, id = "mmd" + Date.now() + "_" + (i++);
-    try { const { svg } = await mermaid.render(id, code); n.innerHTML = svg; n.classList.add("drawn"); }
+    try { const { svg } = await mermaid.render(id, code); n.innerHTML = svg + '<button class="dfs" aria-label="View the diagram full screen">⛶</button>'; n.classList.add("drawn"); }
     catch (_) { n.classList.remove("mermaid"); n.innerHTML = "<code></code>"; n.firstChild.textContent = code; const junk = document.getElementById("d" + id); if (junk) junk.remove(); }
   }
 }
@@ -162,6 +168,9 @@ async function openEpisode(id) {
   $("read").innerHTML = '<p class="muted">Loading the text…</p>'; $("caps").innerHTML = ""; A.pause(); setPlayIcon(false); turns = []; chaps = []; curCap = curBlk = -1;
   $("loading").classList.remove("hidden"); $("loadTxt").className = "muted"; $("loadBar").classList.remove("hidden"); $("loadTxt").textContent = "Loading…"; $("loadBar").value = 0;
   const sib = e.chapter.episodes.filter((x) => x.published), i = sib.findIndex((x) => x.id === e.id);
+  const ownV = (e.videos || [])[0], chV = (e.chapter.videos || [])[0], vv = ownV || chV;
+  $("btnVideo").classList.toggle("hidden", !vv); $("btnVideo").textContent = ownV ? "🎬 Video" : "🎬 Chapter video";
+  $("btnVideo").dataset.video = vv ? vv.url : ""; $("btnVideo").dataset.vtitle = ownV ? e.title : e.chapter.title;
   $("btnPrev").disabled = i <= 0; $("btnNext").disabled = i < 0 || i >= sib.length - 1; $("btnPrev").dataset.to = (sib[i - 1] || {}).id || ""; $("btnNext").dataset.to = (sib[i + 1] || {}).id || "";
   try {
     const [t, md, an] = await Promise.all([getFile(`${e.id}.turns.json`).then((r) => r.json()), getFile(`${e.id}.section.md`).then((r) => r.text()), getFile(`${e.id}.anchors.json`).then((r) => r.json()).catch(() => ({}))]);
@@ -188,6 +197,7 @@ function fillJump() { $("jump").innerHTML = '<option value="">Jump to a part…<
 $("jump").onchange = () => { if ($("jump").value !== "") { A.currentTime = +$("jump").value; $("jump").value = ""; } };
 $("caps").addEventListener("click", (ev) => { const c = ev.target.closest(".cap"); if (c) { A.currentTime = turns[+c.dataset.i].start; A.play(); } });
 $("read").addEventListener("click", (ev) => {                       // tap a paragraph: hear what the hosts say about it
+  const f = ev.target.closest(".dfs"); if (f) { ev.stopPropagation(); openViewer(f.parentElement.querySelector("svg")); return; }
   const b = ev.target.closest(".blk"); if (!b || ev.target.closest("a")) return;
   const idx = [...$("read").children].indexOf(b), tn = anchors.find((t) => blkOfTurn[t.n] === idx) || anchors.find((t) => blkOfTurn[t.n] > idx);
   const tt = tn && turns.find((x) => x.n === tn.n); if (tt) { A.currentTime = tt.start; A.play(); }
@@ -212,7 +222,17 @@ $("b15").onclick = () => (A.currentTime = Math.max(0, A.currentTime - 15)); $("f
 $("seek").oninput = () => { if (A.duration) A.currentTime = $("seek").value / 1000 * A.duration; };
 $("speed").onchange = () => { A.playbackRate = +$("speed").value; LS.set("pp.speed", $("speed").value); };
 $("sleep").onchange = () => { clearTimeout(sleepT); const m = +$("sleep").value; if (m) sleepT = setTimeout(() => A.pause(), m * 60000); };
-$("follow").checked = LS.get("pp.follow", "1") === "1"; $("follow").onchange = () => LS.set("pp.follow", $("follow").checked ? "1" : "0");
+$("follow").checked = LS.get("pp.follow", "1") === "1";
+function showCurrent() {                       // bring what is being read now into view, with a short flash (6 Dec 2026)
+  if (curBlk < 0 && curCap < 0) { curBlk = -1; curCap = -1; tick(true); }
+  lastTouch = 0;                                // a tap on Follow overrides the 8-second pause after scrolling by hand
+  const onRead = !$("read").classList.contains("hidden"), n = onRead ? $("read").children[curBlk] : $("caps").children[curCap];
+  if (!n) return;
+  const far = Math.abs(n.getBoundingClientRect().top) > 2 * window.innerHeight;           // far away: jump at once, near: glide
+  n.scrollIntoView({ block: onRead && n.offsetHeight > $("read").clientHeight * 0.6 ? "start" : "center", behavior: far ? "auto" : "smooth" });
+  n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+}
+$("follow").onchange = () => { LS.set("pp.follow", $("follow").checked ? "1" : "0"); showCurrent(); };   // on or off: jump to the current paragraph
 function showTab(t) { if (t === "read") drawDiagrams(); $("read").classList.toggle("hidden", t !== "read"); $("caps").classList.toggle("hidden", t !== "listen"); $("tabRead").classList.toggle("on", t === "read"); $("tabListen").classList.toggle("on", t === "listen"); LS.set("pp.tab", t);
   const el = t === "read" ? $("read").children[curBlk] : $("caps").children[curCap]; if (el) el.scrollIntoView({ block: "center" }); }
 $("tabRead").onclick = () => showTab("read"); $("tabListen").onclick = () => showTab("listen");
@@ -225,6 +245,72 @@ function mediaSession() {
   navigator.mediaSession.setActionHandler("play", () => A.play()); navigator.mediaSession.setActionHandler("pause", () => A.pause());
   navigator.mediaSession.setActionHandler("seekbackward", () => $("b15").click()); navigator.mediaSession.setActionHandler("seekforward", () => $("f30").click());
 }
+// ---- a diagram or picture, full screen, with zoom (pinch, wheel, buttons) and drag (6 Dec 2026) ----
+const DV = $("dview"), DC = $("dcontent"), Z = { s: 1, x: 0, y: 0 }, PT = new Map();
+let pinch0 = null;
+function zApply() { DC.style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`; }
+function zFit() { Z.s = 1; Z.x = 0; Z.y = 0; zApply(); }
+function zBy(f, cx, cy) {                                            // zoom by f around the point (cx, cy) of the screen
+  const r = DV.getBoundingClientRect(); cx = cx == null ? r.width / 2 : cx; cy = cy == null ? r.height / 2 : cy;
+  const s = Math.min(12, Math.max(0.5, Z.s * f)), k = s / Z.s;
+  Z.x = cx - (cx - Z.x) * k; Z.y = cy - (cy - Z.y) * k; Z.s = s; zApply();
+}
+function openViewer(el) {
+  if (!el) return;
+  const c = el.cloneNode(true); c.removeAttribute("style"); c.removeAttribute("width"); c.removeAttribute("height"); c.onclick = null;
+  DC.innerHTML = ""; DC.appendChild(c); DV.classList.remove("hidden"); zFit();
+  if (DV.requestFullscreen) DV.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+}
+function closeViewer() { DV.classList.add("hidden"); DC.innerHTML = ""; if (document.fullscreenElement === DV) document.exitFullscreen().catch(() => {}); }
+$("dzi").onclick = () => zBy(1.25); $("dzo").onclick = () => zBy(0.8); $("dzr").onclick = zFit; $("dclose").onclick = closeViewer;
+DV.addEventListener("wheel", (ev) => { ev.preventDefault(); zBy(ev.deltaY < 0 ? 1.15 : 0.87, ev.clientX, ev.clientY); }, { passive: false });
+DV.addEventListener("dblclick", (ev) => { if (!ev.target.closest(".dctl")) (Z.s > 1.05 ? zFit() : zBy(2, ev.clientX, ev.clientY)); });
+$("dstage").addEventListener("pointerdown", (ev) => { $("dstage").setPointerCapture(ev.pointerId); PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); pinch0 = null; });
+$("dstage").addEventListener("pointermove", (ev) => {
+  const p = PT.get(ev.pointerId); if (!p) return;
+  if (PT.size === 1) { Z.x += ev.clientX - p.x; Z.y += ev.clientY - p.y; zApply(); }        // one finger: move
+  PT.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (PT.size === 2) {                                                                           // two fingers: zoom around their middle
+    const [a, b] = [...PT.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    if (pinch0) zBy(d / pinch0, mx, my);
+    pinch0 = d;
+  }
+});
+["pointerup", "pointercancel"].forEach((n) => $("dstage").addEventListener(n, (ev) => { PT.delete(ev.pointerId); pinch0 = null; }));
+// ---- video, full screen (Chrome on Android: the video fills the screen and turns to landscape) ----
+const V = $("vid");
+function playVideo(url, title) {
+  if (!url) return;
+  A.pause();
+  $("vwrap").classList.remove("hidden");
+  if (V.dataset.url !== url) { V.src = url; V.dataset.url = url; V.title = title || ""; }
+  const p = +LS.get("pp.vpos." + url, 0);
+  if (p > 2) V.addEventListener("loadedmetadata", () => { if (p < (V.duration || 1e9) - 3) V.currentTime = p; }, { once: true });
+  // requested inside the tap itself: a browser only allows full screen as the direct answer to a tap
+  const fs = V.requestFullscreen ? V.requestFullscreen({ navigationUI: "hide" }) : (V.webkitEnterFullscreen ? V.webkitEnterFullscreen() : null);
+  Promise.resolve(fs).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
+  V.play().catch(() => {});
+}
+function closeVideo() {
+  V.pause(); if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1));
+  $("vwrap").classList.add("hidden");
+  try { screen.orientation.unlock(); } catch (_) {}
+  if (document.fullscreenElement === V) document.exitFullscreen().catch(() => {});
+}
+V.addEventListener("timeupdate", () => { if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1)); });
+V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); closeVideo(); });
+$("vclose").onclick = closeVideo;
+$("btnVideo").onclick = () => playVideo($("btnVideo").dataset.video, $("btnVideo").dataset.vtitle);
+function fsIcon() { const on = !!document.fullscreenElement && document.fullscreenElement !== V && document.fullscreenElement !== DV; document.querySelectorAll(".btnFs").forEach((b) => { b.textContent = on ? "🗗" : "⛶"; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }); }
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement !== V && !$("vwrap").classList.contains("hidden")) closeVideo();   // Back or swipe left the video's full screen
+  if (document.fullscreenElement !== DV && !DV.classList.contains("hidden") && document.fullscreenEnabled) closeViewer();
+  fsIcon();
+});
+document.querySelectorAll(".btnFs").forEach((b) => {
+  if (!document.fullscreenEnabled) { b.classList.add("hidden"); return; }                  // where the browser has no full screen for a page
+  b.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => {});
+});
 // ---- connect / settings
 $("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("folder").value.trim(); token = $("token").value.trim() || token; LS.set("pp.repo2", repo); LS.set("pp.folder", folder); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
 $("btnForget").onclick = async () => { LS.del("pp.token"); token = ""; try { await caches.delete("pp-audio"); } catch (_) {} saved = new Set(); $("msg").textContent = "Token and saved episodes removed from this phone."; };

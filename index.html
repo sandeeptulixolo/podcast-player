@@ -8,13 +8,13 @@
 <title>Podcast Player</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261129d">
+<link rel="stylesheet" href="style.css?v=20261206c">
 </head>
 <body>
 <div class="app">
   <!-- Library: books (folders) > chapters > sections -->
   <section id="home" class="screen">
-    <header><h1 id="crumb">Library</h1><button id="btnSettings" aria-label="Settings">⚙</button></header>
+    <header><h1 id="crumb">Library</h1><button class="btnFs" aria-label="Full screen" title="Full screen">⛶</button><button id="btnSettings" aria-label="Settings">⚙</button></header>
     <main>
       <div id="connect" class="card hidden">
         <b>Connect to your private repository (the one the app pushes to)</b>
@@ -39,9 +39,9 @@
     <header>
       <button id="btnBack" aria-label="Back to the library">←</button>
       <h1><span id="nowTitle"></span><span class="sub" id="nowSub"></span></h1>
-      <span class="nav"><button id="btnPrev" aria-label="Previous section">‹</button> <button id="btnNext" aria-label="Next section">›</button></span>
+      <span class="nav"><button id="btnPrev" aria-label="Previous section">‹</button> <button id="btnNext" aria-label="Next section">›</button> <button class="btnFs" aria-label="Full screen" title="Full screen">⛶</button></span>
     </header>
-    <div class="tabs" role="tablist"><button id="tabRead" class="on" role="tab">Read</button><button id="tabListen" role="tab">Listen</button><label class="fol"><input type="checkbox" id="follow" checked> Follow</label></div>
+    <div class="tabs" role="tablist"><button id="tabRead" class="on" role="tab">Read</button><button id="tabListen" role="tab">Listen</button><button id="btnVideo" class="vidbtn hidden" aria-label="Play the video full screen">🎬 Video</button><label class="fol"><input type="checkbox" id="follow" checked> Follow</label></div>
     <div id="nowChap"></div>
     <div id="loading" class="card hidden"><div id="loadTxt" class="muted"></div><progress id="loadBar" max="100" value="0"></progress></div>
     <div id="read" class="md"></div>
@@ -59,8 +59,13 @@
       </div>
     </div>
   </section>
+  <!-- A section's or chapter's video, played full screen (public release files of the player repository) -->
+  <!-- A diagram or picture, full screen: pinch or the buttons to zoom, drag to move -->
+  <div id="dview" class="hidden"><div id="dstage"><div id="dcontent"></div></div>
+    <div class="dctl"><button id="dzo" aria-label="Zoom out">−</button><button id="dzr" aria-label="Fit to screen">⟲</button><button id="dzi" aria-label="Zoom in">+</button><button id="dclose" aria-label="Close">✕</button></div></div>
+  <div id="vwrap" class="hidden"><video id="vid" controls playsinline preload="none"></video><button id="vclose" aria-label="Close the video">✕</button></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="app.js?v=20261206c"></script>
 </body>
 </html>
