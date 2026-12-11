@@ -21,7 +21,25 @@ async function getFile(path) {
   }
   return r;
 }
+async function getRoot(path) {                                      // a file at the repository root (outside any workspace folder)
+  const f = folder; folder = ""; try { return await getFile(path); } finally { folder = f; }
+}
 const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textContent = t; };
+
+// ---- workspaces: the list the app publishes (podcast-workspaces.json at the repository root), remembered on this phone
+const DEFAULT_WS = [{ name: "Becoming-LLM-Engineer", folder: "Becoming-LLM-Engineer/book/podcast" }, { name: "Cloud-Solution-Architecture-Prep", folder: "Cloud-Solution-Architecture-Prep/podcast" }];
+let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return Array.isArray(v) && v.length ? v : DEFAULT_WS; } catch (_) { return DEFAULT_WS; } })();
+function renderWs() {
+  const s = $("ws"), list = workspaces.some((w) => w.folder === folder) || !folder ? workspaces : [...workspaces, { name: folder, folder }];
+  s.innerHTML = '<option value="">Choose a workspace…</option>' + list.map((w) => `<option value="${esc(w.folder)}">${esc(w.name)}</option>`).join("");
+  s.value = list.some((w) => w.folder === folder) ? folder : ""; s.classList.remove("hidden");
+}
+async function loadWorkspaces() {
+  renderWs();
+  if (DATA || !token) return;
+  try { const j = await (await getRoot("podcast-workspaces.json")).json(); if (Array.isArray(j.workspaces) && j.workspaces.length) { workspaces = j.workspaces; LS.set("pp.ws", JSON.stringify(workspaces)); renderWs(); } } catch (_) {}
+}
+$("ws").onchange = () => { const f = $("ws").value; if (!f) return; folder = f; LS.set("pp.folder", f); $("folder").value = f; curBook = ""; LS.set("pp.book", ""); loadLibrary(); };
 
 // ---- the library: books > chapters > sections
 let curBook = LS.get("pp.book", ""), openCh = new Set(JSON.parse(LS.get("pp.open", "[]")));
@@ -338,4 +356,4 @@ $("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("fol
 $("btnForget").onclick = async () => { LS.del("pp.token"); token = ""; try { await caches.delete("pp-audio"); } catch (_) {} saved = new Set(); $("msg").textContent = "Token and saved episodes removed from this phone."; };
 $("btnSettings").onclick = () => $("connect").classList.toggle("hidden");
 $("speed").value = LS.get("pp.speed", "1"); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
-if (DATA || token) loadLibrary(); else $("connect").classList.remove("hidden");
+loadWorkspaces(); if (DATA || token) loadLibrary(); else $("connect").classList.remove("hidden");
