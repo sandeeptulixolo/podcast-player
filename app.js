@@ -9,9 +9,9 @@ const hm = (s) => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m 
 const DATA = new URLSearchParams(location.search).get("data");
 let repo = LS.get("pp.repo2", "sandeeptulixolo/Tech"), folder = LS.get("pp.folder", "Becoming-LLM-Engineer/book/podcast"), token = LS.get("pp.token", ""), lib = null, saved = new Set();
 const norm = (p) => { const out = []; for (const x of p.split("/")) { if (x === "..") out.pop(); else if (x && x !== ".") out.push(x); } return out.join("/"); };
-async function getFile(path) {
+async function getFile(path, inFolder = folder) {
   if (DATA) { const r = await fetch(DATA.replace(/\/?$/, "/") + path.split("/").map(encodeURIComponent).join("/")); if (!r.ok) throw new Error(r.status + " " + r.statusText + " for " + path); return r; }
-  const full = norm((folder ? folder.replace(/^\/+|\/+$/g, "") + "/" : "") + path);                 // the files stay where the app made them, inside the repository
+  const full = norm((inFolder ? inFolder.replace(/^\/+|\/+$/g, "") + "/" : "") + path);                 // the files stay where the app made them, inside the repository
   const r = await fetch(`https://api.github.com/repos/${repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
   if (!r.ok) {
@@ -21,9 +21,7 @@ async function getFile(path) {
   }
   return r;
 }
-async function getRoot(path) {                                      // a file at the repository root (outside any workspace folder)
-  const f = folder; folder = ""; try { return await getFile(path); } finally { folder = f; }
-}
+async function getRoot(path) { return getFile(path, ""); }                 // a file at the repository root (outside any workspace folder)
 const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textContent = t; };
 
 // ---- workspaces: the list the app publishes (podcast-workspaces.json at the repository root), remembered on this phone
