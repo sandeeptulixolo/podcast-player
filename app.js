@@ -12,7 +12,7 @@ const norm = (p) => { const out = []; for (const x of p.split("/")) { if (x === 
 async function getFile(path, inFolder = folder) {
   if (DATA) { const r = await fetch(DATA.replace(/\/?$/, "/") + path.split("/").map(encodeURIComponent).join("/")); if (!r.ok) throw new Error(r.status + " " + r.statusText + " for " + path); return r; }
   const full = norm((inFolder ? inFolder.replace(/^\/+|\/+$/g, "") + "/" : "") + path);                 // the files stay where the app made them, inside the repository
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
+  const r = await fetch(`https://api.github.com/repos/${inFolder ? repoOf(inFolder) : repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
   if (!r.ok) {
     let why = r.status + " " + r.statusText;
@@ -25,17 +25,25 @@ async function getRoot(path) { return getFile(path, ""); }                 // a 
 const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textContent = t; };
 
 // ---- workspaces: the list the app publishes (podcast-workspaces.json at the repository root), remembered on this phone
-const DEFAULT_WS = [{ name: "Becoming-LLM-Engineer", folder: "Becoming-LLM-Engineer/book/podcast" }, { name: "Cloud-Solution-Architecture-Prep", folder: "Cloud-Solution-Architecture-Prep/podcast" }];
-let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return Array.isArray(v) && v.length ? v : DEFAULT_WS; } catch (_) { return DEFAULT_WS; } })();
+// 18 Dec 2026: Becoming-LLM-Engineer moved out of the Tech repository into its own repository. A workspace may now say which repository it lives in ("repo");
+// without one it lives in the main repository above. The old Tech path is mapped to the new place, so phones that saved it keep working.
+const BECOMING = { name: "Becoming-LLM-Engineer", repo: "sandeeptulixolo/Becoming-LLM-Engineer", folder: "book/podcast" };
+const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING };
+const fixWs = (w) => (!w.repo && LEGACY[w.folder]) ? { ...w, ...LEGACY[w.folder] } : w;
+const DEFAULT_WS = [BECOMING, { name: "Cloud-Solution-Architecture-Prep", folder: "Cloud-Solution-Architecture-Prep/podcast" }];
+const withBuiltIns = (list) => { const out = list.map(fixWs); for (const b of [BECOMING]) if (!out.some((w) => w.folder === b.folder && w.repo === b.repo)) out.unshift(b); return out; };
+let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return withBuiltIns(Array.isArray(v) && v.length ? v : DEFAULT_WS); } catch (_) { return withBuiltIns(DEFAULT_WS); } })();
+if (LEGACY[folder]) { folder = LEGACY[folder].folder; LS.set("pp.folder", folder); }
+const repoOf = (f) => { const w = workspaces.find((x) => x.folder === f && x.repo); return w ? w.repo : repo; };   // the repository a workspace folder lives in
 function renderWs() {
   const s = $("ws"), list = workspaces.some((w) => w.folder === folder) || !folder ? workspaces : [...workspaces, { name: folder, folder }];
-  s.innerHTML = '<option value="">Choose a workspace…</option>' + list.map((w) => `<option value="${esc(w.folder)}">${esc(w.name)}</option>`).join("");
+  s.innerHTML = '<option value="">Choose a workspace…</option>' + list.map((w) => `<option value="${esc(w.folder)}">${esc(w.name)}${w.empty ? " (no episodes yet)" : ""}</option>`).join("");
   s.value = list.some((w) => w.folder === folder) ? folder : ""; s.classList.remove("hidden");
 }
 async function loadWorkspaces() {
   renderWs();
   if (DATA || !token) return;
-  try { const j = await (await getRoot("podcast-workspaces.json")).json(); if (Array.isArray(j.workspaces) && j.workspaces.length) { workspaces = j.workspaces; LS.set("pp.ws", JSON.stringify(workspaces)); renderWs(); } } catch (_) {}
+  try { const j = await (await getRoot("podcast-workspaces.json")).json(); if (Array.isArray(j.workspaces) && j.workspaces.length) { workspaces = withBuiltIns(j.workspaces); LS.set("pp.ws", JSON.stringify(workspaces)); renderWs(); } } catch (_) {}
 }
 $("ws").onchange = () => { const f = $("ws").value; if (!f) return; folder = f; LS.set("pp.folder", f); $("folder").value = f; curBook = ""; LS.set("pp.book", ""); loadLibrary(); };
 
@@ -49,9 +57,15 @@ async function loadLibrary() {
     const t0 = performance.now();
     lib = await (await getFile("index.json")).json();
     if (!lib.books) lib = { books: [{ id: "book", title: lib.title || "Library", chapters: lib.chapters || [] }] };
-    $("msg").textContent = ""; diag(`index.json loaded in ${Math.round(performance.now() - t0)} ms from ${DATA || repo}`);
+    $("msg").textContent = ""; diag(`index.json loaded in ${Math.round(performance.now() - t0)} ms from ${DATA || repoOf(folder)}`);
     await refreshSaved(); renderLibrary(); $("connect").classList.add("hidden");
   } catch (e) {
+    const w = workspaces.find((x) => x.folder === folder);
+    if (w && w.empty && /^404\b/.test(e.message)) {                  // listed, but nothing is published yet: say so instead of showing an error
+      lib = null; $("msg").className = "muted"; $("crumb").textContent = "Library"; $("library").innerHTML = ""; $("q").classList.add("hidden"); $("connect").classList.add("hidden");
+      $("msg").textContent = `${w.name} has no published episodes yet. Its scripts are being written and voiced; open it again after its first episodes are pushed to GitHub.`;
+      return;
+    }
     $("msg").className = "err";
     $("msg").textContent = (e instanceof TypeError ? "The browser could not reach the data (network, or the browser blocked the request: this is the CORS check). " : "") + e.message;
     $("connect").classList.remove("hidden");
