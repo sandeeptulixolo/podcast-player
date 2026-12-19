@@ -12,7 +12,7 @@ const norm = (p) => { const out = []; for (const x of p.split("/")) { if (x === 
 async function getFile(path, inFolder = folder) {
   if (DATA) { const r = await fetch(DATA.replace(/\/?$/, "/") + path.split("/").map(encodeURIComponent).join("/")); if (!r.ok) throw new Error(r.status + " " + r.statusText + " for " + path); return r; }
   const full = norm((inFolder ? inFolder.replace(/^\/+|\/+$/g, "") + "/" : "") + path);                 // the files stay where the app made them, inside the repository
-  const r = await fetch(`https://api.github.com/repos/${inFolder ? repoOf(inFolder) : repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
+  const r = await fetch(`https://api.github.com/repos/${inFolder ? repoOf() : repo}/contents/${full.split("/").map(encodeURIComponent).join("/")}`, {
     headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github.raw+json", "X-GitHub-Api-Version": "2022-11-28" } });
   if (!r.ok) {
     let why = r.status + " " + r.statusText;
@@ -29,25 +29,29 @@ const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textC
 // without one it lives in the main repository above. The old Tech path is mapped to the new place, so phones that saved it keep working.
 const BECOMING = { name: "Becoming-LLM-Engineer", repo: "sandeeptulixolo/Becoming-LLM-Engineer", folder: "book/podcast" };
 const CSA = { name: "Cloud-Solution-Architecture-Prep", repo: "sandeeptulixolo/Cloud-Solution-Architecture-Prep", folder: "podcast" };   // 19 Dec 2026: also its own repository now
-const BUILT_IN = [BECOMING, CSA];
-const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING, "Cloud-Solution-Architecture-Prep/podcast": CSA };
+const PAKB = { name: "Principal-Architect-Knowledge-Base", repo: "sandeeptulixolo/Principal-Architect-Knowledge-Base", folder: "podcast", empty: true };   // 19 Dec 2026: its own repository too; no episodes published yet
+const BUILT_IN = [BECOMING, CSA, PAKB];   // CSA before PAKB: both use the folder "podcast", and a phone that saved only the folder gets CSA
+const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING, "Cloud-Solution-Architecture-Prep/podcast": CSA, "Principal-Architect-Knowledge-Base/podcast": PAKB };
 const fixWs = (w) => (!w.repo && LEGACY[w.folder]) ? { ...w, ...LEGACY[w.folder] } : w;
 const DEFAULT_WS = BUILT_IN;
 const withBuiltIns = (list) => { const out = list.map(fixWs); for (const b of [...BUILT_IN].reverse()) if (!out.some((w) => w.folder === b.folder && w.repo === b.repo)) out.unshift(b); return out; };
 let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return withBuiltIns(Array.isArray(v) && v.length ? v : DEFAULT_WS); } catch (_) { return withBuiltIns(DEFAULT_WS); } })();
-if (LEGACY[folder]) { folder = LEGACY[folder].folder; LS.set("pp.folder", folder); }
-const repoOf = (f) => { const w = workspaces.find((x) => x.folder === f && x.repo); return w ? w.repo : repo; };   // the repository a workspace folder lives in
+let curRepo = LS.get("pp.wsrepo", "");                                   // the repository of the chosen workspace ("" = the main repository above)
+if (LEGACY[folder]) { curRepo = LEGACY[folder].repo; folder = LEGACY[folder].folder; LS.set("pp.folder", folder); LS.set("pp.wsrepo", curRepo); }
+if (!curRepo) { const w0 = workspaces.find((x) => x.folder === folder && x.repo); if (w0) curRepo = w0.repo; }
+const wsKey = (w) => (w.repo || "") + "|" + w.folder, isCur = (w) => w.folder === folder && (w.repo || "") === curRepo;
+const repoOf = () => curRepo || repo;   // the repository a workspace folder lives in
 function renderWs() {
-  const s = $("ws"), list = workspaces.some((w) => w.folder === folder) || !folder ? workspaces : [...workspaces, { name: folder, folder }];
-  s.innerHTML = '<option value="">Choose a workspace…</option>' + list.map((w) => `<option value="${esc(w.folder)}">${esc(w.name)}${w.empty ? " (no episodes yet)" : ""}</option>`).join("");
-  s.value = list.some((w) => w.folder === folder) ? folder : ""; s.classList.remove("hidden");
+  const s = $("ws"), list = workspaces.some(isCur) || !folder ? workspaces : [...workspaces, { name: folder, folder }];
+  s.innerHTML = '<option value="">Choose a workspace…</option>' + list.map((w) => `<option value="${esc(wsKey(w))}">${esc(w.name)}${w.empty ? " (no episodes yet)" : ""}</option>`).join("");
+  s.value = list.some(isCur) ? wsKey(list.find(isCur)) : ""; s.classList.remove("hidden");
 }
 async function loadWorkspaces() {
   renderWs();
   if (DATA || !token) return;
   try { const j = await (await getRoot("podcast-workspaces.json")).json(); if (Array.isArray(j.workspaces) && j.workspaces.length) { workspaces = withBuiltIns(j.workspaces); LS.set("pp.ws", JSON.stringify(workspaces)); renderWs(); } } catch (_) {}
 }
-$("ws").onchange = () => { const f = $("ws").value; if (!f) return; folder = f; LS.set("pp.folder", f); $("folder").value = f; curBook = ""; LS.set("pp.book", ""); loadLibrary(); };
+$("ws").onchange = () => { const k = $("ws").value; if (!k) return; const i = k.indexOf("|"), f = k.slice(i + 1); curRepo = k.slice(0, i); folder = f; LS.set("pp.wsrepo", curRepo); LS.set("pp.folder", f); $("folder").value = f; curBook = ""; LS.set("pp.book", ""); loadLibrary(); };
 
 // ---- the library: books > chapters > sections
 let curBook = LS.get("pp.book", ""), openCh = new Set(JSON.parse(LS.get("pp.open", "[]")));
@@ -59,10 +63,10 @@ async function loadLibrary() {
     const t0 = performance.now();
     lib = await (await getFile("index.json")).json();
     if (!lib.books) lib = { books: [{ id: "book", title: lib.title || "Library", chapters: lib.chapters || [] }] };
-    $("msg").textContent = ""; diag(`index.json loaded in ${Math.round(performance.now() - t0)} ms from ${DATA || repoOf(folder)}`);
+    $("msg").textContent = ""; diag(`index.json loaded in ${Math.round(performance.now() - t0)} ms from ${DATA || repoOf()}`);
     await refreshSaved(); renderLibrary(); $("connect").classList.add("hidden");
   } catch (e) {
-    const w = workspaces.find((x) => x.folder === folder);
+    const w = workspaces.find(isCur);
     if (w && w.empty && /^404\b/.test(e.message)) {                  // listed, but nothing is published yet: say so instead of showing an error
       lib = null; $("msg").className = "muted"; $("crumb").textContent = "Library"; $("library").innerHTML = ""; $("q").classList.add("hidden"); $("connect").classList.add("hidden");
       $("msg").textContent = `${w.name} has no published episodes yet. Its scripts are being written and voiced; open it again after its first episodes are pushed to GitHub.`;
@@ -366,7 +370,7 @@ document.querySelectorAll(".btnFs").forEach((b) => {
   b.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: "hide" })).catch(() => {});
 });
 // ---- connect / settings
-$("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("folder").value.trim(); token = $("token").value.trim() || token; LS.set("pp.repo2", repo); LS.set("pp.folder", folder); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
+$("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("folder").value.trim(); token = $("token").value.trim() || token; curRepo = ""; LS.set("pp.wsrepo", ""); LS.set("pp.repo2", repo); LS.set("pp.folder", folder); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
 $("btnForget").onclick = async () => { LS.del("pp.token"); token = ""; try { await caches.delete("pp-audio"); } catch (_) {} saved = new Set(); $("msg").textContent = "Token and saved episodes removed from this phone."; };
 $("btnSettings").onclick = () => $("connect").classList.toggle("hidden");
 $("speed").value = LS.get("pp.speed", "1"); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
