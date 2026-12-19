@@ -28,10 +28,12 @@ const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textC
 // 18 Dec 2026: Becoming-LLM-Engineer moved out of the Tech repository into its own repository. A workspace may now say which repository it lives in ("repo");
 // without one it lives in the main repository above. The old Tech path is mapped to the new place, so phones that saved it keep working.
 const BECOMING = { name: "Becoming-LLM-Engineer", repo: "sandeeptulixolo/Becoming-LLM-Engineer", folder: "book/podcast" };
-const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING };
+const CSA = { name: "Cloud-Solution-Architecture-Prep", repo: "sandeeptulixolo/Cloud-Solution-Architecture-Prep", folder: "podcast" };   // 19 Dec 2026: also its own repository now
+const BUILT_IN = [BECOMING, CSA];
+const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING, "Cloud-Solution-Architecture-Prep/podcast": CSA };
 const fixWs = (w) => (!w.repo && LEGACY[w.folder]) ? { ...w, ...LEGACY[w.folder] } : w;
-const DEFAULT_WS = [BECOMING, { name: "Cloud-Solution-Architecture-Prep", folder: "Cloud-Solution-Architecture-Prep/podcast" }];
-const withBuiltIns = (list) => { const out = list.map(fixWs); for (const b of [BECOMING]) if (!out.some((w) => w.folder === b.folder && w.repo === b.repo)) out.unshift(b); return out; };
+const DEFAULT_WS = BUILT_IN;
+const withBuiltIns = (list) => { const out = list.map(fixWs); for (const b of [...BUILT_IN].reverse()) if (!out.some((w) => w.folder === b.folder && w.repo === b.repo)) out.unshift(b); return out; };
 let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return withBuiltIns(Array.isArray(v) && v.length ? v : DEFAULT_WS); } catch (_) { return withBuiltIns(DEFAULT_WS); } })();
 if (LEGACY[folder]) { folder = LEGACY[folder].folder; LS.set("pp.folder", folder); }
 const repoOf = (f) => { const w = workspaces.find((x) => x.folder === f && x.repo); return w ? w.repo : repo; };   // the repository a workspace folder lives in
