@@ -376,3 +376,35 @@ $("btnSettings").onclick = () => $("connect").classList.toggle("hidden");
 // The speed list is every 10 percent, 50% to 200%; a speed saved earlier (for example 1.25) moves to the nearest step.
 $("speed").value = String(Math.min(2, Math.max(0.5, Math.round((+LS.get("pp.speed", "1") || 1) * 10) / 10))); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
 loadWorkspaces(); if (DATA || token) loadLibrary(); else $("connect").classList.remove("hidden");
+
+// ---- Always the latest player (19 Dec 2026) ----------------------------------------------------------------------------
+// GitHub Pages lets a phone keep index.html for 10 minutes, so an open or home-screen copy could run an old player. This asks for
+// index.html fresh (never from the cache), compares the script version it names with the one running, and updates: at once when
+// nothing is playing (a new address, so the old cached page is not used again), otherwise a bar offers "Update" so a listen is never cut.
+const PLAYER_VERSION = ((document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="app.js"]') || {}).src || "").match(/[?&]v=([0-9a-z]+)/);
+async function newerPlayer(fetchFn = fetch) {
+  const mine = PLAYER_VERSION && PLAYER_VERSION[1]; if (!mine) return "";
+  try {
+    const r = await fetchFn("index.html?_=" + Date.now(), { cache: "no-store" }); if (!r.ok) return "";
+    const m = (await r.text()).match(/app\.js\?v=([0-9a-z]+)/);
+    return m && m[1] !== mine ? m[1] : "";
+  } catch (_) { return ""; }
+}
+function goToPlayer(version, replaceFn = (u) => location.replace(u)) {
+  const u = new URL(location.href); u.searchParams.set("_v", version); replaceFn(u.toString());    // a different address: the stale cached copy is not used
+}
+async function checkPlayerVersion(opts = {}) {
+  const v = await newerPlayer(opts.fetchFn); if (!v) return "current";
+  const playing = !!(typeof A !== "undefined" && A && !A.paused);
+  if (!playing && sessionStorage.getItem("pp.updated") !== v) { try { sessionStorage.setItem("pp.updated", v); } catch (_) {} goToPlayer(v, opts.replaceFn); return "updating"; }
+  if (!document.getElementById("updBar")) {
+    const bar = document.createElement("div"); bar.id = "updBar";
+    bar.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:9999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;background:#3b6ef5;color:#fff;font:14px system-ui";
+    bar.innerHTML = '<span>A newer player is ready.</span><button style="border:0;border-radius:8px;padding:6px 12px;font:inherit;font-weight:600">Update</button>';
+    bar.querySelector("button").onclick = () => goToPlayer(v, opts.replaceFn); document.body.appendChild(bar);
+  }
+  return "offered";
+}
+let lastVersionCheck = Date.now();
+checkPlayerVersion();                                                                      // when the page opens
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastVersionCheck > 5 * 60000) { lastVersionCheck = Date.now(); checkPlayerVersion(); } });   // back to the app after a while
