@@ -373,5 +373,6 @@ document.querySelectorAll(".btnFs").forEach((b) => {
 $("btnConnect").onclick = () => { repo = $("repo").value.trim(); folder = $("folder").value.trim(); token = $("token").value.trim() || token; curRepo = ""; LS.set("pp.wsrepo", ""); LS.set("pp.repo2", repo); LS.set("pp.folder", folder); LS.set("pp.token", token); $("token").value = ""; loadLibrary(); };
 $("btnForget").onclick = async () => { LS.del("pp.token"); token = ""; try { await caches.delete("pp-audio"); } catch (_) {} saved = new Set(); $("msg").textContent = "Token and saved episodes removed from this phone."; };
 $("btnSettings").onclick = () => $("connect").classList.toggle("hidden");
-$("speed").value = LS.get("pp.speed", "1"); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
+// The speed list is every 10 percent, 50% to 200%; a speed saved earlier (for example 1.25) moves to the nearest step.
+$("speed").value = String(Math.min(2, Math.max(0.5, Math.round((+LS.get("pp.speed", "1") || 1) * 10) / 10))); $("repo").value = repo; $("folder").value = folder; showTab(LS.get("pp.tab", "read"));
 loadWorkspaces(); if (DATA || token) loadLibrary(); else $("connect").classList.remove("hidden");
