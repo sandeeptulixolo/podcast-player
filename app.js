@@ -28,18 +28,39 @@ const diag = (t) => { const d = $("diag"); d.classList.remove("hidden"); d.textC
 // 18 Dec 2026: Becoming-LLM-Engineer moved out of the Tech repository into its own repository. A workspace may now say which repository it lives in ("repo");
 // without one it lives in the main repository above. The old Tech path is mapped to the new place, so phones that saved it keep working.
 const BECOMING = { name: "Becoming-LLM-Engineer", repo: "sandeeptulixolo/Becoming-LLM-Engineer", folder: "book/podcast" };
-const CSA = { name: "Cloud-Solution-Architecture-Prep", repo: "sandeeptulixolo/Cloud-Solution-Architecture-Prep", folder: "podcast" };   // 19 Dec 2026: also its own repository now
-const PAKB = { name: "Principal-Architect-Knowledge-Base", repo: "sandeeptulixolo/Principal-Architect-Knowledge-Base", folder: "podcast", empty: true };   // 19 Dec 2026: its own repository too; no episodes published yet
-const BUILT_IN = [BECOMING, CSA, PAKB];   // CSA before PAKB: both use the folder "podcast", and a phone that saved only the folder gets CSA
-const LEGACY = { "Becoming-LLM-Engineer/book/podcast": BECOMING, "Cloud-Solution-Architecture-Prep/podcast": CSA, "Principal-Architect-Knowledge-Base/podcast": PAKB };
-const fixWs = (w) => (!w.repo && LEGACY[w.folder]) ? { ...w, ...LEGACY[w.folder] } : w;
+const CSA = { name: "Cloud-Solution-Architecture-Prep", repo: "sandeeptulixolo/Cloud-Solution-Architecture-Prep", folder: "podcast" };
+const PAKB = { name: "Principal-Architect-Knowledge-Base", repo: "sandeeptulixolo/Principal-Architect-Knowledge-Base", folder: "podcast" };
+const DEVOPS = { name: "DevOps-Architect-Mastery", repo: "sandeeptulixolo/DevOps-Architect-Mastery", folder: "podcast" };
+const DATA_ARCH = { name: "Enterprise-Data-Architect-Mastery", repo: "sandeeptulixolo/Enterprise-Data-Architect-Mastery", folder: "podcast" };
+const CERTS = { name: "Certifications", repo: "sandeeptulixolo/Tech", folder: "Certifications/podcast" };
+const BUILT_IN = [BECOMING, CSA, PAKB, DEVOPS, DATA_ARCH, CERTS];   // CSA before others using "podcast", so a phone that saved only the folder gets CSA
+const LEGACY = {
+  "Becoming-LLM-Engineer/book/podcast": BECOMING,
+  "Cloud-Solution-Architecture-Prep/podcast": CSA,
+  "Principal-Architect-Knowledge-Base/podcast": PAKB,
+  "DevOps-Architect-Mastery/podcast": DEVOPS,
+  "Enterprise-Data-Architect-Mastery/podcast": DATA_ARCH,
+  "Certifications/podcast": CERTS,
+};
+const wsKey = (w) => (w.repo || "") + "|" + w.folder;
+const fixWs = (w) => {
+  if ((!w.repo || w.repo === repo) && LEGACY[w.folder]) return { ...w, ...LEGACY[w.folder] };
+  const b = BUILT_IN.find((x) => x.folder === w.folder && (x.repo || "") === (w.repo || ""));
+  if (b && !b.empty && w.empty) { const c = { ...w }; delete c.empty; return c; }
+  return w;
+};
 const DEFAULT_WS = BUILT_IN;
-const withBuiltIns = (list) => { const out = list.map(fixWs); for (const b of [...BUILT_IN].reverse()) if (!out.some((w) => w.folder === b.folder && w.repo === b.repo)) out.unshift(b); return out; };
+const withBuiltIns = (list) => {
+  const seen = new Set(), out = [];
+  for (const w of list.map(fixWs)) { const k = wsKey(w); if (!seen.has(k)) { seen.add(k); out.push(w); } }
+  for (const b of [...BUILT_IN].reverse()) { const k = wsKey(b); if (!seen.has(k)) { seen.add(k); out.unshift(b); } }
+  return out;
+};
 let workspaces = (() => { try { const v = JSON.parse(LS.get("pp.ws", "null")); return withBuiltIns(Array.isArray(v) && v.length ? v : DEFAULT_WS); } catch (_) { return withBuiltIns(DEFAULT_WS); } })();
 let curRepo = LS.get("pp.wsrepo", "");                                   // the repository of the chosen workspace ("" = the main repository above)
 if (LEGACY[folder]) { curRepo = LEGACY[folder].repo; folder = LEGACY[folder].folder; LS.set("pp.folder", folder); LS.set("pp.wsrepo", curRepo); }
 if (!curRepo) { const w0 = workspaces.find((x) => x.folder === folder && x.repo); if (w0) curRepo = w0.repo; }
-const wsKey = (w) => (w.repo || "") + "|" + w.folder, isCur = (w) => w.folder === folder && (w.repo || "") === curRepo;
+const isCur = (w) => w.folder === folder && (w.repo || "") === curRepo;
 const repoOf = () => curRepo || repo;   // the repository a workspace folder lives in
 function renderWs() {
   const s = $("ws"), list = workspaces.some(isCur) || !folder ? workspaces : [...workspaces, { name: folder, folder }];
