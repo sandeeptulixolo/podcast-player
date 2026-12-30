@@ -1,0 +1,2606 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.084
+Welcome to Chapter 1: Becoming an LLM
+Engineer. Across 28 sections and all 146
+
+00:00:06.084 --> 00:00:11.453
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:11.453 --> 00:00:17.324
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.324 --> 00:00:17.610
+end.
+
+00:00:18.100 --> 00:00:22.762
+Chapter 1 opens with Maya Chen's first
+week building an LLM feature for a global
+
+00:00:22.762 --> 00:00:27.540
+payments platform, answering why a company
+needs LLM engineering even when general
+
+00:00:27.540 --> 00:00:28.880
+chatbots already exist.
+
+00:00:29.667 --> 00:00:34.466
+Follow this diagram to see how 1.0 The
+Story That Frames This Chapter connects
+
+00:00:34.466 --> 00:00:36.127
+into a reliable LLM system.
+
+00:00:46.633 --> 00:00:51.433
+Take a look at this diagram from the book
+on 1.0 The Story That Frames This Chapter.
+
+00:00:51.433 --> 00:00:56.003
+It traces the flow starting at Question —
+does our family travel policy cover a,
+
+00:00:56.003 --> 00:01:00.460
+moving through KEYWORD PATH TF-IDF over
+47,000 documents, and ending at Agents
+
+00:01:00.460 --> 00:01:04.973
+trust it rebuilt in 2 days. Notice how
+each step connects directly to the next.
+
+00:01:15.467 --> 00:01:20.259
+Take a look at this diagram from the book
+on 1.0 The Story That Frames This Chapter.
+
+00:01:20.259 --> 00:01:24.938
+It traces the flow starting at Maya gets
+the natural-language search brief, moving
+
+00:01:24.938 --> 00:01:29.388
+through 1.1 to 1.4 The role — what it is,
+why now, career paths, and ending at
+
+00:01:29.388 --> 00:01:33.839
+Principal Architect's view, interview
+questions. Notice how each step connects
+
+00:01:33.839 --> 00:01:35.037
+directly to the next.
+
+00:01:45.533 --> 00:01:50.076
+Take a look at this diagram from the book
+on 1.0 The Story That Frames This Chapter.
+
+00:01:50.076 --> 00:01:54.457
+It traces the flow starting at Ambiguous
+user questions, moving through Retrieval
+
+00:01:54.457 --> 00:01:58.351
+grounding (RAG, and ending at
+Observability and tracing. Notice how each
+
+00:01:58.351 --> 00:02:00.243
+step connects directly to the next.
+
+00:02:10.733 --> 00:02:15.513
+Take a look at this diagram from the book
+on 1.0 The Story That Frames This Chapter.
+
+00:02:15.513 --> 00:02:20.292
+It traces the flow starting at Query text,
+moving through words — lower-case, split,
+
+00:02:20.292 --> 00:02:24.787
+drop stop words, and ending at Keyword
+picks 2.1, meaning picks 4.2. Notice how
+
+00:02:24.787 --> 00:02:27.063
+each step connects directly to the next.
+
+00:02:37.567 --> 00:02:41.744
+Take a look at this diagram from the book
+on 1.0 The Story That Frames This Chapter.
+
+00:02:41.744 --> 00:02:45.722
+It traces the flow starting at Customer
+support — faster answers, moving through
+
+00:02:45.722 --> 00:02:49.651
+Maya's first LLM feature, and ending at
+Principal Architect — a durable system.
+
+00:02:49.651 --> 00:02:52.187
+Notice how each step connects directly to
+the next.
+
+00:03:03.033 --> 00:03:07.219
+An LLM engineer exists to bridge
+probabilistic models and trustworthy,
+
+00:03:07.219 --> 00:03:08.713
+revenue-bearing products.
+
+00:03:09.867 --> 00:03:14.256
+The quick-reference jargon table
+translates core LLM engineering vocabulary
+
+00:03:14.256 --> 00:03:18.997
+into plain English with memory hooks and
+real examples from Maya's fintech world.
+
+00:03:20.133 --> 00:03:24.415
+Keep this jargon table close as a fast
+translation layer throughout the rest of
+
+00:03:24.415 --> 00:03:24.903
+the book.
+
+00:03:26.067 --> 00:03:29.827
+The chapter diagrams collect six
+whiteboard drawings with reading guides,
+
+00:03:29.827 --> 00:03:33.382
+reminding readers to study durable
+architectural structure instead of
+
+00:03:33.382 --> 00:03:34.567
+changing vendor labels.
+
+00:03:35.700 --> 00:03:40.067
+Read the structure and boundaries in each
+chapter diagram rather than ephemeral
+
+00:03:40.067 --> 00:03:40.730
+model names.
+
+00:03:41.900 --> 00:03:46.624
+In section 1.1, Maya learns she doesn't
+need to invent a transformer—she connects
+
+00:03:46.624 --> 00:03:50.997
+pre-trained models, company data,
+validation logic, and product constraints
+
+00:03:50.997 --> 00:03:52.980
+into features customers can trust.
+
+00:03:53.767 --> 00:03:59.134
+Follow this diagram to see how 1.1 What Is
+an LLM Engineer? connects into a reliable
+
+00:03:59.134 --> 00:03:59.837
+LLM system.
+
+00:04:10.333 --> 00:04:15.134
+Take a look at this diagram from the book
+on 1.1 What Is an LLM Engineer?. It traces
+
+00:04:15.134 --> 00:04:19.706
+the flow starting at LLM engineer, moving
+through Prompt pipelines — consistent,
+
+00:04:19.706 --> 00:04:24.563
+high-quality outputs, and ending at Deploy
+and monitor in production. Notice how each
+
+00:04:24.563 --> 00:04:26.563
+step connects directly to the next.
+
+00:04:37.067 --> 00:04:41.588
+Take a look at this diagram from the book
+on 1.1 What Is an LLM Engineer?. It traces
+
+00:04:41.588 --> 00:04:45.947
+the flow starting at A bad answer reaches
+a customer, moving through Could better
+
+00:04:45.947 --> 00:04:50.522
+context, a check, or a limit have stopped,
+and ending at Failure becomes a test case.
+
+00:04:50.522 --> 00:04:53.267
+Notice how each step connects directly to
+the next.
+
+00:05:03.767 --> 00:05:08.205
+Take a look at this diagram from the book
+on 1.1 What Is an LLM Engineer?. It traces
+
+00:05:08.205 --> 00:05:12.643
+the flow starting at Both read the latest
+research and release notes, moving through
+
+00:05:12.643 --> 00:05:16.870
+ML RESEARCHER reads papers on attention
+mechanisms, and ending at Ships a better
+
+00:05:16.870 --> 00:05:20.991
+system around somebody else's model.
+Notice how each step connects directly to
+
+00:05:20.991 --> 00:05:21.467
+the next.
+
+00:05:31.967 --> 00:05:36.401
+Take a look at this diagram from the book
+on 1.1 What Is an LLM Engineer?. It traces
+
+00:05:36.401 --> 00:05:40.730
+the flow starting at Read eval results and
+cost dashboards, moving through Inspect
+
+00:05:40.730 --> 00:05:45.006
+prompts and traces of bad answers, and
+ending at Report trade-offs to product and
+
+00:05:45.006 --> 00:05:48.227
+security. Notice how each step connects
+directly to the next.
+
+00:05:58.733 --> 00:06:02.723
+Take a look at this diagram from the book
+on for number, duty in
+
+00:06:02.723 --> 00:06:07.211
+enumerate(ROLEFOCUS, start=1). It traces
+the flow starting at @dataclass
+
+00:06:07.211 --> 00:06:12.074
+Responsibility name, reason, ifskipped,
+moving through ROLEFOCUS list of seven
+
+00:06:12.074 --> 00:06:17.123
+records, and ending at Role described as
+failures prevented. Notice how each step
+
+00:06:17.123 --> 00:06:18.993
+connects directly to the next.
+
+00:06:29.833 --> 00:06:35.114
+An LLM engineer turns a general model
+capability into a trustworthy, observable
+
+00:06:35.114 --> 00:06:36.183
+product feature.
+
+00:06:37.367 --> 00:06:41.634
+Section 1.2 contrasts deterministic
+backend code with AI-native systems:
+
+00:06:41.634 --> 00:06:46.198
+because identical inputs can yield
+slightly different answers, you design for
+
+00:06:46.198 --> 00:06:49.577
+measured quality ranges rather than exact
+string matches.
+
+00:06:50.367 --> 00:06:55.085
+Follow this diagram to see how 1.2 The
+Evolution from Traditional Software to AI-
+
+00:06:55.085 --> 00:06:58.347
+Native Applications connects into a
+reliable LLM system.
+
+00:07:08.833 --> 00:07:13.468
+Take a look at this diagram from the book
+on 1.2 The Evolution from Traditional
+
+00:07:13.468 --> 00:07:17.927
+Software to AI-Native Applications. It
+traces the flow starting at Mainframe
+
+00:07:17.927 --> 00:07:22.855
+habit — batch and schedule, moving through
+Client-server habit — split UI from data,
+
+00:07:22.855 --> 00:07:27.490
+and ending at AI-native habit — token
+budgets, evals, graceful. Notice how each
+
+00:07:27.490 --> 00:07:29.543
+step connects directly to the next.
+
+00:07:40.033 --> 00:07:44.409
+Take a look at this diagram from the book
+on 1.2 The Evolution from Traditional
+
+00:07:44.409 --> 00:07:48.619
+Software to AI-Native Applications. It
+traces the flow starting at Testing —
+
+00:07:48.619 --> 00:07:52.829
+assert equals, moving through Rubric
+evals, golden set, judge, and ending at
+
+00:07:52.829 --> 00:07:57.205
+Seconds — first token and total time.
+Notice how each step connects directly to
+
+00:07:57.205 --> 00:07:57.703
+the next.
+
+00:08:08.200 --> 00:08:12.588
+Take a look at this diagram from the book
+on 1.2 The Evolution from Traditional
+
+00:08:12.588 --> 00:08:16.531
+Software to AI-Native Applications. It
+traces the flow starting at Unit
+
+00:08:16.531 --> 00:08:20.753
+assertions still guard parsers and
+permission, moving through Rubrics — what
+
+00:08:20.753 --> 00:08:25.307
+does a good answer contain?, and ending at
+Iterate on prompt, retrieval, or model.
+
+00:08:25.307 --> 00:08:28.140
+Notice how each step connects directly to
+the next.
+
+00:08:38.633 --> 00:08:42.657
+Take a look at this diagram from the book
+on 1.2 The Evolution from Traditional
+
+00:08:42.657 --> 00:08:46.680
+Software to AI-Native Applications. It
+traces the flow starting at pretendmodel
+
+00:08:46.680 --> 00:08:50.806
+returns one of three correct phrasings,
+moving through Six answers, and ending at
+
+00:08:50.806 --> 00:08:54.524
+Lesson — test the meaning, not the
+wording. Notice how each step connects
+
+00:08:54.524 --> 00:08:55.593
+directly to the next.
+
+00:09:06.100 --> 00:09:10.888
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:09:10.888 --> 00:09:15.553
+starting at Does a rule fully define the
+right answer?, moving through Write
+
+00:09:15.553 --> 00:09:20.341
+deterministic code — cheaper, faster,
+auditable, and ending at Maya's hybrid —
+
+00:09:20.341 --> 00:09:25.313
+model interprets, database decides. Notice
+how each step connects directly to the
+
+00:09:25.313 --> 00:09:25.620
+next.
+
+00:09:36.133 --> 00:09:40.789
+Take a look at this diagram from the book
+on 1.2 The Evolution from Traditional
+
+00:09:40.789 --> 00:09:45.563
+Software to AI-Native Applications. It
+traces the flow starting at Search mindset
+
+00:09:45.563 --> 00:09:50.278
+— match the words, moving through Language
+understanding — match the intent, and
+
+00:09:50.278 --> 00:09:54.933
+ending at Reliable product. Notice how
+each step connects directly to the next.
+
+00:10:05.767 --> 00:10:10.419
+Replace exact-match assumptions with
+bounded quality ranges, validators, and
+
+00:10:10.419 --> 00:10:11.337
+fallback paths.
+
+00:10:12.500 --> 00:10:17.412
+Section 1.3 explains why LLM engineering
+became essential between 2024 and 2026:
+
+00:10:17.412 --> 00:10:21.894
+companies stopped running demos and
+started needing engineers who connect
+
+00:10:21.894 --> 00:10:23.920
+models to real businesses safely.
+
+00:10:24.733 --> 00:10:30.906
+Follow this diagram to see how 1.3 Why
+This Role Matters in 2024-2026 connects
+
+00:10:30.906 --> 00:10:33.043
+into a reliable LLM system.
+
+00:10:43.533 --> 00:10:48.889
+Take a look at this diagram from the book
+on 1.3 Why This Role Matters in 2024-2026.
+
+00:10:48.889 --> 00:10:53.670
+It traces the flow starting at Model
+capability, moving through Engineering
+
+00:10:53.670 --> 00:10:58.898
+discipline — retrieval, validation, evals,
+and ending at Business adoption. Notice
+
+00:10:58.898 --> 00:11:01.703
+how each step connects directly to the
+next.
+
+00:11:12.200 --> 00:11:18.526
+Take a look at this diagram from the book
+on 1.3 Why This Role Matters in 2024-2026.
+
+00:11:18.526 --> 00:11:24.550
+It traces the flow starting at 2 Feb 2025
+AI-literacy duty, moving through 2 Aug
+
+00:11:24.550 --> 00:11:30.274
+2025 general-purpose model duties, and
+ending at 2 Aug 2028 Annex I product-
+
+00:11:30.274 --> 00:11:35.470
+embedded systems. Notice how each step
+connects directly to the next.
+
+00:11:45.967 --> 00:11:50.973
+Take a look at this diagram from the book
+on 1.3 Why This Role Matters in 2024-2026.
+
+00:11:50.973 --> 00:11:55.502
+It traces the flow starting at Customer
+pain — cannot ask in plain language,
+
+00:11:55.502 --> 00:12:00.329
+moving through Feature idea — natural-
+language transaction search, and ending at
+
+00:12:00.329 --> 00:12:04.739
+Long-term capability — a team that can
+ship the next. Notice how each step
+
+00:12:04.739 --> 00:12:06.527
+connects directly to the next.
+
+00:12:17.033 --> 00:12:22.425
+Take a look at this diagram from the book
+on 1.3 Why This Role Matters in 2024-2026.
+
+00:12:22.425 --> 00:12:27.625
+It traces the flow starting at drivers —
+pressure 0 to 10, moving through weights
+
+00:12:27.625 --> 00:12:32.375
+add to 1.0?, and ending at Migrate-now
+list. Notice how each step connects
+
+00:12:32.375 --> 00:12:33.723
+directly to the next.
+
+00:12:44.233 --> 00:12:48.540
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:12:48.540 --> 00:12:52.516
+starting at Is an AI feature used by
+customers or staff?, moving through
+
+00:12:52.516 --> 00:12:56.547
+Prototype with one strong backend
+engineer, and ending at Keep the owner;
+
+00:12:56.547 --> 00:13:00.743
+grow the team with load. Notice how each
+step connects directly to the next.
+
+00:13:11.567 --> 00:13:16.258
+The market shifted from asking whether AI
+works to asking who can operate it safely
+
+00:13:16.258 --> 00:13:16.767
+at scale.
+
+00:13:17.933 --> 00:13:22.330
+Why can't LLM features rely on exact
+string-match tests like traditional
+
+00:13:22.330 --> 00:13:23.123
+backend code?
+
+00:13:30.533 --> 00:13:35.182
+Because models are probabilistic, you
+design evaluations around acceptable
+
+00:13:35.182 --> 00:13:39.391
+quality ranges and deterministic
+validators instead of exact string
+
+00:13:39.391 --> 00:13:39.893
+matches.
+
+00:13:41.100 --> 00:13:45.878
+Section 1.4 separates ML, AI, and LLM
+engineering by center of gravity along the
+
+00:13:45.878 --> 00:13:50.477
+path from raw data to user outcome so you
+can target the right skills without
+
+00:13:50.477 --> 00:13:52.090
+chasing everything at once.
+
+00:13:52.900 --> 00:13:59.144
+Follow this diagram to see how 1.4 Career
+Paths: ML Engineer vs AI Engineer vs LLM
+
+00:13:59.144 --> 00:14:02.570
+Engineer connects into a reliable LLM
+system.
+
+00:14:13.067 --> 00:14:18.055
+Take a look at this diagram from the book
+on 1.4 Career Paths: ML Engineer vs AI
+
+00:14:18.055 --> 00:14:22.669
+Engineer vs LLM Engineer. It traces the
+flow starting at Same foundation —
+
+00:14:22.669 --> 00:14:27.346
+software engineering, moving through ML
+ENGINEER How do we train or adapt a
+
+00:14:27.346 --> 00:14:32.334
+model?, and ending at Hallucination, cost
+drift, provider churn. Notice how each
+
+00:14:32.334 --> 00:14:34.517
+step connects directly to the next.
+
+00:14:45.000 --> 00:14:50.647
+Take a look at this diagram from the book
+on 1.4 Career Paths: ML Engineer vs AI
+
+00:14:50.647 --> 00:14:56.435
+Engineer vs LLM Engineer. It traces the
+flow starting at L1 Engineer Python, REST,
+
+00:14:56.435 --> 00:15:01.940
+LLM API calls, Git and CI/CD, moving
+through L2 Senior Engineer RAG pipelines,
+
+00:15:01.940 --> 00:15:07.375
+framework, vector, and ending at L5
+Principal org strategy, AI governance, EU
+
+00:15:07.375 --> 00:15:11.540
+AI Act. Notice how each step connects
+directly to the next.
+
+00:15:22.033 --> 00:15:26.803
+Take a look at this diagram from the book
+on 1.4 Career Paths: ML Engineer vs AI
+
+00:15:26.803 --> 00:15:31.215
+Engineer vs LLM Engineer. It traces the
+flow starting at 5. Business value
+
+00:15:31.215 --> 00:15:35.567
+features, cost tracking, ROI, moving
+through 4. Orchestration frameworks,
+
+00:15:35.567 --> 00:15:40.516
+prompt templates, agent, and ending at 1.
+Infrastructure foundation models and GPUs
+
+00:15:40.516 --> 00:15:44.093
+— build. Notice how each step connects
+directly to the next.
+
+00:15:54.600 --> 00:15:59.337
+Take a look at this diagram from the book
+on 1.4 Career Paths: ML Engineer vs AI
+
+00:15:59.337 --> 00:16:03.955
+Engineer vs LLM Engineer. It traces the
+flow starting at Task sentence, moving
+
+00:16:03.955 --> 00:16:08.988
+through Lower-case and split into a set of
+words, and ending at Return 'Unclear - ask
+
+00:16:08.988 --> 00:16:12.540
+a human. Notice how each step connects
+directly to the next.
+
+00:16:23.033 --> 00:16:27.565
+Take a look at this diagram from the book
+on 1.4 Career Paths: ML Engineer vs AI
+
+00:16:27.565 --> 00:16:32.040
+Engineer vs LLM Engineer. It traces the
+flow starting at Do we need to train or
+
+00:16:32.040 --> 00:16:36.685
+adapt model weights?, moving through ML
+path — data, training, serving, and ending
+
+00:16:36.685 --> 00:16:41.104
+at AI path — pipelines, integration,
+evaluation. Notice how each step connects
+
+00:16:41.104 --> 00:16:42.293
+directly to the next.
+
+00:16:53.133 --> 00:16:57.430
+The three roles overlap along one
+spectrum—focus on your center of gravity
+
+00:16:57.430 --> 00:16:58.823
+rather than rigid walls.
+
+00:17:00.000 --> 00:17:04.159
+Section 1.5 organizes the sprawling AI
+ecosystem into clear layers—models,
+
+00:17:04.159 --> 00:17:08.206
+orchestration, vector stores,
+observability, deployment, and application
+
+00:17:08.206 --> 00:17:10.510
+code—so new tools slot neatly into place.
+
+00:17:11.300 --> 00:17:16.040
+Follow this diagram to see how 1.5 The AI
+Engineering Landscape connects into a
+
+00:17:16.040 --> 00:17:17.240
+reliable LLM system.
+
+00:17:27.733 --> 00:17:33.409
+Take a look at this diagram from the book
+on 1.5 The AI Engineering Landscape. It
+
+00:17:33.409 --> 00:17:39.084
+traces the flow starting at 1. Models who
+thinks?, moving through 2. Gateways who
+
+00:17:39.084 --> 00:17:44.690
+may call, how much, and what if it, and
+ending at 7. Protocols how do tools plug
+
+00:17:44.690 --> 00:17:48.613
+in?. Notice how each step connects
+directly to the next.
+
+00:17:59.100 --> 00:18:03.946
+Take a look at this diagram from the book
+on 1.5 The AI Engineering Landscape. It
+
+00:18:03.946 --> 00:18:08.493
+traces the flow starting at A real
+feature, moving through Providers — model
+
+00:18:08.493 --> 00:18:12.921
+APIs and open weights, and ending at
+Deployment — Bedrock, Foundry, Google
+
+00:18:12.921 --> 00:18:16.810
+Cloud, Modal. Notice how each step
+connects directly to the next.
+
+00:18:27.300 --> 00:18:32.321
+Take a look at this diagram from the book
+on 1.5 The AI Engineering Landscape. It
+
+00:18:32.321 --> 00:18:37.403
+traces the flow starting at LOW exit cost
+observability exported as OpenTelemetry,
+
+00:18:37.403 --> 00:18:42.300
+moving through MEDIUM exit cost vector
+store ; provider (re-tune, and ending at
+
+00:18:42.300 --> 00:18:47.568
+Rule — put an adapter in front of anything
+on the HIGH. Notice how each step connects
+
+00:18:47.568 --> 00:18:48.870
+directly to the next.
+
+00:18:59.367 --> 00:19:04.431
+Take a look at this diagram from the book
+on 1.5 The AI Engineering Landscape. It
+
+00:19:04.431 --> 00:19:09.308
+traces the flow starting at landscape —
+layer to list of tools, moving through
+
+00:19:09.308 --> 00:19:14.498
+Sort layers by exit rank (high first, and
+ending at A table that shows where to put
+
+00:19:14.498 --> 00:19:18.687
+adapters first. Notice how each step
+connects directly to the next.
+
+00:19:29.200 --> 00:19:34.382
+Take a look at this diagram from the book
+on 1.5 The AI Engineering Landscape. It
+
+00:19:34.382 --> 00:19:39.501
+traces the flow starting at Provider pick
+— capability, price, residency, moving
+
+00:19:39.501 --> 00:19:44.747
+through Framework pick — how much of the
+loop you write, and ending at User trust.
+
+00:19:44.747 --> 00:19:48.010
+Notice how each step connects directly to
+the next.
+
+00:19:58.833 --> 00:20:03.292
+Think of the AI stack like a commercial
+kitchen: suppliers, head chef workflow,
+
+00:20:03.292 --> 00:20:04.703
+pantry, and service line.
+
+00:20:05.867 --> 00:20:10.856
+Section 1.6 ranks Maya's week-one skill
+pyramid: classic software engineering
+
+00:20:10.856 --> 00:20:16.105
+forms the base, topped by prompt design,
+retrieval, evaluation, cost control, and
+
+00:20:16.105 --> 00:20:17.207
+systems thinking.
+
+00:20:18.000 --> 00:20:23.302
+Follow this diagram to see how 1.6 Key
+Skills Needed connects into a reliable LLM
+
+00:20:23.302 --> 00:20:23.760
+system.
+
+00:20:34.267 --> 00:20:39.336
+Take a look at this diagram from the book
+on 1.6 Key Skills Needed. It traces the
+
+00:20:39.336 --> 00:20:44.218
+flow starting at BUILD code, prompts,
+retrieval, moving through MEASURE evals,
+
+00:20:44.218 --> 00:20:48.975
+quality, cost per answer, and ending at
+REFINE change one thing, re-measure.
+
+00:20:48.975 --> 00:20:52.167
+Notice how each step connects directly to
+the next.
+
+00:21:02.667 --> 00:21:07.257
+Take a look at this diagram from the book
+on 1.6 Key Skills Needed. It traces the
+
+00:21:07.257 --> 00:21:11.620
+flow starting at Weak retrieval, moving
+through Poor or invented answers, and
+
+00:21:11.620 --> 00:21:15.757
+ending at Customer trust lost, feature
+switched off. Notice how each step
+
+00:21:15.757 --> 00:21:17.457
+connects directly to the next.
+
+00:21:27.967 --> 00:21:33.107
+Take a look at this diagram from the book
+on 1.6 Key Skills Needed. It traces the
+
+00:21:33.107 --> 00:21:37.867
+flow starting at skills list — impact,
+urgency, now, target, moving through
+
+00:21:37.867 --> 00:21:43.134
+importance = impact + urgency, and ending
+at Ranking 2 — what to learn next. Notice
+
+00:21:43.134 --> 00:21:45.927
+how each step connects directly to the
+next.
+
+00:21:56.433 --> 00:22:01.538
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:22:01.538 --> 00:22:06.447
+starting at Is it causing a visible
+failure today?, moving through Learn it
+
+00:22:06.447 --> 00:22:11.944
+now, and ending at Keep it on the backlog.
+Notice how each step connects directly to
+
+00:22:11.944 --> 00:22:12.533
+the next.
+
+00:22:23.367 --> 00:22:28.101
+Software engineering remains the
+foundation; layer prompting, retrieval,
+
+00:22:28.101 --> 00:22:30.337
+evals, and cost discipline on top.
+
+00:22:31.500 --> 00:22:36.958
+Section 1.7 shifts Maya from single-prompt
+thinking to full request architecture:
+
+00:22:36.958 --> 00:22:42.146
+authentication, context gathering, model
+calls, validation, logging, and safe
+
+00:22:42.146 --> 00:22:42.820
+responses.
+
+00:22:43.633 --> 00:22:47.907
+Follow this diagram to see how 1.7
+Architecture Thinking for AI Systems
+
+00:22:47.907 --> 00:22:50.073
+connects into a reliable LLM system.
+
+00:23:00.567 --> 00:23:04.755
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:23:04.755 --> 00:23:09.052
+Systems. It traces the flow starting at
+Determinism, moving through Schema plus
+
+00:23:09.052 --> 00:23:13.675
+validation layer, and ending at Full trace
+with prompt and cost. Notice how each step
+
+00:23:13.675 --> 00:23:15.307
+connects directly to the next.
+
+00:23:25.800 --> 00:23:29.701
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:23:29.701 --> 00:23:33.702
+Systems. It traces the flow starting at
+Bad prompt, moving through User-visible
+
+00:23:33.702 --> 00:23:37.400
+failure, and ending at Injection via
+retrieved text. Notice how each step
+
+00:23:37.400 --> 00:23:38.920
+connects directly to the next.
+
+00:23:49.433 --> 00:23:53.733
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:23:53.733 --> 00:23:58.312
+Systems. It traces the flow starting at
+Single call plus retrieval, moving through
+
+00:23:58.312 --> 00:24:03.059
+1. Prompt chain fixed steps, and ending at
+Agent model owns the loop. Notice how each
+
+00:24:03.059 --> 00:24:05.013
+step connects directly to the next.
+
+00:24:15.500 --> 00:24:19.314
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:24:19.314 --> 00:24:23.226
+Systems. It traces the flow starting at
+Generate draft, moving through Evaluate
+
+00:24:23.226 --> 00:24:27.387
+against rubric, and ending at Return best
+draft and flag for review. Notice how each
+
+00:24:27.387 --> 00:24:29.120
+step connects directly to the next.
+
+00:24:39.633 --> 00:24:43.854
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:24:43.854 --> 00:24:48.020
+Systems. It traces the flow starting at
+System prompt stable, cached, moving
+
+00:24:48.020 --> 00:24:52.515
+through Tool definitions stable, cached,
+and ending at Model call. Notice how each
+
+00:24:52.515 --> 00:24:54.433
+step connects directly to the next.
+
+00:25:04.933 --> 00:25:08.729
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:25:08.729 --> 00:25:12.574
+Systems. It traces the flow starting at
+question, moving through chain step 1,
+
+00:25:12.574 --> 00:25:16.567
+gate, step 2, and ending at result. Notice
+how each step connects directly to the
+
+00:25:16.567 --> 00:25:16.813
+next.
+
+00:25:27.300 --> 00:25:32.791
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:25:32.791 --> 00:25:38.212
+Systems. It traces the flow starting at
+Inputs — tokens, step timings, rate,
+
+00:25:38.212 --> 00:25:43.846
+moving through Tokens under budget?, and
+ending at Cut context, parallelise, or
+
+00:25:43.846 --> 00:25:48.410
+change tier. Notice how each step connects
+directly to the next.
+
+00:25:58.900 --> 00:26:03.648
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:26:03.648 --> 00:26:08.457
+starting at Primary model call, moving
+through Succeeded and valid?, and ending
+
+00:26:08.457 --> 00:26:13.022
+at Degraded answer — cached or human
+handoff. Notice how each step connects
+
+00:26:13.022 --> 00:26:14.300
+directly to the next.
+
+00:26:24.800 --> 00:26:29.411
+Take a look at this diagram from the book
+on 1.7 Architecture Thinking for AI
+
+00:26:29.411 --> 00:26:34.142
+Systems. It traces the flow starting at
+One feature one service, moving through
+
+00:26:34.142 --> 00:26:38.932
+Shared gateway, and ending at Platform
+capability. Notice how each step connects
+
+00:26:38.932 --> 00:26:40.190
+directly to the next.
+
+00:26:51.033 --> 00:26:56.256
+Stop optimizing one isolated prompt and
+architect the entire request journey end
+
+00:26:56.256 --> 00:26:56.713
+to end.
+
+00:26:57.867 --> 00:27:02.591
+Section 1.8 shows why model choice doubles
+as cloud choice, and advises keeping a
+
+00:27:02.591 --> 00:27:07.315
+second provider option open in proportion
+to measured resilience, compliance, and
+
+00:27:07.315 --> 00:27:07.957
+cost needs.
+
+00:27:08.767 --> 00:27:13.483
+Follow this diagram to see how 1.8 The
+Multi-Cloud AI Landscape connects into a
+
+00:27:13.483 --> 00:27:14.677
+reliable LLM system.
+
+00:27:25.167 --> 00:27:29.806
+Take a look at this diagram from the book
+on 1.8 The Multi-Cloud AI Landscape. It
+
+00:27:29.806 --> 00:27:34.559
+traces the flow starting at User request,
+moving through Policy check consent, data
+
+00:27:34.559 --> 00:27:39.141
+class, and ending at Audited response.
+Notice how each step connects directly to
+
+00:27:39.141 --> 00:27:39.657
+the next.
+
+00:27:50.167 --> 00:27:54.515
+Take a look at this diagram from the book
+on 1.8 The Multi-Cloud AI Landscape. It
+
+00:27:54.515 --> 00:27:58.433
+traces the flow starting at How much do
+you abstract?, moving through One
+
+00:27:58.433 --> 00:28:02.566
+interface, provider as data, one trace
+schema, and ending at Months to build.
+
+00:28:02.566 --> 00:28:06.807
+Lowest common denominator.. Notice how
+each step connects directly to the next.
+
+00:28:17.300 --> 00:28:22.180
+Take a look at this diagram from the book
+on 1.8 The Multi-Cloud AI Landscape. It
+
+00:28:22.180 --> 00:28:26.818
+traces the flow starting at request —
+region, needsbaa, moving through Filter
+
+00:28:26.818 --> 00:28:31.698
+registry region, agreement, health, and
+ending at primary plus ordered fallbacks.
+
+00:28:31.698 --> 00:28:34.770
+Notice how each step connects directly to
+the next.
+
+00:28:45.267 --> 00:28:49.517
+Take a look at this diagram from the book
+on 1.8 The Multi-Cloud AI Landscape. It
+
+00:28:49.517 --> 00:28:53.400
+traces the flow starting at Primary
+provider, moving through Outage, price
+
+00:28:53.400 --> 00:28:57.703
+rise, or residency change?, and ending at
+Service continuity. Notice how each step
+
+00:28:57.703 --> 00:28:59.277
+connects directly to the next.
+
+00:29:10.100 --> 00:29:14.580
+Balance multi-provider portability against
+the operational cost of maintaining extra
+
+00:29:14.580 --> 00:29:14.900
+paths.
+
+00:29:16.067 --> 00:29:19.517
+Where does reliability actually live in a
+production LLM feature?
+
+00:29:26.933 --> 00:29:31.875
+Reliability comes from the full request
+pipeline—auth, retrieval, validation, and
+
+00:29:31.875 --> 00:29:34.803
+logging—rather than any single line in a
+prompt.
+
+00:29:36.000 --> 00:29:41.365
+Section 1.9 highlights why LLM systems
+aren't just another web API: alongside
+
+00:29:41.365 --> 00:29:46.381
+classic backend bugs, you must defend
+against plausible nonsense, prompt
+
+00:29:46.381 --> 00:29:48.680
+injection, and unstable behavior.
+
+00:29:49.467 --> 00:29:54.358
+Follow this diagram to see how 1.9 What
+Makes LLM Engineering Different from
+
+00:29:54.358 --> 00:29:58.027
+Traditional Software connects into a
+reliable LLM system.
+
+00:30:08.533 --> 00:30:12.803
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:30:12.803 --> 00:30:17.300
+Different from Traditional Software. It
+traces the flow starting at Prompt plus
+
+00:30:17.300 --> 00:30:21.740
+schema, moving through Model output shape
+enforced, and ending at User answer.
+
+00:30:21.740 --> 00:30:24.643
+Notice how each step connects directly to
+the next.
+
+00:30:35.133 --> 00:30:40.147
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:30:40.147 --> 00:30:45.562
+Different from Traditional Software. It
+traces the flow starting at 5.0 s end-to-
+
+00:30:45.562 --> 00:30:50.909
+end SLA, moving through Auth 0.2 s, and
+ending at Slack left — 0.4 s. Notice how
+
+00:30:50.909 --> 00:30:53.583
+each step connects directly to the next.
+
+00:31:04.067 --> 00:31:08.102
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:31:08.102 --> 00:31:12.460
+Different from Traditional Software. It
+traces the flow starting at One request's
+
+00:31:12.460 --> 00:31:16.710
+cost, moving through Input tokens prompt
+plus context, and ending at Full input
+
+00:31:16.710 --> 00:31:19.777
+rate. Notice how each step connects
+directly to the next.
+
+00:31:30.267 --> 00:31:34.356
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:31:34.356 --> 00:31:38.555
+Different from Traditional Software. It
+traces the flow starting at No evals,
+
+00:31:38.555 --> 00:31:43.026
+moving through Fragile feature, and ending
+at Treating the model as deterministic.
+
+00:31:43.026 --> 00:31:45.807
+Notice how each step connects directly to
+the next.
+
+00:31:56.300 --> 00:32:00.176
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:32:00.176 --> 00:32:04.207
+Different from Traditional Software. It
+traces the flow starting at attempt n,
+
+00:32:04.207 --> 00:32:08.600
+moving through Get model reply, and ending
+at ESCALATE to human. Notice how each step
+
+00:32:08.600 --> 00:32:10.150
+connects directly to the next.
+
+00:32:20.633 --> 00:32:24.556
+Take a look at this diagram from the book
+on 1.9 What Makes LLM Engineering
+
+00:32:24.556 --> 00:32:28.793
+Different from Traditional Software. It
+traces the flow starting at new question,
+
+00:32:28.793 --> 00:32:32.872
+moving through Embed the question, and
+ending at Call the model, store the new
+
+00:32:32.872 --> 00:32:35.853
+pair. Notice how each step connects
+directly to the next.
+
+00:32:46.367 --> 00:32:51.221
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:32:51.221 --> 00:32:56.263
+starting at Probabilistic output, moving
+through Evals replace exact asserts, and
+
+00:32:56.263 --> 00:33:01.367
+ending at Meter, route, cache. Notice how
+each step connects directly to the next.
+
+00:33:12.200 --> 00:33:17.447
+Treat LLM engineering as a paradigm shift
+with new failure modes that require new
+
+00:33:17.447 --> 00:33:18.030
+defenses.
+
+00:33:19.200 --> 00:33:24.188
+Section 1.10 walks through a realistic
+workday for an LLM engineer—mixing Python
+
+00:33:24.188 --> 00:33:28.988
+engineering with prompt comparisons, eval-
+delta analysis, trace reviews, and
+
+00:33:28.988 --> 00:33:30.360
+stakeholder alignment.
+
+00:33:31.167 --> 00:33:36.656
+Follow this diagram to see how 1.10 The
+LLM Engineer's Daily Workflow connects
+
+00:33:36.656 --> 00:33:38.557
+into a reliable LLM system.
+
+00:33:49.067 --> 00:33:53.591
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:33:53.591 --> 00:33:58.231
+traces the flow starting at Prompt tweak,
+moving through Run eval, and ending at
+
+00:33:58.231 --> 00:34:02.407
+Architecture update. Notice how each step
+connects directly to the next.
+
+00:34:12.900 --> 00:34:17.823
+Take a look at this diagram from the book
+on 1.10 The LLM Engineer's Daily Workflow.
+
+00:34:17.823 --> 00:34:22.454
+It traces the flow starting at Alert or
+signal after lunch, moving through What
+
+00:34:22.454 --> 00:34:27.142
+moved?, and ending at Feasibility doc.
+Notice how each step connects directly to
+
+00:34:27.142 --> 00:34:27.670
+the next.
+
+00:34:38.167 --> 00:34:43.308
+Take a look at this diagram from the book
+on 1.10 The LLM Engineer's Daily Workflow.
+
+00:34:43.308 --> 00:34:48.083
+It traces the flow starting at User
+traffic, moving through Metrics — quality,
+
+00:34:48.083 --> 00:34:52.551
+cost, latency, and ending at Safer
+release. Notice how each step connects
+
+00:34:52.551 --> 00:34:53.837
+directly to the next.
+
+00:35:04.333 --> 00:35:10.015
+Take a look at this diagram from the book
+on 1.10 The LLM Engineer's Daily Workflow.
+
+00:35:10.015 --> 00:35:15.628
+It traces the flow starting at dayplan —
+start, end, activity, kind, moving through
+
+00:35:15.628 --> 00:35:21.174
+For each block — minutes = end - start,
+and ending at Report. Notice how each step
+
+00:35:21.174 --> 00:35:23.203
+connects directly to the next.
+
+00:35:33.700 --> 00:35:38.083
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:35:38.083 --> 00:35:42.635
+starting at Monday plan, review weekend
+evals, moving through Wednesday model and
+
+00:35:42.635 --> 00:35:47.300
+prompt review, and ending at Next week's
+experiments. Notice how each step connects
+
+00:35:47.300 --> 00:35:48.480
+directly to the next.
+
+00:35:59.300 --> 00:36:04.415
+Expect a rhythm anchored in experiment,
+trace inspection, evaluation delta, and
+
+00:36:04.415 --> 00:36:05.710
+clear communication.
+
+00:36:06.867 --> 00:36:11.067
+Section 1.11 guides you through setting up
+a production-aligned local development
+
+00:36:11.067 --> 00:36:15.268
+environment with repeatable dependencies,
+local secret loading, and clean project
+
+00:36:15.268 --> 00:36:15.787
+structure.
+
+00:36:16.600 --> 00:36:20.920
+Follow this diagram to see how 1.11
+Setting Up Your Learning Environment
+
+00:36:20.920 --> 00:36:23.080
+connects into a reliable LLM system.
+
+00:36:33.567 --> 00:36:38.606
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:36:38.606 --> 00:36:43.985
+Environment. It traces the flow starting
+at Step 1 Python 3.12+, moving through
+
+00:36:43.985 --> 00:36:49.297
+Step 2 uv, and ending at Step 6 editor
+settings. Notice how each step connects
+
+00:36:49.297 --> 00:36:50.727
+directly to the next.
+
+00:37:01.233 --> 00:37:05.940
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:37:05.940 --> 00:37:11.028
+Environment. It traces the flow starting
+at run script, moving through Python at
+
+00:37:11.028 --> 00:37:16.370
+least 3.12?, and ending at FAIL — install
+uv. Notice how each step connects directly
+
+00:37:16.370 --> 00:37:17.133
+to the next.
+
+00:37:27.633 --> 00:37:32.146
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:37:32.146 --> 00:37:37.147
+Environment. It traces the flow starting
+at uv add package, moving through Resolve
+
+00:37:37.147 --> 00:37:41.904
+compatible versions, and ending at Same
+environment on any machine. Notice how
+
+00:37:41.904 --> 00:37:44.343
+each step connects directly to the next.
+
+00:37:54.833 --> 00:37:59.511
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:37:59.511 --> 00:38:04.758
+Environment. It traces the flow starting
+at run bootstrapproject.py, moving through
+
+00:38:04.758 --> 00:38:09.816
+src/llmbook/ five packages, and ending at
+Created. Notice how each step connects
+
+00:38:09.816 --> 00:38:11.143
+directly to the next.
+
+00:38:21.633 --> 00:38:26.397
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:38:26.397 --> 00:38:31.417
+Environment. It traces the flow starting
+at run verifysetup.py, moving through
+
+00:38:31.417 --> 00:38:36.889
+Stage 1 env vars, both keys, and ending at
+Exit 1 — list of fixes printed. Notice how
+
+00:38:36.889 --> 00:38:39.463
+each step connects directly to the next.
+
+00:38:49.967 --> 00:38:54.423
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:38:54.423 --> 00:38:59.240
+Environment. It traces the flow starting
+at llm-engineering-book, moving through
+
+00:38:59.240 --> 00:39:04.177
+clients provider abstraction, and ending
+at tests unit, integration, evals. Notice
+
+00:39:04.177 --> 00:39:06.827
+how each step connects directly to the
+next.
+
+00:39:17.333 --> 00:39:21.418
+Take a look at this diagram from the book
+on 1.11 Setting Up Your Learning
+
+00:39:21.418 --> 00:39:25.945
+Environment. It traces the flow starting
+at Promised separate checks were missing,
+
+00:39:25.945 --> 00:39:30.306
+moving through Every check runs; one
+verdict at the end, and ending at ASCII OK
+
+00:39:30.306 --> 00:39:33.673
+and FAIL. Notice how each step connects
+directly to the next.
+
+00:39:44.500 --> 00:39:48.586
+Eliminate environment friction in week one
+so your attention stays on engineering
+
+00:39:48.586 --> 00:39:49.040
+concepts.
+
+00:39:50.200 --> 00:39:55.103
+Section 1.12 gives Maya a map of the whole
+book across four parts—starting with
+
+00:39:55.103 --> 00:39:59.634
+Python and prompting, advancing through
+retrieval, agents, and evals, and
+
+00:39:59.634 --> 00:40:01.930
+culminating in production operations.
+
+00:40:02.733 --> 00:40:08.111
+Follow this diagram to see how 1.12 What
+You Will Learn in This Book connects into
+
+00:40:08.111 --> 00:40:09.553
+a reliable LLM system.
+
+00:40:20.067 --> 00:40:24.850
+Take a look at this diagram from the book
+on 1.12 What You Will Learn in This Book.
+
+00:40:24.850 --> 00:40:29.345
+It traces the flow starting at Why did
+search return the wrong policy?, moving
+
+00:40:29.345 --> 00:40:33.956
+through Part 3 — retrieval and grounding,
+and ending at Part 4 — reliability and
+
+00:40:33.956 --> 00:40:37.587
+deployment. Notice how each step connects
+directly to the next.
+
+00:40:48.100 --> 00:40:53.168
+Take a look at this diagram from the book
+on 1.12 What You Will Learn in This Book.
+
+00:40:53.168 --> 00:40:58.115
+It traces the flow starting at roadmap
+list — part, solves, grows, moving through
+
+00:40:58.115 --> 00:41:02.878
+enumerate from 1, and ending at Syllabus
+in the terminal. Notice how each step
+
+00:41:02.878 --> 00:41:04.710
+connects directly to the next.
+
+00:41:15.200 --> 00:41:19.181
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:41:19.181 --> 00:41:23.214
+starting at Foundation, moving through
+Single call, and ending at Scale. Notice
+
+00:41:23.214 --> 00:41:25.460
+how each step connects directly to the
+next.
+
+00:41:36.300 --> 00:41:40.713
+Follow the book's four-part arc to move
+cleanly from local scripts to enterprise
+
+00:41:40.713 --> 00:41:41.320
+AI systems.
+
+00:41:42.500 --> 00:41:47.964
+Section 1.13 separates real prerequisites
+from imagined ones: you need basic Python
+
+00:41:47.964 --> 00:41:51.980
+and command-line comfort, not a PhD or a
+private GPU cluster.
+
+00:41:52.767 --> 00:41:58.126
+Follow this diagram to see how 1.13
+Prerequisites connects into a reliable LLM
+
+00:41:58.126 --> 00:41:58.607
+system.
+
+00:42:09.100 --> 00:42:13.472
+Take a look at this diagram from the book
+on 1.13 Prerequisites. It traces the flow
+
+00:42:13.472 --> 00:42:17.370
+starting at Can read Python, moving
+through Can run scripts, and ending at
+
+00:42:17.370 --> 00:42:20.530
+Proceed. Notice how each step connects
+directly to the next.
+
+00:42:31.033 --> 00:42:36.096
+Take a look at this diagram from the book
+on 1.13 Prerequisites. It traces the flow
+
+00:42:36.096 --> 00:42:40.975
+starting at readinesscheck.py, moving
+through Python version test, and ending at
+
+00:42:40.975 --> 00:42:45.854
+Re-plan — smaller tier, fewer repeats.
+Notice how each step connects directly to
+
+00:42:45.854 --> 00:42:46.403
+the next.
+
+00:42:56.900 --> 00:43:00.582
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:43:00.582 --> 00:43:04.075
+starting at Less fear, moving through
+Faster setup, and ending at Steadier
+
+00:43:04.075 --> 00:43:06.860
+growth. Notice how each step connects
+directly to the next.
+
+00:43:17.700 --> 00:43:22.563
+If you can write everyday Python and use a
+terminal, you are ready to become an LLM
+
+00:43:22.563 --> 00:43:23.090
+engineer.
+
+00:43:24.267 --> 00:43:27.926
+Section 1.14 recommends reading the
+chapters in order first, typing out
+
+00:43:27.926 --> 00:43:31.998
+complete examples to build muscle memory,
+and then using individual chapters as
+
+00:43:31.998 --> 00:43:33.287
+ongoing field references.
+
+00:43:34.100 --> 00:43:40.577
+Follow this diagram to see how 1.14 How to
+Use This Book connects into a reliable LLM
+
+00:43:40.577 --> 00:43:41.110
+system.
+
+00:43:51.600 --> 00:43:56.477
+Take a look at this diagram from the book
+on 1.14 How to Use This Book. It traces
+
+00:43:56.477 --> 00:44:00.993
+the flow starting at 1.1 Role mapping,
+moving through Critical reading, and
+
+00:44:00.993 --> 00:44:05.750
+ending at Systems thinking. Notice how
+each step connects directly to the next.
+
+00:44:16.267 --> 00:44:21.160
+Take a look at this diagram from the book
+on 1.14 How to Use This Book. It traces
+
+00:44:21.160 --> 00:44:25.932
+the flow starting at run studyloop.py,
+moving through Print the five steps, and
+
+00:44:25.932 --> 00:44:30.765
+ending at Evidence that compounds. Notice
+how each step connects directly to the
+
+00:44:30.765 --> 00:44:31.067
+next.
+
+00:44:41.567 --> 00:44:45.633
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:44:45.633 --> 00:44:49.596
+starting at Small experiment, moving
+through Better intuition, and ending at
+
+00:44:49.596 --> 00:44:53.037
+Career growth. Notice how each step
+connects directly to the next.
+
+00:45:03.867 --> 00:45:07.815
+Treat this book as an active engineering
+workbook rather than passive reading
+
+00:45:07.815 --> 00:45:08.277
+material.
+
+00:45:09.433 --> 00:45:14.437
+Section 1.15 introduces the book's six-
+layer enterprise LLM platform reference
+
+00:45:14.437 --> 00:45:19.567
+architecture, designed so ten teams share
+auth, fallback routing, guardrails, and
+
+00:45:19.567 --> 00:45:20.453
+observability.
+
+00:45:21.267 --> 00:45:26.090
+Follow this diagram to see how 1.15
+Production Architecture connects into a
+
+00:45:26.090 --> 00:45:27.377
+reliable LLM system.
+
+00:45:37.867 --> 00:45:42.907
+Take a look at this diagram from the book
+on 1.15 Production Architecture. It traces
+
+00:45:42.907 --> 00:45:47.527
+the flow starting at Caller, moving
+through Gateway — authenticated and under
+
+00:45:47.527 --> 00:45:52.207
+budget?, and ending at Response. Notice
+how each step connects directly to the
+
+00:45:52.207 --> 00:45:52.507
+next.
+
+00:46:03.000 --> 00:46:07.876
+Take a look at this diagram from the book
+on 1.15 Production Architecture. It traces
+
+00:46:07.876 --> 00:46:12.461
+the flow starting at Regulated data or
+sovereignty need?, moving through Volume
+
+00:46:12.461 --> 00:46:16.988
+above about 50K requests a day?, and
+ending at Hybrid routing. Notice how each
+
+00:46:16.988 --> 00:46:19.020
+step connects directly to the next.
+
+00:46:29.533 --> 00:46:34.821
+Take a look at this diagram from the book
+on 1.15 Production Architecture. It traces
+
+00:46:34.821 --> 00:46:39.857
+the flow starting at six scale tiers —
+requests per day, moving through API cost
+
+00:46:39.857 --> 00:46:45.145
+= requests x tokens x price, and ending at
+Stay on managed API. Notice how each step
+
+00:46:45.145 --> 00:46:47.033
+connects directly to the next.
+
+00:46:57.533 --> 00:47:02.737
+Take a look at this diagram from the book
+on 1.15 Production Architecture. It traces
+
+00:47:02.737 --> 00:47:07.321
+the flow starting at Provider limit — 100
+units per second, moving through
+
+00:47:07.321 --> 00:47:12.215
+Interactive bucket 70 per second, and
+ending at Defer the batch job. Notice how
+
+00:47:12.215 --> 00:47:14.693
+each step connects directly to the next.
+
+00:47:25.200 --> 00:47:30.236
+Take a look at this diagram from the book
+on 1.15 Production Architecture. It traces
+
+00:47:30.236 --> 00:47:34.913
+the flow starting at Start, moving through
+CLOSED calls allowed, and ending at
+
+00:47:34.913 --> 00:47:38.870
+Traffic flows. Notice how each step
+connects directly to the next.
+
+00:47:49.367 --> 00:47:54.097
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:47:54.097 --> 00:47:59.070
+starting at 10x traffic, moving through
+Provider rate limits hit first, and ending
+
+00:47:59.070 --> 00:48:03.497
+at SLOs and runbooks. Notice how each step
+connects directly to the next.
+
+00:48:14.333 --> 00:48:19.601
+Standardize six enterprise platform layers
+once so every new AI team ships faster and
+
+00:48:19.601 --> 00:48:19.973
+safer.
+
+00:48:21.133 --> 00:48:25.933
+Section 1.16 maps where untrusted text
+enters an LLM system, reminding engineers
+
+00:48:25.933 --> 00:48:30.793
+that models cannot reliably distinguish
+developer instructions from hidden prompt
+
+00:48:30.793 --> 00:48:31.453
+injections.
+
+00:48:32.267 --> 00:48:36.782
+Follow this diagram to see how 1.16
+Security Considerations connects into a
+
+00:48:36.782 --> 00:48:37.987
+reliable LLM system.
+
+00:48:48.500 --> 00:48:53.517
+Take a look at this diagram from the book
+on 1.16 Security Considerations. It traces
+
+00:48:53.517 --> 00:48:58.354
+the flow starting at Retrieved document,
+moving through Screen — instruction-like
+
+00:48:58.354 --> 00:49:03.013
+text?, and ending at Return to user.
+Notice how each step connects directly to
+
+00:49:03.013 --> 00:49:03.550
+the next.
+
+00:49:14.033 --> 00:49:18.806
+Take a look at this diagram from the book
+on 1.16 Security Considerations. It traces
+
+00:49:18.806 --> 00:49:23.465
+the flow starting at Model proposes a tool
+call, moving through On the allowlist?,
+
+00:49:23.465 --> 00:49:27.953
+and ending at RUN the tool. Notice how
+each step connects directly to the next.
+
+00:49:38.467 --> 00:49:43.483
+Take a look at this diagram from the book
+on 1.16 Security Considerations. It traces
+
+00:49:43.483 --> 00:49:48.380
+the flow starting at Prompt and response,
+moving through Redact PII, and ending at
+
+00:49:48.380 --> 00:49:53.217
+Model call sees the original. Notice how
+each step connects directly to the next.
+
+00:50:03.733 --> 00:50:09.747
+Take a look at this diagram from the book
+on 1.16 Security Considerations. It traces
+
+00:50:09.747 --> 00:50:15.546
+the flow starting at GDPR erasure, moving
+through Redaction and retention limits,
+
+00:50:15.546 --> 00:50:20.988
+and ending at Risk classification,
+logging, human oversight. Notice how each
+
+00:50:20.988 --> 00:50:23.493
+step connects directly to the next.
+
+00:50:34.000 --> 00:50:38.764
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:50:38.764 --> 00:50:43.650
+starting at Input screen weak, catches
+lazy attacks, moving through Spotlighting
+
+00:50:43.650 --> 00:50:48.597
+data is labelled data, and ending at Audit
+and alerts so you find out. Notice how
+
+00:50:48.597 --> 00:50:51.040
+each step connects directly to the next.
+
+00:51:01.867 --> 00:51:06.778
+Treat every external string entering a
+prompt as untrusted input and enforce
+
+00:51:06.778 --> 00:51:08.717
+permissions outside the model.
+
+00:51:09.867 --> 00:51:13.097
+Why is prompt injection a fundamentally
+new threat surface?
+
+00:51:20.500 --> 00:51:24.976
+Because models cannot reliably separate
+developer instructions from hostile text
+
+00:51:24.976 --> 00:51:27.270
+hidden inside uploaded or retrieved data.
+
+00:51:28.467 --> 00:51:33.786
+Section 1.17 breaks down LLM platform
+economics across model tiers, input and
+
+00:51:33.786 --> 00:51:38.553
+output tokens, vector stores,
+observability, storage, and engineering
+
+00:51:38.553 --> 00:51:39.037
+effort.
+
+00:51:39.833 --> 00:51:45.337
+Follow this diagram to see how 1.17 Cost
+Considerations connects into a reliable
+
+00:51:45.337 --> 00:51:46.093
+LLM system.
+
+00:51:56.600 --> 00:52:02.198
+Take a look at this diagram from the book
+on 1.17 Cost Considerations. It traces the
+
+00:52:02.198 --> 00:52:07.063
+flow starting at Rates by tier
+placeholder, moving through cost(tier, in,
+
+00:52:07.063 --> 00:52:12.061
+out, and ending at x volume = daily and
+monthly spend. Notice how each step
+
+00:52:12.061 --> 00:52:14.060
+connects directly to the next.
+
+00:52:24.567 --> 00:52:29.493
+Take a look at this diagram from the book
+on 1.17 Cost Considerations. It traces the
+
+00:52:29.493 --> 00:52:34.009
+flow starting at Monthly AI invoice,
+moving through Provider bill, and ending
+
+00:52:34.009 --> 00:52:38.877
+at Caching and routing choices. Notice how
+each step connects directly to the next.
+
+00:52:49.367 --> 00:52:54.020
+Take a look at this diagram from the book
+on 1.17 Cost Considerations. It traces the
+
+00:52:54.020 --> 00:52:58.395
+flow starting at Baseline bill, moving
+through Routing, and ending at Optimised
+
+00:52:58.395 --> 00:53:02.827
+bill — a range, not a point. Notice how
+each step connects directly to the next.
+
+00:53:13.333 --> 00:53:17.742
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:53:17.742 --> 00:53:22.319
+starting at Meter every call — tokens,
+tier, feature, moving through Aggregate by
+
+00:53:22.319 --> 00:53:26.558
+feature and transaction, and ending at
+Revert or tune. Notice how each step
+
+00:53:26.558 --> 00:53:28.253
+connects directly to the next.
+
+00:53:39.100 --> 00:53:43.735
+Model tier, input tokens, and output
+tokens drive every bill—price them early
+
+00:53:43.735 --> 00:53:45.240
+and monitor continuously.
+
+00:53:46.400 --> 00:53:50.538
+Section 1.18 shows that the same
+foundation model arrives through multiple
+
+00:53:50.538 --> 00:53:54.955
+cloud doors: the code barely changes,
+while data processing, billing, capacity,
+
+00:53:54.955 --> 00:53:56.800
+and compliance change completely.
+
+00:53:57.600 --> 00:54:03.721
+Follow this diagram to see how 1.18 Cloud
+Deployment connects into a reliable LLM
+
+00:54:03.721 --> 00:54:04.250
+system.
+
+00:54:14.733 --> 00:54:20.716
+Take a look at this diagram from the book
+on 1.18 Cloud Deployment. It traces the
+
+00:54:20.716 --> 00:54:26.919
+flow starting at Need FedRAMP High, IL4 or
+IL5, or data kept in your, moving through
+
+00:54:26.919 --> 00:54:32.532
+Bedrock, and ending at Claude API first
+party. Notice how each step connects
+
+00:54:32.532 --> 00:54:34.083
+directly to the next.
+
+00:54:44.600 --> 00:54:50.058
+Take a look at this diagram from the book
+on 1.18 Cloud Deployment. It traces the
+
+00:54:50.058 --> 00:54:55.313
+flow starting at prompt and tier, moving
+through MODELBYTIER — identifier from
+
+00:54:55.313 --> 00:55:00.839
+configuration, and ending at Same prompt,
+different contract. Notice how each step
+
+00:55:00.839 --> 00:55:02.860
+connects directly to the next.
+
+00:55:13.367 --> 00:55:17.793
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:55:17.793 --> 00:55:21.879
+starting at Orchestration pods, moving
+through Model router with circuit
+
+00:55:21.879 --> 00:55:26.646
+breakers, and ending at Same model family.
+Notice how each step connects directly to
+
+00:55:26.646 --> 00:55:27.157
+the next.
+
+00:55:38.000 --> 00:55:43.261
+Choose your cloud model door for data
+governance, compliance, and capacity—not
+
+00:55:43.261 --> 00:55:44.340
+just API syntax.
+
+00:55:45.500 --> 00:55:49.590
+Section 1.19 presents five worked
+exercises formatted like design
+
+00:55:49.590 --> 00:55:54.560
+reviews—complete with stated assumptions,
+arithmetic, and reproducible scripts.
+
+00:55:55.367 --> 00:56:00.912
+Follow this diagram to see how 1.19
+Exercises connects into a reliable LLM
+
+00:56:00.912 --> 00:56:01.437
+system.
+
+00:56:11.933 --> 00:56:16.970
+Take a look at this diagram from the book
+on 1.19 Exercises. It traces the flow
+
+00:56:16.970 --> 00:56:22.070
+starting at JD 1 — startup, moving through
+Common core — Python, LLM API, evals,
+
+00:56:22.070 --> 00:56:26.723
+validation, cost, and ending at
+Abstraction and observability. Notice how
+
+00:56:26.723 --> 00:56:29.273
+each step connects directly to the next.
+
+00:56:39.767 --> 00:56:45.322
+Take a look at this diagram from the book
+on 1.19 Exercises. It traces the flow
+
+00:56:45.322 --> 00:56:51.018
+starting at 1,000 requests a day, moving
+through Classifier — simple or complex?,
+
+00:56:51.018 --> 00:56:56.644
+and ending at Blended cost about $1.11 a
+day about 66 percent saving. Notice how
+
+00:56:56.644 --> 00:56:59.457
+each step connects directly to the next.
+
+00:57:09.967 --> 00:57:14.703
+Take a look at this diagram from the book
+on 1.19 Exercises. It traces the flow
+
+00:57:14.703 --> 00:57:19.740
+starting at Name the failure mode, moving
+through Choose a mitigation, and ending at
+
+00:57:19.740 --> 00:57:24.537
+Regression guard on every release. Notice
+how each step connects directly to the
+
+00:57:24.537 --> 00:57:24.837
+next.
+
+00:57:35.333 --> 00:57:40.086
+Take a look at this diagram from the book
+on 1.19 Exercises. It traces the flow
+
+00:57:40.086 --> 00:57:44.599
+starting at Price per token, moving
+through Cost of one task, and ending at
+
+00:57:44.599 --> 00:57:49.352
+Context window and chunking overhead.
+Notice how each step connects directly to
+
+00:57:49.352 --> 00:57:49.893
+the next.
+
+00:58:00.400 --> 00:58:05.784
+Take a look at this diagram from the book
+on Answer.. It traces the flow starting at
+
+00:58:05.784 --> 00:58:10.912
+User layer — web app, upload PDF, ask
+question, moving through API gateway — JWT
+
+00:58:10.912 --> 00:58:15.911
+auth, rate limit, quotas, and ending at
+Observability — cost, latency, errors.
+
+00:58:15.911 --> 00:58:19.180
+Notice how each step connects directly to
+the next.
+
+00:58:29.667 --> 00:58:34.387
+Take a look at this diagram from the book
+on 1.19 Exercises. It traces the flow
+
+00:58:34.387 --> 00:58:39.347
+starting at 100 concurrent users, moving
+through Assume think time and latency, and
+
+00:58:39.347 --> 00:58:44.008
+ending at Rate limit to request. Notice
+how each step connects directly to the
+
+00:58:44.008 --> 00:58:44.307
+next.
+
+00:58:54.800 --> 00:58:58.719
+Take a look at this diagram from the book
+on What to avoid. It traces the flow
+
+00:58:58.719 --> 00:59:02.739
+starting at State assumptions, moving
+through Show the arithmetic, and ending at
+
+00:59:02.739 --> 00:59:06.759
+A design a reviewer can challenge. Notice
+how each step connects directly to the
+
+00:59:06.759 --> 00:59:07.010
+next.
+
+00:59:17.833 --> 00:59:22.230
+Practice defending your LLM design choices
+with explicit assumptions and reproducible
+
+00:59:22.230 --> 00:59:22.643
+scripts.
+
+00:59:23.800 --> 00:59:28.100
+Which three per-request levers directly
+drive your LLM API bill?
+
+00:59:35.500 --> 00:59:40.710
+Model tier, input tokens, and output
+tokens drive every request bill, alongside
+
+00:59:40.710 --> 00:59:42.490
+surrounding platform costs.
+
+00:59:43.700 --> 00:59:49.687
+What's New in 2024 to 2026 traces how the
+field matured from chat demos in 2024, to
+
+00:59:49.687 --> 00:59:55.170
+caching and agentic routing in 2025, to
+standard governance reviews in 2026.
+
+00:59:55.967 --> 01:00:01.134
+Follow this diagram to see how What's New
+in 2024 to 2026 connects into a reliable
+
+01:00:01.134 --> 01:00:01.827
+LLM system.
+
+01:00:12.333 --> 01:00:16.882
+Take a look at this diagram from the book
+on What's New in 2024 to 2026. It traces
+
+01:00:16.882 --> 01:00:21.319
+the flow starting at Tune temperature,
+moving through Schema plus eval gate, and
+
+01:00:21.319 --> 01:00:25.923
+ending at Tiered cache pricing. Notice how
+each step connects directly to the next.
+
+01:00:36.433 --> 01:00:40.786
+Take a look at this diagram from the book
+on Regulation. It traces the flow starting
+
+01:00:40.786 --> 01:00:45.088
+at Capability growth, moving through User
+reliance, and ending at Plan on controls,
+
+01:00:45.088 --> 01:00:48.663
+not on deadlines. Notice how each step
+connects directly to the next.
+
+01:00:59.167 --> 01:01:04.389
+Take a look at this diagram from the book
+on What's New in 2024 to 2026. It traces
+
+01:01:04.389 --> 01:01:09.548
+the flow starting at New fact learned,
+moving through Record source, date, status
+
+01:01:09.548 --> 01:01:14.516
+label, interval, and ending at Update or
+retire the fact. Notice how each step
+
+01:01:14.516 --> 01:01:16.427
+connects directly to the next.
+
+01:01:26.933 --> 01:01:32.140
+Take a look at this diagram from the book
+on What's New in 2024 to 2026. It traces
+
+01:01:32.140 --> 01:01:37.283
+the flow starting at One prompt, moving
+through Retrieval, and ending at Platform
+
+01:01:37.283 --> 01:01:41.283
+governance. Notice how each step connects
+directly to the next.
+
+01:01:52.133 --> 01:01:57.412
+Separate durable engineering habits from
+fast-moving tools by anchoring claims to
+
+01:01:57.412 --> 01:01:57.803
+dates.
+
+01:01:58.967 --> 01:02:03.151
+The Principal Architect's Perspective
+frames Maya's feature as a test of whether
+
+01:02:03.151 --> 01:02:06.499
+the company can ship AI
+responsibly—balancing value, governance,
+
+01:02:06.499 --> 01:02:08.487
+latency, security, staffing, and cost.
+
+01:02:09.300 --> 01:02:13.594
+Follow this diagram to see how The
+Principal Architect's Perspective connects
+
+01:02:13.594 --> 01:02:15.100
+into a reliable LLM system.
+
+01:02:25.600 --> 01:02:30.163
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:30.163 --> 01:02:34.617
+It traces the flow starting at Feature
+answers, moving through Rules clear and no
+
+01:02:34.617 --> 01:02:39.015
+language need?, and ending at APPROVE.
+Notice how each step connects directly to
+
+01:02:39.015 --> 01:02:39.510
+the next.
+
+01:02:50.000 --> 01:02:54.393
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:54.393 --> 01:02:58.362
+It traces the flow starting at Is this
+capability a differentiator?, moving
+
+01:02:58.362 --> 01:03:02.701
+through Build or self-host, and ending at
+Exit plan and interface boundary. Notice
+
+01:03:02.701 --> 01:03:05.030
+how each step connects directly to the
+next.
+
+01:03:15.533 --> 01:03:19.876
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:19.876 --> 01:03:24.219
+It traces the flow starting at Phase 1, 0
+to 3 months platform, catalogue, request,
+
+01:03:24.219 --> 01:03:28.509
+moving through Phase 2, 3 to 9 months boot
+camps, champions, shared, and ending at
+
+01:03:28.509 --> 01:03:32.695
+Teams ship AI features in weeks, under
+governance. Notice how each step connects
+
+01:03:32.695 --> 01:03:33.793
+directly to the next.
+
+01:03:44.300 --> 01:03:48.669
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:48.669 --> 01:03:52.722
+It traces the flow starting at Regression
+detected by eval or monitor, moving
+
+01:03:52.722 --> 01:03:56.775
+through AI Champion investigates, and
+ending at Steering Committee — contract
+
+01:03:56.775 --> 01:03:59.880
+action. Notice how each step connects
+directly to the next.
+
+01:04:10.367 --> 01:04:15.094
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:15.094 --> 01:04:19.251
+It traces the flow starting at Monthly
+cost, moving through Cost per good
+
+01:04:19.251 --> 01:04:23.921
+response, and ending at Add or rebalance a
+provider. Notice how each step connects
+
+01:04:23.921 --> 01:04:25.117
+directly to the next.
+
+01:04:35.633 --> 01:04:40.158
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:40.158 --> 01:04:44.411
+It traces the flow starting at Platform
+team, moving through AI champions, and
+
+01:04:44.411 --> 01:04:48.663
+ending at Executive trust. Notice how each
+step connects directly to the next.
+
+01:04:59.167 --> 01:05:04.207
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:05:04.207 --> 01:05:09.066
+It traces the flow starting at Success
+metric defined, moving through Cost range
+
+01:05:09.066 --> 01:05:14.107
+agreed, and ending at Sign-off. Notice how
+each step connects directly to the next.
+
+01:05:24.933 --> 01:05:29.501
+Ship disciplined, measurable AI features
+that build institutional confidence over
+
+01:05:29.501 --> 01:05:29.783
+time.
+
+01:05:30.933 --> 01:05:35.180
+Section 1.25 delivers thirty interview
+questions arranged across five levels,
+
+01:05:35.180 --> 01:05:39.813
+teaching you how to reason aloud and close
+with one memorable engineering principle.
+
+01:05:40.600 --> 01:05:45.625
+Follow this diagram to see how Interview
+Questions — From L1 to L5 connects into a
+
+01:05:45.625 --> 01:05:46.850
+reliable LLM system.
+
+01:05:57.333 --> 01:06:01.935
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:06:01.935 --> 01:06:06.098
+traces the flow starting at Name the real
+question, moving through State the
+
+01:06:06.098 --> 01:06:10.480
+principle, and ending at Say what would
+change your answer. Notice how each step
+
+01:06:10.480 --> 01:06:12.123
+connects directly to the next.
+
+01:06:22.633 --> 01:06:27.161
+Take a look at this diagram from the book
+on Level 2 — Mid-Level Engineer. It traces
+
+01:06:27.161 --> 01:06:31.527
+the flow starting at Measure what changed
+and when, moving through Isolate model,
+
+01:06:31.527 --> 01:06:35.946
+context, or input, and ending at Prevent
+eval case and alert. Notice how each step
+
+01:06:35.946 --> 01:06:37.563
+connects directly to the next.
+
+01:06:48.067 --> 01:06:52.759
+Take a look at this diagram from the book
+on Level 3 — Senior Engineer / Tech Lead.
+
+01:06:52.759 --> 01:06:57.113
+It traces the flow starting at Constraint
+latency, cost, risk, moving through
+
+01:06:57.113 --> 01:07:01.523
+Options two to four viable, and ending at
+Exit condition what would change it.
+
+01:07:01.523 --> 01:07:04.407
+Notice how each step connects directly to
+the next.
+
+01:07:14.900 --> 01:07:19.126
+Take a look at this diagram from the book
+on Level 4 — Principal / Staff Engineer.
+
+01:07:19.126 --> 01:07:23.248
+It traces the flow starting at Product
+teams fifty consumers, moving through LLM
+
+01:07:23.248 --> 01:07:27.422
+gateway auth, quota, logging, and ending
+at Platform review monthly SLO and cost.
+
+01:07:27.422 --> 01:07:30.050
+Notice how each step connects directly to
+the next.
+
+01:07:40.567 --> 01:07:45.260
+Take a look at this diagram from the book
+on Level 5 — Distinguished Engineer /
+
+01:07:45.260 --> 01:07:49.835
+Principal Architect. It traces the flow
+starting at Decision proposed, moving
+
+01:07:49.835 --> 01:07:54.707
+through Reversible within a quarter?, and
+ending at Decide with an exit condition.
+
+01:07:54.707 --> 01:07:57.737
+Notice how each step connects directly to
+the next.
+
+01:08:08.567 --> 01:08:13.589
+Lead every interview answer with clear
+reasoning, explicit trade-offs, and one
+
+01:08:13.589 --> 01:08:14.877
+memorable principle.
+
+01:08:16.033 --> 01:08:19.783
+The Principal Architect Review shares
+Priya Raman's one-page design
+
+01:08:19.783 --> 01:08:24.036
+checklist—taking designs through checklist
+verification, feedback, trade-off
+
+01:08:24.036 --> 01:08:25.323
+analysis, and sign-off.
+
+01:08:26.133 --> 01:08:31.277
+Follow this diagram to see how The
+Principal Architect Review connects into a
+
+01:08:31.277 --> 01:08:32.613
+reliable LLM system.
+
+01:08:43.100 --> 01:08:47.607
+Take a look at this diagram from the book
+on The Principal Architect Review. It
+
+01:08:47.607 --> 01:08:51.887
+traces the flow starting at Proposed
+change, moving through Can config undo
+
+01:08:51.887 --> 01:08:56.052
+it?, and ending at Run a pilot then
+decide. Notice how each step connects
+
+01:08:56.052 --> 01:08:57.250
+directly to the next.
+
+01:09:07.767 --> 01:09:12.690
+Take a look at this diagram from the book
+on The Principal Architect Review. It
+
+01:09:12.690 --> 01:09:17.863
+traces the flow starting at No eval set,
+moving through Golden dataset and CI gate,
+
+01:09:17.863 --> 01:09:22.538
+and ending at Failure register and
+detectors. Notice how each step connects
+
+01:09:22.538 --> 01:09:23.847
+directly to the next.
+
+01:09:34.667 --> 01:09:38.848
+Run every LLM design through a repeatable
+checklist before committing production
+
+01:09:38.848 --> 01:09:39.737
+engineering time.
+
+01:09:40.900 --> 01:09:45.577
+Chapter 1 concludes with Maya's shipped
+feature: smaller and safer than the first
+
+01:09:45.577 --> 01:09:49.850
+sketch, combining deterministic queries,
+retrieval, tiered routing, source
+
+01:09:49.850 --> 01:09:52.160
+validation, and cost-quality dashboards.
+
+01:09:52.967 --> 01:09:56.863
+Follow this diagram to see how Chapter
+Summary connects into a reliable LLM
+
+01:09:56.863 --> 01:09:57.227
+system.
+
+01:10:07.733 --> 01:10:12.204
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:10:12.204 --> 01:10:16.563
+starting at Variable output, moving
+through Evaluation set and validators, and
+
+01:10:16.563 --> 01:10:21.090
+ending at Gateway and config model ids.
+Notice how each step connects directly to
+
+01:10:21.090 --> 01:10:21.593
+the next.
+
+01:10:32.100 --> 01:10:36.253
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:10:36.253 --> 01:10:40.199
+starting at Is an LLM needed?, moving
+through Where do facts come from?, and
+
+01:10:40.199 --> 01:10:44.300
+ending at Ready for review. Notice how
+each step connects directly to the next.
+
+01:10:55.133 --> 01:10:59.581
+The best production LLM design isn't the
+flashiest demo—it's the one that survives
+
+01:10:59.581 --> 01:11:00.123
+a bad day.
+
+01:11:01.300 --> 01:11:05.629
+Appendix 1A preserves first-edition setup
+walkthroughs and reference material
+
+01:11:05.629 --> 01:11:09.902
+verbatim; treat the main chapter as
+authoritative whenever versions, prices,
+
+01:11:09.902 --> 01:11:10.970
+or guidance differ.
+
+01:11:12.100 --> 01:11:16.456
+Consult Appendix 1A for historical context
+while building strictly from the verified
+
+01:11:16.456 --> 01:11:17.130
+main chapter.
+
+01:11:18.300 --> 01:11:23.860
+Lock Chapter 1 in with P-I-P-E-S:
+Probabilistic quality ranges, Integrated
+
+01:11:23.860 --> 01:11:29.646
+request pipelines, Protected trust
+boundaries, Estimated token economics, and
+
+01:11:29.646 --> 01:11:31.900
+Survivable production designs.
+
+01:11:32.500 --> 01:11:38.835
+Say P-I-P-E-S back: Probabilistic ranges,
+Integrated pipeline, Protected boundaries,
+
+01:11:38.835 --> 01:11:41.550
+Estimated costs, Survivable designs.

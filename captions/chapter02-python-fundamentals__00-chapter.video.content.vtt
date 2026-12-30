@@ -1,0 +1,2566 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.975
+Welcome to Chapter 2: Python Fundamentals
+for LLM Engineering. Across 24 sections
+
+00:00:05.975 --> 00:00:11.181
+and all 144 book diagrams, we will walk
+through every core mechanism, failure
+
+00:00:11.181 --> 00:00:16.588
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:16.588 --> 00:00:17.670
+hook at the end.
+
+00:00:18.167 --> 00:00:22.815
+Chapter 2 opens with Maya Chen reviewing
+pull requests from three new hires during
+
+00:00:22.815 --> 00:00:27.237
+Python week, turning fragile scripts into
+a typed, tested, concurrent service.
+
+00:00:28.033 --> 00:00:33.532
+Follow this diagram to see how 2.0 The
+Story That Frames This Chapter prevents
+
+00:00:33.532 --> 00:00:35.083
+common Python AI bugs.
+
+00:00:45.567 --> 00:00:51.466
+Take a look at this diagram from the book
+on 2.0 The Story That Frames This Chapter.
+
+00:00:51.466 --> 00:00:57.085
+It traces the flow starting at Monday 2.1
+Python 2.2 uv 2.3 fundamentals, moving
+
+00:00:57.085 --> 00:01:02.212
+through Tuesday 2.4 APIs 2.5 JSON 2.6
+secrets, and ending at Weekend 2.16
+
+00:01:02.212 --> 00:01:06.567
+exercises. Notice how each step connects
+directly to the next.
+
+00:01:17.067 --> 00:01:22.169
+Take a look at this diagram from the book
+on 2.0 The Story That Frames This Chapter.
+
+00:01:22.169 --> 00:01:27.332
+It traces the flow starting at Environment
+boundary — anyone can rebuild the project,
+
+00:01:27.332 --> 00:01:32.131
+moving through 2.1, 2.2, 2.8, 2.9, and
+ending at Aisha's draft — untyped dicts,
+
+00:01:32.131 --> 00:01:36.687
+replies that only look. Notice how each
+step connects directly to the next.
+
+00:01:47.200 --> 00:01:51.822
+Take a look at this diagram from the book
+on 2.0 The Story That Frames This Chapter.
+
+00:01:51.822 --> 00:01:56.333
+It traces the flow starting at Notebook
+idea, moving through Project scaffold (uv,
+
+00:01:56.333 --> 00:02:00.514
+lock file — 2.2, and ending at Cloud
+deployment (2.13, 2.14. Notice how each
+
+00:02:00.514 --> 00:02:02.440
+step connects directly to the next.
+
+00:02:12.933 --> 00:02:17.285
+Take a look at this diagram from the book
+on 2.0 The Story That Frames This Chapter.
+
+00:02:17.285 --> 00:02:21.119
+It traces the flow starting at PLAN — 16
+Technique records, moving through
+
+00:02:21.119 --> 00:02:25.160
+checkplan — collect the section numbers
+seen, and ending at OK] 16 techniques,
+
+00:02:25.160 --> 00:02:28.993
+every section covered. Notice how each
+step connects directly to the next.
+
+00:02:39.833 --> 00:02:45.057
+Great LLM Python isn't fancy syntax—it's
+clean habits that survive real traffic on
+
+00:02:45.057 --> 00:02:45.503
+Friday.
+
+00:02:46.667 --> 00:02:51.035
+The quick-reference table defines
+essential Python engineering terms like
+
+00:02:51.035 --> 00:02:53.967
+SDKs, CI, and lockfiles with memorable
+analogies.
+
+00:02:55.100 --> 00:02:59.330
+Anchor every Python tooling acronym to the
+exact production failure it prevents.
+
+00:03:00.500 --> 00:03:04.913
+The chapter diagrams highlight Python
+async execution flow across four panels
+
+00:03:04.913 --> 00:03:07.550
+covering concurrency, streaming, and
+pitfalls.
+
+00:03:08.700 --> 00:03:13.780
+Keep the async waiting mental model front
+and center whenever calling external LLM
+
+00:03:13.780 --> 00:03:14.090
+APIs.
+
+00:03:15.267 --> 00:03:20.342
+Section 2.1 answers why teams reach for
+Python even when they run Go and
+
+00:03:20.342 --> 00:03:25.911
+TypeScript: AI workloads are dominated by
+network and GPU waits, and the entire
+
+00:03:25.911 --> 00:03:28.167
+ecosystem lands in Python first.
+
+00:03:28.967 --> 00:03:34.728
+Follow this diagram to see how 2.1 Why
+Python Dominates AI prevents common Python
+
+00:03:34.728 --> 00:03:35.297
+AI bugs.
+
+00:03:45.800 --> 00:03:50.878
+Take a look at this diagram from the book
+on 2.1 Why Python Dominates AI. It traces
+
+00:03:50.878 --> 00:03:55.895
+the flow starting at Library gravity — new
+techniques land in Python first, moving
+
+00:03:55.895 --> 00:04:00.729
+through Fast experimentation, and ending
+at Production service. Notice how each
+
+00:04:00.729 --> 00:04:02.870
+step connects directly to the next.
+
+00:04:13.367 --> 00:04:17.774
+Take a look at this diagram from the book
+on Where Python sits in the stack, and
+
+00:04:17.774 --> 00:04:22.182
+what it is not doing. It traces the flow
+starting at Business problem — classify
+
+00:04:22.182 --> 00:04:26.534
+the dispute queue, moving through Data
+loading Python glue, native parsers, and
+
+00:04:26.534 --> 00:04:30.831
+ending at Storage and analytics. Notice
+how each step connects directly to the
+
+00:04:30.831 --> 00:04:31.107
+next.
+
+00:04:41.600 --> 00:04:46.647
+Take a look at this diagram from the book
+on Orchestration work versus throughput
+
+00:04:46.647 --> 00:04:51.507
+work. It traces the flow starting at One
+ticket arrives, moving through Python
+
+00:04:51.507 --> 00:04:56.616
+builds the prompt, and ending at Measured
+Python work — a few microseconds Share —
+
+00:04:56.616 --> 00:04:59.980
+a. Notice how each step connects directly
+to the next.
+
+00:05:10.467 --> 00:05:16.093
+Take a look at this diagram from the book
+on 2.1 Why Python Dominates AI. It traces
+
+00:05:16.093 --> 00:05:21.381
+the flow starting at New LLM service,
+moving through Which Python?, and ending
+
+00:05:21.381 --> 00:05:27.143
+at Released 9 Oct 2026 — test in CI, adopt
+when wheels. Notice how each step connects
+
+00:05:27.143 --> 00:05:28.567
+directly to the next.
+
+00:05:39.067 --> 00:05:44.066
+Take a look at this diagram from the book
+on 2.1 Why Python Dominates AI. It traces
+
+00:05:44.066 --> 00:05:49.066
+the flow starting at Microsecond latency
+need, moving through Rust or Go component,
+
+00:05:49.066 --> 00:05:53.945
+and ending at Hybrid system result. Notice
+how each step connects directly to the
+
+00:05:53.945 --> 00:05:54.247
+next.
+
+00:06:05.067 --> 00:06:10.492
+Python wins AI not by raw CPU speed, but
+by library ecosystem and fast iteration
+
+00:06:10.492 --> 00:06:11.917
+over I/O-bound calls.
+
+00:06:13.067 --> 00:06:18.408
+Section 2.2 introduces uv to solve
+mismatched developer laptops—giving every
+
+00:06:18.408 --> 00:06:22.977
+engineer and CI runner one identical
+Python version and lockfile.
+
+00:06:23.767 --> 00:06:28.988
+Follow this diagram to see how 2.2 UV: The
+Modern Python Package Manager prevents
+
+00:06:28.988 --> 00:06:30.407
+common Python AI bugs.
+
+00:06:40.900 --> 00:06:45.312
+Take a look at this diagram from the book
+on The sprawl uv replaces. It traces the
+
+00:06:45.312 --> 00:06:49.562
+flow starting at pip installs packages,
+moving through Four mental models, four
+
+00:06:49.562 --> 00:06:53.866
+places for state to drift, and ending at
+Lower setup friction, fewer drift bugs.
+
+00:06:53.866 --> 00:06:56.610
+Notice how each step connects directly to
+the next.
+
+00:07:07.100 --> 00:07:11.308
+Take a look at this diagram from the book
+on Three files, three different questions.
+
+00:07:11.308 --> 00:07:15.516
+It traces the flow starting at A teammate
+asks, moving through What does the project
+
+00:07:15.516 --> 00:07:19.624
+need, and what is the oldest, and ending
+at virtual environment folder disposable,
+
+00:07:19.624 --> 00:07:22.930
+not committed. Notice how each step
+connects directly to the next.
+
+00:07:33.433 --> 00:07:37.850
+Take a look at this diagram from the book
+on 2.2 UV: The Modern Python Package
+
+00:07:37.850 --> 00:07:42.266
+Manager. It traces the flow starting at
+Aisha's laptop installs from the lock,
+
+00:07:42.266 --> 00:07:46.966
+moving through Same uv.lock, and ending at
+Reproducible demo, reproducible failure.
+
+00:07:46.966 --> 00:07:49.853
+Notice how each step connects directly to
+the next.
+
+00:08:00.367 --> 00:08:05.692
+Take a look at this diagram from the book
+on The daily loop. It traces the flow
+
+00:08:05.692 --> 00:08:11.220
+starting at uv add httpx pydantic python-
+dotenv, moving through Resolve the whole
+
+00:08:11.220 --> 00:08:16.749
+tree — 13 packages, 256 ms, and ending at
+Edit pyproject.toml with the new ranges.
+
+00:08:16.749 --> 00:08:20.187
+Notice how each step connects directly to
+the next.
+
+00:08:30.700 --> 00:08:34.952
+Take a look at this diagram from the book
+on What to focus on / what to avoid. It
+
+00:08:34.952 --> 00:08:38.995
+traces the flow starting at Considering
+uv, moving through Is the team in the
+
+00:08:38.995 --> 00:08:42.722
+middle of an incident or a freeze?, and
+ending at Decide with data, not
+
+00:08:42.722 --> 00:08:46.030
+enthusiasm. Notice how each step connects
+directly to the next.
+
+00:08:56.867 --> 00:09:00.950
+One pinned Python version and one
+committed lockfile eliminate 'works on my
+
+00:09:00.950 --> 00:09:01.767
+machine' drift.
+
+00:09:02.933 --> 00:09:07.485
+Section 2.3 walks through six foundational
+Python features using Maya's kitchen
+
+00:09:07.485 --> 00:09:11.403
+analogy—showing how each idiom stops a
+concrete production accident.
+
+00:09:12.200 --> 00:09:17.246
+Follow this diagram to see how 2.3 Python
+Fundamentals for AI Engineering prevents
+
+00:09:17.246 --> 00:09:18.600
+common Python AI bugs.
+
+00:09:29.100 --> 00:09:33.851
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:09:33.851 --> 00:09:38.358
+traces the flow starting at Function =
+recipe card prevents — the same fix
+
+00:09:38.358 --> 00:09:43.170
+pasted, moving through Dataclass = printed
+form prevents — misspelled keys, and
+
+00:09:43.170 --> 00:09:48.043
+ending at Rule — name the failure before
+you reach for the. Notice how each step
+
+00:09:48.043 --> 00:09:49.870
+connects directly to the next.
+
+00:10:00.367 --> 00:10:04.853
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:10:04.853 --> 00:10:09.698
+Engineering. It traces the flow starting
+at Class blueprint — PlainTicket, moving
+
+00:10:09.698 --> 00:10:14.423
+through Call PlainTicket with an id and a
+text, and ending at @dataclass writes
+
+00:10:14.423 --> 00:10:19.088
+init, repr, eq from the annotations.
+Notice how each step connects directly to
+
+00:10:19.088 --> 00:10:19.627
+the next.
+
+00:10:30.133 --> 00:10:34.730
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:10:34.730 --> 00:10:39.632
+Engineering. It traces the flow starting
+at 300 text files of 24,000 characters,
+
+00:10:39.632 --> 00:10:44.780
+7.2 MB in total, moving through readall —
+build a list of every document, and ending
+
+00:10:44.780 --> 00:10:48.763
+at Stream it. Notice how each step
+connects directly to the next.
+
+00:10:59.267 --> 00:11:03.635
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:11:03.635 --> 00:11:08.294
+Engineering. It traces the flow starting
+at generatesummary(text, moving through
+
+00:11:08.294 --> 00:11:12.836
+Outer — retryonfailure attempt 1, 2, 3,
+and ending at Re-raise the last error.
+
+00:11:12.836 --> 00:11:15.807
+Notice how each step connects directly to
+the next.
+
+00:11:26.300 --> 00:11:30.854
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:11:30.854 --> 00:11:35.589
+Engineering. It traces the flow starting
+at with apiclient as client —, moving
+
+00:11:35.589 --> 00:11:40.568
+through Setup — check provider, read key,
+fail fast if, and ending at ValueError —
+
+00:11:40.568 --> 00:11:45.304
+Missing OPENAIAPIKEY, no client was.
+Notice how each step connects directly to
+
+00:11:45.304 --> 00:11:45.850
+the next.
+
+00:11:56.367 --> 00:12:00.431
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:12:00.431 --> 00:12:04.604
+Engineering. It traces the flow starting
+at Many items, or too big to hold in
+
+00:12:04.604 --> 00:12:08.940
+memory?, moving through Generator, and
+ending at Plain function. Notice how each
+
+00:12:08.940 --> 00:12:10.837
+step connects directly to the next.
+
+00:12:21.333 --> 00:12:26.108
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:12:26.108 --> 00:12:31.202
+Engineering. It traces the flow starting
+at Three Ticket objects, moving through
+
+00:12:31.202 --> 00:12:36.359
+importanttickets — comprehension keeps 2
+of 3, and ending at f-string demos — !r,
+
+00:12:36.359 --> 00:12:41.325
+name=, — .2f, — , and alignment. Notice
+how each step connects directly to the
+
+00:12:41.325 --> 00:12:41.643
+next.
+
+00:12:52.133 --> 00:12:56.471
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:12:56.471 --> 00:13:00.752
+Engineering. It traces the flow starting
+at makedocuments — 300 files in a
+
+00:13:00.752 --> 00:13:04.974
+temporary folder, moving through
+peakkib(readall, and ending at batched —
+
+00:13:04.974 --> 00:13:09.543
+groups for embedding calls. Notice how
+each step connects directly to the next.
+
+00:13:20.033 --> 00:13:24.420
+Take a look at this diagram from the book
+on 2.3 Python Fundamentals for AI
+
+00:13:24.420 --> 00:13:29.215
+Engineering. It traces the flow starting
+at Wrapper called, moving through attempt
+
+00:13:29.215 --> 00:13:33.719
+= 1, and ending at Log, then sleep delay 2
+(attempt - 1. Notice how each step
+
+00:13:33.719 --> 00:13:35.473
+connects directly to the next.
+
+00:13:46.300 --> 00:13:50.439
+Master six core Python idioms that
+directly prevent the everyday bugs of AI
+
+00:13:50.439 --> 00:13:50.880
+scripts.
+
+00:13:52.033 --> 00:13:56.293
+Why does Python dominate AI engineering
+despite slower CPU loops?
+
+00:14:03.700 --> 00:14:08.891
+LLM apps spend most of their time waiting
+on network and GPU calls, and the richest
+
+00:14:08.891 --> 00:14:11.080
+AI ecosystem ships in Python first.
+
+00:14:12.267 --> 00:14:17.094
+Section 2.4 replaces fake local models
+with real remote API calls—mapping every
+
+00:14:17.094 --> 00:14:20.577
+exit from timeouts and rate limits to
+malformed payloads.
+
+00:14:21.367 --> 00:14:27.033
+Follow this diagram to see how 2.4 Working
+with APIs in Python prevents common Python
+
+00:14:27.033 --> 00:14:27.567
+AI bugs.
+
+00:14:38.067 --> 00:14:43.145
+Take a look at this diagram from the book
+on 2.4 Working with APIs in Python. It
+
+00:14:43.145 --> 00:14:48.160
+traces the flow starting at Is there an
+official SDK for this provider?, moving
+
+00:14:48.160 --> 00:14:53.048
+through Do you need to own the retry and
+timeout policy?, and ending at Add —
+
+00:14:53.048 --> 00:14:58.064
+timeout, retry on transient statuses,
+request-id. Notice how each step connects
+
+00:14:58.064 --> 00:14:59.397
+directly to the next.
+
+00:15:09.900 --> 00:15:14.904
+Take a look at this diagram from the book
+on What the SDKs already do for you. It
+
+00:15:14.904 --> 00:15:19.538
+traces the flow starting at Your loop,
+attempt 1, moving through SDK — try,
+
+00:15:19.538 --> 00:15:24.418
+retry, retry 3 requests, all 503, and
+ending at 9 HTTP requests for one logical
+
+00:15:24.418 --> 00:15:27.940
+call. Notice how each step connects
+directly to the next.
+
+00:15:38.433 --> 00:15:43.339
+Take a look at this diagram from the book
+on Sync, async, and the Semaphore. It
+
+00:15:43.339 --> 00:15:48.370
+traces the flow starting at 12 tickets,
+0.15 s each, moving through One at a time
+
+00:15:48.370 --> 00:15:53.400
+1.82 s, and ending at Fast and polite —
+peak of 4 in flight. Notice how each step
+
+00:15:53.400 --> 00:15:55.263
+connects directly to the next.
+
+00:16:05.767 --> 00:16:10.315
+Take a look at this diagram from the book
+on Streaming, and where the failure moves.
+
+00:16:10.315 --> 00:16:14.701
+It traces the flow starting at Request
+sent, moving through Status line arrives —
+
+00:16:14.701 --> 00:16:19.195
+check it here, and ending at Error after a
+200 — keep the partial text, then retry.
+
+00:16:19.195 --> 00:16:21.957
+Notice how each step connects directly to
+the next.
+
+00:16:32.800 --> 00:16:37.610
+Wrap every external model call with
+explicit timeouts, clean auth, and visible
+
+00:16:37.610 --> 00:16:38.350
+error paths.
+
+00:16:39.533 --> 00:16:44.252
+Section 2.5 explains the JSON round trip
+from Python dict to wire text and back to
+
+00:16:44.252 --> 00:16:48.856
+a trusted object—catching malformed model
+replies before they corrupt downstream
+
+00:16:48.856 --> 00:16:49.143
+code.
+
+00:16:49.933 --> 00:16:55.123
+Follow this diagram to see how 2.5 JSON
+Handling prevents common Python AI bugs.
+
+00:17:05.633 --> 00:17:10.057
+Take a look at this diagram from the book
+on 2.5 JSON Handling. It traces the flow
+
+00:17:10.057 --> 00:17:14.642
+starting at Raw model text, moving through
+Layer 1, parsing — is it JSON at all?, and
+
+00:17:14.642 --> 00:17:18.904
+ending at Quarantine with reason. Notice
+how each step connects directly to the
+
+00:17:18.904 --> 00:17:19.173
+next.
+
+00:17:29.667 --> 00:17:35.387
+Take a look at this diagram from the book
+on 2.5 JSON Handling. It traces the flow
+
+00:17:35.387 --> 00:17:41.038
+starting at 1. Ask the provider for the
+schema structured outputs, moving through
+
+00:17:41.038 --> 00:17:46.758
+2. Remove harmless wrappers outer fence,
+prose around, and ending at 5. Quarantine
+
+00:17:46.758 --> 00:17:52.479
+with the reason route to a human, never.
+Notice how each step connects directly to
+
+00:17:52.479 --> 00:17:53.107
+the next.
+
+00:18:03.600 --> 00:18:09.454
+Take a look at this diagram from the book
+on 2.5 JSON Handling. It traces the flow
+
+00:18:09.454 --> 00:18:15.379
+starting at Raw JSON text or parsed dict,
+moving through Types checked lax coerces,
+
+00:18:15.379 --> 00:18:20.519
+strict refuses, and ending at
+ValidationError — type, location, message.
+
+00:18:20.519 --> 00:18:24.160
+Notice how each step connects directly to
+the next.
+
+00:18:34.667 --> 00:18:40.010
+Take a look at this diagram from the book
+on 2.5 JSON Handling. It traces the flow
+
+00:18:40.010 --> 00:18:44.963
+starting at Eleven test replies, moving
+through Strip wrapper, find the JSON
+
+00:18:44.963 --> 00:18:50.111
+object, and ending at Quarantine. Notice
+how each step connects directly to the
+
+00:18:50.111 --> 00:18:50.437
+next.
+
+00:19:00.933 --> 00:19:06.209
+Take a look at this diagram from the book
+on 2.5 JSON Handling. It traces the flow
+
+00:19:06.209 --> 00:19:11.291
+starting at Raw reply, moving through
+stripouterfence — only if the fence wraps
+
+00:19:11.291 --> 00:19:16.760
+everything, and ending at findjsonobject —
+rawdecode from each open brace. Notice how
+
+00:19:16.760 --> 00:19:19.333
+each step connects directly to the next.
+
+00:19:30.167 --> 00:19:35.367
+Treat raw JSON from a model as untrusted
+text until a schema validator accepts it.
+
+00:19:36.533 --> 00:19:41.026
+Section 2.6 compares an API key to a house
+key that's also a credit card: never
+
+00:19:41.026 --> 00:19:43.983
+commit it, screenshot it, or print it in a
+log line.
+
+00:19:44.800 --> 00:19:48.775
+Follow this diagram to see how 2.6
+Environment Variables and Secrets
+
+00:19:48.775 --> 00:19:51.230
+Management prevents common Python AI bugs.
+
+00:20:01.733 --> 00:20:06.389
+Take a look at this diagram from the book
+on 2.6 Environment Variables and Secrets
+
+00:20:06.389 --> 00:20:11.216
+Management. It traces the flow starting at
+Key pasted into a notebook, moving through
+
+00:20:11.216 --> 00:20:15.872
+Notebook committed and pushed to a public
+repo, and ending at SOC-2 audit freeze —
+
+00:20:15.872 --> 00:20:20.073
+hypothetical 72 hours. Notice how each
+step connects directly to the next.
+
+00:20:30.567 --> 00:20:35.140
+Take a look at this diagram from the book
+on Precedence: which source wins. It
+
+00:20:35.140 --> 00:20:39.597
+traces the flow starting at 1. Value
+passed in code (tests, one-off scripts,
+
+00:20:39.597 --> 00:20:43.995
+moving through 2. Real environment
+variable (platform, shell, and ending at
+
+00:20:43.995 --> 00:20:48.275
+5. Default in the class (never for
+secrets. Notice how each step connects
+
+00:20:48.275 --> 00:20:49.507
+directly to the next.
+
+00:21:00.000 --> 00:21:05.226
+Take a look at this diagram from the book
+on 2.6 Environment Variables and Secrets
+
+00:21:05.226 --> 00:21:10.516
+Management. It traces the flow starting at
+Secret typed into a file, moving through
+
+00:21:10.516 --> 00:21:15.488
+Pre-commit scanner?, and ending at Revoke,
+rotate, audit. Notice how each step
+
+00:21:15.488 --> 00:21:17.400
+connects directly to the next.
+
+00:21:27.900 --> 00:21:33.482
+Take a look at this diagram from the book
+on 2.6 Environment Variables and Secrets
+
+00:21:33.482 --> 00:21:39.200
+Management. It traces the flow starting at
+App holds key v1 in a 0.3 s cache, moving
+
+00:21:39.200 --> 00:21:44.510
+through Ops rotate to v2 and revoke v1,
+and ending at Normal path — no manager
+
+00:21:44.510 --> 00:21:48.390
+call. Notice how each step connects
+directly to the next.
+
+00:21:58.900 --> 00:22:03.916
+Take a look at this diagram from the book
+on When it leaks anyway: the order of
+
+00:22:03.916 --> 00:22:08.932
+operations. It traces the flow starting at
+Exposed key found, moving through 1.
+
+00:22:08.932 --> 00:22:13.948
+Revoke it at the provider — stops new
+spend now, and ending at 5. Post-mortem —
+
+00:22:13.948 --> 00:22:18.710
+which layer missed it?. Notice how each
+step connects directly to the next.
+
+00:22:29.533 --> 00:22:35.927
+Keep secret names in code and secret
+values strictly in ignored env files or
+
+00:22:35.927 --> 00:22:37.273
+secret managers.
+
+00:22:38.433 --> 00:22:43.242
+Section 2.7 categorizes real classifier
+failures so tickets never vanish
+
+00:22:43.242 --> 00:22:48.451
+silently—choosing between retry with
+backoff, stopping immediately, repairing,
+
+00:22:48.451 --> 00:22:50.053
+or falling back visibly.
+
+00:22:50.867 --> 00:22:55.811
+Follow this diagram to see how 2.7 Error
+Handling Patterns for AI Applications
+
+00:22:55.811 --> 00:22:57.777
+prevents common Python AI bugs.
+
+00:23:08.267 --> 00:23:14.002
+Take a look at this diagram from the book
+on 2.7 Error Handling Patterns for AI
+
+00:23:14.002 --> 00:23:19.954
+Applications. It traces the flow starting
+at Attempt 1 fails — 503, moving through
+
+00:23:19.954 --> 00:23:25.399
+Wait random 0 to 1 s drew 0.24 s, and
+ending at Attempt 4 fails — raise, no
+
+00:23:25.399 --> 00:23:29.537
+wait. Notice how each step connects
+directly to the next.
+
+00:23:40.033 --> 00:23:44.649
+Take a look at this diagram from the book
+on The circuit breaker. It traces the flow
+
+00:23:44.649 --> 00:23:48.715
+starting at CLOSED calls flow, failures
+counted, moving through OPEN calls
+
+00:23:48.715 --> 00:23:53.055
+rejected instantly, and ending at HALF-
+OPEN one probe call allowed. Notice how
+
+00:23:53.055 --> 00:23:55.253
+each step connects directly to the next.
+
+00:24:05.767 --> 00:24:10.488
+Take a look at this diagram from the book
+on Graceful degradation: the fallback
+
+00:24:10.488 --> 00:24:15.149
+ladder. It traces the flow starting at
+Ticket arrives, moving through Rung 1 —
+
+00:24:15.149 --> 00:24:20.229
+primary model 12 of 40 tickets, and ending
+at Rung 4 — manual review 3 of 40 tickets.
+
+00:24:20.229 --> 00:24:23.277
+Notice how each step connects directly to
+the next.
+
+00:24:33.767 --> 00:24:38.217
+Take a look at this diagram from the book
+on Exception groups: several errors at
+
+00:24:38.217 --> 00:24:42.891
+once. It traces the flow starting at Batch
+of 8 tickets 4 ok, 4 fail, moving through
+
+00:24:42.891 --> 00:24:47.397
+ExceptionGroup — 4 of 8 tickets failed,
+and ending at Unmatched — AuthError keeps
+
+00:24:47.397 --> 00:24:51.737
+propagating, page someone. Notice how each
+step connects directly to the next.
+
+00:25:02.567 --> 00:25:08.043
+Every failed model call must exit cleanly
+through retry, fail-fast, repair, or
+
+00:25:08.043 --> 00:25:09.237
+visible fallback.
+
+00:25:10.400 --> 00:25:15.049
+Section 2.8 eliminates the gap between
+green laptops and red containers by
+
+00:25:15.049 --> 00:25:19.760
+locking Python versions and packages
+across dev, CI, containers, and cloud.
+
+00:25:20.567 --> 00:25:25.783
+Follow this diagram to see how 2.8 Python
+in Cloud AI Environments prevents common
+
+00:25:25.783 --> 00:25:26.737
+Python AI bugs.
+
+00:25:37.233 --> 00:25:42.597
+Take a look at this diagram from the book
+on 2.8 Python in Cloud AI Environments. It
+
+00:25:42.597 --> 00:25:47.642
+traces the flow starting at What is it?,
+moving through Image built once, never
+
+00:25:47.642 --> 00:25:52.368
+edited, and ending at Never every layer
+keeps a copy. Notice how each step
+
+00:25:52.368 --> 00:25:54.283
+connects directly to the next.
+
+00:26:04.767 --> 00:26:10.190
+Take a look at this diagram from the book
+on The container build path. It traces the
+
+00:26:10.190 --> 00:26:15.355
+flow starting at Base Python image one
+version, both stages, moving through Copy
+
+00:26:15.355 --> 00:26:20.714
+pyproject.toml and uv.lock, and ending at
+Ship image non-root user, port from PORT.
+
+00:26:20.714 --> 00:26:24.007
+Notice how each step connects directly to
+the next.
+
+00:26:34.500 --> 00:26:38.889
+Take a look at this diagram from the book
+on Runtime configuration in the cloud. It
+
+00:26:38.889 --> 00:26:43.014
+traces the flow starting at Deployed
+container starts, moving through Platform
+
+00:26:43.014 --> 00:26:47.033
+injects environment variables and
+identity, and ending at Metrics collected.
+
+00:26:47.033 --> 00:26:49.730
+Notice how each step connects directly to
+the next.
+
+00:27:00.233 --> 00:27:04.858
+Take a look at this diagram from the book
+on What CI must prove before anything
+
+00:27:04.858 --> 00:27:09.425
+deploys. It traces the flow starting at
+Pull request opened, moving through uv
+
+00:27:09.425 --> 00:27:14.284
+lock --check lock matches pyproject?, and
+ending at Push the image. Notice how each
+
+00:27:14.284 --> 00:27:16.333
+step connects directly to the next.
+
+00:27:26.833 --> 00:27:31.348
+Take a look at this diagram from the book
+on Serverless or container. It traces the
+
+00:27:31.348 --> 00:27:35.537
+flow starting at One job can run longer
+than the platform timeout, or, moving
+
+00:27:35.537 --> 00:27:39.617
+through Container service Fargate,
+Container Apps, Cloud Run, and ending at
+
+00:27:39.617 --> 00:27:43.751
+Container with a minimum of one warm
+instance. Notice how each step connects
+
+00:27:43.751 --> 00:27:44.893
+directly to the next.
+
+00:27:55.400 --> 00:28:00.294
+Take a look at this diagram from the book
+on A cloud-agnostic client is a seam, not
+
+00:28:00.294 --> 00:28:04.952
+a framework. It traces the flow starting
+at CloudConfig provider, region, tier,
+
+00:28:04.952 --> 00:28:09.492
+moving through buildport factory, and
+ending at Fake adapter tests and CI, no
+
+00:28:09.492 --> 00:28:13.030
+network. Notice how each step connects
+directly to the next.
+
+00:28:23.867 --> 00:28:28.677
+One Python version and one lockfile keep
+local tests honest in cloud production.
+
+00:28:29.833 --> 00:28:32.823
+What are the four clean exits for a failed
+model call?
+
+00:28:40.233 --> 00:28:45.052
+Retry transient faults, fail fast on
+permanent errors, repair malformed output,
+
+00:28:45.052 --> 00:28:46.333
+or fall back visibly.
+
+00:28:47.533 --> 00:28:52.719
+Section 2.9 dives into uv workspaces,
+showing how to handle stale lockfiles and
+
+00:28:52.719 --> 00:28:57.313
+share internal client code cleanly across
+apps and evaluation scripts.
+
+00:28:58.100 --> 00:29:03.560
+Follow this diagram to see how 2.9 UV Deep
+Dive prevents common Python AI bugs.
+
+00:29:14.067 --> 00:29:18.651
+Take a look at this diagram from the book
+on Dependency groups: keeping the test
+
+00:29:18.651 --> 00:29:23.063
+runner out of production. It traces the
+flow starting at Runtime dependencies
+
+00:29:23.063 --> 00:29:27.819
+httpx, moving through Production image —
+uv sync --no-dev, and ending at Everything
+
+00:29:27.819 --> 00:29:32.117
+— uv sync --all-groups. Notice how each
+step connects directly to the next.
+
+00:29:42.600 --> 00:29:48.162
+Take a look at this diagram from the book
+on Workspaces: one repository, several
+
+00:29:48.162 --> 00:29:53.793
+packages, one lock. It traces the flow
+starting at Root pyproject.toml — declares
+
+00:29:53.793 --> 00:29:59.563
+the members, moving through packages/llm-
+client shared model client, and ending at
+
+00:29:59.563 --> 00:30:05.264
+One uv.lock one version of each library.
+Notice how each step connects directly to
+
+00:30:05.264 --> 00:30:05.890
+the next.
+
+00:30:16.400 --> 00:30:21.451
+Take a look at this diagram from the book
+on Scripts with inline metadata (PEP 723).
+
+00:30:21.451 --> 00:30:26.142
+It traces the flow starting at uv run
+pricetable.py, moving through Is there a
+
+00:30:26.142 --> 00:30:31.013
+/// script block?, and ending at Run the
+script; nothing is added to the project.
+
+00:30:31.013 --> 00:30:34.080
+Notice how each step connects directly to
+the next.
+
+00:30:44.567 --> 00:30:49.813
+Take a look at this diagram from the book
+on The Docker pattern. It traces the flow
+
+00:30:49.813 --> 00:30:54.744
+starting at Layer 1 — copy uv.lock and
+pyproject.toml, install, moving through
+
+00:30:54.744 --> 00:30:59.422
+Layer 2 — copy the source, uv sync
+--locked, and ending at Fast rebuilds —
+
+00:30:59.422 --> 00:31:04.037
+seconds, not minutes. Notice how each step
+connects directly to the next.
+
+00:31:14.533 --> 00:31:18.935
+Take a look at this diagram from the book
+on Supply-chain hygiene: the lock file is
+
+00:31:18.935 --> 00:31:23.125
+evidence, and a cool-down is a delay. It
+traces the flow starting at PyPI — new
+
+00:31:23.125 --> 00:31:27.474
+release, moving through exclude-newer 7
+days?, and ending at Production image from
+
+00:31:27.474 --> 00:31:31.133
+the checked lock. Notice how each step
+connects directly to the next.
+
+00:31:41.633 --> 00:31:46.543
+Take a look at this diagram from the book
+on What to focus on / what to avoid. It
+
+00:31:46.543 --> 00:31:51.513
+traces the flow starting at Several Python
+packages in one repo, moving through Do
+
+00:31:51.513 --> 00:31:56.483
+they ship from one repository and release
+together?, and ending at Check — uv lock
+
+00:31:56.483 --> 00:32:00.483
+--check in CI. Notice how each step
+connects directly to the next.
+
+00:32:11.300 --> 00:32:16.829
+Use uv's lock, sync, and run lifecycle to
+keep multi-package AI repos fast and
+
+00:32:16.829 --> 00:32:17.680
+predictable.
+
+00:32:18.833 --> 00:32:23.313
+Section 2.10 uses Maya's warehouse
+analogy: type hints are shelf labels
+
+00:32:23.313 --> 00:32:27.855
+checked before opening, while runtime
+validation is the guard inspecting
+
+00:32:27.855 --> 00:32:30.063
+incoming boxes at the loading dock.
+
+00:32:30.867 --> 00:32:36.818
+Follow this diagram to see how 2.10 Type
+Safety in AI Applications prevents common
+
+00:32:36.818 --> 00:32:37.907
+Python AI bugs.
+
+00:32:48.400 --> 00:32:53.087
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:32:53.087 --> 00:32:57.955
+traces the flow starting at Type checker
+reads hints before the code runs, moving
+
+00:32:57.955 --> 00:33:02.342
+through Code runs and receives real data
+from outside, and ending at Safe
+
+00:33:02.342 --> 00:33:07.210
+downstream use, checked statically. Notice
+how each step connects directly to the
+
+00:33:07.210 --> 00:33:07.510
+next.
+
+00:33:18.000 --> 00:33:22.777
+Take a look at this diagram from the book
+on 2.10 Type Safety in AI Applications. It
+
+00:33:22.777 --> 00:33:27.439
+traces the flow starting at A field may be
+missing, moving through Optional of str
+
+00:33:27.439 --> 00:33:32.216
+str or None, and ending at Fewer implicit
+assumptions. Notice how each step connects
+
+00:33:32.216 --> 00:33:33.410
+directly to the next.
+
+00:33:43.900 --> 00:33:48.486
+Take a look at this diagram from the book
+on 2.10 Type Safety in AI Applications. It
+
+00:33:48.486 --> 00:33:52.909
+traces the flow starting at Does the data
+come from outside your process?, moving
+
+00:33:52.909 --> 00:33:57.277
+through Pydantic model — validate at the
+gate, and ending at Dataclass — frozen,
+
+00:33:57.277 --> 00:34:00.990
+slots as needed. Notice how each step
+connects directly to the next.
+
+00:34:11.500 --> 00:34:16.449
+Take a look at this diagram from the book
+on 2.10 Type Safety in AI Applications. It
+
+00:34:16.449 --> 00:34:21.103
+traces the flow starting at Application
+code classify, summarise, route, moving
+
+00:34:21.103 --> 00:34:25.345
+through LLMClient Protocol complete,
+acomplete, stream, and ending at no
+
+00:34:25.345 --> 00:34:28.880
+network. Notice how each step connects
+directly to the next.
+
+00:34:39.367 --> 00:34:44.103
+Take a look at this diagram from the book
+on 2.10 Type Safety in AI Applications. It
+
+00:34:44.103 --> 00:34:48.727
+traces the flow starting at LLMConfig and
+list of Message dataclass and TypedDict,
+
+00:34:48.727 --> 00:34:52.899
+moving through transport returns
+ChatCompletion, and ending at totaltokens
+
+00:34:52.899 --> 00:34:57.467
+and estimatedcost properties. Notice how
+each step connects directly to the next.
+
+00:35:08.300 --> 00:35:13.043
+Static type checkers guard internal logic;
+runtime validators guard external
+
+00:35:13.043 --> 00:35:13.730
+boundaries.
+
+00:35:14.900 --> 00:35:19.866
+Section 2.11 helps Aisha move past 'looks
+right on sample tickets' to a layered test
+
+00:35:19.866 --> 00:35:24.300
+suite covering mocked unit tests,
+integration contracts, and eval datasets.
+
+00:35:25.100 --> 00:35:29.805
+Follow this diagram to see how 2.11
+Testing AI Code prevents common Python AI
+
+00:35:29.805 --> 00:35:30.110
+bugs.
+
+00:35:40.600 --> 00:35:44.983
+Take a look at this diagram from the book
+on 2.11 Testing AI Code. It traces the
+
+00:35:44.983 --> 00:35:49.037
+flow starting at Pure helper tests
+parselabel, clean text hundreds, moving
+
+00:35:49.037 --> 00:35:53.585
+through Merge decision — cheap checks gate
+it, costly ones, and ending at Live end-
+
+00:35:53.585 --> 00:35:58.187
+to-end smoke tests three to five, nightly.
+Notice how each step connects directly to
+
+00:35:58.187 --> 00:35:58.680
+the next.
+
+00:36:09.167 --> 00:36:14.247
+Take a look at this diagram from the book
+on Where to put the fake: four seams. It
+
+00:36:14.247 --> 00:36:19.388
+traces the flow starting at Your business
+rule routeticket, moving through Seam A —
+
+00:36:19.388 --> 00:36:23.725
+your own wrapper a Protocol plus a
+FakeClient, and ending at Catches —
+
+00:36:23.725 --> 00:36:28.619
+request fields, SDK parsing Misses —.
+Notice how each step connects directly to
+
+00:36:28.619 --> 00:36:29.177
+the next.
+
+00:36:39.667 --> 00:36:45.267
+Take a look at this diagram from the book
+on The mocking tool you pick depends on
+
+00:36:45.267 --> 00:36:50.936
+which HTTP library the SDK uses. It traces
+the flow starting at Which HTTP library
+
+00:36:50.936 --> 00:36:56.398
+does the SDK declare?, moving through Need
+route matching and call counts?, and
+
+00:36:56.398 --> 00:37:01.445
+ending at pytest-httpx2 fixture
+httpx2mock. Notice how each step connects
+
+00:37:01.445 --> 00:37:02.897
+directly to the next.
+
+00:37:13.400 --> 00:37:17.783
+Take a look at this diagram from the book
+on Snapshots, parametrization, and
+
+00:37:17.783 --> 00:37:22.628
+properties. It traces the flow starting at
+Write the test with the snapshot fixture,
+
+00:37:22.628 --> 00:37:26.897
+moving through First run fails — no
+snapshot exists, and ending at Fix the
+
+00:37:26.897 --> 00:37:31.280
+code, keep the snapshot. Notice how each
+step connects directly to the next.
+
+00:37:41.767 --> 00:37:46.399
+Take a look at this diagram from the book
+on Evals: a rate needs a number and an
+
+00:37:46.399 --> 00:37:51.032
+honest margin. It traces the flow starting
+at Collect labelled tickets from real
+
+00:37:51.032 --> 00:37:55.606
+queues, moving through Run the prompt or
+model change, and ending at Regression
+
+00:37:55.606 --> 00:37:59.197
+protected. Notice how each step connects
+directly to the next.
+
+00:38:09.700 --> 00:38:15.516
+Take a look at this diagram from the book
+on 2.11 Testing AI Code. It traces the
+
+00:38:15.516 --> 00:38:21.405
+flow starting at Score — 78 of 87 point
+estimate 0.897, moving through 95% Wilson
+
+00:38:21.405 --> 00:38:27.221
+band 0.81 to 0.94, and ending at Gate
+fails — same score, stricter floor. Notice
+
+00:38:27.221 --> 00:38:30.420
+how each step connects directly to the
+next.
+
+00:38:41.267 --> 00:38:45.809
+Running a script once and liking the
+output is a demo, not a repeatable test
+
+00:38:45.809 --> 00:38:46.347
+strategy.
+
+00:38:47.500 --> 00:38:52.343
+Section 2.12 shows how Maya's classifier
+absorbs bursts of hundreds of tickets
+
+00:38:52.343 --> 00:38:56.690
+concurrently using asyncio, semaphores,
+and structured task lifetimes.
+
+00:38:57.500 --> 00:39:01.839
+Follow this diagram to see how 2.12
+asyncio and Structured Concurrency
+
+00:39:01.839 --> 00:39:03.760
+prevents common Python AI bugs.
+
+00:39:14.267 --> 00:39:18.911
+Take a look at this diagram from the book
+on 2.12 asyncio and Structured
+
+00:39:18.911 --> 00:39:24.072
+Concurrency. It traces the flow starting
+at Ticket 1 waits 2.1 s, moving through
+
+00:39:24.072 --> 00:39:29.039
+Ticket 2 waits 2.1 s, and ending at
+Concurrent — about 2.1 s. Notice how each
+
+00:39:29.039 --> 00:39:31.297
+step connects directly to the next.
+
+00:39:41.800 --> 00:39:47.414
+Take a look at this diagram from the book
+on 2.12 asyncio and Structured
+
+00:39:47.414 --> 00:39:53.885
+Concurrency. It traces the flow starting
+at 300 docs x 2 calls x 2.1 s = 1,260 s 21
+
+00:39:53.885 --> 00:40:00.122
+min, moving through 8% fewer tokens —
+still about 19 to 21 min the wrong 2%, and
+
+00:40:00.122 --> 00:40:06.671
+ending at Story — 3.2 min, 6.56x tails and
+retries explain the. Notice how each step
+
+00:40:06.671 --> 00:40:09.010
+connects directly to the next.
+
+00:40:19.500 --> 00:40:23.936
+Take a look at this diagram from the book
+on 2.12 asyncio and Structured
+
+00:40:23.936 --> 00:40:28.681
+Concurrency. It traces the flow starting
+at Is one failure fatal to the whole
+
+00:40:28.681 --> 00:40:33.425
+batch?, moving through TaskGroup —
+siblings cancelled, ExceptionGroup raised,
+
+00:40:33.425 --> 00:40:37.800
+and ending at Done. Notice how each step
+connects directly to the next.
+
+00:40:48.300 --> 00:40:53.457
+Take a look at this diagram from the book
+on What happens when one call fails. It
+
+00:40:53.457 --> 00:40:58.677
+traces the flow starting at gather starts
+three calls, moving through T-1 fails at
+
+00:40:58.677 --> 00:41:03.643
+10 ms, and ending at Tokens and quota
+spent on answers nobody owns. Notice how
+
+00:41:03.643 --> 00:41:06.190
+each step connects directly to the next.
+
+00:41:16.700 --> 00:41:21.244
+Take a look at this diagram from the book
+on 2.12 asyncio and Structured
+
+00:41:21.244 --> 00:41:25.789
+Concurrency. It traces the flow starting
+at TaskGroup opens — async with
+
+00:41:25.789 --> 00:41:30.901
+asyncio.TaskGroup, moving through Child
+tasks start, and ending at except handles
+
+00:41:30.901 --> 00:41:36.140
+each exception type separately. Notice how
+each step connects directly to the next.
+
+00:41:46.633 --> 00:41:51.866
+Take a look at this diagram from the book
+on throughput equals concurrency divided
+
+00:41:51.866 --> 00:41:56.844
+by latency, applied to calls. It traces
+the flow starting at Concurrency cap a
+
+00:41:56.844 --> 00:42:02.077
+Semaphore of n, moving through Calls per
+second = n / latency, and ending at Lower
+
+00:42:02.077 --> 00:42:07.373
+n, or add a start-rate limiter. Notice how
+each step connects directly to the next.
+
+00:42:17.867 --> 00:42:22.368
+Take a look at this diagram from the book
+on 2.12 asyncio and Structured
+
+00:42:22.368 --> 00:42:27.431
+Concurrency. It traces the flow starting
+at async with asyncio.timeout of 0.1 s —
+
+00:42:27.431 --> 00:42:32.495
+block starts, moving through Call is still
+waiting at 0.1 s, and ending at Worker
+
+00:42:32.495 --> 00:42:37.184
+returns a timeout result; siblings
+untouched. Notice how each step connects
+
+00:42:37.184 --> 00:42:38.497
+directly to the next.
+
+00:42:49.333 --> 00:42:54.775
+Match asyncio to network waits, bound
+concurrency explicitly, and avoid dangling
+
+00:42:54.775 --> 00:42:55.183
+tasks.
+
+00:42:56.333 --> 00:42:59.743
+How do static type hints and runtime
+validation divide the work?
+
+00:43:07.133 --> 00:43:11.183
+Static hints guard internal code before
+launch; runtime validators check external
+
+00:43:11.183 --> 00:43:12.433
+payloads at the boundary.
+
+00:43:13.633 --> 00:43:17.665
+Section 2.13 promotes the classifier
+script into a production Python service
+
+00:43:17.665 --> 00:43:20.423
+ready for operations teams to call around
+the clock.
+
+00:43:21.233 --> 00:43:25.687
+Follow this diagram to see how 2.13
+Production Architecture for a Python AI
+
+00:43:25.687 --> 00:43:28.003
+Service prevents common Python AI bugs.
+
+00:43:38.500 --> 00:43:42.963
+Take a look at this diagram from the book
+on The reference architecture of one
+
+00:43:42.963 --> 00:43:47.541
+service. It traces the flow starting at
+FastAPI application lifespan, middleware
+
+00:43:47.541 --> 00:43:52.004
+for auth, moving through Service layer
+observability wrapper around the model,
+
+00:43:52.004 --> 00:43:56.581
+and ending at Observability JSON logs,
+metrics endpoint, traces sent. Notice how
+
+00:43:56.581 --> 00:43:58.870
+each step connects directly to the next.
+
+00:44:09.367 --> 00:44:13.831
+Take a look at this diagram from the book
+on Lifespan, readiness and the order of
+
+00:44:13.831 --> 00:44:18.241
+startup. It traces the flow starting at
+Process starts nothing built yet, moving
+
+00:44:18.241 --> 00:44:22.485
+through Lifespan startup cache, client,
+limiter, and ending at Process exits.
+
+00:44:22.485 --> 00:44:25.297
+Notice how each step connects directly to
+the next.
+
+00:44:35.800 --> 00:44:41.366
+Take a look at this diagram from the book
+on 2.13 Production Architecture for a
+
+00:44:41.366 --> 00:44:47.002
+Python AI Service. It traces the flow
+starting at Measure CPU per request 0.1 ms
+
+00:44:47.002 --> 00:44:52.709
+for FastAPI alone, moving through Add what
+you cannot measure yet — assume 0.5 ms
+
+00:44:52.709 --> 00:44:58.486
+for, and ending at Add replicas and share
+the provider limit. Notice how each step
+
+00:44:58.486 --> 00:45:00.600
+connects directly to the next.
+
+00:45:11.100 --> 00:45:16.185
+Take a look at this diagram from the book
+on 2.13 Production Architecture for a
+
+00:45:16.185 --> 00:45:21.013
+Python AI Service. It traces the flow
+starting at Edge authentication, rate
+
+00:45:21.013 --> 00:45:25.969
+limit, body size cap, moving through
+Pydantic strict fields, length cap, tier
+
+00:45:25.969 --> 00:45:30.925
+not model name, and ending at Logs
+redacted, prompt at DEBUG only. Notice how
+
+00:45:30.925 --> 00:45:33.500
+each step connects directly to the next.
+
+00:45:44.000 --> 00:45:49.248
+Take a look at this diagram from the book
+on 2.13 Production Architecture for a
+
+00:45:49.248 --> 00:45:54.097
+Python AI Service. It traces the flow
+starting at 50,000 requests per day
+
+00:45:54.097 --> 00:45:59.544
+teaching scenario, moving through Model
+calls about 97% of the bill, and ending at
+
+00:45:59.544 --> 00:46:04.792
+Python code is rarely the cost lever.
+Notice how each step connects directly to
+
+00:46:04.792 --> 00:46:05.390
+the next.
+
+00:46:16.233 --> 00:46:21.084
+Design every service endpoint with
+explicit schemas, timeouts, health checks,
+
+00:46:21.084 --> 00:46:22.343
+and request tracing.
+
+00:46:23.500 --> 00:46:28.938
+Section 2.14 deploys Maya's single locked
+classifier across AWS, Azure, and Google
+
+00:46:28.938 --> 00:46:32.850
+Cloud—matching identities and runtime
+limits to each cloud.
+
+00:46:33.633 --> 00:46:38.465
+Follow this diagram to see how 2.14
+Deploying the Service: Lambda, Container
+
+00:46:38.465 --> 00:46:41.453
+Apps, Cloud Run prevents common Python AI
+bugs.
+
+00:46:51.967 --> 00:46:56.579
+Take a look at this diagram from the book
+on Keyless identity: one idea, three
+
+00:46:56.579 --> 00:47:01.606
+mechanisms. It traces the flow starting at
+The running workload must prove who it is,
+
+00:47:01.606 --> 00:47:06.278
+moving through Long-lived key copied into
+configuration, and ending at A stolen
+
+00:47:06.278 --> 00:47:11.127
+token expires, and the role limits what
+it. Notice how each step connects directly
+
+00:47:11.127 --> 00:47:11.837
+to the next.
+
+00:47:22.333 --> 00:47:27.342
+Take a look at this diagram from the book
+on AWS: Lambda for events, Fargate for the
+
+00:47:27.342 --> 00:47:31.993
+user-facing API. It traces the flow
+starting at A new workload, moving through
+
+00:47:31.993 --> 00:47:36.882
+Is a person waiting on the answer?, and
+ending at Lambda .zip S3 or queue trigger.
+
+00:47:36.882 --> 00:47:39.923
+Notice how each step connects directly to
+the next.
+
+00:47:50.433 --> 00:47:56.623
+Take a look at this diagram from the book
+on The S3 event and its URL-encoded key.
+
+00:47:56.623 --> 00:48:02.435
+It traces the flow starting at Object
+uploaded Q3 report .txt, moving through
+
+00:48:02.435 --> 00:48:07.643
+The S3 event carries the key
+Q3+report+%28final%29.txt, and ending at
+
+00:48:07.643 --> 00:48:13.606
+Summary returned for each record. Notice
+how each step connects directly to the
+
+00:48:13.606 --> 00:48:13.983
+next.
+
+00:48:24.467 --> 00:48:29.066
+Take a look at this diagram from the book
+on 2.14 Deploying the Service: Lambda,
+
+00:48:29.066 --> 00:48:33.665
+Container Apps, Cloud Run. It traces the
+flow starting at Request arrives at the
+
+00:48:33.665 --> 00:48:38.207
+container, moving through The SDK calls
+the async token provider, and ending at
+
+00:48:38.207 --> 00:48:42.117
+Request refused. Notice how each step
+connects directly to the next.
+
+00:48:52.600 --> 00:48:57.908
+Take a look at this diagram from the book
+on Google Cloud: Cloud Run. It traces the
+
+00:48:57.908 --> 00:49:03.281
+flow starting at A request arrives and no
+instance is warm, moving through Start the
+
+00:49:03.281 --> 00:49:08.270
+container listen on 0.0.0.0 and PORT
+within, and ending at Stay warm idle time
+
+00:49:08.270 --> 00:49:13.450
+is billed, rate depends on billing. Notice
+how each step connects directly to the
+
+00:49:13.450 --> 00:49:13.770
+next.
+
+00:49:24.600 --> 00:49:28.884
+Keep application code portable and choose
+Lambda, Container Apps, or Cloud Run for
+
+00:49:28.884 --> 00:49:29.720
+operational fit.
+
+00:49:30.900 --> 00:49:36.930
+Section 2.15 turns the cohort's favorite
+week-one mistakes into a clinic: reproduce
+
+00:49:36.930 --> 00:49:42.160
+small, measure, fix, measure again, and
+leave an automated guard behind.
+
+00:49:42.967 --> 00:49:48.241
+Follow this diagram to see how 2.15 The
+Pitfalls Clinic prevents common Python AI
+
+00:49:48.241 --> 00:49:48.567
+bugs.
+
+00:49:59.067 --> 00:50:04.441
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:50:04.441 --> 00:50:09.304
+flow starting at Six quiet pitfalls,
+moving through Latency, and ending at 2
+
+00:50:09.304 --> 00:50:13.527
+Dropped tasks. Notice how each step
+connects directly to the next.
+
+00:50:24.033 --> 00:50:29.220
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:50:29.220 --> 00:50:34.159
+flow starting at Task A calls requests.get
+inside async def, moving through Loop
+
+00:50:34.159 --> 00:50:38.975
+thread is held for 300 ms per call, and
+ending at Process pool or native code.
+
+00:50:38.975 --> 00:50:42.123
+Notice how each step connects directly to
+the next.
+
+00:50:52.633 --> 00:50:57.331
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:50:57.331 --> 00:51:01.973
+flow starting at createtask schedules the
+coroutine, moving through Loop keeps only
+
+00:51:01.973 --> 00:51:06.391
+a weak reference, and ending at Done
+callback logs the result or the exception.
+
+00:51:06.391 --> 00:51:09.243
+Notice how each step connects directly to
+the next.
+
+00:51:19.733 --> 00:51:23.970
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:51:23.970 --> 00:51:27.955
+flow starting at Where is the key now?,
+moving through Leak risk is permanent —
+
+00:51:27.955 --> 00:51:32.091
+rotate first, then clean up, and ending at
+Rotate on a schedule and on every leak.
+
+00:51:32.091 --> 00:51:34.663
+Notice how each step connects directly to
+the next.
+
+00:51:45.167 --> 00:51:50.301
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:51:50.301 --> 00:51:55.374
+flow starting at Provider allows 30 starts
+in any 0.25 s window, moving through One
+
+00:51:55.374 --> 00:52:00.141
+call takes 0.1 s, so 3 waves fit in a
+window, and ending at 200 of 200 succeed
+
+00:52:00.141 --> 00:52:04.787
+in 2.0 s, no spare room. Notice how each
+step connects directly to the next.
+
+00:52:15.300 --> 00:52:19.859
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:52:19.859 --> 00:52:23.876
+flow starting at Call fails with an
+exception, moving through Retryable by
+
+00:52:23.876 --> 00:52:28.380
+decision? timeout, 429, 5xx, and ending at
+Re-raise the real error. Notice how each
+
+00:52:28.380 --> 00:52:30.280
+step connects directly to the next.
+
+00:52:40.767 --> 00:52:46.511
+Take a look at this diagram from the book
+on 2.15 The Pitfalls Clinic. It traces the
+
+00:52:46.511 --> 00:52:52.050
+flow starting at Reviewer's questions,
+moving through Is model output trusted too
+
+00:52:52.050 --> 00:52:57.521
+early?, and ending at 2.7 Errors, 2.13
+Production. Notice how each step connects
+
+00:52:57.521 --> 00:52:58.957
+directly to the next.
+
+00:53:09.467 --> 00:53:14.372
+Take a look at this diagram from the book
+on What a linter can and cannot catch. It
+
+00:53:14.372 --> 00:53:18.982
+traces the flow starting at Editor and
+ruff on every save, moving through Type
+
+00:53:18.982 --> 00:53:23.593
+checker on every commit, and ending at
+Everything that got through. Notice how
+
+00:53:23.593 --> 00:53:25.957
+each step connects directly to the next.
+
+00:53:36.800 --> 00:53:40.848
+Every production mistake deserves a
+regression guard so your team never pays
+
+00:53:40.848 --> 00:53:41.540
+for it twice.
+
+00:53:42.700 --> 00:53:47.804
+Section 2.16 collects Maya's cohort
+exercises with worked answers so you can
+
+00:53:47.804 --> 00:53:50.490
+verify every Python AI pattern hands-on.
+
+00:53:51.300 --> 00:53:55.723
+Follow this diagram to see how 2.16
+Exercises With Answers prevents common
+
+00:53:55.723 --> 00:53:56.620
+Python AI bugs.
+
+00:54:07.133 --> 00:54:12.048
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:54:12.048 --> 00:54:16.963
+the flow starting at 20 tasks created by
+the TaskGroup, moving through Free slot in
+
+00:54:16.963 --> 00:54:21.404
+the semaphore of 5?, and ending at
+TaskGroup exits; vectors in input order.
+
+00:54:21.404 --> 00:54:24.423
+Notice how each step connects directly to
+the next.
+
+00:54:34.933 --> 00:54:39.755
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:54:39.755 --> 00:54:44.228
+the flow starting at CLOSED calls pass
+through, moving through OPEN reject at
+
+00:54:44.228 --> 00:54:48.643
+once, and ending at Failure count resets
+to 0. Notice how each step connects
+
+00:54:48.643 --> 00:54:49.863
+directly to the next.
+
+00:55:00.367 --> 00:55:05.363
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:55:05.363 --> 00:55:10.179
+the flow starting at One logical call,
+moving through tenacity — 5 attempts, and
+
+00:55:10.179 --> 00:55:15.115
+ending at 5 requests, and a 401 costs 1.
+Notice how each step connects directly to
+
+00:55:15.115 --> 00:55:15.657
+the next.
+
+00:55:26.167 --> 00:55:30.816
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:55:30.816 --> 00:55:35.410
+the flow starting at Call A fails at 0.05
+s, moving through Which tool started the
+
+00:55:35.410 --> 00:55:39.780
+calls?, and ending at ExceptionGroup
+reaches the caller; nothing left running.
+
+00:55:39.780 --> 00:55:42.637
+Notice how each step connects directly to
+the next.
+
+00:55:53.133 --> 00:55:58.046
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:55:58.046 --> 00:56:02.603
+the flow starting at App starts, moving
+through lifespan — create LLM client,
+
+00:56:02.603 --> 00:56:07.456
+cache, semaphore, and ending at finally —
+close cache, then LLM client. Notice how
+
+00:56:07.456 --> 00:56:09.823
+each step connects directly to the next.
+
+00:56:20.333 --> 00:56:24.642
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:56:24.642 --> 00:56:28.744
+the flow starting at Startup — client
+built, moving through How does the client
+
+00:56:28.744 --> 00:56:33.053
+get its token?, and ending at No failure,
+no restart. Notice how each step connects
+
+00:56:33.053 --> 00:56:34.143
+directly to the next.
+
+00:56:44.633 --> 00:56:50.857
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:56:50.857 --> 00:56:55.805
+the flow starting at pyproject.toml
+edited, moving through uv.lock
+
+00:56:55.805 --> 00:57:01.579
+regenerated?, and ending at Reproducible
+build. Notice how each step connects
+
+00:57:01.579 --> 00:57:03.153
+directly to the next.
+
+00:57:13.667 --> 00:57:18.816
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:57:18.816 --> 00:57:23.778
+the flow starting at Class or function
+with an annotation, moving through Python
+
+00:57:23.778 --> 00:57:28.865
+version?, and ending at Strings everywhere
+— same on all versions. Notice how each
+
+00:57:28.865 --> 00:57:31.037
+step connects directly to the next.
+
+00:57:41.533 --> 00:57:46.315
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:57:46.315 --> 00:57:51.040
+the flow starting at A log call — info or
+exception, moving through Logger filters
+
+00:57:51.040 --> 00:57:55.937
+only that logger's own records, and ending
+at Key can reach the file. Notice how each
+
+00:57:55.937 --> 00:57:57.953
+step connects directly to the next.
+
+00:58:08.467 --> 00:58:13.228
+Take a look at this diagram from the book
+on 2.16 Exercises With Answers. It traces
+
+00:58:13.228 --> 00:58:18.047
+the flow starting at Put the edge behind a
+parameter, moving through Replace it with
+
+00:58:18.047 --> 00:58:22.752
+a fake you can read, and ending at A claim
+you can paste into a review. Notice how
+
+00:58:22.752 --> 00:58:25.047
+each step connects directly to the next.
+
+00:58:35.867 --> 00:58:39.899
+Skills stick when you rebuild the
+classifier patterns independently from
+
+00:58:39.899 --> 00:58:40.347
+scratch.
+
+00:58:41.500 --> 00:58:46.367
+What's New in 2025–2026 shows Maya
+auditing last year's notes line by
+
+00:58:46.367 --> 00:58:50.810
+line—labeling every time-sensitive fact by
+how it was verified.
+
+00:58:51.600 --> 00:58:56.485
+Follow this diagram to see how What's New
+in 2025-2026 prevents common Python AI
+
+00:58:56.485 --> 00:58:56.790
+bugs.
+
+00:59:07.300 --> 00:59:11.660
+Take a look at this diagram from the book
+on How a claim earns its label. It traces
+
+00:59:11.660 --> 00:59:15.548
+the flow starting at A claim in last
+year's notes, moving through Does the
+
+00:59:15.548 --> 00:59:19.856
+vendor or a primary source state it?, and
+ending at Register entry — claim, label,
+
+00:59:19.856 --> 00:59:22.850
+date. Notice how each step connects
+directly to the next.
+
+00:59:33.367 --> 00:59:37.950
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:59:37.950 --> 00:59:42.422
+flow starting at Is this a new service?,
+moving through Pin 3.14, floor 3.12, and
+
+00:59:42.422 --> 00:59:46.950
+record it in an ADR, and ending at Review
+date in the record. Notice how each step
+
+00:59:46.950 --> 00:59:48.607
+connects directly to the next.
+
+00:59:59.100 --> 01:00:04.227
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:00:04.227 --> 01:00:09.416
+flow starting at New OpenAI integration?,
+moving through Responses API — recommended
+
+01:00:09.416 --> 01:00:14.357
+for new projects, and ending at Schema
+moves from responseformat to text.format;
+
+01:00:14.357 --> 01:00:17.940
+add a. Notice how each step connects
+directly to the next.
+
+01:00:28.433 --> 01:00:33.574
+Take a look at this diagram from the book
+on Regulation: dates and penalties. It
+
+01:00:33.574 --> 01:00:38.778
+traces the flow starting at 2 Feb 2025
+Prohibited practices apply, moving through
+
+01:00:38.778 --> 01:00:43.341
+2 Aug 2025 General-purpose model
+obligations apply, and ending at 2 Aug
+
+01:00:43.341 --> 01:00:48.224
+2030 Older public-authority high-risk
+systems. Notice how each step connects
+
+01:00:48.224 --> 01:00:49.573
+directly to the next.
+
+01:01:00.067 --> 01:01:05.042
+Take a look at this diagram from the book
+on What to adopt first. It traces the flow
+
+01:01:05.042 --> 01:01:09.424
+starting at A new feature, release or
+tool, moving through Is it generally
+
+01:01:09.424 --> 01:01:13.866
+available, not preview or beta?, and
+ending at Re-check on the review date.
+
+01:01:13.866 --> 01:01:16.887
+Notice how each step connects directly to
+the next.
+
+01:01:27.733 --> 01:01:31.875
+Keep durable Python principles separate
+from fast-changing version numbers and
+
+01:01:31.875 --> 01:01:32.883
+framework defaults.
+
+01:01:34.067 --> 01:01:38.938
+The Principal Architect's Perspective
+reveals what Priya inspects behind Maya's
+
+01:01:38.938 --> 01:01:43.500
+pull request: dependency policy, audit
+trails, secret safety, and incident
+
+01:01:43.500 --> 01:01:44.117
+readiness.
+
+01:01:44.933 --> 01:01:49.312
+Follow this diagram to see how The
+Principal Architect's Perspective prevents
+
+01:01:49.312 --> 01:01:50.563
+common Python AI bugs.
+
+01:02:01.067 --> 01:02:05.690
+Take a look at this diagram from the book
+on The decision framework. It traces the
+
+01:02:05.690 --> 01:02:10.482
+flow starting at Capstone facts — tickets,
+seconds per call, deadline, moving through
+
+01:02:10.482 --> 01:02:14.936
+Serial time above the deadline?, and
+ending at Record the choice in an ADR with
+
+01:02:14.936 --> 01:02:18.657
+a review date. Notice how each step
+connects directly to the next.
+
+01:02:29.167 --> 01:02:33.526
+Take a look at this diagram from the book
+on The production architecture lens. It
+
+01:02:33.526 --> 01:02:37.671
+traces the flow starting at Ingress API,
+moving through Input validation, and
+
+01:02:37.671 --> 01:02:41.977
+ending at Metrics dashboard. Notice how
+each step connects directly to the next.
+
+01:02:52.467 --> 01:02:56.967
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:56.967 --> 01:03:00.708
+It traces the flow starting at A
+capability the service needs, moving
+
+01:03:00.708 --> 01:03:04.991
+through Is it a differentiator for the
+business?, and ending at Write the ADR —
+
+01:03:04.991 --> 01:03:09.437
+owner, exit cost, review date. Notice how
+each step connects directly to the next.
+
+01:03:19.933 --> 01:03:24.594
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:24.594 --> 01:03:29.142
+It traces the flow starting at Phase 1,
+weeks 0 to 6 Core SDK and internal index,
+
+01:03:29.142 --> 01:03:33.690
+moving through Do the adapters pass the
+contract tests?, and ending at 80 percent
+
+01:03:33.690 --> 01:03:38.013
+adoption within 6 months. Notice how each
+step connects directly to the next.
+
+01:03:48.500 --> 01:03:53.160
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:53.160 --> 01:03:57.651
+It traces the flow starting at A change
+request or defect report, moving through
+
+01:03:57.651 --> 01:04:02.087
+Production defect in the SDK?, and ending
+at Post-incident note and ADR update.
+
+01:04:02.087 --> 01:04:04.950
+Notice how each step connects directly to
+the next.
+
+01:04:15.433 --> 01:04:20.567
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:20.567 --> 01:04:25.454
+It traces the flow starting at Adoption —
+import analysis in CI, moving through
+
+01:04:25.454 --> 01:04:29.969
+Quarterly scorecard, and ending at
+Investigate gaming before celebrating.
+
+01:04:29.969 --> 01:04:33.123
+Notice how each step connects directly to
+the next.
+
+01:04:43.633 --> 01:04:48.884
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:48.884 --> 01:04:53.818
+It traces the flow starting at Proposed,
+moving through Accepted — rollout and
+
+01:04:53.818 --> 01:04:59.005
+owner named, and ending at Supersede with
+a new ADR. Notice how each step connects
+
+01:04:59.005 --> 01:05:00.333
+directly to the next.
+
+01:05:10.833 --> 01:05:15.738
+Take a look at this diagram from the book
+on The Principal Architect Review. It
+
+01:05:15.738 --> 01:05:20.891
+traces the flow starting at Evidence per
+criterion — a file, a test or a dashboard,
+
+01:05:20.891 --> 01:05:25.671
+moving through Do all 8 criteria and 4
+red-flag questions have, and ending at
+
+01:05:25.671 --> 01:05:30.513
+Fix, then re-run the gate. Notice how each
+step connects directly to the next.
+
+01:05:41.333 --> 01:05:45.159
+Write pull requests for the on-call
+engineer six months from now, not just
+
+01:05:45.159 --> 01:05:45.883
+Friday's demo.
+
+01:05:47.067 --> 01:05:51.442
+The interview section offers thirty
+L1-to-L5 interview questions with first-
+
+01:05:51.442 --> 01:05:54.667
+person Principal Architect answers and
+labeled evidence.
+
+01:05:55.467 --> 01:06:00.091
+Follow this diagram to see how Interview
+Questions — From L1 to L5 prevents common
+
+01:06:00.091 --> 01:06:00.937
+Python AI bugs.
+
+01:06:11.433 --> 01:06:15.895
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:06:15.895 --> 01:06:20.304
+traces the flow starting at Key found in a
+public commit, moving through Revoke the
+
+01:06:20.304 --> 01:06:24.394
+key at the provider, and ending at Add
+push protection and a pre-commit scan.
+
+01:06:24.394 --> 01:06:27.103
+Notice how each step connects directly to
+the next.
+
+01:06:37.600 --> 01:06:42.675
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:06:42.675 --> 01:06:47.508
+traces the flow starting at Python LLM
+service to deploy, moving through Traffic
+
+01:06:47.508 --> 01:06:52.401
+spiky and requests short?, and ending at
+Cloud Run. Notice how each step connects
+
+01:06:52.401 --> 01:06:53.670
+directly to the next.
+
+01:07:04.167 --> 01:07:09.157
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:07:09.157 --> 01:07:13.791
+traces the flow starting at Scheduler 06 —
+00 enqueue 300 jobs, moving through
+
+01:07:13.791 --> 01:07:18.663
+Idempotency key already in ledger?, and
+ending at 9 AM report — every document has
+
+01:07:18.663 --> 01:07:22.287
+a status. Notice how each step connects
+directly to the next.
+
+01:07:32.800 --> 01:07:37.816
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:07:37.816 --> 01:07:42.594
+traces the flow starting at Pull request
+opened, moving through uv sync --locked
+
+01:07:42.594 --> 01:07:47.311
+stale lock fails, and ending at Registry
+and SBOM archive by commit. Notice how
+
+01:07:47.311 --> 01:07:49.700
+each step connects directly to the next.
+
+01:08:00.200 --> 01:08:04.854
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:08:04.854 --> 01:08:09.231
+traces the flow starting at Request with
+deadline and token cap, moving through
+
+01:08:09.231 --> 01:08:13.774
+Deadline and budget left?, and ending at
+Manual review or honest error. Notice how
+
+01:08:13.774 --> 01:08:15.990
+each step connects directly to the next.
+
+01:08:26.500 --> 01:08:31.756
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:08:31.756 --> 01:08:36.574
+traces the flow starting at Request enters
+requestid set once, moving through
+
+01:08:36.574 --> 01:08:41.329
+Allowlisted event one line per outcome,
+and ending at Ticket for slow drift.
+
+01:08:41.329 --> 01:08:44.520
+Notice how each step connects directly to
+the next.
+
+01:08:55.033 --> 01:09:00.670
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:09:00.670 --> 01:09:06.306
+traces the flow starting at Inventory — 80
+services, runtime, host, deadline, moving
+
+01:09:06.306 --> 01:09:11.339
+through Past end-of-life or runtime
+deprecated?, and ending at Roll back by
+
+01:09:11.339 --> 01:09:15.633
+config flip. Notice how each step connects
+directly to the next.
+
+01:09:26.133 --> 01:09:30.774
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:09:30.774 --> 01:09:34.973
+traces the flow starting at Service
+starts, moving through Platform issues a
+
+01:09:34.973 --> 01:09:39.393
+workload identity, and ending at Normal
+operation. Notice how each step connects
+
+01:09:39.393 --> 01:09:40.553
+directly to the next.
+
+01:09:51.067 --> 01:09:56.291
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:09:56.291 --> 01:10:01.266
+traces the flow starting at Prevent —
+workload identity, push protection, moving
+
+01:10:01.266 --> 01:10:06.241
+through Limit — scopes, per-key spend
+caps, short lifetime, and ending at Freeze
+
+01:10:06.241 --> 01:10:11.217
+shortened — hours, not days. Notice how
+each step connects directly to the next.
+
+01:10:21.733 --> 01:10:26.297
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:10:26.297 --> 01:10:30.427
+traces the flow starting at Latency or
+cost target is missed, moving through
+
+01:10:30.427 --> 01:10:34.882
+Profile under production-like load, and
+ending at Stay in Python, record the debt.
+
+01:10:34.882 --> 01:10:37.653
+Notice how each step connects directly to
+the next.
+
+01:10:48.500 --> 01:10:53.720
+Anchor Python AI interview answers in I/O
+behavior, typing boundaries, retries, and
+
+01:10:53.720 --> 01:10:54.600
+observability.
+
+01:10:55.767 --> 01:11:00.407
+Chapter 2 closes with an undramatic, rock-
+solid Friday demo—typed, concurrent,
+
+01:11:00.407 --> 01:11:04.107
+secret-safe, and resilient against bad
+replies and rate limits.
+
+01:11:04.900 --> 01:11:09.230
+Follow this diagram to see how Chapter
+Summary prevents common Python AI bugs.
+
+01:11:19.733 --> 01:11:24.525
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:11:24.525 --> 01:11:29.317
+starting at Can a new teammate rebuild it
+with one command?, moving through What
+
+01:11:29.317 --> 01:11:33.809
+shape does every reply promise, and who
+checks it?, and ending at Ready for
+
+01:11:33.809 --> 01:11:37.343
+review. Notice how each step connects
+directly to the next.
+
+01:11:48.167 --> 01:11:53.042
+Boring, well-typed, well-tested Python is
+the highest compliment a production demo
+
+01:11:53.042 --> 01:11:53.577
+can earn.
+
+01:11:54.733 --> 01:11:58.766
+Appendix 2A preserves earlier draft
+material word for word, noting that the
+
+01:11:58.766 --> 01:12:02.153
+main chapter wins wherever versions or
+recommendations diverge.
+
+01:12:03.300 --> 01:12:07.197
+Read Appendix 2A for lineage and rely on
+the main chapter for current
+
+01:12:07.197 --> 01:12:08.440
+implementation habits.
+
+01:12:09.600 --> 01:12:16.544
+Lock Chapter 2 in with L-A-T-E-S: Lock
+with uv, Async bounded concurrency, Typed
+
+01:12:16.544 --> 01:12:23.749
+inside and validated at edges, Error exits
+classified, and Secrets kept out of code
+
+01:12:23.749 --> 01:12:24.530
+and logs.
+
+01:12:25.133 --> 01:12:31.683
+Say L-A-T-E-S back: Locked, Async, Typed,
+Error-handled, Secret-safe.
