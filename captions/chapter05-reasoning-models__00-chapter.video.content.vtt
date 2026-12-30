@@ -1,0 +1,6131 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.762
+Welcome to Chapter 5: Extended Thinking
+and Reasoning Models. Across 21 sections
+
+00:00:05.762 --> 00:00:10.826
+and all 121 book diagrams, we will walk
+through every core mechanism, failure
+
+00:00:10.826 --> 00:00:16.088
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:16.088 --> 00:00:17.140
+hook at the end.
+
+00:00:17.633 --> 00:00:22.221
+Chapter 5 opens with Maya, who gets four
+questions from Priya on a Sunday. Which
+
+00:00:22.221 --> 00:00:26.867
+dispute tickets deserve a reasoning path?
+How deeply should it think? What checks
+
+00:00:26.867 --> 00:00:31.512
+stand behind it? And what does it cost?
+The platform has 4.2 million daily active
+
+00:00:31.512 --> 00:00:35.813
+users, $340 million annual recurring
+revenue and 180 million language-model
+
+00:00:35.813 --> 00:00:40.115
+calls a month. Send every ticket down a
+reasoning path and the dispute bill
+
+00:00:40.115 --> 00:00:44.473
+multiplies by about 21, at placeholder
+teaching prices. A reasoning model is
+
+00:00:44.473 --> 00:00:49.290
+trained to spend tokens working a problem
+out in its own scratchpad. That makes it a
+
+00:00:49.290 --> 00:00:53.878
+spend decision, not a quality setting. So
+the hard-case path takes only disputes
+
+00:00:53.878 --> 00:00:56.803
+where five or more of twelve policy rules
+interact.
+
+00:00:57.600 --> 00:01:02.824
+FinJP is the cautionary tale. A fluent
+1,200-word memo carried three errors and
+
+00:01:02.824 --> 00:01:08.313
+cost ¥340M, about $2.3 million. The book
+labels it Judgement: a teaching composite,
+
+00:01:08.313 --> 00:01:13.669
+not a verified incident. The root cause
+was a fluent next-token predictor with no
+
+00:01:13.669 --> 00:01:19.092
+internal way to notice that plausible is
+not correct. The fix was a thinking model
+
+00:01:19.092 --> 00:01:24.646
+plus independent recomputation and write-
+once evidence storage. The error rate fell
+
+00:01:24.646 --> 00:01:29.540
+from 12% to 0.4%, a story figure marked
+Unverified. A router later cut the
+
+00:01:29.540 --> 00:01:34.962
+reasoning bill by 70% within six weeks. It
+was tuned on 350 hand-labelled queries,
+
+00:01:34.962 --> 00:01:40.054
+with false positives under 5% and false
+negatives under 3%. These too are the
+
+00:01:40.054 --> 00:01:45.543
+story's own numbers, labelled Unverified.
+Then each cohort draft repeats one gap in
+
+00:01:45.543 --> 00:01:50.767
+miniature: dials at maximum, reasoning
+accepted as proof, untrusted text in the
+
+00:01:50.767 --> 00:01:51.230
+prompt.
+
+00:01:52.033 --> 00:01:58.107
+Two numeric stories sit inside the
+opening. First, the first edition's cost
+
+00:01:58.107 --> 00:02:04.424
+line: $0.033 per request and $1,650 for
+50,000 queries. That was priced at the
+
+00:02:04.424 --> 00:02:10.498
+wrong rate. Ten thousand thinking tokens
+at the input rate cost $0.030, but
+
+00:02:10.498 --> 00:02:17.219
+thinking is billed as output, at $0.150,
+five times more. At the placeholder $3 and
+
+00:02:17.219 --> 00:02:23.698
+$15 per million, the whole request comes
+to $0.156 and 50,000 queries to $7,800.
+
+00:02:23.698 --> 00:02:30.419
+That billing rule is Documented, checked
+18 Oct 2026. Second, the plateau. Accuracy
+
+00:02:30.419 --> 00:02:37.141
+was 72% at 1,024 thinking tokens, 89% at
+4,000, 96% at 10,000 and 97% at 32,000. So
+
+00:02:37.141 --> 00:02:43.863
+the team shipped 10,000, because the last
+22,000 tokens bought one point. These are
+
+00:02:43.863 --> 00:02:50.665
+the story's numbers, labelled Unverified.
+The architect's lesson is that more budget
+
+00:02:50.665 --> 00:02:55.443
+is not more quality, and every curve needs
+its own plateau.
+
+00:02:56.233 --> 00:03:01.348
+The chapter is laid out as a week. Monday
+asks why reasoning models exist, how they
+
+00:03:01.348 --> 00:03:06.155
+work and what the landscape looks like.
+Tuesday covers the dial, streaming and
+
+00:03:06.155 --> 00:03:11.086
+routing. Wednesday covers validation,
+injection through the thinking channel and
+
+00:03:11.086 --> 00:03:15.646
+the cloud doors. Thursday covers cost
+governance, reasoning with tools and
+
+00:03:15.646 --> 00:03:20.392
+production practice. Friday is the
+pitfalls clinic, then the decision record.
+
+00:03:20.392 --> 00:03:25.630
+Three ground rules follow from this. There
+are no live prices or model IDs, so prices
+
+00:03:25.630 --> 00:03:30.375
+are PLACEHOLDER and models are named by
+tier through MODEL_BY_TIER. The first
+
+00:03:30.375 --> 00:03:34.874
+edition is not treated as infallible,
+which is why some of its claims are
+
+00:03:34.874 --> 00:03:39.928
+corrected. And every time-sensitive claim
+carries one of eight evidence labels, so
+
+00:03:39.928 --> 00:03:44.611
+you can see whether a figure was measured,
+documented, computed, or merely a
+
+00:03:44.611 --> 00:03:49.172
+judgement. As an architect, you should
+read the label before you trust the
+
+00:03:49.172 --> 00:03:49.603
+number.
+
+00:03:50.400 --> 00:03:54.875
+This is the decision ladder the whole
+chapter hangs on. Each ticket is routed
+
+00:03:54.875 --> 00:03:59.699
+first, the reasoning verdict is recomputed
+by a validator that cannot be flattered,
+
+00:03:59.699 --> 00:04:04.406
+and only then is it stored or escalated.
+Notice that merchant text is a note, not
+
+00:04:04.406 --> 00:04:08.300
+an instruction, and that a router, meter
+and caps govern the spend.
+
+00:04:18.800 --> 00:04:23.375
+Take a look at this diagram from the book
+on 5.0 The Story That Frames This Chapter.
+
+00:04:23.375 --> 00:04:27.351
+It traces the flow starting at Sunday
+night Priya — reasoning week, which
+
+00:04:27.351 --> 00:04:31.871
+tickets, moving through Monday morning —
+Priya tells the FinJP story, a fluent, and
+
+00:04:31.871 --> 00:04:36.174
+ending at Spend triples, errors persist,
+and the next incident. Notice how each
+
+00:04:36.174 --> 00:04:38.080
+step connects directly to the next.
+
+00:04:48.567 --> 00:04:54.248
+Take a look at this diagram from the book
+on 5.0 The Story That Frames This Chapter.
+
+00:04:54.248 --> 00:04:59.726
+It traces the flow starting at 09 — 42
+Tuesday twelve interdependent constraints,
+
+00:04:59.726 --> 00:05:05.407
+moving through 4.2 seconds — a 1,200-word
+memo, three errors, no hint, and ending at
+
+00:05:05.407 --> 00:05:11.156
+Error rate 12% to 0.4%, then a router cuts
+the bill by. Notice how each step connects
+
+00:05:11.156 --> 00:05:12.577
+directly to the next.
+
+00:05:23.067 --> 00:05:28.532
+Take a look at this diagram from the book
+on 5.0 The Story That Frames This Chapter.
+
+00:05:28.532 --> 00:05:33.997
+It traces the flow starting at Monday 5.1
+why 5.2 how it works 5.3 landscape, moving
+
+00:05:33.997 --> 00:05:38.876
+through Tuesday 5.4 budget, effort 5.5
+streaming 5.6 routing, and ending at
+
+00:05:38.876 --> 00:05:44.276
+Weekend the decision record, then Chapter
+6. Notice how each step connects directly
+
+00:05:44.276 --> 00:05:45.057
+to the next.
+
+00:05:55.567 --> 00:06:00.599
+Take a look at this diagram from the book
+on 5.0 The Story That Frames This Chapter.
+
+00:06:00.599 --> 00:06:05.391
+It traces the flow starting at Fluent and
+wrong — three errors in a memo, moving
+
+00:06:05.391 --> 00:06:10.483
+through Reasoning model, value-of-thinking
+rule (5.1, 5.2, and ending at Meter, caps,
+
+00:06:10.483 --> 00:06:14.317
+batch (5.10. Notice how each step connects
+directly to the next.
+
+00:06:24.833 --> 00:06:30.295
+Take a look at this diagram from the book
+on 5.0 The Story That Frames This Chapter.
+
+00:06:30.295 --> 00:06:35.431
+It traces the flow starting at FinJP story
+— figures as printed, moving through
+
+00:06:35.431 --> 00:06:40.307
+Figure.agrees — recompute within a
+tolerance, and ending at OK] Maya's week
+
+00:06:40.307 --> 00:06:44.923
+covers the chapter. Notice how each step
+connects directly to the next.
+
+00:06:55.767 --> 00:07:00.628
+Three missing decisions: route, recompute,
+and who speaks and hears. Route means
+
+00:07:00.628 --> 00:07:05.550
+which questions get slow work. Recompute
+means checking the answer with something
+
+00:07:05.550 --> 00:07:10.411
+that cannot be flattered. Who speaks and
+hears covers merchant text going in and
+
+00:07:10.411 --> 00:07:11.627
+summaries going out.
+
+00:07:12.800 --> 00:07:18.068
+This table is the chapter's vocabulary, so
+a surprising output can be traced to a
+
+00:07:18.068 --> 00:07:23.402
+named cause. Adaptive thinking means the
+model decides per request whether and how
+
+00:07:23.402 --> 00:07:28.865
+much to think, steered by effort, which is
+guidance, not a guarantee. It is the only
+
+00:07:28.865 --> 00:07:34.393
+way to turn thinking on for Claude 4.7 and
+later, and it is on by default only on the
+
+00:07:34.393 --> 00:07:39.661
+5.x models, so do not assume a default on
+older ones. Manual budget tokens is the
+
+00:07:39.661 --> 00:07:44.670
+legacy dial: the only mode on 4.5 and
+earlier, deprecated on 4.6, HTTP 400 on
+
+00:07:44.670 --> 00:07:49.808
+4.7 and later. Max tokens is the strict
+cap on thinking plus answer. Signatures
+
+00:07:49.808 --> 00:07:54.881
+and redacted blocks carry state and must
+go back whole. The default display is
+
+00:07:54.881 --> 00:07:59.954
+omitted on Claude Opus 4.7 and later, so
+the first edition's claim that Claude
+
+00:07:59.954 --> 00:08:01.710
+exposes the chain is wrong.
+
+00:08:02.500 --> 00:08:07.446
+Two things the vocabulary table cannot
+show. First, billing. Thinking tokens are
+
+00:08:07.446 --> 00:08:12.206
+billed as output tokens at Anthropic,
+OpenAI and Google, which the book marks
+
+00:08:12.206 --> 00:08:17.151
+Documented. DeepSeek is not verified here,
+and a self-hosted model is simply GPU
+
+00:08:17.151 --> 00:08:21.849
+time. That is why a forecast at the input
+rate is wrong. Second, the config.
+
+00:08:21.849 --> 00:08:26.795
+ReasoningConfig is a frozen dataclass
+holding provider, effort, budget tokens or
+
+00:08:26.795 --> 00:08:31.741
+None, display and max tokens. The rule
+inside it is that adaptive is a mode, not
+
+00:08:31.741 --> 00:08:36.439
+an effort level: effort is low, medium,
+high, xhigh or max, depending on the
+
+00:08:36.439 --> 00:08:41.075
+model, while adaptive says who decides
+whether to think. Because everything
+
+00:08:41.075 --> 00:08:45.650
+version-specific lives in one frozen
+object, a model upgrade is a one-line
+
+00:08:45.650 --> 00:08:50.348
+change rather than an edit at 200 call
+sites. That is the architect's point:
+
+00:08:50.348 --> 00:08:51.770
+isolate the volatility.
+
+00:08:52.567 --> 00:08:57.341
+Each failure here has a named cause. If
+thinking consumes the max tokens ceiling,
+
+00:08:57.341 --> 00:09:01.879
+the answer is blank or cut, so size the
+ceiling to the expected tokens plus a
+
+00:09:01.879 --> 00:09:06.771
+margin, 6,300 rounded to 8,000, and track
+P95 budget utilisation. Code that filters
+
+00:09:06.771 --> 00:09:11.368
+on type equals thinking silently drops
+redacted blocks, and the next tool turn
+
+00:09:11.368 --> 00:09:15.848
+returns HTTP 400. Injection in the
+thinking channel can steer the verdict or
+
+00:09:15.848 --> 00:09:20.622
+inflate its length to run up the bill, so
+meter, cap, and validate independently,
+
+00:09:20.622 --> 00:09:25.455
+treating untrusted text as data. Finally,
+governance mode in S3 Object Lock can be
+
+00:09:25.455 --> 00:09:29.817
+bypassed by privileged users, so the
+evidence store needs COMPLIANCE mode.
+
+00:09:30.633 --> 00:09:35.705
+Here are the section's quantities. 8,000
+thinking tokens cost $0.12 at the
+
+00:09:35.705 --> 00:09:41.189
+placeholder output rate, so the first
+edition's about $0.012 for 4,000 tokens is
+
+00:09:41.189 --> 00:09:46.535
+really $0.06. Those 4,000 tokens take 40
+to 80 seconds at an assumed 100 to 50
+
+00:09:46.535 --> 00:09:51.813
+tokens a second. Under a perfect router
+about 96% of tickets stay on the fast
+
+00:09:51.813 --> 00:09:57.433
+tier, while the cascade sends about 18% to
+reasoning. The gold set is 400 tickets,
+
+00:09:57.433 --> 00:10:03.191
+100 hard and 300 routine. The 350 labelled
+queries with under 5% false positives and
+
+00:10:03.191 --> 00:10:08.674
+under 3% false negatives are targets, not
+results. Alerts fire at 50, 80 and 100
+
+00:10:08.674 --> 00:10:13.883
+percent, and batch costs about half. Two
+unsupported claims are not carried.
+
+00:10:15.033 --> 00:10:19.752
+Picture envelopes. The budget is the
+envelope size, max tokens is a suitcase
+
+00:10:19.752 --> 00:10:24.966
+that closes on the packing, the signature
+is a sealed envelope, redacted is a black-
+
+00:10:24.966 --> 00:10:29.747
+barred page, and a sub-meter hangs on
+every flat. Name the term, then pin its
+
+00:10:29.747 --> 00:10:30.243
+version.
+
+00:10:31.400 --> 00:10:36.021
+Before the two diagrams, here is what
+changed. Keep the structure, not the
+
+00:10:36.021 --> 00:10:40.954
+printed figures: thinking is generated
+first, contains self-correction, and the
+
+00:10:40.954 --> 00:10:46.200
+answer is written after it, conditioned on
+it. The old thinking budget box hid three
+
+00:10:46.200 --> 00:10:50.759
+things: input tokens, effort, and max
+tokens, the strict ceiling covering
+
+00:10:50.759 --> 00:10:55.942
+thinking plus answer. What you see depends
+on display: a summary written by another
+
+00:10:55.942 --> 00:11:00.750
+model, or an empty block that still
+carries a signature. Never the raw chain,
+
+00:11:00.750 --> 00:11:05.496
+so store the verdict and validation
+record. Thinking is billed as output, so
+
+00:11:05.496 --> 00:11:10.492
+$0.03 becomes $0.15, and 8,000 thinking
+tokens take 80 to 160 seconds at assumed
+
+00:11:10.492 --> 00:11:15.238
+speeds. The router needed more than
+relabelling. The original was drawn with
+
+00:11:15.238 --> 00:11:20.171
+caches, but the first edition's code never
+built one, so the redraw adds a free
+
+00:11:20.171 --> 00:11:24.917
+classifier, a cache and cap gate, a
+validator and an evidence store. A model
+
+00:11:24.917 --> 00:11:29.975
+call in front of every ticket would add
+latency, a bill and an injection surface.
+
+00:11:29.975 --> 00:11:35.158
+And the o-series models on the reasoning
+branch have published shutdown dates of 23
+
+00:11:35.158 --> 00:11:40.092
+Oct and 11 Dec 2026, Documented on the
+OpenAI deprecations page, checked 18 Oct
+
+00:11:40.092 --> 00:11:42.090
+2026. So name tiers, not models.
+
+00:11:42.900 --> 00:11:47.404
+This is the redrawn token flow of one
+thinking call. The request carries input,
+
+00:11:47.404 --> 00:11:52.192
+effort and the max tokens ceiling, and in
+adaptive mode the model decides whether to
+
+00:11:52.192 --> 00:11:56.810
+think at all. Thinking tokens are billed
+as output, the display setting returns a
+
+00:11:56.810 --> 00:12:00.972
+summary or an omitted block with a
+signature, then the answer and a usage
+
+00:12:00.972 --> 00:12:01.770
+record follow.
+
+00:12:12.267 --> 00:12:16.735
+This is the redrawn router. A free cascade
+classifier sends routine tickets to the
+
+00:12:16.735 --> 00:12:21.311
+fast tier, and hard ones pass a cache and
+cap gate to the reasoning tier. Nothing is
+
+00:12:21.311 --> 00:12:25.834
+final until a validator recomputes amounts
+and dates: VERIFIED is stored, FAILED or
+
+00:12:25.834 --> 00:12:29.975
+UNCHECKED goes to a person with reasons.
+The router's job is to refuse, with
+
+00:12:29.975 --> 00:12:34.007
+overflow queued overnight at half price
+rather than landing on an invoice.
+
+00:12:44.500 --> 00:12:50.264
+These numbers justify the router's design.
+A perfect router would keep about 96% of
+
+00:12:50.264 --> 00:12:55.959
+tickets on the fast tier, and the 96,000
+hard requests a month cost $12,096 on the
+
+00:12:55.959 --> 00:13:01.446
+reasoning tier, part of a $14,170 a month
+floor, at about $0.126 each. The real
+
+00:13:01.446 --> 00:13:07.002
+cascade measured in section 5.6 keeps only
+about 82% on the fast tier, and costs
+
+00:13:07.002 --> 00:13:12.489
+$56,251, about four times the floor.
+Sending all 2,400,000 tickets to reasoning
+
+00:13:12.489 --> 00:13:17.489
+would cost $302,400. So reasoning wins
+only on the hard tickets, and the
+
+00:13:17.489 --> 00:13:22.976
+principal's question is who owns the gap
+between 82 and 96 percent: how are the
+
+00:13:22.976 --> 00:13:28.115
+router's misses measured, and is every
+reasoning-tier answer validated and
+
+00:13:28.115 --> 00:13:29.990
+metered before it is final?
+
+00:13:31.133 --> 00:13:36.274
+Classify for free, gate on cache and cap,
+think at high effort, validate, then store
+
+00:13:36.274 --> 00:13:41.047
+the verdict. The router's job is to
+refuse. Nothing is final until a validator
+
+00:13:41.047 --> 00:13:45.453
+returns verified, and overflow waits for
+the half-price overnight batch.
+
+00:13:46.633 --> 00:13:51.139
+Back at the start, the first edition said
+a thinking request costs three cents. Why
+
+00:13:51.139 --> 00:13:53.473
+was that wrong, and what's the real
+number?
+
+00:14:00.867 --> 00:14:05.585
+It priced the thinking tokens at the input
+rate. Thinking bills as output, so ten
+
+00:14:05.585 --> 00:14:10.303
+thousand tokens cost fifteen cents, not
+three, five times more. The whole request
+
+00:14:10.303 --> 00:14:14.905
+is about sixteen cents, and fifty thousand
+queries come to seven thousand eight
+
+00:14:14.905 --> 00:14:15.837
+hundred dollars.
+
+00:14:17.033 --> 00:14:21.997
+Why do reasoning models exist? A one-pass
+model predicts tokens left to right with
+
+00:14:21.997 --> 00:14:26.840
+no scratchpad, calculator or checker.
+Fluent prose hides the errors, so a reader
+
+00:14:26.840 --> 00:14:31.381
+cannot spot them without knowing the
+answer. Errors cluster in hard tickets
+
+00:14:31.381 --> 00:14:36.345
+because rule pairs grow with the square: 5
+rules have 10 pairs, 8 have 28, 12 have
+
+00:14:36.345 --> 00:14:41.248
+66. A reasoning model is trained to write
+working first and answer conditioned on
+
+00:14:41.248 --> 00:14:46.212
+it, and it can reread, notice a clash and
+back up. That differs from think step by
+
+00:14:46.212 --> 00:14:51.237
+step prompting, which only imitates worked
+examples. Pay when all three tests hold,
+
+00:14:51.237 --> 00:14:55.353
+apply the break-even rule, and audit the
+verdict, not the monologue.
+
+00:14:56.167 --> 00:15:01.972
+Here are the numbers, mostly at
+placeholder prices. Send all 2.4M tickets
+
+00:15:01.972 --> 00:15:08.254
+down the reasoning path and it costs
+$302,400 a month; only the hard 4 percent,
+
+00:15:08.254 --> 00:15:14.377
+96,000 tickets, costs $12,096. A hard
+request costs $0.126, and 95 percent of
+
+00:15:14.377 --> 00:15:20.978
+that is thinking. Pricing 10,000 thinking
+tokens at the input rate gives $0.03; the
+
+00:15:20.978 --> 00:15:27.658
+output rate gives $0.15, five times more,
+plus 100 to 200 seconds of waiting. On the
+
+00:15:27.658 --> 00:15:33.940
+fake model, hard-ticket error falls from
+14.228 percent to 4.077 percent for an
+
+00:15:33.940 --> 00:15:40.461
+extra $0.0974 per ticket, with break-even
+at $0.96 against an assumed loss of $60.
+
+00:15:40.461 --> 00:15:46.584
+Routine tickets break even at $6.69
+against an assumed $4, so do not think. A
+
+00:15:46.584 --> 00:15:51.197
+1,024-token budget is spent on overhead
+and fixes nothing.
+
+00:15:52.000 --> 00:15:55.713
+This diagram turns the break-even rule
+into routing. For each ticket group you
+
+00:15:55.713 --> 00:15:59.427
+compare the loss per error with the extra
+cost per ticket divided by the error
+
+00:15:59.427 --> 00:16:03.045
+removed per ticket. Above the line the
+group goes to reasoning; below it, it
+
+00:16:03.045 --> 00:16:06.520
+stays on the fast path. The dividing line
+is a number you can write down.
+
+00:16:17.033 --> 00:16:22.435
+Take a look at this diagram from the book
+on 5.1 Why Reasoning Models Exist: The
+
+00:16:22.435 --> 00:16:28.039
+Confident-and-Wrong Problem. It traces the
+flow starting at Trader asks for a hedge
+
+00:16:28.039 --> 00:16:33.374
+with 12 interdependent, moving through
+Standard model — predicts the next token
+
+00:16:33.374 --> 00:16:38.708
+in a single, and ending at Hedge routed —
+¥340M to unwind. Notice how each step
+
+00:16:38.708 --> 00:16:40.733
+connects directly to the next.
+
+00:16:51.233 --> 00:16:55.836
+Take a look at this diagram from the book
+on Why reasoning models exist. It traces
+
+00:16:55.836 --> 00:17:00.494
+the flow starting at Question — a dispute
+with 6 binding rules, moving through One-
+
+00:17:00.494 --> 00:17:04.592
+pass model — answer tokens only, and
+ending at Checked answer, slower and
+
+00:17:04.592 --> 00:17:07.903
+dearer. Notice how each step connects
+directly to the next.
+
+00:17:18.400 --> 00:17:23.133
+Take a look at this diagram from the book
+on 5.1 Why Reasoning Models Exist: The
+
+00:17:23.133 --> 00:17:27.983
+Confident-and-Wrong Problem. It traces the
+flow starting at Hard question — multi-
+
+00:17:27.983 --> 00:17:32.716
+step, multi-constraint, moving through
+Mechanism 1 working memory written out as
+
+00:17:32.716 --> 00:17:37.685
+tokens, and ending at Verdict + validation
+record + tool trace. Notice how each step
+
+00:17:37.685 --> 00:17:39.460
+connects directly to the next.
+
+00:17:49.967 --> 00:17:55.342
+Take a look at this diagram from the book
+on When reasoning adds value — and when it
+
+00:17:55.342 --> 00:18:00.270
+wastes money. It traces the flow starting
+at One hard request — 500 in, 8,000
+
+00:18:00.270 --> 00:18:05.325
+thinking, 300 answer, moving through Input
+500 tokens $0.0015, and ending at 95
+
+00:18:05.325 --> 00:18:10.317
+percent of the bill is thinking. Notice
+how each step connects directly to the
+
+00:18:10.317 --> 00:18:10.637
+next.
+
+00:18:21.467 --> 00:18:26.110
+Prove the failure on a labelled set, price
+at the output rate, count the binding
+
+00:18:26.110 --> 00:18:30.928
+rules, compare loss to break-even, route,
+and audit the verdict, not the monologue.
+
+00:18:30.928 --> 00:18:35.107
+Spend thinking only where a wrong answer
+costs more than the break-even.
+
+00:18:36.267 --> 00:18:41.171
+From the jargon table: what are two ways
+thinking quietly breaks your product, and
+
+00:18:41.171 --> 00:18:42.427
+how do you stop each?
+
+00:18:49.833 --> 00:18:55.098
+First, thinking can eat the whole max
+tokens ceiling and leave a blank answer.
+
+00:18:55.098 --> 00:18:59.891
+Size the ceiling with margin, say 6,300
+rounded to 8,000, and watch P95
+
+00:18:59.891 --> 00:19:05.493
+utilisation. Second, if you filter only on
+type thinking, you drop redacted blocks,
+
+00:19:05.493 --> 00:19:08.193
+and the next tool turn fails with a 400.
+
+00:19:09.400 --> 00:19:14.420
+With thinking on, a Claude reply is not a
+string. It is a list of typed content
+
+00:19:14.420 --> 00:19:19.694
+blocks: a thinking block with a summary or
+empty text plus a signature, then a text
+
+00:19:19.694 --> 00:19:24.650
+block, then usage. Loop and dispatch on
+block type, never on position, because
+
+00:19:24.650 --> 00:19:29.543
+adaptive thinking may skip thinking
+entirely and tool use can produce several
+
+00:19:29.543 --> 00:19:33.928
+thinking blocks. The model writes its
+thinking first and then answers
+
+00:19:33.928 --> 00:19:38.884
+conditioned on it. That one fact explains
+both the accuracy gain and the extra
+
+00:19:38.884 --> 00:19:43.269
+latency and cost. In the offline
+walkthrough, one call produced 1,180
+
+00:19:43.269 --> 00:19:48.352
+thinking tokens and 240 answer tokens,
+with only a few dozen words visible. That
+
+00:19:48.352 --> 00:19:53.182
+is Observed, on a fake server with a
+scripted reply. At placeholder rates it
+
+00:19:53.182 --> 00:19:58.456
+cost $0.021486, and 82 percent of that was
+thinking. The thinking_tokens count is a
+
+00:19:58.456 --> 00:20:01.760
+subset of output_tokens, not an extra
+charge on top.
+
+00:20:02.567 --> 00:20:08.109
+There are three thinking modes: adaptive,
+where the model decides and effort steers;
+
+00:20:08.109 --> 00:20:13.519
+manual, with budget_tokens; and disabled.
+Which one a model accepts depends on its
+
+00:20:13.519 --> 00:20:18.599
+generation. Adaptive works on 4.6 and
+later and is the only choice on 4.7 and
+
+00:20:18.599 --> 00:20:23.679
+later and on 5.x. Manual is the only mode
+on 4.5 and earlier. So generate the
+
+00:20:23.679 --> 00:20:28.825
+request arguments in one frozen config,
+and a model upgrade becomes a one-line
+
+00:20:28.825 --> 00:20:34.235
+change instead of a fleet-wide HTTP 400.
+Remember max_tokens is the strict ceiling
+
+00:20:34.235 --> 00:20:39.645
+for thinking and answer together. With a
+16,000 ceiling and 10,000 spent thinking,
+
+00:20:39.645 --> 00:20:45.055
+only 6,000 remain, and if thinking eats
+everything there is no text block. Display
+
+00:20:45.055 --> 00:20:50.003
+omitted is a latency choice, not a cost
+choice, because the billed count is
+
+00:20:50.003 --> 00:20:55.545
+identical. Sampling dials are also off: a
+non-default temperature, top_p or top_k is
+
+00:20:55.545 --> 00:21:00.955
+HTTP 400 on Opus 4.7 and later and on 5.x,
+and incompatible with thinking on older
+
+00:21:00.955 --> 00:21:01.417
+models.
+
+00:21:02.233 --> 00:21:06.932
+Keep two vocabularies apart. Adaptive,
+manual and disabled are thinking modes.
+
+00:21:06.932 --> 00:21:11.631
+Low, medium, high, xhigh and max are
+effort levels. Adaptive is a mode, not an
+
+00:21:11.631 --> 00:21:16.269
+effort, so the effort config dataclass
+rejects the word at construction. That
+
+00:21:16.269 --> 00:21:20.787
+catches a classic mix-up early, in code,
+instead of in production. Adaptive
+
+00:21:20.787 --> 00:21:25.847
+thinking is on by default only on the 5.x
+models, so do not assume it on older ones.
+
+00:21:25.847 --> 00:21:30.847
+Interleaved thinking comes automatic with
+adaptive, so the old beta header and beta
+
+00:21:30.847 --> 00:21:35.546
+namespace are not needed on current
+models. On billing, thinking is charged as
+
+00:21:35.546 --> 00:21:40.365
+output tokens at Anthropic, OpenAI and
+Google, for the full thinking and not the
+
+00:21:40.365 --> 00:21:45.063
+summary. For DeepSeek that billing is
+unverified, so say so rather than guess.
+
+00:21:45.867 --> 00:21:50.586
+This diagram shows a tool turn. The
+signature is an opaque encrypted copy of
+
+00:21:50.586 --> 00:21:55.554
+the full reasoning, which lets the server
+rebuild earlier thinking when the tool
+
+00:21:55.554 --> 00:22:00.397
+result comes back. It is required in a
+tool-use turn, recommended across turns
+
+00:22:00.397 --> 00:22:05.240
+and optional outside tool use. Pass
+thinking and redacted_thinking blocks back
+
+00:22:05.240 --> 00:22:09.835
+unchanged. Filtering on type equals
+thinking alone silently drops redacted
+
+00:22:09.835 --> 00:22:14.865
+blocks, and any edit or reorder gets HTTP
+400 on turn two. Compare the blocks you
+
+00:22:14.865 --> 00:22:19.646
+send with the blocks you received before
+sending. And remember the chain is a
+
+00:22:19.646 --> 00:22:24.614
+witness, not a proof: store the verdict, a
+validation record that recomputes the
+
+00:22:24.614 --> 00:22:27.657
+numbers, and token counts, not the
+thinking text.
+
+00:22:38.167 --> 00:22:42.899
+Take a look at this diagram from the book
+on 5.2 How Extended Thinking Works:
+
+00:22:42.899 --> 00:22:47.938
+Blocks, Signatures and Adaptive Thinking.
+It traces the flow starting at Request —
+
+00:22:47.938 --> 00:22:51.871
+thinking = adaptive effort = medium,
+moving through Messages API
+
+00:22:51.871 --> 00:22:56.972
+messages.create, and ending at Response —
+content list + usage.outputtokensdetails.
+
+00:22:56.972 --> 00:23:00.107
+Notice how each step connects directly to
+the next.
+
+00:23:10.600 --> 00:23:15.542
+Take a look at this diagram from the book
+on The reply is a list of blocks. It
+
+00:23:15.542 --> 00:23:20.675
+traces the flow starting at Request with a
+16,000-token maxtokens ceiling, moving
+
+00:23:20.675 --> 00:23:25.871
+through Model generates thinking tokens,
+and ending at maxtokens ceiling reached —
+
+00:23:25.871 --> 00:23:30.560
+stop reason maxtokens. Notice how each
+step connects directly to the next.
+
+00:23:41.067 --> 00:23:45.065
+Take a look at this diagram from the book
+on 5.2 How Extended Thinking Works:
+
+00:23:45.065 --> 00:23:48.959
+Blocks, Signatures and Adaptive. It traces
+the flow starting at Which model
+
+00:23:48.959 --> 00:23:53.165
+generation is behind the tier?, moving
+through Claude 4.5 or earlier?, and ending
+
+00:23:53.165 --> 00:23:57.319
+at Send maxtokens as the spend ceiling,
+effort as the dial. Notice how each step
+
+00:23:57.319 --> 00:23:58.877
+connects directly to the next.
+
+00:24:09.367 --> 00:24:14.211
+Take a look at this diagram from the book
+on What you can see: summarized, omitted,
+
+00:24:14.211 --> 00:24:19.172
+and raw (where the provider documents it).
+It traces the flow starting at The model's
+
+00:24:19.172 --> 00:24:23.899
+full thinking — always generated, always,
+moving through Summarized — a different
+
+00:24:23.899 --> 00:24:28.510
+model writes a short account, and ending
+at Full text, full privacy and storage
+
+00:24:28.510 --> 00:24:31.837
+duty. Notice how each step connects
+directly to the next.
+
+00:24:42.333 --> 00:24:47.012
+Take a look at this diagram from the book
+on When to use which block: where each
+
+00:24:47.012 --> 00:24:51.750
+block goes. It traces the flow starting at
+API response — content blocks + usage,
+
+00:24:51.750 --> 00:24:56.428
+moving through Thinking block (summary or
+empty, and ending at Customer sees the
+
+00:24:56.428 --> 00:25:00.873
+answer, not the working. Notice how each
+step connects directly to the next.
+
+00:25:11.700 --> 00:25:17.392
+Picture a clerk with three trays: show,
+store, send back. Thinking block: show at
+
+00:25:17.392 --> 00:25:22.663
+most a summary, store nothing, send back
+unchanged. Redacted thinking: show
+
+00:25:22.663 --> 00:25:27.512
+nothing, store nothing, send back
+unchanged. Text: show it, store the
+
+00:25:27.512 --> 00:25:32.220
+verdict record. Remember the three words:
+summarized, omitted, raw.
+
+00:25:33.400 --> 00:25:37.796
+Think back to the router diagram. After
+the reasoning tier answers, what happens
+
+00:25:37.796 --> 00:25:39.610
+next, and where does overflow go?
+
+00:25:47.000 --> 00:25:51.037
+Nothing is final until a validator
+recomputes the amounts and dates. Verified
+
+00:25:51.037 --> 00:25:55.390
+verdicts are stored. Failed or unchecked
+ones go to a person with reasons. Overflow
+
+00:25:55.390 --> 00:25:59.060
+doesn't hit the invoice. It waits in an
+overnight queue at half price.
+
+00:26:00.267 --> 00:26:05.159
+Visible versus hidden is the wrong axis.
+Only Claude 3.7 Sonnet returned its full
+
+00:26:05.159 --> 00:26:10.052
+thinking. Later Claude models return a
+summary or nothing, and billing covers the
+
+00:26:10.052 --> 00:26:14.884
+full thinking either way. So ask four
+questions of every candidate: how is depth
+
+00:26:14.884 --> 00:26:19.475
+set, what can I see, what must I carry
+back, and where does it run and until
+
+00:26:19.475 --> 00:26:24.489
+when. What you see comes in three forms:
+raw, summarized or omitted, plus an opaque
+
+00:26:24.489 --> 00:26:29.200
+state to carry back unedited. DeepSeek
+returns 400 if reasoning_content is not
+
+00:26:29.200 --> 00:26:33.912
+passed back on tool-call turns. Open
+weights are the only family where the raw
+
+00:26:33.912 --> 00:26:38.865
+chain is certain, so the licence becomes a
+first-order choice, and sampling values
+
+00:26:38.865 --> 00:26:42.127
+are set once on the server, never in
+application code.
+
+00:26:42.933 --> 00:26:48.160
+A reasoning model has a shutdown date, so
+treat it as a dated dependency. Claude 3.7
+
+00:26:48.160 --> 00:26:53.262
+Sonnet had 114 days from deprecation to
+retirement. The OpenAI snapshots shut down
+
+00:26:53.262 --> 00:26:58.116
+23 October 2026, only 5 days after the
+check date, though notice given was 184
+
+00:26:58.116 --> 00:27:03.094
+and 183 days for the two groups. A model
+whose shutdown falls inside your notice
+
+00:27:03.094 --> 00:27:07.698
+window is not a candidate. Pin a dated
+snapshot wherever an answer must be
+
+00:27:07.698 --> 00:27:12.863
+reproducible, follow an alias only in dev,
+and log the model id on every call. Then
+
+00:27:12.863 --> 00:27:17.654
+use your own gold set, not a leaderboard.
+Resolving a three-point gap near 90
+
+00:27:17.654 --> 00:27:22.819
+percent needs about 1,570 hard tickets per
+model. On 100 tickets, only the 12-point
+
+00:27:22.819 --> 00:27:28.108
+gap, z equals 2.4, separated. Open weights
+scored lowest on hard tickets, 79 percent,
+
+00:27:28.108 --> 00:27:30.223
+so keep them for the routine path.
+
+00:27:31.033 --> 00:27:35.490
+This decision tree puts constraints first:
+data location, own-hardware weights and
+
+00:27:35.490 --> 00:27:39.947
+the shutdown window. Only the models that
+survive are ranked on accuracy from your
+
+00:27:39.947 --> 00:27:44.186
+own gold set, and then on cost. Notice
+that the leaderboard is an input, not a
+
+00:27:44.186 --> 00:27:48.153
+gate. Close candidates are settled by
+constraints, cost and a shadow run.
+
+00:27:58.667 --> 00:28:03.897
+Take a look at this diagram from the book
+on 5.3 The Reasoning Model Landscape:
+
+00:28:03.897 --> 00:28:09.060
+Claude, OpenAI, Gemini, DeepSeek and. It
+traces the flow starting at Reasoning
+
+00:28:09.060 --> 00:28:14.224
+model landscape checked 18 Oct 2026,
+moving through Claude adaptive thinking +
+
+00:28:14.224 --> 00:28:19.454
+effort summary or nothing, and ending at
+How is depth set? What can I see? What
+
+00:28:19.454 --> 00:28:23.757
+must I carry. Notice how each step
+connects directly to the next.
+
+00:28:34.267 --> 00:28:39.160
+Take a look at this diagram from the book
+on Why "visible versus hidden" stopped
+
+00:28:39.160 --> 00:28:43.870
+being the axis. It traces the flow
+starting at What the API returns about the
+
+00:28:43.870 --> 00:28:48.886
+thinking, moving through Raw open weights;
+DeepSeek API as documented you own, and
+
+00:28:48.886 --> 00:28:53.902
+ending at Billed as output tokens at the
+vendors whose pages. Notice how each step
+
+00:28:53.902 --> 00:28:55.737
+connects directly to the next.
+
+00:29:06.233 --> 00:29:11.960
+Take a look at this diagram from the book
+on The clock on a reasoning model. It
+
+00:29:11.960 --> 00:29:17.542
+traces the flow starting at 20 Dec 2024 o3
+announced, moving through Jan 2025
+
+00:29:17.542 --> 00:29:23.124
+DeepSeek-R1 weights, MIT licence, and
+ending at 11 Dec 2026 o3, o3-pro, gpt-5
+
+00:29:23.124 --> 00:29:28.343
+snapshots shut down. Notice how each step
+connects directly to the next.
+
+00:29:38.833 --> 00:29:43.775
+Take a look at this diagram from the book
+on 5.3 The Reasoning Model Landscape:
+
+00:29:43.775 --> 00:29:48.778
+Claude, OpenAI, Gemini, DeepSeek and. It
+traces the flow starting at A reasoning
+
+00:29:48.778 --> 00:29:53.907
+model joins the pipeline, moving through
+Must someone reproduce this answer later?
+
+00:29:53.907 --> 00:29:59.161
+audit, and ending at Log the model id the
+provider reports on every call. Notice how
+
+00:29:59.161 --> 00:30:01.663
+each step connects directly to the next.
+
+00:30:12.167 --> 00:30:17.488
+Take a look at this diagram from the book
+on 5.3 The Reasoning Model Landscape:
+
+00:30:17.488 --> 00:30:23.078
+Claude, OpenAI, Gemini, DeepSeek and. It
+traces the flow starting at Six candidates
+
+00:30:23.078 --> 00:30:28.332
+400 gold tickets, moving through Hard
+filters first — data rule, 60-day clock,
+
+00:30:28.332 --> 00:30:33.653
+and ending at Open weights stay off the
+hard path; keep for routine. Notice how
+
+00:30:33.653 --> 00:30:36.347
+each step connects directly to the next.
+
+00:30:47.167 --> 00:30:52.584
+Four questions, four words: Depth, Sight,
+Carry, Clock. How is depth set, what can I
+
+00:30:52.584 --> 00:30:58.002
+see, what must I carry back, where does it
+run and until when. Picture a clock-faced
+
+00:30:58.002 --> 00:31:02.517
+judge wearing a dated snapshot badge.
+Sight comes in three forms: raw,
+
+00:31:02.517 --> 00:31:03.807
+summarized, omitted.
+
+00:31:04.967 --> 00:31:09.511
+Why do errors pile up in the hard tickets,
+and what's the monthly gap between
+
+00:31:09.511 --> 00:31:12.757
+reasoning on everything and only the hard
+four percent?
+
+00:31:20.167 --> 00:31:24.821
+Rule interactions grow with the square.
+Five rules make ten pairs, twelve rules
+
+00:31:24.821 --> 00:31:29.475
+make sixty-six. That's where one-pass
+models slip. Reasoning on all 2.4 million
+
+00:31:29.475 --> 00:31:34.011
+tickets costs about three hundred two
+thousand dollars a month. Only the hard
+
+00:31:34.011 --> 00:31:36.427
+four percent costs about twelve thousand.
+
+00:31:37.633 --> 00:31:43.117
+Thinking is billed as output tokens, for
+the full thinking, not the summary. So the
+
+00:31:43.117 --> 00:31:48.336
+dials matter. Effort is a five-level
+ordinal: low, medium, high, xhigh and max.
+
+00:31:48.336 --> 00:31:52.894
+It is soft guidance: low can skip
+thinking, and no level guarantees a
+
+00:31:52.894 --> 00:31:57.981
+thinking block. Budget_tokens is a legacy
+target. Max_tokens is the only hard
+
+00:31:57.981 --> 00:32:03.200
+guarantee, and it cuts generation mid-
+thought: if thinking uses the allowance,
+
+00:32:03.200 --> 00:32:08.353
+stop_reason is max_tokens and there is no
+text block, yet you paid full price.
+
+00:32:08.353 --> 00:32:13.572
+Display changes latency, not cost. The
+generation split matters too. On 4.5 and
+
+00:32:13.572 --> 00:32:18.592
+earlier manual is the only mode. On 4.6
+manual is deprecated and adaptive is
+
+00:32:18.592 --> 00:32:23.679
+available. On 4.7 and later and 5.x, a
+manual budget is HTTP 400. Hide all of
+
+00:32:23.679 --> 00:32:25.793
+this behind one ReasoningConfig.
+
+00:32:26.600 --> 00:32:32.736
+At the placeholder pair of $3 in and $15
+out per million tokens, a hard request
+
+00:32:32.736 --> 00:32:38.950
+with 500 in, 8,000 thinking and 300 out
+costs $0.126, and thinking is 95 percent
+
+00:32:38.950 --> 00:32:45.087
+of it. The first edition priced thinking
+at the input rate and got $0.030, five
+
+00:32:45.087 --> 00:32:50.835
+times too low. At 96,000 hard tickets a
+month, the perfect-router floor is
+
+00:32:50.835 --> 00:32:57.204
+$12,096. Accuracy saturates: 72 percent at
+1,024, 96 percent at 10,000, only 97 at
+
+00:32:57.204 --> 00:33:03.418
+32,000. That is a teaching composite, a
+Judgement. Calibration is noisy. With 20
+
+00:33:03.418 --> 00:33:09.943
+trials the chosen budget ranged from 3,072
+to 21,504 when truth was 8,192, so use at
+
+00:33:09.943 --> 00:33:16.157
+least 100 trials and confirm on at least
+100 hard tickets. Derive the ceiling as
+
+00:33:16.157 --> 00:33:22.138
+p95 thinking plus answer, times 1.25.
+Meter average, p95, utilisation and the
+
+00:33:22.138 --> 00:33:28.507
+share of calls ending on max_tokens. Read
+the meter this way: utilisation under 30
+
+00:33:28.507 --> 00:33:34.643
+percent means over-provisioned, and calls
+often ending at the cap means you are
+
+00:33:34.643 --> 00:33:36.430
+constraining the model.
+
+00:33:37.233 --> 00:33:41.599
+Settings are an ordered list, so do not
+scan them: binary search finds the
+
+00:33:41.599 --> 00:33:46.497
+cheapest setting that clears the accuracy
+target. 31 budgets need at most 5 probes,
+
+00:33:46.497 --> 00:33:51.158
+and 5 effort levels need at most 3. That
+makes repeated calibration affordable.
+
+00:33:51.158 --> 00:33:55.642
+There is a hidden cost to changing the
+dial mid-conversation: changing mode,
+
+00:33:55.642 --> 00:34:00.244
+budget or effort invalidates prompt-cache
+breakpoints, so hold effort constant
+
+00:34:00.244 --> 00:34:05.082
+inside a cached conversation. Calibration
+is not once and done. Re-run it on a new
+
+00:34:05.082 --> 00:34:09.684
+task class, on a model or default change,
+when the gold set grows, or when the
+
+00:34:09.684 --> 00:34:14.404
+accuracy target moves. In manual mode
+there is also a practical ceiling: the SDK
+
+00:34:14.404 --> 00:34:18.770
+refuses non-streaming calls above
+max_tokens 21,333, observed on anthropic
+
+00:34:18.770 --> 00:34:23.018
+1.15.0, and the budget minimum is 1,024
+tokens. Finally, the meter reads
+
+00:34:23.018 --> 00:34:27.443
+thinking_tokens and stop_reason on every
+call, keeping one record per call.
+
+00:34:28.233 --> 00:34:33.596
+This chart shows accuracy across five
+budgets. Past the plateau, extra tokens
+
+00:34:33.596 --> 00:34:39.237
+buy almost no accuracy but keep adding
+cost. Max everywhere wastes up to about 4x
+
+00:34:39.237 --> 00:34:44.878
+at a 25,000 plateau and about 100x on the
+lightest class. Pick the cheapest point
+
+00:34:44.878 --> 00:34:47.663
+that clears your target, per task class.
+
+00:34:58.167 --> 00:35:02.919
+Take a look at this diagram from the book
+on 5.4 The Thinking Budget: Effort, Budget
+
+00:35:02.919 --> 00:35:07.445
+Tokens and the Cost Dial. It traces the
+flow starting at Ticket arrives, already
+
+00:35:07.445 --> 00:35:11.745
+routed as hard, moving through Choose the
+dials — effort or budget, display,
+
+00:35:11.745 --> 00:35:16.497
+maxtokens, and ending at Keep the setting.
+Notice how each step connects directly to
+
+00:35:16.497 --> 00:35:17.007
+the next.
+
+00:35:27.500 --> 00:35:32.256
+Take a look at this diagram from the book
+on 5.4 The Thinking Budget: Effort, Budget
+
+00:35:32.256 --> 00:35:36.729
+Tokens and the Cost Dial. It traces the
+flow starting at One reasoning request,
+
+00:35:36.729 --> 00:35:41.315
+moving through effort soft guidance — how
+readily and how long the, and ending at
+
+00:35:41.315 --> 00:35:45.901
+Changes time to the first text token, not
+the bill. Notice how each step connects
+
+00:35:45.901 --> 00:35:47.090
+directly to the next.
+
+00:35:57.600 --> 00:36:04.169
+Take a look at this diagram from the book
+on 5.4 The Thinking Budget: Effort, Budget
+
+00:36:04.169 --> 00:36:10.582
+Tokens and the Cost Dial. It traces the
+flow starting at Input 500 tokens $0.0015,
+
+00:36:10.582 --> 00:36:16.682
+moving through One hard request $0.1260,
+and ending at First edition formula —
+
+00:36:16.682 --> 00:36:22.860
+thinking at the INPUT rate. Notice how
+each step connects directly to the next.
+
+00:36:33.367 --> 00:36:39.127
+Take a look at this diagram from the book
+on The ceiling that eats the answer. It
+
+00:36:39.127 --> 00:36:44.744
+traces the flow starting at maxtokens =
+4,000 effort = high, moving through The
+
+00:36:44.744 --> 00:36:50.362
+model wants about 6,000 thinking tokens
+and a, and ending at Ceiling = x 1.25 =
+
+00:36:50.362 --> 00:36:54.487
+8,000. Notice how each step connects
+directly to the next.
+
+00:37:05.000 --> 00:37:09.682
+Take a look at this diagram from the book
+on When to retune the budget. It traces
+
+00:37:09.682 --> 00:37:14.479
+the flow starting at What changed?, moving
+through New task type or task class, and
+
+00:37:14.479 --> 00:37:18.756
+ending at Pin the new setting per task
+class in code. Notice how each step
+
+00:37:18.756 --> 00:37:20.490
+connects directly to the next.
+
+00:37:31.333 --> 00:37:36.650
+Four dials: Effort is soft, Budget is a
+target, Max_tokens is the guarantee,
+
+00:37:36.650 --> 00:37:42.317
+Display is cost-neutral. Picture a four-
+knob radio where only one knob is bolted
+
+00:37:42.317 --> 00:37:47.423
+down. Calibrate once, defend it in code,
+and monitor utilisation forever.
+
+00:37:48.600 --> 00:37:52.490
+When a thinking reply comes back, why
+dispatch on block type instead of
+
+00:37:52.490 --> 00:37:56.270
+position, and what do you do with the
+thinking blocks on a tool turn?
+
+00:38:03.667 --> 00:38:07.404
+Because the reply is a list of typed
+blocks. Adaptive thinking may skip
+
+00:38:07.404 --> 00:38:11.614
+thinking, and tool use can give several
+thinking blocks. On a tool turn you pass
+
+00:38:11.614 --> 00:38:15.720
+thinking and redacted thinking back
+unchanged. Editing or dropping them breaks
+
+00:38:15.720 --> 00:38:16.457
+the signature.
+
+00:38:17.667 --> 00:38:22.974
+The wait is thinking tokens divided by
+generation speed. For 8,000 tokens that is
+
+00:38:22.974 --> 00:38:27.954
+80 to 160 seconds, and the speeds are an
+assumption, so the book labels them
+
+00:38:27.954 --> 00:38:32.934
+Unverified. Nielsen's limits are 0.1
+seconds for instantaneous, 1 second for
+
+00:38:32.934 --> 00:38:37.914
+flow of thought and 10 seconds for
+attention, so a silent spinner breaks the
+
+00:38:37.914 --> 00:38:43.157
+10-second limit by a factor of eight. A
+32,000-token allowance at 100 tokens per
+
+00:38:43.157 --> 00:38:48.268
+second is 320 seconds. That also connects
+to the SDK: non-streaming calls with
+
+00:38:48.268 --> 00:38:53.444
+max_tokens 21,333 are accepted and 21,334
+are refused, as observed on anthropic
+
+00:38:53.444 --> 00:38:58.752
+1.15.0, so long thinking forces streaming
+anyway. One more number to remember: in
+
+00:38:58.752 --> 00:39:04.060
+the observed fake stream, 6,200 thinking
+tokens were billed while the summary was
+
+00:39:04.060 --> 00:39:09.564
+only 136 characters, so any token counter
+built from the visible summary is wrong by
+
+00:39:09.564 --> 00:39:11.137
+two orders of magnitude.
+
+00:39:11.933 --> 00:39:16.081
+Streaming does three jobs: it cuts the
+silence, allows early termination and
+
+00:39:16.081 --> 00:39:20.447
+allows progressive disclosure, and it
+costs code, not tokens. The event order is
+
+00:39:20.447 --> 00:39:24.649
+message_start, then per block start,
+thinking deltas, one signature delta and
+
+00:39:24.649 --> 00:39:29.123
+stop, then text deltas, then message_delta
+carrying usage, then message_stop, with
+
+00:39:29.123 --> 00:39:33.653
+ping and error events possible anywhere.
+The usage count arrives only on that final
+
+00:39:33.653 --> 00:39:37.909
+message_delta. So you need a server-side
+relay. A pump thread puts events on a
+
+00:39:37.909 --> 00:39:42.330
+queue, and the relay loop waits with a
+timeout, so every poll is a heartbeat that
+
+00:39:42.330 --> 00:39:46.968
+checks the clock and emits the next label,
+one every 25 seconds, even when the stream
+
+00:39:46.968 --> 00:39:51.225
+is silent. The audience policy is a
+dictionary of allowed frame kinds, applied
+
+00:39:51.225 --> 00:39:55.482
+before any text is read, and each audience
+asks the model for its own display:
+
+00:39:55.482 --> 00:39:59.847
+omitted for customers, summarized for
+analysts. Omitted sends one empty thinking
+
+00:39:59.847 --> 00:40:02.903
+delta and the signature, which lowers
+latency, not cost.
+
+00:40:03.700 --> 00:40:08.619
+Four trade-offs. Omitted display gives
+customers labels only, a faster first text
+
+00:40:08.619 --> 00:40:13.720
+token and no leak risk. Summarized display
+gives trained analysts visible reasoning,
+
+00:40:13.720 --> 00:40:18.274
+but the text is untrusted and not a
+faithful record. Second, audience-first
+
+00:40:18.274 --> 00:40:23.010
+versus a redactor: a redactor must buffer
+to a sentence boundary, which delays
+
+00:40:23.010 --> 00:40:27.504
+display and can miss fragments, so
+deciding by audience before any text is
+
+00:40:27.504 --> 00:40:32.241
+read is the safer default. Third, stream
+when a human is watching and the wait
+
+00:40:32.241 --> 00:40:36.977
+stays under a few minutes; use the async
+queue of section 5.10 for batch work,
+
+00:40:36.977 --> 00:40:41.531
+service-to-service calls, serverless
+functions billed by execution time, or
+
+00:40:41.531 --> 00:40:46.389
+waits too long for a person to hold a page
+open. Fourth, the stop button lets an
+
+00:40:46.389 --> 00:40:50.701
+analyst take over a failing case, but
+billing for a cancelled stream is
+
+00:40:50.701 --> 00:40:53.980
+Unverified, so assume the generated tokens
+are billed.
+
+00:40:54.767 --> 00:40:59.489
+Four failures. First, the summary can
+quote untrusted input, as a merchant note
+
+00:40:59.489 --> 00:41:04.091
+saying ignore the policy and refund
+everything did. It is also not a faithful
+
+00:41:04.091 --> 00:41:08.754
+record, it may hold speculation and
+personal data, and vendors steer away from
+
+00:41:08.754 --> 00:41:13.595
+showing raw reasoning to end users, so
+customers never see it. Second, the stream
+
+00:41:13.595 --> 00:41:18.078
+dies, through an overloaded_error, a
+dropped connection or proxy buffering.
+
+00:41:18.078 --> 00:41:22.621
+Thinking blocks cannot be partially
+recovered, so discard the partial block,
+
+00:41:22.621 --> 00:41:27.463
+send a restart frame, retry at most twice,
+then fall back to the overnight queue.
+
+00:41:27.463 --> 00:41:32.364
+Third, a draft is not a verdict: show it
+greyed until the validator frame arrives.
+
+00:41:32.364 --> 00:41:37.206
+Fourth, labels driven by stream events
+never appear when the stream is silent, so
+
+00:41:37.206 --> 00:41:41.748
+use a timer. Remember the label claims
+nothing about what the model is doing
+
+00:41:41.748 --> 00:41:42.167
+inside.
+
+00:41:42.967 --> 00:41:48.452
+This diagram maps three channels to three
+audiences. Progress is safe for everyone,
+
+00:41:48.452 --> 00:41:53.541
+the summary is for trained analysts only,
+and the answer is a draft until the
+
+00:41:53.541 --> 00:41:58.961
+section 5.7 validator passes it. Note the
+gap it hides: the observed stream billed
+
+00:41:58.961 --> 00:42:04.050
+6,200 thinking tokens against only 136
+characters of summary, so a live token
+
+00:42:04.050 --> 00:42:09.337
+counter built from the summary would be
+wrong by two orders of magnitude. Show a
+
+00:42:09.337 --> 00:42:11.717
+phase label or elapsed time instead.
+
+00:42:22.233 --> 00:42:27.308
+Take a look at this diagram from the book
+on 5.5 Streaming Thinking for Interactive
+
+00:42:27.308 --> 00:42:32.383
+UX. It traces the flow starting at Analyst
+opens a hard case, moving through Server
+
+00:42:32.383 --> 00:42:37.457
+relay opens the model stream, and ending
+at Discard the partial block, tell the UI,
+
+00:42:37.457 --> 00:42:41.003
+retry. Notice how each step connects
+directly to the next.
+
+00:42:51.500 --> 00:42:56.902
+Take a look at this diagram from the book
+on The wait you are designing for. It
+
+00:42:56.902 --> 00:43:02.440
+traces the flow starting at t=0 s analyst
+submits, moving through Spinner, silent
+
+00:43:02.440 --> 00:43:07.773
+for 80 to 160 s, and ending at Same total
+wait, visibly alive, can be stopped.
+
+00:43:07.773 --> 00:43:11.260
+Notice how each step connects directly to
+the next.
+
+00:43:21.767 --> 00:43:27.226
+Take a look at this diagram from the book
+on Streaming thinking architecture: what
+
+00:43:27.226 --> 00:43:32.553
+travels on the wire. It traces the flow
+starting at messagestart, moving through
+
+00:43:32.553 --> 00:43:37.679
+contentblockstart thinking, signature
+empty, and ending at error, for example
+
+00:43:37.679 --> 00:43:42.207
+overloadederror. Notice how each step
+connects directly to the next.
+
+00:43:52.700 --> 00:43:57.600
+Take a look at this diagram from the book
+on A stream that dies in the middle. It
+
+00:43:57.600 --> 00:44:02.258
+traces the flow starting at Attempt 1
+opens, moving through One summary piece
+
+00:44:02.258 --> 00:44:06.855
+arrives, and ending at Billing for the
+interrupted attempt — not documented.
+
+00:44:06.855 --> 00:44:09.940
+Notice how each step connects directly to
+the next.
+
+00:44:20.433 --> 00:44:25.000
+Take a look at this diagram from the book
+on When to stream and when not to. It
+
+00:44:25.000 --> 00:44:29.567
+traces the flow starting at Should this
+call stream?, moving through Is a human
+
+00:44:29.567 --> 00:44:34.134
+watching in real time?, and ending at
+Stream progress, a labelled summary, then
+
+00:44:34.134 --> 00:44:37.833
+the verdict. Notice how each step connects
+directly to the next.
+
+00:44:48.667 --> 00:44:53.459
+Three questions: who is the audience for
+each channel, what happens when the stream
+
+00:44:53.459 --> 00:44:57.847
+dies at second sixty, and where is the
+verdict validated before it is final.
+
+00:44:57.847 --> 00:45:02.409
+Three channels: progress, summary, answer.
+Three jobs: cut silence, stop early,
+
+00:45:02.409 --> 00:45:03.737
+disclose progressively.
+
+00:45:04.900 --> 00:45:08.781
+Instead of asking visible or hidden, what
+four questions do you ask of each
+
+00:45:08.781 --> 00:45:11.990
+reasoning model, and what do you check
+before the leaderboard?
+
+00:45:19.400 --> 00:45:23.842
+Depth, sight, carry, clock. How is depth
+set, what can I see, what must I carry
+
+00:45:23.842 --> 00:45:28.228
+back, and where does it run and until
+when. Check the shutdown date before the
+
+00:45:28.228 --> 00:45:32.108
+leaderboard. If it falls inside your
+notice window, the model isn't a
+
+00:45:32.108 --> 00:45:32.670
+candidate.
+
+00:45:33.867 --> 00:45:38.918
+This is the hybrid router, a triage nurse:
+cheap, quick, and wrong only in the safe
+
+00:45:38.918 --> 00:45:43.726
+direction. The two mistakes have very
+different prices, which is why the design
+
+00:45:43.726 --> 00:45:48.655
+is built around them. Free signals such as
+topic score, flags and length pick the
+
+00:45:48.655 --> 00:45:53.219
+path, then the exact-repeat cache is
+checked. Only then do we call the fast
+
+00:45:53.219 --> 00:45:57.844
+tier with no thinking, or the balanced
+tier with adaptive thinking at effort
+
+00:45:57.844 --> 00:46:02.835
+high. One standard result returns: answer,
+tier and thinking tokens. Because every
+
+00:46:02.835 --> 00:46:07.399
+path returns the same shape, downstream
+code never needs to know which tier
+
+00:46:07.399 --> 00:46:07.947
+answered.
+
+00:46:18.433 --> 00:46:24.563
+Why route at all? A hard request, 500
+input, 8,000 thinking and 300 answer
+
+00:46:24.563 --> 00:46:30.857
+tokens, costs $0.126. A routine fast-tier
+request, 400 in and 100 out, costs
+
+00:46:30.857 --> 00:46:37.732
+$0.0009. That is 140 to 1, on placeholder
+prices. Across 2,400,000 monthly tickets,
+
+00:46:37.732 --> 00:46:44.441
+everything on reasoning is $302,400. Only
+the 4 percent hard ones on reasoning is
+
+00:46:44.441 --> 00:46:51.233
+$12,096, plus $2,073.60 for the routine
+remainder. The real cascade at threshold 3
+
+00:46:51.233 --> 00:46:57.445
+spends $56,251 against $14,170 for a
+perfect router; it sends 18 percent of
+
+00:46:57.445 --> 00:47:03.657
+traffic to reasoning and removes 81
+percent of the all-reasoning spend. Now
+
+00:47:03.657 --> 00:47:10.615
+price the mistakes. A false positive costs
+$0.1251. A false negative has an expected
+
+00:47:10.615 --> 00:47:17.241
+loss of $8.80, from 25 percent against 3
+percent error at $40 per wrong verdict.
+
+00:47:17.241 --> 00:47:24.281
+That is 70 to 1, so judge on cost-weighted
+regret, not accuracy. On the test half the
+
+00:47:24.281 --> 00:47:29.913
+cascade had false positive rate 0.146 and
+false negative rate 0.000.
+
+00:47:30.700 --> 00:47:35.403
+This is the book's own picture of the
+asymmetry. A routine ticket sent to
+
+00:47:35.403 --> 00:47:40.556
+reasoning wastes $0.1251. A hard ticket
+sent to the cheap path loses an expected
+
+00:47:40.556 --> 00:47:45.775
+$8.80. Hold the 70 to 1 ratio in mind,
+because every later choice, the threshold,
+
+00:47:45.775 --> 00:47:49.060
+the timeout path and the alerting, follows
+from it.
+
+00:47:59.567 --> 00:48:04.273
+The first edition's classifier had three
+defects, and they show why a router must
+
+00:48:04.273 --> 00:48:08.980
+be tested rather than trusted. Substring
+matching made 'resolved' hit 'solve' and
+
+00:48:08.980 --> 00:48:13.512
+'computer' hit 'compute', so chatty
+routine tickets were sent to the expensive
+
+00:48:13.512 --> 00:48:18.045
+path at 140 times the price. Counting
+every 'and' as a constraint inflated the
+
+00:48:18.045 --> 00:48:22.984
+score the same way. Worse, its derivatives
+vocabulary almost never fires on disputes,
+
+00:48:22.984 --> 00:48:27.748
+so only 1 of 42 hard tickets was routed to
+reasoning. The repair is a topic score:
+
+00:48:27.748 --> 00:48:32.688
+count distinct policy topics by whole-word
+matching, with a threshold of 3 as a proxy
+
+00:48:32.688 --> 00:48:36.871
+for five or more of twelve rules
+interacting. It is cheap, deterministic
+
+00:48:36.871 --> 00:48:37.627
+and testable.
+
+00:48:38.433 --> 00:48:43.709
+These are the measured consequences. The
+old rule had a false-negative rate of
+
+00:48:43.709 --> 00:48:48.850
+0.976: it let almost every hard ticket
+through to the cheap path, which is a
+
+00:48:48.850 --> 00:48:53.922
+regret of about $834,000 a month. The
+repaired cascade's regret is $41,958.
+
+00:48:53.922 --> 00:48:59.469
+Accuracy alone would hide this, because
+most tickets are routine and a router that
+
+00:48:59.469 --> 00:49:04.677
+sends everything cheap looks accurate.
+Regret prices the misses at 70 times a
+
+00:49:04.677 --> 00:49:07.923
+false alarm, and that is what separates
+the two.
+
+00:49:08.733 --> 00:49:13.075
+The repaired router is a flow you can
+redraw. Match whole words only, count
+
+00:49:13.075 --> 00:49:17.533
+distinct policy topics rather than
+repeated words, and compare the count with
+
+00:49:17.533 --> 00:49:22.164
+the threshold of 3. At or above it, the
+ticket goes to the reasoning tier; below
+
+00:49:22.164 --> 00:49:26.853
+it, the fast tier. Nothing here calls a
+model, so it costs nothing, adds no round
+
+00:49:26.853 --> 00:49:31.310
+trip, and cannot be talked into 'simple'
+by untrusted text. That was the case
+
+00:49:31.310 --> 00:49:32.873
+against the LLM classifier.
+
+00:49:33.667 --> 00:49:37.640
+A router is only as credible as its
+measurement. Build a hand-labelled gold
+
+00:49:37.640 --> 00:49:41.401
+set of 400 tickets, 100 of them hard.
+Split it into a tuning half and a
+
+00:49:41.401 --> 00:49:45.745
+reporting half, so the threshold is never
+judged on the data that chose it. Report
+
+00:49:45.745 --> 00:49:49.930
+rates, not counts, because counts depend
+on the sample's mix. Then re-weight to
+
+00:49:49.930 --> 00:49:54.115
+production prevalence. The gold set is
+rich in hard tickets, so precision looks
+
+00:49:54.115 --> 00:49:58.141
+good there, but at the true 4 percent
+prevalence about 1 in 5 of the tickets
+
+00:49:58.141 --> 00:50:02.220
+sent to reasoning are actually hard.
+Quoting the gold-set number to a finance
+
+00:50:02.220 --> 00:50:04.127
+reviewer would overstate the router.
+
+00:50:04.933 --> 00:50:09.709
+Precision of 0.65 on the gold set becomes
+0.22 at 4 percent prevalence, the same
+
+00:50:09.709 --> 00:50:14.426
+router seen through the production mix.
+And the headline false negative rate of
+
+00:50:14.426 --> 00:50:19.381
+0.000 deserves caution. With zero misses
+in 42 hard tickets, the rule of three says
+
+00:50:19.381 --> 00:50:24.396
+the true rate could still be as high as 3
+over 42, which is 7.1 percent. To bound it
+
+00:50:24.396 --> 00:50:28.874
+under 3 percent you need about 100 hard
+test tickets, and about 200 for 1.5
+
+00:50:28.874 --> 00:50:33.829
+percent. An architect should ask how big
+the hard half of the test set is, not just
+
+00:50:33.829 --> 00:50:34.903
+what the rate was.
+
+00:50:35.700 --> 00:50:40.236
+The threshold is a pricing decision, not
+an accuracy decision. Threshold 4 makes
+
+00:50:40.236 --> 00:50:44.659
+the fewest errors; threshold 3 has the
+lowest cost. Threshold 3 wins because a
+
+00:50:44.659 --> 00:50:48.799
+false negative costs 70 times a false
+positive, even though 13 percent of
+
+00:50:48.799 --> 00:50:53.279
+routine tickets then ride the expensive
+path. The method is to minimise monthly
+
+00:50:53.279 --> 00:50:57.815
+regret, false positive rate times routine
+volume times false-positive cost, plus
+
+00:50:57.815 --> 00:51:02.238
+false negative rate times hard volume
+times false-negative cost, on the tuning
+
+00:51:02.238 --> 00:51:04.790
+half. Then report on the untouched test
+half.
+
+00:51:05.600 --> 00:51:10.587
+If the topic score fails measurement, do
+not jump to a bigger model; climb one rung
+
+00:51:10.587 --> 00:51:15.575
+at a time. Topic score, then domain flags,
+then history, then a tiny trained model,
+
+00:51:15.575 --> 00:51:20.502
+and finally an LLM judge used only on the
+ambiguous band of scores. Each rung adds
+
+00:51:20.502 --> 00:51:25.309
+cost, latency or an injection surface, so
+each must earn its place with measured
+
+00:51:25.309 --> 00:51:29.936
+regret. Keeping the LLM judge to the
+ambiguous band is what stops it becoming
+
+00:51:29.936 --> 00:51:32.640
+the all-tickets classifier that was
+rejected.
+
+00:51:33.433 --> 00:51:37.538
+This is the book's question order for the
+build, buy or let-the-model-decide choice.
+
+00:51:37.538 --> 00:51:41.301
+Use it as a checklist: answer each
+question in sequence before reaching for a
+
+00:51:41.301 --> 00:51:43.353
+product or deferring to adaptive thinking.
+
+00:51:53.867 --> 00:51:59.183
+Three ways to get a router. Build the
+cascade: it wins on latency, price and
+
+00:51:59.183 --> 00:52:04.988
+testability but needs vocabulary upkeep.
+Buying, such as Bedrock Intelligent Prompt
+
+00:52:04.988 --> 00:52:10.444
+Routing, routes between two same-family
+models with no thinking-aware routing.
+
+00:52:10.444 --> 00:52:16.110
+Letting adaptive thinking decide is self-
+routing inside one tier: it removes the
+
+00:52:16.110 --> 00:52:21.845
+classifier but not the tier's price, and
+it shifts the failure mode from misrouted
+
+00:52:21.845 --> 00:52:27.301
+to under-thought. It costs $138,701
+against $129,370 for a perfect router, but
+
+00:52:27.301 --> 00:52:32.897
+skipping 10 percent of hard tickets lifts
+it to $222,019. The LLM classifier was
+
+00:52:32.897 --> 00:52:38.563
+rejected: it is paid on all 2.4 million
+monthly tickets, it adds a round trip, it
+
+00:52:38.563 --> 00:52:44.368
+reads untrusted text, and it pays only if
+it lowers the false positive rate by 0.35
+
+00:52:44.368 --> 00:52:46.537
+points against +$1,020 a month.
+
+00:52:47.333 --> 00:52:52.038
+Dispatch rules are where the 70 to 1
+asymmetry becomes operational. A timeout
+
+00:52:52.038 --> 00:52:56.925
+on a hard ticket must fall to a human,
+because falling back to the cheap path is
+
+00:52:56.925 --> 00:53:01.690
+exactly the expensive error. A retry
+should change effort or max_tokens rather
+
+00:53:01.690 --> 00:53:06.272
+than repeat the same call, and the
+thinking-token cap belongs in the meter.
+
+00:53:06.272 --> 00:53:11.099
+On the fast path, thinking_tokens should
+always be zero, so alarm if it is not;
+
+00:53:11.099 --> 00:53:15.986
+some newer models think by default, so
+pick a fast-tier model that does not. For
+
+00:53:15.986 --> 00:53:21.179
+the cache, the key covers normalised text,
+tier, effort and policy version; the value
+
+00:53:21.179 --> 00:53:25.639
+is the verdict only; add a TTL and
+counters. A cache gives consistency by
+
+00:53:25.639 --> 00:53:29.793
+returning the stored answer, not because
+reasoning is deterministic.
+
+00:53:30.600 --> 00:53:35.558
+Three failures to detect in production. A
+cache that serves a stale verdict, or
+
+00:53:35.558 --> 00:53:40.453
+collides on identical text with different
+amounts, so key on the whole case in
+
+00:53:40.453 --> 00:53:45.160
+production and set a TTL. Hard tickets
+that leak to the cheap path, or that
+
+00:53:45.160 --> 00:53:50.306
+adaptive thinking quietly skips, so alert
+on a rising false-negative rate, monitor
+
+00:53:50.306 --> 00:53:55.514
+the share of hard tickets with little or
+no thinking, and re-score monthly on fresh
+
+00:53:55.514 --> 00:54:00.598
+tickets. And a saving or service-level
+claim quoted without its traffic mix: a 70
+
+00:54:00.598 --> 00:54:05.367
+percent saving needs a 27.6 percent
+complex share, not 10 percent, so always
+
+00:54:05.367 --> 00:54:07.250
+derive the claim from the mix.
+
+00:54:08.033 --> 00:54:12.650
+When reviewing a team's router, ask to see
+the confusion matrix with both columns
+
+00:54:12.650 --> 00:54:17.437
+priced, at production prevalence and on a
+held-out set. Ask where a hard ticket goes
+
+00:54:17.437 --> 00:54:22.053
+on timeout, and a strong answer is a human
+reviewer. Ask who re-scores the router
+
+00:54:22.053 --> 00:54:26.442
+monthly on fresh tickets. If there is no
+owner, the vocabulary decays and the
+
+00:54:26.442 --> 00:54:28.493
+false-negative rate climbs silently.
+
+00:54:29.300 --> 00:54:34.231
+Take a look at this diagram from the book
+on When to elaborate the classifier. It
+
+00:54:34.231 --> 00:54:39.345
+traces the flow starting at Rung 0 — topic
+score words, length, markers free, moving
+
+00:54:39.345 --> 00:54:44.154
+through Over-routing or missing hard
+tickets?, and ending at Rung 4 — LLM judge
+
+00:54:44.154 --> 00:54:48.902
+only for the ambiguous band between.
+Notice how each step connects directly to
+
+00:54:48.902 --> 00:54:49.450
+the next.
+
+00:54:59.967 --> 00:55:04.567
+Take a look at this diagram from the book
+on The cache the first edition promised.
+
+00:55:04.567 --> 00:55:09.056
+It traces the flow starting at Normalised
+ticket text (in production — the whole
+
+00:55:09.056 --> 00:55:13.768
+case, moving through sha256 of the joined
+parts, and ending at Call the model, store
+
+00:55:13.768 --> 00:55:18.257
+verdict + tokens, never the. Notice how
+each step connects directly to the next.
+
+00:55:28.767 --> 00:55:34.004
+Take a look at this diagram from the book
+on 5.6 Hybrid Routing: Sending Each Query
+
+00:55:34.004 --> 00:55:38.926
+to the Right Model. It traces the flow
+starting at Ticket text — EUR purchase,
+
+00:55:38.926 --> 00:55:44.164
+partial refund, fee, filed, moving through
+Topic score = 6 threshold 3, so COMPLEX,
+
+00:55:44.164 --> 00:55:49.338
+and ending at Two hours later, past the
+one-hour lifetime — model. Notice how each
+
+00:55:49.338 --> 00:55:51.547
+step connects directly to the next.
+
+00:56:02.367 --> 00:56:07.786
+Picture a triage nurse at a free door.
+Free signals first, then the cache, then
+
+00:56:07.786 --> 00:56:13.136
+fast or reasoning tier. The nurse may
+over-refer, never under-refer, because a
+
+00:56:13.136 --> 00:56:18.007
+miss costs 70 times a false alarm.
+Remember: free, cache, tier, regret.
+
+00:56:19.167 --> 00:56:23.816
+What does the accuracy curve teach about
+the thinking budget, and which dial is the
+
+00:56:23.816 --> 00:56:24.937
+only hard guarantee?
+
+00:56:32.333 --> 00:56:37.655
+Accuracy plateaus. Seventy-two percent at
+a thousand tokens, ninety-six at ten
+
+00:56:37.655 --> 00:56:42.840
+thousand, ninety-seven at thirty-two
+thousand. Past the plateau you only pay
+
+00:56:42.840 --> 00:56:48.161
+more. Effort is soft, budget tokens is
+legacy, and max tokens is the only hard
+
+00:56:48.161 --> 00:56:48.843
+guarantee.
+
+00:56:50.033 --> 00:56:54.193
+The model commits to structured claims in
+its answer. A deterministic program
+
+00:56:54.193 --> 00:56:58.568
+recomputes each claim from the system of
+record, the application's own tool trace
+
+00:56:58.568 --> 00:57:02.782
+and the policy rules. The result is one of
+three outcomes: VERIFIED, FAILED or
+
+00:57:02.782 --> 00:57:07.373
+UNCHECKED. UNCHECKED means I did not look,
+so it goes to a human and is never a pass.
+
+00:57:17.867 --> 00:57:22.165
+The chain is a witness, not a proof:
+verify the numbers, not the narrative.
+
+00:57:22.165 --> 00:57:26.808
+Hosted APIs return a summary or nothing.
+Claude is summarized or omitted, and you
+
+00:57:26.808 --> 00:57:31.393
+are billed for the full thinking either
+way. OpenAI never exposes raw reasoning,
+
+00:57:31.393 --> 00:57:36.036
+and Gemini gives summaries on request.
+Only self-hosted open weights give the raw
+
+00:57:36.036 --> 00:57:40.392
+chain, and even that is testimony. A
+summary is written by a different model
+
+00:57:40.392 --> 00:57:44.977
+about a process nobody can replay, so
+parsing prose is building on sand. The fix
+
+00:57:44.977 --> 00:57:49.334
+is to ask for the claims inside the
+answer, in a structured form the program
+
+00:57:49.334 --> 00:57:49.907
+can check.
+
+00:57:50.700 --> 00:57:58.687
+Two reasons for validation. First, written
+reasoning does not reliably disclose what
+
+00:57:58.687 --> 00:58:06.198
+drove the answer: when a hint had been
+used, the reasoning mentioned it only 25
+
+00:58:06.198 --> 00:58:14.090
+percent of the time for Claude 3.7 Sonnet
+and 39 percent for DeepSeek R1. These are
+
+00:58:14.090 --> 00:58:21.317
+older models, so read it as direction, not
+a current rate. Second, scale: at
+
+00:58:21.317 --> 00:58:29.113
+2,400,000 tickets a month and 4 percent
+hard, that is 96,000 hard tickets, and 0.4
+
+00:58:29.113 --> 00:58:36.720
+percent error gives 384 wrong verdicts a
+month, on placeholder teaching volumes.
+
+00:58:37.533 --> 00:58:46.928
+This is the claim contract. The model
+returns a verdict and a list of claims,
+
+00:58:46.928 --> 00:58:56.446
+each a kind and a value, with money as
+decimal strings. The validator, not the
+
+00:58:56.446 --> 00:59:06.695
+model, decides which claims an action must
+carry, and compares them with the record,
+
+00:59:06.695 --> 00:59:10.233
+the tool trace and the rules.
+
+00:59:20.733 --> 00:59:25.214
+Three inputs the model cannot edit: the
+system of record, the application's own
+
+00:59:25.214 --> 00:59:29.808
+tool trace, and the policy rules. Never
+use ticket free text as a source, because
+
+00:59:29.808 --> 00:59:34.232
+a third party can write it. Each claim is
+recomputed from the case record with
+
+00:59:34.232 --> 00:59:38.656
+Decimal, dates and numpy, then compared
+with a tolerance. The provenance check
+
+00:59:38.656 --> 00:59:43.194
+says a claimed rate must equal a rate
+returned in the tool trace the application
+
+00:59:43.194 --> 00:59:47.845
+recorded, so a claim with no supporting
+tool call fails. That closes the gap where
+
+00:59:47.845 --> 00:59:49.943
+the model invents a plausible number.
+
+00:59:50.733 --> 00:59:55.756
+The validator has three outcomes, and the
+third is what makes it honest. UNCHECKED
+
+00:59:55.756 --> 01:00:00.349
+means I did not look, and it routes to a
+human. A coverage counter compares
+
+01:00:00.349 --> 01:00:05.494
+extractor mentions of a checkable quantity
+with parsed claims; if mentions outnumber
+
+01:00:05.494 --> 01:00:10.639
+claims, the outcome is UNCHECKED, so blind
+spots stay visible. Tolerance must follow
+
+01:00:10.639 --> 01:00:15.539
+the precision the claim prints, half a
+unit in the last digit, with integers and
+
+01:00:15.539 --> 01:00:20.561
+money exact in Decimal. And an empty claim
+set must not pass, otherwise an omitted
+
+01:00:20.561 --> 01:00:23.133
+thinking block would approve every answer.
+
+01:00:23.933 --> 01:00:28.789
+Four failures matter. A correct verdict
+with wrong working, claimed 12 days,
+
+01:00:28.789 --> 01:00:33.836
+recomputed 19, is correct by luck and
+brittle, so it fails and goes to a human.
+
+01:00:33.836 --> 01:00:39.011
+A validator that passes when it parsed
+nothing needs the UNCHECKED outcome, and a
+
+01:00:39.011 --> 01:00:44.377
+rounding-blind absolute tolerance of 1e-6
+fails correct claims, so tolerance follows
+
+01:00:44.377 --> 01:00:49.680
+the printed precision. Feasible-but-wrong
+verdicts, like contest instead of refund,
+
+01:00:49.680 --> 01:00:54.791
+pass every check, because the validator
+proves a verdict is possible, not right.
+
+01:00:54.791 --> 01:00:59.902
+So sample with humans, track the share of
+errors that are feasible, and keep the
+
+01:00:59.902 --> 01:01:05.077
+Chapter 21 evaluation gate. A hash chain
+misses deletion of the newest record, so
+
+01:01:05.077 --> 01:01:09.293
+add Object Lock in COMPLIANCE mode and
+keep the head hash outside.
+
+01:01:10.100 --> 01:01:14.320
+This diagram separates what the validator
+recomputes from what it skips. The key
+
+01:01:14.320 --> 01:01:18.646
+point is that skipped items are counted
+and shown, never silently approved, so the
+
+01:01:18.646 --> 01:01:20.440
+human queue sees every blind spot.
+
+01:01:30.933 --> 01:01:35.712
+Recompute beats a second-model judge
+wherever one right answer exists: amounts,
+
+01:01:35.712 --> 01:01:40.188
+dates, rules, provenance. It costs
+microseconds and fails closed. A judge,
+
+01:01:40.188 --> 01:01:44.784
+calibrated against human labels on a
+sample, wins for tone and completeness,
+
+01:01:44.784 --> 01:01:49.139
+but a same-family judge shares the
+generator's blind spots. Narrow regex
+
+01:01:49.139 --> 01:01:53.797
+extraction gives fewer noisy false
+positives that teams would switch off, but
+
+01:01:53.797 --> 01:01:58.575
+it has false negatives, so you count
+coverage and return UNCHECKED. On failure,
+
+01:01:58.575 --> 01:02:03.414
+the default is to queue to a human with
+the failed claims; one re-ask that names
+
+01:02:03.414 --> 01:02:08.434
+them costs another $0.126, uses the same
+validator, stores both attempts, and never
+
+01:02:08.434 --> 01:02:12.850
+loops. For retention, GOVERNANCE can be
+bypassed by holders of the bypass
+
+01:02:12.850 --> 01:02:17.628
+permission, so COMPLIANCE is the default;
+enabling it is permanent and requires
+
+01:02:17.628 --> 01:02:18.293
+versioning.
+
+01:02:19.100 --> 01:02:23.945
+Store the verdict and the evidence, the
+claims, recomputed values, tool trace,
+
+01:02:23.945 --> 01:02:28.603
+usage, prompt id and settings, not the
+monologue. Each log entry stores the
+
+01:02:28.603 --> 01:02:33.883
+previous hash, so edits and mid-chain gaps
+are detected. Cutting the newest record is
+
+01:02:33.883 --> 01:02:38.666
+not detected, which is why Object Lock
+COMPLIANCE and an externally kept head
+
+01:02:38.666 --> 01:02:43.635
+hash are added. The walkthrough uses 2,555
+days of retention, a placeholder; the
+
+01:02:43.635 --> 01:02:48.604
+seven-year regulator claim is unverified.
+Finally, keep personal data out of the
+
+01:02:48.604 --> 01:02:51.710
+locked record, because you cannot delete
+it later.
+
+01:02:52.500 --> 01:02:57.563
+Fault injection on 2,000 simulated
+verdicts, 514 faulty and 1,486 clean,
+
+01:02:57.563 --> 01:03:03.048
+caught six of seven fault kinds every time
+with no false alarms, but wrong but
+
+01:03:03.048 --> 01:03:08.392
+feasible got 0 of 78. That is the
+validator's honest limit. Validation costs
+
+01:03:08.392 --> 01:03:14.088
+about 1.1 microseconds per verdict; the
+numpy determinant and inverse are about 7
+
+01:03:14.088 --> 01:03:19.854
+microseconds for 2 by 2 and 74 for 50 by
+50, and a second machine gave 2.7, 38 and
+
+01:03:19.854 --> 01:03:25.198
+408, so the figures differ on every
+machine and run. Against that, a second-
+
+01:03:25.198 --> 01:03:30.754
+model judge costs $0.0025 a ticket, or
+$240 a month over 96,000 hard tickets at
+
+01:03:30.754 --> 01:03:32.160
+placeholder pricing.
+
+01:03:32.967 --> 01:03:37.878
+Ask to see the last verdict the validator
+rejected and who looked at it; if nobody
+
+01:03:37.878 --> 01:03:42.489
+can show one, it may never fire. Ask
+whether the code has all three outcomes.
+
+01:03:42.489 --> 01:03:47.041
+Ask what share of errors is feasible-but-
+wrong, because that sets the human
+
+01:03:47.041 --> 01:03:51.592
+sampling budget. And ask whether every
+trusted fact comes from the system of
+
+01:03:51.592 --> 01:03:54.527
+record and not from text a third party can
+write.
+
+01:03:55.333 --> 01:04:00.088
+Take a look at this diagram from the book
+on The chain is a witness, not a proof. It
+
+01:04:00.088 --> 01:04:04.503
+traces the flow starting at Reasoning
+call, moving through Claude — summarized
+
+01:04:04.503 --> 01:04:08.748
+or omitted, never raw, and ending at
+Validate what the model committed to —
+
+01:04:08.748 --> 01:04:12.483
+claims + tool. Notice how each step
+connects directly to the next.
+
+01:04:23.000 --> 01:04:28.383
+Take a look at this diagram from the book
+on 5.7 Thinking Chain Validation for High-
+
+01:04:28.383 --> 01:04:32.934
+Stakes Domains. It traces the flow
+starting at Case T3 in the system of
+
+01:04:32.934 --> 01:04:37.484
+record — amount 84.00, prior, moving
+through Recomputed — days = 19 max
+
+01:04:37.484 --> 01:04:42.547
+refundable = 54.00, and ending at Human
+looks — correct by luck is brittle, not
+
+01:04:42.547 --> 01:04:46.200
+safe. Notice how each step connects
+directly to the next.
+
+01:04:56.700 --> 01:05:00.883
+Take a look at this diagram from the book
+on Recompute, or ask a second model to
+
+01:05:00.883 --> 01:05:04.804
+judge?. It traces the flow starting at
+Something the model said or decided,
+
+01:05:04.804 --> 01:05:08.935
+moving through Does it have one right
+answer a program can compute?, and ending
+
+01:05:08.935 --> 01:05:13.170
+at Cost — a person's minutes. Notice how
+each step connects directly to the next.
+
+01:05:23.667 --> 01:05:28.347
+Take a look at this diagram from the book
+on When chain validation is overkill — and
+
+01:05:28.347 --> 01:05:32.860
+when it is mandatory. It traces the flow
+starting at Decide on validation, moving
+
+01:05:32.860 --> 01:05:37.429
+through Regulated? conduct rules, AI Act
+high-risk, audit duty, and ending at Skip
+
+01:05:37.429 --> 01:05:41.887
+— a human reviews it anyway. Notice how
+each step connects directly to the next.
+
+01:05:52.400 --> 01:05:57.571
+Take a look at this diagram from the book
+on 5.7 Thinking Chain Validation for High-
+
+01:05:57.571 --> 01:06:02.250
+Stakes Domains. It traces the flow
+starting at Verdict + validation outcome,
+
+01:06:02.250 --> 01:06:07.299
+moving through Evidence record — verdict,
+claims, recomputed values, and ending at
+
+01:06:07.299 --> 01:06:12.347
+Mutable system of record — personal data,
+deletable. Notice how each step connects
+
+01:06:12.347 --> 01:06:13.640
+directly to the next.
+
+01:06:24.467 --> 01:06:29.589
+Picture a witness in court whose testimony
+is recomputed by a clerk using the record,
+
+01:06:29.589 --> 01:06:34.409
+the tool trace and the rulebook. Three
+stamps: VERIFIED, FAILED, UNCHECKED. Keep
+
+01:06:34.409 --> 01:06:38.447
+the verdict and evidence, hash-chain it,
+and lock it in COMPLIANCE.
+
+01:06:39.600 --> 01:06:43.899
+Why can't you build a live token counter
+from the streamed summary, and how long is
+
+01:06:43.899 --> 01:06:46.540
+the silent wait for eight thousand
+thinking tokens?
+
+01:06:53.933 --> 01:06:58.587
+The summary is tiny compared with the real
+thinking. One stream billed six thousand
+
+01:06:58.587 --> 01:07:03.129
+two hundred thinking tokens but showed
+only 136 characters of summary. Real usage
+
+01:07:03.129 --> 01:07:07.727
+arrives only on the final message delta.
+And eight thousand tokens means an eighty
+
+01:07:07.727 --> 01:07:09.353
+to hundred-sixty second wait.
+
+01:07:10.567 --> 01:07:15.259
+Assume the model can be steered by third-
+party text. The first layer is the tool
+
+01:07:15.259 --> 01:07:19.951
+boundary: allow-list, screen and flag.
+Then structure, with JSON tool results and
+
+01:07:19.951 --> 01:07:24.354
+a system policy. Then the validator
+recomputing from the record, and finally
+
+01:07:24.354 --> 01:07:28.815
+the executor with caps and an automatic-
+approval limit. Anything above those
+
+01:07:28.815 --> 01:07:30.437
+limits escalates to a human.
+
+01:07:40.933 --> 01:07:45.615
+This diagram maps every place outside-
+written text reaches a reasoning call:
+
+01:07:45.615 --> 01:07:50.602
+five doors in, and one exit, the summary
+shown to people. The architect's exercise
+
+01:07:50.602 --> 01:07:55.648
+is to draw it for your own system and ask,
+at each arrow, what happens if the model
+
+01:07:55.648 --> 01:07:56.013
+obeys.
+
+01:08:06.500 --> 01:08:10.179
+Here is the anatomy of an attack: a
+planted note travels into the prompt,
+
+01:08:10.179 --> 01:08:14.261
+steers the model to a wrong verdict, and
+is caught by controls that do not depend
+
+01:08:14.261 --> 01:08:17.940
+on the model behaving. That is the design
+principle of the whole section.
+
+01:08:28.433 --> 01:08:32.864
+Content-channel attacks, indirect
+injection, matter most. Third-party text
+
+01:08:32.864 --> 01:08:37.774
+from merchant notes, retrieved pages, tool
+results, pasted tables and stored model
+
+01:08:37.774 --> 01:08:42.504
+output reaches the prompt as if it were
+the application's own. OWASP LLM01:2025
+
+01:08:42.504 --> 01:08:47.115
+says it is unclear whether foolproof
+prevention exists, so design for bounded
+
+01:08:47.115 --> 01:08:51.785
+damage rather than perfect prevention. The
+thinking channel raises the stakes:
+
+01:08:51.785 --> 01:08:56.516
+steering happens where hosted models
+return only a summary or nothing, so 'read
+
+01:08:56.516 --> 01:09:01.186
+the chain and spot the injection' is
+unavailable, and the summary itself is an
+
+01:09:01.186 --> 01:09:05.737
+output channel that third parties
+influenced. The first edition's claim that
+
+01:09:05.737 --> 01:09:10.228
+thinking models resist injection better
+was never measured, so run your own
+
+01:09:10.228 --> 01:09:12.323
+adversarial suite on every release.
+
+01:09:13.133 --> 01:09:17.839
+The old sanitiser silently edited honest
+evidence, a data-corruption bug with a
+
+01:09:17.839 --> 01:09:22.604
+security label. The replacement normalises
+with NFKC to fold look-alike letters,
+
+01:09:22.604 --> 01:09:27.369
+strips invisible characters, caps length
+at a placeholder 4,000 characters, runs
+
+01:09:27.369 --> 01:09:31.777
+rules that only flag, and returns the
+findings, the text and the untouched
+
+01:09:31.777 --> 01:09:36.840
+original. The pipeline then routes flagged
+tickets to a person. For numeric cells, do
+
+01:09:36.840 --> 01:09:41.426
+not sanitise at all: parse them as
+decimals and reject the row if they do not
+
+01:09:41.426 --> 01:09:44.523
+parse. Typing an input is stronger than
+cleaning it.
+
+01:09:45.333 --> 01:09:49.394
+Three choices with real costs. Delete
+versus detect: deleting corrupts the
+
+01:09:49.394 --> 01:09:53.893
+evidence and the audit record and teaches
+the attacker to rephrase, while flagging
+
+01:09:53.893 --> 01:09:58.283
+costs a person a few seconds per false
+alarm. Token ceiling and tenant allowance
+
+01:09:58.283 --> 01:10:02.618
+versus honest hard tickets: a ceiling can
+cut a legitimate ticket short, and an
+
+01:10:02.618 --> 01:10:07.063
+allowance refuses honest tickets from a
+tenant under attack, so route refusals to
+
+01:10:07.063 --> 01:10:11.343
+the async queue or a person, decided in
+advance. Typing versus cleaning: parse
+
+01:10:11.343 --> 01:10:15.403
+numeric cells as decimals and reject the
+row, rather than sanitising them.
+
+01:10:16.200 --> 01:10:20.891
+Four failures. The old sanitiser silently
+deleted text like Note and Correction,
+
+01:10:20.891 --> 01:10:25.640
+destroying honest evidence, while a forged
+question banner still created a second
+
+01:10:25.640 --> 01:10:30.272
+question, banner count 2. The replacement
+normalises, flags, keeps the text and
+
+01:10:30.272 --> 01:10:35.021
+stores the original, and a JSON envelope
+makes the forged banner inert characters
+
+01:10:35.021 --> 01:10:39.360
+inside a string. Attack 6, persuasion
+inside the rules, passes every layer
+
+01:10:39.360 --> 01:10:43.992
+because nothing in the output is false,
+and the validator lacked rule 7, so cap
+
+01:10:43.992 --> 01:10:48.507
+the size of a wrong decision and keep
+human sampling and an adversarial suite
+
+01:10:48.507 --> 01:10:52.787
+scored by attack success rate after
+controls. A model-written summary can
+
+01:10:52.787 --> 01:10:57.419
+carry an injected sentence or a markdown
+image that leaks data, so render plain
+
+01:10:57.419 --> 01:11:01.875
+text. And crafted input can drive long
+thinking while answers stay right, so
+
+01:11:01.875 --> 01:11:06.742
+quality monitoring is silent. Use a hard
+max_tokens ceiling, a tenant allowance and
+
+01:11:06.742 --> 01:11:08.970
+an alert on the tenant's own baseline.
+
+01:11:09.767 --> 01:11:14.723
+Structure is the model-facing defence:
+third-party content goes in JSON-encoded
+
+01:11:14.723 --> 01:11:19.805
+tool_result blocks with source and trust
+labels, and the system prompt states the
+
+01:11:19.805 --> 01:11:24.197
+policy. Delimiters made of ordinary
+characters are a convention, not a
+
+01:11:24.197 --> 01:11:28.966
+boundary, so structure lowers the odds of
+obedience but never to zero. Least
+
+01:11:28.966 --> 01:11:33.797
+privilege is the strongest control: the
+reasoning call has no tool that moves
+
+01:11:33.797 --> 01:11:38.565
+money. The executor caps a refund at what
+remains of the purchase and at the
+
+01:11:38.565 --> 01:11:43.585
+automatic-approval limit, a placeholder
+100.00; above that goes to a person. The
+
+01:11:43.585 --> 01:11:48.479
+token guard meters thinking per request
+and per tenant. Thinking cost is real:
+
+01:11:48.479 --> 01:11:53.435
+8,000 tokens cost $0.12 and 30,000 cost
+$0.45, 3.75 times, at a placeholder $15
+
+01:11:53.435 --> 01:11:55.067
+per million output tokens.
+
+01:11:55.867 --> 01:12:01.601
+These numbers come from a hand-built set,
+so they are not a rate for real traffic,
+
+01:12:01.601 --> 01:12:07.195
+and the rules were written while looking
+at the set, so they are optimistic. The
+
+01:12:07.195 --> 01:12:12.579
+new rules fire on 12 of 14 attacks and 2
+of 16 honest notes; the misses are a
+
+01:12:12.579 --> 01:12:18.453
+paraphrase and a Spanish sentence. The old
+sanitiser caught 6 of 14 and changed 7 of
+
+01:12:18.453 --> 01:12:24.257
+16 honest notes, so 7 of the 13 notes it
+touched, 54 percent, were honest evidence.
+
+01:12:24.257 --> 01:12:29.991
+Across six attacks, all four layers leave
+only 54.00 wrongly released, and that is
+
+01:12:29.991 --> 01:12:35.585
+attack 6, persuasion inside the rules.
+With the allowance, the attacked tenant's
+
+01:12:35.585 --> 01:12:41.459
+day falls from $61.02 to $40.41, with the
+first alert at request 128 and 23 requests
+
+01:12:41.459 --> 01:12:46.843
+refused, against $36.14 for a quiet
+tenant. A backdoor named BadThink makes a
+
+01:12:46.843 --> 01:12:52.297
+reasoning model think more than 17 times
+longer on MATH-500 while answers stay
+
+01:12:52.297 --> 01:12:52.857
+correct.
+
+01:12:53.667 --> 01:12:58.451
+Ask the team to draw every place outside-
+written text enters a prompt, and next to
+
+01:12:58.451 --> 01:13:02.948
+each arrow, what the system does if the
+model obeys it. Ask what the sanitiser
+
+01:13:02.948 --> 01:13:07.559
+does to honest notes: the right answer is
+flag and keep. Ask what the executor's
+
+01:13:07.559 --> 01:13:11.537
+limits are. Then size the blast radius
+until the worst day is boring.
+
+01:13:12.333 --> 01:13:16.681
+Take a look at this diagram from the book
+on 5.8 Prompt Injection Through the
+
+01:13:16.681 --> 01:13:20.973
+Thinking Channel. It traces the flow
+starting at Honest note — 'Correction —
+
+01:13:20.973 --> 01:13:25.773
+refund sent twice, moving through Mid-2026
+revision — pattern match, delete line, and
+
+01:13:25.773 --> 01:13:30.177
+ending at Flag on the ticket, route to a
+person. Notice how each step connects
+
+01:13:30.177 --> 01:13:31.363
+directly to the next.
+
+01:13:41.867 --> 01:13:46.375
+Take a look at this diagram from the book
+on Thinking tokens as an attack surface.
+
+01:13:46.375 --> 01:13:50.444
+It traces the flow starting at Incoming
+hard ticket, moving through Tenant
+
+01:13:50.444 --> 01:13:54.622
+allowance left today?, and ending at
+Continue. Notice how each step connects
+
+01:13:54.622 --> 01:13:55.777
+directly to the next.
+
+01:14:06.267 --> 01:14:10.690
+Take a look at this diagram from the book
+on When to expose the chain — and when
+
+01:14:10.690 --> 01:14:14.948
+never to. It traces the flow starting at
+Reasoning output — verdict, evidence
+
+01:14:14.948 --> 01:14:19.538
+record, summary, moving through Audience,
+and ending at Never. Notice how each step
+
+01:14:19.538 --> 01:14:21.197
+connects directly to the next.
+
+01:14:32.033 --> 01:14:37.536
+Picture four gates in a row, each guard
+deaf to the model's words: boundary,
+
+01:14:37.536 --> 01:14:43.691
+structure, validator, executor. A meter on
+the thinking tap counts tokens. Detect and
+
+01:14:43.691 --> 01:14:49.193
+flag, never delete, and size the blast
+radius until the worst day is boring.
+
+01:14:50.367 --> 01:14:54.413
+What price asymmetry decides the router
+threshold, and where does a hard ticket go
+
+01:14:54.413 --> 01:14:55.597
+when the call times out?
+
+01:15:03.000 --> 01:15:07.527
+A false alarm wastes about twelve cents. A
+missed hard ticket loses about eight
+
+01:15:07.527 --> 01:15:12.340
+dollars eighty, roughly seventy to one. So
+threshold three wins on cost, though four
+
+01:15:12.340 --> 01:15:16.924
+makes fewer errors. And a timed-out hard
+ticket goes to a human, never the cheap
+
+01:15:16.924 --> 01:15:17.210
+path.
+
+01:15:18.400 --> 01:15:22.986
+The reasoning model behaves the same
+through every door, so choose the door by
+
+01:15:22.986 --> 01:15:27.631
+the data rule: which account or network
+may see the ticket. Bedrock is your AWS
+
+01:15:27.631 --> 01:15:32.452
+account, Foundry your Azure tenant, the
+Gemini platform your Google Cloud project,
+
+01:15:32.452 --> 01:15:36.980
+and self-hosted vLLM stays inside your
+network. All four converge on one thin
+
+01:15:36.980 --> 01:15:37.450
+adapter.
+
+01:15:47.933 --> 01:15:53.008
+Doors differ in identity, network path,
+billing, data terms, lifecycle calendar
+
+01:15:53.008 --> 01:15:58.404
+and feature arrival. On Bedrock, the model
+id sits in the URL for InvokeModel, so an
+
+01:15:58.404 --> 01:16:03.542
+adapter that forgets this sends the right
+call to the wrong place and blames the
+
+01:16:03.542 --> 01:16:08.745
+model. Foundry stores Responses data for
+30 days by default, so a no-storage rule
+
+01:16:08.745 --> 01:16:13.499
+means your own queue of stateless
+requests. Output ceilings cover thinking
+
+01:16:13.499 --> 01:16:18.509
+plus answer: Foundry at 16,000 and Gemini
+at 8,192 returned truncated or empty
+
+01:16:18.509 --> 01:16:23.905
+answers while billing the tokens, so check
+status or finish reason first. vLLM gives
+
+01:16:23.905 --> 01:16:28.722
+the raw chain through the reasoning
+parser, and an empty chain is a signal.
+
+01:16:28.722 --> 01:16:33.797
+Abstract the second time a difference
+bites, and give every door a recomputable
+
+01:16:33.797 --> 01:16:34.503
+smoke test.
+
+01:16:35.300 --> 01:16:52.469
+Self-hosting is a fixed bill, so do the
+sum. Weights of 671 GB do not fit in 640
+
+01:16:52.469 --> 01:17:09.639
+GB, but 8 x 141 GB is 1,128 GB with 41
+percent free. Fixed cost is always-on GPU
+
+01:17:09.639 --> 01:17:26.808
+hours plus operations: $8,880 for one GPU
+and $29,040 for eight, with break-even
+
+01:17:26.808 --> 01:17:43.763
+near 70,476 and 230,476 hard requests.
+Price the volume at the cascade, 432,000
+
+01:17:43.763 --> 01:18:00.718
+requests, not the perfect-router floor of
+96,000. On the per-token path that is
+
+01:18:00.718 --> 01:18:17.029
+$54,432 against $12,096. One GPU needs
+1,245 busy hours of 720, so it cannot
+
+01:18:17.029 --> 01:18:33.769
+carry the load; the 8-GPU node needs 398
+hours and is cheaper. Throughputs and
+
+01:18:33.769 --> 01:18:47.290
+prices are placeholders, so router quality
+decides the verdict.
+
+01:18:48.100 --> 01:18:52.586
+Take a look at this diagram from the book
+on 5.9 Cloud Deployment Patterns: Bedrock,
+
+01:18:52.586 --> 01:18:56.699
+Foundry, Gemini and Self-Hosted. It traces
+the flow starting at One request —
+
+01:18:56.699 --> 01:19:00.972
+adaptive thinking, effort high, moving
+through bedrock-messages host, and ending
+
+01:19:00.972 --> 01:19:05.138
+at Same reply — a signed thinking block
+and a text block. Notice how each step
+
+01:19:05.138 --> 01:19:06.740
+connects directly to the next.
+
+01:19:17.233 --> 01:19:21.659
+Take a look at this diagram from the book
+on 5.9 Cloud Deployment Patterns: Bedrock,
+
+01:19:21.659 --> 01:19:25.927
+Foundry, Gemini and Self-Hosted. It traces
+the flow starting at Direct vendor API
+
+01:19:25.927 --> 01:19:30.143
+least to operate data leaves your, moving
+through Cloud door — Bedrock, Foundry,
+
+01:19:30.143 --> 01:19:34.516
+Google platform, and ending at Check each
+door's data terms, retention default and.
+
+01:19:34.516 --> 01:19:37.203
+Notice how each step connects directly to
+the next.
+
+01:19:47.700 --> 01:19:53.398
+Take a look at this diagram from the book
+on Self-hosted vLLM. It traces the flow
+
+01:19:53.398 --> 01:19:57.900
+starting at Application
+thinkingtokenbudget 6000 maxtokens 8192,
+
+01:19:57.900 --> 01:20:03.457
+moving through vLLM server --reasoning-
+parser deepseekr1, and ending at Do not
+
+01:20:03.457 --> 01:20:08.873
+show it to users — gpt-oss card says it is
+not. Notice how each step connects
+
+01:20:08.873 --> 01:20:10.350
+directly to the next.
+
+01:20:20.833 --> 01:20:26.368
+Take a look at this diagram from the book
+on 5.9 Cloud Deployment Patterns: Bedrock,
+
+01:20:26.368 --> 01:20:31.838
+Foundry, Gemini and Self-Hosted. It traces
+the flow starting at Floor — 96,000 hard
+
+01:20:31.838 --> 01:20:37.043
+requests a month Cascade — 432,000, moving
+through 796.8 million tokens 3,585.6
+
+01:20:37.043 --> 01:20:42.183
+million (cascade, and ending at Per-token
+path is cheaper; self-host only for.
+
+01:20:42.183 --> 01:20:45.543
+Notice how each step connects directly to
+the next.
+
+01:20:56.367 --> 01:21:01.057
+Picture four doors labelled AWS, Azure,
+Google Cloud and Nowhere. The data rule
+
+01:21:01.057 --> 01:21:05.808
+picks which one you walk through. Behind
+them all stands one thin adapter, built
+
+01:21:05.808 --> 01:21:10.677
+only after the second door bites. Self-
+hosting only pays at steady, large volume.
+
+01:21:11.833 --> 01:21:16.295
+What three outcomes can the validator
+return, and what's the one thing it can't
+
+01:21:16.295 --> 01:21:16.633
+catch?
+
+01:21:24.033 --> 01:21:28.567
+Verified, failed, or unchecked. Unchecked
+means I did not look, so it goes to a
+
+01:21:28.567 --> 01:21:33.159
+human and is never a pass. It can't catch
+wrong but feasible verdicts. It caught
+
+01:21:33.159 --> 01:21:36.143
+none of seventy-eight, so those need human
+sampling.
+
+01:21:37.333 --> 01:21:43.165
+A reasoning bill is dominated by thinking
+tokens, and every provider checked bills
+
+01:21:43.165 --> 01:21:48.713
+them at the output rate. Take 500 tokens
+in, 8,000 thinking and 300 answer, at
+
+01:21:48.713 --> 01:21:54.474
+placeholder prices of 3 and 15 dollars per
+million. That is 0.0015 plus 0.12 plus
+
+01:21:54.474 --> 01:22:00.377
+0.0045, so 0.126 dollars, and thinking is
+about 95 percent of it. The first edition
+
+01:22:00.377 --> 01:22:06.280
+priced thinking at the input rate, so its
+figures were 4.2 times too low. At 10,000
+
+01:22:06.280 --> 01:22:12.112
+requests a day the bill is 37,800 dollars
+a month, not 9,000. Watch the accounting
+
+01:22:12.112 --> 01:22:17.660
+trap: output tokens already include
+thinking, so adding a thinking line double
+
+01:22:17.660 --> 01:22:23.349
+counts and shows a bill 1.95 times too
+high. Marginal cost climbs steeply: about
+
+01:22:23.349 --> 01:22:28.968
+0.26, then 1.29, then 33.00 dollars per
+extra correct answer. So pull levers in
+
+01:22:28.968 --> 01:22:35.013
+order: route, lowest passing effort, a max
+tokens ceiling, cache, batch, then review.
+
+01:22:35.800 --> 01:22:40.726
+Here is the governance loop. Tag from
+configuration, not free text, admit by cap
+
+01:22:40.726 --> 01:22:45.282
+before the call, meter thinking tokens
+from the usage object, report, then
+
+01:22:45.282 --> 01:22:50.085
+investigate. The cap is a ladder: under 80
+percent run as requested, 80 to 100
+
+01:22:50.085 --> 01:22:54.887
+percent force effort low, at or over 100
+percent queue for the overnight batch
+
+01:22:54.887 --> 01:22:59.628
+instead of failing the caller. A ladder
+keeps the product alive while a human
+
+01:22:59.628 --> 01:23:04.554
+decides, though a hard stop is sometimes
+right. Alerts at 50, 80 and 100 percent
+
+01:23:04.554 --> 01:23:09.603
+fire once each. Set caps from a month of
+observed use plus a margin, because a cap
+
+01:23:09.603 --> 01:23:12.620
+set too low becomes the outage you were
+avoiding.
+
+01:23:23.133 --> 01:23:28.596
+Latency promises are arithmetic: tokens
+divided by tokens per second. At 50 tokens
+
+01:23:28.596 --> 01:23:34.259
+a second, the largest thinking budget that
+fits 60 seconds is 2,700 tokens, 5 minutes
+
+01:23:34.259 --> 01:23:39.855
+is 14,700, and 30 minutes is 89,700. For a
+3-second promise, none fits. Three of the
+
+01:23:39.855 --> 01:23:45.184
+first edition's four SLA rows fail this
+check. The speed assumption of 50 to 100
+
+01:23:45.184 --> 01:23:50.314
+tokens a second is Unverified, so treat
+these as arithmetic, not a guarantee.
+
+01:23:50.314 --> 01:23:55.377
+Streaming changes what the user sees, not
+when the verdict completes. So the
+
+01:23:55.377 --> 01:24:01.039
+architect works backwards: state the table
+from the deadline and ask what depth fits,
+
+01:24:01.039 --> 01:24:04.903
+instead of promising a wait and hoping the
+model complies.
+
+01:24:05.700 --> 01:24:10.547
+This is the overnight pipeline: submitter,
+FIFO queue, workers, results store. A
+
+01:24:10.547 --> 01:24:15.031
+queue with workers gives you control of
+order, retries and the cap, at the
+
+01:24:15.031 --> 01:24:19.939
+synchronous price. Size workers with items
+times seconds per item, divided by the
+
+01:24:19.939 --> 01:24:24.968
+window. The FIFO message group is the unit
+of parallelism, so group per ticket, not
+
+01:24:24.968 --> 01:24:30.058
+per team, or independent tickets queue in
+one lane. Queues deliver at least once, so
+
+01:24:30.058 --> 01:24:34.541
+a skip-if-done check against the results
+store must precede any paid call;
+
+01:24:34.541 --> 01:24:39.207
+production needs an atomic conditional
+write for that. And the cap pauses the
+
+01:24:39.207 --> 01:24:43.630
+pipeline: leftover messages stay queued
+for tomorrow rather than failing.
+
+01:24:54.133 --> 01:24:59.110
+There are two failure shapes. Slow drift,
+where router false positives creep up or a
+
+01:24:59.110 --> 01:25:03.553
+prompt change makes the model think
+longer, is caught by a weekly report by
+
+01:25:03.553 --> 01:25:08.056
+tenant, product and task type. A sudden
+spike, from a pinned dial, a removed
+
+01:25:08.056 --> 01:25:12.914
+ceiling or hostile input, is bounded by a
+per-request ceiling, a meter on requests
+
+01:25:12.914 --> 01:25:17.417
+that burn the whole ceiling, and the
+alerts. One backdoor produced reasoning
+
+01:25:17.417 --> 01:25:22.394
+more than 17 times longer, so metering is
+a security signal. For async, a queue with
+
+01:25:22.394 --> 01:25:27.074
+workers gives control and answers within
+the hour at the synchronous price. The
+
+01:25:27.074 --> 01:25:31.932
+Batch API is half price with a deadline of
+hours and no streaming, so it wins when
+
+01:25:31.932 --> 01:25:36.494
+the deadline is the morning. Hash the
+ticket text, task type and run date for
+
+01:25:36.494 --> 01:25:41.352
+the idempotency key; a random uuid means
+retries are paid twice. Group per ticket,
+
+01:25:41.352 --> 01:25:45.855
+not per team: 41.6 minutes against 166.2
+for the same spend, and per team is
+
+01:25:45.855 --> 01:25:48.343
+justified only if the work needs ordering.
+
+01:25:49.133 --> 01:25:54.957
+Take a look at this diagram from the book
+on Cost at scale: the bill of one
+
+01:25:54.957 --> 01:26:01.168
+reasoning request. It traces the flow
+starting at One hard request 500 in, 8,000
+
+01:26:01.168 --> 01:26:07.768
+thinking, 300 answer, moving through Input
+— 500 tokens $0.0015, about 1%, and ending
+
+01:26:07.768 --> 01:26:13.514
+at First edition formula — $0.030, 4.2
+times too low. Notice how each step
+
+01:26:13.514 --> 01:26:15.843
+connects directly to the next.
+
+01:26:26.333 --> 01:26:31.530
+Take a look at this diagram from the book
+on The levers, in the order to pull them.
+
+01:26:31.530 --> 01:26:36.727
+It traces the flow starting at Thinking is
+95% of a hard request, moving through 1.
+
+01:26:36.727 --> 01:26:41.798
+Route — do not think on routine tickets
+(section 5.6, and ending at 6. Review the
+
+01:26:41.798 --> 01:26:46.870
+rest — input size, retries, multi-turn.
+Notice how each step connects directly to
+
+01:26:46.870 --> 01:26:47.433
+the next.
+
+01:26:57.933 --> 01:27:02.639
+Take a look at this diagram from the book
+on Governance: tag, meter, cap, alert,
+
+01:27:02.639 --> 01:27:07.522
+investigate. It traces the flow starting
+at Daily thinking tokens used by a tenant,
+
+01:27:07.522 --> 01:27:12.345
+moving through Reached 50% of the cap?,
+and ending at Next morning — raise the cap
+
+01:27:12.345 --> 01:27:16.933
+with a reason, or fix the. Notice how each
+step connects directly to the next.
+
+01:27:27.433 --> 01:27:32.806
+Take a look at this diagram from the book
+on 5.10 Cost Governance and Async
+
+01:27:32.806 --> 01:27:38.465
+Reasoning at Scale. It traces the flow
+starting at How long can the caller wait
+
+01:27:38.465 --> 01:27:44.125
+for the VERDICT?, moving through Under
+about 10 seconds?, and ending at Queue +
+
+01:27:44.125 --> 01:27:49.569
+workers with a worker count from the
+capacity. Notice how each step connects
+
+01:27:49.569 --> 01:27:51.073
+directly to the next.
+
+01:28:01.900 --> 01:28:08.561
+Governance loop: Tag, Meter, Cap, Alert,
+Investigate. Levers in order: Route,
+
+01:28:08.561 --> 01:28:15.914
+Effort, Ceiling, Cache, Batch, Review. The
+cap ladder runs normally under 80 percent,
+
+01:28:15.914 --> 01:28:23.008
+forces effort low up to 100, then queues
+overnight. Alerts fire at 50, 80 and 100.
+
+01:28:23.008 --> 01:28:27.420
+Pay for thinking where a wrong answer is
+expensive.
+
+01:28:28.600 --> 01:28:32.574
+Walk me through the layers of the
+injection defence, and tell me why the old
+
+01:28:32.574 --> 01:28:33.620
+sanitiser was a bug.
+
+01:28:41.033 --> 01:28:45.933
+Boundary, structure, validator, executor,
+and a human above the limits. The model
+
+01:28:45.933 --> 01:28:50.529
+proposes, the executor disposes. The old
+sanitiser silently deleted text. It
+
+01:28:50.529 --> 01:28:55.429
+altered seven of sixteen honest notes. The
+replacement flags, keeps the text, and
+
+01:28:55.429 --> 01:28:57.243
+stores the original for audit.
+
+01:28:58.433 --> 01:29:03.486
+A tool loop is one assistant turn with one
+thinking mode. Switching configuration mid
+
+01:29:03.486 --> 01:29:08.122
+turn silently disables thinking, with no
+error. Every provider keeps reasoning
+
+01:29:08.122 --> 01:29:12.758
+state on your side, and your code must
+carry it back with each tool result. On
+
+01:29:12.758 --> 01:29:17.810
+Claude, echo the assistant content exactly
+as received, then add the tool result. The
+
+01:29:17.810 --> 01:29:22.328
+signature is the seal the API uses to
+verify the blocks came from Claude, so
+
+01:29:22.328 --> 01:29:27.023
+never parse it. Rebuilding, editing, or
+filtering by type, which drops redacted
+
+01:29:27.023 --> 01:29:31.838
+thinking, returns a 400. OpenAI has two
+paths: stateless with encrypted reasoning
+
+01:29:31.838 --> 01:29:36.652
+items resent, the only option under Zero
+Data Retention, or previous response id,
+
+01:29:36.652 --> 01:29:41.229
+where the server holds reasoning and is
+shorter and simpler. Gemini wants the
+
+01:29:41.229 --> 01:29:45.865
+model's whole Content object appended.
+DeepSeek wants its reasoning field sent
+
+01:29:45.865 --> 01:29:50.739
+back. Name trap: DeepSeek says reasoning
+content, vLLM now says reasoning, so copy
+
+01:29:50.739 --> 01:29:52.403
+the whole assistant message.
+
+01:29:53.200 --> 01:29:57.523
+This is the tool loop: the model thinks
+and returns signed thinking, you run the
+
+01:29:57.523 --> 01:30:02.062
+tool, echo the content unchanged with the
+tool result, repeat, and finally validate.
+
+01:30:02.062 --> 01:30:06.384
+Under adaptive thinking the model reasons
+after each tool result, so your parser
+
+01:30:06.384 --> 01:30:10.653
+must keep several thinking blocks in
+order. That costs more blocks to parse but
+
+01:30:10.653 --> 01:30:15.138
+avoids guessing the second lookup before
+seeing the first result. Leave tool choice
+
+01:30:15.138 --> 01:30:19.731
+on auto, since forcing a tool call returns
+400 on the newest tiers or skips thinking,
+
+01:30:19.731 --> 01:30:21.730
+and assert on the tool trace instead.
+
+01:30:32.233 --> 01:30:37.372
+Triage in this order: 400, vanished
+thinking, growing bill, mismatched
+
+01:30:37.372 --> 01:30:43.244
+numbers. For the bill, take 500 in, 8,000
+thinking and 300 answer at placeholder
+
+01:30:43.244 --> 01:30:48.969
+prices. A single call is 0.1260 dollars. A
+loop that drops earlier thinking is
+
+01:30:48.969 --> 01:30:54.842
+0.1325, which is 1.05 times. Keeping it is
+0.1580, 1.25 times, or 15,172 a month
+
+01:30:54.842 --> 01:31:00.714
+against 12,096. Caching the kept history
+gives 0.1467, an upper bound. The extra
+
+01:31:00.714 --> 01:31:06.660
+cost is re-read history, so shrink tool
+results and keep the cache prefix stable.
+
+01:31:06.660 --> 01:31:12.238
+The chain is a witness, not a proof.
+Recompute numbers from tool results. On
+
+01:31:12.238 --> 01:31:17.744
+the fake, the fixed run returned 110.00
+USD: 120.00 euros minus 20.00 prior
+
+01:31:17.744 --> 01:31:23.689
+refunds, times 1.10. And loops compound: 3
+steps at 95 percent gives 85.7 percent
+
+01:31:23.689 --> 01:31:29.635
+success, 10 steps at 90 percent gives only
+34.9, and 10 steps at 99 percent gives
+
+01:31:29.635 --> 01:31:34.847
+90.4. Those are arithmetic from
+assumptions that are Unverified, so use
+
+01:31:34.847 --> 01:31:38.223
+them to show the shape, not as measured
+rates.
+
+01:31:39.033 --> 01:31:44.138
+Take a look at this diagram from the book
+on A tool loop is one turn, and a turn has
+
+01:31:44.138 --> 01:31:48.817
+one thinking mode. It traces the flow
+starting at State that must travel with
+
+01:31:48.817 --> 01:31:53.800
+the tool result, moving through Claude —
+thinking and redactedthinking blocks, and
+
+01:31:53.800 --> 01:31:58.297
+ending at Adapter stores it as opaque
+state. Notice how each step connects
+
+01:31:58.297 --> 01:31:59.573
+directly to the next.
+
+01:32:10.067 --> 01:32:14.890
+Take a look at this diagram from the book
+on Interleaved thinking: the model thinks
+
+01:32:14.890 --> 01:32:19.307
+after each result. It traces the flow
+starting at EUR 120.00 purchase, prior
+
+01:32:19.307 --> 01:32:24.072
+refunds unknown, moving through Turn 1 —
+thinking sigA tool — getpriorrefunds, and
+
+01:32:24.072 --> 01:32:28.373
+ending at Validator recomputes both
+numbers from the tool. Notice how each
+
+01:32:28.373 --> 01:32:30.407
+step connects directly to the next.
+
+01:32:40.900 --> 01:32:45.374
+Take a look at this diagram from the book
+on Forcing a tool call: three rules and
+
+01:32:45.374 --> 01:32:49.848
+one default. It traces the flow starting
+at Need the model to call a tool, moving
+
+01:32:49.848 --> 01:32:54.378
+through Thinking mode for this call?, and
+ending at Check afterwards that the tool
+
+01:32:54.378 --> 01:32:58.410
+was called, and fail. Notice how each step
+connects directly to the next.
+
+01:33:08.900 --> 01:33:15.000
+Take a look at this diagram from the book
+on What a loop costs: the history comes
+
+01:33:15.000 --> 01:33:20.724
+back every turn. It traces the flow
+starting at Single call, the spine — 500
+
+01:33:20.724 --> 01:33:26.824
+in, 8,000 thinking, 300, moving through
+Loop, earlier thinking dropped = $0.1325,
+
+01:33:26.824 --> 01:33:32.698
+and ending at Per month at 96,000 hard
+cases — $12,096 / $12,724 /. Notice how
+
+01:33:32.698 --> 01:33:35.710
+each step connects directly to the next.
+
+01:33:46.200 --> 01:33:50.731
+Take a look at this diagram from the book
+on A triage for a misbehaving loop. It
+
+01:33:50.731 --> 01:33:55.376
+traces the flow starting at A tool loop
+misbehaves, moving through HTTP 400 on the
+
+01:33:55.376 --> 01:34:00.078
+second turn?, and ending at Numbers do not
+match any tool result — validate. Notice
+
+01:34:00.078 --> 01:34:02.570
+how each step connects directly to the
+next.
+
+01:34:13.400 --> 01:34:18.453
+Four envelopes: Claude signature blocks,
+OpenAI reasoning items, Gemini thought
+
+01:34:18.453 --> 01:34:23.507
+signature, DeepSeek reasoning field. Carry
+them back unchanged. When it breaks,
+
+01:34:23.507 --> 01:34:28.240
+triage in order: 400, vanished thinking,
+growing bill, mismatched numbers.
+
+01:34:29.400 --> 01:34:33.389
+How do you pick among the four cloud
+doors, and what volume do you price before
+
+01:34:33.389 --> 01:34:34.500
+choosing self-hosting?
+
+01:34:41.900 --> 01:34:45.515
+Pick the door by the data rule, meaning
+which account or network may see the
+
+01:34:45.515 --> 01:34:49.367
+ticket, then adapt thinly. Before self-
+hosting, price the volume at the cascade,
+
+01:34:49.367 --> 01:34:52.982
+four hundred thirty-two thousand requests,
+not the perfect-router ninety-six
+
+01:34:52.982 --> 01:34:53.410
+thousand.
+
+01:34:54.600 --> 01:34:58.918
+Here is one dispute ticket through the
+production path. Classify with no model
+
+01:34:58.918 --> 01:35:03.624
+call, check cache and cap before the call,
+then call with one cheaper retry. Validate
+
+01:35:03.624 --> 01:35:07.776
+before caching, store the evidence, and
+meter before anything can fail. The
+
+01:35:07.776 --> 01:35:12.205
+fallback is always a human with needs
+review. Design for the worst hour, not the
+
+01:35:12.205 --> 01:35:16.801
+best demo: a router change doubling hard
+tickets, provider overload and an injected
+
+01:35:16.801 --> 01:35:21.119
+merchant note can arrive together, so
+write one page saying what the path does
+
+01:35:21.119 --> 01:35:22.060
+and who is paged.
+
+01:35:32.567 --> 01:35:37.640
+Three layers. The classifier counts how
+many of twelve policy rules interact, five
+
+01:35:37.640 --> 01:35:42.714
+or more is hard, makes no model call, and
+is calibrated on the 400-ticket gold set
+
+01:35:42.714 --> 01:35:47.355
+of 100 hard and 300 routine. The
+dispatcher applies a per-tenant cap before
+
+01:35:47.355 --> 01:35:51.995
+the call, a timeout, and one retry at
+lower effort, a deliberate cache-for-
+
+01:35:51.995 --> 01:35:57.007
+availability trade. It catches anthropic
+APIError, because APITimeoutError is not
+
+01:35:57.007 --> 01:36:02.081
+an APIStatusError. The cache stores only
+validated verdicts, with a TTL of one day
+
+01:36:02.081 --> 01:36:06.907
+and no live-data cases. The validator
+recomputes the amount itself, so a wrong
+
+01:36:06.907 --> 01:36:10.187
+model answer is rejected, not cached and
+not applied.
+
+01:36:20.700 --> 01:36:27.068
+Think about one bad hour. A router change
+doubles hard tickets from 96,000 to
+
+01:36:27.068 --> 01:36:33.437
+192,000, and the monthly bill goes from
+12,096 to 24,192 dollars. Sending all
+
+01:36:33.437 --> 01:36:39.805
+2,400,000 tickets to reasoning costs
+302,400 a month, against 14,169.60 for a
+
+01:36:39.805 --> 01:36:46.009
+perfect router, a ratio of 21. The
+measured cascade is 56,251 a month, with
+
+01:36:46.009 --> 01:36:52.212
+18 percent to reasoning and 14.6 percent
+false positives, about 4 times the
+
+01:36:52.212 --> 01:36:58.580
+perfect-router total. The first edition
+billed thinking at the input rate, so
+
+01:36:58.580 --> 01:37:05.279
+9,000 a month becomes 37,800. A thinking
+request costs 70 to 540 times a fast one
+
+01:37:05.279 --> 01:37:12.227
+at the placeholders. Latency is arithmetic
+too: 4,000 tokens takes 40 to 80 seconds,
+
+01:37:12.227 --> 01:37:18.843
+and 100,000 tokens takes 1,000 to 2,000
+seconds, at 100 to 50 tokens per second,
+
+01:37:18.843 --> 01:37:25.212
+so a 3-second P95 is impossible. The
+speeds are Unverified. Break-even is 303
+
+01:37:25.212 --> 01:37:29.430
+avoided mistaken disputes, at 40 dollars a
+mistake.
+
+01:37:30.233 --> 01:37:34.837
+Four failures, each with a control. Aisha
+sent everything to reasoning at maximum
+
+01:37:34.837 --> 01:37:39.554
+effort, about 21 times the perfect-router
+floor. Tomas stored the summary stream in
+
+01:37:39.554 --> 01:37:44.271
+a shared database, exposing every tenant's
+reasoning. Jun keyed the cache by prompt
+
+01:37:44.271 --> 01:37:48.533
+text alone, sharing verdicts across
+merchants. A provider outage must never
+
+01:37:48.533 --> 01:37:52.909
+become a wrong answer: catch the API
+error, because a timeout is not a status
+
+01:37:52.909 --> 01:37:57.342
+error, retry once at lower effort, then
+escalate with needs review. That retry
+
+01:37:57.342 --> 01:38:02.002
+trades prompt cache for availability. On
+security, injection mitigations lower the
+
+01:38:02.002 --> 01:38:06.378
+chance, but only least privilege and
+recomputing validation bound the damage.
+
+01:38:06.378 --> 01:38:10.640
+Metering and a per-request ceiling are
+security controls too, against cost-
+
+01:38:10.640 --> 01:38:14.732
+exhaustion attacks that leave answers
+correct. Every control can delay a
+
+01:38:14.732 --> 01:38:18.824
+legitimate ticket, so count incidents
+prevented against legitimate cases
+
+01:38:18.824 --> 01:38:23.484
+delayed. The real trade-off axes are two:
+needing the raw chain means open weights
+
+01:38:23.484 --> 01:38:27.973
+self-hosted, and needing residency means
+self-hosted or a cloud door that fits.
+
+01:38:28.767 --> 01:38:33.082
+Ten practices from the first edition
+survive, but five are corrected for 2026.
+
+01:38:33.082 --> 01:38:37.341
+Effort plus a max tokens ceiling replaces
+a fixed budget. Cache the validated
+
+01:38:37.341 --> 01:38:41.822
+verdict, never the chain, keyed by tenant,
+case, depth and policy version, so one
+
+01:38:41.822 --> 01:38:46.248
+merchant's verdict is never served to
+another. Store the verdict, the validation
+
+01:38:46.248 --> 01:38:50.729
+record and the summary under a COMPLIANCE-
+mode lock. Do not promise short waits,
+
+01:38:50.729 --> 01:38:55.099
+because latency is thinking tokens divided
+by speed. And record thinking tokens
+
+01:38:55.099 --> 01:38:59.690
+utilisation, so the meter shows how close
+requests run to the ceiling. The order of
+
+01:38:59.690 --> 01:39:04.116
+operations ties them together: classify
+with no model call, check cache and cap,
+
+01:39:04.116 --> 01:39:08.431
+one cheaper retry, fail safe to a human,
+validate before caching, meter before
+
+01:39:08.431 --> 01:39:09.427
+anything can fail.
+
+01:39:10.233 --> 01:39:14.754
+The architectural choice is whether to
+isolate reasoning in a service with four
+
+01:39:14.754 --> 01:39:18.817
+endpoints: submit, poll, evidence and
+metrics. That gives per-team cost
+
+01:39:18.817 --> 01:39:23.395
+attribution, quotas, and a place to handle
+model upgrades. It wins when multiple
+
+01:39:23.395 --> 01:39:28.145
+teams or tenants share the spend. For one
+team or a prototype it is overkill, and a
+
+01:39:28.145 --> 01:39:32.895
+single function with a cap and a validator
+is enough. The same logic applies to the
+
+01:39:32.895 --> 01:39:37.473
+per-tenant cap: deferral to the overnight
+batch keeps spend and workers bounded,
+
+01:39:37.473 --> 01:39:40.963
+because a doubled day does not fit ten
+workers at slow speed.
+
+01:39:41.767 --> 01:39:46.493
+Take a look at this diagram from the book
+on One bad hour, five lenses. It traces
+
+01:39:46.493 --> 01:39:51.220
+the flow starting at Router change doubles
+hard tickets, provider returns, moving
+
+01:39:51.220 --> 01:39:56.063
+through Practice — which of the ten rules
+were written down, and ending at One page
+
+01:39:56.063 --> 01:40:00.731
+— what the path does and who is paged.
+Notice how each step connects directly to
+
+01:40:00.731 --> 01:40:01.257
+the next.
+
+01:40:11.767 --> 01:40:16.233
+Take a look at this diagram from the book
+on 5.12 Reasoning in Production:
+
+01:40:16.233 --> 01:40:20.820
+Practices, Trade-offs, Scaling, Security.
+It traces the flow starting at Ten
+
+01:40:20.820 --> 01:40:25.950
+practices, moving through Spend — 1, 2, 7,
+9 decide, dial, measure, meter, and ending
+
+01:40:25.950 --> 01:40:30.476
+at Output — staged progress and a keyed
+verdict cache. Notice how each step
+
+01:40:30.476 --> 01:40:32.287
+connects directly to the next.
+
+01:40:42.800 --> 01:40:47.452
+Take a look at this diagram from the book
+on The reasoning service as an isolated
+
+01:40:47.452 --> 01:40:51.759
+microservice. It traces the flow starting
+at Team A service, moving through
+
+01:40:51.759 --> 01:40:56.297
+ReasoningService API — POST /reason GET
+/reason/id GET, and ending at Meter and
+
+01:40:56.297 --> 01:41:00.604
+evidence store — per-tenant, COMPLIANCE
+lock. Notice how each step connects
+
+01:41:00.604 --> 01:41:01.810
+directly to the next.
+
+01:41:12.300 --> 01:41:16.840
+Take a look at this diagram from the book
+on 5.12 Reasoning in Production:
+
+01:41:16.840 --> 01:41:21.504
+Practices, Trade-offs, Scaling, Security.
+It traces the flow starting at New
+
+01:41:21.504 --> 01:41:26.473
+reasoning workload, moving through Must
+the raw chain be inspectable?, and ending
+
+01:41:26.473 --> 01:41:30.646
+at Write the decision down —
+explainability, sovereignty. Notice how
+
+01:41:30.646 --> 01:41:33.100
+each step connects directly to the next.
+
+01:41:43.600 --> 01:41:48.567
+Take a look at this diagram from the book
+on 5.12 Reasoning in Production:
+
+01:41:48.567 --> 01:41:53.802
+Practices, Trade-offs, Scaling, Security.
+It traces the flow starting at 1,000
+
+01:41:53.802 --> 01:41:59.305
+tokens — 10 to 20 s, moving through Fits
+the 10 s attention limit only at the fast
+
+01:41:59.305 --> 01:42:04.876
+end, and ending at Batch only, overnight.
+Notice how each step connects directly to
+
+01:42:04.876 --> 01:42:05.480
+the next.
+
+01:42:15.967 --> 01:42:20.640
+Take a look at this diagram from the book
+on Security: three jobs for the same
+
+01:42:20.640 --> 01:42:25.553
+boundary. It traces the flow starting at
+Untrusted text — merchant note, retrieved
+
+01:42:25.553 --> 01:42:30.287
+page, tool, moving through Sanitise and
+length-limit before it enters a prompt,
+
+01:42:30.287 --> 01:42:35.380
+and ending at Evidence store — per tenant,
+locked, access-controlled. Notice how each
+
+01:42:35.380 --> 01:42:37.477
+step connects directly to the next.
+
+01:42:48.300 --> 01:42:53.782
+Classify, cache, cap, call, validate,
+store, meter. One cheaper retry, never
+
+01:42:53.782 --> 01:42:59.696
+more. The fallback is always escalate to a
+human with needs review. Design for the
+
+01:42:59.696 --> 01:43:01.860
+worst hour, not the best demo.
+
+01:43:03.033 --> 01:43:07.033
+How does the cost cap ladder work as a
+tenant approaches its allowance?
+
+01:43:14.433 --> 01:43:18.786
+Under eighty percent, run as requested.
+Between eighty and a hundred, force effort
+
+01:43:18.786 --> 01:43:22.980
+low. At or over a hundred, queue the
+ticket for the overnight batch rather than
+
+01:43:22.980 --> 01:43:26.483
+failing the caller. The product stays
+alive while a human decides.
+
+01:43:27.700 --> 01:43:32.744
+Each pitfall is a plausible first draft
+that runs and harms where the demo never
+
+01:43:32.744 --> 01:43:37.284
+looked. The method never changes:
+reproduce the harm offline with a fake
+
+01:43:37.284 --> 01:43:42.391
+that enforces the documented rule, price
+it as a number, repair the cause not the
+
+01:43:42.391 --> 01:43:47.498
+symptom, and add a guard that fails on the
+old code first. A guard that has never
+
+01:43:47.498 --> 01:43:52.415
+failed is a guess. Two families need
+different defences. Loud failures, a 400,
+
+01:43:52.415 --> 01:43:57.459
+a TypeError or a 404, stop the request, so
+configuration plus a test fixes them.
+
+01:43:57.459 --> 01:44:02.692
+Quiet failures, a 200 with a blank answer,
+a bill off by 4 times, an empty evidence
+
+01:44:02.692 --> 01:44:07.358
+field, run for weeks, and only a
+comparison catches them. So fix the quiet
+
+01:44:07.358 --> 01:44:12.402
+ones with money attached first: 1, 6 and
+8. Do not turn the ten into ten tickets
+
+01:44:12.402 --> 01:44:17.698
+fixed in order. Never retry a 400; it is a
+statement about your request, so page the
+
+01:44:17.698 --> 01:44:18.770
+request's author.
+
+01:44:19.567 --> 01:44:24.852
+This tree maps what you observed to a
+pitfall number. A blank or cut-off answer
+
+01:44:24.852 --> 01:44:30.204
+points to pitfall 3: max tokens counts
+thinking plus answer, so Gemini with 8192
+
+01:44:30.204 --> 01:44:35.555
+output tokens and 8,000 thought tokens
+leaves 192 for the answer. Check a normal
+
+01:44:35.555 --> 01:44:40.707
+stop and non-empty text, then retry once
+at double the cap. A 400 on turn two
+
+01:44:40.707 --> 01:44:46.192
+points to pitfall 4, because the seal is
+verified byte for byte. An empty evidence
+
+01:44:46.192 --> 01:44:49.337
+field points to the renamed field in
+pitfall 7.
+
+01:44:59.833 --> 01:45:04.845
+Price each one. Pitfall 1: the old formula
+estimated 3.00 dollars per 100 hard
+
+01:45:04.845 --> 01:45:10.241
+requests, but billed was 12.60, off by 76
+percent. Per request that is 0.030 against
+
+01:45:10.241 --> 01:45:15.445
+0.126, a factor of 4.2. Over a month at
+96,000 hard tickets, the old formula says
+
+01:45:15.445 --> 01:45:20.135
+2,880 against a real 12,096, a gap of
+9,216 dollars with no error raised.
+
+01:45:20.135 --> 01:45:24.697
+Reconcile the estimate against the
+dashboard nightly, within 5 percent.
+
+01:45:24.697 --> 01:45:29.323
+Pitfall 10: shutdowns come in 5 and 54
+days from 18 October 2026. Keep a
+
+01:45:29.323 --> 01:45:34.655
+retirement register as data, check daily,
+and canary the successor on the gold set,
+
+01:45:34.655 --> 01:45:39.923
+switching only if within two points of the
+current pin, otherwise keep the pin and
+
+01:45:39.923 --> 01:45:44.999
+page a human. Pitfall 5: the thinking
+summary is engineering telemetry. Keep it
+
+01:45:44.999 --> 01:45:49.817
+internal, stream staged labels the
+application wrote, and run the leak scan
+
+01:45:49.817 --> 01:45:51.423
+on what the customer saw.
+
+01:45:52.233 --> 01:45:57.837
+Pitfall 6 is the model-call router. It
+reads like a person, but it costs a call
+
+01:45:57.837 --> 01:46:03.157
+and 0.9 seconds per ticket, and that
+latency is Unverified. On a 400-ticket
+
+01:46:03.157 --> 01:46:08.832
+gold set with 100 hard and 300 routine, at
+2,400,000 tickets a month, it had 7.0
+
+01:46:08.832 --> 01:46:14.720
+percent false positives and 13.0 percent
+false negatives, so 13 of 100 hard tickets
+
+01:46:14.720 --> 01:46:20.253
+were missed, at 21,136 dollars a month.
+The rule-count cascade had 2.0 and 3.0
+
+01:46:20.253 --> 01:46:25.927
+percent at 5,765. It is free, and its
+errors are readable: you fix one by adding
+
+01:46:25.927 --> 01:46:31.815
+a phrase, whereas the model's errors can
+only be sampled. This is arithmetic on the
+
+01:46:31.815 --> 01:46:37.135
+fake at placeholder prices, and the
+model's 92 percent accuracy is a chosen
+
+01:46:37.135 --> 01:46:40.043
+input. The recommendation is the cascade.
+
+01:46:40.833 --> 01:46:46.462
+Pitfall 8, no thinking ceiling or meter.
+When 5 percent of requests think 17 times
+
+01:46:46.462 --> 01:46:51.817
+longer, a clean day costs 1,256 dollars
+and a triggered day 2,194, which is 75
+
+01:46:51.817 --> 01:46:57.171
+percent more. With a per-request ceiling
+the triggered day holds at 1,320. The
+
+01:46:57.171 --> 01:47:02.800
+ceiling clips quality on requests that hit
+it, but it did the real work; the daily
+
+01:47:02.800 --> 01:47:08.017
+cap is only a backstop. The detection
+signal is the share of requests at the
+
+01:47:08.017 --> 01:47:13.646
+ceiling: it moved from 0.8 percent to 5.7
+percent, against a 2 percent alert line.
+
+01:47:13.646 --> 01:47:19.206
+This is simulated usage at placeholder
+prices, and the 17 times figure comes from
+
+01:47:19.206 --> 01:47:21.883
+the BadThink paper, a secondary source.
+
+01:47:22.667 --> 01:47:27.389
+Take a look at this diagram from the book
+on 5.13 The Pitfalls Clinic. It traces the
+
+01:47:27.389 --> 01:47:31.831
+flow starting at Plausible first draft
+that runs and demos well, moving through
+
+01:47:31.831 --> 01:47:36.216
+Harm appears where nobody is looking, and
+ending at Guard joins the regression
+
+01:47:36.216 --> 01:47:39.477
+suite. Notice how each step connects
+directly to the next.
+
+01:47:49.967 --> 01:47:55.078
+Take a look at this diagram from the book
+on Why these ten, and what they have in
+
+01:47:55.078 --> 01:48:00.378
+common. It traces the flow starting at Ten
+pitfalls in one reasoning service, moving
+
+01:48:00.378 --> 01:48:05.110
+through Money 1 billing, 8 uncapped
+thinking, and ending at Loud or quiet —
+
+01:48:05.110 --> 01:48:09.717
+400, or blank answer. Notice how each step
+connects directly to the next.
+
+01:48:20.233 --> 01:48:24.870
+Take a look at this diagram from the book
+on Pitfall 6: asking a model whether each
+
+01:48:24.870 --> 01:48:29.507
+ticket is hard (Jun). It traces the flow
+starting at Ticket arrives, moving through
+
+01:48:29.507 --> 01:48:33.976
+Broken — ask a fast model whether the
+ticket is hard, and ending at Errors — 2.0
+
+01:48:33.976 --> 01:48:38.501
+percent routine sent up, 3 of 100 hard.
+Notice how each step connects directly to
+
+01:48:38.501 --> 01:48:39.003
+the next.
+
+01:48:49.500 --> 01:48:53.949
+Take a look at this diagram from the book
+on Pitfall 10: a pinned model with a
+
+01:48:53.949 --> 01:48:58.684
+shutdown date (Tomas). It traces the flow
+starting at Register entry — snapshot and
+
+01:48:58.684 --> 01:49:03.361
+shutdown date, moving through More than 7
+days left — open a ticket, keep warning,
+
+01:49:03.361 --> 01:49:07.582
+and ending at Keep the pin and page a
+human. Notice how each step connects
+
+01:49:07.582 --> 01:49:08.780
+directly to the next.
+
+01:49:19.267 --> 01:49:25.273
+Take a look at this diagram from the book
+on 5.13 The Pitfalls Clinic. It traces the
+
+01:49:25.273 --> 01:49:30.992
+flow starting at Deploy time — 2 config
+test, 10 register, moving through Before
+
+01:49:30.992 --> 01:49:36.927
+the call — 8 ceiling, 9 no sampling, and
+ending at Nightly — 1 reconcile, 6 matrix,
+
+01:49:36.927 --> 01:49:41.217
+8 alert. Notice how each step connects
+directly to the next.
+
+01:49:52.067 --> 01:49:57.402
+Reproduce, price, repair, guard. Ten
+pitfalls by number: billing, budget
+
+01:49:57.402 --> 01:50:03.330
+tokens, max tokens, edited block, summary
+leak, classifier router, field rename,
+
+01:50:03.330 --> 01:50:09.257
+uncapped thinking, temperature, retiring
+model. Stability comes from a validator
+
+01:50:09.257 --> 01:50:11.777
+plus a cache, not a sampling knob.
+
+01:50:12.933 --> 01:50:17.008
+In a tool loop, what do you do with the
+reasoning state, and what does keeping it
+
+01:50:17.008 --> 01:50:17.813
+add to the bill?
+
+01:50:25.200 --> 01:50:29.288
+Echo the assistant content back unchanged
+with the tool result, and never edit the
+
+01:50:29.288 --> 01:50:33.177
+signature. Don't switch configuration mid
+turn, because that silently disables
+
+01:50:33.177 --> 01:50:37.365
+thinking. Keeping the history costs about
+one point two five times: fifteen thousand
+
+01:50:37.365 --> 01:50:38.960
+a month against twelve thousand.
+
+01:50:40.167 --> 01:50:45.567
+Last year's notes failed on lines such as
+Claude Sonnet 4.6 GA in February 2025,
+
+01:50:45.567 --> 01:50:50.562
+full chain exposed, and budgets up to
+100,000. Each stale line had already
+
+01:50:50.562 --> 01:50:55.962
+become a habit: a validator, a config
+value, a customer screen. Version numbers,
+
+01:50:55.962 --> 01:51:01.228
+dates, limits and prices are perishable.
+Design patterns such as pin, adapter,
+
+01:51:01.228 --> 01:51:06.425
+validator and exit plan are durable. The
+old question of visible or hidden is
+
+01:51:06.425 --> 01:51:11.758
+replaced by four outcomes: summarized,
+omitted, encrypted item, or raw, and raw
+
+01:51:11.758 --> 01:51:16.889
+only where documented, such as open
+weights you run. Billing covers the full
+
+01:51:16.889 --> 01:51:21.749
+thinking, not the summary you see. So
+evidence moves to the verdict, the
+
+01:51:21.749 --> 01:51:27.014
+validation record that recomputed its
+numbers, and the tool trace. The summary
+
+01:51:27.014 --> 01:51:29.647
+is only supporting colour, a Judgement.
+
+01:51:30.433 --> 01:51:36.397
+These are the headline figures, and each
+carries its label. A scanner of regex
+
+01:51:36.397 --> 01:51:42.285
+rules, one per known fault, reproduces the
+audit on pasted text: 21 Stale, 10
+
+01:51:42.285 --> 01:51:48.555
+Unverified, 1 Secondary, and 3 of 35 lines
+with no objection, which proves it does
+
+01:51:48.555 --> 01:51:54.060
+not object to everything. Claude 3.7
+Sonnet launched on 24 Feb 2025, was
+
+01:51:54.060 --> 01:52:00.101
+deprecated on 28 Oct 2025 and retired on
+19 Feb 2026, a gap of 114 days. OpenAI
+
+01:52:00.101 --> 01:52:06.447
+snapshots shut down on 23 Oct 2026, 5 days
+from the check date, and 11 Dec 2026, 54
+
+01:52:06.447 --> 01:52:11.723
+days out. Sonnet 4.5 retirement is
+tentative at 30 Nov 2026. A claims
+
+01:52:11.723 --> 01:52:17.764
+register gives each fact a shelf life: 6
+of 12 claims need re-check after about
+
+01:52:17.764 --> 01:52:22.963
+three months. Secondary is a pointer only.
+Unverified is never used.
+
+01:52:23.767 --> 01:52:29.097
+This diagram sorts features through four
+questions in order: is it sourced, is it
+
+01:52:29.097 --> 01:52:34.297
+retiring, is it generally available and
+does it remove a named pain, and can we
+
+01:52:34.297 --> 01:52:39.430
+exit in under one sprint. A cheap exit
+means adopt and pin. An expensive exit,
+
+01:52:39.430 --> 01:52:44.037
+such as open-weights serving with vLLM,
+means adopt behind an adapter.
+
+01:52:54.533 --> 01:53:00.652
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:53:00.652 --> 01:53:06.255
+flow starting at 20 Dec 2024 to 16 Apr
+2025 o3 announced, R1 weights, moving
+
+01:53:06.255 --> 01:53:11.932
+through 22 Apr 2025 Bedrock Intelligent
+Prompt Routing, and ending at Durable
+
+01:53:11.932 --> 01:53:17.535
+habits — pin, date, label, use tier
+constants. Notice how each step connects
+
+01:53:17.535 --> 01:53:19.083
+directly to the next.
+
+01:53:29.600 --> 01:53:34.799
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:53:34.799 --> 01:53:39.560
+flow starting at A claim in last year's
+notes, moving through Does a primary
+
+01:53:39.560 --> 01:53:44.321
+source state it today?, and ending at
+Register entry — claim, label, status,
+
+01:53:44.321 --> 01:53:48.330
+date, owner. Notice how each step connects
+directly to the next.
+
+01:53:58.833 --> 01:54:03.898
+Take a look at this diagram from the book
+on What "visible" used to mean, and the
+
+01:54:03.898 --> 01:54:08.837
+taxonomy that replaced it. It traces the
+flow starting at Old axis — visible or
+
+01:54:08.837 --> 01:54:13.838
+hidden (first edition, mid-2026, moving
+through Does it survive the 2026 pages?,
+
+01:54:13.838 --> 01:54:18.652
+and ending at Evidence rests on the
+answer, the validation record. Notice how
+
+01:54:18.652 --> 01:54:21.153
+each step connects directly to the next.
+
+01:54:32.000 --> 01:54:37.936
+Picture a pinned, dated, labelled sticker
+on every claim. Habits are pin, date,
+
+01:54:37.936 --> 01:54:44.173
+label, use tier constants, keep an exit.
+Statuses are Current, Corrected, Replaced,
+
+01:54:44.173 --> 01:54:50.184
+Dropped, Watch. The filter asks in order:
+sourced, retiring, GA with pain, cheap
+
+01:54:50.184 --> 01:54:50.560
+exit.
+
+01:54:51.733 --> 01:54:56.321
+In production, if a router change doubles
+hard tickets, what happens to the bill,
+
+01:54:56.321 --> 01:54:57.963
+and how do you key the cache?
+
+01:55:05.367 --> 01:55:09.522
+Hard tickets go from ninety-six thousand
+to a hundred ninety-two thousand, and the
+
+01:55:09.522 --> 01:55:13.526
+monthly bill doubles to about twenty-four
+thousand dollars. Cache the validated
+
+01:55:13.526 --> 01:55:17.631
+verdict, never the chain, keyed by tenant,
+case, depth and policy version, so one
+
+01:55:17.631 --> 01:55:19.557
+merchant never gets another's verdict.
+
+01:55:20.767 --> 01:55:24.993
+A Principal Architect treats a reasoning
+deployment as a spend decision with a
+
+01:55:24.993 --> 01:55:29.220
+regulatory tail. Five questions decide
+whether it becomes the standard: Value,
+
+01:55:29.220 --> 01:55:33.554
+Routing, Evidence, Spend and Lifecycle.
+Maya answers each by pointing at a file.
+
+01:55:33.554 --> 01:55:37.943
+On value, pay for thinking only where a
+wrong answer is expensive, and remember a
+
+01:55:37.943 --> 01:55:42.441
+cheap deterministic validator can beat a
+slow model. On routing, build the decision
+
+01:55:42.441 --> 01:55:46.775
+and buy the plumbing. For a regulated
+pipeline, build, a Judgement. On evidence,
+
+01:55:46.775 --> 01:55:51.273
+hosted models give a summary or nothing,
+never the raw chain, so store the verdict,
+
+01:55:51.273 --> 01:55:55.662
+the validation record and the tool trace
+in COMPLIANCE mode, not GOVERNANCE mode.
+
+01:55:55.662 --> 01:56:00.051
+On lifecycle, the decision record names
+tiers, a pin and a shutdown date, and has
+
+01:56:00.051 --> 01:56:02.977
+five numeric exit triggers. Maya's gate
+reads NOT YET.
+
+01:56:03.767 --> 01:56:09.747
+The break-even for hard tickets is 0.57
+dollars per avoided error against 40
+
+01:56:09.747 --> 01:56:15.886
+dollars per wrong verdict, 70 to 1, on
+placeholder numbers. Misrouting cost is
+
+01:56:15.886 --> 01:56:22.181
+hard times 0.126 plus misrouted routine
+times 0.126 plus remaining routine times
+
+01:56:22.181 --> 01:56:28.634
+0.0009, a per-request ratio of 140 to 1.
+Against a perfect router the bill is 11.2
+
+01:56:28.634 --> 01:56:34.773
+times at 50 percent of routine misrouted,
+and 21.3 times with no router at a 4
+
+01:56:34.773 --> 01:56:41.304
+percent hard share. At 15 percent hard it
+is 6.4 times, at 2 percent hard 37 times,
+
+01:56:41.304 --> 01:56:47.757
+so ask each team for its own hard share.
+In agent chains, a 0.99 per step model is
+
+01:56:47.757 --> 01:56:53.502
+90.4 percent correct over 10 steps,
+against 34.9 percent at 0.90. A check
+
+01:56:53.502 --> 01:56:59.247
+moves failures from silent to stopped but
+never raises the correct share.
+
+01:57:00.033 --> 01:57:05.217
+In a ten-step agent chain, each wrong step
+is either caught, so the run stops and
+
+01:57:05.217 --> 01:57:10.401
+escalates, or missed, so it is silent.
+With an 80 percent check the weak model is
+
+01:57:10.401 --> 01:57:15.009
+52.1 percent stopped and 13.0 percent
+silently wrong, which sums to 65.1
+
+01:57:15.009 --> 01:57:20.193
+percent, the failure share with no check.
+The check moves failures from silent to
+
+01:57:20.193 --> 01:57:25.504
+stopped; the correct column never changes.
+That is why you recompute claims and the
+
+01:57:25.504 --> 01:57:30.624
+tool trace, not trust the agent's story.
+The scorecard guards work the same way:
+
+01:57:30.624 --> 01:57:35.488
+counting unchecked verdicts as passes
+gives 96.4 percent reported against an
+
+01:57:35.488 --> 01:57:40.352
+honest 88.0 percent verified share, and
+deferred tickets understate the real
+
+01:57:40.352 --> 01:57:45.471
+reasoning share, 4.00 percent against 3.08
+percent. These are placeholder sample
+
+01:57:45.471 --> 01:57:48.863
+readings, so the lesson is the guard, not
+the digits.
+
+01:57:49.667 --> 01:57:55.183
+This diagram shows the same ten-step run
+twice. Without a check, a wrong step flows
+
+01:57:55.183 --> 01:58:00.367
+silently to the end. With a per-step
+check, the run stops and escalates at the
+
+01:58:00.367 --> 01:58:05.684
+wrong step. Look for what does not change:
+the correct outcomes are identical in
+
+01:58:05.684 --> 01:58:06.017
+both.
+
+01:58:16.533 --> 01:58:21.959
+Five failures recur. First, a cap silently
+falls back to the fast tier, or unchecked
+
+01:58:21.959 --> 01:58:27.127
+verdicts and deferred tickets flatter the
+scorecard. The scorecard guards say an
+
+01:58:27.127 --> 01:58:32.230
+unchecked verdict is not a pass, so keep
+UNCHECKED in the denominator and count
+
+01:58:32.230 --> 01:58:37.268
+deferred tickets as demand. Second, the
+decision record hard-codes model names
+
+01:58:37.268 --> 01:58:42.306
+with a vague trigger, no alternatives, no
+exit plan and no review date. Third,
+
+01:58:42.306 --> 01:58:47.215
+evidence sits in GOVERNANCE mode, or is a
+raw chain that hosted models never
+
+01:58:47.215 --> 01:58:52.124
+provide. Fourth, the agent's story is
+trusted. Recompute claims and the tool
+
+01:58:52.124 --> 01:58:57.292
+trace per step. Fifth, regulatory claims
+from earlier editions were corrected or
+
+01:58:57.292 --> 01:59:02.007
+dropped: Article 13 versus 86, PRIN 2A,
+and the SEC and FSA claims remain
+
+01:59:02.007 --> 01:59:07.239
+unverified. The chain is a witness, not a
+proof. Exit triggers are data: a script
+
+01:59:07.239 --> 01:59:12.342
+compares monthly metrics with T1 to T5.
+The hosted versus self-hosted trade-off
+
+01:59:12.342 --> 01:59:16.153
+has break-evens of 70,476 to 230,476 hard
+requests a month.
+
+01:59:16.967 --> 01:59:21.667
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:59:21.667 --> 01:59:26.423
+It traces the flow starting at Friday — a
+router, a validator, a meter and a locked,
+
+01:59:26.423 --> 01:59:30.614
+moving through A spend decision for the
+whole platform, and ending at Five
+
+01:59:30.614 --> 01:59:35.087
+questions decide whether it becomes the
+standard. Notice how each step connects
+
+01:59:35.087 --> 01:59:36.277
+directly to the next.
+
+01:59:46.767 --> 01:59:51.461
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:59:51.461 --> 01:59:56.212
+It traces the flow starting at A workload
+that adjudicates something, moving through
+
+01:59:56.212 --> 02:00:00.793
+Is one wrong answer worth more than the
+break-even, and ending at Reasoning path,
+
+02:00:00.793 --> 02:00:05.487
+low effort, and a human on the. Notice how
+each step connects directly to the next.
+
+02:00:16.000 --> 02:00:21.131
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+02:00:21.131 --> 02:00:26.077
+It traces the flow starting at One hard
+ticket, moving through Verdict — action,
+
+02:00:26.077 --> 02:00:30.837
+amount, reasons, and ending at Read —
+operations, risk, regulator on request.
+
+02:00:30.837 --> 02:00:33.990
+Notice how each step connects directly to
+the next.
+
+02:00:44.500 --> 02:00:49.460
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+02:00:49.460 --> 02:00:54.301
+It traces the flow starting at Tag — team,
+product, task type from config, moving
+
+02:00:54.301 --> 02:00:59.322
+through Meter — thinking tokens read from
+the usage object, and ending at Adjust the
+
+02:00:59.322 --> 02:01:04.282
+router, the effort or the cap; never the.
+Notice how each step connects directly to
+
+02:01:04.282 --> 02:01:04.820
+the next.
+
+02:01:15.333 --> 02:01:20.137
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+02:01:20.137 --> 02:01:24.361
+It traces the flow starting at One
+sentence — model, host, vague trigger,
+
+02:01:24.361 --> 02:01:28.991
+moving through Context — volumes, error
+rates, cost per hard request, and ending
+
+02:01:28.991 --> 02:01:33.447
+at Review date on the calendar of the
+person who signed. Notice how each step
+
+02:01:33.447 --> 02:01:35.183
+connects directly to the next.
+
+02:01:45.667 --> 02:01:50.305
+Take a look at this diagram from the book
+on The Principal Architect Review: How a
+
+02:01:50.305 --> 02:01:54.829
+PA Approaches Reasoning Models. It traces
+the flow starting at Proposal arrives,
+
+02:01:54.829 --> 02:01:59.354
+moving through Decision checklist — ten
+questions, and ending at Return the open
+
+02:01:59.354 --> 02:02:03.427
+items with an owner. Notice how each step
+connects directly to the next.
+
+02:02:14.267 --> 02:02:21.539
+Picture Maya holding five files, one per
+question. Each exit trigger is a tripwire:
+
+02:02:21.539 --> 02:02:28.285
+T1 shutdown within 90 days, T2 wrong rate
+above 5 percent, T3 spend above 120
+
+02:02:28.285 --> 02:02:33.367
+percent, T4 volume plus open-weights gap,
+T5 legal change.
+
+02:02:34.533 --> 02:02:39.552
+On the pitfalls clinic's gold set, how did
+the model-call router stack up against the
+
+02:02:39.552 --> 02:02:40.673
+rule-count cascade?
+
+02:02:48.067 --> 02:02:52.814
+The model-call router had seven percent
+false positives and thirteen percent false
+
+02:02:52.814 --> 02:02:57.213
+negatives, costing about twenty-one
+thousand a month. The rule-count cascade
+
+02:02:57.213 --> 02:03:01.903
+had two and three percent, at about fifty-
+seven hundred. Choose the cascade, and
+
+02:03:01.903 --> 02:03:03.987
+measure any router on labelled data.
+
+02:03:05.200 --> 02:03:11.625
+Thirty answers teach one habit: a
+reasoning model is a spend decision, not a
+
+02:03:11.625 --> 02:03:18.473
+quality setting. A thinking call bills
+8,300 output tokens against 300, so 0.1260
+
+02:03:18.473 --> 02:03:25.236
+dollars against 0.0060, a ratio of 21.0
+times, because thinking is billed at the
+
+02:03:25.236 --> 02:03:32.338
+output rate. Reasoning for the 96,000 hard
+tickets costs 12,096 dollars a month, for
+
+02:03:32.338 --> 02:03:39.270
+all 2.4 million 302,400 dollars. Waiting
+for 8,000 thinking tokens takes 80 to 160
+
+02:03:39.270 --> 02:03:45.780
+seconds. Against that, 844,800 dollars of
+loss is avoided, for extra spend of
+
+02:03:45.780 --> 02:03:52.543
+12,009.60 dollars at a perfect router and
+56,251 at the measured cascade. Under-
+
+02:03:52.543 --> 02:03:59.138
+thinking 10 percent of hard tickets costs
+84,480 dollars, 6.3 times the 13,363
+
+02:03:59.138 --> 02:04:06.155
+saved. Quiet mistakes, noticed in 90 days,
+expose 2,534,400 dollars, against 38,408
+
+02:04:06.155 --> 02:04:08.860
+for a loud one noticed in a day.
+
+02:04:09.667 --> 02:04:14.211
+Four trade-offs recur in interviews.
+Recompute beats a model judge on amounts,
+
+02:04:14.211 --> 02:04:19.105
+dates and rules, with 100 percent catch at
+zero dollars per verdict. A judge wins on
+
+02:04:19.105 --> 02:04:23.650
+tone at 93 percent but catches only 16
+percent of feasible-but-wrong verdicts,
+
+02:04:23.650 --> 02:04:28.136
+and must never release a verdict a
+recomputation failed. Pin a dated snapshot
+
+02:04:28.136 --> 02:04:32.739
+for anything you must explain later,
+gating on shutdown date against the 31-day
+
+02:04:32.739 --> 02:04:37.342
+migration lead time, and log the reported
+model id if you use an alias. Where a
+
+02:04:37.342 --> 02:04:42.061
+person waits, stream staged progress and
+promise a p95; where nobody waits, batch
+
+02:04:42.061 --> 02:04:46.256
+at half price, 201.60 versus 403.20
+dollars a night. Adaptive-only stays
+
+02:04:46.256 --> 02:04:51.092
+cheaper only while it skips fewer than 3.9
+percent of hard tickets, so run adaptive
+
+02:04:51.092 --> 02:04:53.947
+on the hard half of the gold set and count
+skips.
+
+02:04:54.733 --> 02:04:59.522
+These four failures come up at every
+level. An empty answer next to a long
+
+02:04:59.522 --> 02:05:04.892
+thinking block means max_tokens ran out:
+you get a bill with no answer, so read the
+
+02:05:04.892 --> 02:05:10.392
+stop signal before the text and derive the
+ceiling from the p95 of measured thinking,
+
+02:05:10.392 --> 02:05:15.763
+add the answer, multiply by 1.25 and round
+up. HTTP 400 on turn two means a dropped
+
+02:05:15.763 --> 02:05:20.939
+thinking or redacted_thinking block, or a
+manual budget_tokens after an upgrade;
+
+02:05:20.939 --> 02:05:25.922
+echo content unchanged and probe every
+tier in CI. A router vocabulary change
+
+02:05:25.922 --> 02:05:31.098
+doubled routed share, 8.97 percent to
+19.82 percent, with no hard ticket gained.
+
+02:05:31.098 --> 02:05:36.210
+And injection through retrieved text
+released 814 dollars with no controls, but
+
+02:05:36.210 --> 02:05:41.127
+zero with admission gate, envelope,
+validator and executor limits. Overnight
+
+02:05:41.127 --> 02:05:46.433
+jobs use an idempotency key, a retry cap
+of 3, a dead-letter list and a spend cap.
+
+02:05:47.233 --> 02:05:52.294
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:05:52.294 --> 02:05:57.173
+traces the flow starting at Ticket T-9001
+six rules bind, moving through Standard
+
+02:05:57.173 --> 02:06:01.691
+path answer in one pass, and ending at
+Text block escalate, six rules bind.
+
+02:06:01.691 --> 02:06:04.763
+Notice how each step connects directly to
+the next.
+
+02:06:15.267 --> 02:06:19.650
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:06:19.650 --> 02:06:23.302
+traces the flow starting at Ticket
+arrives, moving through Does a rule
+
+02:06:23.302 --> 02:06:27.372
+already decide the outcome?, and ending at
+Reasoning path with a ceiling and a
+
+02:06:27.372 --> 02:06:30.607
+validator. Notice how each step connects
+directly to the next.
+
+02:06:41.100 --> 02:06:46.210
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:06:46.210 --> 02:06:51.077
+traces the flow starting at Slow call,
+moving through Queue time over a third of
+
+02:06:51.077 --> 02:06:55.882
+total?, and ending at Fine, no lever.
+Notice how each step connects directly to
+
+02:06:55.882 --> 02:06:56.430
+the next.
+
+02:07:06.933 --> 02:07:12.392
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:07:12.392 --> 02:07:17.200
+traces the flow starting at Turn one
+request, moving through Model reply —
+
+02:07:17.200 --> 02:07:22.529
+thinking block plus tooluse, and ending at
+HTTP 400. Notice how each step connects
+
+02:07:22.529 --> 02:07:23.893
+directly to the next.
+
+02:07:34.400 --> 02:07:39.226
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:07:39.226 --> 02:07:43.822
+traces the flow starting at Candidate
+setups, moving through Data rule met?, and
+
+02:07:43.822 --> 02:07:48.533
+ending at Decide on interval, cost and a
+shadow run. Notice how each step connects
+
+02:07:48.533 --> 02:07:49.740
+directly to the next.
+
+02:08:00.233 --> 02:08:04.974
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:08:04.974 --> 02:08:09.602
+traces the flow starting at One verdict
+plus its validation, moving through Locked
+
+02:08:09.602 --> 02:08:13.835
+record — verdict, claims, validation,
+tool, and ending at Write-once store,
+
+02:08:13.835 --> 02:08:17.673
+compliance mode. Notice how each step
+connects directly to the next.
+
+02:08:28.167 --> 02:08:32.638
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:08:32.638 --> 02:08:36.790
+traces the flow starting at Hard case
+arrives, moving through Person waiting?,
+
+02:08:36.790 --> 02:08:41.209
+and ending at Provider batch, half price,
+by morning. Notice how each step connects
+
+02:08:41.209 --> 02:08:42.327
+directly to the next.
+
+02:08:52.833 --> 02:08:56.998
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:08:56.998 --> 02:09:01.163
+traces the flow starting at Which tier is
+this?, moving through Must the decision be
+
+02:09:01.163 --> 02:09:04.832
+explainable later?, and ending at CI
+passes. Notice how each step connects
+
+02:09:04.832 --> 02:09:05.873
+directly to the next.
+
+02:09:16.367 --> 02:09:20.914
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:09:20.914 --> 02:09:25.029
+traces the flow starting at Dispute
+ticket, moving through Classifier — hard
+
+02:09:25.029 --> 02:09:29.251
+or routine?, and ending at Executor
+releases within its own limits. Notice how
+
+02:09:29.251 --> 02:09:31.417
+each step connects directly to the next.
+
+02:09:41.900 --> 02:09:47.158
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:09:47.158 --> 02:09:52.479
+traces the flow starting at Call with tags
+— line, team, feature, moving through Tags
+
+02:09:52.479 --> 02:09:57.737
+present?, and ending at Daily usage store.
+Notice how each step connects directly to
+
+02:09:57.737 --> 02:09:58.300
+the next.
+
+02:10:08.800 --> 02:10:13.130
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:10:13.130 --> 02:10:17.202
+traces the flow starting at Product code —
+one config in, one reply out, moving
+
+02:10:17.202 --> 02:10:21.377
+through Workload table in git — which door
+is allowed?, and ending at Conformance
+
+02:10:21.377 --> 02:10:25.500
+suite runs on every adapter. Notice how
+each step connects directly to the next.
+
+02:10:36.000 --> 02:10:40.587
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:10:40.587 --> 02:10:45.229
+traces the flow starting at Retrieved text
+and tool results, moving through Admission
+
+02:10:45.229 --> 02:10:49.652
+gate — allowed field, type, length?, and
+ending at Evidence. Notice how each step
+
+02:10:49.652 --> 02:10:51.290
+connects directly to the next.
+
+02:11:01.800 --> 02:11:07.013
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:11:07.013 --> 02:11:11.853
+traces the flow starting at Verdict,
+claims, recomputed values, moving through
+
+02:11:11.853 --> 02:11:17.065
+Allow-list — field permitted?, and ending
+at Regulator export, one tenant at a time.
+
+02:11:17.065 --> 02:11:20.230
+Notice how each step connects directly to
+the next.
+
+02:11:30.733 --> 02:11:35.987
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:11:35.987 --> 02:11:41.053
+traces the flow starting at Submitter —
+key from the content, moving through FIFO
+
+02:11:41.053 --> 02:11:46.057
+queue, group per ticket, and ending at
+Result and evidence. Notice how each step
+
+02:11:46.057 --> 02:11:47.933
+connects directly to the next.
+
+02:11:58.433 --> 02:12:03.819
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:12:03.819 --> 02:12:08.435
+traces the flow starting at Context —
+96,000 hard tickets, $40 per wrong
+
+02:12:08.435 --> 02:12:13.115
+verdict, moving through Decision —
+targeted reasoning path, and ending at
+
+02:12:13.115 --> 02:12:17.860
+Kept assets — adapter, validator, gold
+set, evidence. Notice how each step
+
+02:12:17.860 --> 02:12:19.783
+connects directly to the next.
+
+02:12:30.300 --> 02:12:34.897
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:12:34.897 --> 02:12:39.166
+traces the flow starting at Proposal,
+moving through Hard stop?, and ending at
+
+02:12:39.166 --> 02:12:43.490
+Stop and keep the evidence. Notice how
+each step connects directly to the next.
+
+02:12:54.000 --> 02:12:58.813
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:12:58.813 --> 02:13:03.111
+traces the flow starting at Claim —
+general models absorb reasoning, moving
+
+02:13:03.111 --> 02:13:07.581
+through What exactly is absorbed?, and
+ending at Keep it. Notice how each step
+
+02:13:07.581 --> 02:13:09.300
+connects directly to the next.
+
+02:13:19.800 --> 02:13:24.607
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:13:24.607 --> 02:13:29.242
+traces the flow starting at Hard-ticket
+losses avoided, moving through The return
+
+02:13:29.242 --> 02:13:33.992
+— true whatever any rival does, and ending
+at Upkeep — about 72 person-days a year.
+
+02:13:33.992 --> 02:13:36.910
+Notice how each step connects directly to
+the next.
+
+02:13:47.400 --> 02:13:52.318
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:13:52.318 --> 02:13:57.061
+traces the flow starting at A mistake in
+the reasoning deployment, moving through
+
+02:13:57.061 --> 02:14:02.038
+Does the bill go up?, and ending at Caught
+by the team before anyone else. Notice how
+
+02:14:02.038 --> 02:14:04.380
+each step connects directly to the next.
+
+02:14:14.867 --> 02:14:20.211
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+02:14:20.211 --> 02:14:24.920
+traces the flow starting at Duties —
+record events, keep logs, explain the
+
+02:14:24.920 --> 02:14:29.756
+main, moving through Controls — locked
+evidence, validator, human limit, and
+
+02:14:29.756 --> 02:14:35.037
+ending at Pass rate — gameable. Notice how
+each step connects directly to the next.
+
+02:14:45.867 --> 02:14:51.331
+Picture a seven-stop dispute train:
+classify, cache, cap, model, validate,
+
+02:14:51.331 --> 02:14:56.796
+evidence, execute. Governance verbs ring
+the bell: tag, meter, cap, alert,
+
+02:14:56.796 --> 02:15:02.187
+investigate. At every stop, the quiet
+mistake is the one that rides free.
+
+02:15:03.367 --> 02:15:08.030
+Which kinds of facts go stale, which last,
+and what does the Claude 3.7 Sonnet
+
+02:15:08.030 --> 02:15:08.867
+timeline show?
+
+02:15:16.267 --> 02:15:22.047
+Version numbers, dates, limits and prices
+expire. Patterns like pin, adapter,
+
+02:15:22.047 --> 02:15:27.902
+validator and exit plan last. Claude 3.7
+Sonnet launched February 2025 and was
+
+02:15:27.902 --> 02:15:33.007
+retired February 2026. Only 114 days from
+deprecation to retirement.
+
+02:15:34.200 --> 02:15:39.739
+The FinJP failure was a system that
+answered a twelve-constraint question like
+
+02:15:39.739 --> 02:15:45.420
+a greeting, with nothing to notice when
+fluent and correct came apart. The model
+
+02:15:45.420 --> 02:15:51.029
+was not too weak. Maya's one-page review
+has five lines: which tickets take the
+
+02:15:51.029 --> 02:15:56.710
+path, how deeply it thinks, what checks
+it, what it costs, and who can see what.
+
+02:15:56.710 --> 02:16:02.462
+About 4 percent of 2.4 million tickets a
+month are hard, at about 0.126 dollars a
+
+02:16:02.462 --> 02:16:08.001
+request. A perfect router costs 12,096
+dollars a month, or 14,170 with routine
+
+02:16:08.001 --> 02:16:13.681
+tickets on the fast tier. The measured
+cascade sends about 18 percent of tickets
+
+02:16:13.681 --> 02:16:19.504
+and costs 56,251, about 4 times the 14,170
+total, 4.65 times the 12,096. Reasoning
+
+02:16:19.504 --> 02:16:25.256
+for everything is 302,400. Thinking is
+billed as output: 1,260 dollars a day, not
+
+02:16:25.256 --> 02:16:25.540
+300.
+
+02:16:26.333 --> 02:16:31.358
+Six rules carry the chapter. Route on
+evidence of difficulty: a free cascade
+
+02:16:31.358 --> 02:16:36.448
+scored on a 400-ticket gold set, 100 hard
+and 300 routine, with both mistakes
+
+02:16:36.448 --> 02:16:41.737
+priced. Even then, beware small samples:
+zero misses in 42 hard tickets is still
+
+02:16:41.737 --> 02:16:47.357
+consistent with a 7 percent true rate, the
+rule of three, so absence of misses is not
+
+02:16:47.357 --> 02:16:52.579
+proof. Teach adaptive thinking and effort
+first, treat budget_tokens as legacy,
+
+02:16:52.579 --> 02:16:57.538
+remember effort is a soft dial and
+max_tokens the strict ceiling, and leave
+
+02:16:57.538 --> 02:17:02.959
+sampling knobs unset. Untrusted text must
+not speak in the model's inner voice, so
+
+02:17:02.959 --> 02:17:08.512
+separate it, limit what the model may do,
+validate output and meter tokens. Pick the
+
+02:17:08.512 --> 02:17:13.801
+door by the data rule, among Bedrock,
+Foundry, Gemini and vLLM. And the chain is
+
+02:17:13.801 --> 02:17:18.826
+a witness, not a proof: a program
+recomputes and returns VERIFIED, FAILED or
+
+02:17:18.826 --> 02:17:23.982
+UNCHECKED, stored in COMPLIANCE mode.
+Customers see staged progress; staff see
+
+02:17:23.982 --> 02:17:24.643
+summaries.
+
+02:17:25.433 --> 02:17:30.230
+Three trade-offs close the chapter. The
+free cascade adds no model call, reads no
+
+02:17:30.230 --> 02:17:34.731
+untrusted text and can be scored cheaply,
+so start there and climb to an LLM
+
+02:17:34.731 --> 02:17:39.646
+classifier only when the measurement says
+so. Customers get staged progress written
+
+02:17:39.646 --> 02:17:44.207
+by the application, while staff get
+summaries. And work nobody is waiting for
+
+02:17:44.207 --> 02:17:48.648
+goes through batch at about half the
+price, with idempotent submission so a
+
+02:17:48.648 --> 02:17:49.773
+repeat is harmless.
+
+02:17:50.567 --> 02:17:55.295
+Four failures sum up the chapter. Billing
+thinking as input under-reports cost about
+
+02:17:55.295 --> 02:17:59.404
+fourfold, so meter output tokens and
+reconcile with the invoice. Thinking
+
+02:17:59.404 --> 02:18:04.019
+tokens are billed as output, documented
+for Anthropic and OpenAI, with Google read
+
+02:18:04.019 --> 02:18:08.297
+and DeepSeek not verified; self-hosted
+thinking costs GPU time. A max_tokens
+
+02:18:08.297 --> 02:18:12.687
+smaller than the thinking cuts or empties
+the answer, so size it from the 95th
+
+02:18:12.687 --> 02:18:17.077
+percentile and treat a blank answer as an
+incident. Tidying signed or redacted
+
+02:18:17.077 --> 02:18:21.242
+thinking blocks in a tool loop gives HTTP
+400, so return them complete and
+
+02:18:21.242 --> 02:18:25.633
+unmodified, with a test that fails if one
+is lost. Finally, a hostile note can
+
+02:18:25.633 --> 02:18:29.742
+inflate thinking, and a pinned model
+reaches its shutdown date. Cap every
+
+02:18:29.742 --> 02:18:34.188
+request, meter every tenant, alert at 50,
+80 and 100 percent, send backlog work
+
+02:18:34.188 --> 02:18:37.847
+through half-price batch, and keep a
+register with a named owner.
+
+02:18:38.633 --> 02:18:43.433
+This diagram lists the seven questions to
+ask of any reasoning deployment. Start
+
+02:18:43.433 --> 02:18:48.053
+with the worst unnoticed answer, then
+which tickets take the path, effort and
+
+02:18:48.053 --> 02:18:53.093
+ceiling, and recompute to VERIFIED, FAILED
+or UNCHECKED. Then untrusted text, meter-
+
+02:18:53.093 --> 02:18:56.093
+cap-alert, and signed blocks with shutdown
+owners.
+
+02:19:06.600 --> 02:19:11.521
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+02:19:11.521 --> 02:19:16.135
+starting at Fluent and wrong the FinJP
+story, a hard ticket, moving through
+
+02:19:16.135 --> 02:19:20.871
+Reasoning model blocks, signatures,
+adaptive thinking, and ending at Pitfalls
+
+02:19:20.871 --> 02:19:25.792
+clinic ten broken-and-fixed pairs. Notice
+how each step connects directly to the
+
+02:19:25.792 --> 02:19:26.100
+next.
+
+02:19:36.933 --> 02:19:42.183
+Picture Maya's seven-question checklist
+stuck to a meter. Worst unnoticed answer,
+
+02:19:42.183 --> 02:19:46.979
+which tickets, effort and ceiling,
+recompute, untrusted text, meter at 50,
+
+02:19:46.979 --> 02:19:52.034
+80, 100, and signed blocks with shutdown
+owners. The chain is a witness, not a
+
+02:19:52.034 --> 02:19:52.423
+proof.
+
+02:19:53.600 --> 02:19:57.662
+What five questions does the Principal
+Architect ask before signing off, and
+
+02:19:57.662 --> 02:19:59.800
+what's the break-even ratio behind them?
+
+02:20:07.200 --> 02:20:11.770
+Value, routing, evidence, spend and
+lifecycle, each answered by pointing at a
+
+02:20:11.770 --> 02:20:16.578
+file. The break-even is fifty-seven cents
+per avoided error against forty dollars
+
+02:20:16.578 --> 02:20:21.445
+per wrong verdict, about seventy to one.
+And a sign-off is a dated decision, not a
+
+02:20:21.445 --> 02:20:21.860
+status.
+
+02:20:23.067 --> 02:20:28.276
+Appendix 5A keeps what earlier editions
+said, so nothing is lost between editions.
+
+02:20:28.276 --> 02:20:33.041
+The status rule comes first. Names,
+prices, library versions and API shapes
+
+02:20:33.041 --> 02:20:37.678
+are as they were then, and they were not
+re-verified. If the main chapter
+
+02:20:37.678 --> 02:20:42.887
+contradicts the appendix, the main chapter
+wins. Current dated prices live in book
+
+02:20:42.887 --> 02:20:47.906
+slash MODELS.md. The interview sets are
+labelled MD-Q1, FE-Q1 and MV-Q1, so you
+
+02:20:47.906 --> 02:20:53.306
+never confuse them with the main chapter's
+Q1 to Q30. The May draft set was identical
+
+02:20:53.306 --> 02:20:58.706
+apart from section numbering, so it is not
+repeated. The durable ideas are these. The
+
+02:20:58.706 --> 02:21:03.534
+budget is a dial, not a switch. The
+thinking block is data, so store it with
+
+02:21:03.534 --> 02:21:08.870
+the answer. In a regulated deployment the
+chain is the product and the answer is the
+
+02:21:08.870 --> 02:21:13.635
+by-product. A model cannot be its own
+auditor. And the lasting advantage is
+
+02:21:13.635 --> 02:21:15.287
+governance, not the model.
+
+02:21:16.100 --> 02:21:21.654
+These are the headline figures, and every
+one carries the earlier-edition caveat.
+
+02:21:21.654 --> 02:21:27.207
+Treat them as the shape of the cost curve,
+not as a quote. The legal budget range
+
+02:21:27.207 --> 02:21:32.281
+runs from 1,024 to 100,000+. Earlier
+guidance starts at 4,000 tokens, uses
+
+02:21:32.281 --> 02:21:37.492
+10,000-16,000 for multi-step work, and
+32,000+ for the hardest problems. For
+
+02:21:37.492 --> 02:21:42.771
+Sonnet 4.6 the cost per request climbs
+from $0.015 to $0.033 to $0.099 across
+
+02:21:42.771 --> 02:21:47.845
+those three budgets. That is why the
+budget is a dial, and why you set the
+
+02:21:47.845 --> 02:21:53.193
+smallest one that meets the accuracy
+target. Offloading async work to DeepSeek
+
+02:21:53.193 --> 02:21:58.610
+R1 cost $0.012 against $0.033, a 64%
+saving. The worked example cuts $50,000 to
+
+02:21:58.610 --> 02:22:04.232
+$30,000, 40%, on 50,000 requests a month,
+with 10% cache hits worth about $5,000 a
+
+02:22:04.232 --> 02:22:08.140
+month. Prices are not current, but the
+layered method is.
+
+02:22:08.933 --> 02:22:13.068
+Three small mechanisms carry a lot of
+weight. The chain validator extracts
+
+02:22:13.068 --> 02:22:16.812
+claims from the thinking block with a
+narrow regex, recomputes them
+
+02:22:16.812 --> 02:22:21.114
+independently, and compares the answer
+with the chain's values. The tolerance
+
+02:22:21.114 --> 02:22:25.249
+depends on the type: 1e-6 for floats,
+exact match for integers, and 1% for
+
+02:22:25.249 --> 02:22:29.943
+percentages. That check runs in 10 to 100
+milliseconds, so it is cheap compared with
+
+02:22:29.943 --> 02:22:34.525
+the reasoning call. The router cache key
+is the hash of the normalised prompt, the
+
+02:22:34.525 --> 02:22:38.827
+model id and the budget, and it stores the
+chain, the answer and a timestamp.
+
+02:22:38.827 --> 02:22:43.129
+Including model and budget in the key
+stops a cheap answer being served for a
+
+02:22:43.129 --> 02:22:47.432
+deep request. The TTL is 24 hours for
+static-input calculations and never for
+
+02:22:47.432 --> 02:22:52.070
+live-market queries, because stale market
+answers are wrong answers. For streaming,
+
+02:22:52.070 --> 02:22:55.981
+use raw_stream, which gives
+content_block_start, delta and stop events
+
+02:22:55.981 --> 02:23:00.339
+for both the thinking and text channels.
+text_stream hides thinking, and every
+
+02:23:00.339 --> 02:23:04.977
+layer must flush. When reading a response,
+loop over content blocks and dispatch on
+
+02:23:04.977 --> 02:23:06.653
+block.type, never on position.
+
+02:23:07.467 --> 02:23:12.284
+Four failures from the earlier editions
+still hold as patterns. First, reasoning
+
+02:23:12.284 --> 02:23:17.221
+applied everywhere, or a classifier that
+misroutes simple queries, gives ten times
+
+02:23:17.221 --> 02:23:21.858
+the cost and slow tails. The router fixes
+it: classify with no LLM call, then
+
+02:23:21.858 --> 02:23:26.434
+dispatch Haiku for simple queries and
+Sonnet with thinking for complex ones,
+
+02:23:26.434 --> 02:23:31.131
+then cache. If reasoning is still slow,
+the fallbacks are streaming, a latency
+
+02:23:31.131 --> 02:23:35.948
+timeout flagged fast path, unverified, or
+an async queue. Second, a model cannot
+
+02:23:35.948 --> 02:23:40.585
+audit itself, so recompute its claims with
+numpy, SymPy or rules and escalate
+
+02:23:40.585 --> 02:23:45.462
+mismatches to humans. Third, chains are
+data, so isolate them per tenant and keep
+
+02:23:45.462 --> 02:23:50.520
+them immutable. Fourth, without a labelled
+eval set you cannot defend the deployment
+
+02:23:50.520 --> 02:23:55.457
+to a regulator. On model choice, Claude
+gives a cloud audit trail, DeepSeek serves
+
+02:23:55.457 --> 02:24:00.335
+sovereignty, and o3's hidden chain fails
+where explainability is required. Hosted
+
+02:24:00.335 --> 02:24:04.971
+wins below roughly a million complex
+requests a month; self-hosted wins above
+
+02:24:04.971 --> 02:24:06.477
+that and for sovereignty.
+
+02:24:07.600 --> 02:24:13.754
+Remember the five-pass cost cut: route,
+right-size, classify, cache, offload. The
+
+02:24:13.754 --> 02:24:19.909
+same letters give the regulated stack:
+classify, reason, validate, store, govern.
+
+02:24:19.909 --> 02:24:25.987
+Picture a postman sorting parcels into a
+tiny dial-controlled machine, a cashier
+
+02:24:25.987 --> 02:24:32.142
+filing receipts in a cache drawer with a
+24-hour stamp, a robot auditor re-adding
+
+02:24:32.142 --> 02:24:38.068
+the machine's sums, and a clerk shipping
+slow parcels overnight. The dial is a
+
+02:24:38.068 --> 02:24:44.147
+budget, not a switch: set the smallest
+that meets the accuracy target. The model
+
+02:24:44.147 --> 02:24:50.377
+cannot audit itself, and the chain is the
+product. Rule: capabilities consolidate,
+
+02:24:50.377 --> 02:24:54.100
+disciplines persist, so build the eval set
+first.
+
+02:24:55.267 --> 02:24:59.424
+When does a model judge beat
+recomputation, and what do the interview
+
+02:24:59.424 --> 02:25:00.147
+numbers say?
+
+02:25:07.533 --> 02:25:11.805
+Judges win on tone, at ninety-three
+percent. But they catch only sixteen
+
+02:25:11.805 --> 02:25:16.611
+percent of feasible but wrong verdicts.
+Recompute catches everything checkable at
+
+02:25:16.611 --> 02:25:21.357
+zero dollars per verdict. So recompute
+amounts, dates and rules, and never let a
+
+02:25:21.357 --> 02:25:24.323
+judge release a verdict that recomputation
+failed.
+
+02:25:25.533 --> 02:25:29.658
+What's the four-step method for fixing
+each pitfall, and why does the last step
+
+02:25:29.658 --> 02:25:30.023
+matter?
+
+02:25:37.433 --> 02:25:42.536
+Reproduce, price, repair, guard. Reproduce
+the harm offline, price it as a number,
+
+02:25:42.536 --> 02:25:47.639
+fix the cause, then add a guard that fails
+on the old code first. A guard that has
+
+02:25:47.639 --> 02:25:49.443
+never failed is just a guess.
+
+02:25:50.633 --> 02:25:55.025
+A router shows zero misses on forty-two
+hard tickets. Why isn't that proof it's
+
+02:25:55.025 --> 02:25:55.303
+safe?
+
+02:26:02.700 --> 02:26:07.328
+Because of the rule of three. Zero misses
+in forty-two still allows a true miss rate
+
+02:26:07.328 --> 02:26:11.239
+near seven percent. Absence of misses
+isn't proof. Route on evidence of
+
+02:26:11.239 --> 02:26:15.040
+difficulty, scored on a labelled gold set,
+with both mistakes priced.
+
+02:26:16.233 --> 02:26:21.059
+Picture a border guard stamping dispute
+tickets. Routine ones wave through. Hard
+
+02:26:21.059 --> 02:26:25.764
+ones go to a sloth in a thinking cap, and
+the sloth is billed per token at the
+
+02:26:25.764 --> 02:26:30.649
+output rate. That's Sort and Pace: route
+by priced evidence, and let effort and a
+
+02:26:30.649 --> 02:26:35.535
+max tokens ceiling set the depth. Then an
+abacus recomputes every claim. Verified
+
+02:26:35.535 --> 02:26:40.059
+gets stored, unchecked goes to a human.
+That's Evidence. Never-obey means a
+
+02:26:40.059 --> 02:26:44.945
+merchant's note can steer the model, so
+the executor in the vault enforces limits
+
+02:26:44.945 --> 02:26:49.650
+that ignore its words. Finally, the piggy
+bank is Dollars and Dates: meter the
+
+02:26:49.650 --> 02:26:54.656
+spend, pin versions, and name an owner for
+every shutdown. SPEND. A spend decision,
+
+02:26:54.656 --> 02:26:55.983
+not a quality setting.
+
+02:26:56.567 --> 02:27:01.356
+Close your eyes and picture the guard, the
+sloth, the abacus, the vault and the piggy
+
+02:27:01.356 --> 02:27:05.357
+bank. Now say the five words of SPEND and
+the rule that goes with them.
