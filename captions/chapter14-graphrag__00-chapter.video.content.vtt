@@ -1,0 +1,2093 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.259
+Welcome to Chapter 14: GraphRAG and
+Knowledge Graph Integration. Across 22
+
+00:00:05.259 --> 00:00:10.726
+sections and all 82 book diagrams, we will
+walk through every core mechanism, failure
+
+00:00:10.726 --> 00:00:15.871
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:15.871 --> 00:00:16.900
+hook at the end.
+
+00:00:17.400 --> 00:00:21.938
+Chapter 14 opens on Sunday night with Maya
+Chen's Chapter 13 retrieval ladder
+
+00:00:21.938 --> 00:00:26.889
+completely green. She runs one last queue
+check: 'which regulator fined the owner of
+
+00:00:26.889 --> 00:00:31.545
+Bluefin Supply?' The assistant replies
+instantly with a true citation—except it
+
+00:00:31.545 --> 00:00:36.142
+is about a regulator fining a carrier,
+never saying who owns Bluefin Supply or
+
+00:00:36.142 --> 00:00:41.093
+who fined that owner. Those facts live in
+two separate sentences connected only by a
+
+00:00:41.093 --> 00:00:45.336
+name. Over the week, Maya builds a
+knowledge graph—never because a story
+
+00:00:45.336 --> 00:00:49.580
+sounded vivid, only where it wins on a
+number and carries a named owner.
+
+00:00:50.367 --> 00:00:55.097
+Follow the week's map: Monday proves why
+flat search fails and builds extraction;
+
+00:00:55.097 --> 00:00:59.886
+Tuesday adds communities, search rooms,
+Neo4j, and hybrid tests; Wednesday handles
+
+00:00:59.886 --> 00:01:04.675
+live updates, tenant isolation, and cost;
+Thursday adds Text-to-Cypher and managed
+
+00:01:04.675 --> 00:01:07.537
+services; Friday writes the keep-or-stop
+verdict.
+
+00:01:18.033 --> 00:01:22.571
+Take a look at this diagram from the book
+on 14.0 The Story That Frames This
+
+00:01:22.571 --> 00:01:27.406
+Chapter. It traces the flow starting at
+Week 0 Flat vector search. The miss, 480M
+
+00:01:27.406 --> 00:01:32.183
+yen, moving through Weeks 1 to 4 Schema,
+then extraction pipeline, and ending at
+
+00:01:32.183 --> 00:01:36.780
+After Fund renews, three years, double the
+fee. Notice how each step connects
+
+00:01:36.780 --> 00:01:38.033
+directly to the next.
+
+00:01:48.533 --> 00:01:53.203
+Take a look at this diagram from the book
+on One ladder, five rooms. It traces the
+
+00:01:53.203 --> 00:01:57.588
+flow starting at A question arrives,
+moving through Lookup one sentence holds
+
+00:01:57.588 --> 00:02:01.745
+the answer, and ending at Text to SQL
+section 13.15. Notice how each step
+
+00:02:01.745 --> 00:02:03.453
+connects directly to the next.
+
+00:02:14.300 --> 00:02:18.411
+Remember Bluefin Supply: a graph is a
+promise about connections that somebody
+
+00:02:18.411 --> 00:02:22.522
+must keep every day—make it only where
+questions are connections, and put its
+
+00:02:22.522 --> 00:02:23.750
+bill on the card first.
+
+00:02:24.900 --> 00:02:30.362
+The Chapter 14 glossary spans 37 rows—21
+carried from earlier editions plus 16
+
+00:02:30.362 --> 00:02:35.894
+covering newer production sections. Key
+memory hooks anchor the chapter: 'nodes
+
+00:02:35.894 --> 00:02:41.005
+are nouns, edges are verbs' for the
+knowledge graph; global search is the
+
+00:02:41.005 --> 00:02:46.257
+bird's-eye view over community reports;
+local search is the worm's-eye view
+
+00:02:46.257 --> 00:02:51.509
+starting at named entities; naive exact
+merging leaves 26 nodes for 22 real
+
+00:02:51.509 --> 00:02:55.640
+entities; and for ROI, remember 'your miss
+rate, not mine'.
+
+00:02:56.767 --> 00:03:01.898
+Keep the 37 glossary hooks handy: nodes
+are nouns, edges are verbs, global is
+
+00:03:01.898 --> 00:03:07.097
+bird's-eye, local is worm's-eye, and
+break-even depends on your own miss rate.
+
+00:03:08.267 --> 00:03:13.265
+All Chapter 14 diagrams are inline Mermaid
+flowcharts versioned with the prose, with
+
+00:03:13.265 --> 00:03:17.609
+prose winning any conflict. Two front-
+matter maps frame the chapter: the
+
+00:03:17.609 --> 00:03:22.251
+13-section day map from Monday through
+Friday, and the core decision loop that
+
+00:03:22.251 --> 00:03:27.130
+moves from a failed question on the report
+card to a room, a bill, and an explicit
+
+00:03:27.130 --> 00:03:31.177
+keep-or-leave decision—always trying
+cheaper Chapter 13 rungs first.
+
+00:03:31.967 --> 00:03:36.387
+Keep this loop in front of every graph
+proposal: fail on the card, test the
+
+00:03:36.387 --> 00:03:40.807
+cheaper rung, price the graph room, and
+keep or leave based on the numbers.
+
+00:03:51.300 --> 00:03:57.282
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:57.282 --> 00:04:03.190
+starting at Monday 14.0 Story 14.1 Why
+flat fails 14.2 Knowledge, moving through
+
+00:04:03.190 --> 00:04:08.950
+Tuesday 14.4 Communities 14.5 Global and
+local 14.6, and ending at Review with
+
+00:04:08.950 --> 00:04:14.710
+Priya six questions again. Notice how each
+step connects directly to the next.
+
+00:04:25.533 --> 00:04:30.363
+Follow the chapter's loop: start from a
+failed question, benchmark the cheaper
+
+00:04:30.363 --> 00:04:34.883
+Chapter 13 rung first, price the graph
+room, and decide to keep or leave.
+
+00:04:36.067 --> 00:04:40.880
+A library card catalogue ranks blurbs by
+similarity, which works wonderfully for
+
+00:04:40.880 --> 00:04:45.513
+single-document facts. Ask 'show every
+shop whose owner was fined by the same
+
+00:04:45.513 --> 00:04:50.267
+regulator that fined the carrier next
+door' and the catalogue fails—because the
+
+00:04:50.267 --> 00:04:54.960
+joining links live between books, not
+inside any single blurb. Still, test the
+
+00:04:54.960 --> 00:04:59.834
+cheap competitor first: if a bigger k or
+putting a small corpus straight into the
+
+00:04:59.834 --> 00:05:04.347
+prompt solves your questions, take that
+win instead of maintaining a graph.
+
+00:05:05.133 --> 00:05:09.653
+Measure the cheap competitor first—only
+move to nodes and typed edges when flat
+
+00:05:09.653 --> 00:05:12.113
+retrieval genuinely cannot bridge the
+hops.
+
+00:05:22.600 --> 00:05:26.910
+Take a look at this diagram from the book
+on 14.1 Why Flat Vector RAG Fails on
+
+00:05:26.910 --> 00:05:31.608
+Relationship Questions. It traces the flow
+starting at A relationship question a flat
+
+00:05:31.608 --> 00:05:36.250
+search misses, moving through Which shape
+is it?, and ending at Name the shape, then
+
+00:05:36.250 --> 00:05:40.560
+measure the flat baseline. Notice how each
+step connects directly to the next.
+
+00:05:51.067 --> 00:05:55.533
+Take a look at this diagram from the book
+on The chain, and the number behind it. It
+
+00:05:55.533 --> 00:05:59.574
+traces the flow starting at bluefin
+supply, moving through harbor group, and
+
+00:05:59.574 --> 00:06:03.828
+ending at Holds neither gold sentence.
+Notice how each step connects directly to
+
+00:06:03.828 --> 00:06:04.307
+the next.
+
+00:06:14.800 --> 00:06:18.864
+Take a look at this diagram from the book
+on When to stay flat. It traces the flow
+
+00:06:18.864 --> 00:06:22.879
+starting at Questions that fail on the
+report card, moving through Chain, loop or
+
+00:06:22.879 --> 00:06:27.043
+whole corpus?, and ending at Build a graph
+for that shape only. Notice how each step
+
+00:06:27.043 --> 00:06:28.530
+connects directly to the next.
+
+00:06:39.367 --> 00:06:43.323
+Vector RAG is a card catalogue with
+nowhere to store links between
+
+00:06:43.323 --> 00:06:48.358
+cards—still, always benchmark flat search
+first and move to a graph only when multi-
+
+00:06:48.358 --> 00:06:49.857
+hop joins truly need one.
+
+00:06:51.033 --> 00:06:56.267
+Picture a detective's pinboard: every
+company, owner, carrier, or regulator gets
+
+00:06:56.267 --> 00:07:01.501
+one index card, connected by coloured
+directed strings for OWNED_BY, SHIPS_WITH,
+
+00:07:01.501 --> 00:07:06.473
+or FINED_BY. Crucially, every string
+carries a paper provenance tag pointing
+
+00:07:06.473 --> 00:07:11.314
+back to the exact sentence where the
+detective read it—so you can audit or
+
+00:07:11.314 --> 00:07:16.351
+erase facts later. Draw your graph schema
+with the person who owns the domain
+
+00:07:16.351 --> 00:07:21.323
+vocabulary, because every relation you add
+is a promise to keep it accurate.
+
+00:07:22.133 --> 00:07:26.851
+Earlier toy graphs threw away direction
+and provenance—never skip either, because
+
+00:07:26.851 --> 00:07:30.403
+provenance is what makes auditing and
+erasure possible later.
+
+00:07:40.900 --> 00:07:45.866
+Take a look at this diagram from the book
+on 14.2 What a Knowledge Graph Actually
+
+00:07:45.866 --> 00:07:50.586
+Is. It traces the flow starting at
+northwind traders Merchant, moving through
+
+00:07:50.586 --> 00:07:55.613
+harbor group Owner, and ending at carrier
+a Carrier. Notice how each step connects
+
+00:07:55.613 --> 00:07:56.900
+directly to the next.
+
+00:08:07.400 --> 00:08:12.200
+Take a look at this diagram from the book
+on Provenance: every edge remembers where
+
+00:08:12.200 --> 00:08:16.826
+it was stated. It traces the flow starting
+at What must the answer join?, moving
+
+00:08:16.826 --> 00:08:21.626
+through Document or vector index passages
+ranked by similarity, and ending at Costs
+
+00:08:21.626 --> 00:08:25.906
+a schema, an extractor and a table of
+names. Notice how each step connects
+
+00:08:25.906 --> 00:08:27.120
+directly to the next.
+
+00:08:37.633 --> 00:08:42.290
+Take a look at this diagram from the book
+on What the earlier edition's graph threw
+
+00:08:42.290 --> 00:08:46.553
+away. It traces the flow starting at 42
+stored edges, each with a type and a
+
+00:08:46.553 --> 00:08:51.322
+direction, moving through Key the store by
+the pair of nodes?, and ending at 42 edges
+
+00:08:51.322 --> 00:08:55.978
+kept — both questions answered correctly.
+Notice how each step connects directly to
+
+00:08:55.978 --> 00:08:56.483
+the next.
+
+00:09:06.967 --> 00:09:11.559
+Take a look at this diagram from the book
+on Schema is destiny. It traces the flow
+
+00:09:11.559 --> 00:09:15.760
+starting at Merchant, moving through
+Owner, and ending at Provenance notes,
+
+00:09:15.760 --> 00:09:19.737
+sentences, tenants. Notice how each step
+connects directly to the next.
+
+00:09:30.567 --> 00:09:34.702
+Build your knowledge graph like a
+detective's pinboard: typed cards,
+
+00:09:34.702 --> 00:09:38.777
+directed edges, and a source provenance
+tag on every single string.
+
+00:09:39.933 --> 00:09:44.675
+Why did flat vector RAG fail on which
+regulator fined the owner of Bluefin
+
+00:09:44.675 --> 00:09:47.943
+Supply, and what cheap test should still
+run first?
+
+00:09:55.333 --> 00:09:59.942
+Ownership and the regulator fine sit in
+two separate sentences joined only by a
+
+00:09:59.942 --> 00:10:04.433
+name, and flat similarity has nowhere to
+store links between passages. Still,
+
+00:10:04.433 --> 00:10:08.283
+benchmark flat search with bigger k first
+before building a graph.
+
+00:10:09.467 --> 00:10:14.303
+Extraction is where most graph projects
+quietly fail. A sentence like 'Harbor
+
+00:10:14.303 --> 00:10:19.515
+Group B.V. owns Summit Gear' is obvious to
+a human, but until an extractor turns it
+
+00:10:19.515 --> 00:10:24.540
+into a clean directed triplet, it is just
+text. If extraction drops facts, flips
+
+00:10:24.540 --> 00:10:29.438
+arrows, or leaves duplicate spellings—26
+nodes for 22 real entities—downstream
+
+00:10:29.438 --> 00:10:34.400
+walks return confidently wrong answers.
+Grade extraction against a hand-written
+
+00:10:34.400 --> 00:10:39.487
+answer key (42 facts across 21 notes in
+Maya's kit), print precision, recall, and
+
+00:10:39.487 --> 00:10:43.507
+F1 before ingest, and re-run whenever
+anything upstream changes.
+
+00:10:44.300 --> 00:10:48.848
+For facts people act on, choose a loud
+strict extractor over a lenient one that
+
+00:10:48.848 --> 00:10:50.000
+hides missing edges.
+
+00:11:00.500 --> 00:11:05.923
+Take a look at this diagram from the book
+on 14.3 Entity and Triplet Extraction from
+
+00:11:05.923 --> 00:11:11.152
+Free Text. It traces the flow starting at
+Rules and patterns regular expressions,
+
+00:11:11.152 --> 00:11:16.574
+moving through Cheap, exact on a sentence
+shape you listed, and ending at A call per
+
+00:11:16.574 --> 00:11:21.739
+piece; can omit, invent or be cut off.
+Notice how each step connects directly to
+
+00:11:21.739 --> 00:11:22.320
+the next.
+
+00:11:32.833 --> 00:11:38.159
+Take a look at this diagram from the book
+on 14.3 Entity and Triplet Extraction from
+
+00:11:38.159 --> 00:11:43.294
+Free Text. It traces the flow starting at
+An answer arrives for each of 21 notes,
+
+00:11:43.294 --> 00:11:48.492
+moving through What is wrong with it?, and
+ending at Invented — 44 edges precision
+
+00:11:48.492 --> 00:11:52.803
+0.955, no error. Notice how each step
+connects directly to the next.
+
+00:12:03.300 --> 00:12:08.527
+Take a look at this diagram from the book
+on Names decide the graph. It traces the
+
+00:12:08.527 --> 00:12:13.563
+flow starting at Exact merge lower-case
+only, moving through 26 nodes four more
+
+00:12:13.563 --> 00:12:18.471
+than 22, and ending at 22 nodes one per
+entity. Notice how each step connects
+
+00:12:18.471 --> 00:12:19.810
+directly to the next.
+
+00:12:30.300 --> 00:12:35.123
+Take a look at this diagram from the book
+on 14.3 Entity and Triplet Extraction from
+
+00:12:35.123 --> 00:12:39.832
+Free Text. It traces the flow starting at
+Two names in triples Harbor Group BV and
+
+00:12:39.832 --> 00:12:44.253
+Northwind, moving through Merge on the
+exact lower-cased name?, and ending at
+
+00:12:44.253 --> 00:12:48.904
+Walks find the Dutch Regulator and both
+guarantees. Notice how each step connects
+
+00:12:48.904 --> 00:12:50.110
+directly to the next.
+
+00:13:00.600 --> 00:13:04.928
+Take a look at this diagram from the book
+on Which extractor, when. It traces the
+
+00:13:04.928 --> 00:13:09.203
+flow starting at Is the sentence shape
+fixed and known?, moving through Rules or
+
+00:13:09.203 --> 00:13:13.477
+patterns cheap and testable, and ending at
+Graph, with the sample kept for every
+
+00:13:13.477 --> 00:13:16.630
+change. Notice how each step connects
+directly to the next.
+
+00:13:27.467 --> 00:13:32.841
+Never trust raw LLM extraction blindly:
+resolve entity aliases cleanly and print
+
+00:13:32.841 --> 00:13:38.417
+precision, recall, and F1 against a hand-
+written key before writing a single edge.
+
+00:13:39.600 --> 00:13:44.321
+Ask 'what are the main groups of merchants
+across the whole corpus?' and no single
+
+00:13:44.321 --> 00:13:48.985
+sentence answers it—the groups exist only
+in the pattern of who owns whom and who
+
+00:13:48.985 --> 00:13:53.418
+ships with which carrier. Community
+detection algorithms like Leiden maximise
+
+00:13:53.418 --> 00:13:57.794
+modularity through local moving and
+hierarchical aggregation, then summarise
+
+00:13:57.794 --> 00:14:02.285
+each cluster into a readable community
+report. Be honest about stability: node
+
+00:14:02.285 --> 00:14:07.121
+visiting order and random seeds can shift
+cluster boundaries, and rebuilding reports
+
+00:14:07.121 --> 00:14:11.670
+costs one LLM call per community—so record
+your seed, order, and edge snapshot.
+
+00:14:12.467 --> 00:14:16.698
+Trace every community report back to the
+edges behind it, and rebuild reports
+
+00:14:16.698 --> 00:14:18.237
+whenever those edges change.
+
+00:14:28.733 --> 00:14:32.897
+Take a look at this diagram from the book
+on Local moving: every node picks its
+
+00:14:32.897 --> 00:14:37.378
+neighbours. It traces the flow starting at
+Visit node n, moving through Take n out of
+
+00:14:37.378 --> 00:14:41.542
+its current community, and ending at
+Partition is settled. Notice how each step
+
+00:14:41.542 --> 00:14:43.123
+connects directly to the next.
+
+00:14:53.633 --> 00:14:58.836
+Take a look at this diagram from the book
+on What the visiting order does: the table
+
+00:14:58.836 --> 00:15:03.916
+of Block 1. It traces the flow starting at
+One graph, seven orders, moving through
+
+00:15:03.916 --> 00:15:08.995
+Sorted names 3 communities, and ending at
+Level 1 — 3 communities modularity 0.542
+
+00:15:08.995 --> 00:15:12.773
+or 0.544. Notice how each step connects
+directly to the next.
+
+00:15:23.267 --> 00:15:28.057
+Take a look at this diagram from the book
+on The aggregated level, and what its
+
+00:15:28.057 --> 00:15:32.787
+numbers mean. It traces the flow starting
+at Same idea, two directions, moving
+
+00:15:32.787 --> 00:15:37.941
+through Toy of this section level 1 is the
+aggregate, and ending at Always define the
+
+00:15:37.941 --> 00:15:42.247
+direction in words. Notice how each step
+connects directly to the next.
+
+00:15:52.733 --> 00:15:57.454
+Take a look at this diagram from the book
+on 14.4 Communities and the Leiden
+
+00:15:57.454 --> 00:16:02.486
+Algorithm. It traces the flow starting at
+Louvain local moving, aggregate, moving
+
+00:16:02.486 --> 00:16:06.896
+through May leave a community
+disconnected, and ending at Count islands
+
+00:16:06.896 --> 00:16:10.933
+in every run. Notice how each step
+connects directly to the next.
+
+00:16:21.433 --> 00:16:26.735
+Take a look at this diagram from the book
+on Reports: the derived asset that global
+
+00:16:26.735 --> 00:16:31.717
+search reads. It traces the flow starting
+at Sorted-order run — 3 communities,
+
+00:16:31.717 --> 00:16:36.826
+moving through C0, hub Marlow Parts Pine
+Capital, Germany, two, and ending at No
+
+00:16:36.826 --> 00:16:41.872
+report states them; local search can
+follow them. Notice how each step connects
+
+00:16:41.872 --> 00:16:43.213
+directly to the next.
+
+00:16:53.700 --> 00:16:58.204
+Take a look at this diagram from the book
+on 14.4 Communities and the Leiden
+
+00:16:58.204 --> 00:17:02.885
+Algorithm. It traces the flow starting at
+Do users ask about the whole corpus?,
+
+00:17:02.885 --> 00:17:07.862
+moving through Skip communities; use local
+search, and ending at Reports for section
+
+00:17:07.862 --> 00:17:11.240
+14.5. Notice how each step connects
+directly to the next.
+
+00:17:22.067 --> 00:17:26.722
+Communities let GraphRAG answer whole-
+corpus themes—always log your visiting
+
+00:17:26.722 --> 00:17:31.377
+order, random seed, and backing edges, and
+rebuild reports when edges change.
+
+00:17:32.533 --> 00:17:37.505
+Why is entity and triplet extraction where
+most GraphRAG projects fail, and what
+
+00:17:37.505 --> 00:17:40.053
+happened with naive exact-string merging?
+
+00:17:47.467 --> 00:17:52.360
+Because a graph walk blindly follows
+whatever edges exist. In the kit, naive
+
+00:17:52.360 --> 00:17:57.574
+exact merging left 26 nodes for 22 real
+entities, splitting paths apart—so always
+
+00:17:57.574 --> 00:18:02.017
+resolve aliases and grade extraction
+precision, recall, and F1 first.
+
+00:18:03.200 --> 00:18:08.180
+Microsoft GraphRAG—which as of release
+3.3.0 on 8 October 2026 under the MIT
+
+00:18:08.180 --> 00:18:13.358
+licence sits largely in maintenance mode
+for bug and security fixes—defines two
+
+00:18:13.358 --> 00:18:18.469
+doors into a graph. Global search maps
+across community reports for bird's-eye
+
+00:18:18.469 --> 00:18:23.581
+themes; Local search starts at named
+entities and walks outward for worm's-eye
+
+00:18:23.581 --> 00:18:28.692
+specifics. Routing matters hugely: in
+Maya's fake-kit test, sending everything
+
+00:18:28.692 --> 00:18:33.935
+to the largest room spent 76 calls for
+only 4 right answers, while a rule router
+
+00:18:33.935 --> 00:18:37.670
+placed 19 of 19 questions in the right
+room for 42 calls.
+
+00:18:38.467 --> 00:18:42.945
+Price each room explicitly and maintain a
+labelled router test set so wrong-room
+
+00:18:42.945 --> 00:18:44.737
+regressions surface immediately.
+
+00:18:55.233 --> 00:19:00.218
+Take a look at this diagram from the book
+on Global search: map over reports, reduce
+
+00:19:00.218 --> 00:19:05.202
+to an answer. It traces the flow starting
+at G2 — which regulators appear across the
+
+00:19:05.202 --> 00:19:09.830
+notes, moving through Kinds asked for —
+Regulator only, and ending at Reduce —
+
+00:19:09.830 --> 00:19:14.637
+union of names, then 1 answer call. Notice
+how each step connects directly to the
+
+00:19:14.637 --> 00:19:14.933
+next.
+
+00:19:25.433 --> 00:19:30.406
+Take a look at this diagram from the book
+on Local search: start at a name, walk,
+
+00:19:30.406 --> 00:19:35.563
+rank. It traces the flow starting at Local
+search sweep, moving through 1 hop, top 5
+
+00:19:35.563 --> 00:19:40.412
+3 of 10 complete, and ending at 29.273
+candidates, no extra completions. Notice
+
+00:19:40.412 --> 00:19:43.113
+how each step connects directly to the
+next.
+
+00:19:53.600 --> 00:19:58.227
+Take a look at this diagram from the book
+on Three rooms, three prices. It traces
+
+00:19:58.227 --> 00:20:02.855
+the flow starting at Vector room 1 call
+reads top sentences, moving through Stops
+
+00:20:02.855 --> 00:20:07.482
+at — facts spread over many sentences, and
+ending at Stops at — one specific fact
+
+00:20:07.482 --> 00:20:11.310
+inside a theme. Notice how each step
+connects directly to the next.
+
+00:20:21.800 --> 00:20:32.367
+Take a look at this diagram from the book
+on The router, and what a wrong room
+
+00:20:32.367 --> 00:20:43.611
+returns. It traces the flow starting at A
+question, moving through Does a node name
+
+00:20:43.611 --> 00:20:54.991
+occur in it?, and ending at Cost — 1 call.
+Notice how each step connects directly to
+
+00:20:54.991 --> 00:20:56.210
+the next.
+
+00:21:06.700 --> 00:21:12.020
+Take a look at this diagram from the book
+on 14.5 Microsoft GraphRAG: Global Search
+
+00:21:12.020 --> 00:21:16.827
+and Local Search. It traces the flow
+starting at Wrong room, moving through
+
+00:21:16.827 --> 00:21:21.891
+Question R3 to global, and ending at
+Sentence N03.2 missing — no fact, no edge.
+
+00:21:21.891 --> 00:21:25.160
+Notice how each step connects directly to
+the next.
+
+00:21:35.667 --> 00:21:40.417
+Take a look at this diagram from the book
+on 14.5 Microsoft GraphRAG: Global Search
+
+00:21:40.417 --> 00:21:44.823
+and Local Search. It traces the flow
+starting at Do users ask about the whole
+
+00:21:44.823 --> 00:21:49.115
+corpus?, moving through Do they name
+entities and relations?, and ending at
+
+00:21:49.115 --> 00:21:53.751
+Global search over rebuilt reports. Notice
+how each step connects directly to the
+
+00:21:53.751 --> 00:21:54.037
+next.
+
+00:22:04.867 --> 00:22:09.405
+Global is bird's-eye over reports, Local
+is worm's-eye from entities—route to the
+
+00:22:09.405 --> 00:22:13.047
+cheapest winning room first and test the
+router on wrong answers.
+
+00:22:14.200 --> 00:22:19.081
+Vector search is a stack of index cards
+for places in town; Neo4j is the town map,
+
+00:22:19.081 --> 00:22:24.082
+and Cypher traces routes across it—such as
+spotting circular guarantee loops that no
+
+00:22:24.082 --> 00:22:28.963
+single card mentions. In production, make
+three habits non-negotiable: always pass
+
+00:22:28.963 --> 00:22:33.666
+values as Cypher parameters rather than
+string interpolation, cap hop depth and
+
+00:22:33.666 --> 00:22:38.369
+returned rows, and run query paths under a
+database role that physically cannot
+
+00:22:38.369 --> 00:22:43.131
+write—because a guard explains a refusal,
+while only a read-only seat proves the
+
+00:22:43.131 --> 00:22:44.560
+graph was never deleted.
+
+00:22:45.367 --> 00:22:50.317
+Yes, a dedicated graph database brings
+admin and licensing costs—still far
+
+00:22:50.317 --> 00:22:53.127
+cheaper than one deleted production graph.
+
+00:23:03.633 --> 00:23:08.266
+Take a look at this diagram from the book
+on 14.6 Neo4j and Cypher in Production. It
+
+00:23:08.266 --> 00:23:12.899
+traces the flow starting at The reader in
+this chapter, moving through One label and
+
+00:23:12.899 --> 00:23:17.367
+one name per node pattern, and ending at
+Procedures that carry a mode. Notice how
+
+00:23:17.367 --> 00:23:19.573
+each step connects directly to the next.
+
+00:23:30.067 --> 00:23:34.706
+Take a look at this diagram from the book
+on The question only a graph reads off its
+
+00:23:34.706 --> 00:23:38.849
+edges: loops. It traces the flow starting
+at Bluefin Supply, moving through
+
+00:23:38.849 --> 00:23:43.047
+Northwind Traders, and ending at Harbor
+Group. Notice how each step connects
+
+00:23:43.047 --> 00:23:44.207
+directly to the next.
+
+00:23:54.700 --> 00:23:58.539
+Take a look at this diagram from the book
+on The guard is a teaching guard; the
+
+00:23:58.539 --> 00:24:02.524
+boundary is in the database. It traces the
+flow starting at Statement written by a
+
+00:24:02.524 --> 00:24:06.364
+model, moving through Text guard passes
+it?, and ending at Run it and print the
+
+00:24:06.364 --> 00:24:09.960
+query with the answer. Notice how each
+step connects directly to the next.
+
+00:24:20.800 --> 00:24:26.460
+Use Neo4j and Cypher when paths and loops
+live on edges, always parameterise inputs,
+
+00:24:26.460 --> 00:24:31.110
+cap hops, and run queries through a
+strictly read-only database seat.
+
+00:24:32.267 --> 00:24:36.881
+How do Global Search and Local Search
+differ in GraphRAG, and what did routing
+
+00:24:36.881 --> 00:24:38.597
+save in Maya's fake-kit test?
+
+00:24:46.000 --> 00:24:50.344
+Global search maps across community
+reports for bird's-eye themes, while local
+
+00:24:50.344 --> 00:24:55.021
+search starts at named entities and walks
+outward. Routing put 19 of 19 questions in
+
+00:24:55.021 --> 00:24:59.142
+the right room for 42 calls, versus 76
+calls for just 4 right answers when
+
+00:24:59.142 --> 00:25:00.590
+everything went to Global.
+
+00:25:01.800 --> 00:25:06.382
+Earlier guides claimed fusing vector,
+BM25, and graph search is 'almost always
+
+00:25:06.382 --> 00:25:11.199
+better than any single one'. Maya tested
+that claim instead of trusting it: on the
+
+00:25:11.199 --> 00:25:15.723
+toy kit's 10 answerable relationship
+questions, equal-weight three-way fusion
+
+00:25:15.723 --> 00:25:20.246
+completed only 6 at top 5, whereas Local
+Graph alone completed all 10. Before
+
+00:25:20.246 --> 00:25:24.476
+fusing, ensure every list returns the
+exact same unit identity, consider
+
+00:25:24.476 --> 00:25:28.764
+embedding vectors directly inside the
+graph store to maintain two indexes
+
+00:25:28.764 --> 00:25:33.523
+instead of three, and measure fused output
+directly against your strongest single
+
+00:25:33.523 --> 00:25:34.110
+retriever.
+
+00:25:34.900 --> 00:25:39.312
+Never assume more retrievers automatically
+help—own your fusion weights and keep them
+
+00:25:39.312 --> 00:25:41.440
+only when they beat the single best list.
+
+00:25:51.933 --> 00:25:56.879
+Take a look at this diagram from the book
+on The six steps, and what the earlier
+
+00:25:56.879 --> 00:26:01.516
+edition got right. It traces the flow
+starting at Dense list — N02.2 first,
+
+00:26:01.516 --> 00:26:06.586
+N04.1 tenth, moving through Equal weights
+— sum the votes, and ending at Both gold
+
+00:26:06.586 --> 00:26:11.593
+sentences fall below the cut. Notice how
+each step connects directly to the next.
+
+00:26:22.100 --> 00:26:26.896
+Take a look at this diagram from the book
+on Identity: every list must hold the same
+
+00:26:26.896 --> 00:26:31.635
+kind of thing. It traces the flow starting
+at What does the graph searcher return?,
+
+00:26:31.635 --> 00:26:36.431
+moving through Names cannot match sentence
+ids, and ending at 6 of 10 at k 5 9 of 10
+
+00:26:36.431 --> 00:26:39.800
+at k 8. Notice how each step connects
+directly to the next.
+
+00:26:50.300 --> 00:26:54.816
+Take a look at this diagram from the book
+on Named in the first-party package, and
+
+00:26:54.816 --> 00:26:59.387
+not run here. It traces the flow starting
+at Three searchers, moving through Vector
+
+00:26:59.387 --> 00:27:03.737
+store (dense list, and ending at Graph
+database with a vector index. Notice how
+
+00:27:03.737 --> 00:27:05.940
+each step connects directly to the next.
+
+00:27:16.767 --> 00:27:22.251
+Remember figure F14: equal-weight fusion
+scored 6 of 10 while local graph scored 10
+
+00:27:22.251 --> 00:27:27.207
+of 10—align item identities and prove any
+merge beats the single best list.
+
+00:27:28.367 --> 00:27:32.557
+Building a graph once is a demo; operating
+it is five daily jobs. Update
+
+00:27:32.557 --> 00:27:37.330
+incrementally so you skip unchanged notes
+and swap safely; batch concurrent writes
+
+00:27:37.330 --> 00:27:41.811
+to avoid lock contention; use edge
+provenance to erase facts supported solely
+
+00:27:41.811 --> 00:27:46.351
+by a withdrawn document; refresh only the
+community reports touched by changed
+
+00:27:46.351 --> 00:27:50.600
+edges; and monitor graph health
+continuously. A stale edge was once true;
+
+00:27:50.600 --> 00:27:54.267
+a missing edge is a fact the assistant
+quietly stopped knowing.
+
+00:27:55.067 --> 00:27:59.202
+Notice why provenance must track every
+supporting note: when one note is erased,
+
+00:27:59.202 --> 00:28:02.097
+delete an edge only when zero remaining
+sources back it.
+
+00:28:12.600 --> 00:28:17.112
+Take a look at this diagram from the book
+on Five jobs of running a graph. It traces
+
+00:28:17.112 --> 00:28:21.356
+the flow starting at A live graph, moving
+through Change — hash, then swap, and
+
+00:28:21.356 --> 00:28:25.600
+ending at F22 — six builds. Notice how
+each step connects directly to the next.
+
+00:28:36.100 --> 00:28:40.993
+Take a look at this diagram from the book
+on Skip what did not change, swap what
+
+00:28:40.993 --> 00:28:45.641
+did. It traces the flow starting at Edit
+of note N05; answer cut off, moving
+
+00:28:45.641 --> 00:28:50.351
+through Delete first, and ending at 42
+edges — old facts kept, ingest failed.
+
+00:28:50.351 --> 00:28:53.470
+Notice how each step connects directly to
+the next.
+
+00:29:03.967 --> 00:29:08.374
+Take a look at this diagram from the book
+on Writers, locks and batches. It traces
+
+00:29:08.374 --> 00:29:12.888
+the flow starting at Writer 1 holds node 3
+and wants node 7, moving through Writer 2
+
+00:29:12.888 --> 00:29:17.348
+holds node 7 and wants node 3, and ending
+at Keep the retry — MERGE takes locks out
+
+00:29:17.348 --> 00:29:20.627
+of order. Notice how each step connects
+directly to the next.
+
+00:29:31.133 --> 00:29:36.907
+Take a look at this diagram from the book
+on 14.8 Operating the Graph: Incremental
+
+00:29:36.907 --> 00:29:42.328
+Updates, Quality, and Erasure. It traces
+the flow starting at Erase note N04,
+
+00:29:42.328 --> 00:29:48.102
+moving through Graph — remove the note's
+claims, and ending at Separate work — the
+
+00:29:48.102 --> 00:29:53.523
+owner and counsel decide. Notice how each
+step connects directly to the next.
+
+00:30:04.033 --> 00:30:08.734
+Take a look at this diagram from the book
+on 14.8 Operating the Graph: Incremental
+
+00:30:08.734 --> 00:30:13.263
+Updates, Quality, and Erasure. It traces
+the flow starting at A build finishes,
+
+00:30:13.263 --> 00:30:17.619
+moving through Compute the numbers, and
+ending at Sample edges against their
+
+00:30:17.619 --> 00:30:21.173
+sentences. Notice how each step connects
+directly to the next.
+
+00:30:32.000 --> 00:30:36.280
+Operate your graph across five
+jobs—incremental change, batched writes,
+
+00:30:36.280 --> 00:30:40.560
+provenance-backed erasure, targeted report
+refreshes, and drift alarms.
+
+00:30:41.733 --> 00:30:48.426
+What surprising result did figure F14 show
+when fusing Vector, BM25, and Local Graph
+
+00:30:48.426 --> 00:30:48.983
+search?
+
+00:30:56.400 --> 00:31:01.564
+On the toy's 10 answerable questions,
+equal-weight three-way fusion completed
+
+00:31:01.564 --> 00:31:06.862
+only 6 at top 5 while local graph alone
+completed all 10. Always prove a fusion
+
+00:31:06.862 --> 00:31:09.410
+beats your strongest single retriever.
+
+00:31:10.600 --> 00:31:15.389
+Unlike a vector store that keeps passages
+separate, a graph exists to connect
+
+00:31:15.389 --> 00:31:20.364
+things—so one shared entity edge can walk
+straight from Tenant A's merchant into
+
+00:31:20.364 --> 00:31:25.152
+Tenant B's owner. Worse, building one
+shared set of community reports to save
+
+00:31:25.152 --> 00:31:29.941
+money leaked 11 unseen names across
+tenants in Maya's kit, versus 0 with per-
+
+00:31:29.941 --> 00:31:35.102
+tenant reports. Enforce server-side tenant
+scope on ingest, on every edge walk, and
+
+00:31:35.102 --> 00:31:39.891
+on every community summary—accepting
+higher report build calls because a data
+
+00:31:39.891 --> 00:31:41.570
+leak can never be recalled.
+
+00:31:42.367 --> 00:31:47.063
+Never share community reports across
+tenants—reports are text synthesised over
+
+00:31:47.063 --> 00:31:48.207
+many nodes at once.
+
+00:31:58.700 --> 00:32:03.546
+Take a look at this diagram from the book
+on 14.9 Multi-Tenant Security and Cross-
+
+00:32:03.546 --> 00:32:07.860
+Tenant Isolation. It traces the flow
+starting at Isolate a tenant, moving
+
+00:32:07.860 --> 00:32:12.351
+through A — a database per tenant, and
+ending at Set in the database; a DENY
+
+00:32:12.351 --> 00:32:16.960
+fails open; check edition. Notice how each
+step connects directly to the next.
+
+00:32:27.467 --> 00:32:32.381
+Take a look at this diagram from the book
+on 14.9 Multi-Tenant Security and Cross-
+
+00:32:32.381 --> 00:32:36.756
+Tenant Isolation. It traces the flow
+starting at One shared graph, moving
+
+00:32:36.756 --> 00:32:41.251
+through Door 1 — reads, and ending at
+Reports built per tenant from its own
+
+00:32:41.251 --> 00:32:44.727
+edges. Notice how each step connects
+directly to the next.
+
+00:32:55.233 --> 00:32:59.777
+Take a look at this diagram from the book
+on 14.9 Multi-Tenant Security and Cross-
+
+00:32:59.777 --> 00:33:04.153
+Tenant Isolation. It traces the flow
+starting at Extracted edge from a tenant's
+
+00:33:04.153 --> 00:33:08.364
+note, moving through Is either end a
+private node?, and ending at Refuse the
+
+00:33:08.364 --> 00:33:12.353
+edge and record why. Notice how each step
+connects directly to the next.
+
+00:33:22.867 --> 00:33:27.326
+Take a look at this diagram from the book
+on 14.9 Multi-Tenant Security and Cross-
+
+00:33:27.326 --> 00:33:31.406
+Tenant Isolation. It traces the flow
+starting at All notes of both tenants,
+
+00:33:31.406 --> 00:33:35.213
+moving through Shared build — one
+community pass, and ending at Review
+
+00:33:35.213 --> 00:33:38.857
+before serving. Notice how each step
+connects directly to the next.
+
+00:33:49.367 --> 00:33:54.308
+Take a look at this diagram from the book
+on The tenant comes from the session, not
+
+00:33:54.308 --> 00:33:58.893
+from the string. It traces the flow
+starting at Authenticated request, moving
+
+00:33:58.893 --> 00:34:03.477
+through Session holds the tenant, and
+ending at Run read-only under a limited
+
+00:34:03.477 --> 00:34:07.407
+database role. Notice how each step
+connects directly to the next.
+
+00:34:18.233 --> 00:34:23.434
+Graphs love to connect things, so isolate
+tenants at ingest, on every traversal, and
+
+00:34:23.434 --> 00:34:28.387
+inside every community report—11 leaked
+names versus 0 proves why shared reports
+
+00:34:28.387 --> 00:34:29.253
+are forbidden.
+
+00:34:30.433 --> 00:34:34.133
+Why must every knowledge-graph edge carry
+source provenance?
+
+00:34:41.533 --> 00:34:46.016
+Provenance tells you exactly which note
+stated each edge so you can audit answers
+
+00:34:46.016 --> 00:34:50.443
+and legally erase a fact only when zero
+remaining source notes still support it.
+
+00:34:51.633 --> 00:34:56.084
+This section intentionally prints no
+universal indexing multiplier and no magic
+
+00:34:56.084 --> 00:35:00.422
+percentage of multi-hop queries that
+justifies a graph, because earlier rules
+
+00:35:00.422 --> 00:35:04.816
+of thumb had no primary source. Instead,
+put two honest quantities on the same
+
+00:35:04.816 --> 00:35:09.435
+scale: the exact model calls and hosting
+overhead your graph requires at build and
+
+00:35:09.435 --> 00:35:14.111
+on every corpus update, against the flat-
+search versus graph miss rate measured on
+
+00:35:14.111 --> 00:35:18.449
+a real sample of your own traffic.
+Sampling takes a week; skipping it gives a
+
+00:35:18.449 --> 00:35:20.533
+shorter meeting and a worse decision.
+
+00:35:21.333 --> 00:35:25.887
+Model costs in plain call units first,
+plug in current rates, and settle ROI
+
+00:35:25.887 --> 00:35:28.043
+strictly on your own traffic sample.
+
+00:35:38.533 --> 00:35:43.143
+Take a look at this diagram from the book
+on Where the bill comes from. It traces
+
+00:35:43.143 --> 00:35:47.524
+the flow starting at Yearly bill of a
+graph, moving through Embedding same as
+
+00:35:47.524 --> 00:35:52.247
+vector RAG, and ending at Not in the kit —
+pricing page or your own run. Notice how
+
+00:35:52.247 --> 00:35:54.523
+each step connects directly to the next.
+
+00:36:05.033 --> 00:36:10.838
+Take a look at this diagram from the book
+on The formula, in calls and in
+
+00:36:10.838 --> 00:36:16.721
+placeholder units. It traces the flow
+starting at One chunk of 800 tokens,
+
+00:36:16.721 --> 00:36:23.003
+moving through Vector path — 800 x 0.1 =
+80 units, and ending at 1,942.5 / 80 =
+
+00:36:23.003 --> 00:36:29.363
+24.281 in PLACEHOLDER units. Notice how
+each step connects directly to the next.
+
+00:36:39.867 --> 00:36:46.032
+Take a look at this diagram from the book
+on 14.10 Cost, Cloud Deployment, and ROI.
+
+00:36:46.032 --> 00:36:51.677
+It traces the flow starting at 21 toy
+notes 16.4 tokens each, moving through
+
+00:36:51.677 --> 00:36:57.619
+Vector side — 34.5 units, and ending at
+Ratio 837.087 — fixed costs, tiny notes.
+
+00:36:57.619 --> 00:37:01.407
+Notice how each step connects directly to
+the next.
+
+00:37:11.900 --> 00:37:17.155
+Take a look at this diagram from the book
+on 14.10 Cost, Cloud Deployment, and ROI.
+
+00:37:17.155 --> 00:37:22.410
+It traces the flow starting at Your share
+of chain questions, from the logs, moving
+
+00:37:22.410 --> 00:37:27.728
+through Avoided loss = questions x share x
+gain x cost per miss, and ending at Below
+
+00:37:27.728 --> 00:37:32.920
+break-even — do not build yet. Notice how
+each step connects directly to the next.
+
+00:37:43.767 --> 00:37:48.169
+Reject unsourced ROI multipliers: count
+every build, update, and hosting unit, and
+
+00:37:48.169 --> 00:37:51.927
+weigh them against the miss-rate gap you
+measured on your own traffic.
+
+00:37:53.100 --> 00:37:57.834
+Local search walks fixed hops; Text-to-
+Cypher lets a model write arbitrary graph
+
+00:37:57.834 --> 00:38:02.510
+queries straight from user phrasing. Treat
+every generated query as an untrusted
+
+00:38:02.510 --> 00:38:07.186
+request, never a command. Show the writer
+only the graph schema—never raw tenant
+
+00:38:07.186 --> 00:38:11.862
+data—validate queries through layered
+guards plus a read-only database role, cap
+
+00:38:11.862 --> 00:38:16.772
+self-repair retries, and verify against a
+known-answer suite so an empty result from
+
+00:38:16.772 --> 00:38:20.980
+a slightly misspelled property never gets
+reported as 'no owner exists'.
+
+00:38:21.767 --> 00:38:25.484
+Over-blocking a few edge queries and
+maintaining a known-answer set is far
+
+00:38:25.484 --> 00:38:28.247
+cheaper than telling a handler an owner
+does not exist.
+
+00:38:38.733 --> 00:38:43.309
+Take a look at this diagram from the book
+on Where this room sits. It traces the
+
+00:38:43.309 --> 00:38:47.655
+flow starting at A model-written query,
+moving through Contains a write or a
+
+00:38:47.655 --> 00:38:52.116
+second statement, and ending at Caught
+only by a known-answer test. Notice how
+
+00:38:52.116 --> 00:38:54.403
+each step connects directly to the next.
+
+00:39:04.900 --> 00:39:09.485
+Take a look at this diagram from the book
+on What the figure shows, and the one
+
+00:39:09.485 --> 00:39:14.361
+answer that was right. It traces the flow
+starting at Eleven relationship questions,
+
+00:39:14.361 --> 00:39:19.063
+moving through Right query first time — 11
+of 11, 22 calls, and ending at 11 more
+
+00:39:19.063 --> 00:39:23.590
+calls buy 10 real answers. Notice how each
+step connects directly to the next.
+
+00:39:34.100 --> 00:39:38.696
+Take a look at this diagram from the book
+on What every layer allows and the answer
+
+00:39:38.696 --> 00:39:42.849
+is still wrong. It traces the flow
+starting at Writer's first query, moving
+
+00:39:42.849 --> 00:39:47.224
+through Guard allows it?, and ending at
+Valid query, no answer — say so. Notice
+
+00:39:47.224 --> 00:39:49.660
+how each step connects directly to the
+next.
+
+00:40:00.167 --> 00:40:04.611
+Take a look at this diagram from the book
+on Tenants, untrusted rows, and a moving
+
+00:40:04.611 --> 00:40:09.219
+language. It traces the flow starting at A
+question about connections, moving through
+
+00:40:09.219 --> 00:40:13.501
+Is it a count, sum or average?, and ending
+at Do not ship. Notice how each step
+
+00:40:13.501 --> 00:40:15.127
+connects directly to the next.
+
+00:40:25.967 --> 00:40:30.619
+Treat Text-to-Cypher output as an
+untrusted request: pass schema only,
+
+00:40:30.619 --> 00:40:35.937
+enforce layered read-only guards, cap
+repairs, and inspect empty answers loudly.
+
+00:40:37.100 --> 00:40:41.320
+Why did building one shared set of
+community reports violate multi-tenant
+
+00:40:41.320 --> 00:40:42.650
+security in Chapter 14?
+
+00:40:50.033 --> 00:40:55.219
+Because community reports summarise across
+many nodes at once—shared reports leaked
+
+00:40:55.219 --> 00:41:00.030
+11 unseen Tenant B names to Tenant A
+versus 0 with per-tenant reports. Always
+
+00:41:00.030 --> 00:41:03.653
+scope ingest, walks, and reports per
+tenant on the server.
+
+00:41:04.867 --> 00:41:09.118
+Managed graph services remove operational
+plumbing, just like buying a finished
+
+00:41:09.118 --> 00:41:13.422
+cabinet instead of building one—except the
+box label states dimensions and price
+
+00:41:13.422 --> 00:41:17.458
+without showing the joinery inside. When a
+vendor builds the graph for you,
+
+00:41:17.458 --> 00:41:21.601
+extraction recall, community stability,
+and tenant isolation disappear out of
+
+00:41:21.601 --> 00:41:25.960
+sight. Read each vendor page literally,
+check what its billing unit forces you to
+
+00:41:25.960 --> 00:41:30.426
+measure, run your own harness against it,
+and write down every mechanism you cannot
+
+00:41:30.426 --> 00:41:30.857
+inspect.
+
+00:41:31.667 --> 00:41:35.938
+Buy the part you can test, document the
+part you cannot see, and assign an owner
+
+00:41:35.938 --> 00:41:37.967
+to re-read vendor pages on a schedule.
+
+00:41:48.467 --> 00:41:52.761
+Take a look at this diagram from the book
+on Three things a vendor can sell. It
+
+00:41:52.761 --> 00:41:57.056
+traces the flow starting at Store and
+query Neptune, Spanner, AuraDB, Memgraph,
+
+00:41:57.056 --> 00:42:01.677
+moving through You still build extraction,
+names, communities, reports, and ending at
+
+00:42:01.677 --> 00:42:05.646
+What you must measure — your graph and
+your traffic. Notice how each step
+
+00:42:05.646 --> 00:42:07.277
+connects directly to the next.
+
+00:42:17.767 --> 00:42:22.004
+Take a look at this diagram from the book
+on What the pages leave unsaid. It traces
+
+00:42:22.004 --> 00:42:26.038
+the flow starting at A claim you want to
+rely on, moving through Did a page you
+
+00:42:26.038 --> 00:42:30.224
+opened say it?, and ending at The row may
+carry weight in the decision. Notice how
+
+00:42:30.224 --> 00:42:32.267
+each step connects directly to the next.
+
+00:42:42.767 --> 00:42:47.394
+Take a look at this diagram from the book
+on Four axes, and the decision table. It
+
+00:42:47.394 --> 00:42:52.077
+traces the flow starting at 40 cells — 5
+services x 8 mechanisms, moving through 10
+
+00:42:52.077 --> 00:42:56.592
+answered by a page, and ending at The
+pilot plan — 18 questions. Notice how each
+
+00:42:56.592 --> 00:42:58.567
+step connects directly to the next.
+
+00:43:09.400 --> 00:43:21.666
+With managed graph services, buy only the
+pieces you can independently test—and
+
+00:43:21.666 --> 00:43:33.310
+write down every hidden extraction,
+community, and tenant rule left unsaid.
+
+00:43:34.467 --> 00:43:38.351
+Once a team spends weeks building a
+knowledge graph, enthusiasm makes it
+
+00:43:38.351 --> 00:43:42.774
+nearly impossible to delete. Like a car's
+trip computer that reports fuel and time
+
+00:43:42.774 --> 00:43:46.766
+without caring how clever the route
+looked, pre-commit your keep, wait, or
+
+00:43:46.766 --> 00:43:50.865
+stop thresholds before running the
+benchmark. Put the graph rooms right onto
+
+00:43:50.865 --> 00:43:55.396
+the Chapter 13 report card, check for the
+6 common results that mimic bugs, and have
+
+00:43:55.396 --> 00:43:58.957
+the discipline to remove the graph the day
+a cheaper rung ties it.
+
+00:43:59.767 --> 00:44:03.808
+A team that can remove a graph has
+engineered something; a team that cannot
+
+00:44:03.808 --> 00:44:05.317
+has merely built a monument.
+
+00:44:15.833 --> 00:44:21.235
+Take a look at this diagram from the book
+on 14.13 Measuring GraphRAG and Knowing
+
+00:44:21.235 --> 00:44:26.503
+When to Stop. It traces the flow starting
+at 1 call plain RAG, hybrid, re-rank,
+
+00:44:26.503 --> 00:44:32.038
+moving through 2 calls HyDE, multi-query,
+local, text to Cypher, and ending at Stop
+
+00:44:32.038 --> 00:44:37.573
+at the first rung that fixes the failure.
+Notice how each step connects directly to
+
+00:44:37.573 --> 00:44:38.173
+the next.
+
+00:44:48.667 --> 00:44:55.251
+Take a look at this diagram from the book
+on When the gain is real. It traces the
+
+00:44:55.251 --> 00:45:01.754
+flow starting at Flat top 5 — 5 of 10
+Local top 5 — 10 of 10, moving through Gap
+
+00:45:01.754 --> 00:45:08.095
+0.500, and ending at Add questions — 50
+give 0.111, 300 give 0.045. Notice how
+
+00:45:08.095 --> 00:45:11.347
+each step connects directly to the next.
+
+00:45:21.833 --> 00:45:26.164
+Take a look at this diagram from the book
+on When to stop. It traces the flow
+
+00:45:26.164 --> 00:45:30.720
+starting at The card is read on your own
+questions, moving through Failure shapes
+
+00:45:30.720 --> 00:45:35.388
+of 14.1 present in a share that matters?,
+and ending at Keep the graph, re-read the
+
+00:45:35.388 --> 00:45:39.043
+card monthly. Notice how each step
+connects directly to the next.
+
+00:45:49.867 --> 00:45:54.345
+Write your keep, wait, and stop thresholds
+before running a single benchmark—and act
+
+00:45:54.345 --> 00:45:57.437
+honestly the day a cheaper retrieval rung
+ties your graph.
+
+00:45:58.600 --> 00:46:02.700
+What four safeguards make Text-to-Cypher
+safe to run in production?
+
+00:46:10.100 --> 00:46:15.402
+Show only the schema, use parameterised
+queries through layered guards and a read-
+
+00:46:15.402 --> 00:46:20.511
+only database role, cap repair retries,
+and treat empty results loudly so a bad
+
+00:46:20.511 --> 00:46:23.550
+property name never reads as 'no owner
+exists'.
+
+00:46:24.733 --> 00:46:29.387
+GraphRAG evolved at breakneck speed from a
+research method to an open-source package
+
+00:46:29.387 --> 00:46:33.487
+to rival cloud features like Neptune
+Analytics. Checked on 24 October 2026
+
+00:46:33.487 --> 00:46:37.864
+against primary pages, this register
+separates aged vendor facts from real code
+
+00:46:37.864 --> 00:46:41.964
+bugs fixed with proof. Treat every
+external framework or cloud graph claim
+
+00:46:41.964 --> 00:46:46.063
+like a dated transit map and verify
+primary release notes before building.
+
+00:46:46.867 --> 00:46:51.547
+Keep release notes, evidence labels, and
+calendar reviews as permanent engineering
+
+00:46:51.547 --> 00:46:51.947
+habits.
+
+00:47:02.433 --> 00:47:06.575
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:47:06.575 --> 00:47:10.618
+flow starting at A claim that aged, moving
+through A feature no release lists, and
+
+00:47:10.618 --> 00:47:14.218
+ending at Cure — quote the status
+sentence. Notice how each step connects
+
+00:47:14.218 --> 00:47:15.253
+directly to the next.
+
+00:47:25.767 --> 00:47:30.318
+Take a look at this diagram from the book
+on The pattern across the record. It
+
+00:47:30.318 --> 00:47:35.043
+traces the flow starting at A tool named
+in a design, moving through Does its own
+
+00:47:35.043 --> 00:47:39.828
+page state its status?, and ending at A
+dependency with a pin, a test and a review
+
+00:47:39.828 --> 00:47:43.387
+interval. Notice how each step connects
+directly to the next.
+
+00:47:54.233 --> 00:47:58.759
+GraphRAG tooling moves fast—separate
+moving vendor claims from proven fixes,
+
+00:47:58.759 --> 00:48:02.093
+and date every assumption against primary
+release notes.
+
+00:48:03.267 --> 00:48:08.185
+From the Principal Architect's seat, every
+graph project that failed within a year
+
+00:48:08.185 --> 00:48:12.923
+failed on ownership, never on algorithms:
+someone drew the schema alone, merged
+
+00:48:12.923 --> 00:48:17.721
+aliases once by hand, never built erasure,
+and let stale community reports reach
+
+00:48:17.721 --> 00:48:22.698
+customers. Put a real person's name beside
+the schema, the alias table, the erasure
+
+00:48:22.698 --> 00:48:26.837
+path, and the report card before putting
+any graph in front of users.
+
+00:48:27.633 --> 00:48:32.300
+Accept the governance friction up
+front—because a graph nobody owns is
+
+00:48:32.300 --> 00:48:37.233
+simply a database slowly becoming wrong.
+Next up is Chapter 15, LangChain.
+
+00:48:47.733 --> 00:48:51.849
+Take a look at this diagram from the book
+on Governance in one picture. It traces
+
+00:48:51.849 --> 00:48:55.660
+the flow starting at A proposed graph
+room, moving through Did you name the
+
+00:48:55.660 --> 00:48:59.318
+failure shape it fixes?, and ending at
+Sign, with a review date on every
+
+00:48:59.318 --> 00:49:02.773
+perishable fact. Notice how each step
+connects directly to the next.
+
+00:49:13.600 --> 00:49:18.556
+Before launching any knowledge graph, put
+a human name beside four artefacts: the
+
+00:49:18.556 --> 00:49:22.410
+schema, the alias table, the erasure path,
+and the report card.
+
+00:49:23.567 --> 00:49:27.430
+Chapter 14 closes with 30 interview
+questions—6 per level from L1 to
+
+00:49:27.430 --> 00:49:32.089
+L5—grounded in the 21-note, 45-sentence,
+42-fact teaching kit. Interviewers listen
+
+00:49:32.089 --> 00:49:36.521
+for numbers you can print, not product
+buzzwords: which question did the graph
+
+00:49:36.521 --> 00:49:41.123
+help, which did it leave alone, what did
+it cost, who owns each artefact, and how
+
+00:49:41.123 --> 00:49:42.657
+do you safely roll it back?
+
+00:49:43.800 --> 00:49:48.255
+Across all 30 GraphRAG interview
+questions, tie every claim to a printable
+
+00:49:48.255 --> 00:49:52.830
+number, name the artefact owner, and ship
+only in stages with a tested undo.
+
+00:49:54.000 --> 00:49:58.108
+Why must you write your GraphRAG keep-or-
+stop threshold before running the
+
+00:49:58.108 --> 00:50:01.230
+benchmark, and what four owners must exist
+before launch?
+
+00:50:08.633 --> 00:50:12.828
+Writing the stop rule first prevents sunk-
+cost bias from keeping a graph when a
+
+00:50:12.828 --> 00:50:17.128
+cheaper rung ties it. And before launch,
+assign named human owners for the schema,
+
+00:50:17.128 --> 00:50:19.383
+alias table, erasure path, and report
+card.
+
+00:50:20.567 --> 00:50:25.065
+Run Maya's graph week offline on the
+deterministic kit of 21 short notes, 45
+
+00:50:25.065 --> 00:50:29.800
+sentences, 42 facts, and 22 entities—zero
+live models or databases needed. Every
+
+00:50:29.800 --> 00:50:34.180
+exercise proves a mechanism in your
+terminal: flat limits, loop detection,
+
+00:50:34.180 --> 00:50:38.916
+alias splits, community seed sensitivity,
+global call counts, Cypher guards, and
+
+00:50:38.916 --> 00:50:43.473
+tenant isolation—putting the whole suite
+behind the section 14.13 gate before
+
+00:50:43.473 --> 00:50:46.137
+Chapter 15 composes these steps in
+LangChain.
+
+00:50:46.933 --> 00:50:50.303
+Keep these offline tests as your permanent
+GraphRAG regression suite.
+
+00:51:00.800 --> 00:51:04.801
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:51:04.801 --> 00:51:08.755
+at Run the starter it prints a baseline,
+moving through Make your change below the
+
+00:51:08.755 --> 00:51:12.756
+marker line, and ending at Next exercise.
+Notice how each step connects directly to
+
+00:51:12.756 --> 00:51:13.190
+the next.
+
+00:51:23.700 --> 00:51:28.198
+Take a look at this diagram from the book
+on Re-running Chapter 13's ten starters
+
+00:51:28.198 --> 00:51:32.752
+against the Chapter 14 graph (unscored).
+It traces the flow starting at A question
+
+00:51:32.752 --> 00:51:37.139
+from a Chapter 13 starter, moving through
+Does it name a node of the Chapter 14
+
+00:51:37.139 --> 00:51:41.749
+graph?, and ending at Report — compare the
+answer with the gold of this. Notice how
+
+00:51:41.749 --> 00:51:43.970
+each step connects directly to the next.
+
+00:51:54.800 --> 00:51:59.726
+Run every Chapter 14 exercise offline on
+the 21-note kit so you see alias splits,
+
+00:51:59.726 --> 00:52:03.010
+community shifts, and tenant leaks with
+your own eyes.
+
+00:52:04.167 --> 00:52:08.868
+Chapter 14's takeaway fits in one line: a
+graph is a bet on a specific kind of
+
+00:52:08.868 --> 00:52:13.872
+question, and the bet is only as good as
+the people who own it. Earn the graph room
+
+00:52:13.872 --> 00:52:18.453
+on multi-hop chains, loops, or whole-
+corpus themes after flat search gets a
+
+00:52:18.453 --> 00:52:22.733
+fair try; guard Cypher and tenant
+boundaries rigorously; and remove the
+
+00:52:22.733 --> 00:52:26.892
+graph if a cheaper rung ties. Next,
+Chapter 15 explores LangChain for
+
+00:52:26.892 --> 00:52:30.087
+composing these retrievers and guarded
+steps cleanly.
+
+00:52:30.900 --> 00:52:34.516
+Carry the report card and ownership
+mindset straight into Chapter 15,
+
+00:52:34.516 --> 00:52:35.040
+LangChain.
+
+00:52:45.533 --> 00:52:50.201
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:52:50.201 --> 00:52:54.645
+starting at Name the shape chain, loop,
+whole corpus, change in, moving through
+
+00:52:54.645 --> 00:52:59.088
+Typed edges with provenance; one alias
+table; a scored, and ending at Libraries
+
+00:52:59.088 --> 00:53:03.362
+that compose these steps are the next
+chapter. Notice how each step connects
+
+00:53:03.362 --> 00:53:04.543
+directly to the next.
+
+00:53:15.367 --> 00:53:19.790
+Treat every knowledge graph as a measured
+bet with named owners and a pre-written
+
+00:53:19.790 --> 00:53:23.067
+stop sign—then move on to composing
+pipelines in Chapter 15.
+
+00:53:24.233 --> 00:53:28.723
+Appendix 14A preserves the earlier LexTech
+edition's narrative, April 2026
+
+00:53:28.723 --> 00:53:33.578
+illustrations, reference code, and 20
+earlier interview questions (MD-Q1 through
+
+00:53:33.578 --> 00:53:38.250
+MD-Q20) so every cross-reference still
+resolves. Treat its prices and imports
+
+00:53:38.250 --> 00:53:43.347
+strictly as historical archives, and rely
+on the main chapter for current production
+
+00:53:43.347 --> 00:53:43.953
+decisions.
+
+00:53:45.100 --> 00:53:49.648
+Appendix 14A preserves the earlier LexTech
+edition cleanly—use the main chapter for
+
+00:53:49.648 --> 00:53:51.730
+current production GraphRAG decisions.
+
+00:53:52.900 --> 00:53:57.870
+Lock Chapter 14 in with G-R-A-P-H: Grade
+extraction, Route the room, Audit
+
+00:53:57.870 --> 00:54:03.445
+provenance, Protect tenants and DB, Hold
+stop rules. Picture a detective's pinboard
+
+00:54:03.445 --> 00:54:08.818
+where every coloured arrow carries a paper
+source tag, three doors route traffic
+
+00:54:08.818 --> 00:54:14.057
+between Flat, Local, and Global search,
+locked tenant walls separate community
+
+00:54:14.057 --> 00:54:19.229
+reports, a read-only seat guards every
+Cypher query, and a pre-committed stop
+
+00:54:19.229 --> 00:54:24.535
+sign removes the graph the day a cheaper
+rung ties it. One rule holds the whole
+
+00:54:24.535 --> 00:54:29.774
+chapter together: a graph is a bet on
+connections—own its artefacts and remove
+
+00:54:29.774 --> 00:54:31.520
+it if a cheaper rung ties.
+
+00:54:32.133 --> 00:54:38.201
+Close your eyes and say G-R-A-P-H
+back—Grade extraction, Route the room,
+
+00:54:38.201 --> 00:54:44.858
+Audit provenance, Protect tenants and DB,
+Hold stop rules—and remember: a graph
+
+00:54:44.858 --> 00:54:48.903
+nobody owns is a database slowly becoming
+wrong.

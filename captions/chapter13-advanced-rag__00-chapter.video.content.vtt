@@ -1,0 +1,2733 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.901
+Welcome to Chapter 13: Advanced RAG
+Techniques. Across 29 sections and all 104
+
+00:00:05.901 --> 00:00:11.095
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:11.095 --> 00:00:16.773
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.773 --> 00:00:17.050
+end.
+
+00:00:17.533 --> 00:00:23.219
+Chapter 13 begins on Sunday night with a
+sobering surprise. Maya Chen's Chapter 12
+
+00:00:23.219 --> 00:00:28.698
+gate shows six green passes, yet when she
+types 'explain XR-627', the assistant
+
+00:00:28.698 --> 00:00:34.314
+returns a fluent, cited answer about a
+completely different reason code. The gate
+
+00:00:34.314 --> 00:00:39.862
+was honest, just narrow—nothing in it had
+ever asked for an exact code. Over the
+
+00:00:39.862 --> 00:00:45.062
+week, Maya resists piling on every
+advanced technique at once. Instead, she
+
+00:00:45.062 --> 00:00:50.194
+tests them one by one against one
+baseline, demanding that every technique
+
+00:00:50.194 --> 00:00:51.303
+win on a number.
+
+00:00:52.100 --> 00:00:56.962
+Look at the week's progression. Measuring
+against one baseline can deliver bad news
+
+00:00:56.962 --> 00:01:01.238
+when a favourite technique does
+nothing—and that is the exact kind of bad
+
+00:01:01.238 --> 00:01:02.410
+news you can act on.
+
+00:01:12.900 --> 00:01:17.754
+Take a look at this diagram from the book
+on 13.0 The Story That Frames This
+
+00:01:17.754 --> 00:01:22.673
+Chapter. It traces the flow starting at
+Build Engine built in 3 weeks, passes
+
+00:01:22.673 --> 00:01:27.591
+every demo, 2.3, moving through Six weeks
+after launch Wrong answer to a GDPR
+
+00:01:27.591 --> 00:01:32.765
+question, and ending at Cost Bill tripled,
+then cut by more than half. Notice how
+
+00:01:32.765 --> 00:01:35.320
+each step connects directly to the next.
+
+00:01:45.833 --> 00:01:50.977
+Take a look at this diagram from the book
+on The three places to intervene. It
+
+00:01:50.977 --> 00:01:56.056
+traces the flow starting at Question,
+moving through Before retrieval fix the
+
+00:01:56.056 --> 00:02:01.200
+question, and ending at Compression 13.5
+Loops 13.7, Corrective 13.8 Self-RAG.
+
+00:02:01.200 --> 00:02:04.563
+Notice how each step connects directly to
+the next.
+
+00:02:15.400 --> 00:02:21.008
+Remember XR-627: a green gate can still be
+narrow, and every advanced technique is a
+
+00:02:21.008 --> 00:02:24.880
+bet with a real bill in calls, latency,
+and failure modes.
+
+00:02:26.033 --> 00:02:31.234
+The Chapter 13 glossary collects 24 terms:
+14 foundational concepts and 10 new terms
+
+00:02:31.234 --> 00:02:35.940
+covering hybrid search, cross-encoder
+reranking, query rewriting, contextual
+
+00:02:35.940 --> 00:02:40.769
+compression, corrective and self-checking
+loops, caching, routing, and agentic
+
+00:02:40.769 --> 00:02:45.908
+retrieval. Every cell marked Measured on a
+fake comes from the fixed 28-passage kit
+
+00:02:45.908 --> 00:02:50.613
+with hand-made embedders and scorers—never
+a live model or vendor benchmark.
+
+00:02:51.733 --> 00:02:56.326
+Use the 24 glossary hooks as your
+vocabulary map across Chapter 13, keeping
+
+00:02:56.326 --> 00:03:00.613
+toy 28-passage numbers clearly separated
+from live vendor performance.
+
+00:03:01.767 --> 00:03:06.218
+Every diagram in Chapter 13 is an inline
+Mermaid flowchart versioned directly
+
+00:03:06.218 --> 00:03:10.728
+beside the text, with at least three
+diagrams per topic plus five front-matter
+
+00:03:10.728 --> 00:03:15.237
+overviews including the 20-section day map
+and the cost ladder. Earlier static
+
+00:03:15.237 --> 00:03:19.920
+pictures are preserved in Appendix 13A,
+and whenever a diagram disagrees with the
+
+00:03:19.920 --> 00:03:21.597
+prose, the prose always wins.
+
+00:03:22.400 --> 00:03:26.477
+Keep this cost ladder in mind as we climb:
+start at the cheapest rung that fixes your
+
+00:03:26.477 --> 00:03:27.580
+measured failure shape.
+
+00:03:38.067 --> 00:03:43.522
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:43.522 --> 00:03:48.707
+starting at Monday 13.0 Story 13.1 Naive
+RAG 13.2 Hybrid 13.3, moving through
+
+00:03:48.707 --> 00:03:54.297
+Tuesday 13.5 Compression 13.6 Parent docs
+13.7, and ending at Review with Priya six
+
+00:03:54.297 --> 00:03:58.877
+questions again. Notice how each step
+connects directly to the next.
+
+00:04:09.700 --> 00:04:14.482
+Keep the 20-section map and cost ladder in
+view—start at the bottom rung and let the
+
+00:04:14.482 --> 00:04:16.190
+prose settle any disagreement.
+
+00:04:17.367 --> 00:04:22.433
+Ask a meaning-only librarian for reason
+code XR-627 and she hands you three books
+
+00:04:22.433 --> 00:04:27.374
+about recurring billing while the real
+book sits four shelves away—no error, no
+
+00:04:27.374 --> 00:04:32.316
+log entry. Naive RAG embeds passages and
+queries into one dense space and grabs
+
+00:04:32.316 --> 00:04:37.257
+top-k, leaving four distinct blind spots.
+Simply stuffing more context into the
+
+00:04:37.257 --> 00:04:42.198
+prompt does not rescue a passage that
+never arrived. Diagnose the failure shape
+
+00:04:42.198 --> 00:04:46.827
+first, because buying a fix for the wrong
+shape is a bill with no receipt.
+
+00:04:47.633 --> 00:04:51.448
+Look at how Maya's diagnosis table points
+straight to the first repair: putting a
+
+00:04:51.448 --> 00:04:53.473
+lexical searcher beside the dense
+searcher.
+
+00:05:03.967 --> 00:05:09.988
+Take a look at this diagram from the book
+on 13.1 Why Naive RAG Is Not Enough. It
+
+00:05:09.988 --> 00:05:15.415
+traces the flow starting at Naive RAG
+breaks in four ways, moving through
+
+00:05:15.415 --> 00:05:21.659
+Vocabulary mismatch no shared word, or an
+exact token, and ending at 13.8 corrective
+
+00:05:21.659 --> 00:05:27.607
+RAG 13.10 report card 13.17. Notice how
+each step connects directly to the next.
+
+00:05:38.100 --> 00:05:42.594
+Take a look at this diagram from the book
+on Diagnose first, then pick. It traces
+
+00:05:42.594 --> 00:05:47.143
+the flow starting at One failed handler
+question, moving through Is a gold passage
+
+00:05:47.143 --> 00:05:51.526
+in the first ten of some ranking?, and
+ending at Silently wrong grade what came
+
+00:05:51.526 --> 00:05:55.520
+back 13.8 and 13.10. Notice how each step
+connects directly to the next.
+
+00:06:06.367 --> 00:06:10.080
+Before adding any advanced RAG stage, name
+the exact failure shape you
+
+00:06:10.080 --> 00:06:13.847
+observed—because buying the wrong fix
+gives you a bill with no receipt.
+
+00:06:15.000 --> 00:06:20.004
+Picture two clerks at one counter. The
+semantic clerk understands 'money not
+
+00:06:20.004 --> 00:06:25.402
+arriving' means refund timing, but has no
+clue what XR-627 means. The BM25 lexical
+
+00:06:25.402 --> 00:06:30.867
+clerk has never read a policy in full, yet
+keeps an index card for every exact word
+
+00:06:30.867 --> 00:06:36.002
+and finds XR-627 immediately. Reciprocal
+Rank Fusion merges their ranked lists
+
+00:06:36.002 --> 00:06:40.545
+without mixing incompatible score
+scales—but check both query slices,
+
+00:06:40.545 --> 00:06:45.812
+because a fusion rule that blindly rewards
+agreement can drag down questions one
+
+00:06:45.812 --> 00:06:48.050
+searcher already answered cleanly.
+
+00:06:48.833 --> 00:06:53.350
+Measure which queries each searcher fails
+before choosing fusion weights—and notice
+
+00:06:53.350 --> 00:06:56.233
+that top-1 ordering is still the remaining
+weak spot.
+
+00:07:06.733 --> 00:07:13.524
+Take a look at this diagram from the book
+on 13.2 Hybrid Search: Keyword + Semantic.
+
+00:07:13.524 --> 00:07:19.830
+It traces the flow starting at Dense list
+for N1 T02 T01 P1 ... P2 at rank 10,
+
+00:07:19.830 --> 00:07:26.378
+moving through Add 1/ per list that holds
+the id, and ending at Fused order — P2,
+
+00:07:26.378 --> 00:07:32.846
+T02, T03 first gold passage at rank 2.
+Notice how each step connects directly to
+
+00:07:32.846 --> 00:07:33.573
+the next.
+
+00:07:44.067 --> 00:07:51.002
+Take a look at this diagram from the book
+on 13.2 Hybrid Search: Keyword + Semantic.
+
+00:07:51.002 --> 00:07:57.690
+It traces the flow starting at Paraphrase
+dense 1.000, BM25 1.000, moving through
+
+00:07:57.690 --> 00:08:04.130
+Hybrid 1.000 on every kind, and ending at
+But hit@1 falls 0.769 dense to 0.692
+
+00:08:04.130 --> 00:08:09.827
+hybrid agreement. Notice how each step
+connects directly to the next.
+
+00:08:20.333 --> 00:08:26.682
+Take a look at this diagram from the book
+on Three defects of the earlier edition.
+
+00:08:26.682 --> 00:08:32.876
+It traces the flow starting at Question
+explain XR-627?, moving through Split on
+
+00:08:32.876 --> 00:08:38.915
+spaces tokens — explain, xr-627?, and
+ending at Code questions found — 4 of 4.
+
+00:08:38.915 --> 00:08:42.863
+Notice how each step connects directly to
+the next.
+
+00:08:53.700 --> 00:08:59.740
+Pair dense semantics with BM25 keywords
+via RRF, and always check both paraphrase
+
+00:08:59.740 --> 00:09:03.170
+and exact-code slices to verify fusion
+helped.
+
+00:09:04.333 --> 00:09:10.434
+Why did Maya's Chapter 12 green gate miss
+the exact reason code XR-627, and what is
+
+00:09:10.434 --> 00:09:11.683
+the first repair?
+
+00:09:19.067 --> 00:09:23.686
+Dense semantic search matches topic
+meaning rather than exact alphanumeric
+
+00:09:23.686 --> 00:09:28.492
+codes, and nothing in the gate had ever
+asked for a code. The first repair is
+
+00:09:28.492 --> 00:09:32.487
+hybrid search pairing dense embeddings
+with BM25 keyword search.
+
+00:09:33.700 --> 00:09:38.281
+Think of a talent contest: a fast
+qualifying round narrows 200 acts down to
+
+00:09:38.281 --> 00:09:43.228
+30, and then a careful judge watches each
+of the 30 with tonight's brief in hand.
+
+00:09:43.228 --> 00:09:48.298
+Stage 1 hybrid search is fast and coarse;
+Stage 2 cross-encoder reranking reads the
+
+00:09:48.298 --> 00:09:53.062
+question and each candidate passage
+jointly to score exact relevance. Remember
+
+00:09:53.062 --> 00:09:57.827
+two hard limits: the first-stage pool is
+an absolute ceiling—a reranker cannot
+
+00:09:57.827 --> 00:10:02.591
+rescue what Stage 1 missed—and never let
+the reranker become a single point of
+
+00:10:02.591 --> 00:10:04.240
+failure without a fallback.
+
+00:10:05.033 --> 00:10:09.285
+In Maya's deterministic kit, reranking
+lifts rank-1 ordering to 12 of 13
+
+00:10:09.285 --> 00:10:13.831
+questions—leaving only the 13th question,
+which shares no words with its gold
+
+00:10:13.831 --> 00:10:16.783
+passage and needs pre-search query
+transformation.
+
+00:10:27.300 --> 00:10:32.314
+Take a look at this diagram from the book
+on Why two readers, and not one. It traces
+
+00:10:32.314 --> 00:10:37.089
+the flow starting at Bi-encoder passage
+embedded alone question embedded, moving
+
+00:10:37.089 --> 00:10:41.924
+through Compare two vectors fast, passage
+side precomputed, and ending at Use for
+
+00:10:41.924 --> 00:10:46.640
+stage 2 tens of candidates. Notice how
+each step connects directly to the next.
+
+00:10:57.133 --> 00:11:02.654
+Take a look at this diagram from the book
+on The pool is the ceiling. It traces the
+
+00:11:02.654 --> 00:11:08.241
+flow starting at Dense ranking for K4 gold
+passage at rank 8, moving through Pool of
+
+00:11:08.241 --> 00:11:13.563
+3?, and ending at Re-ranker brings it to
+rank 1, hit@3 reaches 1.000. Notice how
+
+00:11:13.563 --> 00:11:16.223
+each step connects directly to the next.
+
+00:11:26.733 --> 00:11:31.379
+Take a look at this diagram from the book
+on Picking passages that are not copies of
+
+00:11:31.379 --> 00:11:35.803
+each other. It traces the flow starting at
+Candidate pool with similarity to the
+
+00:11:35.803 --> 00:11:40.393
+question, moving through First pick most
+relevant candidate, and ending at May drop
+
+00:11:40.393 --> 00:11:44.707
+a near-copy that was the answer. Notice
+how each step connects directly to the
+
+00:11:44.707 --> 00:11:44.983
+next.
+
+00:11:55.467 --> 00:11:59.986
+Take a look at this diagram from the book
+on The second stage can fail, so it needs
+
+00:11:59.986 --> 00:12:04.396
+a floor. It traces the flow starting at
+Question, moving through Stage 1 retrieve
+
+00:12:04.396 --> 00:12:08.807
+a pool, and ending at Prompt. Notice how
+each step connects directly to the next.
+
+00:12:19.633 --> 00:12:24.182
+Qualify wide with hybrid search and judge
+narrow with a cross-encoder—remembering
+
+00:12:24.182 --> 00:12:28.393
+the first-stage pool is the ceiling and
+always keeping a graceful fallback.
+
+00:12:29.567 --> 00:12:33.552
+What is the trap in equal-weight
+Reciprocal Rank Fusion, and how do you
+
+00:12:33.552 --> 00:12:34.057
+catch it?
+
+00:12:41.467 --> 00:12:46.082
+Equal-weight fusion lets a weak searcher
+drag down questions the strong searcher
+
+00:12:46.082 --> 00:12:50.582
+already nailed. Catch it by evaluating
+paraphrase slices and exact-code slices
+
+00:12:50.582 --> 00:12:51.217
+separately.
+
+00:12:52.400 --> 00:12:57.143
+Sometimes the retriever is fine and the
+question itself is broken: vague phrasing,
+
+00:12:57.143 --> 00:13:01.366
+pasted noise, or a follow-up turn saying
+'how long will that take?' Query
+
+00:13:01.366 --> 00:13:05.877
+transformation rewrites, expands, or
+resolves the query before search. Because
+
+00:13:05.877 --> 00:13:10.331
+every rewrite adds an LLM call and risks
+silent semantic drift, gate it: skip
+
+00:13:10.331 --> 00:13:14.959
+rewriting when the original question is
+clear, never touch exact codes, keep the
+
+00:13:14.959 --> 00:13:19.528
+user's original terms in the search, and
+test on a golden set containing codes,
+
+00:13:19.528 --> 00:13:21.090
+negations, and date bounds.
+
+00:13:21.900 --> 00:13:26.143
+Look at the bypass gate on screen.
+Bypassing the rewriter on clean queries
+
+00:13:26.143 --> 00:13:29.010
+saves both latency and drift on exact
+identifiers.
+
+00:13:39.500 --> 00:13:44.308
+Take a look at this diagram from the book
+on Three rewrites, three different
+
+00:13:44.308 --> 00:13:49.369
+problems. It traces the flow starting at A
+question that retrieves badly, moving
+
+00:13:49.369 --> 00:13:54.494
+through What is wrong with it?, and ending
+at Original wording stays as one fused
+
+00:13:54.494 --> 00:13:58.100
+list. Notice how each step connects
+directly to the next.
+
+00:14:08.600 --> 00:14:13.688
+Take a look at this diagram from the book
+on 13.4 Query Transformation: Fixing the
+
+00:14:13.688 --> 00:14:18.589
+Question Before You Search. It traces the
+flow starting at 16 questions, moving
+
+00:14:18.589 --> 00:14:23.739
+through Gate, and ending at Code questions
+K1 to K4 untouched. Notice how each step
+
+00:14:23.739 --> 00:14:25.600
+connects directly to the next.
+
+00:14:36.100 --> 00:14:41.347
+Take a look at this diagram from the book
+on 13.4 Query Transformation: Fixing the
+
+00:14:41.347 --> 00:14:46.659
+Question Before You Search. It traces the
+flow starting at Plain question — 1 call,
+
+00:14:46.659 --> 00:14:51.842
+1 search, moving through HyDE or step-back
+— 2 calls, 1 search, and ending at Pay
+
+00:14:51.842 --> 00:14:56.770
+nothing, search as typed. Notice how each
+step connects directly to the next.
+
+00:15:07.267 --> 00:15:11.584
+Take a look at this diagram from the book
+on Drift: the way a rewrite fails without
+
+00:15:11.584 --> 00:15:15.382
+anyone noticing. It traces the flow
+starting at Question as typed, moving
+
+00:15:15.382 --> 00:15:19.544
+through Rewrite by the model, and ending
+at Gold passage still in the top three.
+
+00:15:19.544 --> 00:15:22.197
+Notice how each step connects directly to
+the next.
+
+00:15:33.033 --> 00:15:38.168
+Translate only questions that actually
+need it—gate the rewriter, never rewrite
+
+00:15:38.168 --> 00:15:42.263
+an exact code, and keep the user's
+original words in the query.
+
+00:15:43.433 --> 00:15:47.535
+What is the hard ceiling of a cross-
+encoder reranker, and what operational
+
+00:15:47.535 --> 00:15:48.793
+risk must you plan for?
+
+00:15:56.200 --> 00:16:00.473
+A reranker's ceiling is first-stage
+recall—it can never rescue a passage Stage
+
+00:16:00.473 --> 00:16:04.855
+1 missed. And always keep a fallback to
+Stage 1 order so the reranker is never a
+
+00:16:04.855 --> 00:16:06.170
+single point of failure.
+
+00:16:07.367 --> 00:16:11.250
+When Maya prints her prompt for 'money
+back is late', the right ticket is
+
+00:16:11.250 --> 00:16:15.505
+surrounded by pages of true but irrelevant
+sentences—each one costing tokens and
+
+00:16:15.505 --> 00:16:19.441
+distracting the generator. Contextual
+compression sits after reranking and
+
+00:16:19.441 --> 00:16:23.750
+before prompt assembly. Prefer extractive
+copying over abstractive summarising so
+
+00:16:23.750 --> 00:16:27.899
+exact numbers and citations stay intact,
+enforce an evidence floor so critical
+
+00:16:27.899 --> 00:16:32.261
+caveats are never stripped, and verify on
+your gate that dropped sentences did not
+
+00:16:32.261 --> 00:16:33.857
+hide a loss in answer quality.
+
+00:16:34.667 --> 00:16:40.046
+Compress by copying, floor it on evidence,
+and make sure your evaluation gate watches
+
+00:16:40.046 --> 00:16:42.767
+the exact sentences you are afraid to
+lose.
+
+00:16:53.267 --> 00:16:57.729
+Take a look at this diagram from the book
+on Extract, summarise or rewrite. It
+
+00:16:57.729 --> 00:17:02.020
+traces the flow starting at Contextual
+compression after re-ranking, moving
+
+00:17:02.020 --> 00:17:06.769
+through Gains, and ending at Worth it when
+chunks are large and noisy and the gate.
+
+00:17:06.769 --> 00:17:09.687
+Notice how each step connects directly to
+the next.
+
+00:17:20.200 --> 00:17:24.565
+Take a look at this diagram from the book
+on Where it sits, and what it must keep.
+
+00:17:24.565 --> 00:17:28.931
+It traces the flow starting at Question,
+moving through Retrieve — hybrid, pool of
+
+00:17:28.931 --> 00:17:33.083
+candidates, and ending at Log — what was
+dropped and why. Notice how each step
+
+00:17:33.083 --> 00:17:34.680
+connects directly to the next.
+
+00:17:45.167 --> 00:17:50.662
+Take a look at this diagram from the book
+on 13.5 Contextual Compression: Keep the
+
+00:17:50.662 --> 00:17:56.359
+Signal, Drop the Noise. It traces the flow
+starting at Keep everything — 95.3 tokens,
+
+00:17:56.359 --> 00:18:01.788
+moving through Keep 2, floor 0.2 — 58.0
+tokens, and ending at Policy sentence — 1
+
+00:18:01.788 --> 00:18:07.217
+of 6 answer correct — 5 of 6. Notice how
+each step connects directly to the next.
+
+00:18:18.033 --> 00:18:22.451
+Drop prompt noise after reranking by
+copying relevant sentences verbatim,
+
+00:18:22.451 --> 00:18:26.929
+flooring on evidence, and checking your
+gate so token cuts never erase key
+
+00:18:26.929 --> 00:18:27.413
+caveats.
+
+00:18:28.567 --> 00:18:32.781
+Small chunks have sharp, single-topic
+vectors that search finds accurately, but
+
+00:18:32.781 --> 00:18:37.262
+they often lack surrounding context needed
+to answer completely. Large chunks answer
+
+00:18:37.262 --> 00:18:41.423
+well, but their vectors blur across
+multiple topics. Parent-document retrieval
+
+00:18:41.423 --> 00:18:45.797
+resolves the tension: index small child
+needles for search, then swap each matched
+
+00:18:45.797 --> 00:18:50.118
+child for its full parent fabric before
+generation. Remember two rules: treat the
+
+00:18:50.118 --> 00:18:54.492
+parent ID mapping as a versioned part of
+the index, and note that parent expansion
+
+00:18:54.492 --> 00:18:58.653
+fixes cut structure—if the wrong child
+ranked first, expanding its parent just
+
+00:18:58.653 --> 00:18:59.987
+brings more wrong fabric.
+
+00:19:00.800 --> 00:19:05.209
+Search small, answer large, and keep the
+parent-child pointer strictly synchronised
+
+00:19:05.209 --> 00:19:06.590
+whenever documents update.
+
+00:19:17.100 --> 00:19:21.303
+Take a look at this diagram from the book
+on Plain-English first. It traces the flow
+
+00:19:21.303 --> 00:19:25.156
+starting at INDEX TIME cut into LARGE
+parents, moving through Cut each parent
+
+00:19:25.156 --> 00:19:29.109
+into SMALL children, and ending at Send
+the PARENT to the generator. Notice how
+
+00:19:29.109 --> 00:19:31.110
+each step connects directly to the next.
+
+00:19:41.600 --> 00:19:47.381
+Take a look at this diagram from the book
+on When the top child is the wrong one. It
+
+00:19:47.381 --> 00:19:53.092
+traces the flow starting at R2 — when does
+the refund window start?, moving through
+
+00:19:53.092 --> 00:19:58.322
+Top child S-DUP.3 similarity 0.474, and
+ending at Needed sentences present —
+
+00:19:58.322 --> 00:20:03.690
+completeness 1.000 at k 2. Notice how each
+step connects directly to the next.
+
+00:20:14.533 --> 00:20:19.038
+Decouple retrieval from generation: find
+with sharp child needles, answer with full
+
+00:20:19.038 --> 00:20:22.783
+parent fabric, and treat the parent ID
+pointer as part of your index.
+
+00:20:23.933 --> 00:20:28.354
+What three rules prevent query
+transformation from hurting exact-code and
+
+00:20:28.354 --> 00:20:29.383
+negation queries?
+
+00:20:36.800 --> 00:20:41.369
+Gate the rewriter so clear queries skip
+it, never translate an exact code, and
+
+00:20:41.369 --> 00:20:45.410
+keep the user's original words in the
+search alongside any expansion.
+
+00:20:46.600 --> 00:20:51.727
+A handler asks three problems in one
+breath: missing parcel, unauthorised card
+
+00:20:51.727 --> 00:20:56.788
+use, and late refund. One search returns
+passages for only one of the three—a
+
+00:20:56.788 --> 00:21:02.112
+clause completeness of 0.333 in the toy
+kit. Recursive retrieval inspects what is
+
+00:21:02.112 --> 00:21:07.173
+still unanswered and searches in bounded
+rounds. Keep recursion distinct from
+
+00:21:07.173 --> 00:21:11.774
+upfront decomposition, enforce a hard
+iteration cap in code—not in the
+
+00:21:11.774 --> 00:21:17.033
+prompt—and always report explicitly when
+the cap rather than sufficient evidence
+
+00:21:17.033 --> 00:21:18.150
+stopped the loop.
+
+00:21:18.933 --> 00:21:23.320
+An unanswerable question will always run
+straight to the cap—so size the cap
+
+00:21:23.320 --> 00:21:25.513
+carefully and surface the stop reason.
+
+00:21:36.000 --> 00:21:41.937
+Take a look at this diagram from the book
+on The loop, round by round. It traces the
+
+00:21:41.937 --> 00:21:47.661
+flow starting at Question C3 — item never
+showed up AND card used, moving through
+
+00:21:47.661 --> 00:21:53.598
+Round 1 — search the whole question new —
+T06, T15, T05, and ending at money back is
+
+00:21:53.598 --> 00:21:59.464
+late' matched T15, a damaged-item ticket.
+Notice how each step connects directly to
+
+00:21:59.464 --> 00:22:00.100
+the next.
+
+00:22:10.600 --> 00:22:17.001
+Take a look at this diagram from the book
+on Recursion is not decomposition. It
+
+00:22:17.001 --> 00:22:23.158
+traces the flow starting at Planned
+decomposition 1 planning call one search
+
+00:22:23.158 --> 00:22:29.478
+per, moving through C1 1.000, C2 1.000 C3
+1.000, C4 0.500, and ending at Loop.
+
+00:22:29.478 --> 00:22:33.610
+Notice how each step connects directly to
+the next.
+
+00:22:44.433 --> 00:22:49.690
+For multi-clause questions, let the model
+pick the next lookup, let code enforce a
+
+00:22:49.690 --> 00:22:53.793
+strict round cap, and always flag when the
+cap ended the search.
+
+00:22:54.967 --> 00:22:59.803
+How does Parent-Document Retrieval solve
+the chunk-size tension, and what can it
+
+00:22:59.803 --> 00:23:00.287
+not fix?
+
+00:23:07.700 --> 00:23:12.633
+It indexes tight child needles for sharp
+matching and hands full parent fabric to
+
+00:23:12.633 --> 00:23:17.566
+the generator. It fixes cut structure, not
+bad retrieval—if the wrong child wins,
+
+00:23:17.566 --> 00:23:20.550
+expanding its parent just brings more
+wrong text.
+
+00:23:21.733 --> 00:23:26.884
+Type 'how do I bake bread' into Maya's
+hybrid pipeline and it returns a fluent,
+
+00:23:26.884 --> 00:23:32.362
+cited answer about a delivery receipt. Why
+didn't Chapter 12's cosine floor stop it?
+
+00:23:32.362 --> 00:23:36.991
+Because hybrid RRF outputs fused rank
+scores like 3.0, 2.0, and 1.0—not
+
+00:23:36.991 --> 00:23:42.403
+calibrated cosines. Corrective RAG inserts
+a relevance grader between retrieval and
+
+00:23:42.403 --> 00:23:47.880
+generation to route chunks into generate,
+refine, fallback search, or clean abstain.
+
+00:23:47.880 --> 00:23:53.292
+Follow the build order strictly: abstain
+path first, grader second, correction loop
+
+00:23:53.292 --> 00:23:53.683
+third.
+
+00:23:54.467 --> 00:23:58.715
+A pipeline that cannot say it found
+nothing will always say something—build
+
+00:23:58.715 --> 00:24:02.397
+the abstain path first and make the grader
+earn every extra call.
+
+00:24:12.900 --> 00:24:17.540
+Take a look at this diagram from the book
+on What the grader reads, and what it
+
+00:24:17.540 --> 00:24:22.239
+costs. It traces the flow starting at One
+query, moving through Retrieve 0 model
+
+00:24:22.239 --> 00:24:26.996
+calls, and ending at 2 model calls. Notice
+how each step connects directly to the
+
+00:24:26.996 --> 00:24:27.290
+next.
+
+00:24:37.800 --> 00:24:44.036
+Take a look at this diagram from the book
+on The four actions, and a thing the label
+
+00:24:44.036 --> 00:24:50.197
+"both" hides. It traces the flow starting
+at 20 questions k 3, grader 0.5 and 0.25,
+
+00:24:50.197 --> 00:24:55.839
+moving through use — 9 at least one
+CORRECT hit, and ending at 1 added a web
+
+00:24:55.839 --> 00:25:01.629
+page refunds in other countries. Notice
+how each step connects directly to the
+
+00:25:01.629 --> 00:25:02.000
+next.
+
+00:25:12.500 --> 00:25:18.837
+Take a look at this diagram from the book
+on Where grading sits among the other
+
+00:25:18.837 --> 00:25:25.254
+guards. It traces the flow starting at
+What went wrong?, moving through The best
+
+00:25:25.254 --> 00:25:31.671
+dense score is weak?, and ending at Look
+at generation, section 12.8. Notice how
+
+00:25:31.671 --> 00:25:34.880
+each step connects directly to the next.
+
+00:25:45.700 --> 00:25:59.941
+RRF ranks break cosine floors, so build
+Corrective RAG in strict order: abstain
+
+00:25:59.941 --> 00:26:12.740
+path first, relevance grader second, and
+bounded correction loop third.
+
+00:26:13.900 --> 00:26:18.731
+If an evidence deadline only appears in a
+form screenshot, or a quarterly refund
+
+00:26:18.731 --> 00:26:23.501
+count of 120 lives only inside a bar
+chart, a text-only RAG index is completely
+
+00:26:23.501 --> 00:26:27.969
+blind to it. You can index images by
+generating structured descriptions at
+
+00:26:27.969 --> 00:26:32.861
+ingest, using multimodal embeddings, or
+passing raw retrieved images to a vision-
+
+00:26:32.861 --> 00:26:37.872
+language model. Remember that finding an
+image is not the same as holding the exact
+
+00:26:37.872 --> 00:26:42.462
+fact inside it—decide what structured
+details your image representation must
+
+00:26:42.462 --> 00:26:45.360
+capture before picking the model that
+writes it.
+
+00:26:46.167 --> 00:26:50.464
+Captions are cheap to search but
+lossy—pass the source image or structured
+
+00:26:50.464 --> 00:26:54.297
+table values into generation whenever
+exact visual figures matter.
+
+00:27:04.800 --> 00:27:08.944
+Take a look at this diagram from the book
+on Three ways to make a picture
+
+00:27:08.944 --> 00:27:13.770
+searchable. It traces the flow starting at
+A picture holds the answer, moving through
+
+00:27:13.770 --> 00:27:18.369
+Must the answer be exact — a number, a
+label?, and ending at Embed the page image
+
+00:27:18.369 --> 00:27:22.740
+Chapter 27, larger index. Notice how each
+step connects directly to the next.
+
+00:27:33.233 --> 00:27:38.045
+Take a look at this diagram from the book
+on Finding the image is not holding the
+
+00:27:38.045 --> 00:27:42.560
+fact. It traces the flow starting at IMG1
+— bar chart of refunds settled per
+
+00:27:42.560 --> 00:27:47.491
+quarter, moving through Caption card — A
+bar chart showing refunds settled for, and
+
+00:27:47.491 --> 00:27:52.066
+ending at M1 finds IMG1 and 120 is in the
+text. Notice how each step connects
+
+00:27:52.066 --> 00:27:53.313
+directly to the next.
+
+00:28:03.800 --> 00:28:08.110
+Take a look at this diagram from the book
+on Image-native retrieval, and what it
+
+00:28:08.110 --> 00:28:12.419
+would cost to skip the description. It
+traces the flow starting at First build 3
+
+00:28:12.419 --> 00:28:16.783
+new images, moving through 3 vision calls,
+and ending at 3 calls per build a bill
+
+00:28:16.783 --> 00:28:20.500
+that never stops. Notice how each step
+connects directly to the next.
+
+00:28:31.333 --> 00:28:36.188
+Make screenshots and charts searchable
+deliberately—remembering a text caption is
+
+00:28:36.188 --> 00:28:41.163
+a lossy copy, so specify the exact facts
+it must hold before building the pipeline.
+
+00:28:42.333 --> 00:28:46.908
+Why did Chapter 12's cosine floor fail on
+Maya's hybrid retriever for how do I bake
+
+00:28:46.908 --> 00:28:49.663
+bread, and what is the Corrective RAG
+build order?
+
+00:28:57.067 --> 00:29:02.038
+Because hybrid RRF returns fused rank
+scores like 3.0, 2.0, and 1.0 instead of
+
+00:29:02.038 --> 00:29:06.946
+calibrated cosines. Build Corrective RAG
+in strict order: abstain path first,
+
+00:29:06.946 --> 00:29:10.197
+relevance grader second, and correction
+loop third.
+
+00:29:11.400 --> 00:29:15.630
+Maya had four pipeline variants and a
+strong belief that hybrid search
+
+00:29:15.630 --> 00:29:20.283
+helped—until she put all four on the same
+RAGAS report card across the same 6
+
+00:29:20.283 --> 00:29:25.058
+questions with a 0.05 drop tolerance. Each
+of the four RAGAS scores points to a
+
+00:29:25.058 --> 00:29:29.832
+specific room: recall and precision grade
+retrieval, faithfulness and relevancy
+
+00:29:29.832 --> 00:29:34.606
+grade generation. Yet even 1.000 scores
+cannot see what your question set never
+
+00:29:34.606 --> 00:29:38.957
+asked, so pair RAGAS with noise
+measurement, latency, cost, and security
+
+00:29:38.957 --> 00:29:39.380
+checks.
+
+00:29:40.167 --> 00:29:44.950
+Put every candidate technique through the
+exact same report card so intuition never
+
+00:29:44.950 --> 00:29:46.737
+overrides measured regressions.
+
+00:29:57.233 --> 00:30:02.035
+Take a look at this diagram from the book
+on The four scores and the room each one
+
+00:30:02.035 --> 00:30:06.661
+points at. It traces the flow starting at
+One run — question, passages, answer,
+
+00:30:06.661 --> 00:30:11.112
+reference, moving through Faithfulness
+claims supported by the passages, and
+
+00:30:11.112 --> 00:30:15.387
+ending at Fix reach — hybrid, query
+changes, chunks. Notice how each step
+
+00:30:15.387 --> 00:30:17.143
+connects directly to the next.
+
+00:30:27.633 --> 00:30:33.837
+Take a look at this diagram from the book
+on A gate: the baseline, the tolerance and
+
+00:30:33.837 --> 00:30:39.966
+the verdict. It traces the flow starting
+at Floors — baseline minus 0.05 hit 0.950,
+
+00:30:39.966 --> 00:30:45.948
+precision, moving through baseline dense,
+k 3 precision 0.731 PASS, and ending at
+
+00:30:45.948 --> 00:30:51.782
+Why — 8 gold passages in 18 slots, dense
+held 14. Notice how each step connects
+
+00:30:51.782 --> 00:30:53.333
+directly to the next.
+
+00:31:03.833 --> 00:31:08.890
+Take a look at this diagram from the book
+on How far apart two scores must be. It
+
+00:31:08.890 --> 00:31:14.072
+traces the flow starting at Two cards, one
+gap, moving through Is the gap more than
+
+00:31:14.072 --> 00:31:19.128
+about twice the half-width?, and ending at
+Add questions or repeat runs — 50 give
+
+00:31:19.128 --> 00:31:23.373
+0.111, 300 give. Notice how each step
+connects directly to the next.
+
+00:31:33.867 --> 00:31:38.316
+Take a look at this diagram from the book
+on A test set you can trust. It traces the
+
+00:31:38.316 --> 00:31:42.500
+flow starting at A question set the card
+can trust, moving through Size — 50 to
+
+00:31:42.500 --> 00:31:46.791
+start, 200 and more for production, and
+ending at Score every version on this one
+
+00:31:46.791 --> 00:31:49.757
+set. Notice how each step connects
+directly to the next.
+
+00:32:00.267 --> 00:32:04.827
+Take a look at this diagram from the book
+on The regression test: what the new
+
+00:32:04.827 --> 00:32:09.621
+retriever does to what already worked. It
+traces the flow starting at Starter exNN
+
+00:32:09.621 --> 00:32:14.474
+as printed in Chapter 12, moving through
+Run as printed — the reference output, and
+
+00:32:14.474 --> 00:32:18.859
+ending at DIFF — read why; not yet a
+failure. Notice how each step connects
+
+00:32:18.859 --> 00:32:20.087
+directly to the next.
+
+00:32:30.933 --> 00:32:35.118
+Score every pipeline variant on the same
+RAGAS card with a noise-aware
+
+00:32:35.118 --> 00:32:38.883
+tolerance—and never forget what a 1.000
+score still cannot see.
+
+00:32:40.067 --> 00:32:44.643
+Caching avoids repeating work; routing
+sends each query only as high up the cost
+
+00:32:44.643 --> 00:32:48.819
+ladder as needed. Yet caching is the
+riskiest optimisation in the chapter
+
+00:32:48.819 --> 00:32:53.510
+because a bad hit fires at zero latency
+with full confidence. Never key a cache on
+
+00:32:53.510 --> 00:32:58.029
+the question alone—bind tenant scope and
+index version into every key so policy
+
+00:32:58.029 --> 00:33:02.777
+updates evict stale entries immediately.
+And judge routers like classifiers: in the
+
+00:33:02.777 --> 00:33:07.297
+toy kit, a cheap router got 3 of 12 wrong,
+proving cost alone would ship a bug.
+
+00:33:08.100 --> 00:33:13.124
+A cache key is a security decision and a
+router is a classifier—grade both on wrong
+
+00:33:13.124 --> 00:33:14.940
+answers first, savings second.
+
+00:33:25.433 --> 00:33:29.553
+Take a look at this diagram from the book
+on Three caches, three guarantees. It
+
+00:33:29.553 --> 00:33:33.359
+traces the flow starting at Provider
+prefix cache same text at the front,
+
+00:33:33.359 --> 00:33:37.583
+moving through Promise — the same prefix
+is read at a reduced rate, and ending at
+
+00:33:37.583 --> 00:33:41.389
+Risk — a different question gets a
+confident answer. Notice how each step
+
+00:33:41.389 --> 00:33:42.953
+connects directly to the next.
+
+00:33:53.467 --> 00:33:57.808
+Take a look at this diagram from the book
+on The key: who, which version, which
+
+00:33:57.808 --> 00:34:01.984
+question. It traces the flow starting at
+Cache key, moving through tenant or
+
+00:34:01.984 --> 00:34:06.324
+permission scope, and ending at Danger —
+normalising away the digits of XR-412.
+
+00:34:06.324 --> 00:34:09.127
+Notice how each step connects directly to
+the next.
+
+00:34:19.633 --> 00:34:24.499
+Take a look at this diagram from the book
+on The semantic cache and its threshold.
+
+00:34:24.499 --> 00:34:29.542
+It traces the flow starting at Do the same
+questions come back often?, moving through
+
+00:34:29.542 --> 00:34:34.229
+No application cache — spend on retrieval
+quality, and ending at Semantic cache
+
+00:34:34.229 --> 00:34:39.153
+inside tenant, version and TTL. Notice how
+each step connects directly to the next.
+
+00:34:49.667 --> 00:34:54.918
+Take a look at this diagram from the book
+on Prefix caching in a RAG prompt. It
+
+00:34:54.918 --> 00:35:00.169
+traces the flow starting at Request 1 —
+instruction, passages, question, moving
+
+00:35:00.169 --> 00:35:05.487
+through Which layout?, and ending at Usage
+shows no read — full price, no error.
+
+00:35:05.487 --> 00:35:08.877
+Notice how each step connects directly to
+the next.
+
+00:35:19.367 --> 00:35:24.316
+Take a look at this diagram from the book
+on 13.11 Production RAG Optimization:
+
+00:35:24.316 --> 00:35:29.202
+Caching and Routing. It traces the flow
+starting at Rule router, fixed, moving
+
+00:35:29.202 --> 00:35:34.089
+through 12 of 12 right, 160 units, and
+ending at Cheaper than the fixed router
+
+00:35:34.089 --> 00:35:38.537
+and wrong on three. Notice how each step
+connects directly to the next.
+
+00:35:49.367 --> 00:35:54.112
+Bind owner scope and index version into
+every cache key, and grade every router on
+
+00:35:54.112 --> 00:35:58.337
+misclassification errors—never promote a
+bug just because it looks cheap.
+
+00:35:59.500 --> 00:36:05.755
+What are the four core RAGAS metrics, and
+what can even a 1.000 RAGAS card fail to
+
+00:36:05.755 --> 00:36:06.060
+see?
+
+00:36:13.467 --> 00:36:18.668
+Context precision, context recall,
+faithfulness, and answer relevancy. Even
+
+00:36:18.668 --> 00:36:23.731
+1.000 scores cannot see query types
+missing from your golden set, latency
+
+00:36:23.731 --> 00:36:26.297
+spikes, token bills, or tenant leaks.
+
+00:36:27.500 --> 00:36:31.904
+When a corpus jumps from thousands to
+millions of documents, memory breaks
+
+00:36:31.904 --> 00:36:35.951
+first—and memory sizing is plain
+arithmetic: number of vectors times
+
+00:36:35.951 --> 00:36:40.533
+dimensions times bytes per value, plus
+graph link overhead, divided by usable
+
+00:36:40.533 --> 00:36:45.175
+node RAM. If one node cannot hold it, test
+quantisation first, then shard with
+
+00:36:45.175 --> 00:36:49.996
+replicas. On the ingest side, watch silent
+queue bugs: in the simulation, a naive
+
+00:36:49.996 --> 00:36:54.757
+worker showed an empty healthy queue while
+the index held 0 of 6 vectors. Always
+
+00:36:54.757 --> 00:36:59.042
+write before deleting, and verify
+quantisation recall on your own golden
+
+00:36:59.042 --> 00:36:59.280
+set.
+
+00:37:00.067 --> 00:37:04.812
+Do the RAM arithmetic before buying
+hardware, measure any recall drop from
+
+00:37:04.812 --> 00:37:09.942
+quantisation, and verify actual indexed
+vector counts—never trust an empty queue
+
+00:37:09.942 --> 00:37:10.327
+alone.
+
+00:37:20.833 --> 00:37:25.329
+Take a look at this diagram from the book
+on Four pressures. It traces the flow
+
+00:37:25.329 --> 00:37:29.996
+starting at Corpus grows by an order of
+magnitude, moving through Index outgrows a
+
+00:37:29.996 --> 00:37:34.777
+node, and ending at Route cheap questions
+to cheap routes, section 13.11. Notice how
+
+00:37:34.777 --> 00:37:37.053
+each step connects directly to the next.
+
+00:37:47.567 --> 00:37:53.407
+Take a look at this diagram from the book
+on Sizing is arithmetic. It traces the
+
+00:37:53.407 --> 00:37:59.393
+flow starting at 100k docs x 10 chunks 1M
+vectors, 1536 dims, moving through 6.272
+
+00:37:59.393 --> 00:38:05.307
+GB 1 shard, and ending at int8 removed
+three of four shards. Notice how each step
+
+00:38:05.307 --> 00:38:07.497
+connects directly to the next.
+
+00:38:18.000 --> 00:38:22.448
+Take a look at this diagram from the book
+on The queue: write first, delete second.
+
+00:38:22.448 --> 00:38:26.628
+It traces the flow starting at Waiting in
+the queue, moving through Received —
+
+00:38:26.628 --> 00:38:31.022
+invisible, count + 1, and ending at Dead-
+letter list — look at it by hand. Notice
+
+00:38:31.022 --> 00:38:33.380
+how each step connects directly to the
+next.
+
+00:38:44.200 --> 00:38:48.105
+Size millions of vectors with
+arithmetic—count times dimensions times
+
+00:38:48.105 --> 00:38:52.576
+bytes plus graph overhead—quantise or
+shard intentionally, and never mistake an
+
+00:38:52.576 --> 00:38:54.500
+empty queue for an indexed corpus.
+
+00:38:55.667 --> 00:38:58.937
+Why is a RAG answer cache key a security
+decision?
+
+00:39:06.333 --> 00:39:10.688
+Because a cache hit bypasses the pipeline
+and serves instantly with full confidence.
+
+00:39:10.688 --> 00:39:14.836
+If you key only on the question without
+tenant scope and index version, you leak
+
+00:39:14.836 --> 00:39:17.583
+private data across tenants and serve
+stale policies.
+
+00:39:18.800 --> 00:39:24.077
+Advanced RAG adds rewriters, rerankers,
+caches, and routers, which means far more
+
+00:39:24.077 --> 00:39:29.290
+arrows where untrusted text crosses into
+trusted stages. Put one review question
+
+00:39:29.290 --> 00:39:34.437
+beside every arrow: whose data is this,
+and what is it trusted to do here? Keep
+
+00:39:34.437 --> 00:39:39.844
+access scope strictly server-side inside
+search, treat model-generated rewrites and
+
+00:39:39.844 --> 00:39:44.796
+hypothetical documents as untrusted
+output, isolate shared caches by tenant,
+
+00:39:44.796 --> 00:39:48.640
+and never rely on a prompt prefix alone as
+a security wall.
+
+00:39:49.433 --> 00:39:53.009
+Audit every new component against this
+threat map before shipping it to
+
+00:39:53.009 --> 00:39:53.563
+production.
+
+00:40:04.067 --> 00:40:08.848
+Take a look at this diagram from the book
+on The threat map. It traces the flow
+
+00:40:08.848 --> 00:40:13.146
+starting at User-influenced text and
+shared data, moving through Into a
+
+00:40:13.146 --> 00:40:17.625
+rewriting model call, and ending at
+Embedding inversion. Fix — same access
+
+00:40:17.625 --> 00:40:21.257
+control. Notice how each step connects
+directly to the next.
+
+00:40:31.767 --> 00:40:36.954
+Take a look at this diagram from the book
+on 13.13 Security Considerations for
+
+00:40:36.954 --> 00:40:42.540
+Advanced RAG. It traces the flow starting
+at Question Q2 — nearest passages are T09,
+
+00:40:42.540 --> 00:40:47.661
+T03, T04, moving through Pre-filter —
+filter inside the search, and ending at
+
+00:40:47.661 --> 00:40:53.048
+Prompt has nothing — abstain or invent.
+Notice how each step connects directly to
+
+00:40:53.048 --> 00:40:53.647
+the next.
+
+00:41:04.133 --> 00:41:08.571
+Take a look at this diagram from the book
+on Retrieved passages are data, not
+
+00:41:08.571 --> 00:41:13.008
+instructions. It traces the flow starting
+at Hostile passage written into the
+
+00:41:13.008 --> 00:41:17.676
+corpus, moving through Ingestion scan and
+write permissions, and ending at Action
+
+00:41:17.676 --> 00:41:22.343
+taken on the attacker's word. Notice how
+each step connects directly to the next.
+
+00:41:32.833 --> 00:41:39.239
+Take a look at this diagram from the book
+on The cache holds answers, so its key
+
+00:41:39.239 --> 00:41:45.324
+holds the scope. It traces the flow
+starting at Staff reader asks Q3, moving
+
+00:41:45.324 --> 00:41:51.729
+through Answer built from T05 P3 T01,
+cached, and ending at P3 P1 P2 — no leaked
+
+00:41:51.729 --> 00:41:56.213
+ids. Notice how each step connects
+directly to the next.
+
+00:42:07.033 --> 00:42:12.065
+Walk your Advanced RAG diagram arrow by
+arrow: enforce scope server-side inside
+
+00:42:12.065 --> 00:42:17.415
+search, treat model rewrites and retrieved
+text as untrusted data, and isolate every
+
+00:42:17.415 --> 00:42:18.243
+shared cache.
+
+00:42:19.400 --> 00:42:24.284
+Ask a flat retriever 'Which regulator
+fined the owner of Northwind Traders?' and
+
+00:42:24.284 --> 00:42:28.985
+it returns a true sentence about the wrong
+company—because similarity matches
+
+00:42:28.985 --> 00:42:33.869
+'regulator' and 'fined' without following
+the ownership link across two separate
+
+00:42:33.869 --> 00:42:38.691
+sentences. GraphRAG extracts entities and
+relations so retrieval can hop across
+
+00:42:38.691 --> 00:42:43.209
+connections. Yet graphs carry real
+extraction and maintenance cost: keep a
+
+00:42:43.209 --> 00:42:48.093
+flat index and a clean alias table until
+multi-hop connection questions actually
+
+00:42:48.093 --> 00:42:50.840
+earn a graph—which Chapter 14 covers in
+full.
+
+00:42:51.633 --> 00:42:55.745
+Buy connections only where your questions
+live in connections, and resolve entity
+
+00:42:55.745 --> 00:42:57.673
+names cleanly before trusting any hop.
+
+00:43:08.167 --> 00:43:13.005
+Take a look at this diagram from the book
+on Three kinds of question. It traces the
+
+00:43:13.005 --> 00:43:17.551
+flow starting at Three kinds of question
+on the merchant notes, moving through
+
+00:43:17.551 --> 00:43:21.981
+Lookup who owns Northwind Traders, and
+ending at No single fact needs corpus
+
+00:43:21.981 --> 00:43:26.237
+summaries Chapter 14. Notice how each step
+connects directly to the next.
+
+00:43:36.733 --> 00:43:41.602
+Take a look at this diagram from the book
+on What a graph adds: entities, relations
+
+00:43:41.602 --> 00:43:46.296
+and hops. It traces the flow starting at
+H2 — which regulator fined the owner of
+
+00:43:46.296 --> 00:43:50.754
+Northwind, moving through northwind
+traders, and ending at Missing the first
+
+00:43:50.754 --> 00:43:55.330
+link G1 never reaches the model. Notice
+how each step connects directly to the
+
+00:43:55.330 --> 00:43:55.623
+next.
+
+00:44:06.133 --> 00:44:11.474
+Take a look at this diagram from the book
+on Names decide the graph. It traces the
+
+00:44:11.474 --> 00:44:16.555
+flow starting at bluefin supply, moving
+through harbor group bv, and ending at
+
+00:44:16.555 --> 00:44:21.896
+Answer — the dutch regulator facts used —
+G3 and G2. Notice how each step connects
+
+00:44:21.896 --> 00:44:23.263
+directly to the next.
+
+00:44:33.767 --> 00:44:38.277
+Take a look at this diagram from the book
+on When to leave the toy for Chapter 14.
+
+00:44:38.277 --> 00:44:42.567
+It traces the flow starting at Chain or
+global questions fail the report card,
+
+00:44:42.567 --> 00:44:46.967
+moving through Are they a real share of
+your questions?, and ending at Stay with
+
+00:44:46.967 --> 00:44:50.487
+flat search. Notice how each step connects
+directly to the next.
+
+00:45:01.333 --> 00:45:05.677
+Flat search matches words, not
+relationships—use GraphRAG when answers
+
+00:45:05.677 --> 00:45:09.773
+span linked entities, and invest in clean
+entity resolution first.
+
+00:45:10.933 --> 00:45:14.953
+What arithmetic formula sizes vector
+memory before buying hardware?
+
+00:45:22.367 --> 00:45:26.630
+Multiply number of vectors by dimensions
+by bytes per value, add graph link
+
+00:45:26.630 --> 00:45:31.234
+overhead, and divide by usable memory per
+node. If it won't fit on one node, test
+
+00:45:31.234 --> 00:45:32.997
+quantisation first, then shard.
+
+00:45:34.200 --> 00:45:38.938
+Ask a text retriever 'how many fraud
+disputes are open?' and it fetches a few
+
+00:45:38.938 --> 00:45:44.108
+matching tickets and counts the handful it
+fetched—giving a fluent, completely bogus
+
+00:45:44.108 --> 00:45:49.092
+digit. Counts, sums, and averages live in
+tables, not top-k passages. Text-to-SQL
+
+00:45:49.092 --> 00:45:54.323
+lets the model translate the question into
+SQL against a curated schema, validates it
+
+00:45:54.323 --> 00:45:59.308
+through layered read-only guards, runs
+bounded error-feedback retries, and prints
+
+00:45:59.308 --> 00:46:03.800
+the exact SQL query beside every returned
+number as an auditable receipt.
+
+00:46:04.600 --> 00:46:09.464
+Let the model draft the query, let the
+database refuse everything unsafe, and
+
+00:46:09.464 --> 00:46:12.180
+verify against hand-computed known
+answers.
+
+00:46:22.667 --> 00:46:27.216
+Take a look at this diagram from the book
+on Match the question to the substrate. It
+
+00:46:27.216 --> 00:46:31.387
+traces the flow starting at A question
+arrives, moving through A fact written
+
+00:46:31.387 --> 00:46:35.557
+down what is the evidence deadline, and
+ending at A lookup sent here pays for
+
+00:46:35.557 --> 00:46:38.807
+nothing. Notice how each step connects
+directly to the next.
+
+00:46:49.300 --> 00:46:53.739
+Take a look at this diagram from the book
+on The guard is a stack of layers. It
+
+00:46:53.739 --> 00:46:58.233
+traces the flow starting at Statement
+written by the model, moving through Layer
+
+00:46:58.233 --> 00:47:02.728
+1 — text check one SELECT, no comments,
+and ending at Run with a row cap. Notice
+
+00:47:02.728 --> 00:47:05.200
+how each step connects directly to the
+next.
+
+00:47:15.700 --> 00:47:20.065
+Take a look at this diagram from the book
+on Self-correction: bounded, feedback-
+
+00:47:20.065 --> 00:47:24.376
+driven retry. It traces the flow starting
+at Model drafts one statement, moving
+
+00:47:24.376 --> 00:47:28.960
+through Guard refuses the statement?, and
+ending at Send the error and the statement
+
+00:47:28.960 --> 00:47:32.070
+back. Notice how each step connects
+directly to the next.
+
+00:47:42.567 --> 00:47:46.894
+Take a look at this diagram from the book
+on The dangerous failure is a clean
+
+00:47:46.894 --> 00:47:51.334
+number. It traces the flow starting at how
+many fraud disputes are open, moving
+
+00:47:51.334 --> 00:47:55.718
+through Drafted SQL reason = fraud no
+status condition, and ending at DIFFER —
+
+00:47:55.718 --> 00:47:59.877
+the receipt shows why. Notice how each
+step connects directly to the next.
+
+00:48:10.367 --> 00:48:15.636
+Take a look at this diagram from the book
+on What the benchmarks say, and what they
+
+00:48:15.636 --> 00:48:20.652
+do not. It traces the flow starting at 1
+Schema only needed tables, columns, no
+
+00:48:20.652 --> 00:48:25.541
+rows, moving through 2 Generate one
+statement, fences stripped, and ending at
+
+00:48:25.541 --> 00:48:30.557
+3 of 5 known answers agree. Notice how
+each step connects directly to the next.
+
+00:48:41.400 --> 00:48:45.463
+Counting is calculation, not passage
+retrieval: let the model write SQL,
+
+00:48:45.463 --> 00:48:50.090
+enforce read-only safety in the database,
+and print the query beside every number.
+
+00:48:51.267 --> 00:48:55.628
+Users type 'where is my order' and 'how
+many fraud disputes are open' into the
+
+00:48:55.628 --> 00:49:00.157
+same search box—nobody tags them first.
+Adaptive RAG puts a hospital receptionist
+
+00:49:00.157 --> 00:49:04.294
+at the front door: she is not the
+specialist in any room, she is an expert
+
+00:49:04.294 --> 00:49:08.208
+at routing into a closed list of
+rooms—text search, graph, SQL, direct
+
+00:49:08.208 --> 00:49:12.737
+answer, or clarify—with a confidence floor
+and a safe general-clinic default that
+
+00:49:12.737 --> 00:49:16.707
+logs every decision. Decide where doubt
+goes before you tune certainty.
+
+00:49:17.500 --> 00:49:22.256
+One front door, a closed room list, and a
+logged safe default turn separate
+
+00:49:22.256 --> 00:49:24.920
+retrieval tools into one coherent product.
+
+00:49:35.433 --> 00:49:40.112
+Take a look at this diagram from the book
+on Five rooms, one closed list. It traces
+
+00:49:40.112 --> 00:49:44.733
+the flow starting at Raw reply from the
+classifier, moving through Valid JSON with
+
+00:49:44.733 --> 00:49:49.299
+a strategy key?, and ending at Strategy
+member used by the dispatcher. Notice how
+
+00:49:49.299 --> 00:49:51.553
+each step connects directly to the next.
+
+00:50:02.067 --> 00:50:06.421
+Take a look at this diagram from the book
+on What the earlier line did, and why. It
+
+00:50:06.421 --> 00:50:10.409
+traces the flow starting at Ten replies
+from the stand-in classifier, moving
+
+00:50:10.409 --> 00:50:14.554
+through Earlier parser Strategy of the
+label, and ending at Low confidence goes
+
+00:50:14.554 --> 00:50:18.227
+to the safe route. Notice how each step
+connects directly to the next.
+
+00:50:28.733 --> 00:50:33.053
+Take a look at this diagram from the book
+on The floor is a dial. It traces the flow
+
+00:50:33.053 --> 00:50:36.910
+starting at Where is the floor?, moving
+through 10 of 10 classified right 1
+
+00:50:36.910 --> 00:50:41.024
+question sent to the safe, and ending at
+Choose the floor from your own labelled
+
+00:50:41.024 --> 00:50:43.903
+set. Notice how each step connects
+directly to the next.
+
+00:50:54.733 --> 00:50:59.008
+Build Adaptive RAG like a hospital front
+desk: classify into a closed list of
+
+00:50:59.008 --> 00:51:03.339
+rooms, dial the confidence floor, and
+route uncertain queries to a safe logged
+
+00:51:03.339 --> 00:51:03.783
+default.
+
+00:51:04.933 --> 00:51:09.535
+Why should counting questions like how
+many fraud disputes are open go to Text-
+
+00:51:09.535 --> 00:51:11.573
+to-SQL instead of vector retrieval?
+
+00:51:18.967 --> 00:51:23.919
+Vector search only counts the handful of
+top-k passages it fetched, returning a
+
+00:51:23.919 --> 00:51:28.933
+fluent guess. Text-to-SQL runs a guarded
+read-only query over the real table and
+
+00:51:28.933 --> 00:51:31.817
+prints the SQL beside the number as a
+receipt.
+
+00:51:33.000 --> 00:51:37.228
+A straight-line pipeline retrieves and
+answers blindly. Self-RAG adds a newsroom
+
+00:51:37.228 --> 00:51:41.561
+editor who reads every draft twice: first
+checking whether the reporter pulled the
+
+00:51:41.561 --> 00:51:46.000
+right sources, and second checking whether
+every sentence in the article is actually
+
+00:51:46.000 --> 00:51:50.069
+backed by those sources. Because every
+check and retry costs model calls, put
+
+00:51:50.069 --> 00:51:54.138
+your hard loop cap directly on the
+billable attempts—an honest abstain can be
+
+00:51:54.138 --> 00:51:56.410
+reviewed, whereas an unbounded loop
+cannot.
+
+00:51:57.200 --> 00:52:01.331
+Put the counter on every call that costs
+money, and prefer a clean logged abstain
+
+00:52:01.331 --> 00:52:02.810
+whenever the budget runs out.
+
+00:52:13.300 --> 00:52:17.427
+Take a look at this diagram from the book
+on What the paper does, and what this
+
+00:52:17.427 --> 00:52:21.449
+section builds. It traces the flow
+starting at The idea — retrieve on demand,
+
+00:52:21.449 --> 00:52:25.262
+critique relevance and, moving through
+Paper — one fine-tuned model emits
+
+00:52:25.262 --> 00:52:29.650
+reflection tokens, and ending at Cost sits
+in extra calls on every query. Notice how
+
+00:52:29.650 --> 00:52:31.740
+each step connects directly to the next.
+
+00:52:42.233 --> 00:52:46.860
+Take a look at this diagram from the book
+on Counting the right thing: the cap. It
+
+00:52:46.860 --> 00:52:51.318
+traces the flow starting at A generator
+that is never supported, moving through
+
+00:52:51.318 --> 00:52:55.438
+Earlier edition — the cap counts
+retrievals, and ending at Abstain with a
+
+00:52:55.438 --> 00:52:59.895
+reason — a value the caller can read.
+Notice how each step connects directly to
+
+00:52:59.895 --> 00:53:00.403
+the next.
+
+00:53:10.900 --> 00:53:16.493
+Take a look at this diagram from the book
+on The checking is a bill. It traces the
+
+00:53:16.493 --> 00:53:21.814
+flow starting at Grade the passages — k
+calls, here k = 3, moving through Each
+
+00:53:21.814 --> 00:53:27.339
+attempt adds a generate call and a check
+call, and ending at No relevant passage,
+
+00:53:27.339 --> 00:53:32.660
+capped loop — 3 calls, no. Notice how each
+step connects directly to the next.
+
+00:53:43.167 --> 00:53:47.829
+Take a look at this diagram from the book
+on Where the state lives. It traces the
+
+00:53:47.829 --> 00:53:52.377
+flow starting at A wrong, fluent answer is
+expensive, moving through Is there a
+
+00:53:52.377 --> 00:53:56.982
+support check you have measured?, and
+ending at Ship behind the gate of sections
+
+00:53:56.982 --> 00:54:00.897
+12.16 and 13.10. Notice how each step
+connects directly to the next.
+
+00:54:11.733 --> 00:54:16.460
+Self-RAG checks retrieval and faithfulness
+like a newsroom editor—just make sure your
+
+00:54:16.460 --> 00:54:20.353
+hard cap counts every billable call and
+falls back cleanly to abstain.
+
+00:54:21.533 --> 00:54:26.639
+A fixed pipeline is a recipe; Agentic RAG
+is a cook who searches, reads, realises
+
+00:54:26.639 --> 00:54:31.429
+half the question is still open, and
+searches again. That flexibility solves
+
+00:54:31.429 --> 00:54:36.346
+complex multi-step questions, but every
+step re-sends the growing conversation
+
+00:54:36.346 --> 00:54:41.262
+history—in the toy comparison, 459 tokens
+versus 47, roughly 9.8 times as many
+
+00:54:41.262 --> 00:54:46.242
+tokens and 7 model calls versus 1. Worse,
+every tool step is another chance for
+
+00:54:46.242 --> 00:54:51.347
+injected text to steer the cook. Let the
+model choose what to look for, while the
+
+00:54:51.347 --> 00:54:55.003
+server enforces access controls, step
+caps, and fallbacks.
+
+00:54:55.800 --> 00:55:00.030
+Never hand the agent the security filter
+or the loop limit—the server owns both.
+
+00:55:10.533 --> 00:55:14.847
+Take a look at this diagram from the book
+on A pipeline is a recipe, an agent is a
+
+00:55:14.847 --> 00:55:18.950
+cook. It traces the flow starting at
+Pipeline — steps and order fixed in code,
+
+00:55:18.950 --> 00:55:23.263
+moving through Retrieves the way it was
+wired, every time, and ending at Flexible;
+
+00:55:23.263 --> 00:55:27.682
+needs a step cap, a server-side filter and
+a. Notice how each step connects directly
+
+00:55:27.682 --> 00:55:28.313
+to the next.
+
+00:55:38.800 --> 00:55:43.841
+Take a look at this diagram from the book
+on 13.18 Agentic RAG: Retrieval as a Tool
+
+00:55:43.841 --> 00:55:48.882
+the System Chooses to Use. It traces the
+flow starting at Model's tool call — query
+
+00:55:48.882 --> 00:55:53.741
+plus filter tenant B, moving through Who
+sets the tenant inside the search?, and
+
+00:55:53.741 --> 00:55:58.418
+ending at Returns T08 and T16 — tenant B's
+tickets leak. Notice how each step
+
+00:55:58.418 --> 00:56:00.240
+connects directly to the next.
+
+00:56:10.733 --> 00:56:15.685
+Take a look at this diagram from the book
+on The bill: each step re-sends the
+
+00:56:15.685 --> 00:56:20.701
+history. It traces the flow starting at
+Step 1 sends 14, moving through Step 2
+
+00:56:20.701 --> 00:56:25.974
+sends 39, and ending at Total 459 tokens —
+one-shot sends 47. Notice how each step
+
+00:56:25.974 --> 00:56:27.903
+connects directly to the next.
+
+00:56:38.400 --> 00:56:43.479
+Take a look at this diagram from the book
+on Managed agentic retrieval, and the same
+
+00:56:43.479 --> 00:56:48.196
+three questions. It traces the flow
+starting at A question needs more than one
+
+00:56:48.196 --> 00:56:52.913
+search, moving through Do you know the
+parts before you search?, and ending at
+
+00:56:52.913 --> 00:56:57.750
+Agent behind the gate of sections 12.16
+and 13.10. Notice how each step connects
+
+00:56:57.750 --> 00:56:59.020
+directly to the next.
+
+00:57:09.867 --> 00:57:15.546
+Agentic RAG trades fixed cost for multi-
+step flexibility—keep the cook on a strict
+
+00:57:15.546 --> 00:57:19.447
+server-side leash for ACLs, token budgets,
+and call caps.
+
+00:57:20.600 --> 00:57:25.888
+In Self-RAG and Agentic RAG, where must
+the hard loop cap live and what must it
+
+00:57:25.888 --> 00:57:26.290
+count?
+
+00:57:33.700 --> 00:57:38.027
+The cap must live in server code—never
+just in the prompt—and count every
+
+00:57:38.027 --> 00:57:42.887
+billable model attempt, falling back to a
+clean logged abstain whenever the budget
+
+00:57:42.887 --> 00:57:43.420
+runs out.
+
+00:57:44.633 --> 00:57:49.740
+Maya measured every retrieval technique of
+the week—except her measuring tool itself.
+
+00:57:49.740 --> 00:57:54.726
+When she rebuilt her weekly RAGAS job in a
+clean environment, imports broke and old
+
+00:57:54.726 --> 00:57:59.351
+column names produced silently empty rows.
+Evaluation libraries evolve across
+
+00:57:59.351 --> 00:58:03.797
+generations, so pin the library pair
+cleanly, add a schema smoke test that
+
+00:58:03.797 --> 00:58:08.362
+fails loudly on missing columns, and
+assign a calendar owner to upgrade pins
+
+00:58:08.362 --> 00:58:09.203
+intentionally.
+
+00:58:10.000 --> 00:58:14.036
+Test the plumbing before you trust a
+single score—a silent schema mismatch
+
+00:58:14.036 --> 00:58:16.000
+turns your report card into fiction.
+
+00:58:26.500 --> 00:58:31.759
+Take a look at this diagram from the book
+on 13.19 RAGAS in Practice: The Current
+
+00:58:31.759 --> 00:58:36.889
+API, the Migration and the Pin. It traces
+the flow starting at question, moving
+
+00:58:36.889 --> 00:58:42.148
+through RAGASCOLUMNMAP — one dictionary,
+tested offline, and ending at reference.
+
+00:58:42.148 --> 00:58:45.460
+Notice how each step connects directly to
+the next.
+
+00:58:55.967 --> 00:59:00.996
+Take a look at this diagram from the book
+on The install, and why the pin is a pair.
+
+00:59:00.996 --> 00:59:05.966
+It traces the flow starting at Environment
+built from the lock file, moving through
+
+00:59:05.966 --> 00:59:10.158
+Read installed versions with
+importlib.metadata, and ending at Run the
+
+00:59:10.158 --> 00:59:14.948
+judged metrics on the weekly schedule.
+Notice how each step connects directly to
+
+00:59:14.948 --> 00:59:15.487
+the next.
+
+00:59:26.000 --> 00:59:31.032
+Take a look at this diagram from the book
+on The local card: what it is for and what
+
+00:59:31.032 --> 00:59:35.883
+it is not. It traces the flow starting at
+What do I need to know?, moving through
+
+00:59:35.883 --> 00:59:40.376
+Offline rename test and pin check, and
+ending at Blocks the merge, needs no
+
+00:59:40.376 --> 00:59:43.850
+model. Notice how each step connects
+directly to the next.
+
+00:59:54.667 --> 00:59:59.316
+Pin your RAGAS dependencies as a pair,
+smoke-test column schemas on every clean
+
+00:59:59.316 --> 01:00:03.377
+rebuild, and test the plumbing before
+trusting any evaluation number.
+
+01:00:04.533 --> 01:00:09.206
+Tear a page from a policy binder reading
+'The grace period is 30 days. After it
+
+01:00:09.206 --> 01:00:13.583
+expires, the penalty doubles' and nobody
+knows whose grace period or which
+
+01:00:13.583 --> 01:00:18.434
+penalty—the heading stayed in the binder.
+Contextual Retrieval uses an LLM once at
+
+01:00:18.434 --> 01:00:23.402
+indexing time—with prompt caching over the
+full document to keep ingest cost down—to
+
+01:00:23.402 --> 01:00:28.430
+prepend a short locating header onto every
+chunk before both dense and BM25 indexing.
+
+01:00:28.430 --> 01:00:32.807
+Skip it if chunks already name their
+document or if the entire corpus fits
+
+01:00:32.807 --> 01:00:35.173
+under 200,000 tokens in a cached prompt.
+
+01:00:35.967 --> 01:00:40.199
+Pay once at indexing time, let both
+searchers benefit, and let your own RAGAS
+
+01:00:40.199 --> 01:00:43.717
+gate decide whether Contextual Retrieval
+earned its ingest bill.
+
+01:00:54.233 --> 01:00:59.127
+Take a look at this diagram from the book
+on What the technique changes, and what it
+
+01:00:59.127 --> 01:01:03.787
+leaves alone. It traces the flow starting
+at BEFORE The grace period is 30 days.
+
+01:01:03.787 --> 01:01:08.214
+After it expires, moving through Prepend a
+situating sentence that names the
+
+01:01:08.214 --> 01:01:13.049
+document, and ending at Found by keyword.
+Notice how each step connects directly to
+
+01:01:13.049 --> 01:01:13.573
+the next.
+
+01:01:24.067 --> 01:01:29.718
+Take a look at this diagram from the book
+on 13.20 Contextual Retrieval: Giving
+
+01:01:29.718 --> 01:01:35.512
+Every Chunk Its Bearings. It traces the
+flow starting at Baseline top-20 failures
+
+01:01:35.512 --> 01:01:40.877
+5.7%, moving through + contextual
+embeddings 3.7%, 35% fewer, and ending at
+
+01:01:40.877 --> 01:01:46.599
+A reason to try it, not a promise. Notice
+how each step connects directly to the
+
+01:01:46.599 --> 01:01:46.957
+next.
+
+01:01:57.467 --> 01:02:02.708
+Take a look at this diagram from the book
+on The bill: one call per chunk, and what
+
+01:02:02.708 --> 01:02:07.949
+a cached copy of the document changes. It
+traces the flow starting at Not cached 20
+
+01:02:07.949 --> 01:02:13.001
+x = 62,000 units, moving through Cached is
+0.185 of not cached at 20 chunks, and
+
+01:02:13.001 --> 01:02:18.179
+ending at Cheaper from the second chunk
+on. Notice how each step connects directly
+
+01:02:18.179 --> 01:02:18.937
+to the next.
+
+01:02:29.433 --> 01:02:34.130
+Take a look at this diagram from the book
+on Closing the ladder. It traces the flow
+
+01:02:34.130 --> 01:02:38.601
+starting at Contextual retrieval 0 calls
+added per query 1 call, moving through
+
+01:02:38.601 --> 01:02:43.298
+Plain, hybrid, rerank 1 call, and ending
+at Agentic — 4 calls for two clauses, 7 at
+
+01:02:43.298 --> 01:02:46.693
+the cap. Notice how each step connects
+directly to the next.
+
+01:02:57.200 --> 01:03:02.056
+Take a look at this diagram from the book
+on 13.20 Contextual Retrieval: Giving
+
+01:03:02.056 --> 01:03:06.852
+Every Chunk Its Bearings. It traces the
+flow starting at Does a chunk lose its
+
+01:03:06.852 --> 01:03:11.585
+meaning without its document?, moving
+through Skip it — measure hybrid search
+
+01:03:11.585 --> 01:03:16.687
+and parents first, and ending at Situate,
+cache the document, measure on the golden
+
+01:03:16.687 --> 01:03:20.130
+set. Notice how each step connects
+directly to the next.
+
+01:03:30.967 --> 01:03:36.199
+Contextual Retrieval restores missing
+headings once at indexing time with prompt
+
+01:03:36.199 --> 01:03:41.366
+caching—feed it to both dense and BM25
+search, and skip it if your whole corpus
+
+01:03:41.366 --> 01:03:43.067
+fits under 200,000 tokens.
+
+01:03:44.233 --> 01:03:49.177
+Checked on 24 October 2026, this dated
+register separates three distinct issues
+
+01:03:49.177 --> 01:03:54.247
+in earlier editions: unsourced numbers,
+vendor names that moved, and genuine code
+
+01:03:54.247 --> 01:03:59.066
+bugs like uncapped loops. The three cures
+are simple and durable: label every
+
+01:03:59.066 --> 01:04:04.197
+number's source, date every vendor fact
+with a named owner, and lock every bug fix
+
+01:04:04.197 --> 01:04:06.763
+behind a test that fails if it regresses.
+
+01:04:07.567 --> 01:04:12.387
+Tie your dependency register to a calendar
+review so quiet weeks never let it decay.
+
+01:04:22.900 --> 01:04:27.555
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+01:04:27.555 --> 01:04:31.934
+flow starting at A claim that aged, moving
+through A number nobody sourced, and
+
+01:04:31.934 --> 01:04:36.423
+ending at Cure — a test that fails. Notice
+how each step connects directly to the
+
+01:04:36.423 --> 01:04:36.700
+next.
+
+01:04:47.200 --> 01:04:52.243
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:04:52.243 --> 01:04:57.104
+flow starting at A claim from the earlier
+edition, moving through Does a primary
+
+01:04:57.104 --> 01:05:02.147
+page still say it?, and ending at Adopt —
+build it in, pin it. Notice how each step
+
+01:05:02.147 --> 01:05:03.970
+connects directly to the next.
+
+01:05:14.800 --> 01:05:19.423
+Date it, own it, test it: separate moving
+vendor names from proven code fixes and
+
+01:05:19.423 --> 01:05:21.420
+review your register on a calendar.
+
+01:05:22.600 --> 01:05:25.950
+When does Contextual Retrieval pay off,
+and when should you skip it?
+
+01:05:33.333 --> 01:05:37.807
+It pays off when chunks lose their
+document bearings, prepending context once
+
+01:05:37.807 --> 01:05:42.512
+at ingest with prompt caching for both
+dense and BM25 search. Skip it when chunks
+
+01:05:42.512 --> 01:05:46.753
+are already self-contained or the whole
+corpus fits under 200,000 tokens.
+
+01:05:47.967 --> 01:05:52.616
+Systems that hurt months later all share
+one story: someone added a trendy
+
+01:05:52.616 --> 01:05:57.893
+technique from a talk, never put it on the
+report card, and the bill showed up later
+
+01:05:57.893 --> 01:06:03.108
+as a latency spike or a security finding.
+A principal architect refuses to sign any
+
+01:06:03.108 --> 01:06:08.385
+design that hides its calls, skips a safe
+router default, or leaves a loop uncapped.
+
+01:06:08.385 --> 01:06:13.537
+Next for Maya is Chapter 14, GraphRAG, for
+questions living in entity connections.
+
+01:06:14.333 --> 01:06:19.416
+Remember the five verbs: name the shape,
+measure, price, fence, and date—and put
+
+01:06:19.416 --> 01:06:21.893
+every bill directly on the report card.
+
+01:06:32.400 --> 01:06:37.058
+Take a look at this diagram from the book
+on Governance in one picture. It traces
+
+01:06:37.058 --> 01:06:41.774
+the flow starting at A proposed technique,
+moving through Did you name the failure
+
+01:06:41.774 --> 01:06:46.547
+shape it fixes?, and ending at Sign, with
+an owner and a review date on every fact.
+
+01:06:46.547 --> 01:06:49.480
+Notice how each step connects directly to
+the next.
+
+01:07:00.300 --> 01:07:04.896
+Every Advanced RAG technique has a
+bill—put its calls, latency, and security
+
+01:07:04.896 --> 01:07:07.980
+fences directly on the report card before
+you sign.
+
+01:07:09.133 --> 01:07:13.104
+Chapter 13 includes 30 interview
+questions—6 per level from L1 to
+
+01:07:13.104 --> 01:07:17.259
+L5—grounded in the 28-passage
+deterministic kit and dated 24 October
+
+01:07:17.259 --> 01:07:22.085
+2026. Notice that techniques are never
+independent in cost or failure: a router
+
+01:07:22.085 --> 01:07:27.095
+sends each query to the cheapest rung that
+works, and every higher rung must prove
+
+01:07:27.095 --> 01:07:29.233
+its gain on the shared report card.
+
+01:07:30.367 --> 01:07:34.185
+Across all 30 Advanced RAG interview
+questions, show how you pick the cheapest
+
+01:07:34.185 --> 01:07:37.417
+winning rung on the ladder and defend its
+bill on the report card.
+
+01:07:38.567 --> 01:07:43.287
+Reading a technique is never the same as
+reproducing its numbers in your terminal.
+
+01:07:43.287 --> 01:07:47.603
+These 10 offline exercises run over the
+deterministic 28-passage kit—with a
+
+01:07:47.603 --> 01:07:52.151
+sub-30-line keyword searcher, rule-based
+cross-encoder, grader, SQL writer, and
+
+01:07:52.151 --> 01:07:56.813
+agent—so you reproduce every mechanism
+cleanly. Keep all 10 files as a regression
+
+01:07:56.813 --> 01:08:00.497
+suite whenever your retriever, corpus, or
+RAGAS version changes.
+
+01:08:01.300 --> 01:08:05.379
+Run each exercise in order so every rung
+of the Advanced RAG ladder has a
+
+01:08:05.379 --> 01:08:06.720
+reproducible local test.
+
+01:08:17.567 --> 01:08:21.660
+Run all 10 exercises on the 28-passage kit
+and keep them as a permanent regression
+
+01:08:21.660 --> 01:08:23.357
+suite whenever your stack changes.
+
+01:08:24.533 --> 01:08:29.436
+On Friday, Maya reads her decision record
+back to Priya with six hard refuse-to-ship
+
+01:08:29.436 --> 01:08:33.930
+rules: never ship a cache keyed only on
+the question, a router without a safe
+
+01:08:33.930 --> 01:08:38.600
+default, a filter chosen by the model, a
+security guard built only from a prompt
+
+01:08:38.600 --> 01:08:43.094
+prefix, a loop without a cap on every
+billable attempt, or a gate that cannot
+
+01:08:43.094 --> 01:08:47.705
+quantify its noise. Even the strongest
+passage-retrieval ladder hits a boundary
+
+01:08:47.705 --> 01:08:52.141
+when answers live in connections between
+entities—which is where Chapter 14,
+
+01:08:52.141 --> 01:08:53.133
+GraphRAG, begins.
+
+01:08:53.933 --> 01:08:57.949
+Carry the cost ladder and refuse-to-ship
+list into Chapter 14, where we tackle
+
+01:08:57.949 --> 01:09:00.163
+multi-hop entity connections with
+GraphRAG.
+
+01:09:10.667 --> 01:09:15.541
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:09:15.541 --> 01:09:20.533
+starting at Name the shape exact token, no
+shared word, found but, moving through Two
+
+01:09:20.533 --> 01:09:25.349
+searchers fused by rank; re-rank a pool,
+keep a, and ending at Connections are the
+
+01:09:25.349 --> 01:09:29.167
+next chapter. Notice how each step
+connects directly to the next.
+
+01:09:40.000 --> 01:09:45.105
+Memorise Maya's six refuse-to-ship
+rules—scoped keys, safe defaults, server
+
+01:09:45.105 --> 01:09:50.551
+filters, real guards, billable loop caps,
+and measured gate noise—then step into
+
+01:09:50.551 --> 01:09:51.300
+Chapter 14.
+
+01:09:52.467 --> 01:09:56.862
+Appendix 13A preserves the earlier
+edition's Nadia narrative, prior figures
+
+01:09:56.862 --> 01:10:01.551
+dated April 2026, older static diagrams,
+and earlier interview set so nothing is
+
+01:10:01.551 --> 01:10:06.416
+lost between editions. Its prices and code
+imports are unverified archives, so rely
+
+01:10:06.416 --> 01:10:11.222
+on the main chapter for current builds.
+The closing advice remains timeless: start
+
+01:10:11.222 --> 01:10:15.676
+with hybrid search and a reranker, add
+contextual retrieval where warranted,
+
+01:10:15.676 --> 01:10:20.307
+measure with RAGAS, and climb the cost
+ladder only when the numbers justify it.
+
+01:10:21.433 --> 01:10:26.029
+Keep Appendix 13A as history, rely on the
+main chapter for current code, and always
+
+01:10:26.029 --> 01:10:29.573
+measure before climbing another rung of
+the Advanced RAG ladder.
+
+01:10:30.733 --> 01:10:35.802
+Lock Chapter 13 in with S-L-G-F-B: Shape,
+Ladder, Gate, Fence, Bill. Picture two
+
+01:10:35.802 --> 01:10:40.554
+clerks at one counter—semantic plus
+BM25—standing at the foot of a numbered
+
+01:10:40.554 --> 01:10:45.749
+cost ladder, with a hospital front desk
+routing queries into closed rooms, server-
+
+01:10:45.749 --> 01:10:51.071
+side fences guarding every arrow and cache
+key, and a receipt printer stamping every
+
+01:10:51.071 --> 01:10:56.329
+technique's token and call bill right onto
+the RAGAS report card. Climb only when a
+
+01:10:56.329 --> 01:11:01.398
+named failure shape and a common report
+card prove the rung earned its keep. One
+
+01:11:01.398 --> 01:11:06.467
+sentence sums it up: every technique has a
+bill, and the bill goes on the report
+
+01:11:06.467 --> 01:11:06.783
+card.
+
+01:11:07.400 --> 01:11:12.335
+Close your eyes and say S-L-G-F-B
+back—Shape, Ladder, Gate, Fence, Bill—plus
+
+01:11:12.335 --> 01:11:17.400
+Maya's rule: every technique has a bill,
+and the bill goes on the report card.
