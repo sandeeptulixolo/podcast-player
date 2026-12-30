@@ -132,3 +132,7 @@ pre.mermaid.drawn{position:relative}
 @keyframes flashOn{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 .flash{animation:flashOn 1.4s ease-out}
 .cs.cv{margin-top:1px}
+#vbar{position:absolute;top:10px;left:10px;z-index:51;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+#vbar button,#vbar select{background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;min-height:40px;padding:0 14px;font-size:15px}
+#vbar button.on{background:var(--accent);border-color:var(--accent)}
+#vbar .hidden{display:none}

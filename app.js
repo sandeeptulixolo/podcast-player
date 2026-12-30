@@ -349,11 +349,13 @@ function playVideo(url, title) {
   if (!url) return;
   A.pause();
   $("vwrap").classList.remove("hidden");
-  if (V.dataset.url !== url) { V.src = url; V.dataset.url = url; V.title = title || ""; }
+  if (V.dataset.url !== url) { V.src = url; V.dataset.url = url; V.title = title || ""; loadCaptions(url); }
+  setVideoSpeed(+LS.get("pp.vspeed", 1) || 1);
   const p = +LS.get("pp.vpos." + url, 0);
   if (p > 2) V.addEventListener("loadedmetadata", () => { if (p < (V.duration || 1e9) - 3) V.currentTime = p; }, { once: true });
   // requested inside the tap itself: a browser only allows full screen as the direct answer to a tap
-  const fs = V.requestFullscreen ? V.requestFullscreen({ navigationUI: "hide" }) : (V.webkitEnterFullscreen ? V.webkitEnterFullscreen() : null);
+  const W = $("vwrap");                                    // the box, not the video, so the control bar stays on screen
+  const fs = W.requestFullscreen ? W.requestFullscreen({ navigationUI: "hide" }) : (V.webkitEnterFullscreen ? V.webkitEnterFullscreen() : null);
   Promise.resolve(fs).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
   V.play().catch(() => {});
 }
@@ -361,13 +363,36 @@ function closeVideo() {
   V.pause(); if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1));
   $("vwrap").classList.add("hidden");
   try { screen.orientation.unlock(); } catch (_) {}
-  if (document.fullscreenElement === V) document.exitFullscreen().catch(() => {});
+  if (document.fullscreenElement === $("vwrap")) document.exitFullscreen().catch(() => {});
 }
 V.addEventListener("timeupdate", () => { if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1)); });
 V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); closeVideo(); });
 $("vclose").onclick = closeVideo;
+// ---- video controls: 10 s back / forward, speed, captions ----
+function setVideoSpeed(r) { V.defaultPlaybackRate = r; V.playbackRate = r; V.preservesPitch = true; $("vspeed").value = String(r); }
+function skipVideo(sec) { V.currentTime = Math.max(0, Math.min(V.duration || 1e9, V.currentTime + sec)); }
+$("vback").onclick = () => skipVideo(-10);
+$("vfwd").onclick = () => skipVideo(10);
+$("vspeed").onchange = () => { setVideoSpeed(+$("vspeed").value); LS.set("pp.vspeed", $("vspeed").value); };
+document.addEventListener("keydown", (ev) => {
+  if ($("vwrap").classList.contains("hidden") || ev.target === V || ev.target === $("vspeed")) return;   // the video and the list handle their own arrows
+  if (ev.key === "ArrowLeft") skipVideo(-10); else if (ev.key === "ArrowRight") skipVideo(10);
+});
+function showCaptions(on) {
+  const t = V.textTracks[V.textTracks.length - 1]; if (t) t.mode = on ? "showing" : "hidden";
+  $("vcc").classList.toggle("on", on); $("vcc").setAttribute("aria-pressed", on);
+}
+async function loadCaptions(url) {                 // captions/<video name>.vtt beside the player; no file, no CC button
+  V.querySelectorAll("track").forEach((t) => t.remove()); $("vcc").classList.add("hidden");
+  const src = "captions/" + url.split("/").pop().replace(/\.mp4$/i, "") + ".vtt";
+  try { if (!(await fetch(src, { method: "HEAD" })).ok) return; } catch (_) { return; }
+  if (V.dataset.url !== url) return;
+  const t = document.createElement("track"); t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = src; V.appendChild(t);
+  $("vcc").classList.remove("hidden"); showCaptions(LS.get("pp.vcc", "1") !== "0");
+}
+$("vcc").onclick = () => { const on = !$("vcc").classList.contains("on"); LS.set("pp.vcc", on ? "1" : "0"); showCaptions(on); };
 $("btnVideo").onclick = () => playVideo($("btnVideo").dataset.video, $("btnVideo").dataset.vtitle);
-function fsIcon() { const on = !!document.fullscreenElement && document.fullscreenElement !== V && document.fullscreenElement !== DV; document.querySelectorAll(".btnFs").forEach((b) => { b.textContent = on ? "🗗" : "⛶"; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }); }
+function fsIcon() { const on = !!document.fullscreenElement && document.fullscreenElement !== $("vwrap") && document.fullscreenElement !== DV; document.querySelectorAll(".btnFs").forEach((b) => { b.textContent = on ? "🗗" : "⛶"; b.setAttribute("aria-label", on ? "Leave full screen" : "Full screen"); }); }
 // ---- keep the screen on while the player is full screen (Screen Wake Lock, 6 Dec 2026) ----
 let wakeLock = null;
 async function syncWake() {
@@ -382,7 +407,7 @@ async function syncWake() {
 document.addEventListener("visibilitychange", syncWake);                     // back to the player, still full screen: ask again
 document.addEventListener("fullscreenchange", syncWake);
 document.addEventListener("fullscreenchange", () => {
-  if (document.fullscreenElement !== V && !$("vwrap").classList.contains("hidden")) closeVideo();   // Back or swipe left the video's full screen
+  if (document.fullscreenElement !== $("vwrap") && !$("vwrap").classList.contains("hidden")) closeVideo();   // Back or swipe left the video's full screen
   if (document.fullscreenElement !== DV && !DV.classList.contains("hidden") && document.fullscreenEnabled) closeViewer();
   fsIcon();
 });
