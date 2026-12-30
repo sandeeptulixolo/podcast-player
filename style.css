@@ -136,3 +136,4 @@ pre.mermaid.drawn{position:relative}
 #vbar button,#vbar select{background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;min-height:40px;padding:0 14px;font-size:15px}
 #vbar button.on{background:var(--accent);border-color:var(--accent)}
 #vbar .hidden{display:none}
+#vbar select{width:auto;flex:none}

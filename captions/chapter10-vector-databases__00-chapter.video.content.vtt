@@ -1,0 +1,1973 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.630
+Chapter 10, Vector Databases.
+
+00:00:03.250 --> 00:00:07.590
+One video for the whole chapter, one topic
+per section, 27 and all.
+
+00:00:08.150 --> 00:00:11.890
+After each topic, a little later, you will
+get a recall question about it.
+
+00:00:12.310 --> 00:00:16.310
+When the timer appears, pause and answer
+out loud before the answer is shown.
+
+00:00:17.170 --> 00:00:21.610
+Chapter 9 left Maya Chin with a clean,
+manifest-backed embedding matrix sitting
+
+00:00:21.610 --> 00:00:25.290
+in a file on her laptop. Pre is Sunday,
+message named the next challenge.
+
+00:00:25.290 --> 00:00:29.290
+challenge. The platform receives 2.4
+million merchant dispute tickets a month,
+
+00:00:29.710 --> 00:00:33.550
+filtered by merchant, region, and status,
+and updated every day.
+
+00:00:34.010 --> 00:00:36.090
+By Friday, Maya must answer four
+questions.
+
+00:00:36.530 --> 00:00:41.090
+Recall against exact search with filters
+on 99th percentile latency, what
+
+00:00:41.090 --> 00:00:44.070
+happens after a delete in the middle, and
+costs per million vectors.
+
+00:00:44.650 --> 00:00:48.750
+Pre-aframe the week with the Med Search
+cautionary tale, where P99 latency
+
+00:00:48.750 --> 00:00:53.510
+climbed from 85 milliseconds seconds to
+4.2 seconds over six weeks, reminding
+
+00:00:53.510 --> 00:00:57.470
+the team to treat any incident story as a
+hypothesis to test rather than a
+
+00:00:57.470 --> 00:00:58.130
+settled recipe.
+
+00:00:59.490 --> 00:01:00.690
+Here's the map of mys week.
+
+00:01:01.310 --> 00:01:05.010
+Monday defines the contract, exact
+baseline, and index families.
+
+00:01:05.690 --> 00:01:07.270
+Tuesday tests Chroma, Vector,
+
+00:01:07.970 --> 00:01:11.610
+Drant, and Novus. Wednesday examines
+Weeviate, Pinecone,
+
+00:01:12.330 --> 00:01:14.050
+Cloud Vector Services, and Delete Health.
+
+00:01:14.850 --> 00:01:18.850
+Thursday builds SchemaGarts, filtered
+search, multi-tenant security, and
+
+00:01:18.850 --> 00:01:23.030
+quantization. Friday adds hybrid search,
+restore drills, and a weighted
+
+00:01:23.030 --> 00:01:23.390
+benchmark.
+
+00:01:34.820 --> 00:01:36.240
+Remember promise needs a measurement.
+
+00:01:37.020 --> 00:01:40.920
+Every approximate vector index is a
+promise about recall, and you only know it
+
+00:01:40.920 --> 00:01:42.960
+holds when you measure it against exact
+search.
+
+00:01:44.400 --> 00:01:46.400
+Lock in five core terms for the chapter.
+
+00:01:47.060 --> 00:01:51.120
+A vector database is a library shelved by
+meaning rather than alphabet, pairing
+
+00:01:51.120 --> 00:01:53.520
+vectors with filterable metadata and
+source pointers.
+
+00:01:54.160 --> 00:01:57.800
+Approximate nearest neighbor search trades
+a small, measured recall concession
+
+00:01:57.800 --> 00:01:59.280
+to skip scanning every row.
+
+00:01:59.800 --> 00:02:04.340
+HNSW builds highways on top of local
+streets, and EF search controls how wide
+
+00:02:04.340 --> 00:02:06.360
+you open your flashlight beam at query
+time.
+
+00:02:06.820 --> 00:02:10.880
+Reciprocal rank fusion merges keyword and
+vector rankings by position using K
+
+00:02:10.880 --> 00:02:13.860
+equal to 60 without normalizing
+incompatible scores.
+
+00:02:15.080 --> 00:02:18.180
+Notice how every definition is anchored in
+runnable measurements.
+
+00:02:18.180 --> 00:02:22.860
+measurements. On the 20,000 vector
+synthetics set, probing one of 128
+inverted
+
+00:02:22.860 --> 00:02:28.100
+file lists computes just 325 distances
+instead of 20,000 while finding 0
+
+00:02:28.100 --> 00:02:33.480
+.947 of the true top 10. On the 2,000
+vector toy graph with 12 links per node.
+
+00:02:34.160 --> 00:02:39.940
+Widening EF search from 10 to 100 lifts
+recall from 0.614 to 0.943
+
+00:02:39.940 --> 00:02:44.180
+while raising distance calculations from
+120 to 333.
+
+00:02:44.180 --> 00:02:44.420
+33.
+
+00:02:46.540 --> 00:02:48.620
+Remember highways, flashlight, position
+votes.
+
+00:02:49.380 --> 00:02:53.940
+HNSW routes on upper highways, EF search
+widens the search flashlight, and are
+
+00:02:53.940 --> 00:02:55.680
+ref combines lists by rank position.
+
+00:02:57.080 --> 00:02:59.920
+Quick recall from section 10.0.
+
+00:03:00.420 --> 00:03:04.120
+What four questions did Priya set for
+Friday's review and how should you treat
+
+00:03:04.120 --> 00:03:05.240
+the Med Search story?
+
+00:03:13.080 --> 00:03:17.660
+Priya asked for filtered recall against
+exact search, 99th percentile latency,
+
+00:03:18.180 --> 00:03:21.100
+recall after a delete in the middle and
+cost per million vectors.
+
+00:03:21.780 --> 00:03:25.220
+Treat the men's search story as a
+hypothesis with a test attached, not as
+
+00:03:25.220 --> 00:03:26.680
+verified vendor internals.
+
+00:03:28.140 --> 00:03:32.480
+Unlike older static screenshots that
+silently go stale, every diagram in
+
+00:03:32.480 --> 00:03:36.400
+chapter 10 is an inline mermaid flowchart
+version directly beside the pros.
+
+00:03:37.100 --> 00:03:41.660
+Each section pairs a top-level process
+flow, a decision or comparison aid, and
+
+00:03:41.660 --> 00:03:44.260
+a worked example carrying real code output
+or arithmetic.
+
+00:03:44.260 --> 00:03:48.960
+arithmetic. Section 10.13 also renders a
+generated chart of synthetic inverted
+
+00:03:48.960 --> 00:03:50.880
+file recall and filter selectivity.
+
+00:03:51.540 --> 00:03:54.680
+If a diagram ever disagrees with the pros,
+the pros is authoritative.
+
+00:03:56.680 --> 00:03:58.380
+Remember diagram's version with pros.
+
+00:03:59.280 --> 00:04:03.200
+Every flow chart in this chapter maps a
+concrete flow, decision boundary, or
+
+00:04:03.200 --> 00:04:03.840
+measured experiment.
+
+00:04:05.600 --> 00:04:09.000
+A vector database is not magic and it is
+not your system of record.
+
+00:04:09.620 --> 00:04:13.440
+It is the librarians in full operation,
+storing vectors beside deterministic
+
+00:04:13.440 --> 00:04:18.600
+IDs, filturable metadata, and pointers
+back to authoritative source text while
+
+00:04:18.600 --> 00:04:23.080
+handling inserts, updates, deletes,
+backups, and manifest checks.
+
+00:04:23.780 --> 00:04:27.500
+On Monday morning Maya wrote a one-page
+retrieval contract before looking at
+
+00:04:27.500 --> 00:04:31.280
+any vendor. Keep the vector store as a
+derived index pointing back to your
+
+00:04:31.280 --> 00:04:32.040
+primary database.
+
+00:04:32.940 --> 00:04:36.620
+Because if the store becomes your only
+copy of the text, every erasure request
+
+00:04:36.620 --> 00:04:39.000
+or model migration turns into a crisis.
+
+00:04:40.300 --> 00:04:42.400
+Trace Monday morning's architecture here.
+
+00:04:42.760 --> 00:04:47.000
+The handler's query is embedded, filtered
+by merchant and status inside the
+
+00:04:47.000 --> 00:04:51.280
+vector store, matched to nearest IDs, and
+resolved via pointers to show-sided
+
+00:04:51.280 --> 00:04:51.520
+text.
+
+00:05:03.120 --> 00:05:04.600
+Remember contract before container.
+
+00:05:05.320 --> 00:05:08.680
+The database product only changes what it
+costs to uphold your retrieval
+
+00:05:08.680 --> 00:05:09.180
+contract.
+
+00:05:10.760 --> 00:05:15.720
+Ordinary databases are blazingly fast
+because B-trees and hash index is exploit
+
+00:05:15.720 --> 00:05:17.540
+one-dimensional order and exact act
+equality.
+
+00:05:18.360 --> 00:05:22.820
+In 1024 dimensions, order vanishes and
+distance concentration makes random
+
+00:05:22.820 --> 00:05:26.780
+points bunched together, leaving an
+ordinary database note choice but to scan
+
+00:05:26.780 --> 00:05:32.420
+every row. Reading 2.4 million float, 32
+vectors of 1024 dimensions streams
+
+00:05:32.420 --> 00:05:35.340
+9.83 gigabytes on every single query.
+
+00:05:35.920 --> 00:05:37.540
+Yet do not throw the exact scan away.
+
+00:05:38.020 --> 00:05:41.640
+Build exact top-k first as your ground
+truth specification, so every
+
+00:05:41.640 --> 00:05:43.820
+approximate index has an honest recall
+ruler.
+
+00:05:44.840 --> 00:05:49.260
+This arithmetic settled the platform
+team's question over launch, multiplying 2
+
+00:05:49.260 --> 00:05:55.120
+.4 million tickets by 1024 floats by 4
+bytes equals 9.83 gigabytes
+
+00:05:55.120 --> 00:05:58.400
+read on every query unless you add an
+approximate vector index.
+
+00:06:09.980 --> 00:06:11.580
+Remember exact scan is the spec.
+
+00:06:12.080 --> 00:06:16.340
+Measure the exact scan cost in gigabytes,
+then keep exact top k as the ruler
+
+00:06:16.340 --> 00:06:18.140
+that grades every a and an index.
+
+00:06:19.460 --> 00:06:24.980
+Back to section 10.2. How many gigabytes
+does one exact scan of 2
+
+00:06:24.980 --> 00:06:28.880
+.4 million 1024-dimensional float 32
+tickets read?
+
+00:06:29.560 --> 00:06:31.180
+And why do we keep exact search anyway?
+
+00:06:39.180 --> 00:06:42.340
+One exact scan reads 9.83 gigabytes per
+query.
+
+00:06:42.980 --> 00:06:46.840
+We still build exact top K first because
+it is the specification that grades
+
+00:06:46.840 --> 00:06:48.620
+every approximate index's recall.
+
+00:06:50.120 --> 00:06:53.920
+Flat search checks everything for 1.000
+recall.
+
+00:06:53.920 --> 00:06:57.120
+call. Inverted file index is partitioned
+space into districts.
+
+00:06:57.800 --> 00:07:02.860
+On the 20,000 vector synthetics set with
+128 lists, probing one list reaches 0
+
+00:07:02.860 --> 00:07:07.320
+.947 recall at just 325 distance
+computations.
+
+00:07:07.880 --> 00:07:09.940
+In probing two hits 0.998.
+
+00:07:10.640 --> 00:07:14.140
+Graph index is like HNSW connect neighbors
+with upper express lanes.
+
+00:07:14.720 --> 00:07:19.080
+Raising M buys links in RAM, EF
+construction buys quality and build time,
+and
+
+00:07:19.080 --> 00:07:21.000
+EF search search buys recall and query
+latency.
+
+00:07:21.600 --> 00:07:26.940
+When Aisha maxed every dial on the 2000
+vector toy, she paid 3.77 times the
+
+00:07:26.940 --> 00:07:28.420
+build work for 9 points of recall.
+
+00:07:29.100 --> 00:07:30.620
+Never turn a dial you cannot price.
+
+00:07:31.920 --> 00:07:37.000
+This comparison puts flat IVF and graph
+indexes on one line so you can see
+
+00:07:37.000 --> 00:07:38.800
+exactly which currency, CPU,
+
+00:07:39.580 --> 00:07:42.900
+RAM, build time or disk I owe each family
+charges.
+
+00:07:42.900 --> 00:07:43.060
+charges.
+
+00:07:54.510 --> 00:07:56.510
+Remember price every dial before turning.
+
+00:07:56.990 --> 00:08:02.350
+Choose flat IVF, HNSW, or disk graphs
+based on which resource currency your
+
+00:08:02.350 --> 00:08:03.510
+workload can least afford.
+
+00:08:05.230 --> 00:08:09.770
+ChromaDB is Tuesday morning's workshop
+bench, zero provisioning, instant local
+
+00:08:09.770 --> 00:08:11.430
+persistence, and full crud.
+
+00:08:12.010 --> 00:08:15.470
+Maya's narrow goal on the bench is to
+prove her glue code introduces zero
+
+00:08:15.470 --> 00:08:20.950
+errors by reproducing chapter 9's exact 6
+of 18 lexical and 14 of 18 concept
+
+00:08:20.950 --> 00:08:21.430
+hits.
+
+00:08:23.470 --> 00:08:26.970
+An honest space explicitly, passes its own
+vectors instead of letting defaults
+
+00:08:26.970 --> 00:08:32.370
+embed silently, uses idempotent upserts
+with stable IDs, and verifies an export
+
+00:08:32.370 --> 00:08:35.810
+path so moving to a production engine
+takes a day rather than an excavation.
+
+00:08:37.210 --> 00:08:41.270
+Notice what carries over from chroma dB to
+production, not the laptop speed,
+
+00:08:41.730 --> 00:08:45.190
+but the verified record shape, manifest,
+stable IDs,
+
+00:08:45.990 --> 00:08:47.530
+filter fields, and export script.
+
+00:08:59.000 --> 00:09:01.060
+Remember Honest Binge, Never Enercia.
+
+00:09:01.500 --> 00:09:05.520
+Carry the contract and export forward from
+your local lab, never the laptop's
+
+00:09:05.520 --> 00:09:06.160
+latency numbers.
+
+00:09:07.600 --> 00:09:11.000
+Recall from section 10.3 on indexing
+algorithms.
+
+00:09:12.020 --> 00:09:16.800
+Which resource currency does M,
+F-construction, and F-search each charge?
+
+00:09:17.300 --> 00:09:19.220
+And what did I each's max dial test cost?
+
+00:09:27.320 --> 00:09:28.920
+M-charges ran for links per node.
+
+00:09:29.520 --> 00:09:32.880
+F-construction charges build time, and
+F-search charges query latency.
+
+00:09:33.720 --> 00:09:38.560
+Maxing dials on the 2000 vector toy costs
+3.77 times the build work for a 9
+
+00:09:38.560 --> 00:09:39.400
+-point recall game.
+
+00:09:40.960 --> 00:09:45.580
+Every new database adds a second set of
+backups, access controls, upgrades,
+
+00:09:46.220 --> 00:09:49.620
+pager rotations, and a second copy of
+truth that can drift out of sync.
+
+00:09:50.220 --> 00:09:54.360
+If your team already runs PostgreSQL well,
+Pvector lets you store Vectors right
+
+00:09:54.360 --> 00:09:57.640
+beside tickets, merchants, and permissions
+in one acid transaction.
+
+00:09:58.640 --> 00:10:01.100
+Respect relational gravity without
+treating it as religion.
+
+00:10:01.100 --> 00:10:05.560
+religion, check P-vectors dimension
+limits, test filtered recall, peak P-99
+
+00:10:05.560 --> 00:10:10.880
+latency, and index rebuild times on your
+2.4 million tickets, and introduce a
+
+00:10:10.880 --> 00:10:14.340
+separate vector engine only when a
+measurement proves posters cannot meet the
+
+00:10:14.340 --> 00:10:14.800
+SLA.
+
+00:10:15.880 --> 00:10:19.720
+This balanced chart puts relational
+gravity on one side and vector scale
+
+00:10:19.720 --> 00:10:24.240
+pressures on the other. Measure filtered
+recall and peak P-99 before paying the
+
+00:10:24.240 --> 00:10:25.980
+operational tax of a second database.
+
+00:10:37.540 --> 00:10:39.240
+Remember respect relational gravity,
+
+00:10:40.840 --> 00:10:43.460
+measure Never add a second database to
+manage unless your own filtered
+
+00:10:43.460 --> 00:10:45.840
+benchmark proves PostgreSQL falls short.
+
+00:10:47.600 --> 00:10:51.760
+The MedSearch story bundled four changes
+at once, switching engines, compacting
+
+00:10:51.760 --> 00:10:54.840
+the index, quantizing vectors, and adding
+pre-filters.
+
+00:10:55.460 --> 00:10:58.840
+On Tuesday afternoon Maya decomposed those
+levers using transdesign,
+
+00:10:59.380 --> 00:11:03.080
+cardinality-aware filtering that inspects
+how many rows match before choosing
+
+00:11:03.080 --> 00:11:07.540
+an exact scan or graph walk, scalar
+quantization keeping in aid in RAM with
+
+00:11:07.540 --> 00:11:11.440
+float 32-rescoring on disk, and background
+Background Segment Optimizers,
+
+00:11:11.720 --> 00:11:16.600
+Filters, Quantization, and Compaction Move
+Latency and Memory by Factors at Low
+
+00:11:16.600 --> 00:11:20.660
+Cost. Test those levers one by one before
+blaming an entire database engine.
+
+00:11:21.820 --> 00:11:24.640
+Look at how a Card-Anality-Aware Planner
+avoids disaster.
+
+00:11:25.280 --> 00:11:29.240
+When a filter matches only a handful of
+rows, it skips the approximate graph
+
+00:11:29.240 --> 00:11:30.940
+and runs a fast exact scan.
+
+00:11:31.420 --> 00:11:33.520
+When half the haul matches, it walks the
+graph.
+
+00:11:45.030 --> 00:11:46.350
+Remember cheapest lever first.
+
+00:11:46.350 --> 00:11:50.670
+First, measure filters, compression, and
+index maintenance individually rather
+
+00:11:50.670 --> 00:11:53.250
+than copying a four-part migration story
+blindly.
+
+00:11:54.690 --> 00:11:57.510
+Think back to section 10.5 on Vector.
+
+00:11:58.210 --> 00:12:00.830
+Why should a Postgres team benchmark
+Vector first?
+
+00:12:01.310 --> 00:12:04.170
+And what is the only good reason to add a
+separate Vector database?
+
+00:12:12.260 --> 00:12:16.120
+Staying in PostgreSQL keeps tickets,
+permissions, and vectors in one
+
+00:12:16.120 --> 00:12:18.740
+transaction without adding a second
+operational stack.
+
+00:12:18.740 --> 00:12:23.180
+only introduce a separate vector database
+when measured filtered recall, peak
+
+00:12:23.180 --> 00:12:23.620
+P99,
+
+00:12:24.340 --> 00:12:27.260
+or rebuild time-proofs posters cannot meet
+your SLA.
+
+00:12:28.680 --> 00:12:32.940
+Novus is designed like a national
+distribution network, separating compute
+from
+
+00:12:32.940 --> 00:12:37.200
+storage, exposing four consistency levels
+from strong to eventual, supporting
+
+00:12:37.200 --> 00:12:40.300
+partition key pruning, and offering an
+extensive index menu.
+
+00:12:40.920 --> 00:12:43.920
+Yet 2.4 million tickets is small for a
+distributed cluster.
+
+00:12:43.920 --> 00:12:48.160
+Cluster, running a distributed
+architecture before your bytes or QPS
+require it
+
+00:12:48.160 --> 00:12:52.100
+saddles your team with a message queue,
+object store, and metadata coordinator
+
+00:12:52.100 --> 00:12:56.480
+to page at 3A M-size your workload
+honestly, put your store behind a thin
+
+00:12:56.480 --> 00:13:00.380
+interface, and write down the exact growth
+thresholds that would trigger a move
+
+00:13:00.380 --> 00:13:01.300
+to distributed mode.
+
+00:13:02.400 --> 00:13:05.120
+This decision tree prevents premature
+over-engineering.
+
+00:13:05.840 --> 00:13:08.980
+Start with the simplest deployment tier
+that fits your measured bytes and
+
+00:13:08.980 --> 00:13:12.260
+availability requirements, and document
+the trigger to scale out.
+
+00:13:12.260 --> 00:13:13.300
+Remember,
+
+00:13:23.890 --> 00:13:25.910
+distributed is alone paid in components.
+
+00:13:26.690 --> 00:13:30.790
+Waro distributed complexity only when
+real- sizing numbers force it, never
+
+00:13:30.790 --> 00:13:33.030
+because the architecture diagram looks
+impressive.
+
+00:13:34.670 --> 00:13:38.330
+Weeviate runs like a library that demands
+a filled-in catalog card before
+
+00:13:38.330 --> 00:13:43.130
+shelving a single book. Declaring property
+types, indexable fields, and vector
+
+00:13:43.130 --> 00:13:46.690
+configs up front prevents flexible
+payloads from drifting into nine and
+
+00:13:46.690 --> 00:13:48.450
+consistent spellings of the same status.
+
+00:13:48.450 --> 00:13:52.510
+It also brings native hybrid search with
+an alpha blend dial and shard
+
+00:13:52.510 --> 00:13:56.190
+-pretendant life cycle states where cold
+tenants can be offloaded until needed.
+
+00:13:56.750 --> 00:13:59.210
+Before adopting it, check two operational
+facts.
+
+00:14:00.050 --> 00:14:03.770
+Cold tenants cannot answer instantly
+without activation, and deleted objects
+
+00:14:03.770 --> 00:14:06.050
+remain linked in the graph until cleanup
+runs.
+
+00:14:07.190 --> 00:14:11.590
+Notice how closely we deviate schema-first
+flow mirrors Maya's Chapter 9
+
+00:14:11.590 --> 00:14:16.130
+manifest. Declare what a record is before
+the first insert so invalid data is
+
+00:14:16.130 --> 00:14:18.070
+rejected at the door. Remember
+
+00:14:28.700 --> 00:14:32.920
+schema is code reviewed upfront paying for
+Tides fields before ingest saves
+
+00:14:32.920 --> 00:14:35.280
+months of cleaning up inconsistent
+payloads later.
+
+00:14:36.640 --> 00:14:39.960
+Retrieve from section 10.7 on Milvis.
+
+00:14:40.480 --> 00:14:45.780
+Why is distributed mode usually overkill
+at 2.4 million vectors and what trade
+
+00:14:45.780 --> 00:14:47.260
+-off does bounded stay on this carry?
+
+00:14:55.260 --> 00:14:59.060
+A distributed cluster adds a message queue
+object store and metadata
+
+00:14:59.060 --> 00:15:02.340
+coordinator that 2.4 million vectors
+rarely justify.
+
+00:15:02.340 --> 00:15:06.640
+Founded staleness buys lower latency at
+the cost of a window where a deleted
+
+00:15:06.640 --> 00:15:08.600
+record can still appear in search results.
+
+00:15:10.240 --> 00:15:13.640
+Using a managed service like Pinecone is
+like renting a furnished flat.
+
+00:15:14.180 --> 00:15:18.080
+You move in on Friday and cook on Saturday
+without touching servers, segments,
+
+00:15:18.700 --> 00:15:22.300
+or compaction knobs. That convenience is
+often the right starting point.
+
+00:15:22.800 --> 00:15:26.680
+Provided you respect what it takes away,
+you cannot inspect files on disk or
+
+00:15:26.680 --> 00:15:30.700
+tune graph internals. To keep a managed
+choice reversible, build three
+
+00:15:30.700 --> 00:15:35.480
+artifacts on day one while everyone is
+happy, deterministic IDs, an end-to-end
+
+00:15:35.480 --> 00:15:39.320
+tested export script, and written numeric
+signals for when to review the fit.
+
+00:15:39.880 --> 00:15:43.500
+When it is time to move, execute a gated
+runbook with dual rights, parity
+
+00:15:43.500 --> 00:15:43.860
+checks,
+
+00:15:44.600 --> 00:15:46.420
+shadow reads, and the old store kept warm.
+
+00:15:47.600 --> 00:15:50.260
+Here's the complete life cycle of a
+managed vector index.
+
+00:15:50.920 --> 00:15:55.160
+Notice the exit is not an afterthought,
+deterministic IDs, and export checks
+
+00:15:55.160 --> 00:15:56.400
+sit at the start of the path.
+
+00:15:56.400 --> 00:15:57.460
+Remember,
+
+00:16:08.120 --> 00:16:09.380
+build the exit while happy.
+
+00:16:09.860 --> 00:16:13.920
+Manage convenience works best when leaving
+is a rehearsed, parity gated project
+
+00:16:13.920 --> 00:16:15.160
+rather than an emergency.
+
+00:16:17.120 --> 00:16:20.980
+Before shopping for a new vector database,
+open your cloud cupboards, an
+
+00:16:20.980 --> 00:16:22.240
+enterprise account on AWS,
+
+00:16:22.960 --> 00:16:26.520
+Azure, or GCP already pays for managed
+search, databases,
+
+00:16:27.460 --> 00:16:27.540
+IM,
+
+00:16:28.320 --> 00:16:32.080
+billing, and private networking services
+like Azure AI search, OpenSearch,
+
+00:16:32.660 --> 00:16:35.020
+Vertex AI Vector Search, or S3 vectors.
+
+00:16:35.020 --> 00:16:39.220
+Actors. Ask for a one-page justification
+before introducing any brand new
+
+00:16:39.220 --> 00:16:40.420
+vendor outside that boundary.
+
+00:16:41.000 --> 00:16:44.940
+Remember that managed cloud services by
+you out of server operations, never out
+
+00:16:44.940 --> 00:16:45.900
+of engineering responsibility.
+
+00:16:46.820 --> 00:16:51.360
+In week one, run a test restore, verify a
+delete end to end, and confirm a
+
+00:16:51.360 --> 00:16:52.320
+clean export route.
+
+00:16:53.400 --> 00:16:57.240
+This five-minute screen filters cloud
+vector services on hard organizational
+
+00:16:57.240 --> 00:17:01.720
+constraints first, saving days of
+benchmarking services your security or
+
+00:17:01.720 --> 00:17:03.320
+sovereignty rules would reject anyway.
+
+00:17:14.860 --> 00:17:16.540
+Remember Open the cloud cupboards first.
+
+00:17:17.140 --> 00:17:21.640
+Data sovereignty decides topology first
+and managed operations never absolve
+
+00:17:21.640 --> 00:17:23.500
+you of testing restores and deletes.
+
+00:17:24.700 --> 00:17:27.700
+Jump back to section 10.9 on managed
+services.
+
+00:17:28.600 --> 00:17:31.840
+What three artifacts should you put in
+place on day one while you are still
+
+00:17:31.840 --> 00:17:33.560
+happy with a managed vector store?
+
+00:17:41.430 --> 00:17:46.230
+Build deterministic IDs and export
+function tested into end and written
+numeric
+
+00:17:46.230 --> 00:17:47.710
+signals that trigger a review.
+
+00:17:48.210 --> 00:17:51.970
+That way if you ever outgrow the managed
+service, leaving is a parity gated
+
+00:17:51.970 --> 00:17:53.270
+runbook rather than an emergency.
+
+00:17:55.110 --> 00:17:58.930
+When a ticket is deleted, vector engines
+choose among soft delete tombstones,
+
+00:17:59.310 --> 00:18:01.990
+hard cuts that break graph edges, or full
+compaction.
+
+00:18:02.470 --> 00:18:07.050
+Testing 10 rounds of 10% delete and
+reinsert churn on Maya's 2000 vector toy
+
+00:18:07.050 --> 00:18:08.850
+graph revealed a chilling failure mode.
+
+00:18:09.450 --> 00:18:13.870
+Recall dropped from 0.909 to 0.863.
+
+00:18:13.870 --> 00:18:19.630
+Mean links per node fell from 19.02 to
+13.31, and 16 nodes became
+
+00:18:19.630 --> 00:18:24.710
+completely unreachable, all while query
+cost dropped from 193 to 173.
+
+00:18:25.530 --> 00:18:29.130
+Making latency dashboards look healthier
+as quality quietly rotted.
+
+00:18:29.970 --> 00:18:33.790
+Always up-serred with deterministic IDs,
+count before filtered deleting, verify
+
+00:18:33.790 --> 00:18:36.090
+a rager across live index and snapshots,
+
+00:18:36.910 --> 00:18:39.630
+and pair tombstone monitoring with a
+scheduled enabled recall canary.
+
+00:18:40.670 --> 00:18:43.170
+Follow one ticket through its full
+lifecycle here.
+
+00:18:43.650 --> 00:18:47.510
+A delete is only complete when the live
+index stops returning it, Compaction
+
+00:18:47.510 --> 00:18:50.590
+reclaims the graph slots, and backup
+erasure is tracked.
+
+00:19:02.060 --> 00:19:04.020
+Remember right path becomes read reality.
+
+00:19:04.680 --> 00:19:08.380
+Latency dashboards can look green while
+delete churn quietly breaks graph
+
+00:19:08.380 --> 00:19:08.900
+reachability.
+
+00:19:10.340 --> 00:19:14.800
+Think of a parcel depot. Machine sort
+thousands of boxes an hour by reading
+
+00:19:14.800 --> 00:19:16.580
+labels, never by opening boxes.
+
+00:19:16.580 --> 00:19:21.620
+In a vector database, metadata is that
+label, driving both filter speed and
+
+00:19:21.620 --> 00:19:25.840
+tenant security. Write a strict schema
+guard on day one that rejects any ticket
+
+00:19:25.840 --> 00:19:30.660
+missing merchant, region, status, date, or
+manifest version, and compute
+
+00:19:30.660 --> 00:19:33.620
+deterministic IDs so retry stay
+idempotent.
+
+00:19:34.060 --> 00:19:37.880
+Keep large pros out of indexed fields, and
+when requirements evolve, use
+
+00:19:37.880 --> 00:19:41.220
+expand, backfill, and contract so you
+never break live readers.
+
+00:19:42.340 --> 00:19:46.880
+Here is the exact anatomy of a production
+vector record, a deterministic point
+
+00:19:46.880 --> 00:19:51.560
+ID, the unit vector, tightly typed indexed
+metadata for filtering and security,
+
+00:19:52.160 --> 00:19:54.440
+and a pointer back to the authoritative
+ticket text.
+
+00:20:06.000 --> 00:20:08.020
+Remember label and ingest, evolve safely.
+
+00:20:08.780 --> 00:20:13.160
+A missing metadata field on 2.4 million
+loaded tickets costs twice as much to
+
+00:20:13.160 --> 00:20:14.560
+backfill and verify later.
+
+00:20:15.720 --> 00:20:19.120
+Recall from section 10.11 on Delete
+Health.
+
+00:20:19.120 --> 00:20:24.360
+What made Maya's 10-round delete and
+reinsert turn test so alarming for
+
+00:20:24.360 --> 00:20:24.680
+monitoring.
+
+00:20:32.650 --> 00:20:38.490
+Recall dropped from 0.909 to 0.863 with 16
+unreachable nodes
+
+00:20:38.490 --> 00:20:42.310
+as mean links fell from 19.02 to 13.31.
+
+00:20:43.090 --> 00:20:46.430
+Yet query cost actually dropped from 193
+to 173.
+
+00:20:47.830 --> 00:20:51.610
+Latency dashboards looked healthier while
+retrieval quality quietly decayed.
+
+00:20:53.030 --> 00:20:56.130
+2 handlers run the exact same query scope
+to their merchant.
+
+00:20:56.750 --> 00:20:59.730
+One merchant has 400,000 tickets and gets
+a full page.
+
+00:21:00.290 --> 00:21:05.230
+A small merchant with 40 tickets gets an
+empty screen, averaging just 0.04 of
+
+00:21:05.230 --> 00:21:07.450
+10 requested results under naive post
+filtering.
+
+00:21:08.330 --> 00:21:12.790
+And only 0.52 of 10 even with a pool of 50
+at a 1% pass rate.
+
+00:21:13.390 --> 00:21:17.190
+Post filtering drops rare matches after
+search, while naive and index filtering
+
+00:21:17.190 --> 00:21:20.010
+can end up scanning all 2,000 vectors in
+the toy graph.
+
+00:21:20.010 --> 00:21:22.390
+The repair is cardinality-aware planning.
+
+00:21:22.950 --> 00:21:27.430
+Count matching rows using payload indexes
+first, run a fast exact scan when the
+
+00:21:27.430 --> 00:21:31.430
+allowed set is tiny, and use filtered A&N
+only when the slice is large.
+
+00:21:32.850 --> 00:21:35.730
+Use this decision chart to stop
+benchmarking unfiltered queries,
+
+00:21:36.450 --> 00:21:40.310
+measure your real distribution of tenant
+pass rates, and verify exact scan
+
+00:21:40.310 --> 00:21:41.730
+fallback for your smallest customers.
+
+00:21:53.140 --> 00:21:55.980
+Remember count first, exact scan small
+slices.
+
+00:21:56.620 --> 00:21:59.700
+Always include your smallest as Tenant's
+filter pass rate in both your
+
+00:21:59.700 --> 00:22:00.880
+benchmark and your dashboard.
+
+00:22:02.540 --> 00:22:07.080
+Tomas Ruiz indexed the Tenant field and
+applied the filter before ranking, yet
+
+00:22:07.080 --> 00:22:09.320
+took Tenant ID from the JSON request body.
+
+00:22:09.940 --> 00:22:13.420
+Maya simply changed him alpha to Embravo
+in the browser console and read
+
+00:22:13.420 --> 00:22:14.320
+another merchant's disputes.
+
+00:22:15.140 --> 00:22:18.160
+Like a building guard who checks the badge
+rather than believing a visitor's
+
+00:22:18.160 --> 00:22:21.880
+words, your retrieval wrapper must derive
+Tenant and group predicates
+
+00:22:21.880 --> 00:22:25.560
+exclusively from the verified auth token,
+never from request parameters.
+
+00:22:26.240 --> 00:22:30.680
+Gate every release on an adversarial 72
+request leak matrix that requires zero
+
+00:22:30.680 --> 00:22:35.140
+leaks and choose stronger physical
+isolation rungs only where legal exposure
+or
+
+00:22:35.140 --> 00:22:37.660
+blast radius justifies the operational
+cost.
+
+00:22:39.000 --> 00:22:40.960
+Follow this tenant safe request path.
+
+00:22:41.420 --> 00:22:45.340
+The auth token supplies the immutable
+tenant and group claims, a single wrapper
+
+00:22:45.340 --> 00:22:49.040
+injects them before ranking, and client
+supplied tenant strings are ignored.
+
+00:22:49.040 --> 00:22:49.220
+Remember
+
+00:22:59.840 --> 00:23:02.740
+check the badge, gate with leak matrix.
+
+00:23:03.400 --> 00:23:07.740
+Encryption protects the disk, not the
+query, identity derived pre-filters and
+
+00:23:07.740 --> 00:23:09.520
+automated leak tests protect the query.
+
+00:23:10.800 --> 00:23:14.520
+Back to section 10.13 on filtered search.
+
+00:23:15.340 --> 00:23:18.580
+Why did the 40 ticket merchant receive an
+empty screen under post filtering?
+
+00:23:19.280 --> 00:23:20.100
+And how do you fix it?
+
+00:23:28.090 --> 00:23:32.210
+Post filtering ran approximate search
+across all 2.4 million tickets and threw
+
+00:23:32.210 --> 00:23:36.050
+away non-matching rows afterward, leaving
+almost almost nothing for a 40-ticket
+
+00:23:36.050 --> 00:23:40.050
+merchant. Fix it by counting matching rows
+first and falling back to an exact
+
+00:23:40.050 --> 00:23:42.130
+scan whenever the allowed slice is small.
+
+00:23:44.030 --> 00:23:49.030
+Storing 2.4 million float, 32 tickets
+takes 14.7 gigabytes at 1
+
+00:23:49.030 --> 00:23:54.850
+,536 dimensions or 9.8 gigabytes at 1,024
+before graph links
+
+00:23:54.850 --> 00:23:59.290
+and replicas. Like a vacuum bag for a
+winter coat, index quantization packs
+
+00:23:59.290 --> 00:24:04.330
+compact in eight or binary copies in RAM
+while keeping full float 32 originals
+
+00:24:04.330 --> 00:24:09.170
+on cheap disk. At query time, over sample
+candidates from the compact index and
+
+00:24:09.170 --> 00:24:13.170
+Resgore the top few hundred against the
+float 32 originals to recover loss
+
+00:24:13.170 --> 00:24:13.450
+precision.
+
+00:24:14.230 --> 00:24:17.830
+Every time someone claims quantization cut
+memory for X, ask the second
+
+00:24:17.830 --> 00:24:18.090
+question.
+
+00:24:18.830 --> 00:24:20.870
+And what happened a filtered recall and
+tail latency?
+
+00:24:22.090 --> 00:24:24.190
+Here's the production quantization
+pattern.
+
+00:24:24.710 --> 00:24:28.530
+Skin compact vectors in memory to gather
+an over sampled shortlist, then fetch
+
+00:24:28.530 --> 00:24:32.310
+float 32 originals from disk to Resgore
+the final top top-k accurately.
+
+00:24:44.100 --> 00:24:46.280
+Remember over sample compact, Rescore
+originals.
+
+00:24:47.080 --> 00:24:50.500
+Compression is always two numbers, how
+much smaller and how much worse.
+
+00:24:51.960 --> 00:24:56.860
+On Friday morning a handler pasted error
+code, E-42 to search and got the wrong
+
+00:24:56.860 --> 00:25:01.120
+ticket back. Because codes carry no
+semantic meaning, they must match
+character
+
+00:25:01.120 --> 00:25:05.620
+for character. Hybrid search queries both
+a semantic vector index and a lexical
+
+00:25:05.620 --> 00:25:10.860
+keyword index then fuses them via
+reciprocal rank fusion with K equal to 60
+or
+
+00:25:10.860 --> 00:25:15.920
+a tuned blend weight. On Maya's 2-slice
+test, Dense alone scored 13 of 18 on
+
+00:25:15.920 --> 00:25:20.780
+paraphrases but only 2 of 4 on codes,
+while an equal blend hit 4 of 4 on codes
+
+00:25:20.780 --> 00:25:22.980
+but dropped paraphrases to 11 of 18.
+
+00:25:23.840 --> 00:25:25.820
+Ship a 0.65 semantic blend,
+
+00:25:26.560 --> 00:25:30.160
+route bear code straight to keyword
+search, and log both candidate lists for
+
+00:25:30.160 --> 00:25:30.520
+auditing.
+
+00:25:31.500 --> 00:25:34.000
+Follow E-42 through the hybrid path.
+
+00:25:34.680 --> 00:25:38.840
+Both retrievers run side by side, and
+Fusion combines their rankings so neither
+
+00:25:38.840 --> 00:25:42.240
+exact identifiers nor natural paraphrases
+get left behind.
+
+00:25:54.070 --> 00:25:55.990
+Remember semantics for meaning, keywords
+for anchors.
+
+00:25:56.850 --> 00:26:00.670
+A hybrid Fusion is only as honest as the
+two-slice table used to verify it.
+
+00:26:01.950 --> 00:26:05.470
+Retrieve from section 10.14 on multi-
+tenancy.
+
+00:26:05.470 --> 00:26:10.390
+What was Tomos Ruiz's one-line security
+mistake, and what release gate proves
+
+00:26:10.390 --> 00:26:11.210
+it cannot recur?
+
+00:26:19.000 --> 00:26:23.500
+Tomos trusted Tenant ID from the client
+JSON body, allowing anyone to swap
+
+00:26:23.500 --> 00:26:24.720
+merchant IDs in the browser.
+
+00:26:25.420 --> 00:26:29.280
+Fix it by deriving Tenant filters solely
+from verified auth tokens in one
+
+00:26:29.280 --> 00:26:33.960
+wrapper, and block releases with a
+72-request adversarial leak matrix
+requiring
+
+00:26:33.960 --> 00:26:34.780
+zero leaks.
+
+00:26:36.360 --> 00:26:38.880
+Capacity planning separates two distinct
+questions.
+
+00:26:38.880 --> 00:26:42.480
+questions. Shard when one copy of the
+index will not fit in a node's memory
+
+00:26:42.480 --> 00:26:46.920
+with 30% headroom and replicate to handle
+peak concurrent searches and survive
+
+00:26:46.920 --> 00:26:47.680
+node failures.
+
+00:26:48.380 --> 00:26:50.560
+Then prove recovery before an incident
+hits.
+
+00:26:51.020 --> 00:26:54.640
+Maya's Friday restore drill uncovered
+three real operational facts in one
+
+00:26:54.640 --> 00:26:59.300
+afternoon. Restore time took 26 minutes
+against a 30 minute RTO target.
+
+00:26:59.680 --> 00:27:03.820
+A pass. The data loss window was 40
+minutes against a 15 minute RPO.
+
+00:27:03.820 --> 00:27:08.640
+forcing a change to snapshot frequency and
+restoring an older snapshot silently
+
+00:27:08.640 --> 00:27:12.780
+resurrected in a race ticket proving every
+restore must replay the erasure
+
+00:27:12.780 --> 00:27:14.240
+ledger before opening traffic.
+
+00:27:15.300 --> 00:27:19.180
+Keep the scaling rule crisp never shard
+just for throughput when replication
+
+00:27:19.180 --> 00:27:23.420
+solves it cleanly and never rely on
+backups you have not timed in an isolated
+
+00:27:23.420 --> 00:27:24.220
+restore drill.
+
+00:27:35.510 --> 00:27:40.390
+Remember shard for size replicate for load
+drill restore a restore that brings
+
+00:27:40.390 --> 00:27:43.410
+back erase data turns turns an outage into
+a privacy incident.
+
+00:27:45.030 --> 00:27:50.170
+On Friday afternoon, June Park brought a
+vendor blog chart showing 99.8% recall
+
+00:27:50.170 --> 00:27:51.890
+and urge Maya to adopt it immediately.
+
+00:27:52.650 --> 00:27:55.250
+A vendor chart is like a car brochure
+timed on an empty track.
+
+00:27:55.710 --> 00:27:59.750
+It says nothing about your hills, your 1%
+merchant filters, or your update
+
+00:27:59.750 --> 00:28:02.270
+churn. Run a decision that survives a
+challenge.
+
+00:28:02.770 --> 00:28:05.230
+Write requirements and waits before
+scoring any engine.
+
+00:28:05.650 --> 00:28:07.770
+Eliminate non-compliant options on hard
+gates.
+
+00:28:07.770 --> 00:28:11.270
+benchmarks shortlisted engines that equal
+recall under your own filters.
+
+00:28:11.910 --> 00:28:16.230
+Test whether a five-point perturbation
+flips the matrix and run one full export
+
+00:28:16.230 --> 00:28:18.010
+and import exit test before signing.
+
+00:28:19.230 --> 00:28:21.350
+Follow this exact Friday decision
+sequence.
+
+00:28:22.030 --> 00:28:25.690
+When two engines land within five points
+on your weighted matrix, the filtered
+
+00:28:25.690 --> 00:28:28.130
+benchmark and the exit path tests settle
+the choice.
+
+00:28:39.640 --> 00:28:42.500
+Remember weights first, equal recall, test
+exit.
+
+00:28:43.200 --> 00:28:45.820
+The best benchmark you can run is the one
+designed to tell you know.
+
+00:28:46.980 --> 00:28:50.840
+Jump back to section 10.15 on index
+quantization.
+
+00:28:51.500 --> 00:28:55.980
+What two numbers does every compression
+claim OU and how do you rescue loss
+
+00:28:55.980 --> 00:28:56.280
+precision?
+
+00:29:04.440 --> 00:29:08.360
+Every quantization claim must state both
+memory saved in exact search recall
+
+00:29:08.360 --> 00:29:12.740
+under real filters. Rescue precision by
+oversampling from compact in eight
+
+00:29:12.740 --> 00:29:17.240
+vectors in RAM and re-scoring the top
+candidates against float 32 originals on
+
+00:29:17.240 --> 00:29:17.480
+disk.
+
+00:29:19.060 --> 00:29:23.180
+Vectors databases evolve like Paint Tins
+whose formulas and names change every
+
+00:29:23.180 --> 00:29:28.920
+spring. Checked on October 22nd, 2026, the
+stack moved past legacy pod layouts
+
+00:29:28.920 --> 00:29:33.380
+and dropped V3 clients towards serverless
+document indexes, object store vector
+
+00:29:33.380 --> 00:29:35.280
+tiers, and faster release trains.
+
+00:29:36.220 --> 00:29:40.140
+Stamp every vendor version, limit, and
+default with the date you verified it in
+
+00:29:40.140 --> 00:29:40.800
+an evidence label.
+
+00:29:41.640 --> 00:29:45.060
+Review the register before architecture
+meetings, and never migrate a working
+
+00:29:45.060 --> 00:29:48.940
+store over a release note alone, run your
+recall and filter test first.
+
+00:29:50.400 --> 00:29:55.220
+This timeline captures the shift through
+October 2026, Perishable Vendor Specs
+
+00:29:55.220 --> 00:29:59.840
+Live in a dated Register, while exact
+baselines, manifests, and exit tests
+
+00:29:59.840 --> 00:30:01.300
+endure across every release.
+
+00:30:12.770 --> 00:30:16.630
+Remember Stamp the Date on Every Vendor
+Fact, a design that forgets when a
+
+00:30:16.630 --> 00:30:18.790
+vendor limit was checked has a bug waiting
+to happen.
+
+00:30:20.150 --> 00:30:24.390
+Pre-Ereeds Maya's Week as an Architecture
+Forcing Function Tied to Latency,
+
+00:30:24.910 --> 00:30:27.730
+Recall, Safety, and the cost of changing
+your mind.
+
+00:30:28.210 --> 00:30:32.230
+Query time knobs like EF Search, Probe,
+and Hybrid Blend weights are cheap two
+
+00:30:32.230 --> 00:30:32.590
+-way doors.
+
+00:30:33.390 --> 00:30:34.550
+Deterministic ID formats,
+
+00:30:35.290 --> 00:30:39.470
+tenant isolation rungs, indexed metadata
+schemas, and vendor lock-in are costly
+
+00:30:39.470 --> 00:30:41.710
+1A doors that demand a rebuild to undo.
+
+00:30:42.470 --> 00:30:46.290
+Keep every production vector store
+observable with a recall canary,
+benchmarked
+
+00:30:46.290 --> 00:30:49.970
+against exact search on real filters, and
+reversible through a tested export
+
+00:30:49.970 --> 00:30:53.310
+and dual-write runbook, ready to feed
+Chapter 11 on Archie.
+
+00:30:54.370 --> 00:30:58.470
+Use this door sorting diagram in reviews,
+spend minimal time debating
+
+00:30:58.470 --> 00:31:03.230
+reversible query parameters, and invest
+serious rigor in IDs, tenant walls,
+
+00:31:03.650 --> 00:31:05.130
+manifests, and exit paths.
+
+00:31:16.780 --> 00:31:18.920
+Remember observable, benchmarked,
+reversible.
+
+00:31:19.840 --> 00:31:23.420
+Those three words keep any vector database
+from turning into an expensive black
+
+00:31:23.420 --> 00:31:23.720
+box.
+
+00:31:25.480 --> 00:31:29.040
+Recall from section 10.16 on hybrid
+search.
+
+00:31:29.040 --> 00:31:33.500
+What are the two slice test show for dense
+search versus an equal blend on
+
+00:31:33.500 --> 00:31:36.600
+E4012 and what hybrids that up one?
+
+00:31:44.450 --> 00:31:49.210
+Dense search alone hit 13 of 18
+paraphrases but only two of four error
+codes
+
+00:31:49.210 --> 00:31:53.510
+while an equal blend hit four of four
+codes but pulled paraphrases down to 11
+
+00:31:53.510 --> 00:31:53.950
+of 18.
+
+00:31:54.690 --> 00:31:59.410
+Shipping a 0.65 blend with bare code
+routing to keywords protected both slices.
+
+00:32:00.070 --> 00:32:05.310
+6. Chapter 10 closes with 30 freshly
+written interview questions across five
+
+00:32:05.310 --> 00:32:09.030
+levels, while preserving the earlier
+edition's questions in Appendix 10a.
+
+00:32:09.570 --> 00:32:13.390
+At L1, never say approximate index without
+naming what recall it gives up.
+
+00:32:13.930 --> 00:32:18.490
+By L3 and L4, expect deep probes into
+post-filter starvation on small tenants,
+
+00:32:19.130 --> 00:32:23.970
+silent graph decay under delete churn,
+identity derived tenant filters, and RTO
+
+00:32:23.970 --> 00:32:29.190
+and RPO restore drills. At L5, principal
+candidates turn post mortems like
+
+00:32:29.190 --> 00:32:33.590
+MedSurg into quarterly audited standards,
+exact baselines, delete in the middle
+
+00:32:33.590 --> 00:32:35.110
+checks, and erasure ledgers.
+
+00:32:36.050 --> 00:32:40.410
+This interview flow captures a favorite
+senior question, when merchant, region,
+
+00:32:40.970 --> 00:32:45.270
+and status filters arrive, estimate row
+cardinality for so small tenants never
+
+00:32:45.270 --> 00:32:46.210
+suffer empty screens.
+
+00:32:57.760 --> 00:33:01.760
+Remember hypothesis with a test attached,
+whether debugging churn or choosing
+
+00:33:01.760 --> 00:33:04.280
+an engine, lead with the measurement that
+could prove you wrong.
+
+00:33:05.800 --> 00:33:10.460
+Every mechanism in Chapter 10 is backed by
+10 offline exercises worth 100
+
+00:33:10.460 --> 00:33:14.780
+points, running under Python Dashi with
+plain Python and Numpy on the 22
+
+00:33:14.780 --> 00:33:16.440
+passage store plus the 20,
+
+00:33:17.340 --> 00:33:22.920
+000 by 64 and 2, 000 by 32 synthetic sets.
+
+00:33:23.660 --> 00:33:27.920
+You build a manifest door that refuses
+wrong models, plot IVF and graph recall
+
+00:33:27.920 --> 00:33:31.920
+curves, code Go to backfill that cannot
+resurrect deleted tickets, write a
+
+00:33:31.920 --> 00:33:36.660
+filter planner, run a 72 request tenant
+leak matrix, replay an erasure ledger
+
+00:33:36.660 --> 00:33:37.280
+during restore,
+
+00:33:38.040 --> 00:33:41.760
+and gate a model migration where a mixed
+query drops to one of 18 gold hits.
+
+00:33:43.260 --> 00:33:47.160
+Completing all 10 exercises gives you a
+zero dependency local kit you can carry
+
+00:33:47.160 --> 00:33:49.780
+straight into chapter 11 on retrieval
+augmented generation.
+
+00:34:01.400 --> 00:34:02.800
+Remember on the mechanism offline.
+
+00:34:03.600 --> 00:34:07.460
+Running the 10 drills under Python dash,
+it turns vector database theory into
+
+00:34:07.460 --> 00:34:08.000
+muscle memory.
+
+00:34:09.240 --> 00:34:12.580
+Back to section 10.17 on operations.
+
+00:34:13.560 --> 00:34:16.680
+What three findings did Maya's Friday
+restore drill uncover?
+
+00:34:24.730 --> 00:34:29.410
+Restore time passed at 26 minutes against
+a 30-minute RTO, but the data loss
+
+00:34:29.410 --> 00:34:33.590
+window failed at 40 minutes against a
+15-minute RPO and the snapshot
+
+00:34:33.590 --> 00:34:35.830
+resurrected a previously erased ticket.
+
+00:34:36.610 --> 00:34:38.830
+Proving every restore must replay the
+erasure ledger.
+
+00:34:40.290 --> 00:34:44.530
+Over Maya's five days, an unhomed matrix
+became a production-ready retrieval
+
+00:34:44.530 --> 00:34:49.810
+store. Monday established the contract,
+the 9.83GB exact scan arithmetic
+
+00:34:49.810 --> 00:34:55.230
+and index dial pricing. Tuesday and
+Wednesday weighed Chroma, Pivector,
+Kdrant,
+
+00:34:55.910 --> 00:34:59.910
+Milvis, Weeviate, Pinecone, Cloud Services
+and Delete churn.
+
+00:35:00.450 --> 00:35:03.250
+Thursday enforced in Jess Schiemas, small
+tenant filtering,
+
+00:35:03.990 --> 00:35:07.370
+token derived multi-tenancy and an eight
+quantization with rescoring.
+
+00:35:07.990 --> 00:35:11.750
+Friday added hybrid code search, timed
+restore drills, and equal recall
+
+00:35:11.750 --> 00:35:15.550
+benchmarking, setting the stage for
+Chapter 11, Introduction to RG.
+
+00:35:16.810 --> 00:35:20.810
+Keep this cheat sheet beside every vector
+store review, define the contract,
+
+00:35:21.390 --> 00:35:25.950
+grade against exact search, filter by
+cardinality, derive tenants from tokens,
+
+00:35:26.470 --> 00:35:29.330
+compress with rescorering, and drill your
+restore and exit.
+
+00:35:40.870 --> 00:35:44.310
+Remember measure, filter, isolate, drill,
+exit.
+
+00:35:44.890 --> 00:35:48.110
+With the vector database solid, you are
+ready for Chapter 11 on RG.
+
+00:35:49.810 --> 00:35:53.890
+Apndex 10A preserves the earlier edition's
+MedSearch Stockholm story with
+
+00:35:53.890 --> 00:35:59.470
+Yusuf, the 28,000 physicians and 480,000
+clinical documents, the Legacy Pod
+
+00:35:59.470 --> 00:35:59.790
+Configuration,
+
+00:36:00.570 --> 00:36:02.270
+the original MDQ interview questions,
+
+00:36:03.090 --> 00:36:04.970
+and the eight principal architect Red
+Flax.
+
+00:36:05.670 --> 00:36:06.310
+Treat all prices,
+
+00:36:07.010 --> 00:36:10.430
+pod shapes, and benchmark numbers here is
+unverified historical illustrations,
+
+00:36:11.230 --> 00:36:15.370
+its code is not run by chapter checks, and
+whenever Apndex 10A conflicts with
+
+00:36:15.370 --> 00:36:17.290
+the main chapter, the main chapter wins.
+
+00:36:19.090 --> 00:36:21.150
+Remember archive only main chapter wins.
+
+00:36:21.870 --> 00:36:25.470
+Read Appendix 10A for continuity and build
+from the dated measured main
+
+00:36:25.470 --> 00:36:25.930
+chapter.
+
+00:36:27.290 --> 00:36:29.630
+Final synthesis across chapter 10.
+
+00:36:30.190 --> 00:36:33.830
+How do you stop a vendor chart from
+deciding your database and what three
+words
+
+00:36:33.830 --> 00:36:36.310
+define Priya's principal architect
+standard?
+
+00:36:44.270 --> 00:36:46.850
+Write your requirements and weights before
+scoring products.
+
+00:36:47.450 --> 00:36:51.110
+Benchmark shortlisted engines at equal
+recall on your real filters and run a
+
+00:36:51.110 --> 00:36:55.090
+full exit Export Test. Above all, keep
+every vector platform observable,
+
+00:36:55.710 --> 00:36:56.790
+benchmarked, and reversible.
+
+00:36:58.590 --> 00:37:00.730
+Hold all of Chapter 10 in 7 letters.
+
+00:37:01.570 --> 00:37:04.050
+CFDQHD, Contract, Exact Spec,
+
+00:37:04.850 --> 00:37:09.210
+Filter Plan, Tenant Token, Quantizer
+Score, Hybrid Slices, Drill Exit.
+
+00:37:09.930 --> 00:37:11.830
+Define your contract before picking a
+container.
+
+00:37:12.570 --> 00:37:15.190
+Grade every A and N dial against an exact
+skin spec.
+
+00:37:15.750 --> 00:37:19.830
+Filter by selectivity so small tenants
+cabinets never see empty pages, derived
+
+00:37:19.830 --> 00:37:22.350
+tenant walls strictly from verified auth
+tokens.
+
+00:37:23.200 --> 00:37:27.450
+Quantize and ram with float 32
+rescorering, verify hybrid search on both
+
+00:37:27.450 --> 00:37:31.530
+paraphrase and code slices, and drill your
+restore and exit while you are still
+
+00:37:31.530 --> 00:37:35.710
+happy. Picture a high security lending
+library with a bad-checking turnstile,
+
+00:37:36.090 --> 00:37:40.450
+an aisle row counter, vacuum-packed index
+cards backed by a full archive, two
+
+00:37:40.450 --> 00:37:43.670
+librarians from meaning and codes, and a
+rehearsed fire exit.
+
+00:37:44.350 --> 00:37:48.390
+The rule to keep and index is a promise
+about recall, so keep every vector
+
+00:37:48.390 --> 00:37:51.050
+platform observable, benchmarked and
+reversible.
+
+00:37:52.050 --> 00:37:57.370
+Close your eyes for eight seconds and
+recite CF TQHD, the high security library
+
+00:37:57.370 --> 00:37:59.290
+image and the one line rule.
+

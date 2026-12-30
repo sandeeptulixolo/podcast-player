@@ -1,0 +1,8226 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:01.230
+Chapter 8,
+
+00:00:01.990 --> 00:00:03.850
+Building your first LLM application.
+
+00:00:05.410 --> 00:00:07.090
+One video for the whole chapter.
+
+00:00:07.910 --> 00:00:10.710
+One topic per section, 26 in all.
+
+00:00:11.250 --> 00:00:15.390
+After each topic, a little later, you will
+get a recall question about it.
+
+00:00:15.950 --> 00:00:20.290
+When the timer appears, pause and answer
+out loud before the answer is shown.
+
+00:00:20.850 --> 00:00:25.070
+A first LLM application rarely fails
+because the model is wrong.
+
+00:00:25.630 --> 00:00:28.870
+It fails because nobody decided what the
+coach should do when something around
+
+00:00:28.870 --> 00:00:29.970
+the model goes wrong.
+
+00:00:30.850 --> 00:00:33.610
+In a demo, you fix it by hand because you
+are standing there.
+
+00:00:34.090 --> 00:00:37.670
+A product runs unattended, so the decision
+must already be in code.
+
+00:00:38.410 --> 00:00:40.370
+That is the thesis the whole chapter
+builds on.
+
+00:00:41.430 --> 00:00:42.670
+The thesis drawn as a fork.
+
+00:00:43.690 --> 00:00:47.310
+With a written policy per error class, the
+user gets an honest status.
+
+00:00:47.990 --> 00:00:52.010
+With a bear except, the same provider
+event becomes HTTP 500.
+
+00:00:52.770 --> 00:00:56.490
+The provider behaves identically on both
+branches, only the presence of a
+
+00:00:56.490 --> 00:00:57.170
+decision A decision differs.
+
+00:01:08.070 --> 00:01:09.770
+An error is what happened to your call.
+
+00:01:10.390 --> 00:01:11.890
+A failure is what the user experienced.
+
+00:01:12.670 --> 00:01:14.490
+Resilience is the distance between them.
+
+00:01:14.870 --> 00:01:17.350
+And a failure policy is how you create
+that distance deliberately.
+
+00:01:18.390 --> 00:01:19.930
+A rate limit is an ordinary error.
+
+00:01:20.370 --> 00:01:23.510
+It becomes a failure only when your code
+makes it unusable to the user.
+
+00:01:24.430 --> 00:01:30.190
+At 1042 on Tuesday, January 31, a bear
+except exception turned a rate limit
+
+00:01:30.190 --> 00:01:33.090
+error into HTTP 500 for 47 minutes.
+
+00:01:33.090 --> 00:01:39.050
+1,400 accountants, 310 enterprise
+complaints, 92,000 euros in
+
+00:01:39.050 --> 00:01:39.590
+refund demands.
+
+00:01:40.450 --> 00:01:44.790
+After the back-off fix, 4.8 million calls
+in six months without a rate limit
+
+00:01:44.790 --> 00:01:46.210
+-induced user-visible air.
+
+00:01:46.970 --> 00:01:47.690
+All-label judgment.
+
+00:01:48.770 --> 00:01:49.170
+Teaching composite.
+
+00:01:50.010 --> 00:01:51.490
+Use them for stakes, never as evidence.
+
+00:01:52.650 --> 00:01:57.470
+The bear except cannot tell a 429 from a
+bug, so it returns 500, which means
+
+00:01:57.470 --> 00:01:58.510
+not worth waiting for.
+
+00:01:59.570 --> 00:02:01.430
+Users retry harder and load worsens.
+
+00:02:01.430 --> 00:02:05.270
+The famous five lines of back-off were
+really a compressed policy.
+
+00:02:06.090 --> 00:02:08.750
+What to retry, for how long, and what to
+tell the user.
+
+00:02:09.610 --> 00:02:11.870
+The control is a written policy per error
+class,
+
+00:02:12.630 --> 00:02:14.290
+honest statuses, and a request ID.
+
+00:02:15.350 --> 00:02:16.230
+These set the scene.
+
+00:02:16.970 --> 00:02:22.650
+4.2 million daily active users, $340
+million ARR, 180 million
+
+00:02:22.650 --> 00:02:23.650
+LLM calls a month,
+
+00:02:24.450 --> 00:02:25.890
+2.4 million tickets a month.
+
+00:02:26.550 --> 00:02:29.030
+They carry the label story figure so they
+are never measurements.
+
+00:02:29.030 --> 00:02:29.210
+measurements.
+
+00:02:30.190 --> 00:02:32.910
+Maya's method. Build version 1 and a fake
+provider.
+
+00:02:33.450 --> 00:02:35.010
+Fire a burst. Count the failures.
+
+00:02:35.710 --> 00:02:40.030
+Copying the lesson is quick, but leaves
+the policy, budget, and log missing.
+
+00:02:41.070 --> 00:02:44.210
+Reproducing costs a Monday and yields a
+number and a test.
+
+00:02:45.050 --> 00:02:46.750
+A failure you can count can be fixed.
+
+00:02:47.410 --> 00:02:49.410
+When you have only heard about is an
+opinion.
+
+00:02:50.450 --> 00:02:51.010
+The week's route.
+
+00:02:51.950 --> 00:02:55.730
+The first real step is reproducing the
+failure, rather than copying the lesson.
+
+00:02:55.730 --> 00:02:59.230
+and each later layer is built and tested
+before the next.
+
+00:03:00.150 --> 00:03:03.590
+The fake provider appears early so every
+later claim can be measured offline.
+
+00:03:14.460 --> 00:03:18.020
+60 handlers hit a fake provider, allowing
+20 requests a minute.
+
+00:03:18.740 --> 00:03:23.900
+20 answers, 40 HTTP 500s, 66.7% failures.
+
+00:03:24.820 --> 00:03:28.440
+Measured on a fake, so it shows the shape
+of the failure, not a vendor's
+
+00:03:28.440 --> 00:03:28.580
+limits.
+
+00:03:29.420 --> 00:03:30.960
+It is the number to beat on Friday.
+
+00:03:32.000 --> 00:03:34.300
+The first edition's hand written back off
+is now redundant.
+
+00:03:34.300 --> 00:03:39.840
+done it. Both SDKs retry twice by default,
+from 0.5 seconds capped at 8
+
+00:03:39.840 --> 00:03:42.260
+seconds, with Jitter shortening up to a
+quarter,
+
+00:03:43.120 --> 00:03:46.400
+and OpenAI honors retry after up to 120
+seconds.
+
+00:03:47.300 --> 00:03:50.300
+The retry count is documented, the delay
+details were measured.
+
+00:03:51.220 --> 00:03:52.960
+A loop written on top multiplies attempts.
+
+00:03:54.060 --> 00:03:58.560
+The SDK client is built with max retries
+equal to zero, so the application
+
+00:03:58.560 --> 00:04:03.260
+alone applies bounded it attempts,
+jittered back off, retry after, and a
+total
+
+00:04:03.260 --> 00:04:05.120
+deadline with a circuit breaker behind.
+
+00:04:05.980 --> 00:04:09.160
+The application wins because only it knows
+how long the user will wait.
+
+00:04:09.780 --> 00:04:12.700
+Lared retries multiply, 3 inside 3 is 9,
+
+00:04:13.420 --> 00:04:14.780
+hammering a provider when it is weakest.
+
+00:04:15.920 --> 00:04:18.960
+Async first, so a blocking call cannot
+stall the loop.
+
+00:04:19.680 --> 00:04:24.100
+A provider protocol, so application code
+never imports a vendor SDK and tests
+
+00:04:24.100 --> 00:04:29.800
+need no network. work. A closed LLM error
+family mapped to 429, 503,
+
+00:04:30.640 --> 00:04:30.780
+504,
+
+00:04:31.920 --> 00:04:31.920
+413,
+
+00:04:32.840 --> 00:04:32.840
+400,
+
+00:04:33.880 --> 00:04:38.060
+502. Provider faults are never returned as
+500, and provider exception text
+
+00:04:38.060 --> 00:04:39.160
+never reaches users.
+
+00:04:40.060 --> 00:04:42.380
+One retry owner, a small fixed API.
+
+00:04:43.320 --> 00:04:48.640
+Browser or CLI, then a gateway for auth,
+tenant quota, routing, and audit, then
+
+00:04:48.640 --> 00:04:53.040
+the fast API service, then the async
+client applying timeout, retry, and
+
+00:04:53.040 --> 00:04:55.900
+breaker, then the provider with structured
+logs alongside.
+
+00:04:56.940 --> 00:05:01.020
+Each hop owns one concern, so each failure
+has exactly one place where it is
+
+00:05:01.020 --> 00:05:01.340
+decided.
+
+00:05:02.440 --> 00:05:05.580
+The book's diagram maps the path to the
+sections that build each hop.
+
+00:05:06.040 --> 00:05:06.760
+Use it as a checklist.
+
+00:05:07.620 --> 00:05:11.420
+For every hop, can you name who owns
+timeouts, retries, quotas, and logs?
+
+00:05:12.260 --> 00:05:15.000
+A hop with no owner is where the next task
+helper starts.
+
+00:05:25.870 --> 00:05:29.750
+Five layers, each built and tested before
+the next, so a failure found Thursday
+
+00:05:29.750 --> 00:05:30.850
+traces to a layer.
+
+00:05:34.390 --> 00:05:35.350
+The full depend on the endpoint.
+
+00:05:36.090 --> 00:05:39.910
+For a notebook cell, a one-off batch job,
+or a meeting demo, skip it.
+
+00:05:40.850 --> 00:05:44.350
+The blocking call stalls the whole event
+loop, so the client is async end-to
+
+00:05:44.350 --> 00:05:48.750
+-end. Stack-to-retrize-multiply, and an
+in-memory limiter gives each worker its
+
+00:05:48.750 --> 00:05:50.730
+own limit, so quotas must be shared.
+
+00:05:51.590 --> 00:05:57.070
+Stale first-edition claims, such as hard-
+coded model names, gcr.io, or HTTP API
+
+00:05:57.070 --> 00:06:01.130
+gateway for streaming, are handled by
+reading tiers from configuration and
+
+00:06:01.130 --> 00:06:02.890
+labeling and dating every vendor fact.
+
+00:06:02.890 --> 00:06:08.370
+Fast API shipped 19 releases between 0.142
+
+00:06:08.370 --> 00:06:13.890
+.0 on 29 September and 0.151.0 on 20
+October
+
+00:06:13.890 --> 00:06:16.770
+2026 and 8 had breaking changes.
+
+00:06:17.450 --> 00:06:17.750
+Documented.
+
+00:06:18.470 --> 00:06:23.970
+PIPI listed 38 releases to 0.159.1 by 21
+October,
+
+00:06:24.710 --> 00:06:24.810
+measured,
+
+00:06:25.850 --> 00:06:27.770
+pin dependencies and rerun tests.
+
+00:06:28.670 --> 00:06:30.630
+Story figures are a teaching composite.
+
+00:06:31.390 --> 00:06:34.950
+Fake provider figures are real for the
+fake and say nothing about a vendor.
+
+00:06:35.690 --> 00:06:39.750
+Vendor facts are documented and dated, and
+several first edition claims are
+
+00:06:39.750 --> 00:06:39.970
+stale.
+
+00:06:40.950 --> 00:06:43.170
+Demand the same hygiene in your own design
+documents.
+
+00:06:44.450 --> 00:06:44.830
+Four questions.
+
+00:06:45.750 --> 00:06:47.490
+Can we reproduce our failure on purpose?
+
+00:06:48.270 --> 00:06:49.230
+Who owns each concern?
+
+00:06:50.110 --> 00:06:51.930
+Can a story become a number we can beat?
+
+00:06:52.610 --> 00:06:55.290
+And which vendor facts are stale and who
+rechecks them?
+
+00:06:55.290 --> 00:06:58.790
+If the team cannot answer, that absence is
+a finding.
+
+00:07:00.250 --> 00:07:03.390
+Picture the mnemonic, dull foxes sing odd
+songs.
+
+00:07:04.330 --> 00:07:08.250
+Dull is designed on Monday, where Maya
+reproduces the failure and counts it.
+
+00:07:09.050 --> 00:07:10.650
+Foxes is Foundations on Tuesday,
+
+00:07:11.450 --> 00:07:13.310
+Config, Client, State, Streaming.
+
+00:07:14.450 --> 00:07:15.650
+Sing is service on Wednesday,
+
+00:07:16.570 --> 00:07:18.690
+FastAPI, Tools, Quotas, Breaker.
+
+00:07:19.790 --> 00:07:21.390
+Odd is observed on Thursday,
+
+00:07:22.310 --> 00:07:23.570
+Logs, Flags, Tests. tests.
+
+00:07:24.310 --> 00:07:27.750
+Songs is SHIP on Friday, Cost, Gateway,
+Cloud.
+
+00:07:28.690 --> 00:07:33.270
+Imagine five foxes climbing a ladder, each
+singing an odd song, while a bear
+
+00:07:33.270 --> 00:07:34.730
+except burns at the bottom.
+
+00:07:35.470 --> 00:07:37.630
+Each wrong is built and tested before the
+next.
+
+00:07:38.390 --> 00:07:41.590
+The rule? Reproduce the failure first,
+then build the policy,
+
+00:07:42.370 --> 00:07:45.310
+because a product is a demo plus a failure
+policy.
+
+00:07:46.350 --> 00:07:48.650
+The jargon table is the production
+checklist.
+
+00:07:49.350 --> 00:07:51.670
+Every term names a failure mode or a
+control.
+
+00:07:51.670 --> 00:07:57.170
+control, a rate limit speed, a quota
+limits cumulative use, and a budget caps
+
+00:07:57.170 --> 00:07:59.670
+tokens per request, user, or day.
+
+00:08:00.470 --> 00:08:04.550
+They answer different questions, so we
+have limits, says nothing until you name
+
+00:08:04.550 --> 00:08:05.150
+which one.
+
+00:08:06.350 --> 00:08:08.590
+HTTP 429 is ambiguous,
+
+00:08:09.410 --> 00:08:14.010
+a rate limit where waiting helps, or an
+exhausted spend cap where it does not.
+
+00:08:15.210 --> 00:08:20.630
+Overload 503 or 529 on one vendor is the
+provider's capacity problem,
+
+00:08:21.090 --> 00:08:22.050
+not your rate limit.
+
+00:08:22.790 --> 00:08:26.350
+Wait a little, then shed load and do not
+blame the user.
+
+00:08:27.170 --> 00:08:30.110
+Retrying a spent budget is a bug that
+looks like diligence.
+
+00:08:31.190 --> 00:08:32.710
+Bound each call with a timeout,
+
+00:08:33.470 --> 00:08:34.110
+back off exponentially,
+
+00:08:34.910 --> 00:08:35.390
+add jitter,
+
+00:08:36.090 --> 00:08:39.030
+honor retry after, and put a circuit
+breaker behind it.
+
+00:08:39.030 --> 00:08:44.090
+A deadline bounds the whole operation,
+since per-call timeouts can add up to
+
+00:08:44.090 --> 00:08:45.310
+await nobody accepts.
+
+00:08:46.390 --> 00:08:51.710
+Avoid retry stacking by setting the SDK's
+max retry equal to zero, so the
+
+00:08:51.710 --> 00:08:53.190
+application owns the policy.
+
+00:08:54.250 --> 00:08:59.570
+A thundering herd of 1,400 clients
+retrying together recreates the overload,
+so
+
+00:08:59.570 --> 00:09:02.010
+jitter spreads them and a breaker stops
+them.
+
+00:09:02.630 --> 00:09:04.350
+Retry stacking multiplies attempts,
+
+00:09:05.190 --> 00:09:07.810
+proxy buffering or idle timeouts defeat
+streams.
+
+00:09:07.810 --> 00:09:07.990
+streams.
+
+00:09:08.730 --> 00:09:13.230
+A blocking call inside async-def stalls
+every request sharing the event loop.
+
+00:09:14.170 --> 00:09:19.090
+A closed taxonomy means every client
+failure is one of a known set of LLM error
+
+00:09:19.090 --> 00:09:23.890
+subclasses, such as rate-limited and
+provider timeout, each answering in
+
+00:09:23.890 --> 00:09:26.830
+advance whether it is retribal and what
+status to return.
+
+00:09:27.730 --> 00:09:32.470
+The circuit breaker has three states,
+closed, open, and half open, and stops
+
+00:09:32.470 --> 00:09:34.250
+you hammering a dependency that is down.
+
+00:09:34.250 --> 00:09:34.350
+Now,
+
+00:09:35.570 --> 00:09:38.430
+streaming improves time to first token,
+not total time.
+
+00:09:38.930 --> 00:09:42.870
+Keeping it working needs heartbeats
+shorter than the shortest idle timeout on
+
+00:09:42.870 --> 00:09:44.630
+the path, proxy buffering disabled,
+
+00:09:45.390 --> 00:09:48.950
+and back pressure so a slow client does
+not make the server buffer the whole
+
+00:09:48.950 --> 00:09:49.390
+reply.
+
+00:09:50.370 --> 00:09:55.730
+For a 40-token answer, first token arrives
+at 0.25 seconds streamed, versus 10
+
+00:09:55.730 --> 00:09:58.170
+seconds unstreamed. Total time identical.
+
+00:09:58.170 --> 00:10:03.830
+The ALB idle timeout defaults to 60
+seconds, so a 15-second heartbeat keeps a
+
+00:10:03.830 --> 00:10:04.850
+slow answer alive.
+
+00:10:05.650 --> 00:10:10.370
+Deploys cut longer streams, 30 seconds on
+Kubernetes, 10 seconds on Cloud Run.
+
+00:10:11.230 --> 00:10:14.290
+Liveness is only a pulse and touches
+nothing external.
+
+00:10:15.290 --> 00:10:19.050
+If it called the provider, an outage would
+make healthy instances look dead,
+
+00:10:19.530 --> 00:10:21.390
+and the platform would restart them in a
+loop.
+
+00:10:22.050 --> 00:10:26.770
+Readiness says the service can take
+traffic now, so it may check warm-up and
+
+00:10:26.770 --> 00:10:28.610
+dependencies, and Gates traffic.
+
+00:10:29.810 --> 00:10:32.530
+A token bucket is a jug, refilling at a
+steady rate.
+
+00:10:33.130 --> 00:10:37.810
+Each request takes a token, so a user can
+ask three quick questions, then slow
+
+00:10:37.810 --> 00:10:38.030
+down.
+
+00:10:38.810 --> 00:10:43.990
+A sliding window counts the last N
+seconds, ending now, avoiding the burst at
+a
+
+00:10:43.990 --> 00:10:44.890
+fixed windows edge.
+
+00:10:45.610 --> 00:10:47.230
+Choose by whether you tolerate bursts.
+
+00:10:48.290 --> 00:10:51.570
+Flags and gradual rollout with a kill
+switch limit blast radius.
+
+00:10:52.450 --> 00:10:55.470
+Degradation means a plain text answer when
+something fails.
+
+00:10:55.470 --> 00:10:55.610
+fails.
+
+00:10:56.370 --> 00:10:57.650
+Failover goes through a gateway.
+
+00:10:58.670 --> 00:11:01.210
+A human stays in the loop where being
+wrong is costly.
+
+00:11:02.170 --> 00:11:03.790
+Ask which exists before launch.
+
+00:11:04.830 --> 00:11:05.890
+The model never runs anything.
+
+00:11:06.610 --> 00:11:07.070
+It proposes.
+
+00:11:07.790 --> 00:11:10.670
+Your code validates and executes, and you
+send the result back.
+
+00:11:11.490 --> 00:11:16.010
+An item potency key is a client chosen
+token, so a repeated post does the work
+
+00:11:16.010 --> 00:11:16.290
+once.
+
+00:11:17.130 --> 00:11:22.490
+Measured on 21 October, 2026, anthropic
+2.1.0, and OpenAI 3
+
+00:11:22.490 --> 00:11:27.610
+.36.0 leave the item potency the header
+unset, so you cannot assume the SDK
+
+00:11:27.610 --> 00:11:28.350
+provides it.
+
+00:11:29.170 --> 00:11:35.110
+The version 1 load test gave 20 answers
+and 40 HTTP 500 from 60 handlers.
+
+00:11:35.870 --> 00:11:40.650
+Neither SDK sends an item potency key, and
+because OpenTelemetry's generative
+
+00:11:40.650 --> 00:11:45.550
+AI conventions are in development status,
+Gen AI field names may change.
+
+00:11:46.510 --> 00:11:50.370
+Data Facts Go Stale, so someone must own
+rechecking.
+
+00:11:51.010 --> 00:11:53.770
+Log a request ID plus the provider's own
+ID.
+
+00:11:54.490 --> 00:11:59.030
+Carry a trace ID, write structured JSON
+logs, redact what must not be stored.
+
+00:12:00.050 --> 00:12:03.830
+Use a fake provider or mock transport so
+tests need no key or network.
+
+00:12:04.750 --> 00:12:08.010
+A retry policy nobody can observe or test
+is a hope.
+
+00:12:08.970 --> 00:12:10.230
+Ask where controls live.
+
+00:12:11.150 --> 00:12:11.410
+Item potency,
+
+00:12:12.190 --> 00:12:12.790
+retry ownership,
+
+00:12:13.490 --> 00:12:16.090
+gateway quotas, and the liveness and
+readiness split.
+
+00:12:16.090 --> 00:12:19.530
+central or re-implemented differently by
+each team.
+
+00:12:20.410 --> 00:12:25.630
+And since vendor facts carry check dates
+of 20 and 21 October 2026, who
+
+00:12:25.630 --> 00:12:29.230
+rechecks them, an unowned dated fact is a
+future incident.
+
+00:12:30.370 --> 00:12:35.130
+The mnemonic is Tiny Bears Juggle Red Cans
+Dodging Flames.
+
+00:12:35.850 --> 00:12:37.110
+Tiny is timeout.
+
+00:12:37.850 --> 00:12:40.290
+Bears is back off. Juggle is jitter.
+
+00:12:41.070 --> 00:12:42.150
+Red is retry after.
+
+00:12:42.870 --> 00:12:45.500
+Cans is circuit breaker, dodging is
+degrade,
+
+00:12:46.240 --> 00:12:52.220
+flames is failover. Picture tiny bears
+juggling red cans on a stage, a
+
+00:12:52.220 --> 00:12:56.600
+breaker switch at the edge, a life buoy
+for degrade and failover, and a huge
+
+00:12:56.600 --> 00:13:00.740
+deadline clock hanging over the whole act
+because the deadline bounds the
+
+00:13:00.740 --> 00:13:01.460
+entire chain.
+
+00:13:02.180 --> 00:13:06.080
+The rule? Every retry is bounded by one
+deadline over the whole.
+
+00:13:06.840 --> 00:13:11.760
+Only that chain once with maxretrize
+equals zero on the SDK instead of stacking
+
+00:13:11.760 --> 00:13:11.960
+it.
+
+00:13:13.240 --> 00:13:17.460
+A demo is one user, one fast answer, and a
+provider that always has room.
+
+00:13:18.180 --> 00:13:23.860
+A product adds many users, provider
+limits, latency, a bill, and a user who
+
+00:13:23.860 --> 00:13:24.840
+needs a true message.
+
+00:13:25.820 --> 00:13:30.580
+The model is identical in both, so a first
+app fails in its surroundings, not
+
+00:13:30.580 --> 00:13:33.400
+in the model. model. The same model called
+drawn twice.
+
+00:13:34.060 --> 00:13:36.780
+Bear in the demo, wrapped in controls in
+the product.
+
+00:13:37.640 --> 00:13:40.300
+Each control exists because the demo hid
+something.
+
+00:13:51.090 --> 00:13:53.830
+A demo hides concurrency, a failure
+policy,
+
+00:13:54.590 --> 00:13:55.130
+perceived latency,
+
+00:13:55.890 --> 00:13:56.990
+cost, and visibility.
+
+00:13:58.190 --> 00:14:02.590
+The book's product table maps each to a
+later section from 8.6 to 8.18.
+
+00:14:03.210 --> 00:14:04.690
+So this is the chapters roadmap.
+
+00:14:05.470 --> 00:14:07.430
+In review, If you ask where each one is
+handled.
+
+00:14:08.410 --> 00:14:13.950
+It cannot tell a 429 from a bug, so every
+HTTPX 429 becomes
+
+00:14:13.950 --> 00:14:15.810
+HTTP exception 500.
+
+00:14:16.690 --> 00:14:19.130
+Retry after is dropped, and nothing is
+logged.
+
+00:14:19.990 --> 00:14:25.130
+A 500 means not worth waiting for, so
+callers retry harder, exactly the wrong
+
+00:14:25.130 --> 00:14:27.230
+response, and nobody can see why.
+
+00:14:28.250 --> 00:14:32.410
+The fake accepts 20 requests in a rolling
+minute and answers the rest with 429
+
+00:14:32.410 --> 00:14:33.750
+plus retry after. freezer.
+
+00:14:34.430 --> 00:14:38.650
+Freezing the virtual clock makes all 60
+land in the same second, so the test is
+
+00:14:38.650 --> 00:14:40.350
+deterministic and needs no network.
+
+00:14:41.390 --> 00:14:42.790
+The book's load test diagram.
+
+00:14:43.590 --> 00:14:48.150
+60 arrive, 20 are served, 40 become HTTP
+500.
+
+00:14:49.270 --> 00:14:52.230
+We draw it as a funnel with the 40
+failures branching off.
+
+00:15:02.670 --> 00:15:04.770
+60 handlers, 20 answers,
+
+00:15:05.470 --> 00:15:09.730
+40 HTTP 500, 66.7% failures.
+
+00:15:10.970 --> 00:15:16.330
+The Accept clause swallowed HTTP status
+error 429 40 times
+
+00:15:16.330 --> 00:15:19.510
+with retry after 60 on all 40.
+
+00:15:20.470 --> 00:15:25.290
+A failure you can count is fixable, one
+you have only heard about is an
+
+00:15:25.290 --> 00:15:25.550
+opinion.
+
+00:15:26.430 --> 00:15:32.070
+Passing the 429 and its retry after
+through changes nothing in the count, but
+
+00:15:32.070 --> 00:15:34.310
+the caller can now tell weight from
+broken.
+
+00:15:35.230 --> 00:15:39.790
+Keep only the provider call inside the try
+so unrelated bugs are not swallowed
+
+00:15:39.790 --> 00:15:43.670
+and return a stable error code with a log
+line and request ID.
+
+00:15:44.790 --> 00:15:46.650
+The decision path asks one question.
+
+00:15:47.390 --> 00:15:48.730
+Does waiting change the outcome?
+
+00:15:49.710 --> 00:15:52.590
+If yes, bounded jittered retry with a
+deadline.
+
+00:15:53.470 --> 00:15:54.990
+If no, refuse clearly.
+
+00:15:55.950 --> 00:15:57.650
+Both paths log with a request ID.
+
+00:16:08.390 --> 00:16:13.790
+Rate limits, overload, timeouts, and 5xx
+are transient, so retry within a
+
+00:16:13.790 --> 00:16:15.210
+bounded jitter deadline.
+
+00:16:15.970 --> 00:16:21.130
+Bad requests, auth failures, an exhausted
+spend cap, and an overlong context
+
+00:16:21.130 --> 00:16:23.330
+are permanent, so refuse clearly.
+
+00:16:24.090 --> 00:16:24.630
+Both are logged.
+
+00:16:25.570 --> 00:16:29.530
+Both SDKs retry by default, so what a
+first app lacks is the policy.
+
+00:16:30.290 --> 00:16:33.170
+Bounded total weight, per-class rules,
+breaker,
+
+00:16:34.010 --> 00:16:35.250
+honest status, and a logline.
+
+00:16:36.230 --> 00:16:37.830
+Streaming does not shorten the answer.
+
+00:16:40.790 --> 00:16:43.230
+10 first words makes the weight visible.
+
+00:16:44.150 --> 00:16:49.810
+The Anthropic SDK refuses max tokens above
+21,333 non-streaming.
+
+00:16:50.650 --> 00:16:56.550
+Simulating 2,000 calls a day at 1,500
+tokens, a 10-fold surge costs 10.0x
+
+00:16:56.550 --> 00:17:02.270
+uncapped but 2.0x with a cap at 2x, at the
+price of 16,000 refused calls.
+
+00:17:03.410 --> 00:17:04.450
+The price units are placeholder.
+
+00:17:05.290 --> 00:17:08.810
+A product owner must decide before the
+surge whether refusing is acceptable.
+
+00:17:09.570 --> 00:17:11.650
+Without a cap, you are surprised by the
+invoice.
+
+00:17:12.830 --> 00:17:15.530
+Each failure has a control to put in place
+before launch.
+
+00:17:16.110 --> 00:17:19.850
+Streaming needs a heartbeat and handling
+for errors arriving after the 200.
+
+00:17:20.670 --> 00:17:25.870
+Cost needs a per request token ceiling,
+user and tenant quotas, a daily budget,
+
+00:17:26.150 --> 00:17:29.850
+and a spend alarm because a successful
+pilot is often the first time anyone
+
+00:17:29.850 --> 00:17:30.730
+discusses cost.
+
+00:17:31.570 --> 00:17:35.730
+Build the load test when a prototype is
+about to get real users or others
+
+00:17:35.730 --> 00:17:38.110
+depend on it and skip it for a one-user
+script.
+
+00:17:38.890 --> 00:17:43.170
+A cap bounds the bill but refuses
+requests, and a product owner must decide
+
+00:17:43.170 --> 00:17:43.970
+that in advance.
+
+00:17:45.130 --> 00:17:46.310
+Three launch questions.
+
+00:17:47.070 --> 00:17:49.210
+What happens when the provider says slow
+down?
+
+00:17:49.870 --> 00:17:51.910
+What does the user see while the model
+thinks?
+
+00:17:52.630 --> 00:17:55.350
+And how do we cap costs if usage jumps
+overnight?
+
+00:17:56.210 --> 00:17:58.410
+A missing answer is itself an answer.
+
+00:17:59.170 --> 00:18:02.150
+Ask the three launch questions before
+reading any code.
+
+00:18:02.790 --> 00:18:07.930
+Then ask who owns the retry, and what
+status the user actually sees on a 429?
+
+00:18:07.930 --> 00:18:12.370
+29. Strong answers name an owner, a
+status, and a cap.
+
+00:18:12.990 --> 00:18:14.090
+Silence is a finding.
+
+00:18:15.490 --> 00:18:19.710
+The mnemonic is slow silent spend, the
+three launch questions.
+
+00:18:20.310 --> 00:18:24.090
+Slow, what happens when the provider says
+slow down, the 429?
+
+00:18:24.990 --> 00:18:28.750
+Silent? What does the user see while the
+model thinks, which is streaming?
+
+00:18:29.690 --> 00:18:32.610
+Spend? How do we cap cost if usage jumps
+overnight?
+
+00:18:33.570 --> 00:18:38.710
+Picture a traffic light stuck on red with
+a 429 sign, a silent blank screen and
+
+00:18:38.710 --> 00:18:43.330
+a locked piggy bank. Behind them a curtain
+hides five things a demo conceals,
+
+00:18:43.790 --> 00:18:45.570
+concurrency, failure policy,
+
+00:18:46.290 --> 00:18:48.310
+latency, cost and visibility.
+
+00:18:49.370 --> 00:18:54.410
+The rule? Ask slow, silent spend before
+shipping any demo and reproduce the
+
+00:18:54.410 --> 00:18:55.650
+failure before repairing it.
+
+00:18:56.730 --> 00:18:58.330
+Quick one from the start of the chapter.
+
+00:18:58.950 --> 00:19:02.590
+What's the difference between an error and
+a failure?
+
+00:19:02.590 --> 00:19:04.930
+and where does resilience fit in?
+
+00:19:12.420 --> 00:19:14.300
+An error is what happened to your call.
+
+00:19:14.940 --> 00:19:16.980
+A failure is what the user actually
+experienced.
+
+00:19:17.740 --> 00:19:19.560
+Resilience is the distance between the
+two.
+
+00:19:20.240 --> 00:19:23.120
+And a written failure policy is how you
+create that distance on purpose.
+
+00:19:24.420 --> 00:19:30.000
+A model call is slow, metered, non-
+deterministic, and fluent without being
+
+00:19:30.000 --> 00:19:31.220
+reliably correct.
+
+00:19:32.160 --> 00:19:34.300
+Wrong output looks exactly like right
+output.
+
+00:19:34.760 --> 00:19:38.080
+So no consequential action may rest on
+model text alone.
+
+00:19:38.080 --> 00:19:38.180
+loan.
+
+00:19:39.000 --> 00:19:40.340
+The model owns language.
+
+00:19:41.140 --> 00:19:43.360
+Python owns validation, permissions,
+
+00:19:44.180 --> 00:19:45.140
+budget, and persistence.
+
+00:19:46.260 --> 00:19:50.380
+Anything the model proposes passes code
+gates, and a human approves
+
+00:19:50.380 --> 00:19:51.460
+irreversible actions.
+
+00:19:52.620 --> 00:19:54.960
+A principal without a mechanism is a
+slogan.
+
+00:19:55.860 --> 00:19:59.480
+This diagram ties each principal to the
+mechanism that enforces it, and
+
+00:19:59.480 --> 00:20:00.920
+reviewers should ask to see both.
+
+00:20:11.650 --> 00:20:16.190
+Before any code, write a table with step,
+owner, reason, and gate.
+
+00:20:16.190 --> 00:20:19.230
+A row with an owner and no gate is a hope.
+
+00:20:20.030 --> 00:20:23.170
+Read the gate column first and treat an
+empty cell as a finding.
+
+00:20:24.290 --> 00:20:28.570
+Of seven rows, the model owns exactly one,
+the one cheapest to get wrong.
+
+00:20:29.290 --> 00:20:30.270
+Python owns three,
+
+00:20:31.010 --> 00:20:32.950
+two are shared, and a human owns one.
+
+00:20:33.890 --> 00:20:38.050
+If a reviewer sees the model owning four
+or five rows, they should ask why.
+
+00:20:38.950 --> 00:20:42.750
+Model output reaches the world by three
+rows, each with its own gate.
+
+00:20:42.750 --> 00:20:44.550
+8. Redraw it as three lanes.
+
+00:20:55.100 --> 00:20:57.480
+Text for a person needs only a length cap.
+
+00:20:58.200 --> 00:21:01.620
+A value code branches on needs a shape
+gate and then a business gate.
+
+00:21:02.440 --> 00:21:05.980
+An action needs a allow list, arguments,
+tenant and policy.
+
+00:21:07.100 --> 00:21:09.300
+The gate scales with what the output can
+cause.
+
+00:21:10.300 --> 00:21:15.300
+Refuseals and truncation arrive as HTTP
+200, so check the stop reason before
+
+00:21:15.300 --> 00:21:15.660
+parsing.
+
+00:21:16.460 --> 00:21:18.720
+Then, validate against a pedantic schema.
+
+00:21:19.480 --> 00:21:22.380
+Then apply the business rule that the
+ticket is in the caller's tenant.
+
+00:21:23.200 --> 00:21:24.920
+A failure retries once at most,
+
+00:21:25.660 --> 00:21:25.900
+then degrades.
+
+00:21:26.880 --> 00:21:29.580
+Allow list first, then code validated
+arguments,
+
+00:21:30.380 --> 00:21:31.880
+then the authenticated caller's
+entitlement,
+
+00:21:32.980 --> 00:21:33.780
+then tool policy.
+
+00:21:34.900 --> 00:21:38.820
+The authority is the caller's, never a
+service accounts plus the model's word,
+
+00:21:39.460 --> 00:21:42.540
+and tenant identity must not arrive as a
+model supplied argument.
+
+00:21:43.400 --> 00:21:45.600
+A denial must not reveal that the ticket
+exists.
+
+00:21:45.600 --> 00:21:51.000
+interests. Check input size, cap output
+tokens, and check the per user budget
+
+00:21:51.000 --> 00:21:55.660
+against worst case costs before the call,
+so a runaway paste or unbounded
+
+00:21:55.660 --> 00:21:58.040
+output is refused before any money is
+spent.
+
+00:21:58.940 --> 00:22:03.340
+The teaching constants make output 5x
+input, and the sum of two worst case
+
+00:22:03.340 --> 00:22:06.120
+charges is $4.0 placeholder arithmetic.
+
+00:22:07.180 --> 00:22:12.560
+Anthropic allows 20 strict tools per
+request, and 24 optional parameters total,
+
+00:22:13.120 --> 00:22:15.420
+documented 20 October, 2026.
+
+00:22:16.500 --> 00:22:20.420
+And 40 of 60 failures are cited from
+section 8.1.
+
+00:22:21.160 --> 00:22:22.900
+One request from validation,
+
+00:22:23.760 --> 00:22:24.100
+budget,
+
+00:22:24.840 --> 00:22:25.060
+call,
+
+00:22:26.080 --> 00:22:27.320
+gates to the human queue.
+
+00:22:28.280 --> 00:22:33.460
+Every gate failure becomes a planned
+degraded reply, with a retry once at most,
+
+00:22:34.040 --> 00:22:35.680
+never an exception shown to the user.
+
+00:22:46.300 --> 00:22:50.180
+Vendor schemas and strict tools tight in
+the shape of a proposal only.
+
+00:22:50.900 --> 00:22:55.060
+Enforce constraints that matter in your
+own schema, and check entitlements in
+
+00:22:55.060 --> 00:22:55.340
+code.
+
+00:22:56.460 --> 00:22:58.620
+Every gate costs code, latency,
+
+00:22:59.520 --> 00:23:01.440
+and for the human gate, a staffed queue.
+
+00:23:02.040 --> 00:23:05.560
+So automate reversible actions and queue
+irreversible ones.
+
+00:23:06.600 --> 00:23:09.340
+A weekend prototype touching no data needs
+no queue.
+
+00:23:10.120 --> 00:23:14.260
+Once it reads a ticket or acts for a real
+user, it needs the whole table.
+
+00:23:15.000 --> 00:23:17.820
+irreversible actions go to a queue with an
+owner,
+
+00:23:18.560 --> 00:23:20.980
+a service level target, and an approver
+record.
+
+00:23:21.960 --> 00:23:26.020
+Confirmation text comes from code after
+the action, never from the model.
+
+00:23:26.940 --> 00:23:29.120
+An approval nobody reads as a rubber
+stamp.
+
+00:23:30.160 --> 00:23:31.080
+A rate limit clears.
+
+00:23:31.900 --> 00:23:36.620
+An exhausted spend cap has no retry after
+header, so waiting does not help and
+
+00:23:36.620 --> 00:23:37.720
+the replies must differ.
+
+00:23:38.700 --> 00:23:40.600
+The other controls are checking stop
+reason,
+
+00:23:41.440 --> 00:23:45.560
+tenant checks in code and ceilings plus a
+worst-case budget check.
+
+00:23:46.580 --> 00:23:52.320
+These dates come from trade summaries
+checked 20 October, 2026, plus a CMS read
+
+00:23:52.320 --> 00:23:55.680
+on 21 October 2026 for the omnibus dates.
+
+00:23:56.500 --> 00:24:00.580
+And the primary URLEX text was not read,
+not legal advice.
+
+00:24:01.080 --> 00:24:02.700
+Treat them as a prompt to ask compliance.
+
+00:24:03.740 --> 00:24:07.880
+Ask to see the table in the first design
+review and read the gate column before
+
+00:24:07.880 --> 00:24:12.680
+the owner column. them. Treat an empty
+cell as a finding and ask who staffs the
+
+00:24:12.680 --> 00:24:14.860
+approval queue and who is accountable for
+it.
+
+00:24:16.120 --> 00:24:19.080
+The mnemonic is component fails costs
+humans.
+
+00:24:19.800 --> 00:24:20.320
+The four principles.
+
+00:24:21.340 --> 00:24:24.640
+LLM is component, plan for failure,
+control cost,
+
+00:24:25.420 --> 00:24:26.480
+keep a human in the loop.
+
+00:24:27.400 --> 00:24:31.500
+Picture a robot component in a bank vault
+stumbling with a tiny human holding
+
+00:24:31.500 --> 00:24:32.420
+an approval stamp.
+
+00:24:33.420 --> 00:24:34.860
+Two gay orders hang on the door.
+
+00:24:35.660 --> 00:24:38.000
+For tools, allow list, arguments,
+
+00:24:38.780 --> 00:24:39.800
+tenant, policy.
+
+00:24:40.700 --> 00:24:41.380
+For structured output,
+
+00:24:42.100 --> 00:24:44.380
+stop reason, shape, business rule.
+
+00:24:45.060 --> 00:24:50.460
+The rule, the model proposes, code gates,
+and humans approve what cannot be
+
+00:24:50.460 --> 00:24:50.680
+undone.
+
+00:24:51.780 --> 00:24:53.780
+Read the gate column first in any design
+review.
+
+00:24:54.780 --> 00:24:56.560
+Think back to the jargon table.
+
+00:24:57.160 --> 00:25:01.060
+A 429 shows up. Why can't you just say
+wait and retry?
+
+00:25:08.500 --> 00:25:10.600
+Because a 429 has two meanings.
+
+00:25:11.460 --> 00:25:12.640
+A rate limit clears if you wait.
+
+00:25:13.240 --> 00:25:15.620
+An exhausted spend cap never clears by
+waiting.
+
+00:25:16.520 --> 00:25:20.040
+Retrying a spent budget is a bug that
+looks like diligence so you must tell
+
+00:25:20.040 --> 00:25:20.400
+them apart.
+
+00:25:21.760 --> 00:25:23.740
+These four patterns are layers, not a
+menu.
+
+00:25:24.580 --> 00:25:27.600
+Each one includes the one below and adds
+parts, latency,
+
+00:25:28.340 --> 00:25:29.740
+cost, and failure points.
+
+00:25:30.580 --> 00:25:33.060
+So the order is also the order of
+operational cost.
+
+00:25:34.160 --> 00:25:36.920
+Request response is stateless and safe to
+retry.
+
+00:25:37.900 --> 00:25:42.560
+Conversational means the application owns
+history, so it owns the window, the
+
+00:25:42.560 --> 00:25:44.300
+store, and the bill for recending.
+
+00:25:45.060 --> 00:25:49.360
+Keep the store the full record separate
+from the window, what you pay for on
+
+00:25:49.360 --> 00:25:49.900
+this request.
+
+00:25:50.760 --> 00:25:53.660
+RAG adds an index and a retrieval quality
+risk.
+
+00:25:54.200 --> 00:25:57.660
+Tool use puts a loop in the request, so
+cap it from the first line.
+
+00:25:58.720 --> 00:26:03.000
+Chaining history at the provider does not
+cut billed tokens, it just moves the
+
+00:26:03.000 --> 00:26:05.520
+authoritative which is a data handling
+decision.
+
+00:26:06.660 --> 00:26:10.240
+Right needs as data so the choice can be
+argued in design review.
+
+00:26:11.180 --> 00:26:14.600
+And the Choose function returns the
+simplest sufficient pattern.
+
+00:26:15.100 --> 00:26:15.700
+Tools first,
+
+00:26:16.440 --> 00:26:16.700
+then documents,
+
+00:26:17.600 --> 00:26:17.900
+then memory,
+
+00:26:18.680 --> 00:26:18.980
+then nothing.
+
+00:26:19.720 --> 00:26:22.220
+Move up a wrong only unrecorded user
+behavior.
+
+00:26:23.740 --> 00:26:25.460
+This is pattern two in motion.
+
+00:26:26.320 --> 00:26:30.500
+The endpoint itself is stateless, so the
+application appends each turn to a
+
+00:26:30.500 --> 00:26:32.820
+history list and sends only the newest end
+messages.
+
+00:26:33.880 --> 00:26:38.440
+In the books worked example, the provider
+sees one, then three, then five, then
+
+00:26:38.440 --> 00:26:41.220
+six messages, while the store quietly
+keeps all ten.
+
+00:26:42.340 --> 00:26:44.660
+That separation is the architectural
+point.
+
+00:26:45.320 --> 00:26:46.280
+The store is your record.
+
+00:26:46.860 --> 00:26:47.960
+The window is your bill.
+
+00:26:49.020 --> 00:26:53.160
+Without the window, every turn resends
+everything, and cost grows with the
+
+00:26:53.160 --> 00:26:57.480
+square of the turns, which shows up as a
+quiet quadratic bill rather than an
+
+00:26:57.480 --> 00:26:57.760
+error. error.
+
+00:26:58.940 --> 00:27:03.760
+The fix is a message window now, a token
+window later, then summarizing or
+
+00:27:03.760 --> 00:27:05.320
+compacting which is chapter 7.
+
+00:27:06.400 --> 00:27:08.960
+The same slide shows the tool loop of
+pattern 4.
+
+00:27:09.780 --> 00:27:13.800
+The model requests a name tool, your code
+runs it, you append the tool result
+
+00:27:13.800 --> 00:27:17.500
+and call the model again until there is a
+final answer or the cap is hit.
+
+00:27:18.440 --> 00:27:20.340
+The model proposes, the gates decide.
+
+00:27:21.280 --> 00:27:22.040
+Here are the numbers.
+
+00:27:23.300 --> 00:27:26.300
+Resending history makes session cost grow
+with the square of the turns.
+
+00:27:26.980 --> 00:27:32.120
+Over 100 turns at 500 tokens per message,
+an unbounded history sends 2,525
+
+00:27:32.120 --> 00:27:38.100
+,000 input tokens, a window of 20 messages
+sends 905,000, a ratio
+
+00:27:38.100 --> 00:27:40.300
+of 0.358 of the unbounded total.
+
+00:27:41.200 --> 00:27:44.520
+The last request alone is 50,000 tokens
+against 10,000.
+
+00:27:44.920 --> 00:27:48.240
+These are teaching constants, so the ratio
+is what matters, not the price.
+
+00:27:48.760 --> 00:27:49.900
+It holds whatever a token costs.
+
+00:27:50.740 --> 00:27:52.820
+Tool use is a five times multiplier.
+
+00:27:53.820 --> 00:27:57.240
+A cap of four rounds means up to five
+model calls for one user request.
+
+00:27:58.220 --> 00:27:59.720
+The last stat is the quiet killer.
+
+00:28:00.440 --> 00:28:05.200
+20 requests at 50 milliseconds take one
+second when blocking, 0.05 when
+
+00:28:05.200 --> 00:28:05.340
+awaited,
+
+00:28:06.060 --> 00:28:07.260
+and nothing raises an error.
+
+00:28:07.940 --> 00:28:09.240
+Only a heartbeat test catches it.
+
+00:28:09.960 --> 00:28:11.500
+Four trade-offs worth being able to
+recite.
+
+00:28:12.580 --> 00:28:14.740
+First, request response versus
+conversational.
+
+00:28:15.420 --> 00:28:19.900
+Stateless scales sideways and is safe to
+retry, so it suits batch and one-shot
+
+00:28:19.900 --> 00:28:23.480
+work. You need conversational only once
+users ask follow-ups.
+
+00:28:24.220 --> 00:28:25.860
+Second, who holds history?
+
+00:28:26.700 --> 00:28:30.920
+App-held lets you trim, summarize, inspect
+and delete, and it survives a vendor
+
+00:28:30.920 --> 00:28:35.700
+change. Provider chaining saves re-sending
+texts, but all prior input tokens in
+
+00:28:35.700 --> 00:28:38.080
+the chain are still build, and the data
+sits at the provider.
+
+00:28:39.320 --> 00:28:40.680
+Third, how the server waits?
+
+00:28:41.220 --> 00:28:45.560
+Use an async client when one exists, a
+bounded worker thread for blocking only
+
+00:28:45.560 --> 00:28:49.280
+libraries, and plain blocking only for a
+one-user command line tool.
+
+00:28:50.300 --> 00:28:52.520
+4. Rag versus pasting pages.
+
+00:28:53.380 --> 00:28:57.320
+Rag adds an index, a freshness problem,
+and a retrieval quality problem.
+
+00:28:57.640 --> 00:29:00.980
+So for a handful of pages that fit in the
+prompt, it is simply not worth it.
+
+00:29:01.800 --> 00:29:04.120
+This diagram is the decision on how the
+server waits.
+
+00:29:04.700 --> 00:29:09.000
+If an async client exists, use it and
+await, because await hands to thread back
+
+00:29:09.000 --> 00:29:13.260
+to the event If the library only blocks,
+run it in a bounded worker thread,
+
+00:29:13.560 --> 00:29:14.560
+limited by the pool size.
+
+00:29:15.260 --> 00:29:18.640
+Plain blocking is acceptable only for a
+one user command line tool.
+
+00:29:19.220 --> 00:29:22.300
+Notice that the wrong branch is invisible
+in production until load arrives.
+
+00:29:33.120 --> 00:29:35.600
+This is the measurement behind the await
+or block decision.
+
+00:29:36.340 --> 00:29:41.040
+20 requests at 50 milliseconds of fake
+latency, with a heartbeat ticking every
+
+00:29:41.040 --> 00:29:41.640
+10 milliseconds.
+
+00:29:42.600 --> 00:29:47.380
+Blocking takes 1.00 seconds for the batch,
+and the heartbeat gap stretches to 1
+
+00:29:47.380 --> 00:29:51.760
+.00 seconds, meaning the whole server was
+frozen and health checks would stall.
+
+00:29:52.500 --> 00:29:58.060
+A weighted takes 0.05 seconds with a 0.01
+second heartbeat gap because a weight
+
+00:29:58.060 --> 00:29:59.760
+hands the thread back to the event loop.
+
+00:30:00.300 --> 00:30:05.900
+Threaded sits between 0.20 seconds with a
+0.01 second gap because the worker
+
+00:30:05.900 --> 00:30:07.560
+threads are limited by the pool size.
+
+00:30:08.540 --> 00:30:12.500
+The book labels this measured on its own
+machine with a fake sleep and timings
+
+00:30:12.500 --> 00:30:15.000
+vary by machine, so take the shape, not
+the digits.
+
+00:30:15.980 --> 00:30:20.020
+The architectural control is a heartbeat
+test in CI that fails if the loop
+
+00:30:20.020 --> 00:30:20.280
+stalls.
+
+00:30:21.180 --> 00:30:24.580
+Two documented facts that tempt teams into
+skipping the window.
+
+00:30:24.580 --> 00:30:29.720
+The Anthropic Models overview lists a 1
+million token context window and the
+
+00:30:29.720 --> 00:30:31.320
+HIKO 5.5 page agrees.
+
+00:30:32.100 --> 00:30:36.020
+That is capacity not a build diff count,
+so a bounded history is still the
+
+00:30:36.020 --> 00:30:36.320
+discipline.
+
+00:30:37.320 --> 00:30:42.120
+The second is OpenAI's Responses API
+Chaining through previous response ID.
+
+00:30:42.980 --> 00:30:46.620
+Response objects are saved for 30 days by
+default, though the store parameter
+
+00:30:46.620 --> 00:30:50.360
+can be set to false, and all prior input
+tokens in the chain are built.
+
+00:30:50.360 --> 00:30:54.340
+build. So, chaining moves the
+authoritative copy to the provider for 30
+days
+
+00:30:54.340 --> 00:30:55.480
+without cutting the bill.
+
+00:30:56.260 --> 00:30:59.960
+That is a data handling decision to be
+taken by the people who own privacy and
+
+00:30:59.960 --> 00:31:01.400
+retention, not a free optimization.
+
+00:31:02.640 --> 00:31:04.680
+Each rung adds a failure that is quiet.
+
+00:31:05.480 --> 00:31:09.920
+A block and call inside an async handler
+raises no error, the service slows for
+
+00:31:09.920 --> 00:31:11.460
+everyone and health checks stall.
+
+00:31:12.180 --> 00:31:16.200
+So, use the async client, or a bounded
+thread and add a heartbeat test.
+
+00:31:17.160 --> 00:31:19.920
+Unbounded history is a quadratic bill with
+with no alert.
+
+00:31:20.640 --> 00:31:24.400
+An uncapped agent loop or a tool that
+takes tenent or roll from the model's
+
+00:31:24.400 --> 00:31:25.860
+arguments is the dangerous one.
+
+00:31:26.300 --> 00:31:30.100
+Cap the loop, set a per request budget,
+require approvals for irreversible
+
+00:31:30.100 --> 00:31:34.780
+tools, and always take identity from the
+authenticated caller, never from the
+
+00:31:34.780 --> 00:31:34.960
+model.
+
+00:31:35.800 --> 00:31:36.500
+And with RAG,
+
+00:31:37.200 --> 00:31:40.260
+retrieval can return the wrong paragraph,
+and a fluent model will answer
+
+00:31:40.260 --> 00:31:44.640
+confidently from it. Treat retrieval
+quality as the main risk, and until an
+
+00:31:44.640 --> 00:31:47.100
+index The text exists, declined to cite
+policy text.
+
+00:31:48.360 --> 00:31:52.720
+Picture a poster, a person, a filing room,
+and a phone.
+
+00:31:53.360 --> 00:31:55.340
+Request response, conversational,
+
+00:31:56.160 --> 00:31:56.160
+rag,
+
+00:31:56.920 --> 00:31:57.300
+tool use.
+
+00:31:58.520 --> 00:32:02.460
+Each wrong adds cost and failure points,
+so each step up is earned by a
+
+00:32:02.460 --> 00:32:03.200
+recorded feature.
+
+00:32:04.100 --> 00:32:07.300
+The person keeps the store, but only the
+newest messages go in the window.
+
+00:32:07.980 --> 00:32:09.020
+The phone loop is capped.
+
+00:32:09.920 --> 00:32:10.160
+And remember,
+
+00:32:11.020 --> 00:32:11.020
+await,
+
+00:32:11.800 --> 00:32:12.020
+never block.
+
+00:32:12.860 --> 00:32:15.420
+We call Maya's first load test.
+
+00:32:16.300 --> 00:32:19.380
+What came out of version 1 under 60
+requests?
+
+00:32:20.300 --> 00:32:22.440
+And why does returning 500 make things
+worse?
+
+00:32:30.260 --> 00:32:35.520
+20 answers and 40 HTTP 500s, so 66.7%
+failures.
+
+00:32:36.560 --> 00:32:41.020
+A 500 says not worth waiting for, so
+colors retry harder, exactly wrong,
+
+00:32:41.740 --> 00:32:44.600
+and the bear accept dropped retry after
+and logged nothing.
+
+00:32:45.980 --> 00:32:49.880
+A directory structure is a promise about
+how change will happen, and a
+
+00:32:49.880 --> 00:32:52.000
+structure nobody checks is only a
+suggestion.
+
+00:32:52.820 --> 00:32:57.080
+So the book gives every concern a home,
+and writes down which homes may import
+
+00:32:57.080 --> 00:33:00.300
+which. Foundations import nothing from the
+source package.
+
+00:33:00.900 --> 00:33:02.240
+Building blocks import foundations.
+
+00:33:03.040 --> 00:33:04.340
+Composition imports both.
+
+00:33:05.180 --> 00:33:09.660
+Entry points, the API and the command line
+chat import any lower layer and
+
+00:33:09.660 --> 00:33:10.640
+nothing imports them. them.
+
+00:33:11.240 --> 00:33:15.640
+A module may import only from a strictly
+lower layer, so peers never import
+
+00:33:15.640 --> 00:33:18.120
+peers, and shared code moves one layer
+down.
+
+00:33:18.840 --> 00:33:19.800
+The enforcement is small.
+
+00:33:20.360 --> 00:33:24.300
+The AST module reads imports from source
+text without running it, and a layer
+
+00:33:24.300 --> 00:33:26.880
+table flags any import to the same layer
+or higher.
+
+00:33:27.860 --> 00:33:29.280
+Three tests judge any layout.
+
+00:33:29.920 --> 00:33:33.660
+Where does this go? What may it depend on,
+and how do I test it without the
+
+00:33:33.660 --> 00:33:37.900
+network? If any answer is Ask Maya, the
+layout is one person's memory.
+
+00:33:38.960 --> 00:33:40.300
+This diagram shows the payoff.
+
+00:33:41.120 --> 00:33:45.580
+The same change to handle retry after
+touches two files when layers exist and
+
+00:33:45.580 --> 00:33:49.520
+five files when they do not, because the
+logger and client import each other
+
+00:33:49.520 --> 00:33:51.220
+and tests need the whole lap.
+
+00:33:51.880 --> 00:33:56.240
+The failure is slow and social, which is
+why the rule lives in CI, not in a
+
+00:33:56.240 --> 00:33:56.360
+wiki.
+
+00:33:57.080 --> 00:34:01.120
+The book accepts that a failing check will
+sometimes block a harmless import
+
+00:34:01.120 --> 00:34:06.220
+and prefers that argument in one poll
+request to arguing the whole structure in
+
+00:34:06.220 --> 00:34:06.740
+month six,
+
+00:34:17.540 --> 00:34:20.980
+the PI project file is the single place
+for packaging and tools.
+
+00:34:21.800 --> 00:34:25.920
+The Python floor, dependency ranges, dev
+extras, and PI test settings.
+
+00:34:26.820 --> 00:34:30.280
+Three PI test lines. Python path, async
+I.O.
+
+00:34:30.360 --> 00:34:34.060
+mode set to auto, and test paths fix the
+commonest failure.
+
+00:34:34.760 --> 00:34:37.020
+PI test complaining there is no module
+named source,
+
+00:34:37.800 --> 00:34:40.560
+and they stop ACing tests running other
+than intended.
+
+00:34:41.760 --> 00:34:44.380
+Pin a minor version of fast moving
+libraries,
+
+00:34:45.140 --> 00:34:50.680
+fast API in this case, and use upper
+bounds of less than 3 or less than 4 on
+
+00:34:50.680 --> 00:34:50.980
+the others.
+
+00:34:52.100 --> 00:34:54.740
+Declare the Python floor, state the date
+it was checked,
+
+00:34:55.640 --> 00:34:58.960
+deploy on a supported interpreter, and run
+CI at both ends.
+
+00:35:00.240 --> 00:35:01.500
+Keep entry points thin.
+
+00:35:02.280 --> 00:35:06.420
+Run API.py sits outside the package, and
+nothing imports it.
+
+00:35:06.420 --> 00:35:11.160
+and tests never read the developer's own
+.n file and never need a network,
+
+00:35:11.680 --> 00:35:13.600
+which is the third layout test made
+concrete.
+
+00:35:14.680 --> 00:35:17.720
+These figures are why pinning is a
+decision, not a habit.
+
+00:35:18.520 --> 00:35:23.940
+FastAPI shipped 38 releases in 22 days, so
+the book pins one minor version,
+
+00:35:24.380 --> 00:35:30.260
+FastAPI 0.159 up to but excluding 0.160,
+and uses
+
+00:35:30.260 --> 00:35:31.760
+upper bounds on the other libraries.
+
+00:35:32.760 --> 00:35:38.740
+The Python floor is 3.10, but 3.10 reaches
+end of life on 1 October 2026, so
+
+00:35:38.740 --> 00:35:43.160
+deploy on 3.12 or newer, a judgment, and
+run CI at both ends.
+
+00:35:44.360 --> 00:35:47.200
+A comment saying, never commit .env is
+documentation.
+
+00:35:48.320 --> 00:35:52.420
+The ignore line is the control, and a CI
+check must test it as a whole line.
+
+00:35:53.180 --> 00:35:57.020
+If .env was ever committed, ignoring it
+later does not remove it from history,
+
+00:35:57.540 --> 00:35:58.300
+so rotate the key.
+
+00:35:59.280 --> 00:36:02.740
+The printed tree has 48 entries, and the
+layout check is about 50 lines.
+
+00:36:03.400 --> 00:36:05.100
+The floor is not folklore.
+
+00:36:06.260 --> 00:36:12.160
+As of 21 October, 2026, the latest
+releases are fast API 0.159.1,
+
+00:36:12.500 --> 00:36:18.500
+Pedantic 2.14.1, the Anthropic SDK 2.1.0,
+and the OpenAI
+
+00:36:18.500 --> 00:36:24.040
+SDK 3.36.0, and every one of them requires
+Python 3.10 or newer,
+
+00:36:24.600 --> 00:36:25.480
+read from the PyPy metadata.
+
+00:36:26.500 --> 00:36:29.000
+The installed environment matched,
+measured with PIP list.
+
+00:36:29.620 --> 00:36:33.740
+So the project The project declares
+require-python as 3.10 or higher.
+
+00:36:34.880 --> 00:36:37.160
+The life cycle picture per the Python
+developer guide.
+
+00:36:37.720 --> 00:36:40.320
+3.11 to 3.13 are security only.
+
+00:36:41.060 --> 00:36:46.100
+3.14 and 3.15 are bug fix, and 3.10
+reached end of life on 1 October
+
+00:36:46.100 --> 00:36:47.140
+2026.
+
+00:36:48.140 --> 00:36:49.800
+This is the architects check from the
+review.
+
+00:36:50.520 --> 00:36:52.960
+When was the floor last compared with the
+library's own metadata?
+
+00:36:53.880 --> 00:36:58.160
+A bear greater than or equal 3.10 with no
+date behind it means someone copied
+
+00:36:58.160 --> 00:37:03.820
+it. For judgment calls, a package
+literally named SRC matches the cohort
+
+00:37:03.820 --> 00:37:05.100
+template and the audited paths.
+
+00:37:05.880 --> 00:37:09.880
+A source layout with a named package such
+as source slash case handler stops
+
+00:37:09.880 --> 00:37:13.360
+tests passing by importing from the
+working directory and the book notes
+
+00:37:13.360 --> 00:37:15.300
+renaming later is a mechanical change.
+
+00:37:15.960 --> 00:37:19.820
+One repository for the command line tool
+and the API wins while they share
+
+00:37:19.820 --> 00:37:21.620
+config, client and conversation.
+
+00:37:22.340 --> 00:37:25.700
+Split when a different team deploys on a
+different cadence or when the client
+
+00:37:25.700 --> 00:37:29.880
+library is published. strict layering will
+sometimes block a harmless looking
+
+00:37:29.880 --> 00:37:34.280
+import, and the book still prefers arguing
+over one import in a pull request to
+
+00:37:34.280 --> 00:37:36.200
+arguing the whole structure in month six.
+
+00:37:37.240 --> 00:37:41.020
+And do not overbuild. Keep the layout
+light for a disposable three-file
+
+00:37:41.020 --> 00:37:45.600
+prototype and adopt it when a second
+person, a second interface, or a first
+
+00:37:45.600 --> 00:37:46.300
+deployment appears.
+
+00:37:47.420 --> 00:37:49.160
+Four failures, each with a control.
+
+00:37:49.160 --> 00:37:54.660
+A DOTI-NV that is documented is private
+but not get-ignored risks a committed
+
+00:37:54.660 --> 00:37:54.960
+key.
+
+00:37:55.700 --> 00:38:00.620
+The control is an exact whole-line check
+in CI plus a pre-commit hook, and if
+
+00:38:00.620 --> 00:38:04.780
+DOTI-NV was ever committed, rotate the
+key, because ignoring it later does not
+
+00:38:04.780 --> 00:38:05.540
+remove it from history.
+
+00:38:06.860 --> 00:38:11.180
+When retry code lands in the API handler
+and the logger and client import each
+
+00:38:11.180 --> 00:38:15.020
+other, one change touches five files and
+tests need the whole app.
+
+00:38:15.020 --> 00:38:17.560
+The control is a home per concern,
+
+00:38:18.300 --> 00:38:19.620
+the import direction rule in CI,
+
+00:38:20.340 --> 00:38:22.580
+and shared types move down into a
+foundation module.
+
+00:38:23.800 --> 00:38:28.300
+A PyTest failure with no module named
+source or an async test not run as
+
+00:38:28.300 --> 00:38:31.500
+intended is fixed by the three lines in
+PyProject.Tumble.
+
+00:38:32.660 --> 00:38:37.100
+And a new setting added to the code but
+not to .env.example is found at first
+
+00:38:37.100 --> 00:38:37.440
+deploy.
+
+00:38:38.220 --> 00:38:41.180
+Declare it in config.py and .env.example
+
+00:38:41.180 --> 00:38:46.880
+in the same The layout check also
+
+00:38:46.880 --> 00:38:50.800
+verifies a test module exists and that
+every source module parses.
+
+00:38:51.540 --> 00:38:54.840
+Picture a new file walking down four
+floors.
+
+00:38:55.460 --> 00:38:55.760
+Entry,
+
+00:38:56.500 --> 00:38:56.660
+composition,
+
+00:38:57.680 --> 00:38:58.700
+block, foundation.
+
+00:38:59.620 --> 00:39:04.320
+Asking which floor it lives on, and
+whether it reads an envvar that must be
+
+00:39:04.320 --> 00:39:08.080
+declared in config.py and .env.example.
+
+00:39:08.080 --> 00:39:11.480
+For example, at the door, a guard checks
+five badges.
+
+00:39:12.160 --> 00:39:13.340
+Floor, template,
+
+00:39:14.360 --> 00:39:15.160
+ignore, tests,
+
+00:39:15.940 --> 00:39:15.940
+parse.
+
+00:39:16.820 --> 00:39:18.440
+Imports only go downstairs.
+
+00:39:19.700 --> 00:39:23.400
+Back in the design section, the model
+proposes a tool call.
+
+00:39:24.120 --> 00:39:29.160
+What are the gate steps in order and what
+must never come from the model?
+
+00:39:36.780 --> 00:39:39.700
+Allow list, then arguments validated in
+code,
+
+00:39:40.500 --> 00:39:44.220
+then tenant entitlements of the
+authenticated caller, than tool policy.
+
+00:39:44.880 --> 00:39:49.000
+Tenant identity must never arrive as a
+model supply to argument, and a denial
+
+00:39:49.000 --> 00:39:50.460
+shouldn't reveal the ticket exists.
+
+00:39:52.000 --> 00:39:54.120
+One file reads every environment variable.
+
+00:39:54.720 --> 00:40:00.420
+Every other file receives a typed, frozen
+LLM config and never calls OS.getInv.
+
+00:40:00.860 --> 00:40:02.140
+And that is the success test.
+
+00:40:02.700 --> 00:40:03.820
+Grep finds it nowhere else.
+
+00:40:04.800 --> 00:40:08.940
+The fromenv method fails fast and fails
+completely, collecting every problem
+
+00:40:08.940 --> 00:40:12.580
+into one config error, They're naming
+secrets, but never quoting them.
+
+00:40:13.560 --> 00:40:17.980
+The API key lives in a secret wrapper,
+whose wrapper and stir print asterisks,
+
+00:40:18.520 --> 00:40:21.720
+so the only way out is reveal, which is
+gratable in review.
+
+00:40:22.660 --> 00:40:26.920
+Add a redaction filter, attached to the
+handler, not the logger, because a
+
+00:40:26.920 --> 00:40:29.780
+parent loggers filter does not apply to
+child logger records.
+
+00:40:31.080 --> 00:40:32.220
+Defaults are policy,
+
+00:40:32.940 --> 00:40:37.320
+a 30 second timeout with a ceiling of 120,
+and three attempts with a ceiling of
+
+00:40:37.320 --> 00:40:39.840
+5. The settings reject anything higher.
+
+00:40:40.840 --> 00:40:43.300
+Five places for a key, ranked worst to
+best.
+
+00:40:43.800 --> 00:40:45.800
+Source code is an immediate security fail.
+
+00:40:46.500 --> 00:40:48.280
+A .M file is for development only.
+
+00:40:49.240 --> 00:40:51.440
+A hand-pasted CI variable sits in the
+middle.
+
+00:40:52.160 --> 00:40:55.640
+A managed store injected as an environment
+variable is the usual production
+
+00:40:55.640 --> 00:40:56.080
+choice.
+
+00:40:56.920 --> 00:41:00.240
+A managed store read at runtime by a
+workload identity is strongest.
+
+00:41:01.380 --> 00:41:02.720
+The trade-off between the last two.
+
+00:41:03.220 --> 00:41:07.420
+Injection is simpler and enough for one
+instance tool, while a runtime read
+
+00:41:07.420 --> 00:41:11.400
+lets you rotate without a restart, at the
+cost of a network call, a dependency
+
+00:41:11.400 --> 00:41:13.260
+on store availability, and more code.
+
+00:41:14.380 --> 00:41:16.280
+The 12-factor litmus test still applies.
+
+00:41:16.940 --> 00:41:19.940
+Could the code base be open-sourced at any
+moment without exposing credentials?
+
+00:41:21.040 --> 00:41:24.080
+And Owasp calls environment variables
+weaker than a dedicated store.
+
+00:41:25.020 --> 00:41:29.900
+Two smaller trade-offs. For the config
+object itself, a standard library LLM
+
+00:41:29.900 --> 00:41:32.120
+config is about 100 lines with no
+dependency.
+
+00:41:32.820 --> 00:41:36.380
+Pidantic Settings brings two dependencies
+and a priority order to learn.
+
+00:41:37.120 --> 00:41:41.060
+Choose the standard library for a flat
+list of scalars and Pidantic Settings
+
+00:41:41.060 --> 00:41:44.040
+for nested groups or teams already heavy
+on Pidantic.
+
+00:41:44.660 --> 00:41:48.880
+The second is how fast a rotated secret
+reaches the running service, and it
+
+00:41:48.880 --> 00:41:49.540
+differs by platform.
+
+00:41:50.360 --> 00:41:55.220
+AWS and Cloud Run environment variables
+are read once at start, so rotation
+
+00:41:55.220 --> 00:41:56.340
+needs a new deployment.
+
+00:41:57.420 --> 00:42:00.400
+Azure Unversion References reread within
+30 minutes.
+
+00:42:00.400 --> 00:42:03.920
+a Cloud Run volume reads the latest
+version on access.
+
+00:42:04.820 --> 00:42:08.960
+If you do not know which of these your
+platform is, you do not know how long a
+
+00:42:08.960 --> 00:42:12.480
+revocation takes to bite, which is exactly
+the architect's question.
+
+00:42:13.400 --> 00:42:14.860
+This is the rotation sequence.
+
+00:42:15.640 --> 00:42:16.460
+Issue the new key,
+
+00:42:17.180 --> 00:42:17.980
+store the new version,
+
+00:42:18.760 --> 00:42:19.460
+roll the service,
+
+00:42:20.180 --> 00:42:21.080
+verify the fingerprint,
+
+00:42:21.840 --> 00:42:22.920
+then revoke the old key.
+
+00:42:23.780 --> 00:42:28.740
+The fingerprint is the first eight hex
+characters of a SHA-256 hash, so you can
+
+00:42:28.740 --> 00:42:31.920
+confirm which key a running service holds
+without ever printing it.
+
+00:42:32.740 --> 00:42:34.500
+The overlap is what avoids an outage.
+
+00:42:35.340 --> 00:42:36.740
+The backstop is the key holder.
+
+00:42:37.380 --> 00:42:38.720
+On a 401 or 403,
+
+00:42:39.540 --> 00:42:42.080
+it rereads the store once and retries
+once.
+
+00:42:42.820 --> 00:42:45.120
+It rebuilds the key only if the value
+changed.
+
+00:42:45.760 --> 00:42:49.800
+Otherwise, it raises auth failed, which
+the API maps to a safe 502.
+
+00:42:50.700 --> 00:42:53.780
+Never loop, or a revoked key becomes a
+retry storm.
+
+00:43:04.320 --> 00:43:06.060
+Why the defaults are what they are.
+
+00:43:06.660 --> 00:43:11.840
+The vendor SDKs default to a connect
+timeout of 5.0 seconds and a read timeout
+
+00:43:11.840 --> 00:43:14.220
+of 600, measure it in the installed
+versions,
+
+00:43:14.940 --> 00:43:18.480
+so a stalled call can hold a request for
+10 minutes unless you set your own.
+
+00:43:19.240 --> 00:43:23.480
+The book's request timeout defaults to 30
+seconds, with a ceiling of 120, a
+
+00:43:23.480 --> 00:43:27.960
+judgment, and attempts default to 3 with a
+ceiling of 5, counting only the
+
+00:43:27.960 --> 00:43:31.180
+application's own attempts, because SDK
+retries are switched off.
+
+00:43:31.180 --> 00:43:36.860
+The response cap defaults to 2048 tokens,
+about 1,500 words,
+
+00:43:37.380 --> 00:43:40.700
+since 2048 times 0.75 is 1536.
+
+00:43:41.520 --> 00:43:45.460
+Without it, a 50,000 token answer would be
+24.4 times larger.
+
+00:43:46.520 --> 00:43:48.120
+The last stat is the supply chain
+reminder.
+
+00:43:48.780 --> 00:43:53.620
+Malicious Lite LLM releases were live on
+PYPI for about 40 minutes on 24 March,
+
+00:43:53.760 --> 00:43:57.680
+2026, which is why keys belong in a
+managed store with fast rotation.
+
+00:43:57.680 --> 00:43:57.860
+rotation.
+
+00:43:58.700 --> 00:44:01.460
+Also, remember config fields are requests,
+not guarantees.
+
+00:44:02.360 --> 00:44:05.900
+Model names become tiers mapped through a
+deployment variable, and the adapter
+
+00:44:05.900 --> 00:44:06.640
+may drop temperature.
+
+00:44:07.640 --> 00:44:08.180
+For failures.
+
+00:44:08.900 --> 00:44:13.100
+Keys leak through a repper, an exception,
+a debug flag, and copy paste.
+
+00:44:13.620 --> 00:44:17.040
+So keep them outside the code and use the
+secret type, a redaction filter on
+
+00:44:17.040 --> 00:44:18.180
+the handler and fingerprints.
+
+00:44:19.260 --> 00:44:21.260
+A revoked key causes a retry storm.
+
+00:44:21.580 --> 00:44:25.600
+Unless the client does one reread per
+failure, one retry then raises auth
+
+00:44:25.600 --> 00:44:27.800
+failed, which the API maps to a say 502.
+
+00:44:28.980 --> 00:44:32.840
+A config object built at import time
+crashes every test unless a real key is
+
+00:44:32.840 --> 00:44:37.460
+set. So build it lazily, pass an
+environment dict, and leave low.m to the
+
+00:44:37.460 --> 00:44:38.360
+development entry point.
+
+00:44:39.240 --> 00:44:42.840
+And the SDK debug mode does not print the
+key, but it can print the request
+
+00:44:42.840 --> 00:44:44.480
+body. So user text leaks.
+
+00:44:45.220 --> 00:44:48.420
+Decide what to capture before enabling
+debug logging in production, which is
+
+00:44:48.420 --> 00:44:50.040
+section 8.13.13. 3.
+
+00:44:51.720 --> 00:44:56.220
+Picture a key being cut, filed in a vault,
+handed to a relay runner,
+
+00:44:56.980 --> 00:44:59.960
+stamped with its 8 character fingerprint
+and the old key...
+
+00:45:00.000 --> 00:45:00.940
+key snapped in half.
+
+00:45:01.780 --> 00:45:07.040
+If a door still rejects the key, the guard
+looks once, tries once, then stops.
+
+00:45:08.240 --> 00:45:13.080
+From the architecture patterns, what's the
+store versus the window in a
+
+00:45:13.080 --> 00:45:15.940
+conversational app? And what does the
+window buy you?
+
+00:45:23.520 --> 00:45:24.680
+The store is your full record.
+
+00:45:25.100 --> 00:45:26.800
+The window is what you send and pay for.
+
+00:45:27.380 --> 00:45:27.600
+Over
+
+00:45:27.600 --> 00:45:36.720
+100
+
+00:45:36.720 --> 00:45:36.740
+turns,
+
+00:45:38.440 --> 00:45:41.200
+The client must own retries exactly once.
+
+00:45:41.820 --> 00:45:45.420
+Each failure is first translated into a
+named error, and the translation walks
+
+00:45:45.420 --> 00:45:47.960
+the exception's class names, so it needs
+no vendor import.
+
+00:45:48.780 --> 00:45:50.860
+Retry only when waiting can change the
+outcome.
+
+00:45:51.600 --> 00:45:55.980
+Too fast 4.2.9s, overload, timeouts,
+connection errors, and 5.0.0.
+
+00:45:56.240 --> 00:45:58.920
+Never retry a spend cap 429,
+
+00:45:59.680 --> 00:46:01.100
+a 400 or a 422,
+
+00:46:01.880 --> 00:46:07.040
+or a 413. 13. Tell them apart by the error
+code in the body, not by message
+
+00:46:07.040 --> 00:46:07.280
+words.
+
+00:46:08.280 --> 00:46:12.920
+The weight is the larger of jittered back
+off and the providers retry after,
+
+00:46:13.340 --> 00:46:14.060
+which is a floor.
+
+00:46:15.240 --> 00:46:19.860
+Before each sleep, the loop checks the
+total deadline, default 60 seconds, a
+
+00:46:19.860 --> 00:46:20.040
+judgment.
+
+00:46:21.260 --> 00:46:23.820
+Streams are retried only before the first
+event.
+
+00:46:24.520 --> 00:46:28.900
+Later failures become an in-band error
+event with the safe code and the request
+
+00:46:28.900 --> 00:46:30.780
+ID, never the provider's text.
+
+00:46:31.840 --> 00:46:34.540
+This diagram is the classic retry stacking
+bug.
+
+00:46:35.240 --> 00:46:39.660
+The vendor SDK is already retry by
+default, so the earlier edition's
+
+00:46:39.660 --> 00:46:41.360
+handwritten loop sat on top of them.
+
+00:46:42.080 --> 00:46:47.680
+Three attempts, each with one try plus two
+SDK retries, means nine HTTP
+
+00:46:47.680 --> 00:46:49.580
+attempts for one logical call.
+
+00:46:50.540 --> 00:46:55.920
+The fix is to build the SDK clients with
+max retries set to zero and keep one
+
+00:46:55.920 --> 00:46:56.740
+application location loop.
+
+00:46:57.520 --> 00:47:02.020
+At a breaker and a gateway and the
+multiplication gets worse, which is why
+the
+
+00:47:02.020 --> 00:47:04.320
+owner must be written in the architecture
+notes.
+
+00:47:15.050 --> 00:47:16.850
+These numbers justify the bounds.
+
+00:47:17.630 --> 00:47:23.570
+Stacked retries give 9 HTTP attempts for
+one call, measured as 9 against 3
+
+00:47:23.570 --> 00:47:25.390
+once max retries is 0.
+
+00:47:26.330 --> 00:47:31.090
+Ayesha wanted nothing to ever fail, so she
+set 100 attempts and a 1 hour
+
+00:47:31.090 --> 00:47:31.470
+timeout.
+
+00:47:32.330 --> 00:47:37.690
+Unbounded, the worst case is 100 times
+3600 seconds, or 100 hours.
+
+00:47:38.490 --> 00:47:43.410
+On a fake clock, the 60-second deadline
+stops it after seven attempts and 51
+
+00:47:43.410 --> 00:47:49.150
+seconds of waiting, because the weights
+were 1, 2, 4, 8, 16, and
+
+00:47:49.150 --> 00:47:51.970
+20 seconds, and the next pause would end
+at 71.
+
+00:47:53.050 --> 00:47:57.350
+A 60-second deadline will sometimes fail a
+request one more retry would have
+
+00:47:57.350 --> 00:48:02.370
+saved, but a fast classified failure the
+caller can route beats a slow success
+
+00:48:02.370 --> 00:48:03.490
+nobody can plan around.
+
+00:48:04.410 --> 00:48:10.110
+The last stat, a blocking call in an async
+handler takes 1.0 second where a
+
+00:48:10.110 --> 00:48:14.430
+waiting takes 0.2 and the hard beat is
+starved for up to 1.0 second.
+
+00:48:15.270 --> 00:48:18.090
+Know what the SDKs do before you add
+anything.
+
+00:48:19.070 --> 00:48:24.030
+Their default request timeout is connect
+5.0 seconds and read, write and pull
+
+00:48:24.030 --> 00:48:26.790
+600, which is 10 minutes of potential
+hang.
+
+00:48:26.790 --> 00:48:32.670
+Their own retry constants are an initial
+delay of 0.5 seconds, doubling to an 8
+
+00:48:32.670 --> 00:48:38.330
+second cap with jitter between 0.75 and
+1.0, measured from the installed source
+
+00:48:38.330 --> 00:48:38.750
+of both.
+
+00:48:39.550 --> 00:48:43.590
+Because the SDK is already jitter, the
+application's contribution is policy,
+
+00:48:44.110 --> 00:48:48.590
+not randomness, which errors, how many
+attempts, the deadline, and respecting
+
+00:48:48.590 --> 00:48:49.870
+retry after as a floor.
+
+00:48:50.810 --> 00:48:56.070
+One more guard. The anthropic SDK refuses
+a non-streamed call before sending
+
+00:48:56.070 --> 00:49:01.710
+any request when max tokens is above
+21,333, from 600
+
+00:49:01.710 --> 00:49:05.470
+x 128,000 divided by 3600.
+
+00:49:05.990 --> 00:49:09.030
+That is how the library pushes you towards
+streaming for long outputs.
+
+00:49:10.170 --> 00:49:12.510
+The title promises usage so here's the
+rule.
+
+00:49:13.450 --> 00:49:15.490
+The two vendors report input tokens
+differently.
+
+00:49:15.490 --> 00:49:21.350
+And Thropic's input tokens excludes cached
+tokens, while OpenAI's appears to
+
+00:49:21.350 --> 00:49:21.870
+include them.
+
+00:49:22.570 --> 00:49:26.730
+If you add the raw fields across vendors,
+cached tokens are double-counted for
+
+00:49:26.730 --> 00:49:29.870
+one of them, and your cost dashboards
+quietly disagree with the invoice.
+
+00:49:30.870 --> 00:49:33.350
+So normalize at the adapter edge to three
+numbers.
+
+00:49:34.130 --> 00:49:36.110
+Uncached input, cache read,
+
+00:49:36.850 --> 00:49:40.210
+and output tokens, with the same meaning
+whichever provider answered.
+
+00:49:41.050 --> 00:49:42.790
+The second trap is streaming.
+
+00:49:42.790 --> 00:49:45.130
+streaming. Streamed output usage is
+cumulative,
+
+00:49:45.910 --> 00:49:51.070
+each event reporting the total so far, so
+keep the last value and never sum, or
+
+00:49:51.070 --> 00:49:53.290
+you inflate the output counts several
+times over.
+
+00:49:53.870 --> 00:49:59.050
+Do it once in the adapter, and every
+caller, budget, and metric downstream sees
+
+00:49:59.050 --> 00:50:00.230
+one consistent shape.
+
+00:50:01.250 --> 00:50:02.830
+Here's the boundary. Top first.
+
+00:50:03.870 --> 00:50:06.610
+Caller C only named errors and normalized
+usage.
+
+00:50:07.530 --> 00:50:12.310
+The retry owner, call with retry,
+classifies in one place, with clock,
+sleep,
+
+00:50:12.630 --> 00:50:15.810
+and random generator injectable, so tests
+run on a fake clock.
+
+00:50:16.690 --> 00:50:20.750
+Beneath it is a two-method provider
+protocol, complete and stream.
+
+00:50:21.450 --> 00:50:25.830
+Two adapters implemented, messages
+provider, and responses provider, and they
+
+00:50:25.830 --> 00:50:30.110
+normalize usage but deliberately do not
+classify errors because the retry owner
+
+00:50:30.110 --> 00:50:34.010
+does that in one place. Classifying in
+each adapter would give two policies
+
+00:50:34.010 --> 00:50:34.530
+that drift.
+
+00:50:35.270 --> 00:50:39.850
+At the bottom, the SDK clients are built
+with max retries 0 and are fully
+
+00:50:39.850 --> 00:50:43.870
+async, since the earlier edition called a
+blocking client from async handlers
+
+00:50:43.870 --> 00:50:46.030
+and froze the event loop for every user.
+
+00:50:46.990 --> 00:50:51.190
+The translation reads the status, retry
+after, and the provider's request ID.
+
+00:50:51.950 --> 00:50:53.690
+Maps to rate limited with a hard flag,
+
+00:50:54.470 --> 00:50:54.630
+overloaded,
+
+00:50:55.470 --> 00:51:01.110
+provider timeout, provider down, off
+failed, bad request, or context too long,
+
+00:51:01.610 --> 00:51:04.750
+and returns none for our own bugs, which
+are re-raised untouched.
+
+00:51:05.750 --> 00:51:10.670
+This is chat stream. It opens the stream
+and pulls the first event under the
+
+00:51:10.670 --> 00:51:14.630
+retry owner, because up to that point
+nothing has reached the user and a retry
+
+00:51:14.630 --> 00:51:14.990
+is invisible.
+
+00:51:16.210 --> 00:51:20.590
+After that, it forwards events, records
+usage once, and turns any later
+
+00:51:20.590 --> 00:51:22.710
+exception into an in-band error event.
+
+00:51:23.730 --> 00:51:25.730
+You cannot retry after text was sent.
+
+00:51:26.370 --> 00:51:29.790
+The user has already seen words and a
+retry would duplicate or contradict them.
+
+00:51:29.790 --> 00:51:33.890
+The error event carries a safe code and
+the request ID.
+
+00:51:34.450 --> 00:51:37.550
+Never the provider's text, since that
+could contain a key or message.
+
+00:51:38.870 --> 00:51:42.850
+A finally clause calls a close, so closing
+the generator stops reading when the
+
+00:51:42.850 --> 00:51:45.830
+browser tab closes, instead of paying for
+tokens nobody will see.
+
+00:51:47.030 --> 00:51:47.410
+Three trade-offs.
+
+00:51:48.370 --> 00:51:48.930
+Who owns retries?
+
+00:51:49.730 --> 00:51:54.130
+Letting the SDK own them, tuning max
+retries with no loop suits simple scripts
+
+00:51:54.130 --> 00:51:58.290
+with no user waiting. For user facing
+services, the application should own
+
+00:51:58.290 --> 00:52:02.370
+them, with max retry zero and one loop,
+because only the application knows the
+
+00:52:02.370 --> 00:52:02.850
+request deadline,
+
+00:52:03.570 --> 00:52:07.770
+the hard versus soft 429 distinction, the
+breaker state, and the metrics.
+
+00:52:08.310 --> 00:52:09.950
+Doing both is the invalid design.
+
+00:52:10.910 --> 00:52:15.750
+Second, a 60 second deadline will
+sometimes fail a request that one more
+retry
+
+00:52:15.750 --> 00:52:17.630
+would have saved, and the book accepts
+that.
+
+00:52:18.290 --> 00:52:23.350
+Third, fakes. A transport fake, HTTPX2
+mock transport
+
+00:52:23.350 --> 00:52:27.070
+exercises the real SDK header parsing and
+error classes.
+
+00:52:27.750 --> 00:52:31.910
+While an object fake, fake provider, tests
+everything above the adapter with no
+
+00:52:31.910 --> 00:52:32.290
+HTTP.
+
+00:52:33.210 --> 00:52:36.170
+Use the first for the adapter edge and the
+second for everything else.
+
+00:52:37.130 --> 00:52:37.790
+For failures.
+
+00:52:38.710 --> 00:52:43.290
+Retry stacking, SDK retries times the app
+loop times the breaker times the
+
+00:52:43.290 --> 00:52:46.950
+gateway, multiplies attempts and spends
+rate limit budget during the spike.
+
+00:52:46.950 --> 00:52:52.790
+The control is Max retry zero, a single
+owner, one total deadline, and the
+
+00:52:52.790 --> 00:52:54.230
+owner written in the architecture notes.
+
+00:52:55.310 --> 00:53:00.130
+A spent budget, a spend cap 429 that gets
+retried, burns attempts, and delays
+
+00:53:00.130 --> 00:53:04.450
+the human alert. Classified by error code,
+set the hard flag so it is not
+
+00:53:04.450 --> 00:53:06.050
+retryable and page a human.
+
+00:53:06.730 --> 00:53:11.250
+A provider's exception text can leak a key
+or message to the browser or into a
+
+00:53:11.250 --> 00:53:15.430
+midstream event, event, so the client
+emits only safe codes plus the request
+
+00:53:15.430 --> 00:53:18.370
+ID, never STR of the provider exception.
+
+00:53:19.610 --> 00:53:24.650
+And a blocking client or time.sleep inside
+an async handler freezes the event
+
+00:53:24.650 --> 00:53:30.170
+loop for all users. Keep the client fully
+async with run in thread pool only as
+
+00:53:30.170 --> 00:53:30.830
+an escape hatch.
+
+00:53:31.630 --> 00:53:35.810
+Log the provider's request ID on every
+call so support can find the last failed
+
+00:53:35.810 --> 00:53:36.910
+call in under a minute.
+
+00:53:37.690 --> 00:53:43.270
+Imagine a bouncer who sorts each failure,
+waits the longer of his own back off
+
+00:53:43.270 --> 00:53:48.030
+or the provider's note, holds a stopwatch,
+and finally hands over a labeled
+
+00:53:48.030 --> 00:53:49.690
+ticket with the request ID.
+
+00:53:50.770 --> 00:53:51.570
+Four owners stack,
+
+00:53:52.650 --> 00:53:52.650
+SDK,
+
+00:53:53.650 --> 00:53:53.650
+Loop,
+
+00:53:54.390 --> 00:53:54.410
+Breaker,
+
+00:53:55.350 --> 00:53:55.550
+Gateway. way.
+
+00:53:56.290 --> 00:53:58.610
+Retry streams only before the first event.
+
+00:53:59.330 --> 00:54:02.310
+Count usage as uncashed, cache read,
+
+00:54:03.150 --> 00:54:03.270
+output,
+
+00:54:04.130 --> 00:54:06.070
+and for streams, keep the last value.
+
+00:54:06.670 --> 00:54:07.270
+Never some.
+
+00:54:08.250 --> 00:54:11.650
+Remember the project structure rule that
+imports only point down?
+
+00:54:12.170 --> 00:54:15.550
+What is it by you using the retry after
+example?
+
+00:54:23.110 --> 00:54:25.190
+Import cycles are impossible by
+construction.
+
+00:54:25.890 --> 00:54:29.630
+The same retry after change touches two
+files with layers, but five without.
+
+00:54:30.290 --> 00:54:34.330
+And because the decay is slow and social,
+the rule has to be checked in CI, not
+
+00:54:34.330 --> 00:54:34.530
+a wiki.
+
+00:54:35.970 --> 00:54:37.850
+A chat API has no memory.
+
+00:54:38.530 --> 00:54:42.530
+The message's API is stateless, so the
+full history is recent on every call.
+
+00:54:43.530 --> 00:54:47.630
+OpenAI's previous response ID looks
+different, but earlier input is still
+
+00:54:47.630 --> 00:54:48.330
+billed each time.
+
+00:54:49.170 --> 00:54:53.390
+So, conversation length is a cost, and the
+design question is who holds the
+
+00:54:53.390 --> 00:54:55.890
+list. This chapter holds it in the
+application.
+
+00:54:57.190 --> 00:55:01.410
+History grows linearly, but the bill grows
+quadratically, because turn N
+
+00:55:01.410 --> 00:55:03.490
+resends the end turns before it.
+
+00:55:04.490 --> 00:55:10.470
+At 500 tokens a turn, 100 turns with no
+window cost 2,525,000 input
+
+00:55:10.470 --> 00:55:10.710
+tokens.
+
+00:55:11.550 --> 00:55:14.610
+A 10-turn window costs 477,500,
+
+00:55:15.390 --> 00:55:16.790
+which is 5.3 times less.
+
+00:55:17.770 --> 00:55:18.310
+Count what costs.
+
+00:55:19.110 --> 00:55:22.370
+A message cap lets one pasted policy sit
+in every request.
+
+00:55:22.370 --> 00:55:26.590
+So the conversation takes both limits and
+whichever bytes first wins.
+
+00:55:27.650 --> 00:55:30.710
+The system prompt is subtracted first
+because it is never trimmed.
+
+00:55:31.590 --> 00:55:33.490
+Each row is a quiet failure.
+
+00:55:34.410 --> 00:55:39.490
+In a chatbot turn, we add the user
+message, stream deltas, and store the
+joined
+
+00:55:39.490 --> 00:55:41.310
+answer only when the stream completes.
+
+00:55:42.050 --> 00:55:47.050
+On an error event or a raised LLM error,
+we call rollback of the last user
+
+00:55:47.050 --> 00:55:48.970
+message and show a safe error code.
+
+00:55:49.590 --> 00:55:51.270
+History stays strictly alternating.
+
+00:55:51.270 --> 00:55:53.670
+So a retry sends one user message.
+
+00:55:54.870 --> 00:55:58.010
+For the window, trim loops while either
+budget is exceeded.
+
+00:55:58.590 --> 00:56:01.970
+Never drops the newest message, then drops
+leading assistant messages.
+
+00:56:02.910 --> 00:56:06.550
+An oversized question gets an error from
+the provider, not a fluent wrong
+
+00:56:06.550 --> 00:56:12.470
+answer. Saving uses a temp file in the
+same folder, then OS.replace, so a
+
+00:56:12.470 --> 00:56:13.990
+crash leaves the old file untouched.
+
+00:56:15.030 --> 00:56:19.590
+The file is versioned, version 2, and
+unversioned files load as version 1.
+
+00:56:20.250 --> 00:56:25.350
+Finally, 1 AsyncIO.run per session, with
+the client created inside it.
+
+00:56:26.330 --> 00:56:29.250
+This diagram is the escalation ladder for
+growing history.
+
+00:56:30.270 --> 00:56:31.470
+Send everything while it fits.
+
+00:56:32.410 --> 00:56:34.510
+Clear stale tool output of the bulk as old
+results.
+
+00:56:35.470 --> 00:56:37.250
+Compact if old reasoning must survive.
+
+00:56:38.230 --> 00:56:41.590
+Otherwise, slide the window, which is
+cheapest, but forgets by age.
+
+00:56:42.530 --> 00:56:43.650
+Look at where the system prompt sits.
+
+00:56:55.050 --> 00:56:59.030
+Picture a chatbot with a tiny window,
+always opening on a question.
+
+00:56:59.030 --> 00:57:02.190
+down the history by tokens and messages.
+
+00:57:02.890 --> 00:57:08.550
+Never drop the newest, roll back a failed
+turn, save atomically, and run one
+
+00:57:08.550 --> 00:57:09.830
+event loop per session.
+
+00:57:10.830 --> 00:57:13.970
+Take me through safe key rotation from the
+config section.
+
+00:57:14.430 --> 00:57:16.510
+What are the steps and what's the
+fingerprint for?
+
+00:57:23.980 --> 00:57:27.420
+Issue the new key, store the new version,
+roll the service,
+
+00:57:28.140 --> 00:57:30.500
+verify the fingerprint, then revoke the
+old key.
+
+00:57:31.220 --> 00:57:34.980
+The fingerprint is the first eight hex
+characters of a SHA-256 hash, so you
+
+00:57:34.980 --> 00:57:37.040
+confirm which key is live without ever
+printing it.
+
+00:57:38.160 --> 00:57:42.360
+Streaming improves time to first token,
+not total answer time.
+
+00:57:43.160 --> 00:57:48.060
+The adapter maps anthropic, open AI
+responses, and chat completion streams
+into
+
+00:57:48.060 --> 00:57:48.840
+four named events,
+
+00:57:49.560 --> 00:57:49.660
+Delta,
+
+00:57:50.460 --> 00:57:56.180
+usage, done, and error. It ignores unknown
+types, merges partial usage, and
+
+00:57:56.180 --> 00:57:58.140
+maps vendor error labels to safe codes.
+
+00:57:58.880 --> 00:58:03.240
+We peek at the first provider event before
+answering, because a failure before
+
+00:58:03.240 --> 00:58:05.760
+the first byte can still get a real HTTP
+status.
+
+00:58:06.580 --> 00:58:10.980
+After that, it can only be an error event,
+carrying a safe code and request ID,
+
+00:58:11.460 --> 00:58:12.480
+never exception text.
+
+00:58:13.420 --> 00:58:18.360
+The body is text slash event dash stream,
+UTF-8 lines, and a blank line
+
+00:58:18.360 --> 00:58:19.340
+dispatches an event.
+
+00:58:20.060 --> 00:58:23.180
+Comment lines are ignored by clients, so
+they serve as heartbeats.
+
+00:58:23.880 --> 00:58:28.660
+The earlier raw data plus done sentinel
+lost new lines, and a model writing
+
+00:58:28.660 --> 00:58:29.940
+done ended the stream early.
+
+00:58:29.940 --> 00:58:30.100
+early.
+
+00:58:31.040 --> 00:58:34.800
+The fake provider has a 50 millisecond
+first token delay and 10 milliseconds
+
+00:58:34.800 --> 00:58:39.780
+between 40 tokens. First text arrives at
+about 0.06 seconds.
+
+00:58:40.440 --> 00:58:44.140
+The whole answer at about 0.46, roughly 8
+times sooner.
+
+00:58:45.060 --> 00:58:49.420
+That is a fake, so instrument time to
+first token in your own traffic, by
+
+00:58:49.420 --> 00:58:49.600
+route.
+
+00:58:50.420 --> 00:58:54.760
+The earlier edition's improvement claims,
+like 70%, were unverified and
+
+00:58:54.760 --> 00:58:55.100
+dropped. dropped.
+
+00:58:55.820 --> 00:58:56.500
+Now the timers.
+
+00:58:57.260 --> 00:59:02.440
+The ALB idles at 60 seconds and Nginx
+reads at 60 seconds, so Sennhard beats
+
+00:59:02.440 --> 00:59:03.340
+inside the smallest.
+
+00:59:04.160 --> 00:59:09.740
+Container apps allows 240 seconds, Cloud
+Run 300 by default up to 3600,
+
+00:59:10.380 --> 00:59:14.020
+and an HTTP API cuts at 30 seconds and
+cannot be increased.
+
+00:59:14.860 --> 00:59:19.740
+Shut down windows are 30 seconds on
+Kubernetes, ECS, and Container Apps, and
+10
+
+00:59:19.740 --> 00:59:22.700
+on Cloud Run, so longer streams are cut on
+every deploy.
+
+00:59:23.860 --> 00:59:26.980
+Retry works on a shown flag set on the
+first delta.
+
+00:59:27.820 --> 00:59:29.800
+A failure before it retries invisibly.
+
+00:59:30.220 --> 00:59:32.300
+After it, we emit error stream
+interrupted.
+
+00:59:33.500 --> 00:59:38.420
+The application's retry layer owns this
+with the SDK at max retry zero and the
+
+00:59:38.420 --> 00:59:40.860
+assistant message is stored only when done
+arrives.
+
+00:59:41.840 --> 00:59:46.720
+A close with neither done nor error means
+a proxy deploy or network cut it so
+
+00:59:46.720 --> 00:59:47.920
+the client treats it as interrupted.
+
+00:59:49.020 --> 00:59:53.380
+On browser disconnect, clean up in finally
+and choose on purpose cancel or
+
+00:59:53.380 --> 00:59:56.600
+detach into a bounded replay buffer for
+last event ID resume.
+
+00:59:57.780 --> 00:59:59.960
+Cancel long answers. For short ones...
+
+01:00:00.000 --> 01:00:00.940
+Letting them finish can help.
+
+01:00:01.580 --> 01:00:06.180
+Choose SSE for one-way push, WebSockets
+only when the client talks midstream.
+
+01:00:06.940 --> 01:00:11.480
+Tests measured, the provider stopped at
+three of 40 tokens on Disconnect and
+
+01:00:11.480 --> 01:00:13.460
+five heartbeats arrived before the first
+token.
+
+01:00:14.540 --> 01:00:17.240
+Imagine a picture frame holding every
+token.
+
+01:00:18.020 --> 01:00:19.620
+One finish ribbon at the end.
+
+01:00:20.500 --> 01:00:22.620
+A heartbeat drum inside the smallest
+tunnel.
+
+01:00:23.520 --> 01:00:24.340
+Frame is JSON,
+
+01:00:25.380 --> 01:00:27.680
+and with exactly one done or error,
+
+01:00:28.600 --> 01:00:30.100
+retry only before the first token,
+
+01:00:30.820 --> 01:00:32.000
+clean up and finally.
+
+01:00:33.120 --> 01:00:35.680
+We'll call the retry stacking bug in the
+client section.
+
+01:00:36.520 --> 01:00:39.880
+How do three attempts become nine and how
+do you fix it?
+
+01:00:47.340 --> 01:00:51.420
+Three application attempts, each one try
+plus two hidden SDK retries, makes
+
+01:00:51.420 --> 01:00:52.960
+nine HTTP attempts.
+
+01:00:53.700 --> 01:00:56.660
+Fix it by building the SDK client with max
+retries zero.
+
+01:00:57.100 --> 01:00:59.360
+So the application owns one loop and one
+total deadline.
+
+01:01:00.440 --> 01:01:02.940
+Build the first service for the failure
+path.
+
+01:01:02.940 --> 01:01:08.560
+The lifespan creates one async client, the
+store and the limiter hangs them on
+
+01:01:08.560 --> 01:01:10.660
+App State and sets ready true.
+
+01:01:11.580 --> 01:01:15.220
+On shutdown, readiness goes false first,
+then the pool closes.
+
+01:01:16.460 --> 01:01:21.740
+The request ID comes first from a pure
+ASGI middleware, and a caller's ID is
+
+01:01:21.740 --> 01:01:27.060
+accepted only if it is 8 to 64 safe
+characters, so a forged new line cannot
+
+01:01:27.060 --> 01:01:28.060
+fake a logline. line.
+
+01:01:29.100 --> 01:01:33.060
+The rate limit dependency resolves the
+tenant from the bearer key, or returns
+
+01:01:33.060 --> 01:01:37.780
+401, so a refused request costs no session
+lookup or model call.
+
+01:01:38.680 --> 01:01:43.220
+Sessions are keyed by tenant, and another
+tenant's session ID returns the same
+
+01:01:43.220 --> 01:01:45.040
+404 as one that never existed.
+
+01:01:46.140 --> 01:01:49.040
+Messages over 10,000 characters are
+refused at the edge.
+
+01:01:49.980 --> 01:01:54.440
+LLM error maps to six public statuses,
+with a stable code and generic message.
+
+01:01:55.560 --> 01:02:00.020
+A blocking call inside an async def route
+stalls every request, including the
+
+01:02:00.020 --> 01:02:05.560
+health check. Five chats of a fake 0.2
+second call took 1.01
+
+01:02:05.560 --> 01:02:11.340
+seconds blocking, 0.22 as plain def in the
+thread pool and 0.20 awaited.
+
+01:02:12.100 --> 01:02:17.420
+The health check, due 50 milliseconds in,
+came 958 milliseconds late behind the
+
+01:02:17.420 --> 01:02:20.920
+blocking route, against three and two
+milliseconds for the others.
+
+01:02:21.640 --> 01:02:25.280
+Coubert Nettie's probes time out at one
+second by default, so that is a
+
+01:02:25.280 --> 01:02:25.460
+restart.
+
+01:02:26.820 --> 01:02:30.260
+A plain def route works as a quick fix,
+but the thread pool is finite.
+
+01:02:31.140 --> 01:02:33.120
+The awaiting client spends nothing while
+it waits.
+
+01:02:34.200 --> 01:02:38.560
+The launcher's graceful shutdown of 25
+seconds sits inside the 30 second grace
+
+01:02:38.560 --> 01:02:38.960
+period.
+
+01:02:39.980 --> 01:02:45.060
+Lifespan arrived in fast API 0.93.0 on 7
+March
+
+01:02:45.060 --> 01:02:49.160
+2023, and the earlier addition wrongly
+said 0.115.
+
+01:02:49.160 --> 01:02:49.740
+session 1.5.
+
+01:02:50.480 --> 01:02:55.240
+Sessions sit behind a session store
+interface from day 1 with a TTL and a size
+
+01:02:55.240 --> 01:02:58.740
+cap, and the TTL is a retention decision
+someone must own.
+
+01:02:59.780 --> 01:03:02.000
+In memory is fine for one worker and a
+pilot.
+
+01:03:02.780 --> 01:03:08.480
+A shared store such as Redis with keys
+like Cess, Tenant, ID is required before
+
+01:03:08.480 --> 01:03:09.100
+a second replica.
+
+01:03:10.120 --> 01:03:13.960
+It adds a round trip, a bigger payload,
+and a new thing that can be down.
+
+01:03:14.440 --> 01:03:19.660
+If it is down, degrade to stateless for
+low-risk endpoints, or return Turn 503.
+
+01:03:20.380 --> 01:03:23.980
+Readiness, not liveness, answers whether
+an instance may take traffic.
+
+01:03:24.900 --> 01:03:28.180
+The strict version sometimes sends traffic
+to an instance with failing provider
+
+01:03:28.180 --> 01:03:32.200
+calls. The author accepts that because a
+person can act on a dashboard error
+
+01:03:32.200 --> 01:03:34.720
+rate and a restart loop cannot be acted
+on.
+
+01:03:35.480 --> 01:03:38.980
+The pilot's handler send one message at a
+time, so the lock case is not
+
+01:03:38.980 --> 01:03:39.260
+defended.
+
+01:03:40.520 --> 01:03:45.080
+Picture a waiter with one shared tray,
+never blocking the kitchen door, filing
+
+01:03:45.080 --> 01:03:49.720
+sessions and label drawers, handing out
+one polite error card, with two lights,
+
+01:03:50.260 --> 01:03:54.020
+liveness and readiness, and a name tag
+stamped on every request.
+
+01:03:55.260 --> 01:03:56.640
+Back to conversation state.
+
+01:03:57.000 --> 01:04:00.180
+History grows turn by turn, so why does
+the bill grow faster?
+
+01:04:00.760 --> 01:04:02.180
+And what do you do when a turn fails?
+
+01:04:09.970 --> 01:04:12.930
+The API is stateless, so every call
+resends the whole history.
+
+01:04:13.650 --> 01:04:15.930
+History grows linearly, but the bill grows
+quadratically.
+
+01:04:16.730 --> 01:04:19.430
+And a failed call is rolled back, so
+nothing from it stays in history.
+
+01:04:20.150 --> 01:04:24.790
+A model can only ask with a tool call or
+say with a final answer.
+
+01:04:25.490 --> 01:04:29.310
+Both are untrusted text, so both pass the
+same four-step gate in code.
+
+01:04:30.250 --> 01:04:34.370
+A strict provider schema removes malformed
+JSON, but the provider can promise a
+
+01:04:34.370 --> 01:04:38.430
+shape and cannot know your tenets, so
+validate every argument with pedantic
+
+01:04:38.430 --> 01:04:38.690
+anyway.
+
+01:04:39.690 --> 01:04:40.910
+One class gives two schemas.
+
+01:04:41.450 --> 01:04:44.750
+The full one validates on our side, and a
+copy with unsupported keyword
+
+01:04:44.750 --> 01:04:46.050
+stripped goes to the provider.
+
+01:04:46.050 --> 01:04:46.230
+wider.
+
+01:04:46.950 --> 01:04:50.890
+Access is decided in code from the color's
+context, built from the bearer key.
+
+01:04:51.530 --> 01:04:55.490
+So a ticket owned by another tenant gets
+the same not found as a missing one,
+
+01:04:55.790 --> 01:04:57.070
+and the tool cannot be used to probe.
+
+01:04:58.090 --> 01:05:02.370
+Run tool never raises. Failures come back
+as error results with safe messages.
+
+01:05:03.170 --> 01:05:05.290
+Right tools are never executed by the
+loop.
+
+01:05:05.890 --> 01:05:09.670
+Propose stores a pending action, and the
+model is told not to claim it is done.
+
+01:05:10.570 --> 01:05:15.050
+Bound every loop with a step limit, a
+deadline, and a repeated call guard.
+
+01:05:16.270 --> 01:05:20.770
+The runaway demo ended with step limit and
+exactly four model calls, so the
+
+01:05:20.770 --> 01:05:23.570
+worst case is four paid calls, not an
+overnight bill.
+
+01:05:24.810 --> 01:05:29.430
+Tool results are capped at 500 characters,
+and each call times out at 2.0
+
+01:05:29.430 --> 01:05:29.710
+seconds.
+
+01:05:30.510 --> 01:05:31.290
+Both are teaching constants.
+
+01:05:32.490 --> 01:05:37.630
+Tool failures return as error results with
+instructive, safe messages, not as
+
+01:05:37.630 --> 01:05:39.070
+exceptions or 500s.
+
+01:05:39.870 --> 01:05:41.350
+Right actions have a life.
+
+01:05:42.110 --> 01:05:45.510
+The model proposes a reviewer decides one
+route writes.
+
+01:05:46.710 --> 01:05:51.170
+That approval route needs a reviewer role,
+decides once, records the decision
+
+01:05:51.170 --> 01:05:53.170
+before writing and logs an audit line.
+
+01:05:54.190 --> 01:05:58.950
+The measured responses were 403 for a non-
+review, 404 for another tenant's
+
+01:05:58.950 --> 01:06:01.150
+lead, and 409 for a second decision.
+
+01:06:02.310 --> 01:06:03.690
+These ran offline on a fake model.
+
+01:06:04.750 --> 01:06:06.370
+Treat the final answer as a form.
+
+01:06:06.370 --> 01:06:10.270
+form, parse, validate, check facts against
+what the tools returned,
+
+01:06:11.010 --> 01:06:13.030
+retry once quoting the exact complaint,
+
+01:06:13.810 --> 01:06:16.850
+then degrade to a fixed card we wrote with
+needs human true.
+
+01:06:17.910 --> 01:06:21.810
+Count retries because a rising count
+signals that a prompt or model changed.
+
+01:06:22.990 --> 01:06:26.950
+Strict provider schema and pedantic are
+layers, not alternatives, since only
+
+01:06:26.950 --> 01:06:29.190
+your code covers lengths, facts, and
+permissions.
+
+01:06:30.330 --> 01:06:34.330
+A code-fenced answer can be treated as
+invalid, which exposes that the schema
+
+01:06:34.330 --> 01:06:38.370
+is not applied, or one fence can be
+stripped, which saves a retry.
+
+01:06:38.930 --> 01:06:40.510
+Decide, document, and count.
+
+01:06:41.550 --> 01:06:46.190
+Human approval adds latency, but a slow
+visible failure can be tuned, and a
+
+01:06:46.190 --> 01:06:47.290
+silent wrong right cannot.
+
+01:06:48.390 --> 01:06:51.130
+Use a tool loop only when the model must
+choose the lookup.
+
+01:06:51.890 --> 01:06:54.190
+Otherwise, do one fixed lookup before the
+call.
+
+01:06:55.450 --> 01:06:57.390
+Select response blocks by type, not
+position.
+
+01:06:58.530 --> 01:07:01.430
+Imagine a robot passing notes through a
+four-door gate.
+
+01:07:02.030 --> 01:07:02.250
+PARS,
+
+01:07:03.210 --> 01:07:04.590
+validate, check, decide.
+
+01:07:05.330 --> 01:07:09.210
+Its tools can only slide proposals into a
+tray and a human reviewer stamps
+
+01:07:09.210 --> 01:07:13.650
+them. Bound the loop, treat answers as
+forms, and keep access in code.
+
+01:07:14.890 --> 01:07:19.170
+In the streaming section, why do we peek
+at the first provider event before
+
+01:07:19.170 --> 01:07:19.570
+answering?
+
+01:07:27.100 --> 01:07:30.180
+Because a stream commits to its HTTP
+status with the first byte.
+
+01:07:30.700 --> 01:07:34.160
+If the failure comes before that, we can
+still return a real status and retry
+
+01:07:34.160 --> 01:07:38.240
+invisibly. After it, the failure can only
+travel as an in-stream error event.
+
+01:07:39.600 --> 01:07:40.680
+There are two limiter sets.
+
+01:07:41.660 --> 01:07:43.700
+The provider's own limit counts the whole
+organization,
+
+01:07:44.400 --> 01:07:46.260
+so it cannot protect one tenant from
+another.
+
+01:07:47.240 --> 01:07:49.420
+Our is counts user, tenant, and route.
+
+01:07:50.480 --> 01:07:52.600
+Our gate checks for allowances in order.
+
+01:07:53.220 --> 01:07:54.100
+User, tenant,
+
+01:07:54.900 --> 01:07:56.960
+a mirror of the provider ceiling across
+all tenants,
+
+01:07:57.760 --> 01:07:59.240
+and the tenant's daily token budget.
+
+01:07:59.860 --> 01:08:03.120
+If a later stage refuses, the earlier
+stages are refunded.
+
+01:08:03.640 --> 01:08:06.140
+Otherwise, a refused request still burns
+allowance.
+
+01:08:07.200 --> 01:08:12.360
+We count requests to protect the service
+and tokens to protect spend, so we
+
+01:08:12.360 --> 01:08:17.200
+reserve an upper estimate, input tokens
+plus the max token ceiling, then settle
+
+01:08:17.200 --> 01:08:19.260
+with real usage in a finally clause.
+
+01:08:20.080 --> 01:08:23.440
+Count against the authenticated bearer
+key, not an IP address.
+
+01:08:24.360 --> 01:08:27.540
+Use an address only for unauthenticated
+routes, such as login.
+
+01:08:28.720 --> 01:08:30.580
+The three algorithms differ in what they
+remember.
+
+01:08:31.400 --> 01:08:35.440
+Fixed window keeps one integer per key and
+is cheapest, but at a window
+
+01:08:35.440 --> 01:08:37.680
+boundary it can let through twice the
+limit.
+
+01:08:38.640 --> 01:08:40.180
+We measured this on a virtual clock.
+
+01:08:40.760 --> 01:08:45.780
+At 20 per minute, within 0.2 seconds, the
+fixed window admitted 40, while the
+
+01:08:45.780 --> 01:08:48.060
+sliding log and the token bucket admitted
+20.
+
+01:08:49.140 --> 01:08:53.500
+The log gives strict fairness at most five
+in any minute, but costs a timestamp
+
+01:08:53.500 --> 01:08:58.580
+per request. The bucket keeps two numbers
+and separates long run rate from
+
+01:08:58.580 --> 01:09:00.940
+burst, which is why it suits mirroring the
+provider.
+
+01:09:02.000 --> 01:09:07.280
+Slow API is quick for a simple per route
+key, but it is alpha per process and
+
+01:09:07.280 --> 01:09:08.220
+returns its own body.
+
+01:09:09.140 --> 01:09:13.000
+In the measurement, two limiter objects,
+which is two workers, admitted six
+
+01:09:13.000 --> 01:09:14.280
+against a limit of three.
+
+01:09:15.000 --> 01:09:17.500
+Write your own when you need combined
+allowances, refunds,
+
+01:09:18.280 --> 01:09:19.400
+or your own error envelope.
+
+01:09:20.080 --> 01:09:22.340
+This diagram is the classic failure.
+
+01:09:22.980 --> 01:09:26.800
+A per-process dictionary multiplies the
+limit by workers times replicas.
+
+01:09:27.500 --> 01:09:30.680
+So four workers admit all 30 requests
+against the limit of 10.
+
+01:09:31.440 --> 01:09:36.520
+Measured, 1, 2, and 4 workers admit 10,
+20, and 30, while a shared counter
+
+01:09:36.520 --> 01:09:37.620
+admits 10 each time.
+
+01:09:38.420 --> 01:09:43.300
+The fix is an atomic shared store, such as
+Redis-Ion-Ciar with Expire, or a
+
+01:09:43.300 --> 01:09:44.440
+Lewis script for richer algorithms.
+
+01:09:44.440 --> 01:09:44.640
+algorithms.
+
+01:09:45.620 --> 01:09:49.160
+The rule is that a check followed by a
+right is only safe if nothing can run
+
+01:09:49.160 --> 01:09:49.660
+between them.
+
+01:10:00.620 --> 01:10:02.060
+Picture a four-door turn style.
+
+01:10:02.660 --> 01:10:03.680
+User, tenant,
+
+01:10:04.580 --> 01:10:05.920
+provider mirror, token budget.
+
+01:10:06.600 --> 01:10:07.940
+A bouncer refuses early,
+
+01:10:08.680 --> 01:10:12.880
+hands-back stamps from earlier doors, and
+calls out 429 with an exact retry
+
+01:10:12.880 --> 01:10:15.980
+after and a stable code. Count in a shared
+store.
+
+01:10:16.540 --> 01:10:17.200
+Never per process.
+
+01:10:18.440 --> 01:10:20.560
+Remember the fast API timing test?
+
+01:10:21.020 --> 01:10:24.880
+What happens if you put a blocking call
+inside an async It
+
+01:10:31.850 --> 01:10:33.610
+stalls every request on the loop.
+
+01:10:33.890 --> 01:10:38.590
+Health check included. Five chats took
+1.01 seconds blocking against 0.20
+
+01:10:38.590 --> 01:10:42.850
+awaited. And the Health check came 958
+milliseconds late, enough to trip a one
+
+01:10:42.850 --> 01:10:43.750
+second Kubernetes probe.
+
+01:10:45.030 --> 01:10:47.350
+Tax Helper's diagnosis was five missing
+lines.
+
+01:10:48.110 --> 01:10:49.010
+The real gap was policy.
+
+01:10:49.830 --> 01:10:54.270
+No taxonomy, no time budget, no breaker,
+no status mapping, no visibility.
+
+01:10:55.530 --> 01:10:57.930
+A bear except flattened a rate limit into
+a 500.
+
+01:10:58.530 --> 01:11:02.710
+Here, a context guard first raises context
+too long rather than silently
+
+01:11:02.710 --> 01:11:04.070
+dropping the user's question.
+
+01:11:04.950 --> 01:11:08.510
+The breaker is consulted before every
+attempt, and every attempt is recorded.
+
+01:11:09.630 --> 01:11:13.030
+We classify the error and retry only when
+waiting can change the outcome.
+
+01:11:13.850 --> 01:11:14.710
+A rate limit recovers.
+
+01:11:15.430 --> 01:11:15.850
+A bad request,
+
+01:11:16.910 --> 01:11:18.410
+moderation block, or spend cap does not.
+
+01:11:19.250 --> 01:11:23.090
+Back off is exponential wajitter, retry
+after is a minimum, and the deadline
+
+01:11:23.090 --> 01:11:24.010
+includes the sleeping.
+
+01:11:24.790 --> 01:11:26.430
+Retry only before the first bite.
+
+01:11:26.430 --> 01:11:28.630
+After that, send a typed error event.
+
+01:11:29.230 --> 01:11:32.610
+Never show provider text and never nap a
+provider fault to 500.
+
+01:11:33.830 --> 01:11:37.130
+The breaker opens at five consecutive
+failures and then refuses in
+
+01:11:37.130 --> 01:11:41.910
+microseconds. After 30 seconds, it goes
+half open and admits exactly one probe.
+
+01:11:42.630 --> 01:11:46.090
+A good probe closes it, a failed probe
+reopens it for another full cooldown.
+
+01:11:46.870 --> 01:11:50.750
+Only timeouts, connection failures, 5xx
+and 529 count.
+
+01:11:50.750 --> 01:11:56.670
+The 429, 400, or 401, resets the streak,
+so one user's malformed request
+
+01:11:56.670 --> 01:11:57.950
+cannot take the service offline.
+
+01:11:58.950 --> 01:12:03.610
+The earlier edition admitted every cute
+caller as a probe, 5 of 5, flooding a
+
+01:12:03.610 --> 01:12:04.190
+recovering provider.
+
+01:12:14.920 --> 01:12:20.860
+A loop of 3, around an SDK that already
+retries twice, makes 9 requests, not 3.
+
+01:12:21.620 --> 01:12:23.660
+With max retries at 0, we get 3.
+
+01:12:23.660 --> 01:12:29.180
+3. In the outage test with 60 handlers,
+plain 3 attempts sent 180 provider
+
+01:12:29.180 --> 01:12:29.740
+requests,
+
+01:12:30.480 --> 01:12:36.220
+adding the breaker, cut that to 5, and the
+never fail setting sent 11,059 and
+
+01:12:36.220 --> 01:12:39.380
+told the last handler after 3,601 seconds,
+
+01:12:40.200 --> 01:12:42.620
+with the breaker the last handler new by 1
+second.
+
+01:12:43.780 --> 01:12:49.240
+Version 1 entered 20 and returned 40 HTTP
+500s, 66.7%.
+
+01:12:49.240 --> 01:12:55.060
+The starting defaults are 1.0 second base,
+doubling to a 20 second cap, jitter
+
+01:12:55.060 --> 01:12:58.480
+0.85 to 1.15, a 30 second chat deadline.
+
+01:12:59.200 --> 01:13:00.440
+Those are judgment, to be tuned.
+
+01:13:01.500 --> 01:13:03.280
+The trade off, this suits chat.
+
+01:13:03.800 --> 01:13:07.380
+Background jobs can use a patient policy
+of six attempts and 200 seconds.
+
+01:13:08.720 --> 01:13:13.280
+Picture a nurse who sorts patience, keeps
+a single doorbell, waits with jitter,
+
+01:13:13.700 --> 01:13:16.420
+watches a clock, and trips a fuse after
+five failures.
+
+01:13:17.060 --> 01:13:20.040
+After 30 seconds, the fuse lets exactly
+one probe through.
+
+01:13:20.620 --> 01:13:22.460
+Patients only ever hear a safe message.
+
+01:13:23.660 --> 01:13:25.820
+Think about the Agent Loop in tool
+calling.
+
+01:13:26.360 --> 01:13:28.780
+What bounds it and how bad did the Runaway
+demo get?
+
+01:13:36.270 --> 01:13:40.230
+Three bounds. A step limit, a deadline,
+and a repeated call guard.
+
+01:13:40.870 --> 01:13:43.850
+The Runaway demo stopped at the step limit
+after exactly four model calls.
+
+01:13:44.430 --> 01:13:46.830
+So the worst case is four-pape calls, not
+an overnight bill.
+
+01:13:48.190 --> 01:13:53.390
+Monday's version one returned 20 answers
+and 40 HTTP 500s out of 60, 60, and
+
+01:13:53.390 --> 01:13:56.710
+could not say error kind, retry weight,
+session, or cost.
+
+01:13:57.730 --> 01:14:00.770
+The fix is one structured JSON line per
+logical call.
+
+01:14:01.390 --> 01:14:05.210
+Retries counted in attempts, written in a
+finally block so failures are logged
+
+01:14:05.210 --> 01:14:06.350
+as faithfully as successes.
+
+01:14:07.570 --> 01:14:12.550
+Our pure ASGI middleware adopts a valid
+incoming trace parent, or mince a trace
+
+01:14:12.550 --> 01:14:17.050
+ID, sets a context var and returns a child
+trace parent plus the request ID.
+
+01:14:17.730 --> 01:14:21.590
+A context var is used because a module
+global leaks across concurrent requests
+
+01:14:21.590 --> 01:14:23.650
+and thread Red locals are unsafe for
+async.
+
+01:14:24.570 --> 01:14:27.770
+The parser returns none on a bad header,
+so it never becomes a 500.
+
+01:14:28.770 --> 01:14:32.570
+Log prompt chars and a hash, and store
+content only when capture is on,
+
+01:14:32.870 --> 01:14:33.490
+redacted first.
+
+01:14:34.510 --> 01:14:36.330
+Three IDs serve three audiences.
+
+01:14:37.290 --> 01:14:39.390
+The trace ID is for engineers and trace
+tools.
+
+01:14:40.270 --> 01:14:43.990
+The X request ID is for the user and
+support, echoed in the response.
+
+01:14:44.930 --> 01:14:47.950
+The provider request ID is what you quote
+to vendor support.
+
+01:14:48.850 --> 01:14:50.370
+Log all three on the same record.
+
+01:14:50.370 --> 01:14:52.670
+The trace parent is 55 characters.
+
+01:14:53.190 --> 01:14:57.410
+2 plus 1 plus 32 plus 1 plus 16 plus 1
+plus 2.
+
+01:15:07.860 --> 01:15:08.920
+Four silent failures.
+
+01:15:09.760 --> 01:15:15.660
+First, both vendor SDKs run on HTTPX2, so
+tools that patch HTTPX see
+
+01:15:15.660 --> 01:15:20.200
+nothing. Accounting Hook saw zero requests
+without the alias and one with it,
+
+01:15:20.480 --> 01:15:20.720
+measured.
+
+01:15:21.780 --> 01:15:26.260
+Second, in the open telemetry gen AI
+names, input tokens must include cache
+
+01:15:26.260 --> 01:15:28.780
+tokens while anthropics excludes them.
+
+01:15:29.360 --> 01:15:34.620
+So add 200 plus 1,000 to get 1,200 in one
+mapping function and reconcile cost
+
+01:15:34.620 --> 01:15:40.280
+against the bill. 3. Errors must never
+carry straw of exception, since messages
+
+01:15:40.280 --> 01:15:42.020
+can echo content or key fragments.
+
+01:15:42.920 --> 01:15:47.680
+3. Redaction runs emails first, then
+secret-looking keys, then cards only of
+
+01:15:47.680 --> 01:15:50.680
+lune valid, and it reduces risk without
+removing it.
+
+01:15:51.180 --> 01:15:55.560
+4. Run an executor loses the context,
+alert on no trace lines.
+
+01:15:56.500 --> 01:16:01.040
+At 180 million calls a month and 600 bytes
+each, expect about 108 gigabytes a
+
+01:16:01.040 --> 01:16:01.160
+month.
+
+01:16:02.100 --> 01:16:06.920
+Picture a courier stamping one receipt per
+parcel, even crashed ones with three
+
+01:16:06.920 --> 01:16:09.740
+luggage tags, trace, request, provider.
+
+01:16:10.540 --> 01:16:13.640
+The receipt lists facts and costs, never
+the letter inside.
+
+01:16:14.420 --> 01:16:15.620
+Redact before storing anything.
+
+01:16:17.000 --> 01:16:20.800
+From rate limiting, why does a per-process
+counter fail?
+
+01:16:21.500 --> 01:16:22.740
+And what did the measurement show?
+
+01:16:22.740 --> 01:16:22.940
+So
+
+01:16:29.720 --> 01:16:33.300
+each worker has a private counter, so the
+limit multiplies.
+
+01:16:33.740 --> 01:16:38.500
+With a limit of 10, 1, 2, and 4 workers
+admitted 10, 20, and 30.
+
+01:16:39.280 --> 01:16:44.220
+A shared atomic counter like Redis INCR
+with Expire admitted 10 every time.
+
+01:16:45.500 --> 01:16:48.860
+A flag is a setting outside the code that
+chooses the path per user.
+
+01:16:49.580 --> 01:16:53.280
+It replaces deploy to change with flip to
+change, ramp to trust.
+
+01:16:54.580 --> 01:16:55.800
+Evaluation is a priority ladder.
+
+01:16:55.800 --> 01:16:59.780
+missing, killed, denialist, allowist, then
+strategy.
+
+01:17:00.580 --> 01:17:03.160
+The first match wins, and an unknown
+strategy is off.
+
+01:17:03.780 --> 01:17:06.620
+The order is the design. A kill switch
+must beat everything.
+
+01:17:07.460 --> 01:17:10.600
+Every decision carries a reason string, so
+it can be debugged.
+
+01:17:11.140 --> 01:17:15.580
+The earlier editions denialist strategy
+had no branch for users not denied, so
+
+01:17:15.580 --> 01:17:16.740
+the flag was off for everyone.
+
+01:17:27.420 --> 01:17:32.980
+The bucket is the SHA-256 of flag name and
+user ID mod 10,000 divided by 100.
+
+01:17:33.740 --> 01:17:35.880
+The user is in if the bucket is below the
+percentage.
+
+01:17:36.640 --> 01:17:40.180
+Python's hash is randomized per process,
+so we would give different answers on
+
+01:17:40.180 --> 01:17:40.600
+every replica.
+
+01:17:41.420 --> 01:17:44.100
+Putting the flag name in the hash makes
+flags independent.
+
+01:17:45.120 --> 01:17:50.420
+A 25 and a 50% flag overlapped 12.3%
+against 12.5 predicted.
+
+01:17:51.380 --> 01:17:53.580
+The threshold makes ramps only add users.
+
+01:17:54.600 --> 01:17:59.760
+All 1,902 at 10% stayed in among 4,970 at
+25.
+
+01:18:00.760 --> 01:18:06.620
+Under percentage, 1,887 of 2,000 users
+changed answer within five asks,
+
+01:18:07.020 --> 01:18:08.120
+versus zero for the hash.
+
+01:18:09.660 --> 01:18:13.340
+Flags return a tier, so a model retirement
+is a config change.
+
+01:18:14.120 --> 01:18:16.100
+All of these are made up users from the
+block output.
+
+01:18:17.180 --> 01:18:18.340
+The ramp gate is a function.
+
+01:18:19.020 --> 01:18:20.520
+Decide of stage and records.
+
+01:18:21.380 --> 01:18:24.900
+It returns advance, hold, or rollback,
+using guardrails only.
+
+01:18:24.900 --> 01:18:26.820
+only. Errors, cost, and latency.
+
+01:18:27.900 --> 01:18:31.840
+It does not measure answer quality, which
+needs an evaluation set, as Chapter
+
+01:18:31.840 --> 01:18:34.960
+21 and the golden set in 8.15 explain.
+
+01:18:36.060 --> 01:18:41.720
+The starting thresholds, 400 calls per
+arm, 0.01 error gap, and 1.30
+
+01:18:41.720 --> 01:18:43.120
+cost ratio are judgment.
+
+01:18:43.860 --> 01:18:44.420
+Watch for traps.
+
+01:18:45.340 --> 01:18:47.260
+A 50% split has the cash hit rate.
+
+01:18:47.820 --> 01:18:51.020
+A shared breaker lets the strong long-
+tears failures open the circuit for
+
+01:18:51.020 --> 01:18:54.240
+control, and steps can hit provider 429
+limits.
+
+01:18:55.120 --> 01:18:58.740
+Never rename a flag mid-experiment,
+because that rebuckets everyone.
+
+01:18:59.760 --> 01:19:00.620
+Flags are debt.
+
+01:19:01.380 --> 01:19:05.000
+Give each release flag an owner and a
+removal date, and throw the kill switch
+
+01:19:05.000 --> 01:19:05.900
+in the real environment.
+
+01:19:07.240 --> 01:19:09.000
+Picture a ladder of five wrongs.
+
+01:19:09.420 --> 01:19:10.640
+Missing, killed,
+
+01:19:11.640 --> 01:19:13.500
+denialist, allow-list strategy.
+
+01:19:13.500 --> 01:19:13.740
+strategy.
+
+01:19:14.480 --> 01:19:20.000
+A ball rolls up a ramp of 5, 10, 25, 50,
+100, and a referee shouts advance,
+
+01:19:20.520 --> 01:19:24.660
+hold, or roll back. A red kill switch
+works even when the flag store is dark.
+
+01:19:25.920 --> 01:19:27.900
+Recall the breaker from failure handling.
+
+01:19:28.620 --> 01:19:30.800
+When does it open? How does it recover?
+
+01:19:31.340 --> 01:19:32.820
+And what failures does it ignore?
+
+01:19:40.540 --> 01:19:42.400
+It opens at five consecutive failures.
+
+01:19:42.760 --> 01:19:46.020
+Goes half open after 30 seconds and admits
+exactly exactly one probe.
+
+01:19:46.680 --> 01:19:50.560
+Only timeouts, connection failures, 5xx
+and 529 count.
+
+01:19:51.220 --> 01:19:56.440
+A 429, 400 or 401 resets the streak, so
+one bad request can't take the service
+
+01:19:56.440 --> 01:19:56.580
+offline.
+
+01:19:57.980 --> 01:19:59.640
+This is the map for the whole section.
+
+01:20:00.460 --> 01:20:04.520
+Every dependency that can misbehave gets a
+seam where you can swap in a stand
+
+01:20:04.520 --> 01:20:05.800
+-in that fails on command,
+
+01:20:06.520 --> 01:20:08.460
+which seam you cut at decides what you
+prove.
+
+01:20:09.400 --> 01:20:11.360
+The object seam proves your own policy.
+
+01:20:12.120 --> 01:20:15.700
+The transport seam proves what the it
+parses.
+
+01:20:16.360 --> 01:20:18.920
+The live scene proves the fakes still look
+like the vendor.
+
+01:20:19.720 --> 01:20:24.580
+Redraw it from memory. Three seams, three
+proofs, falling in cost from top to
+
+01:20:24.580 --> 01:20:24.820
+bottom.
+
+01:20:35.540 --> 01:20:36.720
+The core argument is blunt.
+
+01:20:37.300 --> 01:20:41.960
+Retry loops, breakers, stream error
+handling, and rate limits only execute
+when
+
+01:20:41.960 --> 01:20:45.560
+something goes wrong. And in a healthy
+staging environment, nothing goes wrong.
+
+01:20:46.260 --> 01:20:48.160
+So the code that protects you at 3 a.m.
+
+01:20:48.360 --> 01:20:49.840
+has never run before 3 a.m.
+
+01:20:50.440 --> 01:20:53.900
+The architect's answer is a stand-in for
+every dependency that can misbehave,
+
+01:20:54.320 --> 01:20:58.900
+provider, transport, clock, and
+randomness, which fails on command, so
+those
+
+01:20:58.900 --> 01:21:02.100
+branches execute on every commit rather
+than for the first time a production.
+
+01:21:03.060 --> 01:21:04.920
+Read the stack bottom up by cost.
+
+01:21:05.660 --> 01:21:09.100
+The fake object replaces the whole
+provider client, so it is free and
+instant,
+
+01:21:09.520 --> 01:21:14.020
+but it cannot see the request the SDK
+builds or how the SDK parses of reply.
+
+01:21:14.780 --> 01:21:18.840
+The fake transport keeps the real SDK code
+and replaces only the network, work,
+
+01:21:19.120 --> 01:21:23.080
+so a renamed field in a new SDK release
+shows up here and nowhere cheaper.
+
+01:21:23.980 --> 01:21:27.180
+The live contract test is the only thing
+that tells you the first two layers
+
+01:21:27.180 --> 01:21:30.980
+still describe reality. Remove any layer
+and a different kind of bug slips
+
+01:21:30.980 --> 01:21:31.340
+through.
+
+01:21:32.280 --> 01:21:34.040
+Proportions follow cost and flakiness.
+
+01:21:34.660 --> 01:21:38.240
+Hundreds of fake object tests take
+milliseconds, so they run on every commit.
+
+01:21:39.120 --> 01:21:41.000
+Dozens of fake transport tests do the
+same.
+
+01:21:42.060 --> 01:21:43.600
+Only a handful of live tests exist.
+
+01:21:44.080 --> 01:21:45.480
+They are opt in and run nightly.
+
+01:21:45.480 --> 01:21:48.880
+and the book's judgment is that they may
+fail without blocking and deploy
+
+01:21:48.880 --> 01:21:52.780
+because a vendor blip should wake someone
+to investigate, not for easy release.
+
+01:21:53.660 --> 01:21:56.680
+The live suite is a smoke alarm for
+drifted fakes, not a gate.
+
+01:21:57.760 --> 01:21:58.660
+The mechanism is simple.
+
+01:21:59.480 --> 01:22:01.120
+You hand fake provider a script.
+
+01:22:01.800 --> 01:22:04.980
+Say an answer, then a 4.29, then an
+overload.
+
+01:22:06.000 --> 01:22:09.780
+It plays those outcomes in order and
+records every call it receives.
+
+01:22:10.760 --> 01:22:14.400
+The test then asserts both what the user
+got and what the provider saw.
+
+01:22:14.400 --> 01:22:17.500
+law, for example, that the second attempt
+really happened.
+
+01:22:18.400 --> 01:22:22.740
+Because the script is deterministic, a
+retry policy stops being something you
+
+01:22:22.740 --> 01:22:25.080
+hope works and becomes something you can
+prove,
+
+01:22:25.800 --> 01:22:27.520
+one policy decision per test.
+
+01:22:28.420 --> 01:22:30.760
+Time is a dependency, so inject it.
+
+01:22:31.420 --> 01:22:35.400
+The service takes a now function and a
+sleep function, plus a random source.
+
+01:22:36.300 --> 01:22:40.800
+In tests, virtual clock jumps forward
+instead of sleeping and records each
+
+01:22:40.800 --> 01:22:43.800
+sleep, and fixed RNG pins the jitter.
+
+01:22:44.760 --> 01:22:48.840
+A retry sequence that would take about
+three seconds of wall time finishes in
+
+01:22:48.840 --> 01:22:52.620
+microseconds, and the delays become exact
+assertions instead of approximate
+
+01:22:52.620 --> 01:22:57.380
+timings. Without injection, you either
+wait in real time or assert nothing
+
+01:22:57.380 --> 01:22:58.200
+about back off.
+
+01:23:08.950 --> 01:23:09.810
+Look at the asserted list.
+
+01:23:10.650 --> 01:23:11.690
+Two seconds, then one.
+
+01:23:12.450 --> 01:23:15.110
+The first is the provider's retry after,
+honored exactly.
+
+01:23:16.150 --> 01:23:18.810
+The second is the application's own base
+delay, doubled.
+
+01:23:19.410 --> 01:23:22.390
+That is only assertable because the clock
+is injected.
+
+01:23:23.290 --> 01:23:26.150
+The second stat is why you must know who
+owns retries.
+
+01:23:27.030 --> 01:23:31.110
+The SDKs have their own back off, starting
+at half a second, doubling, capped
+
+01:23:31.110 --> 01:23:34.730
+at 8 seconds, with jitter between 75 and
+100%.
+
+01:23:35.370 --> 01:23:39.030
+If you do not control that, your delays
+are not the delays you think.
+
+01:23:39.790 --> 01:23:42.050
+This is a trap that costs real money.
+
+01:23:42.690 --> 01:23:45.630
+Both vendor SDKs run on HTTPX2,
+
+01:23:45.890 --> 01:23:51.850
+so the usual
+
+01:23:51.850 --> 01:23:54.070
+a real request and nothing tells you.
+
+01:23:54.950 --> 01:23:56.250
+The explicit approach is better.
+
+01:23:56.850 --> 01:24:02.810
+Wrap mock transport in an HTTPX2 Async
+client and hand it to the SDK as HTTP
+
+01:24:02.810 --> 01:24:06.670
+client. The real SDK path runs with no
+network and no key.
+
+01:24:07.330 --> 01:24:10.450
+The alias is global and implicit which is
+why it is the second choice.
+
+01:24:11.550 --> 01:24:15.810
+A breaker is a state machine over time
+which is exactly what an injected clock
+
+01:24:15.810 --> 01:24:16.630
+makes testable.
+
+01:24:17.780 --> 01:24:20.390
+The test sits one tick either side of each
+boundary.
+
+01:24:20.390 --> 01:24:23.570
+At 29.9 seconds, the breaker still
+refuses.
+
+01:24:24.170 --> 01:24:26.030
+At 30.0, it lets a probe through.
+
+01:24:26.630 --> 01:24:30.330
+One test per policy decision plus boundary
+values on both sides.
+
+01:24:31.130 --> 01:24:32.150
+This discipline paid off.
+
+01:24:32.670 --> 01:24:35.890
+It found a real bug in the earlier
+edition's breaker, covered on the next
+
+01:24:35.890 --> 01:24:36.130
+slide.
+
+01:24:46.860 --> 01:24:49.700
+The earlier edition's half-open state
+admitted every caller.
+
+01:24:50.340 --> 01:24:53.820
+Three of three got through, which on a
+recovering provider is a stampede.
+
+01:24:54.160 --> 01:24:56.740
+The fixed breaker admits exactly one
+probe.
+
+01:24:57.280 --> 01:25:02.140
+True, false, false. The fix is a probe in
+flight flag, driven by the injected
+
+01:25:02.140 --> 01:25:05.480
+clock, pinned by an exactly one probe
+regression test.
+
+01:25:06.060 --> 01:25:09.860
+No amount of happy path testing finds
+this, only scripted failures and clock
+
+01:25:09.860 --> 01:25:14.720
+control do. The transport fake can count
+requests, and that exposes retry
+
+01:25:14.720 --> 01:25:14.920
+stacking.
+
+01:25:15.720 --> 01:25:19.920
+The SDK retries twice by default beneath
+your own loop, so one failing call
+
+01:25:19.920 --> 01:25:24.140
+becomes three requests, and with four
+application attempts, that is 12, not
+
+01:25:24.140 --> 01:25:28.240
+four. Set max retries to zero and pin it
+with a counting test.
+
+01:25:29.880 --> 01:25:31.900
+The rate limit test shows the right
+failure shape.
+
+01:25:32.600 --> 01:25:35.540
+60 requests against 20 per minute gives 20
+answers.
+
+01:25:36.120 --> 01:25:38.600
+40 clean refusals and 0-500s.
+
+01:25:38.900 --> 01:25:41.480
+Refusal must be a designed response, not a
+crash.
+
+01:25:42.640 --> 01:25:46.640
+A stream commits to a 200 before the
+failure happens, so the error must travel
+
+01:25:46.640 --> 01:25:50.640
+inside the stream as a typed event
+carrying a safe code and request ID.
+
+01:25:51.260 --> 01:25:54.660
+The test must assert that raw provider
+text never never leaks.
+
+01:25:55.460 --> 01:25:57.320
+Heartbeat pings need their own test too.
+
+01:25:58.100 --> 01:26:01.680
+That is why with heartbeat takes its
+waiting function as a parameter.
+
+01:26:02.560 --> 01:26:04.580
+Production passes asyncio.weight.
+
+01:26:05.040 --> 01:26:08.920
+Tests can pass a controllable waiter and
+the failure mode on the next slide
+
+01:26:08.920 --> 01:26:10.000
+becomes testable.
+
+01:26:10.780 --> 01:26:13.520
+This is subtle and it is why the parameter
+exists.
+
+01:26:14.460 --> 01:26:18.660
+Weight 4, around the next chunk call,
+cancels the fetch when the heartbeat
+
+01:26:18.660 --> 01:26:24.260
+interval expires and canceling an async
+generator step silently ends it so
+
+01:26:24.260 --> 01:26:26.580
+though the user's answer just stops with
+no error.
+
+01:26:27.420 --> 01:26:31.320
+A syncio.wait on one persistent task does
+not cancel on timeout.
+
+01:26:32.020 --> 01:26:35.680
+It returns, you emit a ping, and you keep
+waiting on the same task.
+
+01:26:36.280 --> 01:26:39.460
+A test with a slow fake proves the stream
+survives a heartbeat.
+
+01:26:40.480 --> 01:26:43.540
+Fakes prove plumbing. They say nothing
+about whether answers are good.
+
+01:26:44.420 --> 01:26:48.420
+The Golden Gate is a small set of pairs,
+scored deterministically, with phrases
+
+01:26:48.420 --> 01:26:49.900
+that must and must not appear.
+
+01:26:49.900 --> 01:26:54.780
+a pass rate threshold, and a report that
+names the failing IDs so a human can
+
+01:26:54.780 --> 01:26:57.820
+look. It is a tripwire, not proof of
+quality.
+
+01:26:58.480 --> 01:27:02.680
+Run it on a schedule or before release
+against a real model, because per commit
+
+01:27:02.680 --> 01:27:05.740
+runs cost money and flake on a non-
+deterministic model.
+
+01:27:06.700 --> 01:27:09.600
+The demo seeds G08 as deliberately wrong.
+
+01:27:10.520 --> 01:27:15.420
+11 of 12 pass, 92 percent, which clears a
+90 percent gate, and the report names
+
+01:27:15.420 --> 01:27:18.480
+G08. Note the evidence label.
+
+01:27:19.280 --> 01:27:23.420
+The 50 pair size and the 90% threshold are
+the book's judgment, not
+
+01:27:23.420 --> 01:27:23.700
+measurements.
+
+01:27:24.460 --> 01:27:28.440
+The lesson for an architect is that the
+threshold is a policy choice you should
+
+01:27:28.440 --> 01:27:32.380
+write down and that a green gate never
+certifies quality on its own.
+
+01:27:33.340 --> 01:27:36.400
+Four failures, each with a control and a
+test that pins it.
+
+01:27:36.980 --> 01:27:40.040
+Silent mocks, the explicit HTTPX2
+transport.
+
+01:27:40.940 --> 01:27:41.740
+Stacked retries,
+
+01:27:42.640 --> 01:27:44.120
+zero SDK retries, and
+
+01:27:44.880 --> 01:27:50.040
+The stampeding breaker, a Prate flag and a
+regression test, Leaky or Dying
+
+01:27:50.040 --> 01:27:53.260
+Streams, a typed error event and a
+persistent waiter.
+
+01:27:54.140 --> 01:27:57.640
+The architect's habit is to ask for the
+test that fails when the control is
+
+01:27:57.640 --> 01:28:01.060
+removed, because a control without such a
+test will quietly rot.
+
+01:28:01.960 --> 01:28:02.560
+Four questions.
+
+01:28:03.640 --> 01:28:07.900
+First, show me the test that makes the
+provider return 429 and shows what the
+
+01:28:07.900 --> 01:28:08.440
+user receives.
+
+01:28:09.280 --> 01:28:12.140
+Second, who proves the fakes still match
+the vendor?
+
+01:28:12.140 --> 01:28:15.540
+A strong answer names the live contract
+test and its schedule.
+
+01:28:16.440 --> 01:28:18.660
+Third, what shows the answers are good?
+
+01:28:19.340 --> 01:28:22.260
+A strong answer names the golden set and
+admits it is a tripwire.
+
+01:28:22.880 --> 01:28:24.500
+Fourth, is time injected.
+
+01:28:25.500 --> 01:28:26.580
+The warning behind all of it?
+
+01:28:27.140 --> 01:28:30.000
+A green suite can certify a world that no
+longer exists.
+
+01:28:31.560 --> 01:28:32.900
+Picture three doors in a row.
+
+01:28:33.740 --> 01:28:38.360
+A toy provider you wind up, a transparent
+pipe the real SDK talks through, and
+
+01:28:38.360 --> 01:28:40.480
+a far off vendor tower you visit only at
+night.
+
+01:28:40.480 --> 01:28:42.280
+Those are the three seams.
+
+01:28:43.020 --> 01:28:44.200
+Fake object proves policy.
+
+01:28:44.820 --> 01:28:46.140
+Fake transport proves the wire.
+
+01:28:46.800 --> 01:28:48.580
+Live contract proves the fakes are honest.
+
+01:28:49.340 --> 01:28:53.120
+In the room stands a clock you can fast
+forward and a die that always lands the
+
+01:28:53.120 --> 01:28:55.380
+same. Injected time and randomness.
+
+01:28:55.920 --> 01:28:57.400
+On the wall hangs a golden trip wire.
+
+01:28:57.980 --> 01:29:01.540
+The golden set. Strong across the doorway
+but never mistaken for a guarantee.
+
+01:29:02.520 --> 01:29:02.760
+The rule.
+
+01:29:03.620 --> 01:29:04.800
+Rehearse every failure.
+
+01:29:05.560 --> 01:29:07.600
+Parameterized time. Test the fakes.
+
+01:29:09.100 --> 01:29:12.760
+From observability, there are three IDs on
+one record.
+
+01:29:13.280 --> 01:29:14.860
+Which are they and who is each for?
+
+01:29:22.380 --> 01:29:24.840
+The trace ID is for engineers and trace
+tools.
+
+01:29:25.520 --> 01:29:28.260
+The X request ID goes back to the user and
+support.
+
+01:29:28.940 --> 01:29:31.260
+The provider request ID is what you quote
+to the vendor.
+
+01:29:31.960 --> 01:29:34.200
+Log all three on the same line, written in
+finally.
+
+01:29:35.760 --> 01:29:38.940
+The chapter frames cost as a service level
+objective, like latency.
+
+01:29:39.680 --> 01:29:40.980
+It starts with a Friday question.
+
+01:29:40.980 --> 01:29:42.360
+question. How much will this cost?
+
+01:29:42.960 --> 01:29:43.920
+And answers it with a formula.
+
+01:29:44.640 --> 01:29:46.280
+Calls, times tokens, times rate.
+
+01:29:46.880 --> 01:29:50.720
+Then it names the levers, each of which
+moves one term, and ends with an
+
+01:29:50.720 --> 01:29:51.340
+enforced cap.
+
+01:29:52.100 --> 01:29:56.280
+The point is the order. Understand the
+bill, choose a lever deliberately, then
+
+01:29:56.280 --> 01:29:59.820
+enforce a limit in the service before the
+provider call, rather than disc-
+
+01:30:00.000 --> 01:30:01.220
+covering overspend afterwards.
+
+01:30:12.110 --> 01:30:14.110
+Every call resends the whole conversation,
+
+01:30:14.870 --> 01:30:20.510
+so the 100th call carries 50,050 input
+tokens, and the total over 100 calls is
+
+01:30:20.510 --> 01:30:21.310
+2.5 million.
+
+01:30:22.110 --> 01:30:28.030
+Doubling the conversation to 200 turns
+costs 3.98 times as much, not twice.
+
+01:30:28.950 --> 01:30:33.330
+The earlier edition's 50,000 figure is
+only the last call, not the bill.
+
+01:30:33.990 --> 01:30:38.590
+This is the single most underestimated
+cost mechanism, and it is why context
+
+01:30:38.590 --> 01:30:41.170
+management is a lever, not an
+optimization.
+
+01:30:42.370 --> 01:30:46.470
+The discipline is to ask of any proposed
+saving, which term does it move?
+
+01:30:47.490 --> 01:30:50.350
+Model tier, caching, and routing change
+the rate.
+
+01:30:51.090 --> 01:30:53.130
+Context management changes input tokens.
+
+01:30:53.890 --> 01:30:55.810
+Response length changes output tokens.
+
+01:30:56.650 --> 01:31:01.650
+Notice none of the five changes the number
+of calls, so if traffic grows, only
+
+01:31:01.650 --> 01:31:02.890
+the budget cap protects you.
+
+01:31:02.890 --> 01:31:07.030
+A proposal that cannot name its term is a
+hope, not a cost control.
+
+01:31:08.090 --> 01:31:10.190
+This is the diagram to redraw from memory.
+
+01:31:10.790 --> 01:31:13.450
+The bill has three terms and five arrows
+into them.
+
+01:31:13.970 --> 01:31:14.650
+Use it in reviews.
+
+01:31:15.510 --> 01:31:18.830
+When someone says, we will cash it, point
+at the right term and ask for the
+
+01:31:18.830 --> 01:31:22.950
+number. When someone says, we will shorten
+answers, point at the output term.
+
+01:31:23.610 --> 01:31:28.050
+It stops vague saving ideas from being
+treated as equivalent, and it shows what
+
+01:31:28.050 --> 01:31:29.750
+is not covered, the number of calls.
+
+01:31:40.130 --> 01:31:42.430
+against the unbounded quadratic bill.
+
+01:31:42.930 --> 01:31:45.510
+A sliding window of 20 messages pays 20%.
+
+01:31:46.130 --> 01:31:50.470
+A running summary plus the last six
+messages pays 10.7%.
+
+01:31:50.470 --> 01:31:52.330
+The trade-off is quality.
+
+01:31:53.090 --> 01:31:56.990
+A summary can lose detail, which is why
+the book wants an eval behind any such
+
+01:31:56.990 --> 01:31:57.310
+change.
+
+01:31:58.290 --> 01:32:02.670
+Note the label, measured on a fake
+workload, so treat these as shape, not a
+
+01:32:02.670 --> 01:32:03.790
+forecast for your traffic.
+
+01:32:04.650 --> 01:32:08.890
+Caching works because a stable prefix,
+your system prompt and tools, is
+
+01:32:08.890 --> 01:32:12.910
+processed once at a right premium and then
+reread at a tenth of the price.
+
+01:32:13.590 --> 01:32:17.450
+Batch halves the price for work that can
+wait up to 24 hours and the two stack.
+
+01:32:18.270 --> 01:32:22.150
+These are documented vendor multipliers
+with the checked date, so re-verify
+
+01:32:22.150 --> 01:32:23.610
+before you build a business case on them.
+
+01:32:24.250 --> 01:32:28.190
+Both only help if the prefix really is
+stable and the work really can wait.
+
+01:32:29.270 --> 01:32:32.290
+The measured figures are on placeholder
+units, so read them as shape.
+
+01:32:32.290 --> 01:32:37.730
+A cached prefix costs 31.7% of plain
+calls, batch 50%,
+
+01:32:37.730 --> 01:32:41.470
+batch plus cache, an upper bound of 15.9%.
+
+01:32:41.470 --> 01:32:43.410
+The caution is the last row.
+
+01:32:44.010 --> 01:32:47.150
+One write and no reads loses 25% on that
+prefix,
+
+01:32:47.850 --> 01:32:50.250
+so caching a prefix that is used once is a
+loss.
+
+01:32:50.990 --> 01:32:54.570
+And batch is wrong for the chat endpoint
+because users will not wait a day.
+
+01:32:55.450 --> 01:32:59.550
+Routing must read fields your service
+controls, such as endpoint kind or rule
+
+01:32:59.550 --> 01:33:01.210
+count, never the user's words.
+
+01:33:01.210 --> 01:33:05.770
+words. A model-based router can be argued
+with, adds a call, and fails when its
+
+01:33:05.770 --> 01:33:06.330
+model is down.
+
+01:33:07.190 --> 01:33:10.230
+The promotion gate compares tiers on each
+route's own eval set.
+
+01:33:10.910 --> 01:33:15.230
+On multi-rule, the fast tier passes 0.71
+against 0.88, so promote.
+
+01:33:15.990 --> 01:33:17.870
+On policy, the gap is 0.02,
+
+01:33:18.810 --> 01:33:20.010
+inside tolerance, so stay cheap.
+
+01:33:20.910 --> 01:33:26.750
+The routed plan costs 26.7% of the all-top
+plan, against 4.0% for all fast,
+
+01:33:27.410 --> 01:33:29.450
+on placeholder ratios and fake pass rates.
+
+01:33:30.590 --> 01:33:31.950
+This is the enforcement architecture.
+
+01:33:32.910 --> 01:33:35.710
+Layer 1 is per request policy, chiefly max
+tokens.
+
+01:33:36.550 --> 01:33:38.630
+Layer 2 is the per tenant reservation
+counter.
+
+01:33:39.010 --> 01:33:43.470
+Layer 3 is call time tagged events with an
+80% soft alert.
+
+01:33:44.310 --> 01:33:47.870
+Layer 4 is the provider's workspace cap,
+the emergency break.
+
+01:33:48.550 --> 01:33:49.450
+The ordering matters.
+
+01:33:50.170 --> 01:33:54.290
+Your own tenant cap should always fire
+first because the provider cap fails
+
+01:33:54.290 --> 01:33:55.490
+every tenant at once.
+
+01:34:06.260 --> 01:34:10.220
+Spend Guard reserves the worst case before
+the call, using a lock or atomic
+
+01:34:10.220 --> 01:34:10.520
+increment.
+
+01:34:11.380 --> 01:34:14.560
+If that pushes past the cap, it refuses
+without spending anything.
+
+01:34:15.460 --> 01:34:19.440
+Otherwise, the call proceeds and the guard
+settles to real usage or releases
+
+01:34:19.440 --> 01:34:20.600
+the reservation on failure.
+
+01:34:21.920 --> 01:34:25.380
+At 80%, it emits a soft limit event once
+per period.
+
+01:34:25.960 --> 01:34:28.500
+At 100, it refuses and emits hard limit.
+
+01:34:29.640 --> 01:34:30.980
+Max tokens matters twice.
+
+01:34:30.980 --> 01:34:34.500
+twice. It bounds the output bill and the
+worst case reservation.
+
+01:34:35.580 --> 01:34:40.640
+50 concurrent threads each reserving 30
+units, produced 33 successes and
+
+01:34:40.640 --> 01:34:43.840
+990 of a cap of 1000. Never over.
+
+01:34:44.580 --> 01:34:49.680
+Acme's 30 requests against a cap of 20
+gave 14 answers and 16 refusals.
+
+01:34:50.440 --> 01:34:53.460
+The last stat is the cost of a generous
+max tokens.
+
+01:34:54.300 --> 01:34:58.220
+5.08 reserved against 1.08 really spent.
+
+01:34:58.940 --> 01:35:01.720
+So the tenant was refused long before the
+money was gone.
+
+01:35:02.660 --> 01:35:03.560
+Four failure modes.
+
+01:35:04.480 --> 01:35:07.560
+Check then-add races let concurrent
+requests all pass.
+
+01:35:08.540 --> 01:35:14.060
+A generous max tokens of 4096 on a route
+whose answers run about 150 tokens
+
+01:35:14.060 --> 01:35:16.940
+reserves about 27 times the real output.
+
+01:35:18.020 --> 01:35:22.300
+A semantic cache keyed only on question
+text can serve one tenant another's
+
+01:35:22.300 --> 01:35:25.740
+answer, and its 20 to 40% saving claim is
+unverified.
+
+01:35:25.740 --> 01:35:31.560
+and a spend cap 429 needs a body saying
+budget exhausted with no
+
+01:35:31.560 --> 01:35:37.280
+retry after or clients retry blindly
+counters belong in a shared atomic store
+
+01:35:37.280 --> 01:35:42.920
+or the cap multiplies by replica count the
+decision is where enforcement lives
+
+01:35:42.920 --> 01:35:48.060
+the tenant cap inside your service gives a
+polite per tenant refusal and an
+
+01:35:48.060 --> 01:35:52.500
+event trail the providers workspace cap is
+blunt it stops every tenant
+
+01:35:52.500 --> 01:35:55.210
+simultaneously keep it as a stop.
+
+01:35:56.370 --> 01:36:00.470
+And be sure counters are shared and
+atomic, because per process counters
+behind
+
+01:36:00.470 --> 01:36:04.450
+a load balancer silently multiply the real
+cap by the number of replicas.
+
+01:36:05.370 --> 01:36:09.850
+For any change meant to lower the bill,
+ask which term it moves, what number
+
+01:36:09.850 --> 01:36:12.670
+proves it, and what eval would catch a
+quality drop.
+
+01:36:13.490 --> 01:36:17.330
+A strong answer names the lever from the
+five, a measurement on the team's own
+
+01:36:17.330 --> 01:36:18.510
+traffic, and the eval.
+
+01:36:19.350 --> 01:36:20.910
+Then ask where the cap is enforced.
+
+01:36:21.870 --> 01:36:25.770
+In the service before the provider call,
+in shared atomic store with tagged
+
+01:36:25.770 --> 01:36:29.910
+events from configuration and the
+authenticated key, never from caller text.
+
+01:36:30.730 --> 01:36:33.330
+If the answer is the invoice, the design
+is not finished.
+
+01:36:34.690 --> 01:36:36.290
+Picture a four-story toll booth.
+
+01:36:37.090 --> 01:36:41.030
+On the top floor, a clerk stamps every
+request with a max tokens limit.
+
+01:36:41.510 --> 01:36:42.010
+Request policy.
+
+01:36:43.090 --> 01:36:47.590
+Below, a vault clerk reserves the worst
+case in a shared safe, lets the call
+
+01:36:47.590 --> 01:36:49.350
+go, then settles or refunds.
+
+01:36:50.190 --> 01:36:50.590
+Tenant reservation.
+
+01:36:51.910 --> 01:36:56.150
+Next floor, or a tagging machine labels
+each call by tenant, route, and tier,
+
+01:36:56.490 --> 01:36:58.730
+and rings a soft bell at 80%.
+
+01:36:58.730 --> 01:36:59.350
+Events.
+
+01:37:00.150 --> 01:37:04.750
+At the bottom, a giant red emergency brake
+lever owned by the provider, the
+
+01:37:04.750 --> 01:37:05.390
+workspace cap.
+
+01:37:06.110 --> 01:37:11.510
+Under it all, the bill is calls times
+tokens times rate, and each lever moves
+
+01:37:11.510 --> 01:37:16.350
+one term. Rule, reserve the worst case
+before the call, worn at 80,
+
+01:37:17.090 --> 01:37:17.570
+refuse at 100.
+
+01:37:18.590 --> 01:37:23.530
+Remember feature flags. In what order does
+evaluation go and why is bucketing
+
+01:37:23.530 --> 01:37:24.250
+done with a hash?
+
+01:37:31.850 --> 01:37:35.370
+Missing, killed, denilist, allow list,
+then strategy.
+
+01:37:36.030 --> 01:37:38.170
+And the first match wins, so a kill switch
+beats everything.
+
+01:37:38.850 --> 01:37:42.390
+Bucketing hashes flag name plus user ID
+with SHA-256,
+
+01:37:43.110 --> 01:37:46.410
+which is stable on every replica, unlike
+Python's per-process hash.
+
+01:37:47.510 --> 01:37:51.430
+The pattern replaces per-service controls
+that drift apart with a single
+
+01:37:51.430 --> 01:37:55.330
+enforcement point. Every model call from
+every service goes through the
+
+01:37:55.330 --> 01:37:55.530
+gateway,
+
+01:37:56.310 --> 01:37:59.510
+and crucially, network policy blocks the
+direct path to providers.
+
+01:38:00.450 --> 01:38:04.310
+Without that block, the gateway is
+advisory, because any team can bypass it,
+
+01:38:04.550 --> 01:38:07.070
+and the control that can be walked around
+is a suggestion.
+
+01:38:08.450 --> 01:38:11.970
+The price is a new production service that
+concentrates secrets and failure
+
+01:38:11.970 --> 01:38:14.010
+modes, which is the theme of the whole
+section.
+
+01:38:15.170 --> 01:38:16.370
+This is the fixed pipeline.
+
+01:38:17.010 --> 01:38:19.270
+Five checks can refuse before routing.
+
+01:38:19.270 --> 01:38:21.270
+Voting. Authenticate. Plan.
+
+01:38:22.150 --> 01:38:22.190
+Rate.
+
+01:38:23.790 --> 01:38:28.170
+Only after those does the request reach
+route and failover and then settle and
+
+01:38:28.170 --> 01:38:29.050
+audit close it out.
+
+01:38:29.910 --> 01:38:31.690
+Early refusals have a second benefit.
+
+01:38:32.390 --> 01:38:36.050
+A flood of bad requests is stopped at the
+door and never turns into provider
+
+01:38:36.050 --> 01:38:41.410
+spend. Order is part of the design, so
+reviewing means checking the order, not
+
+01:38:41.410 --> 01:38:42.770
+just the presence of each control.
+
+01:38:53.600 --> 01:38:54.820
+Seven duties in order. order.
+
+01:38:55.460 --> 01:38:58.520
+Authenticate first, because every later
+decision needs a tenant.
+
+01:38:59.260 --> 01:39:01.980
+Plan check confirms the requested tier is
+on the plan.
+
+01:39:02.680 --> 01:39:06.600
+Rate limit and budget are the cheap
+refusals, and budget reserves a worst-case
+
+01:39:06.600 --> 01:39:07.580
+estimate before the call.
+
+01:39:08.540 --> 01:39:10.120
+Only then, route and failover.
+
+01:39:10.840 --> 01:39:15.220
+Afterwards, settle with real usage, and
+audit every request, including the
+
+01:39:15.220 --> 01:39:15.740
+refused ones.
+
+01:39:16.520 --> 01:39:20.560
+If you move budget after routing, a
+refused tenant has already cost you money.
+
+01:39:21.200 --> 01:39:24.360
+Identity comes only from a bearer key that
+maps to a tenant ID.
+
+01:39:25.140 --> 01:39:27.240
+A callerset tenant field is trusted by
+nobody.
+
+01:39:28.220 --> 01:39:30.160
+You store a SHA-256 digest only.
+
+01:39:30.880 --> 01:39:35.260
+Look up by exact match, show the raw key
+once, and let logs carry only a short
+
+01:39:35.260 --> 01:39:36.960
+key ID derived from the digest.
+
+01:39:38.180 --> 01:39:42.260
+Return the same 401 for every kind of bad
+key, so an attacker learns nothing.
+
+01:39:43.120 --> 01:39:44.660
+Rotate by overlap, so no outage.
+
+01:39:45.460 --> 01:39:48.840
+This is the most attacked code you own,
+which the incidents later in this
+
+01:39:48.840 --> 01:39:52.580
+section confirm. Farm. Provide limits are
+shared by the whole organization,
+
+01:39:53.580 --> 01:39:55.620
+so one noisy tenant can starve the rest.
+
+01:39:56.580 --> 01:39:58.340
+Gateway limits exist to be per tenant.
+
+01:39:59.280 --> 01:40:04.200
+But if each replica keeps its own token
+bucket, three replicas let 30 through a
+
+01:40:04.200 --> 01:40:04.760
+limit of 10.
+
+01:40:05.500 --> 01:40:07.260
+A shared counter lets exactly 10.
+
+01:40:08.360 --> 01:40:12.800
+The bucket uses an injected clock, so it
+is testable, and a refused caller gets
+
+01:40:12.800 --> 01:40:16.560
+a whole second retry after, so clients can
+back off sensibly.
+
+01:40:17.480 --> 01:40:20.960
+Failover depends on error class, not on a
+blanket retry.
+
+01:40:21.580 --> 01:40:23.700
+Overload and rate limit move to the next
+target.
+
+01:40:24.640 --> 01:40:28.700
+A spend cap also moves on, but it pages
+someone, because it means a budget is
+
+01:40:28.700 --> 01:40:28.900
+wrong.
+
+01:40:29.920 --> 01:40:34.020
+A bad request stops, since retrying a
+malformed request elsewhere only
+
+01:40:34.020 --> 01:40:35.080
+multiplies the failure.
+
+01:40:36.140 --> 01:40:40.440
+When every target is exhausted, the answer
+is 503 gateway unavailable, with
+
+01:40:40.440 --> 01:40:45.120
+retry after. after, never a 401 or a 500,
+so the caller can tell a gateway
+
+01:40:45.120 --> 01:40:46.480
+outage from a bad key.
+
+01:40:57.110 --> 01:40:58.950
+Retry ownership must be explicit.
+
+01:40:59.750 --> 01:41:01.990
+Set the SDK to max retries 0.
+
+01:41:02.610 --> 01:41:06.590
+Let the gateway own failover with one
+attempt per target and let the client
+
+01:41:06.590 --> 01:41:08.290
+retry against retry after.
+
+01:41:09.010 --> 01:41:09.810
+Otherwise, multiplication.
+
+01:41:10.650 --> 01:41:13.090
+Three attempts stacked on three give nine
+calls.
+
+01:41:13.890 --> 01:41:14.870
+Five on three give fifteen.
+
+01:41:20.390 --> 01:41:25.550
+The same extra calls on the fake, and on
+180 million monthly calls, that is up
+
+01:41:25.550 --> 01:41:27.370
+to 360 million extra.
+
+01:41:28.410 --> 01:41:31.370
+Jun Park's model call router is the anti-
+pattern in the chapter.
+
+01:41:32.190 --> 01:41:35.770
+It trusts user text, so a user can argue
+their way to a deer or deer.
+
+01:41:36.290 --> 01:41:37.810
+It can answer outside the schema.
+
+01:41:38.630 --> 01:41:41.950
+It adds a call to every request, and it
+needs its own failover.
+
+01:41:42.790 --> 01:41:46.390
+The deterministic router reads, fields
+your code controls, trolls, endpoint
+
+01:41:46.390 --> 01:41:48.870
+kind or plan, and is testable.
+
+01:41:49.590 --> 01:41:52.810
+The cost is that someone writes the rules
+and keeps an evaluation set.
+
+01:41:53.730 --> 01:41:58.070
+A learned classifier is acceptable if it
+was evaluated offline and a rule
+
+01:41:58.070 --> 01:41:59.110
+thresholds its score.
+
+01:42:00.070 --> 01:42:03.730
+These are the evidence that a gateway is a
+high-value target and a single point
+
+01:42:03.730 --> 01:42:04.090
+of failure.
+
+01:42:04.850 --> 01:42:08.490
+A light LLM package was poisoned on PiPI
+for about 40 minutes.
+
+01:42:09.130 --> 01:42:13.230
+The scale of more than 2,500 organizations
+comes from a secondary source, so
+
+01:42:13.230 --> 01:42:17.310
+treat it that way. A CVE in the proxy's
+key check was an SQL injection
+
+01:42:17.310 --> 01:42:20.610
+reachable without authentication through
+the authorization header.
+
+01:42:21.570 --> 01:42:24.530
+And Open Router had two outages from a key
+lookup cache failure.
+
+01:42:25.430 --> 01:42:26.030
+The labels matter,
+
+01:42:26.970 --> 01:42:29.110
+documented primary sources versus
+secondary reporting.
+
+01:42:30.130 --> 01:42:35.110
+Open Router's lesson is that a gateway
+fault showed to users as 500 and 401
+
+01:42:35.110 --> 01:42:39.430
+user not found, which reads as a
+credential problem and sends people
+hunting in
+
+01:42:39.430 --> 01:42:42.950
+the wrong place. The control is the
+gateway's own error codes.
+
+01:42:42.950 --> 01:42:47.470
+A key store failure is 503 Gateway
+unavailable with retry after.
+
+01:42:48.410 --> 01:42:52.430
+The light LLM lessons are, hash pinned
+dependencies, the official image,
+
+01:42:52.810 --> 01:42:56.770
+restricted network exposure, scheduled
+rotation, and parameterized lookups.
+
+01:42:57.570 --> 01:43:01.010
+And a failover path you have never
+exercised is a failover path you do not
+
+01:43:01.010 --> 01:43:01.290
+have.
+
+01:43:02.030 --> 01:43:06.470
+The audit line records every request,
+including refusals, with attempts and
+
+01:43:06.470 --> 01:43:10.610
+latency, but no prompt, no answer, and no
+key, because the log itself would
+
+01:43:10.610 --> 01:43:14.690
+otherwise become a store of secrets and
+personal data, content capture is opt
+
+01:43:14.690 --> 01:43:15.030
+-in.
+
+01:43:15.870 --> 01:43:19.850
+On the supply side, a pin check fails the
+build when any dependency is not an
+
+01:43:19.850 --> 01:43:24.890
+exact equals pin with a SHA-256 hash
+clause and PIPS require hashes and forces
+
+01:43:24.890 --> 01:43:27.970
+it. That is the direct answer to the
+poisoned package incident.
+
+01:43:29.010 --> 01:43:32.330
+The tree turns the build or buy argument
+into questions.
+
+01:43:32.950 --> 01:43:34.910
+Start managed or provider native.
+
+01:43:35.650 --> 01:43:38.250
+Bolt onto an existing API gateway before
+building.
+
+01:43:38.250 --> 01:43:42.550
+building. Build or self-host only for
+multi-provider routing, token level
+
+01:43:42.550 --> 01:43:44.770
+caching, or per-tenant cost isolation,
+
+01:43:45.490 --> 01:43:49.270
+and only if you can own weekly patching,
+key rotation, and an on-call.
+
+01:43:49.910 --> 01:43:53.730
+That is the book's judgment, not a
+measurement, so record your own answer in
+an
+
+01:43:53.730 --> 01:43:55.610
+ADR with the 2026 evidence.
+
+01:44:06.310 --> 01:44:09.490
+This is the decision in ADR shape, as the
+book frames it.
+
+01:44:10.090 --> 01:44:14.910
+Context, you want one door, but the 2026
+incidents show gateways are attacked
+
+01:44:14.910 --> 01:44:15.870
+and can fail.
+
+01:44:16.690 --> 01:44:20.850
+Decision? decision, start managed or
+provider native, bolt onto an existing API
+
+01:44:20.850 --> 01:44:25.750
+gateway before building anything, build or
+self-host only for multi-provider
+
+01:44:25.750 --> 01:44:29.050
+routing, token level caching, or per
+tenant cost isolation.
+
+01:44:30.170 --> 01:44:34.910
+Consequences of building, weekly patching,
+key rotation, and an on-call UMA
+
+01:44:34.910 --> 01:44:35.210
+staff.
+
+01:44:36.110 --> 01:44:40.690
+Central versus Scattered is the underlying
+trade, one place to enforce and read
+
+01:44:40.690 --> 01:44:42.630
+against one more production service.
+
+01:44:43.570 --> 01:44:45.470
+Five questions in the order of the hook.
+
+01:44:45.470 --> 01:44:48.990
+Can any request reach a provider without
+passing the door?
+
+01:44:49.650 --> 01:44:51.890
+A strong answer names the network policy
+that blocks it.
+
+01:44:52.570 --> 01:44:54.570
+What touches attacker-controlled headers
+first?
+
+01:44:55.370 --> 01:44:56.810
+The key check? Parameterized?
+
+01:44:57.330 --> 01:44:58.250
+Matching an exact digest?
+
+01:44:59.630 --> 01:45:02.940
+Who owns the... Once the next patch and
+which failover path was exercised this
+
+01:45:02.940 --> 01:45:04.400
+month, a name and a date.
+
+01:45:05.180 --> 01:45:08.320
+And when the gateway is down, does the
+caller see something different from a
+
+01:45:08.320 --> 01:45:08.720
+bad key?
+
+01:45:09.440 --> 01:45:12.960
+The answer must be 503 Gateway Unavailable
+with retry after.
+
+01:45:14.080 --> 01:45:18.880
+Picture a single revolving door into a
+model palace with a bouncer at each of
+
+01:45:18.880 --> 01:45:19.420
+seven turns.
+
+01:45:20.320 --> 01:45:21.740
+The bouncers are in a fixed order.
+
+01:45:22.620 --> 01:45:24.280
+Authenticate checks your hashed key.
+
+01:45:25.060 --> 01:45:26.480
+Plan checks your ticket tier.
+
+01:45:26.480 --> 01:45:28.940
+Here, Rate counts your tenants' tokens,
+
+01:45:29.680 --> 01:45:31.180
+Budget reserves the worst case,
+
+01:45:31.960 --> 01:45:33.700
+Route walks the ordered targets,
+
+01:45:34.740 --> 01:45:36.000
+settle refunds the change,
+
+01:45:36.800 --> 01:45:39.480
+Audit writes one line without ever reading
+your content.
+
+01:45:40.260 --> 01:45:42.900
+Refuse early, spend late, Audit always.
+
+01:45:43.800 --> 01:45:47.460
+A side-door marked direct path is bricked
+up by network policy.
+
+01:45:48.440 --> 01:45:50.180
+On the way out, review five questions.
+
+01:45:50.760 --> 01:45:53.000
+Bypass path, attacker header,
+
+01:45:53.720 --> 01:45:54.300
+patch owner,
+
+01:45:55.020 --> 01:45:58.180
+exercise failover, down versus bad key.
+
+01:45:59.320 --> 01:46:01.440
+In testing with fakes, there were three
+seams.
+
+01:46:02.020 --> 01:46:03.700
+What are they and what does each one
+prove?
+
+01:46:11.330 --> 01:46:13.310
+The fake object proves your own policy.
+
+01:46:13.970 --> 01:46:17.830
+The fake transport keeps the real SDK and
+proves what it sends and how it
+
+01:46:17.830 --> 01:46:21.830
+parses. The live contract test proves the
+fakes still look like the vendor.
+
+01:46:22.630 --> 01:46:24.990
+Many cheap tests below, few honest ones
+above.
+
+01:46:25.870 --> 01:46:27.410
+The book treats AWS,
+
+01:46:28.130 --> 01:46:31.090
+Azure, and Google Cloud as three answers
+to the same questions.
+
+01:46:31.810 --> 01:46:32.690
+Where does the image live?
+
+01:46:33.210 --> 01:46:34.170
+Who is the runtime identity?
+
+01:46:34.850 --> 01:46:36.770
+Where is the secret? What is the front
+door?
+
+01:46:37.190 --> 01:46:37.770
+And what are the timers?
+
+01:46:38.870 --> 01:46:41.550
+The same container works on all three,
+which keeps lock-in low.
+
+01:46:42.290 --> 01:46:45.210
+The difference is that byte are secret
+wiring and the shutdown window.
+
+01:46:46.010 --> 01:46:48.450
+10 seconds on Cloud Run against 30 on the
+others.
+
+01:46:49.150 --> 01:46:51.050
+Those figures are documented from vendor
+pages.
+
+01:46:51.890 --> 01:46:54.030
+verify them before relying on them.
+
+01:46:55.050 --> 01:46:57.250
+Five image rules each with a reason.
+
+01:46:58.310 --> 01:47:00.150
+Walked dependencies make the build
+reproducible.
+
+01:47:01.410 --> 01:47:04.130
+A two-stage build keeps compilers out of
+what you ship.
+
+01:47:05.210 --> 01:47:07.290
+A non-root user limits the damage of a
+compromise.
+
+01:47:08.490 --> 01:47:12.490
+Exact-form CMD matters because the process
+must receive SIG-term directly,
+
+01:47:12.970 --> 01:47:14.190
+which the drain depends on later.
+
+01:47:15.390 --> 01:47:18.790
+A commit tag, never latest, tells on-call
+which code is running.
+
+01:47:18.790 --> 01:47:18.890
+running.
+
+01:47:19.750 --> 01:47:23.370
+A build time linter enforces all of it so
+the rules do not depend on memory.
+
+01:47:24.430 --> 01:47:26.470
+This is the secrets rule in one picture.
+
+01:47:27.470 --> 01:47:31.610
+A key typed on a command line lands in
+shell history, CI logs, and image
+
+01:47:31.610 --> 01:47:31.830
+layers.
+
+01:47:32.690 --> 01:47:35.310
+A key held by reference never appears in
+the plan at all.
+
+01:47:35.990 --> 01:47:38.310
+What travels is an ARN, a key vault URI,
+
+01:47:39.130 --> 01:47:40.490
+or a secret name with a pinned version.
+
+01:47:41.530 --> 01:47:46.350
+A runtime identity reads the secret and
+the platform injects it as LLM API key.
+
+01:47:46.990 --> 01:47:48.610
+The test The best for the design is
+simple.
+
+01:47:49.050 --> 01:47:51.830
+Can I read the whole deployment plan
+without ever seeing the key?
+
+01:48:02.540 --> 01:48:03.980
+Secret wiring is two hops.
+
+01:48:04.740 --> 01:48:08.880
+Azure puts a key vault reference on the
+app secret, then uses secret ref in an
+
+01:48:08.880 --> 01:48:09.580
+environment variable.
+
+01:48:10.360 --> 01:48:12.960
+AWS uses value from with an ARN.
+
+01:48:13.720 --> 01:48:16.280
+Google uses set secrets with a name and a
+pinned version.
+
+01:48:17.140 --> 01:48:21.200
+In every case, a runtime identity reads
+the secret and the platform injects it.
+
+01:48:21.880 --> 01:48:23.060
+A pinned version is deliberate.
+
+01:48:23.060 --> 01:48:27.920
+A latest version does not follow rotation,
+so rotation becomes a deploy, not a
+
+01:48:27.920 --> 01:48:28.200
+surprise.
+
+01:48:29.220 --> 01:48:33.660
+Keys never go on a command line and an ENV
+line or into an image layer.
+
+01:48:34.580 --> 01:48:36.260
+Two probes with different jobs.
+
+01:48:37.040 --> 01:48:39.900
+Health is cheap liveness and never touches
+the provider.
+
+01:48:40.860 --> 01:48:45.940
+Ready returns 503 when the service is
+unconfigured or draining, which is how
+
+01:48:45.940 --> 01:48:47.460
+the platform stops sending it traffic.
+
+01:48:48.620 --> 01:48:51.180
+The subtle point is what readiness must
+not do.
+
+01:48:51.180 --> 01:48:52.360
+you. Check the provider.
+
+01:48:53.200 --> 01:48:57.920
+If it did, a provider outage would mark
+every replica unready at once, and the
+
+01:48:57.920 --> 01:49:01.440
+load balancer would have no replica left
+to even return a graceful error.
+
+01:49:02.400 --> 01:49:06.700
+A stream looks idle to every box on its
+path because a reasoning model can be
+
+01:49:06.700 --> 01:49:07.760
+silent for a long time.
+
+01:49:08.620 --> 01:49:09.960
+So write down all the clocks.
+
+01:49:10.580 --> 01:49:13.820
+Load balancer idle timers, ingress request
+timeouts,
+
+01:49:14.660 --> 01:49:16.620
+SDK defaults, platform kill windows.
+
+01:49:17.400 --> 01:49:21.520
+For each one, the diagram shows which
+control roll it triggers, either a
+
+01:49:21.520 --> 01:49:26.360
+heartbeat to defeat an idle timer, or a
+stream deadline with Resume to defeat a
+
+01:49:26.360 --> 01:49:26.900
+total timer.
+
+01:49:27.680 --> 01:49:29.900
+The architect's job is to find the
+shortest one.
+
+01:49:40.510 --> 01:49:41.950
+These are the documented clocks.
+
+01:49:42.790 --> 01:49:47.450
+The ALB's 60-second idle default is the
+one that bytes reasoning streams, and
+
+01:49:47.450 --> 01:49:51.630
+the applications keep alive must be
+higher, which is why Uvacorn uses 75.
+
+01:49:52.650 --> 01:49:57.090
+Container apps allows 240 seconds of
+ingress request time, and Cloud Run
+
+01:49:57.090 --> 01:49:59.510
+defaults to 300 up to 3600.
+
+01:50:00.150 --> 01:50:03.430
+API Gateway REST streaming allows up to 15
+minutes total.
+
+01:50:04.250 --> 01:50:07.950
+All are labeled documented with a checked
+date because vendors change these.
+
+01:50:08.690 --> 01:50:10.610
+The design rule follows from the minimums.
+
+01:50:11.550 --> 01:50:12.410
+The rule is arithmetic.
+
+01:50:13.290 --> 01:50:17.670
+Heartbeat is the smaller of 15 seconds and
+a third of the shortest idle timer.
+
+01:50:18.290 --> 01:50:20.110
+So one lost ping does not kill the
+connection.
+
+01:50:20.930 --> 01:50:24.530
+The stream deadline is the shortest total
+timer minus 10 seconds.
+
+01:50:24.530 --> 01:50:28.710
+so the app ends the stream cleanly before
+a box in the middle cuts it, and the
+
+01:50:28.710 --> 01:50:30.450
+client resumes with the last event ID.
+
+01:50:31.450 --> 01:50:32.190
+The failure to picture?
+
+01:50:33.010 --> 01:50:37.250
+A reasoning stream silent for 75 seconds,
+cut by the ALB's 60.
+
+01:50:37.990 --> 01:50:42.190
+A 15 second heartbeat comment drops the
+gap from 75 to 15.
+
+01:50:43.030 --> 01:50:47.870
+Ovi-corn closes streams before the
+lifespan shutdown runs, so a lifespan
+
+01:50:47.870 --> 01:50:49.770
+handler starts the drain too late.
+
+01:50:50.470 --> 01:50:52.710
+The drain must start from SIG-term itself.
+
+01:50:52.710 --> 01:50:56.850
+The handler sets a draining flag, flips
+ready to 503,
+
+01:50:57.610 --> 01:51:02.690
+and sends open streams and event error
+with retry 2000 so the client
+
+01:51:02.690 --> 01:51:07.090
+reconnects, waits a bounded time, and then
+closes the provider client.
+
+01:51:07.930 --> 01:51:09.850
+The diagram is the sequence to redraw.
+
+01:51:10.290 --> 01:51:10.630
+Flag,
+
+01:51:11.350 --> 01:51:11.550
+readiness,
+
+01:51:12.430 --> 01:51:12.890
+error frame,
+
+01:51:13.610 --> 01:51:13.690
+exit.
+
+01:51:24.550 --> 01:51:29.210
+The handler sets draining, then calls
+Uvecorn's previous handler so the process
+
+01:51:29.210 --> 01:51:32.830
+can still exit. exit. Forget that and the
+container ignores its own shutdown.
+
+01:51:33.670 --> 01:51:35.250
+New chat requests get 503,
+
+01:51:36.050 --> 01:51:41.690
+ready flips to 503 so the platform stops
+routing, and open streams send retry
+
+01:51:41.690 --> 01:51:46.270
+2000 and end so clients reconnect to
+another replica with shared conversation
+
+01:51:46.270 --> 01:51:46.870
+state.
+
+01:51:47.670 --> 01:51:51.630
+The in-app grace period must be shorter
+than the shortest platform kill window,
+
+01:51:52.030 --> 01:51:52.570
+8 seconds
+
+01:51:52.570 --> 01:51:59.650
+against
+
+01:51:59.650 --> 01:52:00.870
+Cloud moment you run a second one.
+
+01:52:01.310 --> 01:52:05.210
+Move them to a shared store such as Redis
+before the replica count goes above
+
+01:52:05.210 --> 01:52:05.590
+one.
+
+01:52:06.350 --> 01:52:07.990
+Concurrency is little's law.
+
+01:52:08.390 --> 01:52:12.810
+Six conversations a second times 20
+seconds is 120 open streams.
+
+01:52:13.510 --> 01:52:19.410
+So six replicas at 20 each or two at cloud
+runs 80 and set SDK timeouts
+
+01:52:19.410 --> 01:52:24.330
+yourself. The default is 10 minutes and
+two retries 20 times a 30 second
+
+01:52:24.330 --> 01:52:30.210
+window. The deployment functions returns
+commands as data, frozen step objects
+
+01:52:30.210 --> 01:52:34.210
+holding an argument tuple and an optional
+pipe and execute nothing.
+
+01:52:35.170 --> 01:52:38.850
+A caller supplied runner executes them in
+production, a recording runner
+
+01:52:38.850 --> 01:52:40.090
+captures them in tests,
+
+01:52:40.810 --> 01:52:44.670
+so reviewers read the plan and tests
+assert it without a cloud account.
+
+01:52:45.450 --> 01:52:50.750
+This also fits the earlier editions
+faults, an HTTP API that cannot stream,
+the
+
+01:52:50.750 --> 01:52:56.410
+shutdown gcr.io, a literal key on the
+command line, allow unauthenticated, and
+
+01:52:56.410 --> 01:52:57.150
+unsourced costs.
+
+01:52:58.330 --> 01:52:58.810
+Four choices.
+
+01:52:59.690 --> 01:53:03.570
+For a first deployment, use the cloud's
+fast path, and handwrite the template
+
+01:53:03.570 --> 01:53:06.930
+or yaml only when you need control of
+networking and task definitions.
+
+01:53:07.950 --> 01:53:11.850
+A container suits chat better than Lambda,
+which streams natively only on node
+
+01:53:11.850 --> 01:53:13.770
+.js and builds the whole duration.
+
+01:53:14.970 --> 01:53:20.130
+Skip API gateway at first, and add it for
+usage plans, a WAF, or a single front
+
+01:53:20.130 --> 01:53:22.790
+door. and then it must be a streaming REST
+API.
+
+01:53:23.890 --> 01:53:27.350
+Min replicas of zero costs nothing idle,
+but the first user waits.
+
+01:53:28.070 --> 01:53:30.490
+For a pilot, the section judges one
+usually better.
+
+01:53:31.430 --> 01:53:31.830
+Four failures.
+
+01:53:33.090 --> 01:53:37.530
+An HTTP API in front of a streaming
+service stalls or buffers long answers,
+
+01:53:37.950 --> 01:53:42.350
+because HTTP APIs cannot stream, and their
+integration timeout is fixed at 30
+
+01:53:42.350 --> 01:53:42.710
+seconds.
+
+01:53:43.450 --> 01:53:47.010
+A silent reasoning stream is cut by the
+60-second ALB timer.
+
+01:53:47.010 --> 01:53:51.710
+A deploy or scale in sends SIGTERM and
+cuts a half-finished answer.
+
+01:53:52.410 --> 01:53:57.070
+And keys leak into shell history, CI logs,
+or image layers, while a latest
+
+01:53:57.070 --> 01:54:01.310
+secret version never follows rotation, and
+the public allow on authenticated
+
+01:54:01.310 --> 01:54:02.710
+default is an open tap.
+
+01:54:03.450 --> 01:54:04.590
+Every control here is cheap.
+
+01:54:05.110 --> 01:54:06.330
+The failure is not having it.
+
+01:54:07.170 --> 01:54:07.950
+Ask four things.
+
+01:54:08.790 --> 01:54:10.730
+Can I read the plan without seeing the
+key?
+
+01:54:11.450 --> 01:54:14.130
+A strong answer shows references and a
+plan is data review.
+
+01:54:14.130 --> 01:54:14.290
+view.
+
+01:54:15.170 --> 01:54:17.910
+Which timer on the path is shortest and
+what is the heartbeat?
+
+01:54:18.810 --> 01:54:21.030
+A written list of clocks and a minimum
+based formula.
+
+01:54:21.970 --> 01:54:25.310
+What does the container do in the 10 to 30
+seconds after SIG-term?
+
+01:54:25.990 --> 01:54:28.090
+A signal driven drain shorter than the
+kill window?
+
+01:54:28.890 --> 01:54:34.190
+And can on-call say at 3am which cloud
+serves the answer and why it is not
+
+01:54:34.190 --> 01:54:34.590
+answering?
+
+01:54:35.470 --> 01:54:36.090
+That means probes,
+
+01:54:36.830 --> 01:54:38.470
+a commit tag and a runbook.
+
+01:54:39.570 --> 01:54:43.690
+Picture a locked commit labeled shipping
+container being craned onto to three
+
+01:54:43.690 --> 01:54:44.530
+different cloud islands.
+
+01:54:45.330 --> 01:54:48.750
+A key is not inside it. The container
+holds only a paper reference lip.
+
+01:54:49.270 --> 01:54:53.270
+Beside it, a wall of clocks, each labeled
+with a timer and a heartbeat drummer
+
+01:54:53.270 --> 01:54:55.230
+playing inside a third of the shortest
+one.
+
+01:54:55.890 --> 01:54:59.990
+Two doors, a cheap health door and a ready
+door that slams shut with 503.
+
+01:55:01.030 --> 01:55:05.150
+When SIG-term sounds, the crew drains the
+open streams politely before the kill
+
+01:55:05.150 --> 01:55:09.430
+window. Replicas stand in line holding a
+shared bucket of state and the whole
+
+01:55:09.430 --> 01:55:11.090
+plan is written as data on a clipboard.
+
+01:55:11.090 --> 01:55:15.730
+keyboard key clocks probes sick term
+replicas plan
+
+01:55:16.770 --> 01:55:22.670
+remember cost controls the bill is calls
+times tokens times rate which lever
+
+01:55:22.670 --> 01:55:24.910
+moves which term and what's left uncovered
+
+01:55:32.540 --> 01:55:37.190
+tier cashing and routing move the rate
+context management moves input tokens
+
+01:55:37.540 --> 01:55:42.130
+response length moves output tokens none
+changes the number of calls so if
+
+01:55:42.130 --> 01:55:44.890
+traffic grows only an enforced budget cap
+protects you
+
+01:55:45.630 --> 01:55:47.890
+The first edition closed on one sentence.
+
+01:55:48.530 --> 01:55:52.830
+Fast-moving tooling punishes teams that
+confuse familiarity with currency.
+
+01:55:54.090 --> 01:55:56.330
+This section is that sentence with dates
+attached.
+
+01:55:57.510 --> 01:56:02.290
+A first LLM application's stack moves on
+many clocks, so every claim gets an
+
+01:56:02.290 --> 01:56:03.890
+evidence label and a status.
+
+01:56:04.750 --> 01:56:06.930
+Adopt means stable and rule-changing.
+
+01:56:07.650 --> 01:56:09.530
+Test it against fakes, then build it in.
+
+01:56:10.410 --> 01:56:11.930
+Watch means true but young.
+
+01:56:11.930 --> 01:56:15.570
+young, name an owner and a review date and
+design nothing around it.
+
+01:56:16.230 --> 01:56:18.110
+Retire means stop doing it.
+
+01:56:18.910 --> 01:56:21.530
+Several first edition claims aged or were
+wrong.
+
+01:56:22.210 --> 01:56:27.870
+Lifespan was credited to fast API .115 but
+arrived in .93.0.
+
+01:56:28.690 --> 01:56:32.790
+The slow API library was called the 2025
+standard but is alpha.
+
+01:56:33.790 --> 01:56:37.930
+A claim with no primary source is
+unverified and stays out of the design.
+
+01:56:38.550 --> 01:56:40.530
+Prices are the first thing to rot.
+
+01:56:40.530 --> 01:56:42.530
+So, cost claims become ratios.
+
+01:56:43.530 --> 01:56:47.170
+Batch is 0.5 times on both vendors, with a
+24-hour window.
+
+01:56:47.790 --> 01:56:52.870
+Cash reads are 0.1 times by default, lower
+on newer tiers, and cash writes cost
+
+01:56:52.870 --> 01:56:57.190
+1.25 times for the 5-minute cash, or 2
+times for the 1-hour cash.
+
+01:56:58.410 --> 01:57:01.970
+Stack batch and cash read, and you get
+0.05% of base input.
+
+01:57:02.750 --> 01:57:04.130
+Arithmetic on documented ratios.
+
+01:57:04.130 --> 01:57:04.350
+ratios.
+
+01:57:05.510 --> 01:57:11.050
+The minimum cashable prefix runs from 512
+to 4096 tokens by model, so 1024
+
+01:57:11.050 --> 01:57:12.490
+is not a rule.
+
+01:57:13.550 --> 01:57:19.010
+The EU dates moved. Stand-alone high-risk
+duties go to 2 December, 2027, while
+
+01:57:19.010 --> 01:57:22.070
+transparency duties still apply from 2
+August, 2026.
+
+01:57:22.870 --> 01:57:25.790
+Treat both as watch with a visible label
+set by code.
+
+01:57:26.930 --> 01:57:28.390
+Record the transparency decision dated,
+
+01:57:29.130 --> 01:57:31.690
+light for an internal assistant, heavy for
+public product.
+
+01:57:32.670 --> 01:57:34.190
+Here's the book's change routing diagram.
+
+01:57:35.270 --> 01:57:38.390
+A library release means pin, read the
+notes, and run the fakes.
+
+01:57:39.250 --> 01:57:42.930
+A model shutdown means change the model by
+tier setting and run the golden set,
+
+01:57:43.350 --> 01:57:48.830
+and the next open AI shutdown dates are 23
+October 2026, 11 December 2026,
+
+01:57:49.230 --> 01:57:54.970
+and 14 January 2027. A cloud limit change
+means relist every hop's timeout,
+
+01:57:55.730 --> 01:57:58.870
+and a law law means date it in the
+decision record and give it an owner.
+
+01:57:59.850 --> 01:58:04.910
+Beware silent SDK retries which hide the
+need for your own policy, set max
+
+01:58:04.910 --> 01:58:10.730
+retries to zero, and in tests use the
+HTTPX2 mock transport or the mock sees no
+
+01:58:10.730 --> 01:58:10.970
+traffic.
+
+01:58:22.060 --> 01:58:25.140
+Remember three words, adopt, watch,
+retire.
+
+01:58:25.920 --> 01:58:29.440
+Picture a giant calendar stamping a date
+on every claim that walks past.
+
+01:58:30.040 --> 01:58:33.240
+Stable and roll-changing, test it against
+fakes, then adopt it.
+
+01:58:33.240 --> 01:58:38.200
+Young, alpha, or beta, give it an owner
+and a review date, watch it, and design
+
+01:58:38.200 --> 01:58:42.780
+nothing around it. Wrong or with no
+primary source, retire it and mark it
+
+01:58:42.780 --> 01:58:43.280
+unverified.
+
+01:58:44.120 --> 01:58:46.140
+Every claim also carries an evidence
+label.
+
+01:58:46.760 --> 01:58:47.720
+Documented, secondary,
+
+01:58:48.720 --> 01:58:48.720
+measured,
+
+01:58:49.480 --> 01:58:51.340
+arithmetic, judgment, or unverified.
+
+01:58:52.160 --> 01:58:54.140
+Cost claims become ratios, not prices.
+
+01:58:54.980 --> 01:58:56.160
+The shape is a triage funnel.
+
+01:58:56.840 --> 01:59:01.160
+Claims enter at the top. A primary source
+check filters them and adopt, watch,
+
+01:59:01.420 --> 01:59:05.380
+and retire come out. The rule of fact
+without a date is a rumor.
+
+01:59:06.560 --> 01:59:08.060
+Recall the gateway pattern.
+
+01:59:08.560 --> 01:59:12.260
+What's the pipeline order and what should
+call or see when the gateway itself
+
+01:59:12.260 --> 01:59:12.780
+is down?
+
+01:59:20.340 --> 01:59:23.860
+Authenticate, plan check, rate limit,
+budget,
+
+01:59:24.620 --> 01:59:27.140
+route with failover, settle, then audit.
+
+01:59:28.020 --> 01:59:30.740
+Refuse early, spend late, audit always.
+
+01:59:31.660 --> 01:59:36.360
+If everything is down, return 503 gateway
+unavailable with retry after.
+
+01:59:36.360 --> 01:59:38.940
+never a 401 that looks like a bad key.
+
+01:59:40.340 --> 01:59:42.980
+Maya's week was one problem seen from 18
+angles.
+
+01:59:44.060 --> 01:59:48.060
+Monday's burst of 60 handlers against 20
+requests a minute gave 20 answers and
+
+01:59:48.060 --> 01:59:49.820
+40 HTTP 500s.
+
+01:59:50.540 --> 01:59:55.560
+Friday's burst gives 20 answers plus 40
+honest 4 to 9s with retry after and
+
+01:59:55.560 --> 01:59:56.300
+none is a 500.
+
+01:59:57.280 --> 01:59:59.840
+Those figures are measured on a fake, a
+teaching composite, part.
+
+02:00:00.000 --> 02:00:03.220
+A principal architect asks six questions.
+
+02:00:03.980 --> 02:00:06.760
+Reproduce is the failure a rerunable
+number.
+
+02:00:07.380 --> 02:00:09.780
+Own is each policy in one place.
+
+02:00:10.940 --> 02:00:14.400
+ADR007 builds the SDK client with max
+retry zero.
+
+02:00:14.980 --> 02:00:19.080
+So one loop owns attempts, jitter back
+off, retry after, and a deadline.
+
+02:00:21.120 --> 02:00:24.720
+Refuse ADR008 maps typed errors to safe
+statuses.
+
+02:00:24.720 --> 02:00:26.900
+C, 1 log line.
+
+02:00:27.600 --> 02:00:30.060
+Undo, often seconds, proved.
+
+02:00:30.900 --> 02:00:34.780
+A Ford ADR009 picks the model by tier from
+configuration,
+
+02:00:35.620 --> 02:00:37.700
+so a shutdown becomes a config change.
+
+02:00:38.540 --> 02:00:41.520
+Build versus buy is a question order in a
+design review.
+
+02:00:42.140 --> 02:00:42.760
+Start managed.
+
+02:00:43.680 --> 02:00:48.300
+Build a custom gateway only for multi-
+provider routing, token level caching, or
+
+02:00:48.300 --> 02:00:49.740
+per tenant cost isolation.
+
+02:00:49.740 --> 02:00:52.020
+by what does not differentiate.
+
+02:00:52.820 --> 02:00:55.820
+The session store, the metrics back end,
+the identity provider.
+
+02:00:56.540 --> 02:00:57.860
+Build what carries policy.
+
+02:00:58.600 --> 02:01:02.420
+Retry budgets, tenant quota, the error
+map, and the audit line.
+
+02:01:03.100 --> 02:01:07.540
+Either way, a gateway concentrates secrets
+and failure modes, so budget
+
+02:01:07.540 --> 02:01:09.960
+patching, network isolation, and key
+rotation.
+
+02:01:10.940 --> 02:01:12.600
+That gateway advice is judgment.
+
+02:01:13.460 --> 02:01:17.080
+Start on the fast tier and promote a route
+only when the measure failure
+
+02:01:17.080 --> 02:01:22.980
+rate Use a strict schema plus a validator
+because JSON
+
+02:01:22.980 --> 02:01:28.400
+mode guarantees parsable JSON, not your
+schema, and refusals or max tokens cuts
+
+02:01:28.400 --> 02:01:29.360
+still break output.
+
+02:01:30.120 --> 02:01:31.200
+That point is documented.
+
+02:01:31.740 --> 02:01:33.480
+Checked 20 October, 2026.
+
+02:01:34.500 --> 02:01:36.620
+This is Priya's five-part Friday review.
+
+02:01:37.360 --> 02:01:41.980
+The burst, one request ID, the kill
+switch, the clocks, and who is paged.
+
+02:01:42.700 --> 02:01:43.980
+Signoff has seven criteria.
+
+02:01:44.980 --> 02:01:48.840
+Friday earns sign with conditions,
+conditions, because the golden set passed
+11
+
+02:01:48.840 --> 02:01:54.460
+of 12, 92% against a gate of 90, on a set
+of 12 where 50 is needed.
+
+02:01:55.240 --> 02:01:57.060
+Remove the audit line and the gate
+refuses.
+
+02:01:58.000 --> 02:02:00.520
+Ask who is paged for a spend cap 429.
+
+02:02:01.460 --> 02:02:04.520
+If the answer is just retry it, the review
+is not over.
+
+02:02:15.520 --> 02:02:16.120
+Six questions.
+
+02:02:16.960 --> 02:02:18.500
+Reproduce, own, refuse,
+
+02:02:19.320 --> 02:02:20.980
+see, undo, afford.
+
+02:02:21.800 --> 02:02:26.300
+Picture Priya holding a stopwatch, a name
+badge, a bouncer, a magnifying glass,
+
+02:02:26.620 --> 02:02:28.220
+and an undo button and a price tag.
+
+02:02:28.920 --> 02:02:32.900
+The stopwatch times a rerunable failure,
+the badge names one owner per policy,
+
+02:02:33.440 --> 02:02:37.560
+the bouncer refuses early and for free,
+the magnifying glass reads one logline,
+
+02:02:38.100 --> 02:02:41.940
+the undo button switches off in seconds,
+and the price tag shows a formula with
+
+02:02:41.940 --> 02:02:42.260
+a cap.
+
+02:02:42.980 --> 02:02:44.580
+Her Friday review runs in five parts.
+
+02:02:45.140 --> 02:02:49.580
+The burst, one request ID, the kill
+switch, the clocks, and who is paged.
+
+02:02:50.240 --> 02:02:54.260
+The outcome is signed, signed with
+conditions, or refused, and she always
+names
+
+02:02:54.260 --> 02:02:56.440
+the missing item. them. Never sign on a
+demo.
+
+02:02:57.820 --> 02:02:58.260
+From deployment,
+
+02:02:59.140 --> 02:03:03.540
+how do you size the heartbeat and the
+stream deadline, and which timer tends to
+
+02:03:03.540 --> 02:03:04.080
+bite first?
+
+02:03:11.740 --> 02:03:16.140
+Heartbeat is the smaller of 15 seconds and
+a third of the shortest idle timer.
+
+02:03:16.640 --> 02:03:21.100
+The stream deadline is the shortest total
+timer minus 10 seconds, so the app
+
+02:03:21.100 --> 02:03:21.960
+ends cleanly first.
+
+02:03:22.960 --> 02:03:26.360
+The ALB's 60-second idle timeout is the
+one that bites reasoning streams.
+
+02:03:27.520 --> 02:03:32.640
+3. Questions Climb 5 Levels L1 Explain L2
+Apply
+
+02:03:32.640 --> 02:03:38.260
+L3 Choose L4 Design L5 Govern In every
+answer,
+
+02:03:38.580 --> 02:03:42.320
+the model's failures are handled by owned
+policy, not by default settings.
+
+02:03:43.140 --> 02:03:43.820
+Start from the baseline.
+
+02:03:44.520 --> 02:03:48.600
+The model is the same in a demo and a
+product, and the demo hides five things.
+
+02:03:49.300 --> 02:03:53.420
+Concurrency, failure policy, perceived
+latency, cost, and visibility.
+
+02:03:53.420 --> 02:03:58.360
+The provider's 429 is a request to
+cooperate, not a server fault.
+
+02:03:58.940 --> 02:04:01.580
+So provider errors map to HTTP codes by
+class.
+
+02:04:02.300 --> 02:04:04.600
+You retry only when waiting can change the
+outcome.
+
+02:04:05.280 --> 02:04:09.560
+You never return a 500 for a provider
+fault, and you never copy provider text
+
+02:04:09.560 --> 02:04:10.760
+into a response body.
+
+02:04:11.740 --> 02:04:13.300
+The application owns retries.
+
+02:04:13.960 --> 02:04:15.740
+An SDK built with max retries zero.
+
+02:04:16.440 --> 02:04:18.140
+Then a deadline, then a breaker.
+
+02:04:18.140 --> 02:04:22.740
+at L5, decide who patches the gateway
+before you decide who writes it.
+
+02:04:23.540 --> 02:04:25.940
+Four failures an interviewer expects you
+to name.
+
+02:04:26.600 --> 02:04:31.640
+A bear except exception turns a 429 into a
+500, so a rate limit looks like a
+
+02:04:31.640 --> 02:04:31.820
+bug.
+
+02:04:32.740 --> 02:04:38.120
+On Monday's fake, 60 handlers gave 20
+answers and 40 HTTP 500s, 66
+
+02:04:38.120 --> 02:04:39.540
+.7% failures.
+
+02:04:40.500 --> 02:04:41.800
+Stacked retries multiply,
+
+02:04:42.560 --> 02:04:46.520
+a loop of 3 around an SDK that retries
+twice twice makes three times three,
+
+02:04:46.780 --> 02:04:47.380
+nine requests.
+
+02:04:48.260 --> 02:04:52.940
+Replaying a provider that is down gives
+180 requests by default, five with a
+
+02:04:52.940 --> 02:04:56.120
+breaker, and 11,059 with a never fail
+setting.
+
+02:04:56.900 --> 02:05:00.740
+If liveness depends on provider errors, an
+outage restarts every healthy
+
+02:05:00.740 --> 02:05:01.080
+instance.
+
+02:05:02.340 --> 02:05:07.080
+A retry after text has been shown
+duplicates output, and an LLM router obeys
+
+02:05:07.080 --> 02:05:12.040
+injected text. The rule, the model
+suggests, software decides, and a schema
+
+02:05:12.040 --> 02:05:15.820
+guarantees shape only. This is the Breaker
+State diagram.
+
+02:05:16.580 --> 02:05:20.120
+The breaker sits outside the retry loop,
+and a rate limit or a spend cap does
+
+02:05:20.120 --> 02:05:21.260
+not count as Breaker Health.
+
+02:05:21.860 --> 02:05:26.240
+When it is open, it refuses fast, and half
+open admits exactly one probe.
+
+02:05:27.060 --> 02:05:30.760
+The breaker stays per process, while money
+limits and sessions go in a shared
+
+02:05:30.760 --> 02:05:31.400
+atomic store.
+
+02:05:42.740 --> 02:05:44.760
+5 Levels Explain, Apply,
+
+02:05:45.960 --> 02:05:45.960
+Choose,
+
+02:05:46.760 --> 02:05:46.760
+Design,
+
+02:05:47.640 --> 02:05:52.080
+Govern A picture of a ladder where each
+rung holds an interviewer with a
+
+02:05:52.080 --> 02:05:52.840
+stricter question.
+
+02:05:53.700 --> 02:05:55.960
+The bottom rung asks for a concept in
+plain words.
+
+02:05:56.660 --> 02:05:58.420
+The top asks who patches the gateway.
+
+02:05:59.540 --> 02:06:03.180
+Whatever the rung, answer with owned
+policy rather than default settings.
+
+02:06:04.160 --> 02:06:06.420
+Retry only when waiting can change the
+outcome.
+
+02:06:07.460 --> 02:06:09.240
+Fake the provider, never the policy.
+
+02:06:10.480 --> 02:06:13.100
+A limiter decides who waits and does not
+create capacity.
+
+02:06:13.100 --> 02:06:16.240
+The model suggests and software decides.
+
+02:06:17.460 --> 02:06:21.500
+Never return a 500 for a provider fault,
+and never sign on a demo.
+
+02:06:22.400 --> 02:06:25.700
+If you can climb the ladder and name an
+owner for every policy, you pass.
+
+02:06:26.840 --> 02:06:31.880
+From what's new, why does the book give
+cost claims as ratios rather than
+
+02:06:31.880 --> 02:06:33.320
+prices? And which ratios?
+
+02:06:41.180 --> 02:06:43.680
+Prices rot fastest, so claims become
+ratios.
+
+02:06:44.660 --> 02:06:46.880
+Batch is half price with a 24-hour window.
+
+02:06:46.880 --> 02:06:50.240
+So, cache reads are a tenth of base input
+by default.
+
+02:06:50.860 --> 02:06:55.220
+Stack batch and cache read and you get 5%,
+which is arithmetic on documented
+
+02:06:55.220 --> 02:06:55.820
+ratios.
+
+02:06:57.180 --> 02:06:59.300
+Chapter 8 must be run, not read.
+
+02:07:00.100 --> 02:07:00.940
+10 offline exercises,
+
+02:07:01.780 --> 02:07:07.080
+100 points. Reproduce each failure and fix
+on your own machine with fakes and a
+
+02:07:07.080 --> 02:07:09.700
+virtual clock, so nothing sleeps in real
+time.
+
+02:07:10.580 --> 02:07:13.260
+You need Python 3.10 or later, pin
+dependencies,
+
+02:07:14.060 --> 02:07:15.500
+and fast APIs test client.
+
+02:07:15.500 --> 02:07:15.720
+client.
+
+02:07:16.520 --> 02:07:20.180
+Every number in Maya's week comes from
+these fakes and is a teaching composite,
+
+02:07:20.760 --> 02:07:22.200
+not data about a real provider.
+
+02:07:23.240 --> 02:07:25.480
+Reproducing persuades where a story does
+not.
+
+02:07:26.100 --> 02:07:30.940
+Pre-as-tax-help story did not convince
+Maya on Monday, but reproducing it did.
+
+02:07:31.860 --> 02:07:35.820
+The week runs Monday to Friday, ending
+with the gateway, which authenticates,
+
+02:07:35.980 --> 02:07:41.180
+checks quota and budget, routes by table,
+calls with failover and writes the
+
+02:07:41.180 --> 02:07:42.600
+audit line in a finally block.
+
+02:07:43.560 --> 02:07:46.460
+A table can be reviewed, a model's routing
+decision cannot,
+
+02:07:47.240 --> 02:07:50.700
+and a schema says the shape is right, not
+that the amount is allowed.
+
+02:07:51.640 --> 02:07:53.800
+Each number is arithmetic on the book's
+fix.
+
+02:07:54.580 --> 02:07:55.360
+Exercise one.
+
+02:07:56.140 --> 02:08:00.380
+The bear except gives 20 answers and 40
+HTTP 500s.
+
+02:08:00.960 --> 02:08:06.740
+The fix maps the rate limit error to 429
+with retry after 60 and still shows 60
+
+02:08:06.740 --> 02:08:10.600
+provider requests, so counting requests
+proves no hidden retry.
+
+02:08:11.260 --> 02:08:16.780
+Exercise 4 stacked layers make three times
+three nine requests with SDK
+
+02:08:16.780 --> 02:08:22.600
+retries set to zero three the earlier
+editions two loops made 15 exercise
+
+02:08:22.600 --> 02:08:28.300
+six private stores allowed 30 across 100
+attempts over three workers while one
+
+02:08:28.300 --> 02:08:32.740
+shared store allows exactly 10 so a limit
+that must hold needs a shared store
+
+02:08:32.740 --> 02:08:34.800
+behind an interface exercise eight 8.
+
+02:08:35.100 --> 02:08:38.520
+Against the provider down for the whole
+run, the breaker sends 5 requests
+
+02:08:38.520 --> 02:08:42.160
+versus 180, which is 60 handlers times 3
+attempts.
+
+02:08:43.020 --> 02:08:46.580
+The fix adds one probe in flight field, so
+only one caller probes.
+
+02:08:47.380 --> 02:08:52.360
+Each exercise has a done-when list that a
+test, a printed line, or account can
+
+02:08:52.360 --> 02:08:52.600
+prove.
+
+02:08:53.360 --> 02:08:55.680
+Score full points when every criterion is
+proved.
+
+02:08:56.340 --> 02:09:00.360
+Half when the main criterion is proved but
+a stated edge case is not, and zero
+
+02:09:00.360 --> 02:09:00.600
+otherwise.
+
+02:09:01.480 --> 02:09:04.140
+90 or more means means you could take the
+service to a Friday review.
+
+02:09:04.860 --> 02:09:08.320
+75 to 89 means you could take it with
+written conditions, as Maya did.
+
+02:09:09.020 --> 02:09:11.540
+60 to 74, repeat your weakest exercises.
+
+02:09:12.480 --> 02:09:16.180
+Below 60, go back to section 8.1 and
+reproduce the failure again.
+
+02:09:16.960 --> 02:09:21.180
+As an architect, ask which controls have a
+failing than passing test, and
+
+02:09:21.180 --> 02:09:24.640
+whether your dated hop clock table shows
+the shortest time out since the
+
+02:09:24.640 --> 02:09:25.320
+shortest limit wins.
+
+02:09:26.040 --> 02:09:29.080
+Those limits are documented, check 20
+October 2026.
+
+02:09:29.080 --> 02:09:29.180
+6.
+
+02:09:30.900 --> 02:09:31.900
+Picture a Monday to Friday calendar.
+
+02:09:32.920 --> 02:09:35.300
+Monday, reproduce the failure and set the
+gate.
+
+02:09:36.240 --> 02:09:39.820
+Tuesday, config retry once, window, and
+SSE.
+
+02:09:40.760 --> 02:09:43.800
+Wednesday, limiter, answer gate, breaker
+probe.
+
+02:09:44.920 --> 02:09:47.660
+Thursday, log, flag, golden set.
+
+02:09:48.540 --> 02:09:50.880
+Friday, cap, door, clocks.
+
+02:09:51.640 --> 02:09:56.280
+Each day ends with a test that fails
+First, then passes, all offline with fakes
+
+02:09:56.280 --> 02:09:57.000
+and a virtual clock.
+
+02:09:58.300 --> 02:10:00.080
+10 exercises make 100 points.
+
+02:10:00.580 --> 02:10:03.160
+Score 9 year more and you could take the
+service to a Friday review.
+
+02:10:03.920 --> 02:10:06.300
+75 to 89, take it with written conditions.
+
+02:10:07.180 --> 02:10:09.800
+60 to 74, repeat your weakest exercises.
+
+02:10:10.540 --> 02:10:13.680
+Below 60, go back to 8.1 and reproduce the
+failure again.
+
+02:10:14.480 --> 02:10:16.380
+An exercise you cannot fail is a
+suggestion.
+
+02:10:17.660 --> 02:10:19.220
+Back to the principal's perspective.
+
+02:10:19.860 --> 02:10:23.560
+What are the six questions and what should
+Friday's burst look like compared to
+
+02:10:23.560 --> 02:10:23.840
+Mondays.
+
+02:10:31.570 --> 02:10:36.550
+We produce, own, refuse, see, undo,
+afford.
+
+02:10:37.650 --> 02:10:40.310
+Monday gave 20 answers and 4,500s.
+
+02:10:40.670 --> 02:10:45.190
+Friday gives 20 answers and 40 honest
+4,29s with retry after.
+
+02:10:45.910 --> 02:10:46.390
+None of 500.
+
+02:10:47.310 --> 02:10:50.010
+Sign on rerunable evidence, never on a
+demo.
+
+02:10:51.470 --> 02:10:55.450
+The chapter's one big lesson is that a
+first LLM application is not the model
+
+02:10:55.450 --> 02:10:57.910
+call. It is the policy around the model
+call.
+
+02:10:57.910 --> 02:10:59.950
+All. Each failure here is a policy gap.
+
+02:11:00.590 --> 02:11:04.670
+A bear accept exception turned a request
+for patients into a 500, so we
+
+02:11:04.670 --> 02:11:08.330
+classify failures and return an honest 429
+with retry after.
+
+02:11:08.850 --> 02:11:10.570
+Retries get exactly one owner.
+
+02:11:11.230 --> 02:11:15.610
+The SDK is created with max retries equal
+to zero, and call with retry owns
+
+02:11:15.610 --> 02:11:18.030
+attempts, jitter back off, and a total
+deadline.
+
+02:11:18.890 --> 02:11:20.290
+Otherwise, layers multiply.
+
+02:11:21.290 --> 02:11:22.450
+Three times three is nine.
+
+02:11:22.450 --> 02:11:22.590
+line.
+
+02:11:23.310 --> 02:11:28.210
+A limit that must hold lives in shared
+state, because a per worker counter lets
+
+02:11:28.210 --> 02:11:31.010
+a limit of 10 over three workers past 30.
+
+02:11:31.990 --> 02:11:36.670
+A stream commits to its status code with
+its first byte, so later failures
+
+02:11:36.670 --> 02:11:38.070
+become typed error frames.
+
+02:11:39.030 --> 02:11:41.690
+And a switch you have not thrown is only a
+hypothesis.
+
+02:11:42.970 --> 02:11:45.790
+These figures all come from fakes, which
+is the point.
+
+02:11:46.430 --> 02:11:51.430
+A story is is a hypothesis, so Maya
+reproduced the tax helper failure on a
+fake
+
+02:11:51.430 --> 02:11:53.090
+provider before touching anything.
+
+02:11:53.950 --> 02:11:58.770
+Version 1, under a 1 second burst, with 60
+handlers and 20 requests a minute,
+
+02:11:59.210 --> 02:12:04.650
+gave 20 answers and 40 HTTP 500s, 66.7%
+failures.
+
+02:12:05.510 --> 02:12:11.350
+By Friday, the same burst gave 20 answers
+and 40 honest 429s, none of
+
+02:12:11.350 --> 02:12:11.530
+500.
+
+02:12:12.370 --> 02:12:17.090
+In the fake outage replay, a sane policy
+sent 180 provider requests.
+
+02:12:17.090 --> 02:12:21.950
+The breaker sent five and the maximum
+dials sent 11,059.
+
+02:12:22.770 --> 02:12:25.190
+That last number shows why dials need
+owners.
+
+02:12:26.370 --> 02:12:31.190
+The golden set passed 11 of 12 and one
+test says 12 is not 50.
+
+02:12:32.230 --> 02:12:36.430
+The Berlin story itself is a teaching
+composite, not data about any real
+
+02:12:36.430 --> 02:12:36.790
+provider.
+
+02:12:37.810 --> 02:12:40.310
+This cheat sheet compresses the week into
+one page.
+
+02:12:40.930 --> 02:12:44.950
+It runs from the first outage where four
+to nine's were read as five hundred's
+
+02:12:44.950 --> 02:12:46.910
+to a service that behaves sanely.
+
+02:12:47.510 --> 02:12:51.650
+Notice that every row pairs a failure with
+a named control, which is how the
+
+02:12:51.650 --> 02:12:55.390
+chapter's arc runs from boundaries through
+simplest viable architecture,
+
+02:12:55.910 --> 02:13:00.650
+resilient layout, hardened runtime, named
+cost levers, ordinary cloud
+
+02:13:00.650 --> 02:13:02.730
+deployment, and a stack kept up to date.
+
+02:13:13.580 --> 02:13:18.320
+Picture the call as a tiny goldfish in a
+bowl, and everything that matters is
+
+02:13:18.320 --> 02:13:19.220
+the fence around it.
+
+02:13:20.140 --> 02:13:21.440
+Reproduce the failure first,
+
+02:13:22.360 --> 02:13:25.320
+one retry owner. The first byte commits
+the status.
+
+02:13:26.160 --> 02:13:27.620
+Limits live in shared state.
+
+02:13:28.260 --> 02:13:30.660
+Throw the switch. Explain every cost.
+
+02:13:31.360 --> 02:13:33.340
+The model suggests software decides.
+
+02:13:34.820 --> 02:13:38.860
+From the interview questions, what
+shouldn't the breaker count as failure and
+
+02:13:38.860 --> 02:13:40.260
+how does half open behave?
+
+02:13:47.930 --> 02:13:51.510
+A rate limit or a spend cap doesn't count
+because the provider is healthy and
+
+02:13:51.510 --> 02:13:52.710
+just asking you to cooperate.
+
+02:13:53.550 --> 02:13:58.430
+Half open admits exactly one probe and the
+breaker is per process while money
+
+02:13:58.430 --> 02:14:00.830
+limits and sessions sessions need a shared
+atomic store.
+
+02:14:02.250 --> 02:14:06.410
+Appendix 8A preserves the earlier tax
+helper and Layla addition word for word,
+
+02:14:06.750 --> 02:14:07.630
+so nothing is lost.
+
+02:14:08.350 --> 02:14:10.310
+Its framing story is a filing day outage.
+
+02:14:11.010 --> 02:14:16.390
+A bear except exception turned a provider
+rate limit error into HTTP 500, and
+
+02:14:16.390 --> 02:14:19.710
+five missing lines of exponential back off
+with jitter were the difference.
+
+02:14:20.790 --> 02:14:23.350
+The retry answers classify failures in
+three groups.
+
+02:14:23.930 --> 02:14:28.290
+Transient failures get back off with
+jitter, where each retry waits longer, and
+
+02:14:28.290 --> 02:14:33.730
+random variation The application from
+random.uniform of .85 to 1.15 spreads
+
+02:14:33.730 --> 02:14:35.970
+clients so they do not all retry at once.
+
+02:14:37.090 --> 02:14:39.070
+Permanent failures need a changed request.
+
+02:14:39.870 --> 02:14:42.210
+Budget failures are stopped before the
+provider call.
+
+02:14:42.970 --> 02:14:46.470
+The architects rule, retry only when
+waiting can change the outcome.
+
+02:14:47.750 --> 02:14:53.250
+The interview set, MDQ1 to MDQ20, with
+four questions per level from L1 to
+
+02:14:53.250 --> 02:14:57.310
+L5, repeats repeats this theme, plus
+keeping state out of process memory,
+
+02:14:57.690 --> 02:14:59.430
+centralizing risky controls in the
+gateway.
+
+02:15:00.000 --> 02:15:02.140
+and decomposing latency before fixing it.
+
+02:15:02.900 --> 02:15:05.320
+Every figure here carries the label
+unverified.
+
+02:15:06.200 --> 02:15:10.480
+The prices, model names, API shapes, and
+dates are the earlier edition's
+
+02:15:10.480 --> 02:15:10.580
+illustrations,
+
+02:15:11.360 --> 02:15:13.480
+and the code is not executed by the
+chapter's checks.
+
+02:15:14.680 --> 02:15:16.120
+The edition even contradicts itself.
+
+02:15:16.860 --> 02:15:22.540
+Opus 4.6 is $15.75 in the March table, but
+$5 per million input tokens
+
+02:15:22.540 --> 02:15:24.500
+in an April 2026 note. Note.
+
+02:15:25.080 --> 02:15:26.720
+The appendix flags known errors.
+
+02:15:27.400 --> 02:15:29.980
+The 33 times more expensive ratio is wrong
+arithmetic.
+
+02:15:30.840 --> 02:15:36.800
+The fast API 0.115 lifespan attribution is
+wrong, and two GPT-5 price cells
+
+02:15:36.800 --> 02:15:38.860
+were an abbreviation for to be determined.
+
+02:15:40.000 --> 02:15:43.000
+The architect's question is which of these
+could leak into current decisions?
+
+02:15:43.680 --> 02:15:48.000
+Ask for the main chapter's current values
+and a labeled evidence trail before
+
+02:15:48.000 --> 02:15:50.800
+reusing any price, threshold, or model ID.
+
+02:15:50.800 --> 02:15:55.620
+The earlier tables favor buying until
+scale or compliance forces a build.
+
+02:15:56.360 --> 02:16:00.280
+Managed services have certified
+environments and reach production in one
+to two
+
+02:16:00.280 --> 02:16:02.880
+days, against four to eight weeks for a
+custom gateway.
+
+02:16:03.700 --> 02:16:08.100
+Build wins for multi-model routing, token
+level caching, and full control.
+
+02:16:09.120 --> 02:16:12.420
+Buy inference until more than 50 million
+tokens a day,
+
+02:16:13.140 --> 02:16:16.840
+and self-host only when the bill passes
+this is $5,000 a month or data
+
+02:16:16.840 --> 02:16:20.040
+residency forces it, which adds GPU
+operations complexity.
+
+02:16:21.260 --> 02:16:25.360
+Use SSE for one-way token streaming, and
+WebSockets only when the client must
+
+02:16:25.360 --> 02:16:26.260
+talk during the stream.
+
+02:16:27.040 --> 02:16:31.140
+Reverse proxy's buffer SSE, so send the
+XXL buffering no header.
+
+02:16:32.220 --> 02:16:33.400
+Cost control is layered.
+
+02:16:34.160 --> 02:16:36.300
+Per request max tokens and prompt limits,
+
+02:16:37.000 --> 02:16:37.940
+then per tenant counters,
+
+02:16:38.740 --> 02:16:42.440
+then tagged alerts, then provider side
+hard caps as the emergency break.
+
+02:16:43.080 --> 02:16:47.220
+The session state lives in Redis, keyed by
+tenant and session ID with the TTL.
+
+02:16:48.760 --> 02:16:50.700
+Picture three doors for a failed call.
+
+02:16:51.340 --> 02:16:52.900
+Transient, wait with jitter.
+
+02:16:53.480 --> 02:16:54.920
+Permanent, change the request.
+
+02:16:56.040 --> 02:16:57.320
+Budget, stop before the call.
+
+02:16:58.640 --> 02:16:59.720
+The appendix is a museum,
+
+02:17:00.480 --> 02:17:02.360
+kept verbatim but never re-verified.
+
+02:17:03.220 --> 02:17:05.820
+Its prices and thresholds are exhibits,
+not facts.
+
+02:17:06.620 --> 02:17:08.960
+Where it disagrees with the chapter, the
+chapter wins.
+
+02:17:10.040 --> 02:17:11.000
+On the exercises,
+
+02:17:11.780 --> 02:17:15.420
+what do the scorebands let you do, and why
+do they insist you count provider
+
+02:17:15.420 --> 02:17:15.840
+requests?
+
+02:17:23.640 --> 02:17:26.880
+90 or more means you can take the service
+to a Friday review.
+
+02:17:27.620 --> 02:17:30.280
+75 to 89 means with written conditions.
+
+02:17:31.220 --> 02:17:33.580
+60 to 74, repeat your weakest ones.
+
+02:17:34.500 --> 02:17:38.140
+And you count provider requests so a
+hidden retry isn't mistaken for a fix.
+
+02:17:39.220 --> 02:17:44.320
+Pulling back to the client section, for a
+user facing service, why must the
+
+02:17:44.320 --> 02:17:46.840
+application own retries rather than the
+SDK?
+
+02:17:54.740 --> 02:17:58.920
+Only the application knows the request
+deadline, the difference between a hard
+
+02:17:58.920 --> 02:18:02.660
+and soft 429, the breaker state, and the
+metrics.
+
+02:18:03.500 --> 02:18:07.260
+So set SDK Max retries to zero and keep
+one loop.
+
+02:18:08.140 --> 02:18:09.820
+Doing both is the invalid design.
+
+02:18:11.060 --> 02:18:13.240
+Last pass on the demo to product section.
+
+02:18:13.240 --> 02:18:17.060
+What are the three questions to ask before
+shipping any demo?
+
+02:18:24.660 --> 02:18:27.180
+First, what happens when the provider says
+slow down?
+
+02:18:27.800 --> 02:18:30.560
+Second, what does the user see while the
+model thinks?
+
+02:18:31.340 --> 02:18:34.740
+Third, how do we cap cost if usage jumps
+overnight?
+
+02:18:35.540 --> 02:18:37.300
+A missing answer is itself an answer.
+
+02:18:38.580 --> 02:18:43.580
+And finally, how does the cost guard
+enforce a cap so concurrent requests can't
+
+02:18:43.580 --> 02:18:44.040
+overshoot?
+
+02:18:51.420 --> 02:18:55.660
+It reserves the worst case before the
+call, using a lock or atomic increment.
+
+02:18:55.660 --> 02:19:00.160
+After the call, it settles to real usage
+or releases the reservation on
+
+02:19:00.160 --> 02:19:00.340
+failure.
+
+02:19:01.160 --> 02:19:04.420
+At 80%, it warns once. At 100, it refuses.
+
+02:19:05.920 --> 02:19:11.240
+Picture a red octopus riding a scooter
+under an awning while 429 raindrops pour
+
+02:19:11.240 --> 02:19:11.520
+down.
+
+02:19:12.520 --> 02:19:13.140
+First, reproduce.
+
+02:19:14.100 --> 02:19:15.460
+It measures the downpour on a fake.
+
+02:19:16.260 --> 02:19:18.680
+60 requests, 20 answers, 40 failures.
+
+02:19:19.640 --> 02:19:19.760
+Own.
+
+02:19:20.560 --> 02:19:22.000
+All eight arms belong to one owner.
+
+02:19:22.380 --> 02:19:23.960
+So there's one retryer, one deadline.
+
+02:19:23.960 --> 02:19:29.520
+line. Refuse. It hands each soaked collar
+in honest 429 with retry after.
+
+02:19:29.920 --> 02:19:30.580
+Never a 500.
+
+02:19:31.580 --> 02:19:35.800
+C. A lantern on the handlebars logs one
+line per call with three IDs.
+
+02:19:36.720 --> 02:19:39.780
+Undo. A kill switch under the seat
+reverses any release.
+
+02:19:40.340 --> 02:19:41.820
+And SIG-term drains cleanly.
+
+02:19:42.520 --> 02:19:45.980
+Afford. A coin purse reserves the worst
+case before every ride.
+
+02:19:46.480 --> 02:19:48.120
+Warning at 80, refusing at 100.
+
+02:19:49.220 --> 02:19:51.400
+Reproduce the failure first, then own the
+policy.
+
+02:19:51.400 --> 02:19:55.580
+Close your eyes and picture the red
+octopus on its scooter.
+
+02:19:56.140 --> 02:19:57.700
+Then say the six words in order.
+
+02:19:58.600 --> 02:20:00.460
+Reproduce, own, refuse,
+
+02:20:01.480 --> 02:20:01.520
+see,
+
+02:20:02.560 --> 02:20:03.160
+undo, afford.
+

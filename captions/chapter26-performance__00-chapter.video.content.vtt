@@ -1,0 +1,919 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.840
+Welcome to Chapter 26, Performance
+Optimization for AI Systems.
+
+00:00:05.720 --> 00:00:10.740
+Across 24 topics, we will cover every core
+mechanism, failure mode and
+
+00:00:10.740 --> 00:00:15.420
+architectural decision, with spaced recall
+checks and a chapter memory hook at
+
+00:00:15.420 --> 00:00:15.720
+the end.
+
+00:00:16.540 --> 00:00:21.760
+Chapter 26 opens on Sunday night, with
+Maya Chen facing six performance
+
+00:00:21.760 --> 00:00:27.280
+questions for the dispute ticket
+classifier, which sorts 2.4 million
+merchant
+
+00:00:27.280 --> 00:00:31.920
+tickets a month month, through 12 rules
+with about 4% hard cases.
+
+00:00:32.900 --> 00:00:37.160
+Every change this week must prove where
+the seconds go and what survives under
+
+00:00:37.160 --> 00:00:37.460
+load.
+
+00:00:38.440 --> 00:00:43.300
+Follow how Maya turns six Sunday
+performance questions into a measured end-
+to
+
+00:00:43.300 --> 00:00:44.640
+-end optimization week.
+
+00:00:55.750 --> 00:01:00.370
+Before tuning any AI service, trace where
+every second goes and define the
+
+00:01:00.370 --> 00:01:02.410
+proof each optimization must pass.
+
+00:01:02.410 --> 00:01:08.170
+Chapter 26's quick reference table defines
+17 performance terms.
+
+00:01:08.910 --> 00:01:13.730
+From time to first token, inter-token
+latency and caching layers through model
+
+00:01:13.730 --> 00:01:15.150
+routing, quantization,
+
+00:01:15.970 --> 00:01:19.650
+key value caches, page detention and
+continuous batching.
+
+00:01:20.810 --> 00:01:25.810
+Shared vocabulary separates user-perceived
+latency from GPU throughput and
+
+00:01:25.810 --> 00:01:27.450
+keeps every optimization grounded.
+
+00:01:28.510 --> 00:01:34.470
+Section 26.1 builds the latency budget by
+by tracing one request end to end.
+
+00:01:35.390 --> 00:01:40.690
+When Maya maps the waterfall, the model's
+own reading and writing takes 91% of
+
+00:01:40.690 --> 00:01:44.630
+the request, proving why you must find the
+critical path before optimizing
+
+00:01:44.630 --> 00:01:45.370
+anything.
+
+00:01:46.250 --> 00:01:47.890
+Map the critical path first.
+
+00:01:48.690 --> 00:01:52.450
+So every optimization targets the steps
+that actually move total latency.
+
+00:02:03.770 --> 00:02:05.490
+Find the seconds before you spend effort,
+
+00:02:06.210 --> 00:02:08.690
+trace the waterfall and target the
+critical path.
+
+00:02:09.490 --> 00:02:15.130
+Section 26.2 stops the service from paying
+twice for the same work by layering
+
+00:02:15.130 --> 00:02:19.970
+four caches in order from strictest exact
+match caches through semantic
+
+00:02:19.970 --> 00:02:24.430
+response caching down to provider side
+prefix caching with strict key
+
+00:02:24.430 --> 00:02:24.990
+versioning.
+
+00:02:25.730 --> 00:02:29.910
+Meet each request with the strictest cache
+first then fall through to semantic
+
+00:02:29.910 --> 00:02:31.450
+and provider prefix caches.
+
+00:02:42.460 --> 00:02:43.240
+Never pay twice
+
+00:02:43.240 --> 00:02:48.840
+for identical work.
+
+00:02:49.900 --> 00:02:55.540
+Why does Section 26.1 insist on building a
+per-step latency waterfall
+
+00:02:55.540 --> 00:02:57.820
+before tuning any optimisation?
+
+00:03:05.570 --> 00:03:09.210
+Because only steps on the critical path
+reduce end-to-end latency.
+
+00:03:10.150 --> 00:03:15.190
+In Myers' baseline trace, the model itself
+took 91 per cent of the request, so
+
+00:03:15.190 --> 00:03:19.030
+tracing first keeps effort focused where
+seconds actually live.
+
+00:03:19.970 --> 00:03:23.890
+Section 26.3 tackles the requests that
+miss every cache.
+
+00:03:24.950 --> 00:03:29.290
+Instead of sending every ticket to the
+largest model, Maya routes routine cases
+
+00:03:29.290 --> 00:03:33.570
+to smaller tiers and only widens the fast
+lane when a quality gate confirms
+
+00:03:33.570 --> 00:03:34.530
+accuracy holds.
+
+00:03:35.450 --> 00:03:39.870
+Route each ticket to the smallest model
+that passes your quality gate and
+
+00:03:39.870 --> 00:03:40.930
+escalate hard cases.
+
+00:03:52.020 --> 00:03:56.480
+Match model size to ticket difficulty and
+widen the fast route only when your
+
+00:03:56.480 --> 00:03:57.620
+quality gate passes. classes.
+
+00:03:58.660 --> 00:04:03.860
+Section 26.4 shifts from which model runs
+to how much it reads and writes.
+
+00:04:04.920 --> 00:04:08.480
+Because output tokens are generated
+sequentially, tightening bloated prompts
+
+00:04:08.480 --> 00:04:11.820
+and constraining verbose outputs cuts both
+latency and cost.
+
+00:04:12.660 --> 00:04:14.600
+Provided every cut passes your eval check.
+
+00:04:15.460 --> 00:04:16.660
+Spend tokens like money.
+
+00:04:17.460 --> 00:04:19.580
+Trim prompts bloat, constrain output
+length,
+
+00:04:37.560 --> 00:04:39.580
+and verify quality verify every cut
+against evals.
+
+00:04:40.640 --> 00:04:43.580
+In what order should caching layers meet a
+request?
+
+00:04:44.120 --> 00:04:46.440
+And why must every cache key be versioned?
+
+00:04:53.770 --> 00:04:58.610
+Layer exact response caching first, then
+semantic response caching, then
+
+00:04:58.610 --> 00:04:59.930
+provide a prefix caching.
+
+00:05:00.750 --> 00:05:05.230
+Version every key by prompt, model, and
+policy, so updates never serve stale
+
+00:05:05.230 --> 00:05:05.650
+answers.
+
+00:05:07.070 --> 00:05:10.870
+Section 26.5 addresses the remaining work
+that cannot be removed.
+
+00:05:10.870 --> 00:05:14.370
+Overlap independent calls with async
+concurrency.
+
+00:05:15.010 --> 00:05:19.690
+Stream interactive answers so users see
+text early and send non-urgent bulk
+
+00:05:19.690 --> 00:05:21.450
+workloads to async batch queues.
+
+00:05:22.370 --> 00:05:28.350
+Stop waiting in line. Overlap independent
+IO, stream interactive answers and
+
+00:05:28.350 --> 00:05:29.650
+batch background work.
+
+00:05:40.410 --> 00:05:45.650
+Overlap independent work, stream
+interactive replies early and push offline
+
+00:05:45.650 --> 00:05:47.270
+volume to batch queues.
+
+00:05:48.170 --> 00:05:53.390
+Section 26.6 uncovers a hidden tax that
+basic waterfalls miss.
+
+00:05:54.150 --> 00:05:59.370
+Creating a new HTTP client per call
+repeats TCP and TLS
+
+00:05:59.370 --> 00:06:04.250
+handshakes. Sharing a properly sized
+connection pool removes that overhead
+
+00:06:04.250 --> 00:06:07.510
+while surfacing Q-weights cleanly.
+
+00:06:07.510 --> 00:06:13.350
+Reuse warm connections via a shared pool
+so every model call skips the TCP and
+
+00:06:13.350 --> 00:06:14.610
+TLS TLS handshake tax.
+
+00:06:25.720 --> 00:06:27.120
+Stop paying the handshake tax.
+
+00:06:27.820 --> 00:06:33.040
+Share one warm HTTP connection pool with
+clear size and timeout bounds.
+
+00:06:34.120 --> 00:06:39.000
+Why does cutting unnecessary output tokens
+usually save more latency than
+
+00:06:39.000 --> 00:06:40.760
+trimming the same number of input tokens?
+
+00:06:48.480 --> 00:06:52.460
+Because prompt tokens run in parallel
+during pre-fill, while output tokens are
+
+00:06:52.460 --> 00:06:54.040
+generated sequentially one by
+
+00:06:54.040 --> 00:07:00.140
+one,
+
+00:07:00.140 --> 00:07:04.760
+trimming Section 26.7 turns every
+optimisation claim into evidence.
+
+00:07:05.720 --> 00:07:08.560
+Follow a strict measure, change, re-
+measure loop.
+
+00:07:09.320 --> 00:07:14.840
+I select one variable at a time on
+representative traffic and report P50, P95
+
+00:07:14.840 --> 00:07:18.760
+and P99 per centiles instead of misleading
+averages.
+
+00:07:19.860 --> 00:07:21.240
+Keep optimisation honest.
+
+00:07:22.440 --> 00:07:22.720
+Measure baseline.
+
+00:07:23.720 --> 00:07:24.260
+Change one lever.
+
+00:07:25.000 --> 00:07:27.320
+Re-measure per centiles. And verify
+quality.
+
+00:07:27.320 --> 00:07:28.280
+Every
+
+00:07:38.710 --> 00:07:44.450
+optimization is a hypothesis until a
+controlled benchmark proves P50, P95 and
+
+00:07:44.450 --> 00:07:45.950
+P99 improved.
+
+00:07:47.510 --> 00:07:50.690
+Section 26.8 moves from code to geography.
+
+00:07:51.450 --> 00:07:55.710
+Network hops across regions set a hard
+latency floor, so co-locate your
+
+00:07:55.710 --> 00:08:00.330
+application, caches and vector search near
+your model endpoints and push
+
+00:08:00.330 --> 00:08:01.810
+lightweight checks to the edge.
+
+00:08:02.530 --> 00:08:07.390
+Move work closer to the user and co-locate
+your stack with model endpoints to
+
+00:08:07.390 --> 00:08:08.530
+strip out network hops.
+
+00:08:19.630 --> 00:08:23.750
+Code cannot beat cross region physics, co-
+locate your hot path and push
+
+00:08:23.750 --> 00:08:25.150
+lightweight work to the edge.
+
+00:08:26.510 --> 00:08:30.330
+Section 26.9 drops below the application
+layer to weight precision.
+
+00:08:31.270 --> 00:08:36.090
+Quantizing from 16-bit down to 8-bit or
+4-bit formats like AWQ shrinks memory
+
+00:08:36.090 --> 00:08:39.790
+footprint, frees VRAM for KV caches and
+speeds decode.
+
+00:08:40.770 --> 00:08:42.910
+Always gated on your own task accuracy.
+
+00:08:43.970 --> 00:08:49.410
+Smaller weight formats, free GPU memory
+and speed decode provided your own task
+
+00:08:49.410 --> 00:08:50.350
+eval signs off.
+
+00:09:01.290 --> 00:09:03.870
+Quantization makes models fit and run
+faster.
+
+00:09:04.710 --> 00:09:07.990
+Just never ship a smaller format without
+passing your task gate.
+
+00:09:09.050 --> 00:09:14.730
+What two rules keep a performance
+benchmarking loop honest and which latency
+
+00:09:14.730 --> 00:09:15.990
+metrics Tricks must it report.
+
+00:09:23.420 --> 00:09:27.260
+Change one variable at a time on a fixed
+representative workload and always
+
+00:09:27.260 --> 00:09:32.980
+report P50, P95 and P99 percentiles
+instead of averages that hide tail spikes.
+
+00:09:34.080 --> 00:09:40.040
+Section 26.10 explains how modern serving
+engines like VLLM pack a GPU.
+
+00:09:41.280 --> 00:09:43.700
+Page detention eliminates KV cache
+fragmentation,
+
+00:09:44.780 --> 00:09:49.240
+continuous batching, freeze-finished slots
+every step, and speculative decoding
+
+00:09:49.240 --> 00:09:53.660
+uses a small draft model to accelerate
+verification without changing output
+
+00:09:53.660 --> 00:09:54.220
+quality.
+
+00:09:55.120 --> 00:09:59.560
+Pack GPUs tightly with page detention,
+continuous batching, and speculative
+
+00:09:59.560 --> 00:10:00.000
+decoding.
+
+00:10:11.130 --> 00:10:14.570
+Pack self-hosted GPUs with three levers,
+page detention,
+
+00:10:15.310 --> 00:10:17.550
+continuous batching, and speculative
+decoding.
+
+00:10:18.770 --> 00:10:23.070
+Section 26.11 optimizes the 80 millisecond
+vector search step.
+
+00:10:23.070 --> 00:10:28.390
+Tap. Tune ANN search parameters, apply
+tenant filters safely so you do not lose
+
+00:10:28.390 --> 00:10:33.330
+rows and compress vectors to stay in RAM,
+always checking recall alongside
+
+00:10:33.330 --> 00:10:33.930
+latency.
+
+00:10:34.770 --> 00:10:39.870
+Optimize vector search by balancing ANN
+speed, safe metadata filtering and
+
+00:10:39.870 --> 00:10:40.770
+recall at K.
+
+00:10:51.940 --> 00:10:54.960
+A fast vector search that drops the right
+rows fails the pipeline.
+
+00:10:56.000 --> 00:10:57.820
+Always pair latency with recall at K.
+
+00:10:58.680 --> 00:11:00.600
+How do paged attention,
+
+00:11:01.420 --> 00:11:06.500
+continuous batching and speculative
+decoding work together to pack a serving
+
+00:11:06.500 --> 00:11:06.820
+GPU?
+
+00:11:14.700 --> 00:11:17.360
+Paged attention stops kv cache
+fragmentation,
+
+00:11:18.140 --> 00:11:22.100
+continuous batching recycles finished
+slots on every decode step and
+
+00:11:22.100 --> 00:11:26.360
+speculative decoding lets a small draft
+model propose tokens verified in
+
+00:11:26.360 --> 00:11:27.700
+parallel by the main model.
+
+00:11:28.640 --> 00:11:31.960
+Section 26.12 warns against optimizing
+blindly.
+
+00:11:32.720 --> 00:11:38.120
+Caches, shared prefixes and trimmed
+histories all share or cut state, so every
+
+00:11:38.120 --> 00:11:40.280
+speed up must pass two checks before
+shipping,
+
+00:11:41.240 --> 00:11:44.820
+zero cross-tenant data leakage and
+verified end-to-end cost savings.
+
+00:11:45.940 --> 00:11:47.660
+Never trade tenant isolation for speed.
+
+00:11:48.480 --> 00:11:51.860
+Scope every cash by tenant and prove full-
+stack savings.
+
+00:12:03.060 --> 00:12:04.320
+Optimize without cutting yourself.
+
+00:12:04.320 --> 00:12:08.660
+itself. Isolate shared caches by tenant
+and verify full stack cost.
+
+00:12:09.840 --> 00:12:13.760
+Section 26.13 focuses on the slowest calls
+at the tail.
+
+00:12:14.360 --> 00:12:19.720
+Sending a delayed hedged copy to a second
+replica cut P99 in Myers-Twi model
+
+00:12:19.720 --> 00:12:25.420
+from 5700ms down to between 2,130 and 3
+
+00:12:25.420 --> 00:12:29.000
+,030 milliseconds for just 5 extra
+requests per hundred.
+
+00:12:29.660 --> 00:12:31.240
+Provided requests are idempotent.
+
+00:12:31.240 --> 00:12:34.260
+• Delay hedges until the tail threshold.
+
+00:12:35.040 --> 00:12:39.200
+So you slash P99 latency for only a small
+extra request cost.
+
+00:12:50.440 --> 00:12:51.500
+• Pay a little extra at the tail.
+
+00:12:52.580 --> 00:12:57.540
+• Delay hedged requests slash P99 when
+capped and kept idempotent.
+
+00:12:58.480 --> 00:13:03.380
+• What security risk do shared caches and
+prompt trimming introduce and how do
+
+00:13:03.380 --> 00:13:04.000
+you prevent it?
+
+00:13:11.550 --> 00:13:15.910
+• Unscoped caches can leak one tenant's
+answer to another and careless trimming
+
+00:13:15.910 --> 00:13:17.110
+can hand-drop safety rules,
+
+00:13:17.850 --> 00:13:22.510
+always key shared caches by tenant and
+permissions and verify full-stack costs.
+
+00:13:23.850 --> 00:13:28.830
+Section 26.14 explains why systems fall
+off a cliff before reaching for
+
+00:13:28.830 --> 00:13:29.510
+utilisation.
+
+00:13:30.410 --> 00:13:35.410
+High-variance LLM decode times make queues
+explode early, and hedging makes
+
+00:13:35.410 --> 00:13:36.410
+saturation worse.
+
+00:13:37.290 --> 00:13:42.230
+So, keep capacity headroom, bound queues,
+and disable hedges under heavy load.
+
+00:13:43.310 --> 00:13:44.850
+Respect the queuing knee.
+
+00:13:44.850 --> 00:13:49.870
+Keep headroom, cap cues and automatically
+turn off hedging under saturation.
+
+00:14:01.080 --> 00:14:03.200
+Cues explode long before full capacity.
+
+00:14:04.100 --> 00:14:07.940
+Hold headroom, bound cues and shut off
+hedges when saturated.
+
+00:14:09.380 --> 00:14:12.660
+Section 26.15 arrives at Friday's review.
+
+00:14:13.400 --> 00:14:18.960
+Maya distills 14 sections of tables into
+one performance ADR, answering all six
+
+00:14:18.960 --> 00:14:23.420
+Sunday questions, backed by machine
+checkable gates, a script can enforce and
+a
+
+00:14:23.420 --> 00:14:24.260
+director can sign.
+
+00:14:25.040 --> 00:14:30.840
+Turn raw benchmark tables into one
+performance ADR with executable gates and
+
+00:14:30.840 --> 00:14:31.940
+clear sign-off conditions.
+
+00:14:43.270 --> 00:14:47.590
+And every optimization effort with one
+performance ADR that scripts can check
+
+00:14:47.590 --> 00:14:48.950
+and leaders can sign.
+
+00:14:49.870 --> 00:14:55.550
+Why can hedge requests cut P99 latency
+under normal load, yet
+
+00:14:55.550 --> 00:14:57.810
+make an outage worse under saturation?
+
+00:14:57.810 --> 00:14:58.250
+consideration.
+
+00:15:05.780 --> 00:15:11.020
+Under normal load, a delayed backup copy
+dodges isolated slow replicas.
+
+00:15:11.600 --> 00:15:16.340
+Near the queuing knee, extra copies
+overload saturated replicas and speed up
+
+00:15:16.340 --> 00:15:16.640
+collapse,
+
+00:15:17.480 --> 00:15:20.900
+so disable hedging automatically when
+saturation rises.
+
+00:15:22.380 --> 00:15:27.000
+What's new in 2025-2026 uses a harbour
+tide table analogy.
+
+00:15:28.120 --> 00:15:31.640
+The rule of the tide stays steady while
+the printer times move daily.
+
+00:15:31.640 --> 00:15:36.940
+Keep the durable performance laws and
+always date stamp serving engine releases
+
+00:15:36.940 --> 00:15:40.560
+and pricing, checked on 1 November 2026.
+
+00:15:41.580 --> 00:15:45.980
+Keep the principles permanent and treat
+every release number and cash price as
+
+00:15:45.980 --> 00:15:47.560
+a dated tide table entry.
+
+00:15:58.550 --> 00:16:02.630
+Trust the physics of queues and critical
+paths and always date stamp engine
+
+00:16:02.630 --> 00:16:03.630
+releases and pricing.
+
+00:16:04.790 --> 00:16:08.150
+From the Principal Architects perspective,
+order order matters most.
+
+00:16:08.890 --> 00:16:10.170
+Check the trace, caches,
+
+00:16:10.890 --> 00:16:15.170
+router, tokens, streams, pools and
+benchmarks first.
+
+00:16:16.030 --> 00:16:17.670
+Only then tune infrastructure,
+
+00:16:18.610 --> 00:16:20.990
+quantization, GPU packing, search,
+
+00:16:21.850 --> 00:16:24.030
+shared state, tails and queuing needs.
+
+00:16:24.830 --> 00:16:29.750
+Order performance in strict top-down
+order, so cheap application wins come
+
+00:16:29.750 --> 00:16:31.190
+before heavy GPU tuning.
+
+00:16:42.120 --> 00:16:43.340
+Follow the architects order.
+
+00:16:44.120 --> 00:16:48.320
+Win at the trace, cache, router and token
+layers before tuning GPUs.
+
+00:16:49.960 --> 00:16:54.900
+Chapter 26 closes with 30 interview
+questions across five levels, six each,
+
+00:16:55.420 --> 00:17:00.380
+from Q1 through Q30, written as practical
+table talk answers, naming a first
+
+00:17:00.380 --> 00:17:03.580
+move, a trade-off, a failure mode and what
+to measure.
+
+00:17:04.840 --> 00:17:09.540
+Thirty questions from L1 to L5 train you
+to answer with a first move, a trade
+
+00:17:09.540 --> 00:17:11.640
+-off, a failure mode and a metric.
+
+00:17:12.580 --> 00:17:16.380
+Every figure Maya carries into Friday's
+review comes from runnable
+
+00:17:16.380 --> 00:17:21.300
+deterministic toys, including a 10-step
+pipeline, a clock-driven cache, and a
+
+00:17:21.300 --> 00:17:27.200
+GPU formula of 20ms plus 3ms per sequence
+plus 40ms per admission.
+
+00:17:28.240 --> 00:17:32.700
+Run the deterministic toy kit locally to
+prove every latency, caching, and
+
+00:17:32.700 --> 00:17:33.720
+queuing trade off yourself.
+
+00:17:44.650 --> 00:17:49.590
+Don't just read the tables, run the
+deterministic toy kit, it, and watch the Q
+
+00:17:49.590 --> 00:17:51.150
+&E move first hand.
+
+00:17:52.450 --> 00:17:56.470
+Chapter 26 closes at Priya's Friday review
+with one standard.
+
+00:17:57.350 --> 00:18:02.170
+An AI service is fast enough, only when
+its owner knows where every second
+
+00:18:02.170 --> 00:18:07.130
+goes, which seconds can be removed safely,
+and how the slowest calls behave
+
+00:18:07.130 --> 00:18:08.570
+when load rises.
+
+00:18:09.630 --> 00:18:15.030
+Carry this complete performance playbook
+book forward into Chapter 27 as we add
+
+00:18:15.030 --> 00:18:16.990
+images, audio and video.
+
+00:18:28.010 --> 00:18:33.530
+Can't waste it work first, eliminate
+waiting second and bound tail latency and
+
+00:18:33.530 --> 00:18:35.370
+queuing knees in your ADR.
+
+00:18:36.150 --> 00:18:42.050
+What makes a performance ADR more useful
+than 14 sections of raw benchmark
+
+00:18:42.050 --> 00:18:42.650
+tables?
+
+00:18:50.390 --> 00:18:55.330
+A performance ADR condenses raw tables
+into one signed page tied to your core
+
+00:18:55.330 --> 00:19:00.470
+questions with machine checkable latency,
+quality and capacity gates that block
+
+00:19:00.470 --> 00:19:01.510
+regressions automatically.
+
+00:19:03.070 --> 00:19:08.490
+Appendix 26A preserves the earlier first
+edition of Chapter 26, featuring Lars
+
+00:19:08.490 --> 00:19:13.530
+and ShopBot for a Berlin fashion retailer,
+word for word, so nothing is lost,
+
+00:19:13.870 --> 00:19:16.430
+while current practices live in the main
+chapter.
+
+00:19:17.770 --> 00:19:23.250
+Appendix 26A preserves the Lars and
+ShopBot first edition intact, Act, build
+
+00:19:23.250 --> 00:19:25.150
+current systems from the main chapter.
+
+00:19:26.950 --> 00:19:32.050
+Appendix 26B timestamps all package
+versions and reference tables to one
+
+00:19:32.050 --> 00:19:37.430
+November 2026 with documented, secondary
+and unverified labels,
+
+00:19:38.230 --> 00:19:41.870
+pin what you tested and always verify live
+registry records.
+
+00:19:42.930 --> 00:19:47.890
+Appendix 26B dates every package row to
+one November 2026,
+
+00:19:48.650 --> 00:19:51.510
+pin your versions and verify Verify Live
+Registries.
+
+00:19:52.370 --> 00:19:56.410
+Lock Chapter 26 in with SPED.
+
+00:19:57.110 --> 00:20:02.490
+Spot the critical path, prune duplicate
+work, eliminate waiting, engine and
+
+00:20:02.490 --> 00:20:05.690
+index packing and defend tails and knees.
+
+00:20:06.410 --> 00:20:10.370
+Picture a pit lane performance board
+starting with a critical path waterfall.
+
+00:20:11.270 --> 00:20:15.750
+Layer tenant safe caches, route easy
+tickets to small models, cut verbose
+
+00:20:15.750 --> 00:20:20.150
+output tokens, overlap async calls, stream
+early, pull connections,
+
+00:20:20.870 --> 00:20:25.690
+pack GPUs with quantization, page
+detention, continuous batching and
+
+00:20:25.690 --> 00:20:30.990
+speculative decoding, tune vector search
+without losing recall, hedge tails
+
+00:20:30.990 --> 00:20:35.870
+only below the queuing knee and sign one
+checkable performance ADR.
+
+00:20:36.430 --> 00:20:40.990
+One rule anchors the chapter, find where
+every second goes, cut wasted work
+
+00:20:40.990 --> 00:20:43.690
+first and prove every rebound on the load.
+
+00:20:44.470 --> 00:20:47.350
+Close your eyes and say SPEED back.
+
+00:20:47.890 --> 00:20:52.590
+Spot the critical path, prune duplicate
+work, eliminate waiting, engine and
+
+00:20:52.590 --> 00:20:54.990
+index packing, defend tails and knees.
+
+00:20:55.590 --> 00:20:59.910
+And remember, trace before tuning and
+never trade isolation or queue safety for
+
+00:20:59.910 --> 00:21:00.050
+speed.
+

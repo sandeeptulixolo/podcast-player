@@ -1,0 +1,1913 @@
+WEBVTT
+
+00:00:00.460 --> 00:00:03.580
+4.1. What are LLMs and how they work?
+
+00:00:04.180 --> 00:00:06.120
+This presentation has 12 topics.
+
+00:00:06.740 --> 00:00:10.320
+After each one, a little later, you will
+get a recall question about it.
+
+00:00:10.780 --> 00:00:14.920
+When the timer appears, pause and answer
+out loud before the answer is shown.
+
+00:00:16.280 --> 00:00:17.300
+Start with an analogy.
+
+00:00:18.240 --> 00:00:22.020
+Think of the autocomplete on your phone,
+then imagine it had read millions of
+
+00:00:22.020 --> 00:00:22.300
+pages.
+
+00:00:23.180 --> 00:00:25.640
+Type the capital of France's and it
+suggests Paris.
+
+00:00:26.360 --> 00:00:27.540
+It did not consult a table.
+
+00:00:27.540 --> 00:00:31.960
+The words simply kept appearing together,
+like a tune you have heard a thousand
+
+00:00:31.960 --> 00:00:33.880
+times finishing itself in your head.
+
+00:00:34.560 --> 00:00:39.460
+An LLM learned statistical patterns from
+text at enormous scale and produces
+
+00:00:39.460 --> 00:00:41.180
+the most plausible continuation.
+
+00:00:42.180 --> 00:00:43.540
+Hold on to the word plausible.
+
+00:00:44.860 --> 00:00:49.420
+Like a well-read improviser at a dinner
+party, it keeps talking in the same
+
+00:00:49.420 --> 00:00:51.640
+fluent register at the edge of its
+knowledge.
+
+00:00:52.480 --> 00:00:55.260
+That is the property everything else is
+built around.
+
+00:00:57.040 --> 00:01:01.460
+Mya's mentor Priya answers the question
+that closed chapter 3 with the pilot
+
+00:01:01.460 --> 00:01:02.940
+story from section 4.
+
+00:01:03.640 --> 00:01:07.420
+It is a retold teaching case, so its
+numbers are the story's own and
+
+00:01:07.420 --> 00:01:08.060
+unverified.
+
+00:01:08.820 --> 00:01:14.600
+Six months on one pinned version, one
+invented CFPB rule, a possible $2.1
+
+00:01:14.600 --> 00:01:16.320
+million enforcement action.
+
+00:01:17.040 --> 00:01:19.780
+The CTO asks whether retraining fixes it.
+
+00:01:20.340 --> 00:01:23.800
+Priya says no, and the reason is the
+foundation of the chapter.
+
+00:01:23.800 --> 00:01:26.380
+The model was not badly trained.
+
+00:01:27.600 --> 00:01:31.740
+It continued the text in the most
+plausible way, and a plausible regulatory
+
+00:01:31.740 --> 00:01:34.960
+citation looks exactly like a real one.
+
+00:01:36.660 --> 00:01:40.060
+Maya's cohort shows two first drafts of
+the same misunderstanding.
+
+00:01:41.220 --> 00:01:45.560
+Asha asks the model to list the
+regulations that apply to a dispute and
+plans
+
+00:01:45.560 --> 00:01:49.440
+to paste the answer into the customer
+letter because it reads so well.
+
+00:01:50.100 --> 00:01:51.700
+She treats the model as a database.
+
+00:01:51.700 --> 00:01:56.580
+base. Tomos writes a test that runs the
+classifier twice and asserts identical
+
+00:01:56.580 --> 00:01:57.160
+answers,
+
+00:01:58.040 --> 00:02:01.100
+assuming a computer given the same input
+gives the same output.
+
+00:02:01.820 --> 00:02:04.480
+He will be surprised in section 4.5.
+
+00:02:05.060 --> 00:02:05.920
+Neither is careless.
+
+00:02:07.020 --> 00:02:11.240
+Both carry a model of software that is
+right for almost everything they have
+
+00:02:11.240 --> 00:02:12.880
+built and wrong here.
+
+00:02:14.380 --> 00:02:17.500
+This is the whole generation mechanism in
+one loop.
+
+00:02:21.080 --> 00:02:24.200
+The Next Token, scores become
+probabilities,
+
+00:02:25.000 --> 00:02:29.900
+one token is picked, appended, and the
+loop repeats until a stop token or
+
+00:02:29.900 --> 00:02:33.000
+length limit. Notice the two decision
+diamonds,
+
+00:02:33.740 --> 00:02:35.280
+sampling, and the stop check.
+
+00:02:46.730 --> 00:02:49.290
+Here is the loop as a pipeline you can
+redraw.
+
+00:02:49.890 --> 00:02:51.550
+An LLM is a neural network.
+
+00:02:52.230 --> 00:02:56.410
+A large function made of numbers called
+parameters or weights, trained for one
+
+00:02:56.410 --> 00:03:00.590
+job, given tokens, give a probability for
+every possible next token.
+
+00:03:00.590 --> 00:03:05.290
+A token is a piece of text, roughly a
+short word or part of a word.
+
+00:03:05.890 --> 00:03:10.130
+The model does not see letters or whole
+sentences, only these pieces, each
+
+00:03:10.130 --> 00:03:11.190
+replaced by a number.
+
+00:03:11.930 --> 00:03:14.510
+The raw scores are logits, unbounded
+numbers.
+
+00:03:15.630 --> 00:03:19.510
+Softmax turns them into positive
+probabilities that add up to one.
+
+00:03:20.210 --> 00:03:21.370
+Sampling picks one.
+
+00:03:22.130 --> 00:03:24.330
+Section 4.5 covers that choice.
+
+00:03:25.210 --> 00:03:28.710
+The token is appended and the loop runs
+again with more context.
+
+00:03:28.710 --> 00:03:31.190
+text. A chat is not a different mechanism.
+
+00:03:31.990 --> 00:03:35.510
+It is the same loop over text formatted to
+look like a conversation.
+
+00:03:37.710 --> 00:03:39.830
+Running a trained model is called
+inference.
+
+00:03:40.750 --> 00:03:41.910
+Two consequences follow.
+
+00:03:42.670 --> 00:03:47.150
+First, the model never decides to answer
+or refuse in a step separate from
+
+00:03:47.150 --> 00:03:47.390
+writing.
+
+00:03:48.230 --> 00:03:52.430
+A refusal from the model itself is simply
+a likely continuation in that
+
+00:03:52.430 --> 00:03:58.030
+context, although hosted APIs may also run
+a separate safety layer outside the
+
+00:03:58.030 --> 00:03:58.350
+model.
+
+00:03:59.090 --> 00:04:02.990
+Second, nowhere in the loop does the model
+consult a source of truth.
+
+00:04:04.170 --> 00:04:08.770
+What it knows is encoded in the numbers,
+and it is read out by the same process
+
+00:04:08.770 --> 00:04:11.330
+whether the answer is well supported or
+not.
+
+00:04:12.670 --> 00:04:17.230
+Why was retraining not the answer to the
+pilot incident, and what is the key
+
+00:04:17.230 --> 00:04:19.110
+property of an LLM's fluency?
+
+00:04:27.330 --> 00:04:29.330
+The model was not badly trained.
+
+00:04:29.330 --> 00:04:34.730
+It continued the text in the most
+plausible way, and a plausible citation
+looks
+
+00:04:34.730 --> 00:04:39.830
+like a real one. Fluency is the same
+whether the content is true or invented.
+
+00:04:42.370 --> 00:04:44.890
+This trace uses real numbers from the toy
+model.
+
+00:04:45.630 --> 00:04:48.130
+A word seen in training gives a small
+distribution.
+
+00:04:49.070 --> 00:04:53.130
+It picks 12 about two times in three,
+fluent, and sometimes wrong.
+
+00:04:53.990 --> 00:04:56.570
+A word never seen falls back to common
+words.
+
+00:04:57.370 --> 00:04:58.690
+Look at the bottom of each branch.
+
+00:04:58.690 --> 00:05:03.590
+branch, both still answer and the second
+signals nothing about being a guess.
+
+00:05:04.650 --> 00:05:09.490
+A neural network does something far more
+sophisticated than this fallback, but
+
+00:05:09.490 --> 00:05:11.090
+it shares the shape of the failure.
+
+00:05:11.770 --> 00:05:16.190
+There is always an output, and nothing in
+the output says how much support it
+
+00:05:16.190 --> 00:05:16.470
+had.
+
+00:05:27.930 --> 00:05:32.150
+This first code block builds a
+deliberately tiny model out of counting
+over
+
+00:05:32.150 --> 00:05:33.410
+eight dispute-ticket sentences.
+
+00:05:33.410 --> 00:05:38.970
+It learns which word follows which
+predicts, samples, backs off to overall
+
+00:05:38.970 --> 00:05:42.470
+frequency for unseen words and computes
+perplexity.
+
+00:05:43.230 --> 00:05:45.890
+A real model differs in everything except
+the contract.
+
+00:05:46.670 --> 00:05:51.710
+It works on tokens, not words, conditions
+on the entire context, not the
+
+00:05:51.710 --> 00:05:55.570
+previous word, and swaps the table for
+billions of learned parameters.
+
+00:05:56.790 --> 00:06:00.350
+Context in, a probability for each next
+token out.
+
+00:06:00.350 --> 00:06:01.310
+Read
+
+00:06:11.130 --> 00:06:16.690
+it from the top. After rule it offers 12
+at 0.67 and 7 at 0.33.
+
+00:06:17.510 --> 00:06:20.250
+After CFPB never seen it does not decline.
+
+00:06:20.930 --> 00:06:22.830
+It offers the the end marker than
+customer.
+
+00:06:23.490 --> 00:06:25.050
+Sample 3 is fluent nonsense.
+
+00:06:25.970 --> 00:06:27.830
+Every adjacent pair occurred in training.
+
+00:06:28.310 --> 00:06:32.970
+The sentence never did. Eight rule number
+draws gave 12 seven times in seven
+
+00:06:32.970 --> 00:06:38.910
+Once showing sampling is random perplexity
+was 12.3 for familiar text
+
+00:06:38.910 --> 00:06:40.710
+and 40.8 for a Jumble.
+
+00:06:41.870 --> 00:06:46.850
+The ability to generalize to sentences
+never seen is what makes a real model
+
+00:06:46.850 --> 00:06:52.350
+useful and the same ability is what lets
+it build a regulatory citation that
+
+00:06:52.350 --> 00:06:53.290
+was never written.
+
+00:07:03.810 --> 00:07:06.510
+What wrong assumptions did Asha and Tomos
+each make?
+
+00:07:06.510 --> 00:07:07.730
+Aisha
+
+00:07:15.250 --> 00:07:19.410
+treated the model as a database and
+planned to paste its list into a letter.
+
+00:07:20.050 --> 00:07:24.130
+Tomass assumed the same input always gives
+the same output.
+
+00:07:24.910 --> 00:07:29.010
+Both brought a model of software that is
+right elsewhere and wrong here.
+
+00:07:31.190 --> 00:07:32.830
+Pre-training is the first phase.
+
+00:07:33.750 --> 00:07:38.470
+The model sees enormous text, predicts the
+actual next token at every position,
+
+00:07:39.070 --> 00:07:41.050
+and its parameters are nudged when wrong.
+
+00:07:41.050 --> 00:07:45.530
+Long. Repeat trillions of times and the
+parameters come to encode grammar,
+
+00:07:46.070 --> 00:07:48.550
+repeated facts, styles, and idioms.
+
+00:07:49.210 --> 00:07:52.930
+Nobody wrote a rule that Paris follows the
+capital of France is.
+
+00:07:54.050 --> 00:07:59.150
+Metas' Lama 3 paper is our published scale
+reference, 405 billion parameters,
+
+00:08:00.050 --> 00:08:04.550
+15.6 trillion tokens, up to 16,000 H100
+GPUs,
+
+00:08:05.470 --> 00:08:08.390
+about 3.8 times 10 to the 25 operations.
+
+00:08:08.390 --> 00:08:10.590
+These are the paper's figures.
+
+00:08:11.330 --> 00:08:15.210
+Everything derived on the next slide is
+our own arithmetic, not the papers.
+
+00:08:15.950 --> 00:08:18.290
+Why does this matter to an API customer?
+
+00:08:18.990 --> 00:08:21.850
+Because the scale explains what you can
+and cannot change.
+
+00:08:22.530 --> 00:08:23.550
+Nothing at this layer.
+
+00:08:25.390 --> 00:08:27.650
+A standard rule of thumb, secondary.
+
+00:08:28.490 --> 00:08:31.470
+A widely used approximation from the
+scaling laws literature.
+
+00:08:32.310 --> 00:08:36.050
+Says training compute is about six times
+parameters times tokens.
+
+00:08:36.050 --> 00:08:41.110
+For LAMA3 that gives 3.79 times 10 to the
+25,
+
+00:08:41.810 --> 00:08:47.610
+a ratio of 0.998 to the paper's own
+figure, so my reading of the published
+
+00:08:47.610 --> 00:08:48.750
+numbers is consistent.
+
+00:08:50.090 --> 00:08:55.910
+If all 16,384 GPUs ran at 400 teraflops,
+that is
+
+00:08:55.910 --> 00:09:01.870
+67 days and 26.4 million GPU hours, on the
+order of two months of the whole
+
+00:09:01.870 --> 00:09:02.290
+cluster.
+
+00:09:03.030 --> 00:09:05.990
+Treats 67 days as an upper-efficiency
+estimate.
+
+00:09:06.910 --> 00:09:12.270
+The paper's own 54-day snapshot logs 466
+job interruptions.
+
+00:09:12.750 --> 00:09:13.110
+Secondary.
+
+00:09:14.130 --> 00:09:16.270
+It is not the paper's wall-clock figure.
+
+00:09:17.350 --> 00:09:22.510
+At a placeholder rate of two currency
+units per GPU hour, hardware time alone
+
+00:09:22.510 --> 00:09:27.910
+is 53 million. The May draft said costs
+millions and weeks to months,
+
+00:09:28.570 --> 00:09:32.610
+right order of magnitude for the time and
+understatement for the money.
+
+00:09:34.550 --> 00:09:36.710
+The lesson of the fixed bug is about
+sourcing.
+
+00:09:37.630 --> 00:09:42.610
+The May draft said GPT-4 was pre-trained
+on about 13 trillion tokens.
+
+00:09:43.470 --> 00:09:48.150
+OpenAI has not published GPT-4's training
+set size or architecture.
+
+00:09:48.150 --> 00:09:53.530
+texture. That figure came from a leak that
+circulated in 2023, so it is
+
+00:09:53.530 --> 00:09:55.850
+unverified and I do not repeat it.
+
+00:09:56.850 --> 00:10:00.730
+The published numbers are LAMA 3's 15.6
+trillion tokens,
+
+00:10:01.530 --> 00:10:07.090
+more than 30 trillion for LAMA 4 from
+Meta's April 2025 blog, and more than
+
+00:10:07.090 --> 00:10:11.270
+32 trillion from the DeepSeq V4 card, all
+documented.
+
+00:10:11.270 --> 00:10:17.050
+When a precise sounding number has no
+primary source, leave it out and say why.
+
+00:10:18.850 --> 00:10:20.970
+This block does arithmetic only.
+
+00:10:21.670 --> 00:10:25.450
+Every input is a published figure or an
+assumption labeled as 1.
+
+00:10:26.110 --> 00:10:30.530
+Look at the separation between published
+constants and assumptions and at the
+
+00:10:30.530 --> 00:10:31.530
+two helper functions,
+
+00:10:32.270 --> 00:10:35.430
+6 times n times d and GPU days.
+
+00:10:45.990 --> 00:10:49.870
+The output confirms the cross-check at a
+ratio of 0.998.
+
+00:10:49.870 --> 00:10:55.830
+It shows Chinchilla at 20 tokens per
+parameter against 38.5 for llama 3.
+
+00:10:56.490 --> 00:10:57.890
+It prints 67 days,
+
+00:10:58.590 --> 00:11:03.050
+26.4 million GPU hours and the placeholder
+53 million.
+
+00:11:03.690 --> 00:11:09.510
+It compounds 2.4 times a year to 13.8
+times after 3 years and puts
+
+00:11:09.510 --> 00:11:13.630
+the instruct GPT-size gap at 135 times.
+
+00:11:14.350 --> 00:11:19.570
+Every input is a published figure or a
+labeled assumption, which is what lets
+
+00:11:19.570 --> 00:11:20.470
+you trust the sums.
+
+00:11:30.930 --> 00:11:34.350
+Walk through one pass of the generation
+loop and say when it stops.
+
+00:11:42.800 --> 00:11:45.620
+The model reads the tokens and produces
+logits.
+
+00:11:46.560 --> 00:11:48.080
+Softmax turns them into probabilities.
+
+00:11:49.340 --> 00:11:54.280
+One token is sampled and appended, and the
+loop repeats until a stop token or a
+
+00:11:54.280 --> 00:11:55.840
+length limit. Why
+
+00:11:57.240 --> 00:12:00.200
+do labs spend this? Because results scale
+predictably.
+
+00:12:01.120 --> 00:12:05.160
+Kaplan and colleagues showed error fall
+smoothly as a power law in parameters,
+
+00:12:05.560 --> 00:12:06.380
+data and compute.
+
+00:12:07.180 --> 00:12:11.460
+Deep minds chinchilla paper then showed
+that, for a fixed compute budget, many
+
+00:12:11.460 --> 00:12:12.880
+large models were under-trained.
+
+00:12:13.640 --> 00:12:19.580
+A 70 billion-parameter model trained on
+1.4 trillion tokens beat gopher, GPT-3,
+
+00:12:20.260 --> 00:12:20.820
+Jurassic 1,
+
+00:12:26.180 --> 00:12:28.080
+and and tokens should be scaled together.
+
+00:12:29.140 --> 00:12:30.220
+The takeaway for an architect,
+
+00:12:31.040 --> 00:12:35.360
+how much data to train on, is a design
+lever the labs actively pull.
+
+00:12:37.260 --> 00:12:42.480
+The Chinchilla paper states no ratio, but
+its own figures imply about 20 tokens
+
+00:12:42.480 --> 00:12:43.780
+per parameter by arithmetic.
+
+00:12:44.920 --> 00:12:49.680
+Lama 3 405 B saw 38.5 nearly twice that.
+
+00:12:50.340 --> 00:12:54.680
+I read that as trading extra training
+compute for a model that is cheaper to
+
+00:12:54.680 --> 00:12:57.080
+serve than a larger, less strained one.
+
+00:12:57.900 --> 00:13:01.840
+That is my judgment, and Metas paper is
+the place to check the reasoning.
+
+00:13:02.960 --> 00:13:04.720
+The lesson for a platform architect,
+
+00:13:05.540 --> 00:13:09.760
+a smaller model trained for longer can
+serve much of your traffic at a fraction
+
+00:13:09.760 --> 00:13:10.400
+of the price.
+
+00:13:11.200 --> 00:13:15.680
+That is the economic basis for the model
+tiers in section 4.6.
+
+00:13:17.220 --> 00:13:22.160
+Epic AI estimated that hardware and energy
+cost of the largest training runs
+
+00:13:22.160 --> 00:13:27.700
+has grown about 2.4 times per year, which
+compounds to nearly 14 times in three
+
+00:13:27.700 --> 00:13:28.100
+years.
+
+00:13:28.820 --> 00:13:32.620
+The code prints 13.8. You will never train
+such a model.
+
+00:13:33.420 --> 00:13:37.280
+What you take from it is that the vendor's
+training cost is sunk before you
+
+00:13:37.280 --> 00:13:37.880
+send a request.
+
+00:13:38.880 --> 00:13:43.080
+So improving a model for your use case by
+retraining it is not an option.
+
+00:13:43.800 --> 00:13:45.760
+The interesting levers come later.
+
+00:13:46.420 --> 00:13:48.140
+The prompt, retrieval, evaluation,
+
+00:13:49.100 --> 00:13:53.140
+and in some cases fine-tuning covered in
+section 4.7.
+
+00:13:54.500 --> 00:13:59.020
+Why does the toy models fall back for an
+unseen word show the same failure
+
+00:13:59.020 --> 00:14:00.520
+shape as a neural network?
+
+00:14:09.000 --> 00:14:12.960
+Because there is always an output and
+nothing in the output says how much
+
+00:14:12.960 --> 00:14:17.680
+support it had. The toy falls back to
+common words for CFPB.
+
+00:14:18.180 --> 00:14:20.240
+A neural network is far more
+sophisticated,
+
+00:14:21.120 --> 00:14:22.920
+but it shares that shape of failure.
+
+00:14:25.450 --> 00:14:30.250
+One consequence of pre-training causes a
+whole family of incidents, so lay it
+
+00:14:30.250 --> 00:14:32.350
+out as failure, detection, and control.
+
+00:14:33.210 --> 00:14:37.770
+The failure, training data stops at a
+date, the knowledge cut-off, and the
+
+00:14:37.770 --> 00:14:39.330
+model has nothing after it.
+
+00:14:39.790 --> 00:14:44.110
+Worse, it does not know where its
+knowledge ends, so a question about
+something
+
+00:14:44.110 --> 00:14:47.090
+recent gets the same fluent register as an
+old one.
+
+00:14:47.730 --> 00:14:50.910
+In production that looks like a confident
+stale answer.
+
+00:14:51.890 --> 00:14:54.770
+Detection is a dated check against your
+model registry,
+
+00:14:55.490 --> 00:14:58.290
+with each model's cutoff recorded next to
+its name.
+
+00:14:59.150 --> 00:15:03.630
+The control is that anything that changed
+after the cutoff, such as a new
+
+00:15:03.630 --> 00:15:03.970
+regulation,
+
+00:15:05.010 --> 00:15:09.530
+a revised fee schedule or a company
+policy, has to arrive in the prompt.
+
+00:15:09.530 --> 00:15:15.230
+They are further back than people expect.
+
+00:15:16.070 --> 00:15:20.990
+The CLAWD 5.5 family's reliable cutoff is
+June 2026,
+
+00:15:21.790 --> 00:15:26.070
+and Thropic's page states a reliable
+knowledge cutoff, not the end of the
+
+00:15:26.070 --> 00:15:30.810
+training data, so after the cutoff means
+not reliably known, not certainly
+
+00:15:30.810 --> 00:15:31.130
+unseen.
+
+00:15:32.290 --> 00:15:37.110
+The GPT-6 family runs from 30 April to 18
+May 2026.
+
+00:15:38.190 --> 00:15:39.510
+Google's Gemma4 cutoff is the most
+important part of the program.
+
+00:15:39.510 --> 00:15:43.990
+The CODEC card gives January 2025 and
+Metas Llama 4 Scout card gives August
+
+00:15:43.990 --> 00:15:44.730
+2024.
+
+00:15:45.690 --> 00:15:51.570
+All are documented, checked 18 October,
+2026, where only a month is published,
+
+00:15:52.210 --> 00:15:55.210
+the code uses month-end, an assumption to
+know about.
+
+00:15:55.890 --> 00:15:58.750
+The two open-weight models are about two
+years behind.
+
+00:15:59.590 --> 00:16:04.050
+For design reviews, put each model's
+cutoff in the registry next to its name.
+
+00:16:05.530 --> 00:16:10.050
+This block turns the cutoff problem into a
+check a pipeline can run.
+
+00:16:10.810 --> 00:16:14.630
+It holds a table of families with cutoffs
+and a list of dated events.
+
+00:16:15.530 --> 00:16:20.190
+The verdict function says may know, not
+guaranteed if the event proceeds the
+
+00:16:20.190 --> 00:16:22.430
+cutoff, else supply it in the prompt.
+
+00:16:33.230 --> 00:16:36.190
+The first part shows staleness, three
+months to 25.
+
+00:16:37.110 --> 00:16:42.130
+The 2025 EUAI Act events fall inside the
+newer cutoffs but outside the
+
+00:16:42.130 --> 00:16:48.050
+openweight ones. The last two events, EU
+Regulation 2026-1744
+
+00:16:48.050 --> 00:16:53.870
+and force on 27-Jell 2026 and an internal
+fee schedule changed on 1
+
+00:16:53.870 --> 00:16:57.030
+-OC 2026 fall after every cutoff.
+
+00:16:57.890 --> 00:16:59.450
+The Regulation date is secondary,
+
+00:17:00.250 --> 00:17:01.210
+a law firm alert.
+
+00:17:02.350 --> 00:17:06.790
+If your feature answers about either,
+facts must go in the prompt and the
+
+00:17:06.790 --> 00:17:08.310
+answer be checked against them.
+
+00:17:08.310 --> 00:17:09.190
+How
+
+00:17:18.920 --> 00:17:22.180
+did the arithmetic cross-check llama 3,405
+b?
+
+00:17:22.840 --> 00:17:25.200
+And why is the 67 days only an estimate?
+
+00:17:33.680 --> 00:17:38.920
+Six times parameters times tokens gives
+3.79 times 10 to the 25,
+
+00:17:39.620 --> 00:17:42.540
+a ratio of 0.998 to the paper.
+
+00:17:43.300 --> 00:17:48.820
+The 67 days and 26.4 million GPU hours
+assume every GPU
+
+00:17:48.820 --> 00:17:52.380
+runs flat out, so it is an upper
+efficiency estimate.
+
+00:17:52.380 --> 00:17:58.000
+The paper's own 54-day snapshot logs 466
+job
+
+00:17:58.000 --> 00:17:58.800
+interruptions.
+
+00:18:00.990 --> 00:18:02.950
+This diagram shows two phases.
+
+00:18:03.690 --> 00:18:08.150
+Pre-training on raw text produces a base
+model that completes text fluently.
+
+00:18:08.850 --> 00:18:13.130
+Supervised fine-tuning and preference
+training, then turn it into the chat
+
+00:18:13.130 --> 00:18:17.470
+model you call. Note the published scale
+attached to the first phase.
+
+00:18:29.280 --> 00:18:31.080
+A base model only completes text.
+
+00:18:31.080 --> 00:18:35.260
+text. Give it to your customer, your card
+was, and it continues the letter.
+
+00:18:35.860 --> 00:18:39.880
+Give it a question and it may continue
+with more questions as on an exam page.
+
+00:18:40.560 --> 00:18:44.920
+It cannot reliably follow an instruction,
+hold a conversation or decline a
+
+00:18:44.920 --> 00:18:45.800
+harmful request.
+
+00:18:46.540 --> 00:18:50.960
+Post-training fixes that, aiming at a
+model that is helpful, harmless, and
+
+00:18:50.960 --> 00:18:51.220
+honest.
+
+00:18:52.100 --> 00:18:56.720
+Supervised fine-tuning trains on
+instruction and good response pairs, so
+
+00:18:56.720 --> 00:18:58.900
+answering becomes the likeliest
+continuation.
+
+00:18:59.880 --> 00:19:05.780
+Then RLA-CHF, people compare pairs of
+outputs, a separate reward model learns
+
+00:19:05.780 --> 00:19:09.840
+to predict those judgments, and the chat
+model is trained to produce outputs
+
+00:19:09.840 --> 00:19:11.760
+the reward model scores highly.
+
+00:19:12.700 --> 00:19:15.640
+Instruct GPT names three steps,
+demonstrations,
+
+00:19:16.800 --> 00:19:20.700
+rankings with a reward model, then PPO
+optimization documented.
+
+00:19:22.100 --> 00:19:26.700
+Today's labs use variations and publish
+less, so treat it as the shape of the
+
+00:19:26.700 --> 00:19:29.200
+idea. and note my judgment.
+
+00:19:29.900 --> 00:19:34.260
+Preference training can push the wrong way
+because a model rewarded for
+
+00:19:34.260 --> 00:19:37.520
+sounding helpful may learn that sounding
+sure is rewarded.
+
+00:19:39.420 --> 00:19:44.660
+The headline, human raiders preferred
+outputs from a 1.3 billion parameter in
+
+00:19:44.660 --> 00:19:49.780
+struct GPT over the 175 billion parameter
+GPT-3.
+
+00:19:50.380 --> 00:19:53.840
+The tuned model was about 135 times
+smaller.
+
+00:19:53.840 --> 00:19:58.800
+smaller. Behavior people experience as
+intelligence is largely a product of
+
+00:19:58.800 --> 00:20:03.520
+post-training, which is why model tiers
+are not a simple ladder by size.
+
+00:20:04.680 --> 00:20:06.640
+The same paper shows honest limits.
+
+00:20:07.440 --> 00:20:12.300
+On closed domain tasks, instruct GPT
+invented information roughly half as
+
+00:20:12.300 --> 00:20:12.500
+often,
+
+00:20:13.260 --> 00:20:14.780
+21% against 41.
+
+00:20:15.960 --> 00:20:20.800
+The only published count for the
+supervised step is about 13,000 prompts.
+
+00:20:21.620 --> 00:20:23.360
+Any larger number is un-sourced.
+
+00:20:24.960 --> 00:20:29.580
+Compare tokens per parameter for
+Chinchilla and Lama3, and why labs might
+
+00:20:29.580 --> 00:20:30.620
+choose the higher one.
+
+00:20:38.850 --> 00:20:44.850
+Chinchilla is about 20. Lama 3, 405B is
+38.5.
+
+00:20:45.570 --> 00:20:50.030
+My judgment is that extra training compute
+buys a model that is cheaper to
+
+00:20:50.030 --> 00:20:55.330
+serve, which is the economic basis for the
+model tiers of section 4.6.
+
+00:20:57.680 --> 00:21:02.240
+This diagram frames the model as a next
+token predictor with no truth-checking
+
+00:21:02.240 --> 00:21:04.300
+step and no memory between calls.
+
+00:21:05.140 --> 00:21:05.920
+Follow the branches.
+
+00:21:06.800 --> 00:21:09.440
+A fact in the prompt or well learned is
+usually correct,
+
+00:21:10.180 --> 00:21:10.520
+not guaranteed.
+
+00:21:11.700 --> 00:21:16.880
+A fact learned thinly or wrongly or after
+the cutoff becomes a plausible but
+
+00:21:16.880 --> 00:21:18.200
+wrong hallucination. nation.
+
+00:21:29.640 --> 00:21:31.680
+This is the mental model to leave with.
+
+00:21:32.240 --> 00:21:37.640
+An LLM has no beliefs, no desires, no
+memory of earlier conversations and no
+
+00:21:37.640 --> 00:21:38.740
+awareness of what is true.
+
+00:21:39.520 --> 00:21:42.780
+Every response is a probabilistic
+continuation of its input.
+
+00:21:43.420 --> 00:21:46.920
+Five consequences matter for design, each
+a section of this chapter.
+
+00:21:47.740 --> 00:21:49.180
+It states falsehoods fluently.
+
+00:21:49.840 --> 00:21:51.540
+It knows nothing after its cut-off.
+
+00:21:52.180 --> 00:21:56.640
+The prompt with system prompt in documents
+is your main steering mechanism over
+
+00:21:56.640 --> 00:21:59.840
+fixed weights, Chapter 6 covers prompt
+design.
+
+00:22:01.180 --> 00:22:05.920
+The same input can give different outputs,
+and a new model version can change
+
+00:22:05.920 --> 00:22:08.180
+behavior with no change in your code.
+
+00:22:10.100 --> 00:22:14.420
+The May draft said identical inputs differ
+unless you pin temperature to zero,
+
+00:22:14.960 --> 00:22:17.040
+and the jargon tables of the first
+edition,
+
+00:22:17.840 --> 00:22:22.380
+the mid-2026 revision, and the May draft
+all called temperature zero
+
+00:22:22.380 --> 00:22:23.380
+deterministic.
+
+00:22:24.380 --> 00:22:25.640
+That is not a safe rule.
+
+00:22:26.500 --> 00:22:31.140
+A published run of one open model at
+temperature zero produced 80 distinct
+
+00:22:31.140 --> 00:22:36.820
+completions in 1000 samples because
+inference kernels are not batch invariant.
+
+00:22:37.560 --> 00:22:43.040
+Current clawed models return an HTTP 400
+error for a non-default temperature
+
+00:22:43.040 --> 00:22:48.360
+and Gemini 4 ignores the setting, both
+documented in vendor documentation.
+
+00:22:49.500 --> 00:22:53.300
+The toy is repeatable only because its
+generator is seeded in code.
+
+00:22:54.380 --> 00:22:58.900
+Build repeatability around the model with
+caching, validation and repeated
+
+00:22:58.900 --> 00:22:59.420
+evaluation.
+
+00:23:00.740 --> 00:23:02.780
+Section 4.5 shows how.
+
+00:23:04.460 --> 00:23:08.540
+Why is Mayno deliberately weak in the
+cutoff check and what do you do after the
+
+00:23:08.540 --> 00:23:08.740
+cutoff?
+
+00:23:17.000 --> 00:23:20.860
+A fact existing before the cutoff does not
+mean the model learned it.
+
+00:23:21.460 --> 00:23:23.900
+Vendor cutoffs are reliability limits.
+
+00:23:24.480 --> 00:23:28.760
+For anything after the cutoff, supply the
+facts in the prompt and check the
+
+00:23:28.760 --> 00:23:29.780
+answer against them.
+
+00:23:31.990 --> 00:23:33.830
+This diagram shows the incentive.
+
+00:23:34.670 --> 00:23:38.850
+When a wrong answer costs nothing and
+blank scores zero, guessing wins,
+
+00:23:39.590 --> 00:23:42.710
+giving higher leaderboard scores and more
+confident errors.
+
+00:23:43.510 --> 00:23:48.310
+When wrong costs points and abstaining is
+neutral, admitting uncertainty wins,
+
+00:23:48.870 --> 00:23:52.370
+with lower accuracy on paper but fewer
+confident errors.
+
+00:23:52.370 --> 00:23:52.490
+errors.
+
+00:24:04.080 --> 00:24:06.280
+Here are the two outcomes side by side.
+
+00:24:06.860 --> 00:24:08.760
+The criterion is how the answer is scored.
+
+00:24:09.560 --> 00:24:13.620
+If a wrong answer costs nothing and blanks
+score zero, a guess has some chance
+
+00:24:13.620 --> 00:24:15.280
+of a point, so guessing wins.
+
+00:24:16.100 --> 00:24:18.500
+Higher leaderboards score more confident
+errors.
+
+00:24:19.280 --> 00:24:23.480
+If wrong costs points and abstaining is
+neutral, admitting uncertainty loses
+
+00:24:23.480 --> 00:24:23.860
+nothing.
+
+00:24:24.760 --> 00:24:27.380
+Lower accuracy on paper but fewer
+confident errors.
+
+00:24:27.380 --> 00:24:32.580
+The paper argues most scoreboards look
+like the first row, so models that guess
+
+00:24:32.580 --> 00:24:34.840
+out-score models that say I don't know.
+
+00:24:36.760 --> 00:24:40.260
+The May draft said fabrication is not a
+limitation that will be fixed.
+
+00:24:41.120 --> 00:24:45.740
+A September 2025 paper by Calli and
+Colleagues gives the sharpest explanation.
+
+00:24:46.740 --> 00:24:51.340
+Models hallucinate because training and
+above all, evaluation reward guessing
+
+00:24:51.340 --> 00:24:52.780
+over admitting uncertainty.
+
+00:24:52.780 --> 00:24:56.800
+PICTURE AN EXAM WITH NO PENELTY FOR WRONG
+ANSWERS.
+
+00:24:57.200 --> 00:24:59.700
+GUESSING WINS ON EVERY UNSHURE QUESTION.
+
+00:25:00.260 --> 00:25:03.020
+THE PAPER ARGUE'S MOST SCOREBOARD'S WORK
+THIS WAY.
+
+00:25:03.560 --> 00:25:06.040
+THAT LAB'S TUNE AGAINST THEM IS MY
+JUDGEMENT.
+
+00:25:07.020 --> 00:25:11.800
+SO THE AUTHORS SAY CHANGING HOW EVALUATION
+SCORE OBSTENTION WOULD HELP AND
+
+00:25:11.800 --> 00:25:13.660
+CANNOT BE FIXED IS TOO STRONG.
+
+00:25:14.280 --> 00:25:17.380
+BUT NOTHING IN OUTPUT TELLS YOU WHICH
+ANSWERS WERE GUESSES.
+
+00:25:17.820 --> 00:25:19.360
+SO YOU DESIGN FOR IT.
+
+00:25:20.540 --> 00:25:26.240
+Why can a 1.3 billion tuned model beat a
+175 billion raw one?
+
+00:25:26.760 --> 00:25:28.440
+And what does that imply for model tiers?
+
+00:25:36.900 --> 00:25:41.480
+Because behavior we experience as
+intelligence is largely a product of post
+
+00:25:41.480 --> 00:25:44.700
+-training, which teaches the model to
+follow instructions.
+
+00:25:45.660 --> 00:25:51.600
+So a model 135 times smaller was preferred
+by raters, and tiers are not a
+
+00:25:51.600 --> 00:25:53.040
+simple ladder by size.
+
+00:25:53.880 --> 00:25:58.040
+Fabrication still only fell from 41% to
+21%.
+
+00:26:00.130 --> 00:26:03.270
+The fifth consequence has the most
+expensive stories.
+
+00:26:04.030 --> 00:26:08.410
+Prius pilot and Gabriel's docu-flow are
+retold cases whose numbers are
+
+00:26:08.410 --> 00:26:08.910
+unverified.
+
+00:26:09.950 --> 00:26:11.490
+Section 4 made two corrections.
+
+00:26:12.410 --> 00:26:17.630
+The silent switch of the GPT-4 endpoint is
+unverified and notice is a matter of
+
+00:26:17.630 --> 00:26:18.050
+contract.
+
+00:26:18.970 --> 00:26:21.430
+The third is the one this section exists
+for.
+
+00:26:21.430 --> 00:26:26.310
+pinning, the fix in pre-yous story, is
+necessary but not sufficient.
+
+00:26:27.510 --> 00:26:28.790
+Pin snapshots retire.
+
+00:26:29.650 --> 00:26:35.110
+GPT-4-0613 and the GPT-4 alias shut down
+on 23
+
+00:26:35.110 --> 00:26:36.710
+October 2026.
+
+00:26:37.430 --> 00:26:41.830
+Five days from the day the chapter was
+checked, documented in OpenAI's
+
+00:26:41.830 --> 00:26:42.810
+deprecations page.
+
+00:26:43.730 --> 00:26:45.150
+Pinning stops silent drift.
+
+00:26:45.890 --> 00:26:50.310
+It does not stop a scheduled shutdown, so
+the calendar of retirements belongs
+
+00:26:50.310 --> 00:26:55.370
+longs in the same process as the pin,
+which section 4.12 covers.
+
+00:26:57.330 --> 00:26:59.530
+What survives the corrections is the
+lesson.
+
+00:27:00.190 --> 00:27:04.290
+Output is probabilistic. It is sensitive
+to the exact model version.
+
+00:27:05.070 --> 00:27:08.690
+A reviewer sign off on output from one
+version says little about the next.
+
+00:27:09.630 --> 00:27:10.370
+Three habits follow.
+
+00:27:11.130 --> 00:27:14.970
+Validate before delivery, pin on purpose,
+and reevaluate on a schedule.
+
+00:27:14.970 --> 00:27:20.230
+schedule. Gabriel's docu-flow framed these
+as pin the version, validate with a
+
+00:27:20.230 --> 00:27:22.610
+judge model and re-evaluate quarterly.
+
+00:27:23.810 --> 00:27:29.330
+These habits are the foundation of
+chapters 21 and 34, and you will see all
+
+00:27:29.330 --> 00:27:31.230
+three at work later in this chapter.
+
+00:27:32.830 --> 00:27:34.910
+This decision tree sorts outputs.
+
+00:27:35.710 --> 00:27:38.770
+If it is a claim about the world and can
+be checked against a source,
+
+00:27:39.470 --> 00:27:43.290
+verify before use by grounding in
+documents and requiring a citation.
+
+00:27:44.070 --> 00:27:49.110
+If it It cannot be checked, do not rely on
+it, validate or root to a human.
+
+00:27:49.730 --> 00:27:54.050
+If it is style, tone or format, use as
+drafted and spot check.
+
+00:28:05.670 --> 00:28:07.490
+Redraw the decision tree as a flow.
+
+00:28:08.450 --> 00:28:10.930
+First ask whether the output is a claim
+about the world.
+
+00:28:11.510 --> 00:28:13.830
+If it is, ask whether it can be checked
+against a source.
+
+00:28:14.650 --> 00:28:18.570
+If yes, verify before use, ground in
+documents and require a citation.
+
+00:28:19.510 --> 00:28:22.810
+If no, do not rely on it, validate it or
+root it to a human.
+
+00:28:22.810 --> 00:28:27.610
+If it is not a claim about the world but
+style, tone or format, use it as
+
+00:28:27.610 --> 00:28:29.410
+drafted and spot check the quality.
+
+00:28:30.170 --> 00:28:33.770
+All three paths end it safe to use, but
+only by different routes.
+
+00:28:34.970 --> 00:28:39.250
+The review question that drives the first
+branch is the one from the architects
+
+00:28:39.250 --> 00:28:39.730
+note.
+
+00:28:40.510 --> 00:28:42.530
+Where does the fact in this answer come
+from?
+
+00:28:43.910 --> 00:28:46.270
+Why can the same prompt give different
+outputs?
+
+00:28:47.070 --> 00:28:49.830
+And why can a new version change behavior
+with no code change?
+
+00:28:49.830 --> 00:28:51.010
+The
+
+00:28:58.500 --> 00:29:00.340
+next token is drawn from a distribution,
+
+00:29:01.220 --> 00:29:06.340
+so identical input can give different
+output, and even temperature zero is no
+
+00:29:06.340 --> 00:29:06.740
+guarantee.
+
+00:29:07.880 --> 00:29:12.460
+A new version has different weights behind
+the same prompt, so equivalence is
+
+00:29:12.460 --> 00:29:13.120
+not guaranteed.
+
+00:29:15.840 --> 00:29:19.900
+Researchers need a number for how good a
+model is at predicting text, and the
+
+00:29:19.900 --> 00:29:21.360
+classic one is perplexity.
+
+00:29:21.960 --> 00:29:26.080
+It is the exponential of the average
+negative log probability the model gave to
+
+00:29:26.080 --> 00:29:31.080
+each actual next token. In plain terms,
+how surprised the model is by real
+
+00:29:31.080 --> 00:29:32.820
+text, lower is better.
+
+00:29:33.580 --> 00:29:34.120
+Two cautions.
+
+00:29:34.840 --> 00:29:39.100
+It depends on tokenization, so models with
+different tokenizers are not like
+
+00:29:39.100 --> 00:29:43.720
+for like. And a low value says the model
+predicts text well, not that its
+
+00:29:43.720 --> 00:29:44.680
+statements are true.
+
+00:29:45.680 --> 00:29:50.020
+A model can continue plausible text
+fluently and still invent a rule.
+
+00:29:50.760 --> 00:29:54.120
+You rarely compute it, but it is what pre-
+training minimizes.
+
+00:29:55.400 --> 00:29:58.800
+The easiest way to feel the number is the
+uniform case.
+
+00:29:59.560 --> 00:30:04.160
+A model as unsure as a fair ten-sided die,
+giving each of ten words probability
+
+00:30:04.160 --> 00:30:07.560
+0.1, has a perplexity of exactly ten.
+
+00:30:08.340 --> 00:30:12.480
+So a perplexity of ten means as uncertain
+as choosing among ten equally likely
+
+00:30:12.480 --> 00:30:13.660
+words at each step.
+
+00:30:14.460 --> 00:30:20.100
+In the toy, a sentence of familiar word
+pairs scored 12.3, 3, while a jumble of
+
+00:30:20.100 --> 00:30:24.740
+the same vocabulary scored 40.8 because
+each pair is a surprise.
+
+00:30:26.060 --> 00:30:30.500
+The toy uses add one smoothing so unseen
+pair still get a small non-zero
+
+00:30:30.500 --> 00:30:30.920
+chance.
+
+00:30:32.680 --> 00:30:36.980
+Why does guessing win on a typical
+scoreboard and is hallucination therefore
+
+00:30:36.980 --> 00:30:37.820
+unfixable?
+
+00:30:46.140 --> 00:30:49.960
+When wrong costs nothing and blank scores
+zero, guessing wins.
+
+00:30:49.960 --> 00:30:50.120
+wins.
+
+00:30:50.860 --> 00:30:55.500
+It is not unfixable, since scoring
+abstention differently could reduce it,
+but
+
+00:30:55.500 --> 00:30:58.880
+no vendor has fixed it for you, so you
+design for it.
+
+00:31:01.120 --> 00:31:04.780
+Use an LLM for work needing language
+understanding or generation.
+
+00:31:05.640 --> 00:31:09.660
+Classifying and summarizing unstructured
+text, translating, drafting,
+
+00:31:10.120 --> 00:31:13.740
+extracting fields, explaining code, and
+reasoning over text you provide.
+
+00:31:14.840 --> 00:31:16.080
+Then read the table by task.
+
+00:31:16.720 --> 00:31:17.380
+Exact arithmetic,
+
+00:31:18.220 --> 00:31:22.900
+not a bear call because digits arrive as
+tokens in section 4.3 shows the split.
+
+00:31:23.480 --> 00:31:28.360
+Use code or a tool. Retrieving facts, not
+a bear call because it will guess.
+
+00:31:29.020 --> 00:31:29.660
+Supply documents.
+
+00:31:31.160 --> 00:31:32.500
+Deterministic business rules.
+
+00:31:33.480 --> 00:31:37.200
+Write code, which can be tested and always
+does the same thing.
+
+00:31:37.860 --> 00:31:42.680
+And any task where a wrong answer has
+severe consequences and and no human or
+
+00:31:42.680 --> 00:31:46.220
+hard check stands behind it should not
+rely on a bear call.
+
+00:31:48.200 --> 00:31:52.340
+The most expensive mistake I see is
+treating an LLM like a database.
+
+00:31:53.140 --> 00:31:57.980
+It has no internal representation of
+truth, so every factual question without
+
+00:31:57.980 --> 00:32:03.020
+facts in the prompt is a bet, and a
+plausible answer is exactly how a lost bet
+
+00:32:03.020 --> 00:32:03.300
+looks.
+
+00:32:04.200 --> 00:32:08.540
+In design reviews I ask first, where does
+the fact in this answer come from?
+
+00:32:08.540 --> 00:32:12.600
+If the answer is the model knows it, the
+design is not finished.
+
+00:32:13.760 --> 00:32:19.000
+Grounding has real costs, extra tokens on
+every call, a retrieval system
+
+00:32:19.000 --> 00:32:23.680
+someone must own, and a check that
+sometimes says I cannot find it when the
+
+00:32:23.680 --> 00:32:25.540
+model alone would have sounded sure.
+
+00:32:26.380 --> 00:32:26.940
+Pay it gladly.
+
+00:32:27.920 --> 00:32:31.220
+Retrieval comes in chapters 9 and 11 to
+13.
+
+00:32:32.780 --> 00:32:37.780
+Here is the whole design response in one
+table, failure on the left and control
+
+00:32:37.780 --> 00:32:38.380
+on the right.
+
+00:32:39.100 --> 00:32:43.540
+Hallucination exists because there is no
+fact-checking step, so you supply the
+
+00:32:43.540 --> 00:32:45.600
+facts and check the output against them.
+
+00:32:46.360 --> 00:32:50.280
+The cutoff is invisible to the model, so
+anything new or goes in the prompt.
+
+00:32:51.040 --> 00:32:54.260
+Non-determinism comes from drawing the
+next token from a distribution,
+
+00:32:55.000 --> 00:32:59.560
+so repeatability is built around the model
+with caching, validation and
+
+00:32:59.560 --> 00:33:00.400
+repeated evaluation,
+
+00:33:01.320 --> 00:33:02.340
+not set with a dial.
+
+00:33:03.580 --> 00:33:07.320
+Version drift is stopped by pinning, but
+pin snapshots retire,
+
+00:33:08.260 --> 00:33:10.540
+so the pin travels with a retirement
+calendar.
+
+00:33:12.420 --> 00:33:14.720
+Close with the checklist as two columns.
+
+00:33:15.600 --> 00:33:15.940
+Focus.
+
+00:33:16.660 --> 00:33:20.660
+Describe the model in one sentence, it
+predicts the next token from the text so
+
+00:33:20.660 --> 00:33:22.400
+far and the answer is plausible,
+
+00:33:23.120 --> 00:33:28.140
+not looked up. up. Treat factual claims as
+unverified until checked against a
+
+00:33:28.140 --> 00:33:29.040
+source you supplied.
+
+00:33:29.880 --> 00:33:34.620
+Record each model's cutoff in your
+registry next to its name and ask whether
+a
+
+00:33:34.620 --> 00:33:37.640
+question could depend on something that
+changed after it.
+
+00:33:38.520 --> 00:33:41.420
+Treat the version as an input like a
+library version.
+
+00:33:42.000 --> 00:33:45.760
+Pind on purpose, evaluate it on a
+schedule, retired on a calendar.
+
+00:33:46.900 --> 00:33:50.460
+Remember post-training not size alone
+makes a model follow instructions,
+
+00:33:51.200 --> 00:33:53.520
+so a smaller tuned model model is a real
+option.
+
+00:33:54.220 --> 00:33:59.360
+Avoid. The database mindset promises of
+identical output, quoting training set
+
+00:33:59.360 --> 00:34:03.980
+size, parameter or layer counts for a
+closed model because vendors have not
+
+00:34:03.980 --> 00:34:08.600
+published them, and reading fluency or one
+version sign off as evidence of
+
+00:34:08.600 --> 00:34:08.920
+accuracy.
+
+00:34:10.320 --> 00:34:13.280
+Maya now has the one sentence version for
+her director,
+
+00:34:14.020 --> 00:34:18.400
+a model that continues text plausibly and
+has no way to tell you when it is
+
+00:34:18.400 --> 00:34:18.660
+guessing.
+
+00:34:19.380 --> 00:34:25.240
+Her next question is what is inside the
+box the transformer of section 4.2.
+
+00:34:26.540 --> 00:34:30.820
+Why does pinning not stop a scheduled
+shutdown and what goes in the same
+
+00:34:30.820 --> 00:34:31.900
+process as the pin?
+
+00:34:40.290 --> 00:34:44.950
+Pinning fixes which version you call, so
+it stops silent drift, but the
+
+00:34:44.950 --> 00:34:47.170
+provider can still retire that snapshot.
+
+00:34:48.250 --> 00:34:53.330
+GPT-4-0613 shuts down on 23 October,
+
+00:34:53.490 --> 00:34:59.130
+2026, so the calendar of retirements
+belongs in the same process as the pin.
+
+00:34:59.130 --> 00:35:00.170
+What
+
+00:35:01.580 --> 00:35:05.340
+is perplexity? What is the value for a
+uniform choice over 10 words?
+
+00:35:05.920 --> 00:35:06.940
+And what are the two cautions?
+
+00:35:15.420 --> 00:35:19.820
+It is the exponential of the average
+negative log probability of the real next
+
+00:35:19.820 --> 00:35:20.300
+tokens.
+
+00:35:21.020 --> 00:35:21.840
+Lower is better.
+
+00:35:22.700 --> 00:35:25.460
+Uniform over 10 words gives exactly 10.
+
+00:35:26.140 --> 00:35:29.680
+It depends on the tokenizer and it says
+nothing about truth.
+
+00:35:31.820 --> 00:35:35.440
+Why is the model knows it not an
+acceptable answer in design review?
+
+00:35:36.160 --> 00:35:37.300
+And what grounding cost.
+
+00:35:45.740 --> 00:35:50.800
+Because the model has no internal
+representation of truth, so an ungrounded
+
+00:35:50.800 --> 00:35:55.540
+factual answer is a bet, and a plausible
+answer is how a lost bet looks.
+
+00:35:56.320 --> 00:35:58.720
+Supply the facts and constrain the model
+to them.
+
+00:35:59.420 --> 00:36:05.020
+The cost is extra tokens, a retrieval
+system someone owns, and sometimes an
+
+00:36:05.020 --> 00:36:06.780
+answer of I cannot find it.
+
+00:36:09.060 --> 00:36:10.600
+The mnemonic is spar then facts.
+
+00:36:10.600 --> 00:36:15.600
+Fax. Spa is the loop. Score every token,
+pick one, append it, repeat until
+
+00:36:15.600 --> 00:36:20.660
+stop. Picture a parrot that goes to
+school, pre-training, then supervised fine
+
+00:36:20.660 --> 00:36:24.580
+-tuning, then RLA-chef, until it becomes
+the chat model you call.
+
+00:36:25.320 --> 00:36:29.220
+It rolls dice to pick each next word and
+its calendar is stopped at the cutoff
+
+00:36:29.220 --> 00:36:29.640
+date.
+
+00:36:30.360 --> 00:36:31.440
+That is the section structure,
+
+00:36:32.160 --> 00:36:34.980
+the loop, and the two training phases
+behind it.
+
+00:36:35.640 --> 00:36:38.340
+Fax is the second layer, the five
+consequences.
+
+00:36:39.360 --> 00:36:43.840
+Falsehoods fluently after the cutoff
+control by prompt tosses that differ,
+
+00:36:44.180 --> 00:36:45.080
+shifts with versions.
+
+00:36:46.080 --> 00:36:49.000
+The rule, never ask an LLM what it knows.
+
+00:36:50.060 --> 00:36:51.920
+Supply the facts and constrain it to them.
+
+00:36:52.980 --> 00:36:57.480
+Close your eyes and picture the parrot
+going to school, rolling its dice with
+
+00:36:57.480 --> 00:36:58.160
+its stopped calendar.
+
+00:36:59.240 --> 00:37:01.760
+Now say spar, then fax back to me and the
+rule.
+
+00:37:01.760 --> 00:37:01.860
+school.
+
