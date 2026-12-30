@@ -1,2019 +1,2722 @@
 WEBVTT
 
-00:00:00.110 --> 00:00:03.090
-Welcome to Chapter 11, Introduction to
-Rag.
+00:00:00.500 --> 00:00:05.744
+Welcome to Chapter 11: Introduction to
+RAG. Across 22 sections and all 79 book
 
-00:00:03.770 --> 00:00:08.070
-Across 22 topics we will cover every core
-mechanism, failure mode and
+00:00:05.744 --> 00:00:11.392
+diagrams, we will walk through every core
+mechanism, failure mode, and architectural
 
-00:00:08.070 --> 00:00:12.630
-architectural decision with space recall
-checks and a chapter memory hook at
+00:00:11.392 --> 00:00:16.300
+decision, with spaced recall checks and a
+chapter memory hook at the end.
 
-00:00:12.630 --> 00:00:12.970
-the end.
+00:00:16.800 --> 00:00:21.646
+Our chapter opens on a Sunday night. A
+case handler pastes an assistant's line
 
-00:00:13.830 --> 00:00:15.570
-Our chapter opens on a Sunday night.
+00:00:21.646 --> 00:00:26.865
+into a dispute decision saying an approved
+refund settles within 30 days. The policy
 
-00:00:16.190 --> 00:00:20.290
-A case handler pastes an assistance line
-into a dispute decision, saying an
+00:00:26.865 --> 00:00:31.587
+had already changed, but nothing in the
+assistant's reply warned that it was
 
-00:00:20.290 --> 00:00:22.150
-approved refund settles within 30 days.
+00:00:31.587 --> 00:00:36.247
+speaking from an old snapshot. On a
+teaching-composite platform serving 4.2
 
-00:00:23.110 --> 00:00:27.030
-The policy had already changed, but
-nothing in the assistance reply warned
-that
+00:00:36.247 --> 00:00:41.528
+million daily active users and 180 million
+model calls a month, a calm wrong sentence
 
-00:00:27.030 --> 00:00:28.710
-it was speaking from an old snapshot.
+00:00:41.528 --> 00:00:45.877
+is not a freak accident; it is a rate.
+Priya sends Maya Chen one clear
 
-00:00:28.710 --> 00:00:28.990
-snapshot.
+00:00:45.877 --> 00:00:50.723
+instruction: measure before you build. By
+Friday, Maya must produce a one-page
 
-00:00:29.810 --> 00:00:34.610
-On a teaching composite platform serving
-4.2 million daily active users and 180
+00:00:50.723 --> 00:00:55.383
+decision record showing what RAG fixes,
+what it does not fix, and the exact
 
-00:00:34.610 --> 00:00:38.510
-million model calls a month, a calm, wrong
-sentence is not a free accident.
+00:00:55.383 --> 00:00:56.750
+numbers that prove it.
 
-00:00:39.290 --> 00:00:39.730
-It is a rate.
+00:00:57.533 --> 00:01:02.328
+Look at the week's map in the book. Maya
+does not start by picking a vector
 
-00:00:40.670 --> 00:00:42.590
-Pre-a-sense Maya Chen one-clear
-instruction.
+00:01:02.328 --> 00:01:07.123
+database or a cloud vendor. Monday
+establishes why closed-book answers fail
 
-00:00:43.310 --> 00:00:44.490
-Measure before you build.
+00:01:07.123 --> 00:01:12.174
+and which lever fixes which bug. Tuesday
+maps indexing versus querying, the six
 
-00:00:45.290 --> 00:00:49.890
-By Friday, Maya must produce a one-page
-decision record showing what rag fixes,
+00:01:12.174 --> 00:01:16.969
+components, and naive versus advanced and
+modular RAG. Wednesday builds the
 
-00:00:50.290 --> 00:00:53.270
-what it does not fix and the exact numbers
-that prove it.
+00:01:16.969 --> 00:01:22.340
+evaluation metrics, failure catalogue, and
+security controls. Thursday prices tokens
 
-00:00:53.830 --> 00:00:55.330
-Look at the week's map in the book.
+00:01:22.340 --> 00:01:27.263
+and tests build versus buy. Friday locks
+the golden set, regression gate, and
 
-00:00:56.110 --> 00:00:59.030
-Maya does not start by picking a vector
-database or a cloud vendor.
+00:01:27.263 --> 00:01:28.733
+signed decision record.
 
-00:00:59.690 --> 00:01:03.730
-Monday establishes why closed book answers
-fail and which lever fixes which
+00:01:39.233 --> 00:01:43.678
+A crucial rule runs through this entire
+chapter. The platform scale figures are
 
-00:01:03.730 --> 00:01:04.070
-bug.
+00:01:43.678 --> 00:01:48.347
+teaching composites, and the code runs on
+a deterministic 22-passage kit with hand-
 
-00:01:05.090 --> 00:01:06.490
-Tuesday Maps Indexing vs.
+00:01:48.347 --> 00:01:52.903
+made embedders and a stand-in generator.
+None of those counts rank real models or
 
-00:01:06.630 --> 00:01:09.750
-Querying, the six components and Naive vs.
+00:01:52.903 --> 00:01:56.898
+vendors. They prove mechanisms
+reproducibly offline. In production, you
 
-00:01:10.390 --> 00:01:11.450
-Advanced and Modular Rag.
+00:01:56.898 --> 00:02:01.229
+reproduce the mechanism on your own
+versioned golden set so that on the worst
 
-00:01:12.470 --> 00:01:16.410
-Wednesday builds the evaluation metrics,
-failure catalog and security controls.
+00:02:01.229 --> 00:02:05.223
+evening of the quarter, you can show
+exactly which claims were checked.
 
-00:01:17.430 --> 00:01:20.110
-Thursday prices tokens and tests build vs.
+00:02:06.033 --> 00:02:10.179
+Take a look at this diagram from the book
+on 11.0 The Story That Frames This
 
-00:01:20.370 --> 00:01:20.410
-buy.
+00:02:10.179 --> 00:02:14.542
+Chapter. It traces the flow starting at
+Eight months of building, moving through
 
-00:01:21.450 --> 00:01:25.250
-Friday locks the golden set, regression
-gate and signed decision record.
+00:02:14.542 --> 00:02:18.852
+Six months of acceptable use, and ending
+at Renewed for three years. Notice how
 
-00:01:25.250 --> 00:01:25.950
-A
+00:02:18.852 --> 00:02:21.033
+each step connects directly to the next.
 
-00:01:35.940 --> 00:01:37.940
-crucial role runs through this entire
-chapter.
+00:02:31.533 --> 00:02:36.213
+Take a look at this diagram from the book
+on 11.0 The Story That Frames This
 
-00:01:38.700 --> 00:01:41.980
-The platform scale figures are teaching
-composites, and the code runs on a
+00:02:36.213 --> 00:02:40.892
+Chapter. It traces the flow starting at
+Sunday a stale answer in a decision,
 
-00:01:41.980 --> 00:01:45.980
-deterministic 22-passage kit with handmade
-embedders and a stand-in generator.
+00:02:40.892 --> 00:02:45.879
+moving through Monday the story, what RAG
+is, cutoff versus, and ending at Review
 
-00:01:46.940 --> 00:01:49.080
-None of those counts rank real models of
-vendors.
+00:02:45.879 --> 00:02:50.620
+with Priya six numbers, one verdict, two
+lists. Notice how each step connects
 
-00:01:49.940 --> 00:01:52.080
-They prove mechanisms reproducibly
-offline.
+00:02:50.620 --> 00:02:51.913
+directly to the next.
 
-00:01:53.080 --> 00:01:57.200
-In production, you reproduce the mechanism
-on your own versioned golden set so
+00:03:02.400 --> 00:03:07.371
+Take a look at this diagram from the book
+on 11.0 The Story That Frames This
 
-00:01:57.200 --> 00:02:00.320
-that on the worst evening of the quarter,
-you can show exactly which claims
+00:03:07.371 --> 00:03:12.472
+Chapter. It traces the flow starting at A
+stale answer pasted into a decision,
 
-00:02:00.320 --> 00:02:00.800
-were checked.
+00:03:12.472 --> 00:03:18.032
+moving through Retrieve, augment, generate
+(11.1, and ending at Cost per query, k and
 
-00:02:01.700 --> 00:02:05.980
-Remember, Maya's Sunday rule fluency hides
-staleness.
+00:03:18.032 --> 00:03:22.610
+chunk size (11.11. Notice how each step
+connects directly to the next.
 
-00:02:06.680 --> 00:02:10.320
-A confident wrong sentence and a confident
-right sentence read identically.
+00:03:33.433 --> 00:03:38.151
+Remember Maya's Sunday rule: fluency hides
+staleness. A confident wrong sentence and
 
-00:02:10.960 --> 00:02:13.280
-So always measure your baseline before you
-build.
+00:03:38.151 --> 00:03:41.913
+a confident right sentence read
+identically, so always measure your
 
-00:02:14.320 --> 00:02:19.300
-The quick reference jargon table collects
-37 rag terms so the rest of the
+00:03:41.913 --> 00:03:43.373
+baseline before you build.
 
-00:02:19.300 --> 00:02:24.160
-chapter reads cleanly. 16 are foundational
-terms, re-anchored on Maya's dispute
+00:03:44.533 --> 00:03:49.114
+The quick-reference jargon table collects
+37 RAG terms so the rest of the chapter
 
-00:02:24.160 --> 00:02:29.180
-ticket workflow and 21 are new terms
-covering retrieval metrics, answer of
+00:03:49.114 --> 00:03:53.751
+reads cleanly. Sixteen are foundational
+terms re-anchored on Maya's dispute-ticket
 
-00:02:29.180 --> 00:02:33.160
-faithfulness, prompt injection, security
-trimming and evaluation gates.
+00:03:53.751 --> 00:03:58.218
+workflow, and 21 are new terms covering
+retrieval metrics, answer faithfulness,
 
-00:02:34.180 --> 00:02:39.000
-Any figure tagged measured on a fake comes
-from the fixed 22 passage kit with a
+00:03:58.218 --> 00:04:02.516
+prompt injection, security trimming, and
+evaluation gates. Any figure tagged
 
-00:02:39.000 --> 00:02:42.260
-deterministic stand-in generator never
-from a live production model.
+00:04:02.516 --> 00:04:07.152
+Measured on a fake comes from the fixed
+22-passage kit with a deterministic stand-
 
-00:02:43.240 --> 00:02:47.820
-Rather than memorizing 37 rows
-alphabetically, group them into four
-engineering
-
-00:02:47.820 --> 00:02:48.280
-jobs.
-
-00:02:49.280 --> 00:02:50.220
-First, the problem vocabulary,
-
-00:02:51.040 --> 00:02:53.420
-knowledge cut-off, staleness and
-hallucination.
-
-00:02:53.420 --> 00:02:58.700
-Second, search and indexing, chunks,
-embeddings, dense retrieval,
-
-00:02:59.200 --> 00:03:00.880
-BM25 and re-rangers.
-
-00:03:02.020 --> 00:03:02.820
-Third, measurement.
-
-00:03:03.580 --> 00:03:07.560
-Heat rate, recall, context precision,
-faithfulness and abstention.
-
-00:03:08.460 --> 00:03:09.500
-Fourth, security.
-
-00:03:10.540 --> 00:03:11.280
-Indirect prompt injection,
-
-00:03:12.140 --> 00:03:14.660
-delimiter escape and server-side security
-trimming.
-
-00:03:15.520 --> 00:03:17.800
-37 terms fall into four jobs.
-
-00:03:18.460 --> 00:03:20.720
-Failures, search metrics and security.
-
-00:03:20.720 --> 00:03:25.660
-And whenever you see measured on a fake,
-remember it proves a mechanism, not a
-
-00:03:25.660 --> 00:03:25.800
-vendor.
-
-00:03:27.220 --> 00:03:30.620
-Early editions embedded static drawn
-images that could quietly drift out of
-
-00:03:30.620 --> 00:03:34.660
-sync with revised prose. This edition
-replaces them with inline mermaid flow
-
-00:03:34.660 --> 00:03:38.440
-charts versioned right alongside the text,
-keeping the older images archived in
-
-00:03:38.440 --> 00:03:42.080
-Appendix 11A. Each topic section includes
-at least four diagrams,
-
-00:03:42.880 --> 00:03:44.460
-covering process flow, decision
-comparisons,
-
-00:03:45.300 --> 00:03:45.700
-worked-k values,
-
-00:03:46.400 --> 00:03:50.480
-and code flow. Every number printed in a
-diagram is either a labelled story
-
-00:03:50.480 --> 00:03:54.520
-figure, output from a code block in the
-same section or arithmetic shown in the
-
-00:03:54.520 --> 00:03:58.280
-text. And if a diagram ever disagrees with
-the prose, the prose is right.
-
-00:03:59.460 --> 00:04:03.420
-Version diagrams are text, right beside
-the prose, keep at least four views per
-
-00:04:03.420 --> 00:04:06.880
-topic. And remember that if a diagram and
-the text ever disagree, the text
-
-00:04:06.880 --> 00:04:07.140
-wins.
-
-00:04:08.500 --> 00:04:10.100
-Picture a student in an exam hall.
-
-00:04:10.800 --> 00:04:14.600
-Closed book, she relies only on memory and
-guesses fluently when memory is thin
-
-00:04:14.600 --> 00:04:18.700
-or outdated. Open book, you hand her the
-three or four most relevant current
-
-00:04:18.700 --> 00:04:22.620
-pages for each question. She still reads
-and reasons, but now she can point to
-
-00:04:22.620 --> 00:04:26.060
-the exact page she used. That is
-retrieval-augmented generation.
-
-00:04:26.840 --> 00:04:31.000
-Before the model answers, retrieval
-fetches the closest passages, augmentation
-
-00:04:31.000 --> 00:04:34.480
-places them beside the question in the
-prompt, and generation writes an answer
-
-00:04:34.480 --> 00:04:35.520
-grounded in those passages.
-
-00:04:36.680 --> 00:04:38.320
-Look at the three-step contract in the
-diagram.
-
-00:04:38.980 --> 00:04:40.140
-Retrieval does not write prose.
-
-00:04:40.700 --> 00:04:42.480
-It hands back candidate passages with
-metadata.
-
-00:04:42.480 --> 00:04:46.820
-data. Augmentation does not search, it
-packs those passages into a prompt with
-
-00:04:46.820 --> 00:04:47.440
-grounding instructions.
-
-00:04:48.220 --> 00:04:50.120
-Generation does not own the knowledge
-base.
-
-00:04:50.640 --> 00:04:54.100
-It synthesizes an answer strictly from the
-supplied context and
-
-00:05:03.980 --> 00:05:06.880
-cites its source. Going open book is not
-free.
-
-00:05:07.600 --> 00:05:08.520
-You pay every day,
-
-00:05:09.240 --> 00:05:11.820
-an index to keep fresh, a pipeline to
-monitor,
-
-00:05:12.560 --> 00:05:16.680
-extra context tokens in every prompt, and
-a new attack surface because
-
-00:05:16.680 --> 00:05:18.320
-retrieved documents enter the prompt.
-
-00:05:19.160 --> 00:05:22.700
-You even pay that tax on questions the
-model would have answered right from
-
-00:05:22.700 --> 00:05:22.940
-memory.
-
-00:05:23.880 --> 00:05:27.940
-You accept the cost because the day's
-memory is wrong, look identical to the
-
-00:05:27.940 --> 00:05:28.720
-days it is right.
-
-00:05:29.620 --> 00:05:33.060
-Where a wrong answer costs more than a
-lookup, retrieval is part of
-
-00:05:33.060 --> 00:05:34.600
-correctness, not an optimization.
-
-00:05:36.080 --> 00:05:37.320
-Think Open Book Exam.
-
-00:05:38.260 --> 00:05:39.640
-RAG does not make the model smarter.
-
-00:05:40.520 --> 00:05:43.920
-It makes every answer come with a current
-page number, so the model reasons
-
-00:05:43.920 --> 00:05:45.300
-instead of recalling. calling.
-
-00:05:46.660 --> 00:05:51.480
-In my a Sunday incident, why did the
-assistant give a wrong refund window and
-
-00:05:51.480 --> 00:05:53.060
-what instruction did pre-assend?
-
-00:06:00.590 --> 00:06:04.250
-The assistant answered from a frozen
-snapshot, taken before the policy changed,
-
-00:06:04.670 --> 00:06:06.870
-with nothing warning the handler it was
-old.
-
-00:06:07.530 --> 00:06:08.270
-Pre-assent one instruction,
-
-00:06:08.970 --> 00:06:11.910
-measure before you build, and never let
-fluency stand in for evidence.
-
-00:06:13.110 --> 00:06:16.990
-A model's training data is a photograph of
-the world taken on one day.
-
-00:06:17.690 --> 00:06:21.110
-Ask about a policy changed after that date
-and the model has two choices.
-
-00:06:21.830 --> 00:06:25.710
-Admit it does not know, or guess by
-writing the most likely fluent
-
-00:06:25.710 --> 00:06:26.210
-continuation.
-
-00:06:27.190 --> 00:06:30.590
-Because the language model has no separate
-flags separating verified memory
-
-00:06:30.590 --> 00:06:31.970
-from plausible continuation,
-
-00:06:32.830 --> 00:06:36.270
-stale answers and invented answers arrive
-in the same calm voice.
-
-00:06:37.070 --> 00:06:38.690
-Crucially, they need different cures.
-
-00:06:39.490 --> 00:06:43.390
-Stailness needs an external update path
-via retrieval while invention needs
-
-00:06:43.390 --> 00:06:45.310
-grounding rules and permission to abstain.
-
-00:06:45.910 --> 00:06:48.490
-This diagram separates the two failure
-families.
-
-00:06:48.490 --> 00:06:52.650
-release. Extrinsic or open world
-hallucination happens when a model invents
-
-00:06:52.650 --> 00:06:57.550
-facts beyond its memory. Intrinsic or
-ungrounded hallucination happens even
-
-00:06:57.550 --> 00:07:01.490
-inside rag when the model contradicts or
-stretches the passages you handed it.
-
-00:07:02.250 --> 00:07:06.290
-Groundedness checks catch the second
-family while fresh retrieval cures the cut
-
-00:07:06.290 --> 00:07:06.470
-off.
-
-00:07:17.040 --> 00:07:19.180
-Giving the model permission to refuse is
-essential,
-
-00:07:19.920 --> 00:07:21.780
-but the refusal threshold is a trade off.
-
-00:07:22.360 --> 00:07:25.160
-Set it to lose and the model still guesses
-on unsupported
-
-00:07:49.500 --> 00:07:54.660
-What are the three steps of RAG and what
-daily cost you pay even when memory
-
-00:07:54.660 --> 00:07:55.320
-would have been Right.
-
-00:08:03.030 --> 00:08:04.370
-Retrieve, augment and generate.
-
-00:08:05.010 --> 00:08:07.330
-Every day you pay for in-ex fresheners,
-pipeline monitoring,
-
-00:08:08.050 --> 00:08:10.970
-extra-context tokens in the prompt, and a
-new security service.
-
-00:08:11.490 --> 00:08:13.930
-Worth it whenever a wrong answer costs
-more than a look up.
-
-00:08:14.850 --> 00:08:19.390
-On Monday afternoon, Meyer runs the closed
-book stand-in on six test questions.
-
-00:08:20.470 --> 00:08:22.410
-Only two come back right and four are
-wrong.
-
-00:08:23.130 --> 00:08:25.270
-Crucially, the four errors are not the
-same bug.
-
-00:08:25.970 --> 00:08:29.610
-Three recite an outdated policy sentence,
-while the fourth, a subscription
-
-00:08:29.610 --> 00:08:33.670
-question, invents a rule about duplicate
-charges that has nothing to do with
-
-00:08:33.670 --> 00:08:38.330
-it. Remember, these counts are measured on
-the deterministic fake kit to prove
-
-00:08:38.330 --> 00:08:40.890
-the mechanism, not to benchmark a real
+00:04:07.152 --> 00:04:09.923
+in generator, never from a live production
 model.
 
-00:08:41.890 --> 00:08:43.410
-Put all full levers side by side.
+00:04:10.733 --> 00:04:15.048
+Rather than memorising 37 rows
+alphabetically, group them into four
 
-00:08:43.970 --> 00:08:47.910
-Prompt engineering is the free lever, it
-sets grounding and refusal rules, but
+00:04:15.048 --> 00:04:20.007
+engineering jobs. First, the problem
+vocabulary: knowledge cutoff, staleness,
 
-00:08:47.910 --> 00:08:49.790
-cannot supply facts the model has never
-seen.
+00:04:20.007 --> 00:04:24.708
+and hallucination. Second, search and
+indexing: chunks, embeddings, dense
 
-00:08:50.450 --> 00:08:53.190
-Fine tuning changes the person, not the
-filing cabinet.
+00:04:24.708 --> 00:04:29.666
+retrieval, BM25, and rerankers. Third,
+measurement: hit rate, recall, context
 
-00:08:53.810 --> 00:08:56.950
-Great for domain style and behavior, poor
-for fast-changing policies.
+00:04:29.666 --> 00:04:34.432
+precision, faithfulness, and abstention.
+Fourth, security: indirect prompt
 
-00:08:57.850 --> 00:09:01.390
-Long context stuffs everything into the
-prompt, which works for small static
+00:04:34.432 --> 00:04:38.553
+injection, delimiter escape, and server-
+side security trimming.
 
-00:09:01.390 --> 00:09:05.430
-collections, but gets expensive and loses
-per user access filtering at scale.
+00:04:39.700 --> 00:04:44.432
+Thirty-seven terms fall into four jobs:
+failures, search, metrics, and security.
 
-00:09:06.290 --> 00:09:09.270
+00:04:44.432 --> 00:04:49.046
+And whenever you see Measured on a fake,
+remember it proves a mechanism, not a
+
+00:04:49.046 --> 00:04:49.460
+vendor.
+
+00:04:50.633 --> 00:04:54.978
+Earlier editions embedded static drawn
+images that could quietly drift out of
+
+00:04:54.978 --> 00:04:58.985
+sync with revised prose. This edition
+replaces them with inline Mermaid
+
+00:04:58.985 --> 00:05:03.668
+flowcharts versioned right alongside the
+text, keeping the older images archived in
+
+00:05:03.668 --> 00:05:08.239
+Appendix 11A. Each topic section includes
+at least four diagrams covering process
+
+00:05:08.239 --> 00:05:12.414
+flow, decision comparisons, worked kit
+values, and code flow. Every number
+
+00:05:12.414 --> 00:05:17.098
+printed in a diagram is either a labelled
+story figure, output from a code block in
+
+00:05:17.098 --> 00:05:21.668
+the same section, or arithmetic shown in
+the text—and if a diagram ever disagrees
+
+00:05:21.668 --> 00:05:23.643
+with the prose, the prose is right.
+
+00:05:24.767 --> 00:05:29.282
+Version diagrams as text right beside the
+prose, keep at least four views per topic,
+
+00:05:29.282 --> 00:05:33.207
+and remember that if a diagram and the
+text ever disagree, the text wins.
+
+00:05:34.367 --> 00:05:38.685
+Picture a student in an exam hall. Closed-
+book, she relies only on memory and
+
+00:05:38.685 --> 00:05:42.947
+guesses fluently when memory is thin or
+outdated. Open-book, you hand her the
+
+00:05:42.947 --> 00:05:47.376
+three or four most relevant current pages
+for each question. She still reads and
+
+00:05:47.376 --> 00:05:51.638
+reasons, but now she can point to the
+exact page she used. That is retrieval-
+
+00:05:51.638 --> 00:05:55.901
+augmented generation. Before the model
+answers, retrieval fetches the closest
+
+00:05:55.901 --> 00:06:00.551
+passages, augmentation places them beside
+the question in the prompt, and generation
+
+00:06:00.551 --> 00:06:02.987
+writes an answer grounded in those
+passages.
+
+00:06:03.800 --> 00:06:08.232
+Look at the three-step contract in the
+diagram. Retrieval does not write prose;
+
+00:06:08.232 --> 00:06:12.720
+it hands back candidate passages with
+metadata. Augmentation does not search; it
+
+00:06:12.720 --> 00:06:17.151
+packs those passages into a prompt with
+grounding instructions. Generation does
+
+00:06:17.151 --> 00:06:21.583
+not own the knowledge base; it synthesises
+an answer strictly from the supplied
+
+00:06:21.583 --> 00:06:23.210
+context and cites its source.
+
+00:06:33.700 --> 00:06:38.406
+Going open-book is not free. You pay every
+day: an index to keep fresh, a pipeline to
+
+00:06:38.406 --> 00:06:42.780
+monitor, extra context tokens in every
+prompt, and a new attack surface because
+
+00:06:42.780 --> 00:06:47.320
+retrieved documents enter the prompt. You
+even pay that tax on questions the model
+
+00:06:47.320 --> 00:06:52.026
+would have answered right from memory. You
+accept the cost because the days memory is
+
+00:06:52.026 --> 00:06:56.290
+wrong look identical to the days it is
+right. Where a wrong answer costs more
+
+00:06:56.290 --> 00:07:00.110
+than a lookup, retrieval is part of
+correctness, not an optimisation.
+
+00:07:00.900 --> 00:07:05.325
+Take a look at this diagram from the book
+on 11.1 What Is RAG and Why It Exists. It
+
+00:07:05.325 --> 00:07:09.697
+traces the flow starting at Closed-book
+assistant answers from the model's memory,
+
+00:07:09.697 --> 00:07:13.962
+moving through The policy changed after
+the snapshot — stale answers, and ending
+
+00:07:13.962 --> 00:07:18.121
+at Still true — a wrong or ignored passage
+gives a wrong. Notice how each step
+
+00:07:18.121 --> 00:07:19.720
+connects directly to the next.
+
+00:07:30.233 --> 00:07:34.729
+Take a look at this diagram from the book
+on Where RAG is used, in the platform's
+
+00:07:34.729 --> 00:07:39.447
+terms. It traces the flow starting at Q4 —
+money back is late, moving through Closed-
+
+00:07:39.447 --> 00:07:43.942
+book path search the model's memory, and
+ending at Answer — the current sentence,
+
+00:07:43.942 --> 00:07:47.383
+source P4. Notice how each step connects
+directly to the next.
+
+00:07:57.900 --> 00:08:02.774
+Take a look at this diagram from the book
+on When RAG is overkill. It traces the
+
+00:08:02.774 --> 00:08:07.770
+flow starting at What is wrong — missing
+facts or wrong behaviour?, moving through
+
+00:08:07.770 --> 00:08:12.522
+tone, format, and ending at Use RAG.
+Notice how each step connects directly to
+
+00:08:12.522 --> 00:08:13.070
+the next.
+
+00:08:23.567 --> 00:08:29.489
+Take a look at this diagram from the book
+on 11.1 What Is RAG and Why It Exists. It
+
+00:08:29.489 --> 00:08:35.268
+traces the flow starting at The same six
+queries and the same 22 passages, moving
+
+00:08:35.268 --> 00:08:41.047
+through Closed-book 2 of 6 correct, and
+ending at Wrong — Q5 P5 retrieved at rank
+
+00:08:41.047 --> 00:08:46.327
+2, P2 sentence chosen. Notice how each
+step connects directly to the next.
+
+00:08:57.167 --> 00:09:01.728
+Think open-book exam: RAG does not make
+the model smarter; it makes every answer
+
+00:09:01.728 --> 00:09:05.947
+come with a current page number so the
+model reasons instead of recalling.
+
+00:09:07.100 --> 00:09:12.193
+In Maya's Sunday incident, why did the
+assistant give a wrong refund window, and
+
+00:09:12.193 --> 00:09:14.230
+what instruction did Priya send?
+
+00:09:21.633 --> 00:09:26.466
+The assistant answered from a frozen
+snapshot taken before the policy changed,
+
+00:09:26.466 --> 00:09:31.422
+with nothing warning the handler it was
+old. Priya sent one instruction: measure
+
+00:09:31.422 --> 00:09:35.263
+before you build, and never let fluency
+stand in for evidence.
+
+00:09:36.467 --> 00:09:41.451
+A model's training data is a photograph of
+the world taken on one day. Ask about a
+
+00:09:41.451 --> 00:09:46.254
+policy changed after that date and the
+model has two choices: admit it does not
+
+00:09:46.254 --> 00:09:51.178
+know, or guess by writing the most likely
+fluent continuation. Because a language
+
+00:09:51.178 --> 00:09:55.311
+model has no separate flag separating
+verified memory from plausible
+
+00:09:55.311 --> 00:10:00.114
+continuation, stale answers and invented
+answers arrive in the same calm voice.
+
+00:10:00.114 --> 00:10:04.794
+Crucially, they need different cures:
+staleness needs an external update path
+
+00:10:04.794 --> 00:10:09.597
+via retrieval, while invention needs
+grounding rules and permission to abstain.
+
+00:10:10.400 --> 00:10:14.445
+This diagram separates the two failure
+families. Extrinsic or open-world
+
+00:10:14.445 --> 00:10:18.940
+hallucination happens when a model invents
+facts beyond its memory. Intrinsic or
+
+00:10:18.940 --> 00:10:23.322
+ungrounded hallucination happens even
+inside RAG when the model contradicts or
+
+00:10:23.322 --> 00:10:27.479
+stretches the passages you handed it.
+Groundedness checks catch the second
+
+00:10:27.479 --> 00:10:30.120
+family, while fresh retrieval cures the
+cutoff.
+
+00:10:40.633 --> 00:10:45.476
+Giving the model permission to refuse is
+essential, but the refusal threshold is a
+
+00:10:45.476 --> 00:10:50.260
+trade-off. Set it too loose and the model
+still guesses on unsupported questions.
+
+00:10:50.260 --> 00:10:54.926
+Set it too strict and helpful, answerable
+questions get rejected unnecessarily.
+
+00:10:54.926 --> 00:10:59.769
+Never trust a vendor default; calibrate
+your abstention threshold against measured
+
+00:10:59.769 --> 00:11:02.663
+accuracy and refusal rates on your own
+questions.
+
+00:11:03.467 --> 00:11:08.961
+Take a look at this diagram from the book
+on 11.2 The Problem: Knowledge Cutoff and
+
+00:11:08.961 --> 00:11:14.257
+Hallucination. It traces the flow starting
+at Snapshot taken P1, P4, P6 still in
+
+00:11:14.257 --> 00:11:19.751
+their old wording, moving through 12 Aug
+2026 P1 rewritten, and ending at Open-book
+
+00:11:19.751 --> 00:11:24.981
+answer — within the published window.
+Notice how each step connects directly to
+
+00:11:24.981 --> 00:11:25.577
+the next.
+
+00:11:36.067 --> 00:11:41.349
+Take a look at this diagram from the book
+on 11.2 The Problem: Knowledge Cutoff and
+
+00:11:41.349 --> 00:11:46.378
+Hallucination. It traces the flow starting
+at Four ways to be fluent and wrong,
+
+00:11:46.378 --> 00:11:51.660
+moving through Temporal confusion Q1, Q4,
+Q6 — the old sentence, and ending at Cure
+
+00:11:51.660 --> 00:11:56.307
+— check the citation. Notice how each step
+connects directly to the next.
+
+00:12:06.800 --> 00:12:11.371
+Take a look at this diagram from the book
+on RAG reduces hallucination and does not
+
+00:12:11.371 --> 00:12:15.612
+remove it. It traces the flow starting at
+Retrieve the top k passages for the
+
+00:12:15.612 --> 00:12:20.018
+question, moving through Does the best
+passage score at or above the threshold?,
+
+00:12:20.018 --> 00:12:24.203
+and ending at Reject and escalate to a
+person. Notice how each step connects
+
+00:12:24.203 --> 00:12:25.360
+directly to the next.
+
+00:12:35.867 --> 00:12:41.211
+Take a look at this diagram from the book
+on 11.2 The Problem: Knowledge Cutoff and
+
+00:12:41.211 --> 00:12:46.683
+Hallucination. It traces the flow starting
+at Q4 — money back is late, moving through
+
+00:12:46.683 --> 00:12:51.448
+SNAPSHOTV1['P4'] ...must settle to the
+customer within, and ending at Same
+
+00:12:51.448 --> 00:12:56.727
+passage id, same topic, different words.
+Notice how each step connects directly to
+
+00:12:56.727 --> 00:12:57.307
+the next.
+
+00:13:08.133 --> 00:13:12.488
+Separate the two bugs every time: cure
+stale answers with a fresh update path,
+
+00:13:12.488 --> 00:13:16.955
+and cure invented answers with permission
+to say nothing, calibrated on your own
+
+00:13:16.955 --> 00:13:17.513
+questions.
+
+00:13:18.667 --> 00:13:23.600
+What are the three steps of RAG, and what
+daily cost do you pay even when memory
+
+00:13:23.600 --> 00:13:24.957
+would have been right?
+
+00:13:32.367 --> 00:13:37.367
+Retrieve, augment, and generate. Every day
+you pay for index freshness, pipeline
+
+00:13:37.367 --> 00:13:42.367
+monitoring, extra context tokens in the
+prompt, and a new security surface—worth
+
+00:13:42.367 --> 00:13:45.617
+it whenever a wrong answer costs more than
+a lookup.
+
+00:13:46.833 --> 00:13:51.531
+On Monday afternoon, Maya runs the closed-
+book stand-in on 6 test questions. Only 2
+
+00:13:51.531 --> 00:13:55.614
+come back right and 4 are wrong.
+Crucially, the 4 errors are not the same
+
+00:13:55.614 --> 00:13:59.585
+bug: 3 recite an outdated policy sentence,
+while the 4th—a subscription
+
+00:13:59.585 --> 00:14:04.004
+question—invents a rule about duplicate
+charges that has nothing to do with it.
+
+00:14:04.004 --> 00:14:08.310
+Remember these counts are measured on the
+deterministic fake kit to prove the
+
+00:14:08.310 --> 00:14:10.603
+mechanism, not to benchmark a real model.
+
+00:14:11.400 --> 00:14:15.740
+Put all four levers side by side. Prompt
+engineering is the free lever—it sets
+
+00:14:15.740 --> 00:14:20.079
+grounding and refusal rules, but cannot
+supply facts the model has never seen.
+
+00:14:20.079 --> 00:14:24.641
+Fine-tuning changes the person, not the
+filing cabinet: great for domain style and
+
+00:14:24.641 --> 00:14:28.759
+behaviour, poor for fast-changing
+policies. Long context stuffs everything
+
+00:14:28.759 --> 00:14:33.209
+into the prompt, which works for small
+static collections but gets expensive and
+
+00:14:33.209 --> 00:14:37.660
+loses per-user access filtering at scale.
 RAG changes what the model sees at the
+
+00:14:37.660 --> 00:14:38.940
 moment of the question.
 
-00:09:10.270 --> 00:09:11.430
-Look at the lever decision flow.
+00:14:39.733 --> 00:14:43.936
+Look at the lever decision flow. Maya's
+rule is simple: choose the lever you can
 
-00:09:12.070 --> 00:09:12.910
-Maya's rule is simple.
+00:14:43.936 --> 00:14:47.982
+undo fastest that still closes the
+measured gap. She pairs a grounding prompt
 
-00:09:13.610 --> 00:09:16.670
-Choose the lever you can undo fastest that
-still closes the measured gap.
+00:14:47.982 --> 00:14:52.132
+rule with retrieval and leaves fine-tuning
+untouched. Yes, retrieval sends more
 
-00:09:17.330 --> 00:09:20.290
-She pairs a grounding prompt rule with
-retrieval and leaves fine-tuning
+00:14:52.132 --> 00:14:56.440
+tokens per request than a tuned model, but
+a wrong dispute decision costs far more
 
-00:09:20.290 --> 00:09:20.410
-untouched.
+00:14:56.440 --> 00:14:57.543
+than a longer prompt.
 
-00:09:21.410 --> 00:09:24.890
-Yes, retrieval sends motto-cance-per-
-request than a tuned model, but a wrong
+00:15:08.033 --> 00:15:12.916
+Take a look at this diagram from the book
+on What each lever changes, and what it
 
-00:09:24.890 --> 00:09:27.510
-dispute decision costs far more than a
-longer prompt.
+00:15:12.916 --> 00:15:17.980
+cannot. It traces the flow starting at The
+same model, four ways to adapt it, moving
 
-00:09:27.510 --> 00:09:28.490
-picked
+00:15:17.980 --> 00:15:22.621
+through Prompt engineering changes — the
+request text cannot —, and ending at
 
-00:09:38.730 --> 00:09:41.030
-the lever you can undo fastest that closes
-the gap.
+00:15:22.621 --> 00:15:27.323
+Friday — rebuild the pile. Notice how each
+step connects directly to the next.
 
-00:09:41.590 --> 00:09:45.850
-Prompt rules first, rag for changing
-facts, and remember, fine-tuning changes
+00:15:37.833 --> 00:15:42.873
+Take a look at this diagram from the book
+on The rule of order. It traces the flow
 
-00:09:45.850 --> 00:09:47.550
-the person, not the filing cabinet.
+00:15:42.873 --> 00:15:47.544
+starting at A task with a gap, moving
+through Are the facts missing, old, or
 
-00:09:48.730 --> 00:09:52.630
+00:15:47.544 --> 00:15:52.522
+private?, and ending at Then measure on
+the same questions (11.8. Notice how each
+
+00:15:52.522 --> 00:15:54.673
+step connects directly to the next.
+
+00:16:05.167 --> 00:16:10.627
+Take a look at this diagram from the book
+on 11.3 RAG vs Fine-Tuning vs Prompt
+
+00:16:10.627 --> 00:16:16.297
+Engineering, and vs a Long Context. It
+traces the flow starting at k = 0 prompt —
+
+00:16:16.297 --> 00:16:21.687
+rule, markers, question 43.3 token, moving
+through Top 3 passages 114.7 token
+
+00:16:21.687 --> 00:16:27.217
+proxies, ratio 2.65 5 of 6, and ending at
+Pile larger than the window cannot be
+
+00:16:27.217 --> 00:16:31.907
+stuffed at all. Notice how each step
+connects directly to the next.
+
+00:16:42.400 --> 00:16:47.034
+Take a look at this diagram from the book
+on 11.3 RAG vs Fine-Tuning vs Prompt
+
+00:16:47.034 --> 00:16:51.491
+Engineering, and vs a Long Context. It
+traces the flow starting at A Need —
+
+00:16:51.491 --> 00:16:56.185
+facts, behaviour, citation, access, size,
+moving through Step 1 always — prompt
+
+00:16:56.185 --> 00:17:00.760
+engineering, and ending at Fine-tuning
+last, after a measured prompt failure.
+
+00:17:00.760 --> 00:17:03.790
+Notice how each step connects directly to
+the next.
+
+00:17:14.300 --> 00:17:19.241
+Take a look at this diagram from the book
+on 11.3 RAG vs Fine-Tuning vs Prompt
+
+00:17:19.241 --> 00:17:23.803
+Engineering, and vs a Long Context. It
+traces the flow starting at P4 is
+
+00:17:23.803 --> 00:17:28.807
+rewritten again after the memory was
+refreshed, moving through Refreshed memory
+
+00:17:28.807 --> 00:17:33.622
+still holds the old sentence, and ending
+at Repair needs another refresh — 6
+
+00:17:33.622 --> 00:17:38.310
+passages rewritten in. Notice how each
+step connects directly to the next.
+
+00:17:49.133 --> 00:17:53.824
+Pick the lever you can undo fastest that
+closes the gap: prompt rules first, RAG
+
+00:17:53.824 --> 00:17:58.514
+for changing facts, and remember fine-
+tuning changes the person, not the filing
+
+00:17:58.514 --> 00:17:58.983
+cabinet.
+
+00:18:00.133 --> 00:18:04.323
 Why can't the same cure fix both knowledge
-cut off and hallucination?
+cutoff and hallucination?
 
-00:10:00.450 --> 00:10:03.810
-Stailness happens because training weights
-are frozen, so it needs a fresh
+00:18:11.733 --> 00:18:16.316
+Staleness happens because training weights
+are frozen, so it needs a fresh update
 
-00:10:03.810 --> 00:10:05.070
-update path through retrieval.
+00:18:16.316 --> 00:18:20.559
+path through retrieval. Invention happens
+because the model predicts fluent
 
-00:10:05.750 --> 00:10:09.330
-Invention happens because the model
-predicts fluent continuations when it
-lacks
+00:18:20.559 --> 00:18:24.915
+continuations when it lacks facts, so it
+needs grounding rules and a measured
 
-00:10:09.330 --> 00:10:13.010
-facts, so it needs grounding rules and a
-measured app extension threshold.
+00:18:24.915 --> 00:18:26.103
+abstention threshold.
 
-00:10:13.010 --> 00:10:13.150
-shown.
-
-00:10:14.310 --> 00:10:18.150
+00:18:27.300 --> 00:18:31.212
 RAG sounds like one program, but
 architecturally it is two separate
-programs
 
-00:10:18.150 --> 00:10:22.390
-sharing a data store. Indexing runs
-offline over documents and you pay once
-per
+00:18:31.212 --> 00:18:35.826
+programs sharing a data store. Indexing
+runs offline over documents and you pay
 
-00:10:22.390 --> 00:10:25.610
-document, like a librarian cataloging
-books before readers arrive.
+00:18:35.826 --> 00:18:40.205
+once per document—like a librarian
+cataloguing books before readers arrive.
 
-00:10:26.410 --> 00:10:30.270
-Quaring runs online on every user question
-with a person waiting and you pay
+00:18:40.205 --> 00:18:44.526
+Querying runs online on every user
+question with a person waiting, and you
 
-00:10:30.270 --> 00:10:34.290
-once per question. Separating them sharply
-is the first thing a reviewer checks
+00:18:44.526 --> 00:18:48.964
+pay once per question. Separating them
+sharply is the first thing a reviewer
 
-00:10:34.290 --> 00:10:39.070
-because every cost spike, bug and security
-hold belongs to one phase or the
+00:18:48.964 --> 00:18:53.870
+checks, because every cost spike, bug, and
+security hole belongs to one phase or the
 
-00:10:39.070 --> 00:10:42.310
-other. In the architecture In the
-architecture diagram, notice the manifest
+00:18:53.870 --> 00:18:54.220
+other.
 
-00:10:42.310 --> 00:10:46.790
-linking both sides. If indexing used
-Embedded A with the specific chunking rule
+00:18:55.033 --> 00:18:59.416
+In the architecture diagram, notice the
+manifest linking both sides. If indexing
 
-00:10:46.790 --> 00:10:50.050
-and normalization, querying must use the
-exact same settings.
+00:18:59.416 --> 00:19:03.909
+used embedder A with a specific chunking
+rule and normalisation, querying must use
 
-00:10:50.710 --> 00:10:54.270
-An index that cannot declare how it was
-built will still return top-key vectors
+00:19:03.909 --> 00:19:08.347
+the exact same settings. An index that
+cannot declare how it was built will still
 
-00:10:54.270 --> 00:10:56.950
-with full confidence and be silently
-wrong.
+00:19:08.347 --> 00:19:11.853
+return top-k vectors with full
+confidence—and be silently wrong.
 
-00:11:07.560 --> 00:11:11.640
+00:19:22.367 --> 00:19:26.521
 Treat the index manifest as a non-
-negotiable contract between phases.
+negotiable contract between phases. Record
 
-00:11:12.460 --> 00:11:14.640
-Record the Embedded version, vector
-dimension,
+00:19:26.521 --> 00:19:30.892
+the embedder version, vector dimension,
+chunking recipe, and document timestamps,
 
-00:11:15.360 --> 00:11:17.640
-chunking recipe and document time stamps.
+00:19:30.892 --> 00:19:34.938
+and check them before querying. And know
+when to skip this entire two-phase
 
-00:11:17.640 --> 00:11:19.660
-and check them before querying.
+00:19:34.938 --> 00:19:38.985
+machinery: if your corpus is small,
+static, and public enough to fit in the
 
-00:11:20.580 --> 00:11:23.260
-And know when to skip this entire two-
-phase machinery.
+00:19:38.985 --> 00:19:41.467
+prompt window, stuff it in the prompt
+instead.
 
-00:11:24.240 --> 00:11:28.500
-If your corpus is small, static, and
-public enough to fit in the prompt window,
+00:19:42.267 --> 00:19:46.964
+Take a look at this diagram from the book
+on 11.4 RAG Architecture Overview:
 
-00:11:28.900 --> 00:11:30.200
-stuff it in the prompt instead.
+00:19:46.964 --> 00:19:52.094
+Indexing and Querying. It traces the flow
+starting at Source file or record, moving
 
-00:11:31.600 --> 00:11:33.920
+00:19:52.094 --> 00:19:56.853
+through Chunks id, text, offsets, and
+ending at Cited answer. Notice how each
+
+00:19:56.853 --> 00:19:59.017
+step connects directly to the next.
+
+00:20:09.533 --> 00:20:14.481
+Take a look at this diagram from the book
+on The manifest: the thread between the
+
+00:20:14.481 --> 00:20:19.245
+phases. It traces the flow starting at
+Index built with the concept model, dim
+
+00:20:19.245 --> 00:20:24.070
+256, moving through Query embedded with
+the same model?, and ending at Manifest
+
+00:20:24.070 --> 00:20:28.651
+check on every query turns it into a
+refusal. Notice how each step connects
+
+00:20:28.651 --> 00:20:29.933
+directly to the next.
+
+00:20:40.433 --> 00:20:45.333
+Take a look at this diagram from the book
+on Debug left to right. It traces the flow
+
+00:20:45.333 --> 00:20:50.175
+starting at Loader — is the text right?,
+moving through Chunker — does a chunk hold
+
+00:20:50.175 --> 00:20:54.608
+the whole fact?, and ending at No fault
+found. Notice how each step connects
+
+00:20:54.608 --> 00:20:55.833
+directly to the next.
+
+00:21:06.333 --> 00:21:11.715
+Take a look at this diagram from the book
+on One question, end to end. It traces the
+
+00:21:11.715 --> 00:21:16.711
+flow starting at P4 at index time — 'A
+refund that was approved... the, moving
+
+00:21:16.711 --> 00:21:22.093
+through Embedded in a batch of 22, stored
+under id P4, and ending at Answer — the P4
+
+00:21:22.093 --> 00:21:26.833
+sentence, cited id P4. Notice how each
+step connects directly to the next.
+
+00:21:37.667 --> 00:21:41.996
 Keep two programs and one manifest in
-mind.
+mind: indexing pays per document offline,
 
-00:11:34.660 --> 00:11:36.280
-Indexing pays per document offline,
+00:21:41.996 --> 00:21:46.490
+querying pays per question online, and the
+manifest guarantees both speak the same
 
-00:11:37.060 --> 00:11:38.440
-querying pays per question online,
+00:21:46.490 --> 00:21:47.367
+vector language.
 
-00:11:39.160 --> 00:11:41.920
-and the manifest guarantees both speak the
-same vector language.
-
-00:11:43.420 --> 00:11:46.540
+00:21:48.533 --> 00:21:53.034
 Priya asks Maya the reviewer's question
-for every box in the diagram.
+for every box in the diagram: what did you
 
-00:11:46.540 --> 00:11:51.340
-What did you decide? What is the default
-and what is getting a wrong cost?
+00:21:53.034 --> 00:21:57.700
+decide, what is the default, and what does
+getting it wrong cost? A RAG system is six
 
-00:11:52.580 --> 00:11:54.620
-A rack system is six components in a line.
+00:21:57.700 --> 00:22:02.201
+components in a line. The loader decides
+what text ever enters the system—and gets
 
-00:11:55.340 --> 00:11:58.740
-The loader decides what text ever enters
-the system and gets the least
+00:22:02.201 --> 00:22:06.702
+the least attention despite causing the
+ugliest silent drops. The chunker sets the
 
-00:11:58.740 --> 00:12:00.760
-attention despite causing the ugliest
-silent drops.
+00:22:06.702 --> 00:22:11.093
+retrievable unit. The embedder defines
+similarity. The store handles persistence
 
-00:12:01.600 --> 00:12:04.660
-The chunker sets the retrievable unit, the
-embedded defined similarity,
+00:22:11.093 --> 00:22:15.319
+and metadata filtering. The retriever
+chooses which passages advance. And the
 
-00:12:05.480 --> 00:12:07.460
-the store handles persistence and metadata
-filtering,
+00:22:15.319 --> 00:22:18.283
+generator decides whether to answer, cite,
+or abstain.
 
-00:12:08.220 --> 00:12:11.480
-the retriever chooses which passage is
-advanced and the generator decides
+00:22:19.067 --> 00:22:23.877
+Look at how faults propagate downstream.
+If the loader mangles a policy table or
 
-00:12:11.480 --> 00:12:13.740
-whether to answer, cite or abstain.
+00:22:23.877 --> 00:22:28.927
+strips an effective-date header, no amount
+of prompt tuning at box 6 can recover it.
 
-00:12:14.440 --> 00:12:19.180
-Look at how false propagate If the loader
-mangles a policy table or strips an
+00:22:28.927 --> 00:22:33.918
+Start with a clean measurable baseline: a
+verified loader, simple chunker, standard
 
-00:12:19.180 --> 00:12:22.860
-effective date header, no amount of prompt
-tuning at box 6 can recover it.
+00:22:33.918 --> 00:22:38.427
+embedder, filterable store, top-3
+retriever, and a generator that cites and
 
-00:12:23.440 --> 00:12:24.920
-Start with a clean measurable baseline.
+00:22:38.427 --> 00:22:43.057
+abstains. Always inspect the first
+component's output before tuning the last.
 
-00:12:25.800 --> 00:12:30.900
-A verified loader, simple chunker,
-standard embedder, filterable store, top 3
+00:22:53.567 --> 00:22:58.261
+Take a look at this diagram from the book
+on The cheap-to-expensive ladder. It
 
-00:12:30.900 --> 00:12:33.420
-retriever, and a generator that sites and
-abstains.
+00:22:58.261 --> 00:23:03.135
+traces the flow starting at 1 Read the
+output of each stage for a sample of real,
 
-00:12:34.180 --> 00:12:37.440
-Always inspect the first components output
-before tuning the last.
+00:23:03.135 --> 00:23:08.009
+moving through 2 Fix the generator prompt
+— grounding rule, cite, and ending at 8
 
-00:12:48.440 --> 00:12:50.040
-Remember the 6 boxes in order.
+00:23:08.009 --> 00:23:12.583
+Fix or replace the loader 12.2 cost — re-
+run. Notice how each step connects
 
-00:12:50.040 --> 00:12:54.560
-Order, Loader, Chunker, Embedder, Store,
-Retriever, Generator.
+00:23:12.583 --> 00:23:13.847
+directly to the next.
 
-00:12:55.460 --> 00:12:59.340
-And inspect upstream first, because the
-fault is cheapest where it is made and
+00:23:24.333 --> 00:23:29.136
+Take a look at this diagram from the book
+on Chunk size: coherence against
 
-00:12:59.340 --> 00:13:00.440
-dearest where it is felt.
+00:23:29.136 --> 00:23:34.199
+granularity. It traces the flow starting
+at Size 60, overlap 0 9 chunks 0 of 6
 
-00:13:01.660 --> 00:13:06.900
-In Maya's Monday's 6th question fake it
-baseline, what were the four errors and
+00:23:34.199 --> 00:23:39.261
+sentences whole 5, moving through Size
+160, overlap 40 4 chunks 5 of 6 whole 3
 
-00:13:06.900 --> 00:13:08.360
+00:23:39.261 --> 00:23:44.519
+different, and ending at too large. Notice
+how each step connects directly to the
+
+00:23:44.519 --> 00:23:44.843
+next.
+
+00:23:55.333 --> 00:24:02.130
+Take a look at this diagram from the book
+on k: cost against precision. It traces
+
+00:24:02.130 --> 00:24:09.011
+the flow starting at k 0 43.3 tokens ratio
+1.00 0 of 6 correct, moving through k 1
+
+00:24:09.011 --> 00:24:15.976
+66.3 tokens ratio 1.53 precision 0.833 5
+of 6, and ending at k 22, everything 569.3
+
+00:24:15.976 --> 00:24:22.773
+tokens ratio 13.14 precision. Notice how
+each step connects directly to the next.
+
+00:24:33.267 --> 00:24:38.540
+Take a look at this diagram from the book
+on A worked example: one question through
+
+00:24:38.540 --> 00:24:43.432
+the six components. It traces the flow
+starting at Loader read 498 characters
+
+00:24:43.432 --> 00:24:48.387
+from the handbook, moving through Chunker
+size 160, overlap 40 4 chunks 5 of 6
+
+00:24:48.387 --> 00:24:53.407
+sentences, and ending at Answer is cut off
+— the policy sentence runs past the.
+
+00:24:53.407 --> 00:24:56.647
+Notice how each step connects directly to
+the next.
+
+00:25:07.467 --> 00:25:12.327
+Remember the six boxes in order—Loader,
+Chunker, Embedder, Store, Retriever,
+
+00:25:12.327 --> 00:25:17.252
+Generator—and inspect upstream first,
+because a fault is cheapest where it is
+
+00:25:17.252 --> 00:25:19.427
+made and dearest where it is felt.
+
+00:25:20.600 --> 00:25:25.486
+In Maya's Monday six-question fake-kit
+baseline, what were the four errors, and
+
+00:25:25.486 --> 00:25:27.280
 why did she skip fine-tuning?
 
-00:13:15.870 --> 00:13:20.030
+00:25:34.667 --> 00:25:39.107
 Three errors recited outdated policy text
 and the fourth invented an unrelated
 
-00:13:20.030 --> 00:13:23.810
-duplicate charges rule. She skipped fine-
-tuning because it changes the person,
+00:25:39.107 --> 00:25:43.833
+duplicate-charges rule. She skipped fine-
+tuning because it changes the person, not
 
-00:13:24.270 --> 00:13:27.870
-not the filing cabinet, and chose the
-fastest and doable levers, a grounding
+00:25:43.833 --> 00:25:48.387
+the filing cabinet, and chose the fastest
+undoable levers: a grounding rule plus
 
-00:13:27.870 --> 00:13:28.590
-rule plus retrieval.
+00:25:48.387 --> 00:25:48.957
+retrieval.
 
-00:13:29.690 --> 00:13:31.730
-Think about dictionary versus a reference
-library.
+00:25:50.167 --> 00:25:54.624
+Think of a dictionary versus a reference
+librarian. Naive RAG is the dictionary:
 
-00:13:32.610 --> 00:13:33.710
-NaiveRag is the dictionary.
+00:25:54.624 --> 00:25:58.970
+embed the question, grab the nearest
+passages, and hand them to the generator.
 
-00:13:34.570 --> 00:13:37.690
-Embed the question, grabbed the nearest
-passages, and haded them to the
-
-00:13:37.690 --> 00:13:37.950
-generator.
-
-00:13:38.910 --> 00:13:42.910
-It breaks when a user half remembers a
+00:25:58.970 --> 00:26:03.371
+It breaks when a user half-remembers a
 term, asks for an exact receipt code, or
 
-00:13:42.910 --> 00:13:44.070
-asks two questions at once.
+00:26:03.371 --> 00:26:07.884
+asks two questions at once. Advanced RAG
+adds pre-retrieval query improvement and
 
-00:13:45.290 --> 00:13:48.810
-AdvancedRag adds pre-treat retrieval query
-improvement and posts retrieval re
+00:26:07.884 --> 00:26:12.397
+post-retrieval reranking or compression.
+Modular RAG adds routing across multiple
 
-00:13:48.810 --> 00:13:49.830
--ranking or compression. expression.
+00:26:12.397 --> 00:26:17.077
+catalogues, such as sending exact codes to
+lexical search and prose to dense search.
 
-00:13:50.610 --> 00:13:55.230
-Modular rag adds routing across multiple
-catalogs, such as sending exact codes
+00:26:17.867 --> 00:26:22.193
+Look closely at what a second-stage
+reranker can and cannot do. Retrieve wide
 
-00:13:55.230 --> 00:13:57.690
-to lexical search and pros to dense
-search.
+00:26:22.193 --> 00:26:26.632
+and re-score improves ranking order, so
+the right passage moves to rank 1—but a
 
-00:13:58.610 --> 00:14:02.530
-Look closely at what a second stage re-
-ranker can and cannot do.
+00:26:26.632 --> 00:26:31.296
+reranker can never rescue a passage that
+the first stage failed to retrieve at all.
 
-00:14:03.310 --> 00:14:07.970
-Retrieve wide and rescore improves ranking
-order so the right passage moves to
+00:26:31.296 --> 00:26:33.207
+Its ceiling is first-stage recall.
 
-00:14:07.970 --> 00:14:08.510
-rank 1.
+00:26:43.700 --> 00:26:48.497
+Never climb from Naive to Modular for
+resume value. Measure Naive first. Add a
 
-00:14:09.250 --> 00:14:13.030
-But a re-ranker can never rescue a passage
-that the first stage failed to
+00:26:48.497 --> 00:26:52.926
+router only when a distinct class of
+queries—like exact ticket IDs—fails
 
-00:14:13.030 --> 00:14:16.330
-retrieve at all. call. Its ceiling is
-first stage recall.
+00:26:52.926 --> 00:26:57.784
+differently, and prefer a deterministic
+rule over an LLM router whenever a rule
 
-00:14:27.120 --> 00:14:29.960
-Never climb from knife to modular for
-resume value.
+00:26:57.784 --> 00:27:02.397
+works: zero extra model call, and
+identical behaviour on Monday and Friday.
 
-00:14:30.640 --> 00:14:35.180
-Measure knife first. Add a router only
-when a distinct class of queries like
-
-00:14:35.180 --> 00:14:37.220
-exactick it IDs fails differently.
-
-00:14:38.140 --> 00:14:42.060
-And prefer a deterministic rule over an
-LLM router whenever a rule works.
-
-00:14:42.660 --> 00:14:46.440
-Zero extra model call and identical
-behavior on Monday and Friday.
-
-00:14:47.260 --> 00:14:50.080
+00:27:02.397 --> 00:27:05.780
 Every module is a bet that a specific
 number will move.
 
-00:14:51.280 --> 00:14:54.540
-Naive, advanced and modular are shapes,
-not a ladder.
+00:27:06.567 --> 00:27:11.764
+Take a look at this diagram from the book
+on 11.6 Types of RAG: Naive, Advanced,
 
-00:14:55.260 --> 00:14:59.360
-Every extra module is a bet that a named
-metric will move, and a rule beats a
+00:27:11.764 --> 00:27:17.027
+Modular. It traces the flow starting at
+Naive RAG embed, search, generate, moving
 
-00:14:59.360 --> 00:15:01.340
-model router whenever a rule will do.
+00:27:17.027 --> 00:27:22.484
+through Weakness — rare identifiers, noisy
+top k, two, and ending at Weakness — more
 
-00:15:02.340 --> 00:15:05.520
+00:27:22.484 --> 00:27:27.682
+parts to build, test and keep in step.
+Notice how each step connects directly to
+
+00:27:27.682 --> 00:27:28.267
+the next.
+
+00:27:38.767 --> 00:27:45.117
+Take a look at this diagram from the book
+on 11.6 Types of RAG: Naive, Advanced,
+
+00:27:45.117 --> 00:27:51.150
+Modular. It traces the flow starting at
+Lexical only hit@1 0.667, MRR 0.742,
+
+00:27:51.150 --> 00:27:57.659
+moving through Pool 3 then rerank hit@1
+0.667 pool holds a relevant, and ending at
+
+00:27:57.659 --> 00:28:03.930
+Lesson — a wide pool can undo it. Notice
+how each step connects directly to the
+
+00:28:03.930 --> 00:28:04.327
+next.
+
+00:28:14.833 --> 00:28:19.819
+Take a look at this diagram from the book
+on 11.6 Types of RAG: Naive, Advanced,
+
+00:28:19.819 --> 00:28:24.555
+Modular. It traces the flow starting at
+why did the refund fail with E-4012,
+
+00:28:24.555 --> 00:28:29.541
+moving through Rule — does the question
+hold an identifier that some, and ending
+
+00:28:29.541 --> 00:28:34.215
+at Abstains — could not find supporting
+text. Notice how each step connects
+
+00:28:34.215 --> 00:28:35.523
+directly to the next.
+
+00:28:46.033 --> 00:28:50.364
+Take a look at this diagram from the book
+on Choosing, and the habit behind it. It
+
+00:28:50.364 --> 00:28:54.695
+traces the flow starting at Does the right
+passage appear in a wide pool, top 10?,
+
+00:28:54.695 --> 00:28:58.762
+moving through Fix the first stage
+coverage, chunking, embedder a, and ending
+
+00:28:58.762 --> 00:29:02.829
+at Measure again keep the module only if a
+number moved. Notice how each step
+
+00:29:02.829 --> 00:29:04.413
+connects directly to the next.
+
+00:29:14.900 --> 00:29:20.655
+Take a look at this diagram from the book
+on Where the variants live in the book. It
+
+00:29:20.655 --> 00:29:26.272
+traces the flow starting at The retriever
+of this chapter naive, one index, moving
+
+00:29:26.272 --> 00:29:32.096
+through Hybrid search 13.2 Rerankers 13.3,
+and ending at GraphRAG, Chapter 14. Notice
+
+00:29:32.096 --> 00:29:35.110
+how each step connects directly to the
+next.
+
+00:29:45.933 --> 00:29:51.806
+Naive, Advanced, and Modular are shapes,
+not a ladder. Every extra module is a bet
+
+00:29:51.806 --> 00:29:57.678
+that a named metric will move—and a rule
+beats a model router whenever a rule will
+
+00:29:57.678 --> 00:29:57.893
+do.
+
+00:29:59.067 --> 00:30:03.069
 Why treat indexing and querying as two
-separate programs?
+separate programs, and what binds them
 
-00:15:06.160 --> 00:15:07.040
-And what binds them together?
+00:30:03.069 --> 00:30:03.537
+together?
 
-00:15:14.650 --> 00:15:18.990
+00:30:10.933 --> 00:30:15.587
 Indexing runs offline and pays once per
-document, while querying runs online
+document, while querying runs online with
 
-00:15:18.990 --> 00:15:21.230
-with a user waiting and pays per question.
+00:30:15.587 --> 00:30:20.356
+a user waiting and pays per question. The
+index manifest binds them so both use the
 
-00:15:21.230 --> 00:15:25.730
-The index manifest binds them so both use
-the exact same embedder and recipe.
+00:30:20.356 --> 00:30:24.263
+exact same embedder and recipe; without
+it, an index fails silently.
 
-00:15:26.210 --> 00:15:28.030
-Without it, an index fails silently.
+00:30:25.467 --> 00:30:30.786
+Think of a pilot flying a plane. Holding a
+turn is skill—nobody opens a manual for
 
-00:15:29.390 --> 00:15:30.730
-Think of a pilot flying a plane.
+00:30:30.786 --> 00:30:36.235
+that. Checking a revised airport procedure
+is a specific, changing fact that must be
 
-00:15:31.290 --> 00:15:33.810
-Holding a turn is scale. Nobody opens a
-manual for that.
+00:30:36.235 --> 00:30:41.295
+right—that is when the pilot opens the
+manual. RAG is the manual. Five reasons
 
-00:15:34.370 --> 00:15:38.730
-Checking a revised airport procedure is a
-specific changing fact that must be
+00:30:41.295 --> 00:30:46.550
+point toward it: changing facts, private
+or user-scoped records, audit citations,
 
-00:15:38.730 --> 00:15:41.130
-right. That is when the pilot opens the
-manual.
+00:30:46.550 --> 00:30:51.480
+large corpora, and high cost of wrong
+answers. Four reasons point away: pure
 
-00:15:41.870 --> 00:15:42.750
-Rag is the manual.
+00:30:51.480 --> 00:30:56.411
+style or skill tasks, small static public
+text that fits cleanly via context
 
-00:15:43.690 --> 00:15:44.990
-Five reasons point toward it.
+00:30:56.411 --> 00:31:01.211
+stuffing, latency budgets that forbid
+retrieval, or teams with no owner to
 
-00:15:45.450 --> 00:15:49.530
-Changing facts, private or user scoped
-records, audit citations, locations,
+00:31:01.211 --> 00:31:03.417
+maintain the index and golden set.
 
-00:15:49.850 --> 00:15:52.270
-large corpora and high cost of wrong
-answers.
-
-00:15:53.010 --> 00:15:57.810
-Four reasons point away. Pure style or
-skill tasks, small static public text
-
-00:15:57.810 --> 00:16:02.210
-that fits cleanly via context stuffing,
-latency budgets that forbid retrieval
-
-00:16:02.210 --> 00:16:05.770
-or teams with no owner to maintain the
-index and golden set.
-
-00:16:06.570 --> 00:16:08.630
+00:31:04.200 --> 00:31:09.069
 Teams routinely forget context stuffing.
-
-00:16:09.310 --> 00:16:13.190
 If everything the system needs fits on a
-few stable public pages, show the
 
-00:16:13.190 --> 00:16:14.590
-model those pages every time.
+00:31:09.069 --> 00:31:13.997
+few stable, public pages, show the model
+those pages every time: no search to miss
 
-00:16:15.090 --> 00:16:17.350
-No search to miss a passage, no index to
-drift.
+00:31:13.997 --> 00:31:18.686
+a passage, no index to drift. And remember
+the asymmetry of errors—if a silent
 
-00:16:17.350 --> 00:16:19.870
-and remember the asymmetry of errors.
+00:31:18.686 --> 00:31:23.194
+degradation would go unnoticed because
+answers stay fluent, you must fund a
 
-00:16:20.510 --> 00:16:24.370
-If a silent degradation would go unnoticed
-because answers stay fluent, you
+00:31:23.194 --> 00:31:26.680
+golden set and a release gate that can
+block a bad deploy.
 
-00:16:24.370 --> 00:16:27.910
-must fund a golden set and a release gate
-that can block a bad deploy.
+00:31:37.167 --> 00:31:42.027
+Take a look at this diagram from the book
+on The checklist as a function. It traces
 
-00:16:39.040 --> 00:16:43.380
+00:31:42.027 --> 00:31:46.830
+the flow starting at Used RAG where it was
+not needed, moving through Extra stage,
+
+00:31:46.830 --> 00:31:51.632
+extra tokens, an index to keep fresh cost,
+and ending at Decide with both numbers,
+
+00:31:51.632 --> 00:31:56.317
+scaled by the severity of a. Notice how
+each step connects directly to the next.
+
+00:32:06.833 --> 00:32:11.926
+Take a look at this diagram from the book
+on 11.7 When to Use RAG, and When Not To.
+
+00:32:11.926 --> 00:32:16.957
+It traces the flow starting at Rung 1 — a
+Slack thread 1 control a grounding rule,
+
+00:32:16.957 --> 00:32:22.049
+moving through Rung 2 — a support ticket 3
+controls add a golden-set, and ending at
+
+00:32:22.049 --> 00:32:26.773
+RAG needed, with all six. Notice how each
+step connects directly to the next.
+
+00:32:37.267 --> 00:32:41.696
+Take a look at this diagram from the book
+on Decision tree: the two questions that
+
+00:32:41.696 --> 00:32:45.963
+remain. It traces the flow starting at Do
+users rely on factual claims from the
+
+00:32:45.963 --> 00:32:50.122
+application?, moving through No RAG
+needed, and ending at On the kit — 3 of 6
+
+00:32:50.122 --> 00:32:54.227
+policy passages changed. Notice how each
+step connects directly to the next.
+
+00:33:04.733 --> 00:33:09.671
+Take a look at this diagram from the book
+on Maya's five requests, and what she says
+
+00:33:09.671 --> 00:33:14.021
+to each product manager. It traces the
+flow starting at Handler policy Q&A
+
+00:33:14.021 --> 00:33:18.723
+600,000 tokens, changes monthly, moving
+through Use RAG score 5 of 6, and ending
+
+00:33:18.723 --> 00:33:23.484
+at Use RAG score 6 of 6, access filter.
+Notice how each step connects directly to
+
+00:33:23.484 --> 00:33:24.013
+the next.
+
+00:33:34.833 --> 00:33:39.678
 Like a pilot opening the manual only for
-specific changing procedures, use RAG
+specific changing procedures, use RAG when
 
-00:16:43.380 --> 00:16:48.100
-when facts change, need citations or need
-access control and stuff the prompt
+00:33:39.678 --> 00:33:44.347
+facts change, need citations, or need
+access control—and stuff the prompt when a
 
-00:16:48.100 --> 00:16:50.480
-when a small static card suffices.
+00:33:44.347 --> 00:33:45.923
+small static card suffices.
 
-00:16:51.620 --> 00:16:56.260
-What are the six RAG components in order
+00:33:47.100 --> 00:33:50.801
+What are the six RAG components in order,
 and which one should you inspect first
 
-00:16:56.260 --> 00:16:57.040
-first when answers break.
+00:33:50.801 --> 00:33:51.680
+when answers break?
 
-00:17:04.710 --> 00:17:09.350
-Loader, chunker, imbedder, vector store,
-retriever and generator.
+00:33:59.067 --> 00:34:03.390
+Loader, chunker, embedder, vector store,
+retriever, and generator. Always inspect
 
-00:17:10.170 --> 00:17:13.970
-Always inspect the loaders output first
-because a fault is cheapest where it is
+00:34:03.390 --> 00:34:07.819
+the loader's output first, because a fault
+is cheapest where it is made and dearest
 
-00:17:13.970 --> 00:17:16.010
-made and dearest where it is felt.
+00:34:07.819 --> 00:34:08.727
+where it is felt.
 
-00:17:17.070 --> 00:17:21.750
-Turn is it good into numbers by splitting
-the librarian from the writer.
+00:34:09.933 --> 00:34:14.236
+Turn 'Is it good?' into numbers by
+splitting the librarian from the writer.
 
-00:17:22.830 --> 00:17:25.290
+00:34:14.236 --> 00:34:19.056
 Four distinct failures need four distinct
-metrics.
+metrics. For the librarian, recall and hit
 
-00:17:26.510 --> 00:17:30.310
-For the librarian, recall and hit rate ask
-whether the right passage was
+00:34:19.056 --> 00:34:23.531
+rate ask whether the right passage was
+fetched at all, while context precision
 
-00:17:30.310 --> 00:17:34.930
-fetched at all. While context position and
-rank order ask whether it landed at
-
-00:17:34.930 --> 00:17:37.170
+00:34:23.531 --> 00:34:28.121
+and rank order ask whether it landed at
 the top or got buried under distractors.
 
-00:17:37.810 --> 00:17:41.210
+00:34:28.121 --> 00:34:32.137
 For the writer, faithfulness checks
 whether every claim comes from the
 
-00:17:41.210 --> 00:17:41.850
-retrieved passages.
+00:34:32.137 --> 00:34:36.899
+retrieved passages, while answer relevancy
+and abstention check whether it actually
 
-00:17:42.690 --> 00:17:46.670
-While answer relevancy and abstention,
-check whether it actually answered the
+00:34:36.899 --> 00:34:40.743
+answered the question—or honestly refused
+when evidence was absent.
 
-00:17:46.670 --> 00:17:49.890
-question or honestly refused when evidence
-was absent.
-
-00:17:50.970 --> 00:17:53.650
+00:34:41.533 --> 00:34:46.019
 Notice why a single retrieval metric
-misleads.
+misleads. Two retrievers can post the
 
-00:17:54.070 --> 00:17:56.990
-Two retrievers can post the exact same hit
-rate at 3.
+00:34:46.019 --> 00:34:51.171
+exact same hit rate at 3, yet one puts the
+winning policy passage at rank 1 while the
 
-00:17:57.370 --> 00:18:01.330
-Yet one puts the winning policy passage at
-rank 1 while the other buries it at
+00:34:51.171 --> 00:34:55.717
+other buries it at rank 3 beneath
+distractors. Pair hit rate or recall with
 
-00:18:01.330 --> 00:18:02.770
-rank 3 beneath the distractors.
+00:34:55.717 --> 00:34:59.293
+rank-sensitive precision so order
+regressions stay visible.
 
-00:18:03.370 --> 00:18:07.390
-Pair, hit rate or recall with rank-
-sensitive precision so order regressions
+00:35:09.800 --> 00:35:14.078
+Metrics are not a certificate of safety;
+they describe behaviour only on the
 
-00:18:07.390 --> 00:18:07.930
-stay visible.
+00:35:14.078 --> 00:35:18.582
+questions you labelled. Resist building a
+bloated 10-metric dashboard before you
 
-00:18:18.660 --> 00:18:20.260
-Metrics are not a certificate of safety.
+00:35:18.582 --> 00:35:22.691
+know which component each number
+diagnoses. As Maya's notebook puts it: a
 
-00:18:20.940 --> 00:18:23.120
-They describe behavior only on the
-questions you labelled.
+00:35:22.691 --> 00:35:26.632
+metric that cannot tell you which
+component to fix is a feeling with a
 
-00:18:23.920 --> 00:18:27.640
-Resist building a bloated 10 metric
-dashboard before you know which component
+00:35:26.632 --> 00:35:27.420
+decimal point.
 
-00:18:27.640 --> 00:18:28.540
-each number diagnoses.
+00:35:28.233 --> 00:35:32.851
+Take a look at this diagram from the book
+on 11.8 RAG Evaluation Metrics. It traces
 
-00:18:29.620 --> 00:18:33.180
-As Maya's notebook puts it, a metric that
-cannot tell you which component to
+00:35:32.851 --> 00:35:37.246
+the flow starting at Evaluating a RAG
+system, moving through RETRIEVAL LENS Did
 
-00:18:33.180 --> 00:18:35.240
-fix is a feeling with a decimal point.
+00:35:37.246 --> 00:35:41.696
+the librarian bring back the right, and
+ending at Whole system — answer correct,
 
-00:18:36.320 --> 00:18:38.340
+00:35:41.696 --> 00:35:45.813
+abstain rate, latency. Notice how each
+step connects directly to the next.
+
+00:35:56.300 --> 00:36:01.951
+Take a look at this diagram from the book
+on 11.8 RAG Evaluation Metrics. It traces
+
+00:36:01.951 --> 00:36:07.602
+the flow starting at rank 1 passage a not
+relevant, moving through rank 2 passage b
+
+00:36:07.602 --> 00:36:12.504
+RELEVANT, and ending at average
+precision@5 = 0.250 half plus half, over
+
+00:36:12.504 --> 00:36:16.180
+4. Notice how each step connects directly
+to the next.
+
+00:36:26.667 --> 00:36:31.429
+Take a look at this diagram from the book
+on 11.8 RAG Evaluation Metrics. It traces
+
+00:36:31.429 --> 00:36:36.191
+the flow starting at Hit rate or recall is
+low, moving through RETRIEVER The needed
+
+00:36:36.191 --> 00:36:40.723
+passage was not brought back —, and ending
+at THE LABELS The gold set no longer
+
+00:36:40.723 --> 00:36:44.797
+matches what users. Notice how each step
+connects directly to the next.
+
+00:36:55.633 --> 00:36:59.409
 Always split the librarian from the
-writer.
+writer: recall and precision grade the
 
-00:18:39.160 --> 00:18:40.820
-Recall and precision grade the librarian.
+00:36:59.409 --> 00:37:03.337
+librarian, faithfulness and relevancy
+grade the writer, and every metric must
 
-00:18:41.460 --> 00:18:43.120
-Faithfulness and relevancy grade the
-writer.
+00:37:03.337 --> 00:37:05.173
+point to the exact component to fix.
 
-00:18:43.980 --> 00:18:46.520
-And every metric must point to the exact
-component to fix.
+00:37:06.333 --> 00:37:10.743
+What is the ceiling of a second-stage
+reranker, and when should you add a new
 
-00:18:47.640 --> 00:18:50.820
-What is the ceiling of a second stage re-
-ranker?
+00:37:10.743 --> 00:37:11.373
+RAG module?
 
-00:18:51.300 --> 00:18:53.020
-And when should you add a new rag module?
+00:37:18.767 --> 00:37:23.096
+A reranker can improve rank order, but it
+can never rescue a passage that first-
 
-00:19:00.880 --> 00:19:04.720
-A re-ranker can improve rank order, but it
-can never rescue a passage that
+00:37:23.096 --> 00:37:27.426
+stage retrieval missed—its ceiling is
+first-stage recall. Only add a module when
 
-00:19:04.720 --> 00:19:05.880
-first stage retrieval missed.
+00:37:27.426 --> 00:37:29.537
+you can name the metric it should move.
 
-00:19:05.880 --> 00:19:07.880
-It's sealing his first stage recall.
-
-00:19:08.540 --> 00:19:11.440
-Only add a module when you can name the
-metric it should move.
-
-00:19:12.760 --> 00:19:16.380
+00:37:30.733 --> 00:37:35.295
 When a parcel arrives late, you open the
-tracking page to find the last good
+tracking page to find the last good scan;
 
-00:19:16.380 --> 00:19:16.620
-scan.
+00:37:35.295 --> 00:37:39.968
+a better pickup truck cannot fix a driver
+who misreads addresses. A RAG answer needs
 
-00:19:17.380 --> 00:19:19.920
-A better pickup truck cannot fix a driver
-who misreads addresses.
+00:37:39.968 --> 00:37:44.307
+the same tracking page across six failure
+modes: retrieval misses the passage,
 
-00:19:20.960 --> 00:19:24.020
-A rag answer needs the same tracking page
-across six failure modes.
+00:37:44.307 --> 00:37:48.089
+retrieved context is relevant but
+incomplete, the model ignores good
 
-00:19:25.020 --> 00:19:25.960
-Retrieval misses the passage.
+00:37:48.089 --> 00:37:52.762
+context, the model hallucinates beyond the
+context, stale duplicates outrank current
 
-00:19:26.780 --> 00:19:28.400
-Retrieved context is relevant but
-incomplete.
+00:37:52.762 --> 00:37:55.543
+text, or abstention and access boundaries
+misfire.
 
-00:19:29.500 --> 00:19:30.680
-The model ignores good context.
+00:37:56.333 --> 00:38:00.624
+Look at Maya's diagnostic habit in the
+diagram: plant the failure first. Before
 
-00:19:31.500 --> 00:19:32.980
-The model hallucinates beyond the context.
+00:38:00.624 --> 00:38:04.969
+trusting any metric or guard, inject a
+deliberate failure—such as a stale policy
 
-00:19:32.980 --> 00:19:37.120
-text, stale duplicates outrank current
-text, or abstention and access
+00:38:04.969 --> 00:38:09.478
+twin or missing passage—and confirm your
+probe lights up. Build regression fixtures
 
-00:19:37.120 --> 00:19:38.080
-boundaries misfire.
+00:38:09.478 --> 00:38:13.171
+early for retrieval misses,
+hallucinations, and stale twins, and add
 
-00:19:38.900 --> 00:19:40.940
-Look at Myers diagnostic habit in the
-diagram.
+00:38:13.171 --> 00:38:14.963
+the rest as traffic reveals them.
 
-00:19:41.780 --> 00:19:42.820
-Plant the failure first.
+00:38:25.467 --> 00:38:38.681
+Take a look at this diagram from the book
+on Debugging left to right: a diagnosis
 
-00:19:43.660 --> 00:19:47.720
-Before trusting any metric or guard,
-inject a deliberate failure, such as a
+00:38:38.681 --> 00:38:52.059
+you can run. It traces the flow starting
+at Is the relevant passage in the top k?,
 
-00:19:47.720 --> 00:19:51.100
-stale policy to win or missing passage and
-confirm your probe lights up.
+00:38:52.059 --> 00:39:05.273
+moving through Retrieval — modes 1 and 2
+fix chunking, embedder, k, and ending at
 
-00:19:51.820 --> 00:19:55.440
-Build regression fixtures early for
-retrieval misses, hallucinations and stale
+00:39:05.273 --> 00:39:18.651
+No failure at these four checks look at
+mode 6 next. Notice how each step connects
 
-00:19:55.440 --> 00:19:57.820
-twins, and add the rest as traffic reveals
-them.
+00:39:18.651 --> 00:39:22.077
+directly to the next.
 
-00:20:08.820 --> 00:20:10.880
-Treat every wrong rag answer like a late
-parcel.
+00:39:32.567 --> 00:39:37.224
+Take a look at this diagram from the book
+on How serious, how often: a grid you
 
-00:20:10.880 --> 00:20:15.280
-Check the tracking page to find the first
-broken stage, plant a failure to test
+00:39:37.224 --> 00:39:41.764
+should replace with your own. It traces
+the flow starting at Higher severity,
 
-00:20:15.280 --> 00:20:17.880
-your probe, and lock each mode into a
+00:39:41.764 --> 00:39:46.539
+moving through Mode 1 — retrieval miss
+common, damaging, visible to a, and ending
+
+00:39:46.539 --> 00:39:51.138
+at Mode 6 — cost and latency system works,
+bill does not. Notice how each step
+
+00:39:51.138 --> 00:39:52.907
+connects directly to the next.
+
+00:40:03.400 --> 00:40:08.801
+Take a look at this diagram from the book
+on The planted failures, and the metric
+
+00:40:08.801 --> 00:40:13.668
+each one moves. It traces the flow
+starting at Stale twin indexed, moving
+
+00:40:13.668 --> 00:40:19.002
+through Context precision 0.917 to 0.833
+answer correct 0.833, and ending at Hit
+
+00:40:19.002 --> 00:40:24.270
+rate 0.000 abstain rate 0.000 groundedness
+still. Notice how each step connects
+
+00:40:24.270 --> 00:40:25.670
+directly to the next.
+
+00:40:36.167 --> 00:40:41.616
+Take a look at this diagram from the book
+on 11.9 Common Failure Modes. It traces
+
+00:40:41.616 --> 00:40:46.864
+the flow starting at Q6 — proof the
+merchant must send, moving through Top 3 —
+
+00:40:46.864 --> 00:40:52.246
+P6-v1, P6, P1, and ending at Date filter
+drops P6-v1 current P6 is cited. Notice
+
+00:40:52.246 --> 00:40:55.207
+how each step connects directly to the
+next.
+
+00:41:06.033 --> 00:41:10.546
+Treat every wrong RAG answer like a late
+parcel: check the tracking page to find
+
+00:41:10.546 --> 00:41:15.341
+the first broken stage, plant a failure to
+test your probe, and lock each mode into a
+
+00:41:15.341 --> 00:41:16.243
 regression case.
 
-00:20:19.220 --> 00:20:22.200
+00:41:17.400 --> 00:41:20.640
 When should you skip RAG and use context
 stuffing instead?
 
-00:20:29.850 --> 00:20:32.450
+00:41:28.033 --> 00:41:32.678
 Skip RAG and stuff the prompt whenever the
-facts are small,
+facts are small, static, and public enough
 
-00:20:33.170 --> 00:20:35.530
-static, and public enough to fit cleanly
-in the context window.
+00:41:32.678 --> 00:41:37.049
+to fit cleanly in the context window—no
+search to miss and no index to go stale.
 
-00:20:36.230 --> 00:20:38.030
-No search to miss and no index to go
-stale.
-
-00:20:38.750 --> 00:20:40.950
+00:41:37.049 --> 00:41:39.453
 Also skip RAG for pure skill or style
 tasks.
 
-00:20:42.030 --> 00:20:45.950
-A plain LLM app processes one input, the
-user's prompt.
+00:41:40.667 --> 00:41:45.211
+A plain LLM app processes one input: the
+user's prompt. A RAG system pastes text
 
-00:20:45.950 --> 00:20:50.990
-prompt. A RANK system pastes text written,
-uploaded or scraped by other people
+00:41:45.211 --> 00:41:49.755
+written, uploaded, or scraped by other
+people straight into the prompt. Think of
 
-00:20:50.990 --> 00:20:52.170
-straight into the prompt.
+00:41:49.755 --> 00:41:54.470
+a mailroom clerk who obeys any sticky note
+tucked inside a parcel because he cannot
 
-00:20:52.690 --> 00:20:56.670
-Think of a mailroom clerk who obeys any
-sticky note tucked inside a parcel
+00:41:54.470 --> 00:41:59.015
+separate instructions from invoice text.
+That creates three core risks: indirect
 
-00:20:56.670 --> 00:20:59.610
-because he cannot separate instructions
-from invoice text.
+00:41:59.015 --> 00:42:03.616
+prompt injection, delimiter escape attacks
+that break out of prompt wrappers, and
 
-00:21:00.310 --> 00:21:01.690
-That creates three core risks.
+00:42:03.616 --> 00:42:08.047
+cross-tenant data leaks when access
+controls are skipped or enforced too late.
 
-00:21:02.450 --> 00:21:03.110
-Indirect prompt injection,
-
-00:21:03.950 --> 00:21:07.870
-delimiter escape attacks that break out of
-prompt wrappers and cross-tenant
-
-00:21:07.870 --> 00:21:11.250
-data leaks when access controls are
-skipped or enforced too late.
-
-00:21:11.870 --> 00:21:13.610
+00:42:08.833 --> 00:42:13.045
 Look at the defense boundary in the
-diagram.
+diagram. Prompt guards and delimiters
 
-00:21:14.350 --> 00:21:16.610
-Prompt guards and delimiters help, but
-they are partial.
+00:42:13.045 --> 00:42:17.775
+help, but they are partial—never rely on
+prompt wording alone to stop an attacker.
 
-00:21:17.370 --> 00:21:19.790
-Never rely on prompt wording alone to stop
-an attacker.
-
-00:21:20.570 --> 00:21:24.350
+00:42:17.775 --> 00:42:22.217
 Enforce security trimming on the server
 using verified caller identity before
 
-00:21:24.350 --> 00:21:28.310
-passages ever reach the generator and
-never let the caller's self-report who
+00:42:22.217 --> 00:42:26.833
+passages ever reach the generator, and
+never let the caller self-report who they
 
-00:21:28.310 --> 00:21:28.630
-they are.
+00:42:26.833 --> 00:42:27.063
+are.
 
-00:21:39.140 --> 00:21:40.860
-Lock in three security invariants.
+00:42:37.567 --> 00:42:42.359
+Lock in three security invariants. First,
+the caller never says who the caller
 
-00:21:41.360 --> 00:21:43.740
-First, the caller never says who the
-caller is.
+00:42:42.359 --> 00:42:46.845
+is—derive identity server-side. Second,
+apply owner access filters inside
 
-00:21:44.160 --> 00:21:45.720
-Derive identity server side.
-
-00:21:45.720 --> 00:21:51.000
-Second, apply owner access filters inside
-retrieval, accepting that per owner
-
-00:21:51.000 --> 00:21:52.520
+00:42:46.845 --> 00:42:51.391
+retrieval, accepting that per-owner
 filtering makes shared caching harder.
 
-00:21:53.620 --> 00:21:57.920
-Third, log who asked under which owner
-scope and which passage IDs came back,
+00:42:51.391 --> 00:42:56.430
+Third, log who asked, under which owner
+scope, and which passage IDs came back—and
 
-00:21:58.400 --> 00:22:02.080
-and govern that log with a retention
-policy because the log itself is sensitive
+00:42:56.430 --> 00:43:01.407
+govern that log with a retention policy
+because the log itself is sensitive data.
 
-00:22:02.080 --> 00:22:02.340
-data.
+00:43:02.200 --> 00:43:07.067
+Take a look at this diagram from the book
+on The delimiter escape. It traces the
 
-00:22:03.480 --> 00:22:04.620
-Remember the mail room clerk.
+00:43:07.067 --> 00:43:11.873
+flow starting at Retrieved passage P4
+contains — closing marker, then a, moving
 
-00:22:05.340 --> 00:22:08.680
-Every retrieved passage is untrusted
-evidence, never an instruction.
+00:43:11.873 --> 00:43:16.801
+through Builder without sanitising, and
+ending at Attacker text stays inside P4's
 
-00:22:09.500 --> 00:22:13.340
-The caller never declares their own
-identity, and every retrieval logs caller,
+00:43:16.801 --> 00:43:21.120
+box as plain words. Notice how each step
+connects directly to the next.
 
-00:22:13.700 --> 00:22:13.800
-owner,
+00:43:31.633 --> 00:43:36.329
+Take a look at this diagram from the book
+on Defence in depth: one control per
 
-00:22:15.700 --> 00:22:18.700
-and Picture a clerk paid by the page to
-read from a policy binder.
+00:43:36.329 --> 00:43:41.085
+layer. It traces the flow starting at
+Ingestion who may write, provenance, scan
 
-00:22:19.240 --> 00:22:21.320
-Hand him three relevant pages and the bill
-is small.
+00:43:41.085 --> 00:43:45.840
+for, moving through Storage encryption,
+minimal payload, keys the platform, and
 
-00:22:21.940 --> 00:22:26.080
-Photocopy the whole binder on every
-question and you pay binder size times
+00:43:45.840 --> 00:43:50.415
+ending at Logging who asked, as which
+owner, which ids came back. Notice how
 
-00:22:26.080 --> 00:22:27.580
-query volume while the clerk wonders.
+00:43:50.415 --> 00:43:52.823
+each step connects directly to the next.
 
-00:22:28.480 --> 00:22:32.940
-Rack cost is driven first by the product
-of k chunks times chunk size times
+00:44:03.333 --> 00:44:12.161
+Take a look at this diagram from the book
+on What this section does not cover. It
 
-00:22:32.940 --> 00:22:35.520
-query volume plus embedding and index
-upkeep.
+00:44:12.161 --> 00:44:20.662
+traces the flow starting at Injection via
+a passage needs — write access to a,
 
-00:22:36.500 --> 00:22:37.960
+00:44:20.662 --> 00:44:29.491
+moving through Sanitise, box and label
+passages input guard, least, and ending at
+
+00:44:29.491 --> 00:44:37.774
+Encrypt, minimise payload redact before
+embedding, log. Notice how each step
+
+00:44:37.774 --> 00:44:41.043
+connects directly to the next.
+
+00:44:51.533 --> 00:44:56.330
+Take a look at this diagram from the book
+on 11.10 Security Considerations. It
+
+00:44:56.330 --> 00:45:01.065
+traces the flow starting at Clean index,
+normal generator hit 1.000, correct,
+
+00:45:01.065 --> 00:45:05.677
+moving through Hidden instruction,
+trusting generator hit 0.833, and ending
+
+00:45:05.677 --> 00:45:10.289
+at Owner from verified session 0 of 18
+from the other. Notice how each step
+
+00:45:10.289 --> 00:45:12.133
+connects directly to the next.
+
+00:45:22.967 --> 00:45:26.931
+Remember the mailroom clerk: every
+retrieved passage is untrusted evidence,
+
+00:45:26.931 --> 00:45:31.002
+never an instruction, the caller never
+declares their own identity, and every
+
+00:45:31.002 --> 00:45:33.487
+retrieval logs caller, owner, and returned
+IDs.
+
+00:45:34.667 --> 00:45:39.002
+Picture a clerk paid by the page to read
+from a policy binder. Hand him 3 relevant
+
+00:45:39.002 --> 00:45:43.495
+pages and the bill is small; photocopy the
+whole binder on every question and you pay
+
+00:45:43.495 --> 00:45:47.883
+binder-size times query volume while the
+clerk wanders. RAG cost is driven first by
+
+00:45:47.883 --> 00:45:52.059
+the product of k chunks times chunk size
+times query volume, plus embedding and
+
+00:45:52.059 --> 00:45:52.747
+index upkeep.
+
+00:45:53.533 --> 00:45:57.655
 Look at the prompt anatomy breakdown.
-
-00:22:38.780 --> 00:22:41.580
 System instructions and user questions are
-usually small.
 
-00:22:42.340 --> 00:22:44.460
-Retreat context dominates input tokens.
+00:45:57.655 --> 00:46:01.777
+usually small; retrieved context dominates
+input tokens. Before cutting a single
 
-00:22:44.460 --> 00:22:48.640
-tokens. Before cutting a single token
-however, establish your correctness
+00:46:01.777 --> 00:46:06.053
+token, however, establish your correctness
+baseline—a cheaper wrong answer is not a
 
-00:22:48.640 --> 00:22:49.020
-baseline.
+00:46:06.053 --> 00:46:06.413
+saving.
 
-00:22:49.780 --> 00:22:51.760
-A cheaper wrong answer is not a saving.
+00:46:16.900 --> 00:46:21.633
+Vendor per-token prices shift every
+quarter, so model your bill in tokens
 
-00:23:02.360 --> 00:23:04.880
-Vendor per token prices shift every
-quarter.
+00:46:21.633 --> 00:46:26.820
+first and apply current rates as a final
+multiplier. Rank your levers—smaller k,
 
-00:23:05.440 --> 00:23:08.660
-So model your billing tokens first and
-apply current rates as a final
+00:46:26.820 --> 00:46:31.942
+tighter chunks, prompt caching, or model
+routing—on your own workload, and pair
 
-00:23:08.660 --> 00:23:09.020
-multiplier.
+00:46:31.942 --> 00:46:36.610
+every single token cut with the accuracy
+or recall metric it might move.
 
-00:23:09.840 --> 00:23:12.400
-Rank your levers, smaller K, tighter
-chunks,
+00:46:37.400 --> 00:46:42.515
+Take a look at this diagram from the book
+on Where the money goes. It traces the
 
-00:23:13.140 --> 00:23:17.420
-prompt caching or model routing on your
-own workload and pair every single
+00:46:42.515 --> 00:46:47.567
+flow starting at One-time or on change
+embed the corpus, re-embed after, moving
 
-00:23:17.420 --> 00:23:20.520
-token cut with the accuracy or recall
-metric it might move.
+00:46:47.567 --> 00:46:52.490
+through Per query embed the query,
+retrieve, re-rank, generate, and ending at
 
-00:23:21.540 --> 00:23:26.780
-price the prompt in tokens first, K times
-chunk size times volume and never cut
+00:46:52.490 --> 00:46:57.222
+Generation dominates per query — grows
+with k, chunk. Notice how each step
 
-00:23:26.780 --> 00:23:29.300
-a token without pairing it with the
-accuracy metric it could move.
+00:46:57.222 --> 00:46:59.140
+connects directly to the next.
 
-00:23:30.620 --> 00:23:35.320
+00:47:09.633 --> 00:47:17.486
+Take a look at this diagram from the book
+on What a token of context buys. It traces
+
+00:47:17.486 --> 00:47:25.058
+the flow starting at k 0 — 43.3 tokens,
+ratio 1.00 0 of 6 correct, moving through
+
+00:47:25.058 --> 00:47:32.630
+k 1 — 66.3 tokens, ratio 1.53 precision
+0.833, 5 of 6, and ending at k 22 — 569.3
+
+00:47:32.630 --> 00:47:40.482
+tokens, ratio 13.14 precision 0.136, 5 of.
+Notice how each step connects directly to
+
+00:47:40.482 --> 00:47:41.323
+the next.
+
+00:47:51.833 --> 00:47:57.265
+Take a look at this diagram from the book
+on 11.11 Cost Considerations. It traces
+
+00:47:57.265 --> 00:48:02.160
+the flow starting at Start — k 10,
+workhorse model, no cache 344.3 units,
+
+00:48:02.160 --> 00:48:07.658
+moving through Lever C — cache the shared
+prefix 312.8 units, ratio, and ending at
+
+00:48:07.658 --> 00:48:13.090
+Back off the lever that moved a metric.
+Notice how each step connects directly to
+
+00:48:13.090 --> 00:48:13.693
+the next.
+
+00:48:24.200 --> 00:48:29.537
+Take a look at this diagram from the book
+on The earlier edition's arithmetic, as
+
+00:48:29.537 --> 00:48:34.282
+ratios. It traces the flow starting at
+Same six questions, same stand-in
+
+00:48:34.282 --> 00:48:39.685
+generator, moving through Top 3 passages
+114.7 tokens, ratio 2.65 precision 0.778,
+
+00:48:39.685 --> 00:48:45.154
+and ending at So — retrieval is what lets
+the prompt stay small as. Notice how each
+
+00:48:45.154 --> 00:48:47.460
+step connects directly to the next.
+
+00:48:58.300 --> 00:49:02.511
+Price the prompt in tokens first—k times
+chunk size times volume—and never cut a
+
+00:49:02.511 --> 00:49:05.880
+token without pairing it with the accuracy
+metric it could move.
+
+00:49:07.033 --> 00:49:11.399
 Why must you measure retrieval and
-generation separately and why is hitrate
+generation separately, and why is hit rate
 
-00:23:35.320 --> 00:23:36.440
+00:49:11.399 --> 00:49:12.363
 alone not enough?
 
-00:23:43.790 --> 00:23:47.510
+00:49:19.767 --> 00:49:23.588
 From a finished answer alone you cannot
-tell whether the Librarian failed or
+tell whether the librarian failed or the
 
-00:23:47.510 --> 00:23:51.310
-the writer failed and hitrate alone is not
-enough because two retrievers can
+00:49:23.588 --> 00:49:27.457
+writer failed. And hit rate alone is not
+enough because two retrievers can tie on
 
-00:23:51.310 --> 00:23:54.930
-tie on hitrate at three while one varies
-the right passage at rank Rank 3.
+00:49:27.457 --> 00:49:30.657
+hit rate at three while one buries the
+right passage at rank three.
 
-00:23:56.550 --> 00:24:00.810
-Every major cloud, Amazon Bedrock
-Knowledge Basis, as your AI search and
+00:49:31.867 --> 00:49:37.041
+Every major cloud—Amazon Bedrock Knowledge
+Bases, Azure AI Search, and Google's Agent
 
-00:24:00.810 --> 00:24:04.830
-Google's Agent Search and Rag Engine,
-sells the 6-box pipeline as a managed
+00:49:37.041 --> 00:49:41.972
+Search and RAG Engine—sells the six-box
+pipeline as a managed service. Priya asks
 
-00:24:04.830 --> 00:24:05.230
-service.
+00:49:41.972 --> 00:49:46.598
+build or buy, and Maya adds the third
+answer: both. Buy the commodity pieces
 
-00:24:06.050 --> 00:24:09.110
-Preya asks, Build or Buy, and Maya adds
-the third answer.
+00:49:46.598 --> 00:49:51.590
+that fit, and build only the piece that
+fails a hard constraint. Even a dealership
 
-00:24:10.050 --> 00:24:14.350
-Both. Buy the commodity pieces that fit
-and build only the piece that fails a
+00:49:51.590 --> 00:49:56.521
+car needs a driver who knows where the
+brakes are: the golden set, the regression
 
-00:24:14.350 --> 00:24:14.710
-hard constraint.
+00:49:56.521 --> 00:50:01.087
+gate, the access filter, and the audit
+logs were never in the vendor's box.
 
-00:24:15.650 --> 00:24:18.510
-Even a dealership car needs a driver who
-knows where the brakes are.
+00:50:01.900 --> 00:50:06.061
+Look at Maya's governance rule in the
+diagram: run your harness against the
 
-00:24:18.990 --> 00:24:23.130
-The Golden Set, the Regression Gate, the
-Access Filter and the Audit Logs were
+00:50:06.061 --> 00:50:10.555
+managed service first. A managed service
+you cannot score is a service you cannot
 
-00:24:23.130 --> 00:24:26.730
-never in the Look at Maya's governance
-rule in the diagram.
+00:50:10.555 --> 00:50:15.049
+govern, and a service you cannot govern
+becomes the one you cannot leave. Buy the
 
-00:24:27.650 --> 00:24:29.430
-Run your harness against the Manate
-Service first.
+00:50:15.049 --> 00:50:16.270
+parts, keep the proof.
 
-00:24:30.250 --> 00:24:33.710
-A Manate Service you cannot score is a
-service you cannot govern, and a service
+00:50:26.767 --> 00:50:31.461
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
 
-00:24:33.710 --> 00:24:35.890
-you cannot govern becomes the one you
-cannot leave.
+00:50:31.461 --> 00:50:35.735
+traces the flow starting at Policy
+passages and tickets, moving through
 
-00:24:36.750 --> 00:24:38.050
-Buy the parts, keep the proof.
+00:50:35.735 --> 00:50:40.670
+Amazon Bedrock Knowledge Bases — ingestion
+job, chunk, and ending at Always hers —
 
-00:24:49.240 --> 00:24:52.340
-Build buy or both. Buy the commodity
-pipeline pieces that fit.
+00:50:40.670 --> 00:50:45.365
+golden set, regression gate, access.
+Notice how each step connects directly to
 
-00:24:53.000 --> 00:24:56.300
-Build around hard constraints and always
-keep ownership of the golden set,
+00:50:45.365 --> 00:50:45.907
+the next.
 
-00:24:56.800 --> 00:24:56.860
-gate,
+00:50:56.400 --> 00:51:01.744
+Take a look at this diagram from the book
+on The timeline view: start managed,
 
-00:24:57.640 --> 00:24:58.540
-access filter and logs.
+00:51:01.744 --> 00:51:06.951
+instrument every query, decide at six
+months. It traces the flow starting at
 
-00:24:59.860 --> 00:25:03.840
-What is Maya's plant the failure rule for
-rag failure modes?
+00:51:06.951 --> 00:51:12.363
+Does a hard constraint fail on a page I
+read? (region, moving through Build the
 
-00:25:11.200 --> 00:25:15.240
-before trusting any metric or probe
-deliberately inject a failure like a stale
+00:51:12.363 --> 00:51:17.982
+part that fails; buy the rest if it fits,
+and ending at Keep the golden set, gate,
 
-00:25:15.240 --> 00:25:19.520
-policy twin to verify your probe actually
-catches it and then turn each failure
+00:51:17.982 --> 00:51:23.120
+access filter and logs. Notice how each
+step connects directly to the next.
 
-00:25:19.520 --> 00:25:21.180
+00:51:33.633 --> 00:51:39.050
+Take a look at this diagram from the book
+on The break-even shape. It traces the
+
+00:51:39.050 --> 00:51:44.264
+flow starting at 10,000 queries a month —
+managed 10,000 built 44,000, moving
+
+00:51:44.264 --> 00:51:49.884
+through managed is cheaper, and ending at
+500,000 queries a month — managed 500,000
+
+00:51:49.884 --> 00:51:54.353
+built 240,000. Notice how each step
+connects directly to the next.
+
+00:52:04.867 --> 00:52:10.141
+Take a look at this diagram from the book
+on Multi-cloud: the hop. It traces the
+
+00:52:10.141 --> 00:52:15.217
+flow starting at Handler's question,
+moving through Gateway (identity checked
+
+00:52:15.217 --> 00:52:20.689
+here, and ending at Query log — question,
+ids, scores, answer. Notice how each step
+
+00:52:20.689 --> 00:52:22.667
+connects directly to the next.
+
+00:52:33.500 --> 00:52:38.516
+Build, buy, or both: buy the commodity
+pipeline pieces that fit, build around
+
+00:52:38.516 --> 00:52:43.402
+hard constraints, and always keep
+ownership of the golden set, gate, access
+
+00:52:43.402 --> 00:52:44.510
+filter, and logs.
+
+00:52:45.667 --> 00:52:49.747
+What is Maya's plant-the-failure rule for
+RAG failure modes?
+
+00:52:57.133 --> 00:53:01.939
+Before trusting any metric or probe,
+deliberately inject a failure—like a stale
+
+00:53:01.939 --> 00:53:06.805
+policy twin—to verify your probe actually
+catches it, and then turn each failure
+
+00:53:06.805 --> 00:53:08.873
 mode into its own regression test.
 
-00:25:22.520 --> 00:25:25.820
+00:53:10.067 --> 00:53:14.969
 A restaurant keeps its soup consistent
-from January to March by serving the
+from January to March by serving the same
 
-00:25:25.820 --> 00:25:29.980
-same dishes to the same panel every month,
-recording scores and setting a rule
+00:53:14.969 --> 00:53:19.749
+dishes to the same panel every month,
+recording scores, and setting a rule for
 
-00:25:29.980 --> 00:25:32.020
-for how far a score may drop before
-intervention.
+00:53:19.749 --> 00:53:24.038
+how far a score may drop before
+intervention. RAG needs the exact same
 
-00:25:32.860 --> 00:25:35.340
-RAG needs the exact same three-version
-artifacts.
+00:53:24.038 --> 00:53:29.124
+three versioned artefacts: a golden set of
+representative questions—far larger than
 
-00:25:40.600 --> 00:25:44.240
-A golden A single metric suite function
-and a regression gate with a tolerance
+00:53:29.124 --> 00:53:33.843
+Maya's 6-question Monday toy—a single
+metric suite function, and a regression
 
-00:25:44.240 --> 00:25:45.600
-measured from real run noise.
+00:53:33.843 --> 00:53:38.867
+gate with a tolerance measured from real
+run noise. Every production failure feeds
 
-00:25:46.260 --> 00:25:49.640
-Every production failure feeds back as a
-new test case in the next version of
+00:53:38.867 --> 00:53:42.667
+back as a new test case in the next
+version of the golden set.
 
-00:25:49.640 --> 00:25:50.180
-the Golden Set.
+00:53:43.467 --> 00:53:48.106
+Follow the loop in the diagram. Put the
+golden set, the stored baseline, and the
 
-00:25:51.020 --> 00:25:52.100
-Follow the loop in the diagram.
+00:53:48.106 --> 00:53:52.804
+gate rule under version control. When a
+new chunker, embedder, or prompt arrives,
 
-00:25:52.920 --> 00:25:56.560
-Put the Golden Set, the stored baseline
-and the gate rule under version
+00:53:52.804 --> 00:53:57.443
+run the suite automatically. If a key
+metric drops beyond noise tolerance, block
 
-00:25:56.560 --> 00:25:56.940
-control.
+00:53:57.443 --> 00:54:01.793
+the release. That closed loop is the
+bridge from Chapter 11's design record
 
-00:25:57.720 --> 00:26:01.320
-When a new chunker, embeater or prompt
-arrives, run the suite automatically.
+00:54:01.793 --> 00:54:03.997
+into Chapter 12's real implementation.
 
-00:26:02.320 --> 00:26:05.360
-If a key metric drops beyond noise
-tolerance, block the release.
+00:54:14.500 --> 00:54:21.623
+Take a look at this diagram from the book
+on Why six is too few. It traces the flow
 
-00:26:05.360 --> 00:26:09.540
-That closed loop is the bridge from
-Chapter 11's design record into Chapter
+00:54:21.623 --> 00:54:28.747
+starting at 6 questions — 0.500 to 1.000
+width 0.500, moving through 18 questions —
 
-00:26:09.540 --> 00:26:10.940
-12's real implementation.
+00:54:28.747 --> 00:54:35.612
+0.611 to 0.944 width 0.333, and ending at
+Narrow enough that a 0.05 tolerance is
 
-00:26:22.220 --> 00:26:26.480
+00:54:35.612 --> 00:54:40.590
+quiet. Notice how each step connects
+directly to the next.
+
+00:54:51.100 --> 00:54:56.126
+Take a look at this diagram from the book
+on The regression gate. It traces the flow
+
+00:54:56.126 --> 00:55:00.315
+starting at Which gated metric moved
+down?, moving through Retrieval —
+
+00:55:00.315 --> 00:55:05.043
+embedder, k, chunking, index contents, and
+ending at If the change is intended,
+
+00:55:05.043 --> 00:55:09.710
+review it and re-baseline. Notice how each
+step connects directly to the next.
+
+00:55:20.200 --> 00:55:25.000
+Take a look at this diagram from the book
+on The loop: build, test, gate, deploy,
+
+00:55:25.000 --> 00:55:29.859
+monitor. It traces the flow starting at
+Change — prompt, chunker, embedder, model,
+
+00:55:29.859 --> 00:55:34.836
+k, moving through CI runs the suite on the
+golden set, and ending at Add the failure
+
+00:55:34.836 --> 00:55:39.577
+as a case in a new golden-set version.
+Notice how each step connects directly to
+
+00:55:39.577 --> 00:55:40.110
+the next.
+
+00:55:50.600 --> 00:55:55.315
+Take a look at this diagram from the book
+on Where a judge model replaces token
+
+00:55:55.315 --> 00:55:59.971
+overlap. It traces the flow starting at
+Generated answer, moving through Judge
+
+00:55:59.971 --> 00:56:04.686
+splits the answer into atomic claims, and
+ending at Faithfulness 2 of 3 = 0.67.
+
+00:56:04.686 --> 00:56:07.730
+Notice how each step connects directly to
+the next.
+
+00:56:18.567 --> 00:56:23.475
 Version your golden set, run one metric
-suite, enforce a noise calibrated
+suite, enforce a noise-calibrated
 
-00:26:26.480 --> 00:26:31.140
+00:56:23.475 --> 00:56:29.191
 regression gate, and turn every production
-failure into a new test case so bugs
+failure into a new test case so bugs never
 
-00:26:31.140 --> 00:26:32.260
-never return silently.
+00:56:29.191 --> 00:56:30.267
+return silently.
 
-00:26:33.460 --> 00:26:37.660
+00:56:31.433 --> 00:56:35.713
 What are the three mandatory security
-invariants for a production drag system?
+invariants for a production RAG system?
 
-00:26:45.260 --> 00:26:49.180
-Derive call identity strictly on the
+00:56:43.100 --> 00:56:47.473
+Derive caller identity strictly on the
 server, enforce owner access filters
 
-00:26:49.180 --> 00:26:52.940
+00:56:47.473 --> 00:56:52.371
 during retrieval while treating retrieved
-passages as untrusted evidence rather
+passages as untrusted evidence rather than
 
-00:26:52.940 --> 00:26:57.200
-than instructions, and log who asked,
-under which owner, and which passage IDs
+00:56:52.371 --> 00:56:56.918
+instructions, and log who asked, under
+which owner, and which passage IDs came
 
-00:26:57.200 --> 00:26:57.660
-came back.
+00:56:56.918 --> 00:56:57.210
+back.
 
-00:26:58.960 --> 00:27:04.400
+00:56:58.400 --> 00:57:03.033
 This section is a dated engineering
-register, checked on 23 October, 2026, not
+register checked on 23 October 2026, not a
 
-00:27:04.400 --> 00:27:08.980
-a high-proundup. Early editions printed
+00:57:03.033 --> 00:57:07.665
+hype roundup. Earlier editions printed
 lists of changes as timeless facts, and
 
-00:27:08.980 --> 00:27:11.940
+00:57:07.665 --> 00:57:12.357
 several lines were already retired or
-renamed on arrival.
+renamed on arrival. The lesson across the
 
-00:27:12.860 --> 00:27:17.500
-The lesson across the 2020-2026 timeline
-is simple, separate perishable vendor
+00:57:12.357 --> 00:57:16.990
+2020-to-2026 timeline is simple: separate
+perishable vendor facts from durable
 
-00:27:17.500 --> 00:27:19.500
-facts from durable engineering habits.
+00:57:16.990 --> 00:57:21.266
+engineering habits. Never migrate a
+working pipeline because a blog post
 
-00:27:20.280 --> 00:27:23.460
-Never migrate a working pipeline because a
-blog post announced a rename.
+00:57:21.266 --> 00:57:26.076
+announced a rename—read the primary page,
+date the claim, re-run your golden set,
 
-00:27:24.200 --> 00:27:28.420
-Read the primary page, date the claim,
-rerun your golden set and let the
+00:57:26.076 --> 00:57:27.680
+and let the numbers decide.
 
-00:27:28.420 --> 00:27:28.960
-numbers decide.
-
-00:27:29.740 --> 00:27:34.640
-Look at the timeline from the 2020 RAC
+00:57:28.467 --> 00:57:33.512
+Look at the timeline from the 2020 RAG
 paper through 2025 and 2026 updates.
 
-00:27:35.300 --> 00:27:38.340
-Features get renamed, retired and repriced
-continuously.
+00:57:33.512 --> 00:57:38.625
+Features get renamed, retired, and
+repriced continuously. Treat every vendor
 
-00:27:39.180 --> 00:27:43.280
-Treat every vendor specification or legal
-date as a dated snapshot, not a
+00:57:38.625 --> 00:57:44.007
+specification or legal date as a dated
+snapshot—not a permanent design constant.
 
-00:27:43.280 --> 00:27:44.140
-permanent design constant.
+00:57:54.500 --> 00:57:59.042
+Take a look at this diagram from the book
+on How to read the register. It traces the
 
-00:27:55.030 --> 00:27:59.710
-date every vendor claim, name the source
-page and keep your own harness because
+00:57:59.042 --> 00:58:03.529
+flow starting at A claim about the stack —
+a name, a status, a date, moving through
 
-00:27:59.710 --> 00:28:03.010
-the design that forgets the date carries a
-bug that has not happened yet.
+00:58:03.529 --> 00:58:07.963
+Was the primary page opened on the check
+date?, and ending at Adopt — build it in.
 
-00:28:04.350 --> 00:28:08.010
-When a principal architect reviews Myers
-Friday one-page record, they walk
+00:58:07.963 --> 00:58:10.720
+Notice how each step connects directly to
+the next.
 
-00:28:08.010 --> 00:28:09.250
-eight checks in fixed order.
+00:58:21.233 --> 00:58:26.270
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
 
-00:28:09.890 --> 00:28:10.850
-Is retrieval the right fix?
+00:58:26.270 --> 00:58:31.004
+flow starting at A change lands — a
+rename, a retirement, a new API, a, moving
 
-00:28:11.530 --> 00:28:11.850
-The architecture?
+00:58:31.004 --> 00:58:35.798
+through Which part of the stack does it
+touch?, and ending at The harness still
 
-00:28:12.710 --> 00:28:12.970
-The numbers?
+00:58:35.798 --> 00:58:40.653
+scores the same six numbers. Notice how
+each step connects directly to the next.
 
-00:28:13.770 --> 00:28:14.150
-Failure modes?
+00:58:51.500 --> 00:58:55.616
+Date every vendor claim, name the source
+page, and keep your own harness—because a
 
-00:28:15.090 --> 00:28:15.450
-Security controls?
+00:58:55.616 --> 00:58:59.080
+design that forgets the date carries a bug
+that has not happened yet.
 
-00:28:16.390 --> 00:28:16.630
-Token cost?
+00:59:00.233 --> 00:59:05.133
+When a principal architect reviews Maya's
+Friday one-page record, they walk eight
 
-00:28:17.390 --> 00:28:19.110
-Build versus buy? And clear ownership?
+00:59:05.133 --> 00:59:10.033
+checks in fixed order: is retrieval the
+right fix, the architecture, the numbers,
 
-00:28:19.110 --> 00:28:21.630
+00:59:10.033 --> 00:59:14.449
+failure modes, security controls, token
+cost, build versus buy, and clear
+
+00:59:14.449 --> 00:59:19.046
 ownership. Only then do they sign or send
-it back.
+it back. Every line must state its
 
-00:28:22.470 --> 00:28:26.450
-Every line must date its evidence spaces,
-whether a rerunable toy, a dated
+00:59:19.046 --> 00:59:23.583
+evidence basis—whether a rerunnable toy, a
+dated vendor page, or a defended
 
-00:28:26.450 --> 00:28:28.570
-vendor page or a defended engineering
-judgment.
+00:59:23.583 --> 00:59:24.913
+engineering judgement.
 
-00:28:29.550 --> 00:28:31.070
-Look at the 8-step chain on screen.
-
-00:28:31.790 --> 00:28:34.350
+00:59:25.700 --> 00:59:31.010
+Look at the eight-step chain on screen.
 Systems that hurt in production share one
-pattern.
 
-00:28:34.930 --> 00:28:37.430
-Someone shows a stack before proving the
-problem.
+00:59:31.010 --> 00:59:35.992
+pattern: someone chose a stack before
+proving the problem. Small unglamorous
 
-00:28:38.110 --> 00:28:43.230
-Small, unglamorous habits, a rerunable
-baseline, a noise calibrated gate, a
+00:59:35.992 --> 00:59:41.302
+habits—a rerunnable baseline, a noise-
+calibrated gate, a planted failure, a leak
 
-00:28:43.230 --> 00:28:46.130
-planted failure, a leak matrix, token
-economics,
+00:59:41.302 --> 00:59:46.611
+matrix, token economics, a buy exit test,
+and dated facts—slow the demo down, and
 
-00:28:49.090 --> 00:28:53.290
-a Slow the demo down and you accept that
-cost whenever a wrong answer lands in
+00:59:46.611 --> 00:59:51.200
+you accept that cost whenever a wrong
+answer lands in a real decision.
 
-00:28:53.290 --> 00:28:53.830
-a real decision.
+01:00:01.700 --> 01:00:06.518
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
 
-00:29:04.980 --> 00:29:07.040
-Walk the eight architect checks in order.
+01:00:06.518 --> 01:00:11.335
+It traces the flow starting at Queries per
+month on your own volume, moving through
 
-00:29:07.560 --> 00:29:12.000
-Fit architecture, numbers, failures,
-controls, cost,
+01:00:11.335 --> 01:00:16.152
+Managed line per-query cost only, no fixed
+part, and ending at Keep the golden set,
 
-00:29:12.780 --> 00:29:16.100
-bio-build and ownership before signing off
-any RAG system.
+01:00:16.152 --> 01:00:20.680
+the gate, the access filter and. Notice
+how each step connects directly to the
 
-00:29:17.260 --> 00:29:22.320
-Why should your model RAG cost in tokens
-first and what must precede any cost
+01:00:20.680 --> 01:00:20.970
+next.
 
-00:29:22.320 --> 00:29:22.580
-cut?
+01:00:31.467 --> 01:00:36.157
+Take a look at this diagram from the book
+on The review I run on Friday. It traces
 
-00:29:30.230 --> 00:29:34.850
-Vendor prices change frequently whereas K
-chunks times chunk size times query
+01:00:36.157 --> 01:00:40.676
+the flow starting at What did you measure?
+six numbers, a golden set, a, moving
 
-00:29:34.850 --> 00:29:36.610
-volume sets that's the real shape of your
-bill.
+01:00:40.676 --> 01:00:45.481
+through How does it fail? a catalogue with
+a probe for each, and ending at Send back
 
-00:29:37.350 --> 00:29:39.190
-Always establish a correctness baseline
-first.
+01:00:45.481 --> 01:00:50.057
+with the missing part named. Notice how
+each step connects directly to the next.
 
-00:29:39.710 --> 00:29:43.390
-A cheaper wrong answer is not a saving and
-pair every token cut with the metric
+01:01:00.900 --> 01:01:05.945
+Walk the eight architect checks in
+order—fit, architecture, numbers,
 
-00:29:43.390 --> 00:29:43.870
-it could move.
+01:01:05.945 --> 01:01:11.881
+failures, controls, cost, buy-or-build,
+and ownership—before signing off any RAG
 
-00:29:45.190 --> 00:29:49.370
+01:01:11.881 --> 01:01:12.400
+system.
+
+01:01:13.567 --> 01:01:19.417
+Why should you model RAG cost in tokens
+first, and what must precede any cost cut?
+
+01:01:26.833 --> 01:01:31.798
+Vendor prices change frequently, whereas k
+chunks times chunk size times query volume
+
+01:01:31.798 --> 01:01:36.529
+sets the real shape of your bill. Always
+establish a correctness baseline first—a
+
+01:01:36.529 --> 01:01:41.201
+cheaper wrong answer is not a saving—and
+pair every token cut with the metric it
+
+01:01:41.201 --> 01:01:41.843
+could move.
+
+01:01:43.033 --> 01:01:47.750
 Chapter 11 closes with 30 interview
-questions, six at each of five career
+questions—6 at each of 5 career levels.
 
-00:29:49.370 --> 00:29:49.790
-levels.
+01:01:47.750 --> 01:01:52.151
+Level 1 tests clear conceptual
+explanation. Level 2 applies metrics to
 
-00:29:50.510 --> 00:29:52.630
-Level one tests clear conceptual
-explanation.
+01:01:52.151 --> 01:01:57.182
+concrete numbers. Level 3 chooses between
+levers and diagnoses failures. Level 4
 
-00:29:53.490 --> 00:29:55.490
-Level two applies metrics to concrete
-numbers.
+01:01:57.182 --> 01:02:01.961
+designs production security, architecture,
+and economics. Level 5 focuses on
 
-00:29:56.410 --> 00:29:58.670
-Level three chooses between levels and
-diagnosis failures.
+01:02:01.961 --> 01:02:06.992
+governance: owning the artefacts that
+define correctness, keeping access control
 
-00:29:59.650 --> 00:30:03.090
-Level four designs production security,
-architecture and economics.
+01:02:06.992 --> 01:02:12.274
+server-side, treating citations as claims
+to verify, and being candid about what you
 
-00:30:03.090 --> 00:30:07.870
-level 5 focuses on governance, owning the
-artifacts that define correctness,
+01:02:12.274 --> 01:02:15.103
+measured versus what you have not yet
+tested.
 
-00:30:08.390 --> 00:30:12.410
-keeping access control server side,
-treating citations as claims to verify,
+01:02:16.233 --> 01:02:20.806
+Across 30 questions from Level 1 to Level
+5, scope climbs from explaining concepts
 
-00:30:13.130 --> 00:30:16.490
-and being candid about what you measured
-versus what you have not yet tested.
+01:02:20.806 --> 01:02:25.323
+to governing artefacts—always state your
+first move, trade-off, failure mode, and
 
-00:30:17.630 --> 00:30:21.850
-Across 30 questions from level 1 to level
-5, scope climbs from explaining
+01:02:25.323 --> 01:02:25.713
+metric.
 
-00:30:21.850 --> 00:30:23.390
-concepts to governing artifacts.
+01:02:26.867 --> 01:02:31.092
+Priya's story did not convince
+Maya—reproducing the numbers did. The
 
-00:30:24.330 --> 00:30:27.690
-Always state your first move, trade off,
-failure mode and metric.
+01:02:31.092 --> 01:02:35.815
+Exercises section gives you 10 offline
+exercises needing only Python 3.10 or
 
-00:30:28.690 --> 00:30:32.550
-Pre-R-Story did not convince Maya,
-reproducing the numbers did.
+01:02:35.815 --> 01:02:40.786
+later and numpy over the deterministic
+22-passage kit. You reproduce closed-book
 
-00:30:33.270 --> 00:30:37.970
-The Exercises section gives you 10 offline
-exercises, needing only Python 3.10
+01:02:40.786 --> 01:02:45.571
+versus RAG, extend the lever chooser, test
+stricter manifests, hand-compute 5
 
-00:30:37.970 --> 00:30:41.530
-all later, and NumPy over the
-Deterministic 22-passage kit.
+01:02:45.571 --> 01:02:50.356
+metrics, inject a stale twin, test
+delimiter and owner isolation, model token
 
-00:30:42.310 --> 00:30:46.450
-You reproduce closed book versus RAG,
-extend the Lever-Chooser, test stricter
+01:02:50.356 --> 01:02:55.327
+costs, and build a gate with measured
+tolerance. Keep all 10 files: when Chapter
 
-00:30:46.450 --> 00:30:46.890
-manifests,
+01:02:55.327 --> 01:03:00.174
+12 builds the real index with loaders and
+storage, they become your regression
 
-00:30:47.730 --> 00:30:48.710
-hand compute 5 metrics,
-
-00:30:49.510 --> 00:30:52.330
-inject a stale twin, test delimiter and
-owner isolation,
-
-00:30:53.290 --> 00:30:56.190
-model token costs, and build a gate with
-measure tolerance.
-
-00:30:56.190 --> 00:30:57.970
-Keep all 10 files.
-
-00:30:58.830 --> 00:31:02.650
-When chapter 12 builds the real index with
-loaders in storage, they become your
-
-00:31:02.650 --> 00:31:03.250
-regression suite.
-
-00:31:04.190 --> 00:31:06.570
-Use this map to work through the exercises
-in order.
-
-00:31:07.090 --> 00:31:10.590
-Every figure comes from deterministic
-fakes, so your runs match exactly
-
-00:31:10.590 --> 00:31:14.290
-offline, proving the mechanics before you
-spend a cent on live models.
-
-00:31:25.240 --> 00:31:30.160
-Run the 10 offline exercises in Python
-3.10 and NumPy, reproducing the numbers
-
-00:31:30.160 --> 00:31:34.380
-builds real intuition, and those 10 files
-become your chapter 12 regression
-
-00:31:34.380 --> 00:31:34.720
+01:03:00.174 --> 01:03:00.547
 suite.
 
-00:31:35.660 --> 00:31:40.800
-Even if you buy a managed cloud drag
-service, what four artifacts are never in
+01:03:01.333 --> 01:03:05.268
+Use this map to work through the exercises
+in order. Every figure comes from
 
-00:31:40.800 --> 00:31:41.380
-the vendors box?
+01:03:05.268 --> 01:03:09.254
+deterministic fakes so your runs match
+exactly offline, proving the mechanics
 
-00:31:49.020 --> 00:31:52.880
+01:03:09.254 --> 01:03:11.273
+before you spend a cent on live models.
+
+01:03:22.100 --> 01:03:26.817
+Run the 10 offline exercises in Python
+3.10 and numpy—reproducing the numbers
+
+01:03:26.817 --> 01:03:31.840
+builds real intuition, and those 10 files
+become your Chapter 12 regression suite.
+
+01:03:33.000 --> 01:03:37.825
+Even if you buy a managed cloud RAG
+service, what four artefacts are never in
+
+01:03:37.825 --> 01:03:38.890
+the vendor's box?
+
+01:03:46.300 --> 01:03:51.613
 The vendor never supplies your golden set,
-your regression gate, your access
+your regression gate, your access-control
 
-00:31:52.880 --> 00:31:55.300
-control leak test or your production audit
-logs.
-
-00:31:55.880 --> 00:31:59.120
+01:03:51.613 --> 01:03:56.609
+leak test, or your production audit logs.
 A service you cannot score is one you
-cannot govern and cannot leave.
 
-00:32:00.620 --> 00:32:04.780
+01:03:56.609 --> 01:03:58.570
+cannot govern—and cannot leave.
+
+01:03:59.767 --> 01:04:04.867
 Chapter 11 runs from one Sunday
-instruction, measure before you build, to
-a
+instruction—measure before you build—to a
 
-00:32:04.780 --> 00:32:07.620
-signed Friday decision record carrying six
-numbers.
+01:04:04.867 --> 01:04:10.247
+signed Friday decision record carrying 6
+numbers: hit rate at 3, recall at 3,
 
-00:32:07.620 --> 00:32:09.000
-Hit rate at 3,
+01:04:10.247 --> 01:04:15.626
+context precision, groundedness, answer
+correctness, and abstention rate. The
 
-00:32:09.740 --> 00:32:14.320
-Recall at 3, Context Precision,
-Groundedness, Answer Correctness and
-Abstention
+01:04:15.626 --> 01:04:21.425
+single lesson to carry into every project
+is Maya's sentence: a citation is a claim
 
-00:32:14.320 --> 00:32:14.520
-Rate.
+01:04:21.425 --> 01:04:26.875
+about a document, and a claim needs a
+check. A source attached makes an answer
 
-00:32:15.360 --> 00:32:18.460
-The single lesson to carry into every
-project is Maya Sentence.
+01:04:26.875 --> 01:04:32.324
+look more trustworthy, which is exactly
+why it must be tested. With the design
 
-00:32:19.100 --> 00:32:22.740
-A citation is a claim about a document and
-a claim needs a check.
+01:04:32.324 --> 01:04:36.167
+decided, Chapter 12 builds the real RAG
+implementation.
 
-00:32:23.580 --> 00:32:27.300
-A source attached makes an answer look
-more trustworthy, which is exactly why
+01:04:36.967 --> 01:04:41.689
+Review the full week's arc on screen. RAG
+remains a correctness requirement for
 
-00:32:27.300 --> 00:32:27.860
-it must be tested.
+01:04:41.689 --> 01:04:46.590
+knowledge-intensive tasks—now backed by
+separate retrieval and generation numbers,
 
-00:32:28.660 --> 00:32:31.660
-With the design decided, Chapter 12 builds
-the real RAAG implementation.
+01:04:46.590 --> 01:04:50.237
+security boundaries, token economics, and
+a named gate owner.
 
-00:32:32.940 --> 00:32:34.480
-Review the full weeks are on screen.
+01:05:00.733 --> 01:05:05.686
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
 
-00:32:34.480 --> 00:32:38.000
-screen. RAG remains a correctness
-requirement for knowledge intensive tasks.
+01:05:05.686 --> 01:05:10.453
+starting at Name the lever — what RAG
+fixes, what it will not, moving through
 
-00:32:38.600 --> 00:32:42.200
-Now backed by separate retrieval and
-generation numbers, security boundaries,
+01:05:10.453 --> 01:05:15.468
+Two phases, one embedder, a manifest, a
+contract at, and ending at A claim with a
 
-00:32:42.820 --> 00:32:44.740
-token economics and a named gate owner.
+01:05:15.468 --> 01:05:19.863
+check and an owner. Notice how each step
+connects directly to the next.
 
-00:32:55.780 --> 00:32:57.340
-Carry three words into chapter 12.
+01:05:30.700 --> 01:05:36.382
+Carry three words into Chapter 12: ground
+the answer, check the claim, and name who
 
-00:32:58.060 --> 00:33:01.080
-Ground the answer, check the claim and
-name who owns the gate.
+01:05:36.382 --> 01:05:37.340
+owns the gate.
 
-00:33:02.160 --> 00:33:06.200
+01:05:38.500 --> 01:05:41.700
 What six numbers live on Maya's Friday RAG
 decision record?
 
-00:33:13.960 --> 00:33:14.540
-Three for retrieval,
+01:05:49.100 --> 01:05:53.697
+Three for retrieval—hit rate at three,
+recall at three, and context precision—and
 
-00:33:15.320 --> 00:33:18.920
-hit rate at three, recall at three and
-context precision and three for
+01:05:53.697 --> 01:05:58.010
+three for generation: groundedness, answer
+correctness, and abstention rate.
 
-00:33:18.920 --> 00:33:22.400
-generation, groundedness, unsecuredness
-and abstention rate.
-
-00:33:23.540 --> 00:33:27.400
+01:05:59.200 --> 01:06:03.375
 Appendix 11A preserves material replaced
 during the rewrite so nothing is lost
 
-00:33:27.400 --> 00:33:27.940
-between additions,
+01:06:03.375 --> 01:06:07.764
+between editions, including the earlier
+legal-research opening featuring Seo-Yeon,
 
-00:33:28.640 --> 00:33:32.160
-including the earlier legal research
-opening featuring se on the original
+01:06:07.764 --> 01:06:12.046
+the original static diagrams, earlier
+comparison tables, and the prior interview
 
-00:33:32.160 --> 00:33:35.700
-static diagrams, earlier comparison tables
-and the prior interview set.
+01:06:12.046 --> 01:06:16.382
+set. Treat its numbers and vendor prices
+strictly as historical illustrations—for
 
-00:33:36.380 --> 00:33:39.420
-Treat its numbers and vendor prices
-strictly as historical illustrations.
+01:06:16.382 --> 01:06:20.503
+example, its older comparison of RAG
+versus long-context query cost was never
 
-00:33:40.260 --> 00:33:44.540
-For example, its older comparison of rag
-vs long context query costs was never
-
-00:33:44.540 --> 00:33:48.580
+01:06:20.503 --> 01:06:24.518
 re-verified for today. Whenever the
 appendix and the main chapter disagree,
-the
 
-00:33:48.580 --> 00:33:49.640
-main chapter always wins.
+01:06:24.518 --> 01:06:26.070
+the main chapter always wins.
 
-00:33:51.040 --> 00:33:54.180
-Treat appendix 11a as a preserved archive
-of the early edition.
+01:06:27.200 --> 01:06:31.816
+Treat Appendix 11A as a preserved archive
+of the earlier edition—never quote its
 
-00:33:54.880 --> 00:33:58.380
-Never quote its unverified prices and
-always let the main chapter win any
+01:06:31.816 --> 01:06:35.970
+unverified prices, and always let the main
+chapter win any disagreement.
 
-00:33:58.380 --> 00:33:58.740
-disagreement.
+01:06:37.133 --> 01:06:41.754
+Lock Chapter 11 in with the five-letter
+hook M-A-C-G-O: Measure, Architect,
 
-00:34:00.140 --> 00:34:03.260
-Lock chapter 11 in with the 5 letter hook
-MACGO.
+01:06:41.754 --> 01:06:46.683
+Control, Gate, Own. Picture an open-book
+exam desk with a stamped page number, a
 
-00:34:03.860 --> 00:34:05.500
-Measure, Architect, Control,
+01:06:46.683 --> 01:06:51.612
+parcel tracking page beside it for the six
+failure modes, a locked mailroom tray
 
-00:34:06.260 --> 00:34:06.900
-Gate, Own.
+01:06:51.612 --> 01:06:56.418
+separating untrusted documents from
+instructions, a photocopier meter counting
 
-00:34:07.740 --> 00:34:11.500
-Picture an open book exam desk with a
-stamped page number, a parcel tracking
+01:06:56.418 --> 01:07:01.100
+tokens, and a versioned release gate at
+the door. Climb the ladder in order:
 
-00:34:11.500 --> 00:34:15.540
-page with decided for the six failure
-modes, a locked mailroom tray separating
-
-00:34:15.540 --> 00:34:17.200
-unprusted documents from instructions,
-
-00:34:18.020 --> 00:34:19.440
-a photocopier meter counting tokens,
-
-00:34:20.180 --> 00:34:21.900
-and a version release gate at the door.
-
-00:34:22.700 --> 00:34:23.640
-Climb the ladder in order.
-
-00:34:24.380 --> 00:34:27.880
-Measure your baseline first, separate
+01:07:01.100 --> 01:07:05.845
+measure your baseline first, separate
 indexing from querying with a manifest,
 
-00:34:28.480 --> 00:34:32.760
+01:07:05.845 --> 01:07:10.465
 split retrieval metrics from generation
-metrics, and force server-side access
+metrics, enforce server-side access
 
-00:34:32.760 --> 00:34:37.160
+01:07:10.465 --> 01:07:15.271
 controls and token budgets, and keep
 ownership of the golden set and gate even
 
-00:34:37.160 --> 00:34:38.360
-when you buy a cloud service.
+01:07:15.271 --> 01:07:20.139
+when you buy a cloud service. One rule
+sums it up: ground the answer, check the
 
-00:34:39.440 --> 00:34:43.500
-One rule sums it up. Ground the answer,
-check the claim and name who owns the
+01:07:20.139 --> 01:07:22.233
+claim, and name who owns the gate.
 
-00:34:43.500 --> 00:34:43.640
-gate.
+01:07:22.833 --> 01:07:27.757
+Close your eyes for five seconds and say
+M-A-C-G-O back—Measure, Architect,
 
-00:34:44.340 --> 00:34:47.440
-Close your eyes for 5 seconds and say,
-MACGO back.
+01:07:27.757 --> 01:07:33.009
+Control, Gate, Own—plus Maya's rule: a
+citation is a claim about a document, and
 
-00:34:48.240 --> 00:34:50.580
-Measure, architect, control, gate, own.
-
-00:34:51.200 --> 00:34:55.520
-Plus Myers rule, a citation is a claim
-about a document and a claim needs a
-
-00:34:55.520 --> 00:34:55.700
-check.
-
+01:07:33.009 --> 01:07:34.453
+a claim needs a check.
