@@ -1,0 +1,197 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.265
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.37
+
+00:00:06.265 --> 00:00:11.460
+High Availability on Azure: Availability
+Zones, Failure Domains and Chaos
+
+00:00:11.460 --> 00:00:17.082
+Validation. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.082 --> 00:00:20.000
+recall checks, and a closing memory hook.
+
+00:00:20.500 --> 00:00:25.222
+On Friday morning of the fourth week Maya
+Chen turned over the last page of the
+
+00:00:25.222 --> 00:00:30.182
+week's plan and found the line that Priya,
+the director, had put there in narration
+
+00:00:30.182 --> 00:00:30.780
+on Monday.
+
+00:00:31.567 --> 00:00:36.140
+Walk through this diagram: process flow:
+from one fault to a user who notices
+
+00:00:36.140 --> 00:00:40.714
+nothing, or to the next section. Trace how
+each step connects directly to the
+
+00:00:40.714 --> 00:00:42.437
+chapter's design constraints.
+
+00:00:53.267 --> 00:00:57.343
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.343 --> 00:00:58.577
+modes before moving on.
+
+00:00:59.733 --> 00:01:04.190
+Walk through this diagram: process flow:
+what happens, in order, when one zone of
+
+00:01:04.190 --> 00:01:08.757
+three fails under a zone-redundant design.
+Trace how each step connects directly to
+
+00:01:08.757 --> 00:01:10.573
+the chapter's design constraints.
+
+00:01:21.067 --> 00:01:25.718
+Walk through this diagram: decision tree:
+which front door to choose, by protocol,
+
+00:01:25.718 --> 00:01:29.972
+scope and the features needed. Trace how
+each step connects directly to the
+
+00:01:29.972 --> 00:01:31.617
+chapter's design constraints.
+
+00:01:42.467 --> 00:01:46.882
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:46.882 --> 00:01:48.637
+failure modes before moving on.
+
+00:01:49.800 --> 00:01:54.133
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:54.133 --> 00:01:55.230
+Plain-English first?
+
+00:02:02.633 --> 00:02:06.831
+On Friday morning of the fourth week Maya
+Chen turned over the last page of the
+
+00:02:06.831 --> 00:02:11.242
+week's plan and found the line that Priya,
+the director, had put there in narration
+
+00:02:11.242 --> 00:02:11.773
+on Monday.
+
+00:02:12.967 --> 00:02:17.775
+Walk through this diagram: process flow:
+one chaos experiment, from a stated steady
+
+00:02:17.775 --> 00:02:22.237
+state to a fix that is verified. Trace how
+each step connects directly to the
+
+00:02:22.237 --> 00:02:23.917
+chapter's design constraints.
+
+00:02:34.767 --> 00:02:37.457
+The decision is how many layers of
+redundancy to buy.
+
+00:02:38.633 --> 00:02:42.346
+Nothing here was run against Azure. The
+programs are offline, use only the
+
+00:02:42.346 --> 00:02:44.503
+standard library and print their own
+proof.
+
+00:02:45.633 --> 00:02:50.325
+The first is figure F17, copied unchanged
+from the shared kit, and its output is the
+
+00:02:50.325 --> 00:02:51.833
+three tables printed above.
+
+00:02:53.000 --> 00:02:56.961
+Focus on the order of an answer: the
+failure domain, what survives, the
+
+00:02:56.961 --> 00:03:01.480
+arithmetic, the cost of the redundancy and
+the remaining single point of failure.
+
+00:03:02.600 --> 00:03:07.127
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:07.127 --> 00:03:08.860
+failure modes before moving on.
+
+00:03:10.033 --> 00:03:14.896
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:03:14.896 --> 00:03:15.653
+walkthrough?
+
+00:03:23.067 --> 00:03:27.190
+Nothing here was run against Azure. The
+programs are offline, use only the
+
+00:03:27.190 --> 00:03:29.587
+standard library and print their own
+proof.
+
+00:03:30.800 --> 00:03:35.255
+Close the page and answer from memory.
+Name the layers of failure domain from the
+
+00:03:35.255 --> 00:03:38.500
+smallest to the largest and say what each
+protects against.
+
+00:03:39.633 --> 00:03:43.820
+What are the three ways a resource can sit
+in zones, and which of them did the
+
+00:03:43.820 --> 00:03:45.483
+opening failure get by default?
+
+00:03:46.633 --> 00:03:51.469
+Lock 3.37 High Availability on Azure:
+Availability Zones, Failure Domains and
+
+00:03:51.469 --> 00:03:56.682
+Chaos Validation in with the memory hook
+H, A, A, Z. H stands for High: clarify the
+
+00:03:56.682 --> 00:04:01.769
+core workload requirements and boundaries.
+A stands for Availability: compare the
+
+00:04:01.769 --> 00:04:06.667
+architectural trade-offs and failure
+modes. A stands for Azure: trace the end-
+
+00:04:06.667 --> 00:04:12.006
+to-end request and data flow. Z stands for
+Zones: validate reliability, security, and
+
+00:04:12.006 --> 00:04:13.073
+cost assumptions.
+
+00:04:13.667 --> 00:04:17.571
+Close your eyes and say H, A, A, Z back to
+yourself before moving to the next
+
+00:04:17.571 --> 00:04:17.977
+chapter.

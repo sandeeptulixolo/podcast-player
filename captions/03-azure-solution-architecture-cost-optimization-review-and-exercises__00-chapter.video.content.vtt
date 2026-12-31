@@ -1,0 +1,279 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.519
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.47
+
+00:00:06.519 --> 00:00:12.538
+Cost Optimization: Mistakes, Estimation
+Exercises, L5 Level, Principal Review and
+
+00:00:12.538 --> 00:00:18.333
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:18.333 --> 00:00:21.380
+recall checks, and a closing memory hook.
+
+00:00:21.867 --> 00:00:26.467
+The last afternoon of the fourth week
+began for Maya Chen with the machinery of
+
+00:00:26.467 --> 00:00:31.068
+cost and ended with the habits of cost.
+The Azure review pack, which Priya, the
+
+00:00:31.068 --> 00:00:35.668
+director, would take to the architecture
+review board, was to carry one page on
+
+00:00:35.668 --> 00:00:40.094
+money, and a page that only listed
+discounts would be useless to that board,
+
+00:00:40.094 --> 00:00:43.297
+because every member already knew that
+discounts exist.
+
+00:00:44.100 --> 00:00:48.662
+Walk through this diagram: process flow:
+Friday afternoon of the fourth week, from
+
+00:00:48.662 --> 00:00:53.224
+a cost bill to a review a board can read.
+Trace how each step connects directly to
+
+00:00:53.224 --> 00:00:55.060
+the chapter's design constraints.
+
+00:01:05.900 --> 00:01:09.961
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.961 --> 00:01:11.190
+modes before moving on.
+
+00:01:12.367 --> 00:01:16.312
+Walk through this diagram: decision tree:
+which family of mistake explains a
+
+00:01:16.312 --> 00:01:20.101
+surprising line of the bill. Trace how
+each step connects directly to the
+
+00:01:20.101 --> 00:01:21.607
+chapter's design constraints.
+
+00:01:32.100 --> 00:01:36.389
+Walk through this diagram: comparison map:
+the nine cost ideas that every cloud
+
+00:01:36.389 --> 00:01:40.678
+sells, grouped by the lever they pull.
+Trace how each step connects directly to
+
+00:01:40.678 --> 00:01:42.470
+the chapter's design constraints.
+
+00:01:52.967 --> 00:01:58.007
+Walk through this diagram: worked example:
+where the 267 units of exercise 1 go, and
+
+00:01:58.007 --> 00:02:02.747
+what each lever removes. Trace how each
+step connects directly to the chapter's
+
+00:02:02.747 --> 00:02:03.887
+design constraints.
+
+00:02:14.400 --> 00:02:18.994
+Walk through this diagram: worked example:
+the corrected lines of exercise 2, and the
+
+00:02:18.994 --> 00:02:23.102
+one line that moved the answer. Trace how
+each step connects directly to the
+
+00:02:23.102 --> 00:02:24.670
+chapter's design constraints.
+
+00:02:35.167 --> 00:02:39.159
+Walk through this diagram: worked example:
+the layout of the data, and not the tier
+
+00:02:39.159 --> 00:02:42.912
+of the service, decides the scan. Trace
+how each step connects directly to the
+
+00:02:42.912 --> 00:02:44.307
+chapter's design constraints.
+
+00:02:54.800 --> 00:02:59.105
+Walk through this diagram: worked example:
+the line-by-line check that exposed three
+
+00:02:59.105 --> 00:03:03.256
+differences in exercise 4. Trace how each
+step connects directly to the chapter's
+
+00:03:03.256 --> 00:03:04.230
+design constraints.
+
+00:03:14.733 --> 00:03:18.817
+Walk through this diagram: process flow:
+the four phases of cost governance, a loop
+
+00:03:18.817 --> 00:03:22.753
+and not a project. Trace how each step
+connects directly to the chapter's design
+
+00:03:22.753 --> 00:03:23.343
+constraints.
+
+00:03:34.167 --> 00:03:38.508
+The table below keeps all twelve, with the
+earlier edition's remedy, and adds the
+
+00:03:38.508 --> 00:03:39.687
+question to ask first.
+
+00:03:40.867 --> 00:03:45.367
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:45.367 --> 00:03:46.507
+Plain-English first?
+
+00:03:53.900 --> 00:03:58.680
+The last afternoon of the fourth week
+began for Maya Chen with the machinery of
+
+00:03:58.680 --> 00:04:01.040
+cost and ended with the habits of cost.
+
+00:04:02.233 --> 00:04:06.926
+The earlier edition's review block was
+near-identical in every file of the old
+
+00:04:06.926 --> 00:04:11.919
+guide, and its generic checklist, covering
+multiple zones, encryption, autoscaling,
+
+00:04:11.919 --> 00:04:16.431
+monitoring, least privilege, backup,
+segmentation, compliance mapping and a
+
+00:04:16.431 --> 00:04:17.453
+recovery runbook.
+
+00:04:18.600 --> 00:04:22.844
+Anchor The Principal Architect review,
+made specific to cost directly to your
+
+00:04:22.844 --> 00:04:25.930
+workload constraints and failure modes
+before moving on.
+
+00:04:27.100 --> 00:04:31.288
+The section owns no kit figure, so the
+code below is sketches. They show how a
+
+00:04:31.288 --> 00:04:35.637
+few of the section's calculations would be
+written, each with a declared input so
+
+00:04:35.637 --> 00:04:39.180
+that a reader can change a number and
+watch the conclusion change.
+
+00:04:40.300 --> 00:04:44.371
+Nothing was run against Azure; the Python
+is offline and the two text blocks are
+
+00:04:44.371 --> 00:04:47.220
+illustrations of commands and queries that
+were not run.
+
+00:04:48.400 --> 00:04:52.868
+Use the habits of this section whenever a
+number about money will be shown to
+
+00:04:52.868 --> 00:04:57.336
+someone who can challenge it: a design
+review, an exam answer that asks for a
+
+00:04:57.336 --> 00:05:01.804
+cost-effective choice, an interview
+estimation round, or a board paper. State
+
+00:05:01.804 --> 00:05:06.388
+the usage pattern first, split the bill
+into compute, storage, network, managed
+
+00:05:06.388 --> 00:05:10.740
+services and support, find the dominant
+line, and say the arithmetic aloud.
+
+00:05:11.867 --> 00:05:16.105
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:16.105 --> 00:05:17.727
+failure modes before moving on.
+
+00:05:18.900 --> 00:05:23.191
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:05:23.191 --> 00:05:23.860
+walkthrough?
+
+00:05:31.267 --> 00:05:34.867
+The section owns no kit figure, so the
+code below is sketches.
+
+00:05:36.067 --> 00:05:40.399
+Close the page and answer from memory.
+What are the four families of cost
+
+00:05:40.399 --> 00:05:43.307
+mistake, and what is the first question
+for each?
+
+00:05:44.433 --> 00:05:48.318
+Why does the order of the questions in the
+decision tree put ownership before
+
+00:05:48.318 --> 00:05:48.873
+commitment?
+
+00:05:50.033 --> 00:05:55.519
+Lock 3.47 Cost Optimization: Mistakes,
+Estimation Exercises, L5 Level, Principal
+
+00:05:55.519 --> 00:06:00.662
+Review and Questions in with the memory
+hook C, O, M, E. C stands for Cost:
+
+00:06:00.662 --> 00:06:06.217
+clarify the core workload requirements and
+boundaries. O stands for Optimization:
+
+00:06:06.217 --> 00:06:11.566
+compare the architectural trade-offs and
+failure modes. M stands for Mistakes:
+
+00:06:11.566 --> 00:06:16.846
+trace the end-to-end request and data
+flow. E stands for Estimation: validate
+
+00:06:16.846 --> 00:06:19.863
+reliability, security, and cost
+assumptions.
+
+00:06:20.467 --> 00:06:24.652
+Close your eyes and say C, O, M, E back to
+yourself before moving to the next
+
+00:06:24.652 --> 00:06:25.087
+chapter.

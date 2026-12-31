@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.410
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.40
+
+00:00:06.410 --> 00:00:12.466
+Disaster Recovery: Mistakes, Comparison,
+L5 Level, Questions by Level and Principal
+
+00:00:12.466 --> 00:00:18.449
+Review. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:18.449 --> 00:00:20.930
+checks, and a closing memory hook.
+
+00:00:21.433 --> 00:00:25.887
+The Friday of the fourth week began for
+Maya Chen with the tools of recovery and
+
+00:00:25.887 --> 00:00:30.006
+ended with the ways recovery goes wrong.
+Priya, the director, had asked in
+
+00:00:30.006 --> 00:00:34.626
+narration that the platform team show the
+architecture review board its failures as
+
+00:00:34.626 --> 00:00:39.023
+well as its designs, since a board that
+has only seen a plan work cannot tell a
+
+00:00:39.023 --> 00:00:42.363
+plan that works from a plan that has
+merely not been tested.
+
+00:00:43.167 --> 00:00:47.687
+Walk through this diagram: process flow:
+the Friday afternoon of the recovery
+
+00:00:47.687 --> 00:00:51.913
+review, from a tested plan to the
+questions a board asks. Trace how each
+
+00:00:51.913 --> 00:00:55.377
+step connects directly to the chapter's
+design constraints.
+
+00:01:06.200 --> 00:01:10.276
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.276 --> 00:01:11.510
+modes before moving on.
+
+00:01:12.667 --> 00:01:16.922
+Walk through this diagram: memory aid: the
+thirteen mistakes grouped by the habit of
+
+00:01:16.922 --> 00:01:20.924
+mind that produces them. Trace how each
+step connects directly to the chapter's
+
+00:01:20.924 --> 00:01:21.887
+design constraints.
+
+00:01:32.400 --> 00:01:36.383
+Walk through this diagram: decision flow:
+choosing the recovery answer by cloud,
+
+00:01:36.383 --> 00:01:40.267
+starting from the cloud-neutral idea.
+Trace how each step connects directly to
+
+00:01:40.267 --> 00:01:41.910
+the chapter's design constraints.
+
+00:01:52.400 --> 00:01:56.913
+Walk through this diagram: decision flow:
+how a system earns its recovery tier.
+
+00:01:56.913 --> 00:02:01.140
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:11.633 --> 00:02:15.716
+Walk through this diagram: timeline: the
+eighteen-month programme, by phase and by
+
+00:02:15.716 --> 00:02:19.500
+the evidence each phase leaves. Trace how
+each step connects directly to the
+
+00:02:19.500 --> 00:02:20.943
+chapter's design constraints.
+
+00:02:31.433 --> 00:02:35.652
+Walk through this diagram: flow: the
+bridge strategy for an acquired estate,
+
+00:02:35.652 --> 00:02:40.092
+from day one to a deliberate migration.
+Trace how each step connects directly to
+
+00:02:40.092 --> 00:02:41.923
+the chapter's design constraints.
+
+00:02:52.433 --> 00:02:56.535
+Walk through this diagram: memory aid: the
+four rungs of the recovery question ladder
+
+00:02:56.535 --> 00:03:00.154
+and what each rung is testing. Trace how
+each step connects directly to the
+
+00:03:00.154 --> 00:03:01.553
+chapter's design constraints.
+
+00:03:12.400 --> 00:03:14.300
+There are four families.
+
+00:03:15.467 --> 00:03:19.353
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:19.353 --> 00:03:20.337
+Plain-English first?
+
+00:03:27.733 --> 00:03:32.807
+The Friday of the fourth week began for
+Maya Chen with the tools of recovery and
+
+00:03:32.807 --> 00:03:35.343
+ended with the ways recovery goes wrong.
+
+00:03:36.533 --> 00:03:41.378
+The earlier edition's review block was the
+same text that appears in every subject,
+
+00:03:41.378 --> 00:03:46.165
+with a scene, a ten-item checklist, six
+feedback patterns, six trade-offs, six red
+
+00:03:46.165 --> 00:03:50.601
+flags and seven sign-off criteria. The
+generic checklist is written once, in
+
+00:03:50.601 --> 00:03:55.504
+section 3.4 (eight items, four trade-offs,
+five red flags and five sign-off criteria
+
+00:03:55.504 --> 00:03:59.123
+in that section's own earlier text), and
+is not repeated here.
+
+00:04:00.267 --> 00:04:04.991
+Anchor The Principal Architect review,
+made specific to recovery directly to your
+
+00:04:04.991 --> 00:04:08.257
+workload constraints and failure modes
+before moving on.
+
+00:04:09.433 --> 00:04:13.882
+This section has no kit figure; F18
+belongs to section 3.39. The three blocks
+
+00:04:13.882 --> 00:04:18.447
+that follow are illustrations of the
+controls this section argues for, and none
+
+00:04:18.447 --> 00:04:21.913
+was run, because nothing in this book was
+run against Azure.
+
+00:04:23.033 --> 00:04:26.534
+The first is the failover group of the
+professional-rung question, in the
+
+00:04:26.534 --> 00:04:28.883
+customer-managed policy that the page
+recommends.
+
+00:04:30.033 --> 00:04:34.121
+Use the thirteen mistakes as a review
+script before any design reaches a board,
+
+00:04:34.121 --> 00:04:38.363
+asking for the artefact that shows each
+control is in place. Use the comparison as
+
+00:04:38.363 --> 00:04:42.347
+a translation guide when a design spans
+clouds, naming the idea first and the
+
+00:04:42.347 --> 00:04:43.123
+product second.
+
+00:04:44.267 --> 00:04:48.752
+Use the tier framework with an impact
+analysis whenever someone proposes active-
+
+00:04:48.752 --> 00:04:53.461
+active or cold standby for a whole estate,
+and use the break-even derivation to turn
+
+00:04:53.461 --> 00:04:55.087
+the argument into arithmetic.
+
+00:04:56.267 --> 00:04:59.978
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:04:59.978 --> 00:05:00.557
+walkthrough?
+
+00:05:07.967 --> 00:05:12.359
+This section has no kit figure; F18
+belongs to section 3.39. The three blocks
+
+00:05:12.359 --> 00:05:16.864
+that follow are illustrations of the
+controls this section argues for, and none
+
+00:05:16.864 --> 00:05:20.287
+was run, because nothing in this book was
+run against Azure.
+
+00:05:21.500 --> 00:05:26.367
+Close the page and answer from memory.
+Name the four families of recovery
+
+00:05:26.367 --> 00:05:31.367
+mistakes and give one member of each
+(confused neighbours, never exercised,
+
+00:05:31.367 --> 00:05:34.100
+left behind, backup beside the original).
+
+00:05:35.233 --> 00:05:40.490
+What does the page of 13 Nov 2026 say
+about paired regions, and what did the
+
+00:05:40.490 --> 00:05:45.263
+earlier edition claim (many are not
+paired; every region has a pair)?
+
+00:05:46.433 --> 00:05:51.585
+Lock 3.40 Disaster Recovery: Mistakes,
+Comparison, L5 Level, Questions by Level
+
+00:05:51.585 --> 00:05:56.736
+and Principal Review in with the memory
+hook D, R, M, C. D stands for Disaster:
+
+00:05:56.736 --> 00:06:02.279
+clarify the core workload requirements and
+boundaries. R stands for Recovery: compare
+
+00:06:02.279 --> 00:06:07.495
+the architectural trade-offs and failure
+modes. M stands for Mistakes: trace the
+
+00:06:07.495 --> 00:06:12.712
+end-to-end request and data flow. C stands
+for Comparison: validate reliability,
+
+00:06:12.712 --> 00:06:14.733
+security, and cost assumptions.
+
+00:06:15.333 --> 00:06:19.337
+Close your eyes and say D, R, M, C back to
+yourself before moving to the next
+
+00:06:19.337 --> 00:06:19.753
+chapter.

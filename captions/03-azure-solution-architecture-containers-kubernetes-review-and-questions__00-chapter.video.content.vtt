@@ -1,0 +1,225 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.809
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.8
+
+00:00:05.809 --> 00:00:11.383
+Containers: Comparison, AKS Fleet Manager,
+L5 Level, Principal Review and Questions.
+
+00:00:11.383 --> 00:00:16.825
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.825 --> 00:00:18.550
+and a closing memory hook.
+
+00:00:19.067 --> 00:00:23.542
+Maya Chen's Tuesday afternoon began where
+section 3.7 had ended, with one Azure
+
+00:00:23.542 --> 00:00:28.018
+Kubernetes Service cluster running the
+Helios services, an Azure Container Apps
+
+00:00:28.018 --> 00:00:32.097
+environment for the small event-driven
+ones and a registry between them.
+
+00:00:32.900 --> 00:00:37.616
+Walk through this diagram: process flow:
+from one cluster that works to a fleet the
+
+00:00:37.616 --> 00:00:42.048
+board can trust. Trace how each step
+connects directly to the chapter's design
+
+00:00:42.048 --> 00:00:42.730
+constraints.
+
+00:00:53.567 --> 00:00:57.451
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.451 --> 00:00:58.627
+modes before moving on.
+
+00:00:59.800 --> 00:01:03.943
+Walk through this diagram: process flow:
+an update run moves one change through
+
+00:01:03.943 --> 00:01:07.720
+three rings and stops at the first
+failure. Trace how each step connects
+
+00:01:07.720 --> 00:01:10.080
+directly to the chapter's design
+constraints.
+
+00:01:20.567 --> 00:01:24.890
+Walk through this diagram: process flow:
+the paved road from an image to a running
+
+00:01:24.890 --> 00:01:29.267
+service, with one exit for the specialist.
+Trace how each step connects directly to
+
+00:01:29.267 --> 00:01:31.007
+the chapter's design constraints.
+
+00:01:41.500 --> 00:01:45.407
+Walk through this diagram: memory aid: the
+four rungs of the ladder and what each
+
+00:01:45.407 --> 00:01:49.121
+rung is asking. Trace how each step
+connects directly to the chapter's design
+
+00:01:49.121 --> 00:01:49.700
+constraints.
+
+00:02:00.200 --> 00:02:04.725
+Walk through this diagram: memory aid: the
+order of a container platform review, from
+
+00:02:04.725 --> 00:02:08.664
+what can be refused to what must be
+measured. Trace how each step connects
+
+00:02:08.664 --> 00:02:11.060
+directly to the chapter's design
+constraints.
+
+00:02:21.900 --> 00:02:24.410
+The earlier edition's table has twenty
+rows.
+
+00:02:25.567 --> 00:02:30.059
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:30.059 --> 00:02:31.197
+Plain-English first?
+
+00:02:38.600 --> 00:02:43.263
+Maya Chen's Tuesday afternoon began where
+section 3.7 had ended, with one Azure
+
+00:02:43.263 --> 00:02:46.510
+Kubernetes Service cluster running the
+Helios services.
+
+00:02:47.700 --> 00:02:52.072
+The earlier edition's code was four
+fragments: a Python function that builds a
+
+00:02:52.072 --> 00:02:56.387
+ClusterResourcePlacement, a rollout
+strategy in YAML, a multi-cluster service
+
+00:02:56.387 --> 00:03:00.422
+export and a placement for an image
+verification policy. None can be run
+
+00:03:00.422 --> 00:03:05.018
+offline, because each needs a hub cluster,
+and none was run against Azure for this
+
+00:03:05.018 --> 00:03:09.277
+chapter; they are therefore shown as
+sketches and as illustrations, not run,
+
+00:03:09.277 --> 00:03:12.360
+with the header of purpose and reason the
+kit requires.
+
+00:03:13.500 --> 00:03:17.244
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:17.244 --> 00:03:18.050
+before moving on.
+
+00:03:19.233 --> 00:03:23.879
+Focus on the habits that make a container
+answer score. Start every answer by naming
+
+00:03:23.879 --> 00:03:27.253
+the unit that is growing: clusters, teams,
+images or regions.
+
+00:03:28.400 --> 00:03:31.934
+Say which of the three levels of the
+choice you are answering, the cluster
+
+00:03:31.934 --> 00:03:35.230
+mode, the fleet that governs clusters or
+the platform that teams use.
+
+00:03:36.400 --> 00:03:40.941
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:40.941 --> 00:03:42.360
+focus on / what to avoid?
+
+00:03:49.767 --> 00:03:54.274
+Focus on the habits that make a container
+answer score. Start every answer by naming
+
+00:03:54.274 --> 00:03:57.547
+the unit that is growing: clusters, teams,
+images or regions.
+
+00:03:58.733 --> 00:04:02.591
+Close the page and answer from memory.
+Which four families can every row of the
+
+00:04:02.591 --> 00:04:06.693
+three-cloud comparison be sorted into, and
+what was wrong with the earlier edition's
+
+00:04:06.693 --> 00:04:07.523
+twenty-first row?
+
+00:04:08.667 --> 00:04:13.105
+What does Fleet Manager need a hub cluster
+for, what are the three properties of a
+
+00:04:13.105 --> 00:04:17.164
+ring-based update run, and why must a
+preview feature such as cross-cluster
+
+00:04:17.164 --> 00:04:19.167
+networking have a recorded exception?
+
+00:04:20.333 --> 00:04:25.545
+Lock 3.8 Containers: Comparison, AKS Fleet
+Manager, L5 Level, Principal Review and
+
+00:04:25.545 --> 00:04:30.756
+Questions in with the memory hook C, C, F,
+M. C stands for Containers: clarify the
+
+00:04:30.756 --> 00:04:35.777
+core workload requirements and boundaries.
+C stands for Comparison: compare the
+
+00:04:35.777 --> 00:04:40.734
+architectural trade-offs and failure
+modes. F stands for Fleet: trace the end-
+
+00:04:40.734 --> 00:04:46.009
+to-end request and data flow. M stands for
+Manager: validate reliability, security,
+
+00:04:46.009 --> 00:04:47.343
+and cost assumptions.
+
+00:04:47.933 --> 00:04:51.321
+Close your eyes and say C, C, F, M back to
+yourself before moving to the next
+
+00:04:51.321 --> 00:04:51.673
+chapter.

@@ -1,0 +1,197 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.878
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.17
+
+00:00:05.878 --> 00:00:11.189
+Databases on Azure: Purpose-Built Choice,
+Services and Design Considerations. We
+
+00:00:11.189 --> 00:00:16.434
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.434 --> 00:00:18.160
+and a closing memory hook.
+
+00:00:18.667 --> 00:00:24.208
+Wednesday afternoon began with a question
+that Priya, the director, put to Maya Chen
+
+00:00:24.208 --> 00:00:26.847
+in narration and that Maya had expected.
+
+00:00:27.633 --> 00:00:32.340
+Walk through this diagram: process flow:
+how a database is chosen, from the shape
+
+00:00:32.340 --> 00:00:36.988
+of the data to the guard around it. Trace
+how each step connects directly to the
+
+00:00:36.988 --> 00:00:38.673
+chapter's design constraints.
+
+00:00:49.500 --> 00:00:53.592
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.592 --> 00:00:54.830
+modes before moving on.
+
+00:00:56.000 --> 00:01:00.514
+Walk through this diagram: comparison: the
+three vCore tiers and what each is built
+
+00:01:00.514 --> 00:01:04.810
+for. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:01:15.300 --> 00:01:20.044
+Walk through this diagram: memory aid: the
+five consistency levels ordered by what
+
+00:01:20.044 --> 00:01:24.326
+each trades. Trace how each step connects
+directly to the chapter's design
+
+00:01:24.326 --> 00:01:25.020
+constraints.
+
+00:01:35.867 --> 00:01:39.874
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:39.874 --> 00:01:41.467
+failure modes before moving on.
+
+00:01:42.633 --> 00:01:47.270
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:47.270 --> 00:01:48.443
+Plain-English first?
+
+00:01:55.833 --> 00:02:00.453
+Wednesday afternoon began with a question
+that Priya, the director, put to Maya Chen
+
+00:02:00.453 --> 00:02:02.653
+in narration and that Maya had expected.
+
+00:02:03.867 --> 00:02:08.437
+Five small programs make this section's
+arithmetic reproducible with Python and
+
+00:02:08.437 --> 00:02:13.354
+nothing else installed. Nothing here talks
+to Azure: the page facts were read by hand
+
+00:02:13.354 --> 00:02:17.635
+on 13 Nov 2026, and the programs only do
+arithmetic on Declared inputs and
+
+00:02:17.635 --> 00:02:18.677
+PLACEHOLDER rates.
+
+00:02:19.800 --> 00:02:23.908
+Run each in the interpreter's isolated
+mode so that no stray file on the path is
+
+00:02:23.908 --> 00:02:24.370
+imported.
+
+00:02:25.533 --> 00:02:30.417
+Focus on the access pattern before the
+product: how the data is written and read,
+
+00:02:30.417 --> 00:02:35.422
+how exact reads must be, how wide the data
+spreads and how large it grows. Focus on
+
+00:02:35.422 --> 00:02:40.547
+splitting an application into data domains
+and giving each the engine that fits, with
+
+00:02:40.547 --> 00:02:44.827
+a ledger in a relational engine, a
+catalogue in a distributed store and
+
+00:02:44.827 --> 00:02:46.033
+sessions in a cache.
+
+00:02:47.167 --> 00:02:51.086
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:51.086 --> 00:02:52.587
+failure modes before moving on.
+
+00:02:53.767 --> 00:02:58.330
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:58.330 --> 00:02:59.757
+focus on / what to avoid?
+
+00:03:07.167 --> 00:03:12.037
+Focus on the access pattern before the
+product: how the data is written and read,
+
+00:03:12.037 --> 00:03:16.487
+how exact reads must be, how wide the data
+spreads and how large it grows.
+
+00:03:17.700 --> 00:03:23.273
+Close the page and answer aloud. Which
+five Cosmos DB consistency levels exist
+
+00:03:23.273 --> 00:03:28.417
+from strongest to weakest, and which
+question picks one (strong, bounded
+
+00:03:28.417 --> 00:03:33.918
+staleness, session, consistent prefix,
+eventual; must the user read their own
+
+00:03:33.918 --> 00:03:34.490
+writes)?
+
+00:03:35.633 --> 00:03:42.443
+What does the F9 workload of 500 reads a
+second, 200 writes a second and 3.5 KB
+
+00:03:42.443 --> 00:03:49.683
+items need, and what share of the cost do
+the writes carry (5,250 RU/s; two thirds)?
+
+00:03:50.833 --> 00:03:55.655
+Lock 3.17 Databases on Azure: Purpose-
+Built Choice, Services and Design
+
+00:03:55.655 --> 00:04:01.147
+Considerations in with the memory hook D,
+A, P, B. D stands for Databases: clarify
+
+00:04:01.147 --> 00:04:06.103
+the core workload requirements and
+boundaries. A stands for Azure: compare
+
+00:04:06.103 --> 00:04:11.394
+the architectural trade-offs and failure
+modes. P stands for Purpose: trace the
+
+00:04:11.394 --> 00:04:17.087
+end-to-end request and data flow. B stands
+for Built: validate reliability, security,
+
+00:04:17.087 --> 00:04:18.493
+and cost assumptions.
+
+00:04:19.100 --> 00:04:23.494
+Close your eyes and say D, A, P, B back to
+yourself before moving to the next
+
+00:04:23.494 --> 00:04:23.950
+chapter.

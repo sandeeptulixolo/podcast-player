@@ -1,0 +1,240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.201
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.20
+
+00:00:07.201 --> 00:00:13.323
+Data and Analytics on Azure: Lakes,
+Warehouses and Streaming Pipelines. We
+
+00:00:13.323 --> 00:00:19.859
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:19.859 --> 00:00:22.010
+and a closing memory hook.
+
+00:00:22.500 --> 00:00:28.170
+Later on the Wednesday of the fourth week,
+with the data stores of sections 3.17 to
+
+00:00:28.170 --> 00:00:33.361
+3.19 settled, Maya Chen turned to what
+sits behind them: the place where the
+
+00:00:33.361 --> 00:00:36.640
+stores' facts become reports, models and
+alerts.
+
+00:00:37.433 --> 00:00:42.027
+Walk through this diagram: process flow:
+from operational stores to a decision,
+
+00:00:42.027 --> 00:00:46.213
+through the lake, the engines and the
+serving layer. Trace how each step
+
+00:00:46.213 --> 00:00:49.353
+connects directly to the chapter's design
+constraints.
+
+00:01:00.200 --> 00:01:03.885
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.885 --> 00:01:05.000
+modes before moving on.
+
+00:01:06.167 --> 00:01:10.567
+Walk through this diagram: decision flow:
+choosing where the transformation runs.
+
+00:01:10.567 --> 00:01:14.587
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:25.100 --> 00:01:29.593
+Walk through this diagram: decision flow:
+choosing the engine family for a new
+
+00:01:29.593 --> 00:01:34.316
+analytics workload in 2026. Trace how each
+step connects directly to the chapter's
+
+00:01:34.316 --> 00:01:35.410
+design constraints.
+
+00:01:45.900 --> 00:01:50.338
+Walk through this diagram: comparison:
+Lambda and Kappa, the two ways to serve
+
+00:01:50.338 --> 00:01:54.720
+both fresh and complete answers. Trace how
+each step connects directly to the
+
+00:01:54.720 --> 00:01:56.370
+chapter's design constraints.
+
+00:02:06.867 --> 00:02:11.132
+Walk through this diagram: process flow:
+the medallion layers and the rule that
+
+00:02:11.132 --> 00:02:15.289
+each one keeps. Trace how each step
+connects directly to the chapter's design
+
+00:02:15.289 --> 00:02:15.937
+constraints.
+
+00:02:26.433 --> 00:02:30.449
+Walk through this diagram: process flow:
+the three paths of a real-time fraud
+
+00:02:30.449 --> 00:02:34.048
+design. Trace how each step connects
+directly to the chapter's design
+
+00:02:34.048 --> 00:02:34.673
+constraints.
+
+00:02:45.500 --> 00:02:49.830
+A data warehouse is a structured store
+optimised for analytical queries, with
+
+00:02:49.830 --> 00:02:53.710
+data cleaned, modelled and often pre-
+aggregated before it is stored.
+
+00:02:54.867 --> 00:02:59.120
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:59.120 --> 00:03:00.197
+Plain-English first?
+
+00:03:07.600 --> 00:03:13.201
+Later on the Wednesday of the fourth week,
+with the data stores of sections 3.17 to
+
+00:03:13.201 --> 00:03:18.331
+3.19 settled, Maya Chen turned to what
+sits behind them: the place where the
+
+00:03:18.331 --> 00:03:21.570
+stores' facts become reports, models and
+alerts.
+
+00:03:22.767 --> 00:03:27.543
+Figure F10 is the one kit figure of this
+section, and it is the arithmetic of the
+
+00:03:27.543 --> 00:03:31.965
+layout subsection written as a program
+that anyone can run offline with the
+
+00:03:31.965 --> 00:03:36.446
+standard library alone. Nothing here
+touches Azure: the sizes and ratios are
+
+00:03:36.446 --> 00:03:41.045
+Declared, the rate is a PLACEHOLDER, and
+the program proves a mechanism, not a
+
+00:03:41.045 --> 00:03:43.227
+price or the behaviour of any engine.
+
+00:03:44.367 --> 00:03:45.637
+Read it top to bottom.
+
+00:03:46.800 --> 00:03:51.145
+Focus on the question that each service
+answers and on the order in which the
+
+00:03:51.145 --> 00:03:55.490
+questions are asked: where does the
+transformation run, which engine fits the
+
+00:03:55.490 --> 00:04:00.174
+team and the workload, what does a query
+read, how fresh must the answer be and who
+
+00:04:00.174 --> 00:04:04.689
+may see it. Focus on layout, because it is
+the cheapest lever and the hardest to
+
+00:04:04.689 --> 00:04:09.260
+change later, and on the separation of
+operational and analytical stores, because
+
+00:04:09.260 --> 00:04:12.420
+the opening story is the commonest failure
+of the field.
+
+00:04:13.567 --> 00:04:17.725
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:17.725 --> 00:04:19.317
+failure modes before moving on.
+
+00:04:20.500 --> 00:04:25.209
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:25.209 --> 00:04:26.680
+focus on / what to avoid?
+
+00:04:34.067 --> 00:04:38.229
+Focus on the question that each service
+answers and on the order in which the
+
+00:04:38.229 --> 00:04:42.390
+questions are asked: where does the
+transformation run, which engine fits the
+
+00:04:42.390 --> 00:04:44.877
+team and the workload, what does a query
+read.
+
+00:04:46.067 --> 00:04:50.451
+Close the page and answer from memory. Why
+should a store that serves transactions
+
+00:04:50.451 --> 00:04:54.087
+never also serve scans, and what was the
+fix in the insurer's story?
+
+00:04:55.233 --> 00:04:59.353
+State the decision flow for ETL against
+ELT in four questions.
+
+00:05:00.533 --> 00:05:05.929
+Lock 3.20 Data and Analytics on Azure:
+Lakes, Warehouses and Streaming Pipelines
+
+00:05:05.929 --> 00:05:11.324
+in with the memory hook D, A, A, L. D
+stands for Data: clarify the core workload
+
+00:05:11.324 --> 00:05:16.585
+requirements and boundaries. A stands for
+Analytics: compare the architectural
+
+00:05:16.585 --> 00:05:22.115
+trade-offs and failure modes. A stands for
+Azure: trace the end-to-end request and
+
+00:05:22.115 --> 00:05:26.904
+data flow. L stands for Lakes: validate
+reliability, security, and cost
+
+00:05:26.904 --> 00:05:27.713
+assumptions.
+
+00:05:28.300 --> 00:05:32.992
+Close your eyes and say D, A, A, L back to
+yourself before moving to the next
+
+00:05:32.992 --> 00:05:33.480
+chapter.

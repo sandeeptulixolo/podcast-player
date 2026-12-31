@@ -1,0 +1,2459 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.231
+Welcome to Chapter 32: AI Microservices
+Architecture. Across 29 sections and all
+
+00:00:06.231 --> 00:00:11.890
+120 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.890 --> 00:00:17.763
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.763 --> 00:00:18.050
+end.
+
+00:00:18.533 --> 00:00:24.185
+Chapter 32 opens on Monday morning with
+two words on Maya Chen's whiteboard: split
+
+00:00:24.185 --> 00:00:29.561
+it. Her dispute-ticket classifier handles
+2.4 million merchant tickets a month
+
+00:00:29.561 --> 00:00:34.799
+across nine modules edited by three
+teams—forcing her to prove where process
+
+00:00:34.799 --> 00:00:36.453
+boundaries actually pay.
+
+00:00:37.267 --> 00:00:41.536
+Follow Maya's week turning a whiteboard
+split mandate into a measured
+
+00:00:41.536 --> 00:00:43.207
+microservices architecture.
+
+00:00:53.700 --> 00:00:58.408
+Take a look at this diagram from the book
+on 32.0 The Story That Frames This
+
+00:00:58.408 --> 00:01:03.363
+Chapter. It traces the flow starting at
+One big kitchen, moving through One step
+
+00:01:03.363 --> 00:01:08.504
+to the next station, and ending at Waiters
+who re-order make one order many. Notice
+
+00:01:08.504 --> 00:01:11.230
+how each step connects directly to the
+next.
+
+00:01:21.733 --> 00:01:26.541
+Take a look at this diagram from the book
+on 32.0 The Story That Frames This
+
+00:01:26.541 --> 00:01:31.729
+Chapter. It traces the flow starting at
+One deployable — function calls inside one
+
+00:01:31.729 --> 00:01:36.853
+process, moving through Zero boundaries
+one fate for all modules, and ending at 5
+
+00:01:36.853 --> 00:01:41.787
+generation back to orchestrator. Notice
+how each step connects directly to the
+
+00:01:41.787 --> 00:01:42.103
+next.
+
+00:01:52.600 --> 00:01:57.303
+Take a look at this diagram from the book
+on 32.0 The Story That Frames This
+
+00:01:57.303 --> 00:02:02.378
+Chapter. It traces the flow starting at
+Plan as data titles, groups, homes, moving
+
+00:02:02.378 --> 00:02:07.452
+through Check — no gap, no repeat, homes
+real, and ending at A reviewer and a real
+
+00:02:07.452 --> 00:02:11.660
+incident decide. Notice how each step
+connects directly to the next.
+
+00:02:22.167 --> 00:02:26.670
+Take a look at this diagram from the book
+on 32.0 The Story That Frames This
+
+00:02:26.670 --> 00:02:31.648
+Chapter. It traces the flow starting at A
+platform of model calls, moving through Do
+
+00:02:31.648 --> 00:02:36.152
+teams block each other, or do loads
+differ?, and ending at Change one thing,
+
+00:02:36.152 --> 00:02:40.537
+measure before, after. Notice how each
+step connects directly to the next.
+
+00:02:51.367 --> 00:02:55.846
+Every service boundary has a real price in
+pods, hops, and availability—measure
+
+00:02:55.846 --> 00:02:56.697
+before you cut.
+
+00:02:57.867 --> 00:03:03.094
+Chapter 32's quick-reference table defines
+seventeen microservice terms—from
+
+00:03:03.094 --> 00:03:08.596
+monolith, bounded context, service mesh,
+sidecar proxy, and mTLS through circuit
+
+00:03:08.596 --> 00:03:14.167
+breakers, bulkheads, gRPC, distributed
+tracing, strangler fig, and HPA with KEDA.
+
+00:03:15.300 --> 00:03:20.893
+Master these seventeen microservice terms
+from bounded contexts and mTLS to
+
+00:03:20.893 --> 00:03:22.310
+bulkheads and KEDA.
+
+00:03:23.467 --> 00:03:28.459
+Chapter 32's four overview diagrams map
+the whole platform on one page: the
+
+00:03:28.459 --> 00:03:33.851
+nineteen sections in five groups, where
+every guard sits on one request, the four
+
+00:03:33.851 --> 00:03:36.447
+measured problems, and Friday's review.
+
+00:03:37.233 --> 00:03:41.930
+Use this chapter-wide map to track how
+every microservice guardrail connects on
+
+00:03:41.930 --> 00:03:42.643
+one request.
+
+00:03:53.133 --> 00:03:58.125
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:58.125 --> 00:04:03.178
+starting at User request, moving through
+Front door Gateway API, 32.18, and ending
+
+00:04:03.178 --> 00:04:07.985
+at Ledger narrowed token, 32.16. Notice
+how each step connects directly to the
+
+00:04:07.985 --> 00:04:08.293
+next.
+
+00:04:18.800 --> 00:04:23.586
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:23.586 --> 00:04:28.489
+starting at A boundary has a price, moving
+through Monolith 16.0 against split 22.0
+
+00:04:28.489 --> 00:04:33.157
+at 1 request a, and ending at Each number
+is declared, not a field measurement.
+
+00:04:33.157 --> 00:04:36.170
+Notice how each step connects directly to
+the next.
+
+00:04:46.667 --> 00:04:50.888
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:50.888 --> 00:04:55.005
+starting at A candidate design, moving
+through Ten review checks — does it pass
+
+00:04:55.005 --> 00:04:59.122
+all?, and ending at Fix the design, review
+again. Notice how each step connects
+
+00:04:59.122 --> 00:05:00.217
+directly to the next.
+
+00:05:11.067 --> 00:05:15.647
+Keep the whole six-service request map in
+view so no hop is left unguarded.
+
+00:05:16.800 --> 00:05:21.414
+Section 32.1 weighs monolith versus
+microservices for AI. Keeping two warm
+
+00:05:21.414 --> 00:05:26.464
+pods per deployable raises baseline cost
+at low load, so split only when measured
+
+00:05:26.464 --> 00:05:31.140
+deployment friction and GPU-versus-CPU
+scaling skew cross clear thresholds.
+
+00:05:31.933 --> 00:05:35.822
+Gate every service split on measured
+scaling and coupling signals instead of
+
+00:05:35.822 --> 00:05:36.333
+guesswork.
+
+00:05:46.833 --> 00:05:51.980
+Take a look at this diagram from the book
+on 32.1 Monolith vs Microservices for AI.
+
+00:05:51.980 --> 00:05:56.878
+It traces the flow starting at Scaling
+mismatch 100.0 over 10.0, moving through
+
+00:05:56.878 --> 00:06:02.087
+Cut generate away from embed and retrieve,
+and ending at Each cut is argued from its
+
+00:06:02.087 --> 00:06:05.993
+own number. Notice how each step connects
+directly to the next.
+
+00:06:16.500 --> 00:06:21.411
+Take a look at this diagram from the book
+on 32.1 Monolith vs Microservices for AI.
+
+00:06:21.411 --> 00:06:26.027
+It traces the flow starting at One new
+boundary, moving through Operations one
+
+00:06:26.027 --> 00:06:30.524
+more pipeline, one more runbook, and
+ending at Paid in 32.10 and Chapter 31,
+
+00:06:30.524 --> 00:06:34.370
+section 31.6. Notice how each step
+connects directly to the next.
+
+00:06:44.867 --> 00:06:50.948
+Take a look at this diagram from the book
+on 32.1 Monolith vs Microservices for AI.
+
+00:06:50.948 --> 00:06:57.176
+It traces the flow starting at 10 requests
+a second 24.0 core-seconds, moving through
+
+00:06:57.176 --> 00:07:02.671
+Monolith — 6 pods each priced 8.0, and
+ending at Gap 5.0 units an hour 10.4
+
+00:07:02.671 --> 00:07:07.507
+percent saved. Notice how each step
+connects directly to the next.
+
+00:07:18.000 --> 00:07:23.872
+Take a look at this diagram from the book
+on 32.1 Monolith vs Microservices for AI.
+
+00:07:23.872 --> 00:07:29.248
+It traces the flow starting at Peak
+requests a second, moving through 1 to 3
+
+00:07:29.248 --> 00:07:34.624
+monolith 16.0 split 22.0, and ending at
+Split. Notice how each step connects
+
+00:07:34.624 --> 00:07:36.110
+directly to the next.
+
+00:07:46.933 --> 00:07:52.589
+A monolith is a feature until measured
+scaling and team signals prove a split
+
+00:07:52.589 --> 00:07:53.323
+pays back.
+
+00:07:54.500 --> 00:07:59.123
+Section 32.2 shows where the knife goes:
+decomposing the AI platform into six
+
+00:07:59.123 --> 00:08:03.507
+services along hardware and change
+boundaries, while counting extra hops,
+
+00:08:03.507 --> 00:08:07.830
+cross-service edits, and how serial
+services multiply availability down.
+
+00:08:08.633 --> 00:08:13.167
+Cut along hardware and team boundaries
+into six services, and count every serial
+
+00:08:13.167 --> 00:08:13.393
+hop.
+
+00:08:23.900 --> 00:08:27.763
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:08:27.763 --> 00:08:31.576
+traces the flow starting at Where does
+this new piece of code belong?, moving
+
+00:08:31.576 --> 00:08:34.944
+through Embedding, and ending at
+Orchestration. Notice how each step
+
+00:08:34.944 --> 00:08:36.430
+connects directly to the next.
+
+00:08:46.933 --> 00:08:52.423
+Take a look at this diagram from the book
+on 32.2 Decomposing an AI Platform Into
+
+00:08:52.423 --> 00:08:57.642
+Six Services. It traces the flow starting
+at Nine modules, 24 changes, moving
+
+00:08:57.642 --> 00:09:02.997
+through One service 0 hops, 0 of 24, and
+ending at Availability 99.302 percent.
+
+00:09:02.997 --> 00:09:06.453
+Notice how each step connects directly to
+the next.
+
+00:09:16.967 --> 00:09:21.415
+Take a look at this diagram from the book
+on 32.2 Decomposing an AI Platform Into
+
+00:09:21.415 --> 00:09:25.808
+Six Services. It traces the flow starting
+at A proposed boundary, moving through
+
+00:09:25.808 --> 00:09:30.146
+Different scaling curves?, and ending at
+Erase it — two modules in one service.
+
+00:09:30.146 --> 00:09:32.947
+Notice how each step connects directly to
+the next.
+
+00:09:43.433 --> 00:09:48.024
+Take a look at this diagram from the book
+on 32.2 Decomposing an AI Platform Into
+
+00:09:48.024 --> 00:09:52.728
+Six Services. It traces the flow starting
+at Client asks a question, moving through
+
+00:09:52.728 --> 00:09:57.263
+Orchestration receives the query, and
+ending at Answer returned with a truncated
+
+00:09:57.263 --> 00:10:00.493
+flag. Notice how each step connects
+directly to the next.
+
+00:10:11.333 --> 00:10:14.957
+Split along hardware and release
+boundaries, and always check the serial
+
+00:10:14.957 --> 00:10:15.863
+availability math.
+
+00:10:17.033 --> 00:10:21.952
+Why can splitting a low-traffic AI
+monolith into six microservices actually
+
+00:10:21.952 --> 00:10:23.853
+increase infrastructure cost?
+
+00:10:31.267 --> 00:10:35.989
+Because each separate deployable requires
+a floor of at least two warm pods for
+
+00:10:35.989 --> 00:10:40.771
+availability, which only breaks even once
+peak traffic is high enough to justify
+
+00:10:40.771 --> 00:10:41.967
+independent scaling.
+
+00:10:43.167 --> 00:10:48.497
+Section 32.3 establishes service
+communication patterns. Decide transport
+
+00:10:48.497 --> 00:10:54.265
+by who is waiting: typed gRPC for tight
+internal hops, streaming for live token
+
+00:10:54.265 --> 00:10:59.157
+delivery, REST at public edges, and async
+events when nobody waits.
+
+00:10:59.967 --> 00:11:04.632
+Match every service-to-service hop to the
+transport its caller wait-state actually
+
+00:11:04.632 --> 00:11:05.087
+demands.
+
+00:11:15.600 --> 00:11:21.183
+Take a look at this diagram from the book
+on 32.3 Service Communication Patterns. It
+
+00:11:21.183 --> 00:11:26.566
+traces the flow starting at User presses
+the button, moving through embed 0.05 s,
+
+00:11:26.566 --> 00:11:32.082
+and ending at Answer shown 2.35 s in all.
+Notice how each step connects directly to
+
+00:11:32.082 --> 00:11:32.680
+the next.
+
+00:11:43.167 --> 00:11:49.073
+Take a look at this diagram from the book
+on 32.3 Service Communication Patterns. It
+
+00:11:49.073 --> 00:11:54.627
+traces the flow starting at 3,200 chunks
+to move, moving through 1 chunk a call
+
+00:11:54.627 --> 00:12:00.393
+3,200 calls, and ending at Wire time the
+same — 0.26 s JSON, 0.11 s binary. Notice
+
+00:12:00.393 --> 00:12:03.487
+how each step connects directly to the
+next.
+
+00:12:14.000 --> 00:12:19.005
+Take a look at this diagram from the book
+on 32.3 Service Communication Patterns. It
+
+00:12:19.005 --> 00:12:23.772
+traces the flow starting at Tempted by
+async or by gRPC, moving through Does the
+
+00:12:23.772 --> 00:12:28.121
+caller need the answer to go on, and
+ending at Add gRPC on that hop only.
+
+00:12:28.121 --> 00:12:31.160
+Notice how each step connects directly to
+the next.
+
+00:12:42.000 --> 00:12:47.080
+Let who is waiting choose your transport:
+gRPC, streaming, REST, or async events.
+
+00:12:48.233 --> 00:12:53.246
+Section 32.4 introduces the service mesh.
+Instead of re-implementing mTLS, timeouts,
+
+00:12:53.246 --> 00:12:58.019
+and tracing six times across different
+languages, a control plane pushes uniform
+
+00:12:58.019 --> 00:13:00.883
+security and traffic policies to the data
+plane.
+
+00:13:01.700 --> 00:13:07.251
+Use a service mesh to unify mTLS, traffic
+policy, and telemetry across polyglot AI
+
+00:13:07.251 --> 00:13:07.860
+services.
+
+00:13:18.367 --> 00:13:23.070
+Take a look at this diagram from the book
+on 32.4 Service Mesh. It traces the flow
+
+00:13:23.070 --> 00:13:27.544
+starting at Service mesh, moving through
+Mutual TLS proves who is calling, and
+
+00:13:27.544 --> 00:13:32.132
+ending at Needs the code to copy the trace
+header. Notice how each step connects
+
+00:13:32.132 --> 00:13:33.337
+directly to the next.
+
+00:13:43.833 --> 00:13:48.855
+Take a look at this diagram from the book
+on 32.4 Service Mesh. It traces the flow
+
+00:13:48.855 --> 00:13:53.876
+starting at 100 requests provider is down,
+moving through No retries 100 attempts,
+
+00:13:53.876 --> 00:13:58.713
+and ending at 130 attempts. Notice how
+each step connects directly to the next.
+
+00:14:09.533 --> 00:14:14.970
+Move mTLS, policy, and uniform telemetry
+into the mesh so service teams focus on AI
+
+00:14:14.970 --> 00:14:15.363
+logic.
+
+00:14:16.533 --> 00:14:21.217
+Section 32.5 implements the circuit
+breaker pattern. When a downstream service
+
+00:14:21.217 --> 00:14:25.480
+fails repeatedly, the breaker trips open
+to fail fast and serve a clean
+
+00:14:25.480 --> 00:14:29.143
+fallback—then probes in half-open state
+before closing again.
+
+00:14:29.933 --> 00:14:34.718
+Put circuit breakers on every downstream
+call so dead dependencies fail fast with
+
+00:14:34.718 --> 00:14:35.663
+clean fallbacks.
+
+00:14:46.167 --> 00:14:51.373
+Take a look at this diagram from the book
+on Why the breaker learns late. It traces
+
+00:14:51.373 --> 00:14:56.454
+the flow starting at Five settings, one 30
+s outage, moving through No breaker 30
+
+00:14:56.454 --> 00:15:01.598
+reached, 150.0 s waited 0 healthy refused,
+and ending at Late trip — worst of both
+
+00:15:01.598 --> 00:15:05.237
+sides. Notice how each step connects
+directly to the next.
+
+00:15:15.733 --> 00:15:21.170
+Take a look at this diagram from the book
+on 32.5 The Circuit Breaker Pattern. It
+
+00:15:21.170 --> 00:15:26.472
+traces the flow starting at Seconds 20 to
+26 7 calls sent blind, moving through
+
+00:15:26.472 --> 00:15:31.975
+Second 27 third failure returns breaker
+opens, and ending at Breaker closes, calls
+
+00:15:31.975 --> 00:15:36.203
+flow again. Notice how each step connects
+directly to the next.
+
+00:15:46.700 --> 00:15:51.075
+Take a look at this diagram from the book
+on What the user sees while the breaker is
+
+00:15:51.075 --> 00:15:55.137
+open. It traces the flow starting at
+Breaker is open, a ticket arrives, moving
+
+00:15:55.137 --> 00:15:59.511
+through Was this ticket ruled on before?,
+and ending at Record which path the answer
+
+00:15:59.511 --> 00:16:02.480
+took. Notice how each step connects
+directly to the next.
+
+00:16:12.967 --> 00:16:17.279
+Take a look at this diagram from the book
+on 32.5 The Circuit Breaker Pattern. It
+
+00:16:17.279 --> 00:16:21.697
+traces the flow starting at Can the call
+fail for longer than its time-out?, moving
+
+00:16:21.697 --> 00:16:25.849
+through A time-out and a retry budget are
+enough, and ending at Add a breaker,
+
+00:16:25.849 --> 00:16:30.108
+choose its settings from both columns.
+Notice how each step connects directly to
+
+00:16:30.108 --> 00:16:30.587
+the next.
+
+00:16:41.433 --> 00:16:45.859
+Wire circuit breakers with clear fallbacks
+so one broken neighbor never freezes every
+
+00:16:45.859 --> 00:16:46.223
+caller.
+
+00:16:47.400 --> 00:16:52.626
+Section 32.6 adds the bulkhead pattern for
+the failure circuit breakers miss: a slow
+
+00:16:52.626 --> 00:16:57.727
+neighbor that still succeeds. Partition
+worker pools by workload class so one slow
+
+00:16:57.727 --> 00:16:59.780
+job can never drain every thread.
+
+00:17:00.567 --> 00:17:04.798
+Use bulkheads alongside circuit breakers
+so slow workloads never starve healthy
+
+00:17:04.798 --> 00:17:05.227
+traffic.
+
+00:17:15.733 --> 00:17:21.273
+Take a look at this diagram from the book
+on Why the shared pool starves every
+
+00:17:21.273 --> 00:17:26.458
+query. It traces the flow starting at
+Second 0 10 ingest jobs take all 10
+
+00:17:26.458 --> 00:17:32.210
+workers, moving through Second 1 10 more
+ingest jobs join the line, and ending at
+
+00:17:32.210 --> 00:17:38.034
+Second 40 query 1 starts, waited 39.0 s.
+Notice how each step connects directly to
+
+00:17:38.034 --> 00:17:38.673
+the next.
+
+00:17:49.167 --> 00:17:55.091
+Take a look at this diagram from the book
+on 32.6 The Bulkhead Pattern. It traces
+
+00:17:55.091 --> 00:18:01.088
+the flow starting at 60 queries of 2 s, 30
+ingest jobs of 20 s, moving through One
+
+00:18:01.088 --> 00:18:07.231
+shared pool of 10, and ending at 60 of 60
+on time ingest done at 100.0 s. Notice how
+
+00:18:07.231 --> 00:18:10.157
+each step connects directly to the next.
+
+00:18:20.667 --> 00:18:26.501
+Take a look at this diagram from the book
+on What a full compartment should do. It
+
+00:18:26.501 --> 00:18:32.264
+traces the flow starting at Two jobs a
+second for 20 s, a pool that finishes one,
+
+00:18:32.264 --> 00:18:37.955
+moving through No limit 40 accepted, 0
+refused, and ending at Longest wait 5.0 s
+
+00:18:37.955 --> 00:18:43.007
+last job at 26.5 s. Notice how each step
+connects directly to the next.
+
+00:18:53.500 --> 00:18:57.969
+Take a look at this diagram from the book
+on 32.6 The Bulkhead Pattern. It traces
+
+00:18:57.969 --> 00:19:02.493
+the flow starting at What does a worker
+spend its time doing?, moving through Many
+
+00:19:02.493 --> 00:19:06.906
+workers are cheap, they sit idle, and
+ending at Bound the line and say who pays.
+
+00:19:06.906 --> 00:19:09.720
+Notice how each step connects directly to
+the next.
+
+00:19:20.233 --> 00:19:24.372
+Take a look at this diagram from the book
+on Bulkhead, breaker and time-out, in one
+
+00:19:24.372 --> 00:19:28.461
+sentence. It traces the flow starting at A
+call to generation, moving through Does
+
+00:19:28.461 --> 00:19:32.499
+the compartment have room?, and ending at
+Record a failure, free the slot. Notice
+
+00:19:32.499 --> 00:19:34.693
+how each step connects directly to the
+next.
+
+00:19:45.200 --> 00:19:49.405
+Take a look at this diagram from the book
+on 32.6 The Bulkhead Pattern. It traces
+
+00:19:49.405 --> 00:19:53.506
+the flow starting at Does the process call
+more than one kind of thing?, moving
+
+00:19:53.506 --> 00:19:57.555
+through Nothing to isolate — skip the
+bulkhead, and ending at Split the pools,
+
+00:19:57.555 --> 00:20:01.760
+size from the load, bound the line. Notice
+how each step connects directly to the
+
+00:20:01.760 --> 00:20:02.020
+next.
+
+00:20:12.867 --> 00:20:17.337
+Breakers catch errors; bulkheads isolate
+slowness by separating worker pools.
+
+00:20:18.500 --> 00:20:22.960
+What failure mode slips past a circuit
+breaker, and how does the bulkhead pattern
+
+00:20:22.960 --> 00:20:23.400
+stop it?
+
+00:20:30.800 --> 00:20:35.555
+A slow downstream dependency that still
+returns 200 OK never trips an error
+
+00:20:35.555 --> 00:20:40.880
+breaker and silently drains every worker.
+Bulkheads isolate worker pools by workload
+
+00:20:40.880 --> 00:20:43.860
+class so slow jobs cannot starve healthy
+paths.
+
+00:20:45.067 --> 00:20:49.838
+Section 32.7 runs AI microservices on
+Kubernetes. Because model-calling services
+
+00:20:49.838 --> 00:20:54.431
+spend most of their time waiting on
+inference, CPU-based HPA stays flat while
+
+00:20:54.431 --> 00:20:58.547
+queues explode—scale on queue depth or
+concurrency with KEDA instead.
+
+00:20:59.333 --> 00:21:03.989
+Watch queue depth and in-flight work—not
+CPU—when autoscaling AI services on
+
+00:21:03.989 --> 00:21:04.663
+Kubernetes.
+
+00:21:15.167 --> 00:21:20.458
+Take a look at this diagram from the book
+on 32.7 Kubernetes for AI Microservices.
+
+00:21:20.458 --> 00:21:25.040
+It traces the flow starting at Six
+services, six gauges, moving through
+
+00:21:25.040 --> 00:21:30.397
+Generation — waits for the model backlog
+per replica, and ending at Auth and Cost —
+
+00:21:30.397 --> 00:21:35.624
+small and steady CPU, floor of two. Notice
+how each step connects directly to the
+
+00:21:35.624 --> 00:21:35.947
+next.
+
+00:21:46.433 --> 00:21:52.449
+Take a look at this diagram from the book
+on 32.7 Kubernetes for AI Microservices.
+
+00:21:52.449 --> 00:21:58.319
+It traces the flow starting at Same two
+bursts, 24 steps of 30 s, moving through
+
+00:21:58.319 --> 00:22:04.481
+CPU target 60 percent queue 3360, wait 840
+s 19 late, and ending at Changes in count
+
+00:22:04.481 --> 00:22:08.663
+— 11. Notice how each step connects
+directly to the next.
+
+00:22:19.167 --> 00:22:24.853
+Take a look at this diagram from the book
+on 32.7 Kubernetes for AI Microservices.
+
+00:22:24.853 --> 00:22:30.470
+It traces the flow starting at Neither
+scales, moving through Generate queue 3360
+
+00:22:30.470 --> 00:22:35.810
+compliance queue 0 19 late steps, and
+ending at Late steps fall from 19 to 4.
+
+00:22:35.810 --> 00:22:39.347
+Notice how each step connects directly to
+the next.
+
+00:22:49.833 --> 00:22:55.114
+Take a look at this diagram from the book
+on 32.7 Kubernetes for AI Microservices.
+
+00:22:55.114 --> 00:23:00.137
+It traces the flow starting at Provider
+fails seconds 20 to 43, moving through
+
+00:23:00.137 --> 00:23:05.417
+What does the readiness check ask?, and
+ending at 432 answered, 0 refused 168 fail
+
+00:23:05.417 --> 00:23:10.053
+fast at the breaker. Notice how each step
+connects directly to the next.
+
+00:23:20.567 --> 00:23:24.961
+Take a look at this diagram from the book
+on The cost sidecar, kept. It traces the
+
+00:23:24.961 --> 00:23:29.355
+flow starting at Does a busy replica burn
+more CPU than the target, moving through
+
+00:23:29.355 --> 00:23:33.749
+CPU is a fair gauge — Embedding, Auth and
+Cost, and ending at Check the next stage
+
+00:23:33.749 --> 00:23:37.607
+on the path as well. Notice how each step
+connects directly to the next.
+
+00:23:48.100 --> 00:23:52.700
+Take a look at this diagram from the book
+on 32.7 Kubernetes for AI Microservices.
+
+00:23:52.700 --> 00:23:57.300
+It traces the flow starting at Does the
+load of this service change a lot?, moving
+
+00:23:57.300 --> 00:24:01.788
+through Fixed count with a floor of two,
+and ending at Queue lag gauge, floor of
+
+00:24:01.788 --> 00:24:04.930
+one. Notice how each step connects
+directly to the next.
+
+00:24:15.767 --> 00:24:20.335
+Don't trust CPU gauges for LLM services;
+autoscale on queue depth and active
+
+00:24:20.335 --> 00:24:21.057
+concurrency.
+
+00:24:22.233 --> 00:24:26.887
+Section 32.8 covers service discovery and
+zero-drop rollouts. Hold traffic from new
+
+00:24:26.887 --> 00:24:30.979
+pods until models finish loading via
+readiness probes, and drain old pods
+
+00:24:30.979 --> 00:24:34.343
+cleanly with preStop hooks so in-flight
+requests never fail.
+
+00:24:35.133 --> 00:24:39.236
+Gate new pods on model-loaded readiness
+probes and drain old pods gracefully on
+
+00:24:39.236 --> 00:24:39.963
+every rollout.
+
+00:24:50.467 --> 00:24:55.079
+Take a look at this diagram from the book
+on 32.8 Service Discovery and Cloud
+
+00:24:55.079 --> 00:24:59.931
+Deployment. It traces the flow starting at
+Rolling update, 4 replicas, 60 s load,
+
+00:24:59.931 --> 00:25:04.663
+moving through No readiness check 384
+failed, 8 s, and ending at Safe, slow and
+
+00:25:04.663 --> 00:25:08.317
+finishes. Notice how each step connects
+directly to the next.
+
+00:25:18.800 --> 00:25:24.234
+Take a look at this diagram from the book
+on The pause before the pod stops. It
+
+00:25:24.234 --> 00:25:29.875
+traces the flow starting at List forgets a
+pod after 3 s (Declared, moving through
+
+00:25:29.875 --> 00:25:35.241
+Pause 0 s — 3 s uncovered 24 requests
+lost, and ending at Lost = 2 per pod per
+
+00:25:35.241 --> 00:25:40.950
+second x uncovered seconds x 4. Notice how
+each step connects directly to the next.
+
+00:25:51.467 --> 00:25:56.815
+Take a look at this diagram from the book
+on 32.8 Service Discovery and Cloud
+
+00:25:56.815 --> 00:26:02.580
+Deployment. It traces the flow starting at
+Four pods, four nodes, moving through No
+
+00:26:02.580 --> 00:26:08.414
+rule — 2 pods on CPU nodes nothing warns,
+mean 10.5, and ending at Loud and correct.
+
+00:26:08.414 --> 00:26:11.957
+Notice how each step connects directly to
+the next.
+
+00:26:22.467 --> 00:26:27.074
+Take a look at this diagram from the book
+on A registry that knows hardware, and
+
+00:26:27.074 --> 00:26:31.855
+forgets. It traces the flow starting at Do
+all pods of the service run on identical
+
+00:26:31.855 --> 00:26:36.462
+hardware?, moving through Plain discovery
+is enough, and ending at Registry with
+
+00:26:36.462 --> 00:26:40.667
+clean deregistration. Notice how each step
+connects directly to the next.
+
+00:26:51.167 --> 00:26:56.978
+Take a look at this diagram from the book
+on Cloud posture: what this chapter claims
+
+00:26:56.978 --> 00:27:02.650
+and does not. It traces the flow starting
+at One decision — replicas from backlog,
+
+00:27:02.650 --> 00:27:08.185
+moving through Adapter of cloud A exact
+count asks 4 6 12 24 24 12 4, and ending
+
+00:27:08.185 --> 00:27:13.927
+at Same rule, one reading late. Notice how
+each step connects directly to the next.
+
+00:27:24.433 --> 00:27:28.648
+Take a look at this diagram from the book
+on 32.8 Service Discovery and Cloud
+
+00:27:28.648 --> 00:27:33.300
+Deployment. It traces the flow starting at
+Does the pod load a model or hold state at
+
+00:27:33.300 --> 00:27:37.897
+start?, moving through Readiness check and
+a startup probe over the load, and ending
+
+00:27:37.897 --> 00:27:41.783
+at Plain discovery. Notice how each step
+connects directly to the next.
+
+00:27:52.633 --> 00:27:57.307
+Use readiness probes for model warmup and
+preStop draining so rollouts drop zero
+
+00:27:57.307 --> 00:27:57.833
+requests.
+
+00:27:59.000 --> 00:28:04.400
+Why does CPU-based HPA fail to scale LLM
+microservices on time during a burst?
+
+00:28:11.800 --> 00:28:16.763
+Because model-calling services spend most
+of their time waiting on remote inference
+
+00:28:16.763 --> 00:28:21.846
+I/O, so CPU stays low while request queues
+explode. Scale on queue depth or in-flight
+
+00:28:21.846 --> 00:28:23.460
+requests with KEDA instead.
+
+00:28:24.667 --> 00:28:29.134
+Section 32.9 solves year-two service
+sprawl across twelve platform services.
+
+00:28:29.134 --> 00:28:33.777
+Pair golden templates with a live service
+catalogue, CI merge gates, and weekly
+
+00:28:33.777 --> 00:28:36.657
+audits so every service has an accountable
+owner.
+
+00:28:37.467 --> 00:28:41.350
+Register every service through golden
+templates, merge gates, and weekly
+
+00:28:41.350 --> 00:28:42.267
+catalogue audits.
+
+00:28:52.767 --> 00:28:57.048
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:28:57.048 --> 00:29:01.329
+traces the flow starting at Governance
+layers, moving through Catalogue owner,
+
+00:29:01.329 --> 00:29:05.666
+tier, spec, and ending at Who checks,
+without another meeting?. Notice how each
+
+00:29:05.666 --> 00:29:07.587
+step connects directly to the next.
+
+00:29:18.100 --> 00:29:23.308
+Take a look at this diagram from the book
+on 32.9 Governance: Service Catalogue and
+
+00:29:23.308 --> 00:29:28.390
+Self-Service. It traces the flow starting
+at Audit of 12 services — seven checks,
+
+00:29:28.390 --> 00:29:33.661
+moving through No owner — 2 notify, batch-
+export, and ending at Regulated, no owner
+
+00:29:33.661 --> 00:29:37.990
+— 1 batch-export. Notice how each step
+connects directly to the next.
+
+00:29:48.500 --> 00:29:53.736
+Take a look at this diagram from the book
+on 32.9 Governance: Service Catalogue and
+
+00:29:53.736 --> 00:29:58.846
+Self-Service. It traces the flow starting
+at 12 services in the catalogue, moving
+
+00:29:58.846 --> 00:30:03.955
+through Gate 1 — owner, and ending at 5 of
+12 pass. Notice how each step connects
+
+00:30:03.955 --> 00:30:05.280
+directly to the next.
+
+00:30:15.767 --> 00:30:20.247
+Take a look at this diagram from the book
+on What a merge gate cannot reach. It
+
+00:30:20.247 --> 00:30:24.954
+traces the flow starting at Gate 3 blocks
+7 services at next change, moving through
+
+00:30:24.954 --> 00:30:29.491
+Deployed in 180 days — generate, embed,
+rerank, and ending at Report mode first,
+
+00:30:29.491 --> 00:30:33.177
+enforce last. Notice how each step
+connects directly to the next.
+
+00:30:43.667 --> 00:30:48.375
+Take a look at this diagram from the book
+on 32.9 Governance: Service Catalogue and
+
+00:30:48.375 --> 00:30:52.971
+Self-Service. It traces the flow starting
+at How many services and owning teams?,
+
+00:30:52.971 --> 00:30:57.509
+moving through A table in the repository
+and a code review, and ending at People
+
+00:30:57.509 --> 00:31:01.197
+can trust it. Notice how each step
+connects directly to the next.
+
+00:31:12.033 --> 00:31:17.260
+Prevent service sprawl with golden
+templates, a live catalogue, and automated
+
+00:31:17.260 --> 00:31:18.413
+ownership audits.
+
+00:31:19.567 --> 00:31:24.407
+Section 32.10 protects service contracts
+across eight consumers—four binary and
+
+00:31:24.407 --> 00:31:29.309
+four JSON. Gate every schema edit in CI
+with wire checks, field-name checks, and
+
+00:31:29.309 --> 00:31:31.577
+consumer contract tests before merge.
+
+00:31:32.367 --> 00:31:37.232
+Gate every service schema change with
+wire, name, and consumer-contract checks
+
+00:31:37.232 --> 00:31:37.607
+in CI.
+
+00:31:48.100 --> 00:31:52.865
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:31:52.865 --> 00:31:57.812
+traces the flow starting at Six changes to
+one message schema, moving through Add
+
+00:31:57.812 --> 00:32:02.882
+optional field wire ok, name ok 0 binary,
+0 JSON, and ending at Cents to euros wire
+
+00:32:02.882 --> 00:32:07.830
+ok, name ok 2 binary, 2 JSON. Notice how
+each step connects directly to the next.
+
+00:32:18.333 --> 00:32:23.620
+Take a look at this diagram from the book
+on The reused number. It traces the flow
+
+00:32:23.620 --> 00:32:28.714
+starting at Number 3 means score b2, b4
+and j3 read it, moving through Producer
+
+00:32:28.714 --> 00:32:33.807
+removes score and reuses 3 for priority,
+and ending at 2 of 4 binary and 1 of 4
+
+00:32:33.807 --> 00:32:37.933
+JSON broken. Notice how each step connects
+directly to the next.
+
+00:32:48.433 --> 00:32:52.739
+Take a look at this diagram from the book
+on 32.10 Contracts That Services Keep:
+
+00:32:52.739 --> 00:32:56.830
+Schemas, Versions and Consumer. It traces
+the flow starting at A change to a
+
+00:32:56.830 --> 00:33:01.351
+message, moving through Wire check on the
+file, and ending at Sees a meaning changed
+
+00:33:01.351 --> 00:33:04.903
+in code alone. Notice how each step
+connects directly to the next.
+
+00:33:15.400 --> 00:33:19.773
+Take a look at this diagram from the book
+on Making a breaking change in three
+
+00:33:19.773 --> 00:33:24.034
+moves. It traces the flow starting at
+Today — amount in cents, four readers,
+
+00:33:24.034 --> 00:33:28.744
+moving through Expand — add field 4 amount
+in euros, and ending at Euros everywhere,
+
+00:33:28.744 --> 00:33:32.500
+nothing broken. Notice how each step
+connects directly to the next.
+
+00:33:43.000 --> 00:33:47.674
+Take a look at this diagram from the book
+on Who the consumers are. It traces the
+
+00:33:47.674 --> 00:33:52.290
+flow starting at Who reads the message,
+and can you list them?, moving through A
+
+00:33:52.290 --> 00:33:57.137
+shared type and one test in the same repo,
+and ending at The file checks are enough.
+
+00:33:57.137 --> 00:34:00.080
+Notice how each step connects directly to
+the next.
+
+00:34:10.900 --> 00:34:16.761
+Protect mixed binary and JSON consumers by
+running wire, name, and consumer checks
+
+00:34:16.761 --> 00:34:17.690
+before merge.
+
+00:34:18.867 --> 00:34:23.255
+Section 32.11 treats agents as
+microservices. Because an agent decides
+
+00:34:23.255 --> 00:34:28.333
+dynamically what to call next, declare
+capabilities in Agent Cards and check call
+
+00:34:28.333 --> 00:34:32.157
+depth and fan-out budget before doing work
+or invoking peers.
+
+00:34:32.967 --> 00:34:37.620
+Publish Agent Cards and enforce strict
+depth and fan-out budgets on every agent
+
+00:34:37.620 --> 00:34:38.327
+service hop.
+
+00:34:48.833 --> 00:34:53.522
+Take a look at this diagram from the book
+on A tool call, a task and an agent call
+
+00:34:53.522 --> 00:34:58.154
+are three different things. It traces the
+flow starting at Caller, moving through
+
+00:34:58.154 --> 00:35:02.672
+Tool call over MCP caller decides each
+step, and ending at Call count is open —
+
+00:35:02.672 --> 00:35:06.503
+needs a budget. Notice how each step
+connects directly to the next.
+
+00:35:17.000 --> 00:35:21.730
+Take a look at this diagram from the book
+on An agent card as a catalogue row. It
+
+00:35:21.730 --> 00:35:26.109
+traces the flow starting at Same team,
+same release, same language?, moving
+
+00:35:26.109 --> 00:35:30.898
+through Call it in process as a function,
+and ending at Tool server — a plain call
+
+00:35:30.898 --> 00:35:34.810
+with a timeout. Notice how each step
+connects directly to the next.
+
+00:35:45.300 --> 00:35:50.590
+Take a look at this diagram from the book
+on 32.11 Agents as Services: Tool Calls,
+
+00:35:50.590 --> 00:35:55.752
+Agent Cards and the Fan-Out Budget. It
+traces the flow starting at Tree of calls
+
+00:35:55.752 --> 00:36:01.042
+— 4 levels, 4 calls each, moving through
+No guard 85 calls, 42.5 units, and ending
+
+00:36:01.042 --> 00:36:05.945
+at Cap of 2, budget of 12 12 calls, 1
+refused. Notice how each step connects
+
+00:36:05.945 --> 00:36:07.300
+directly to the next.
+
+00:36:17.800 --> 00:36:22.803
+Take a look at this diagram from the book
+on 32.11 Agents as Services: Tool Calls,
+
+00:36:22.803 --> 00:36:27.563
+Agent Cards and the Fan-Out Budget. It
+traces the flow starting at Root call —
+
+00:36:27.563 --> 00:36:32.017
+budget 20, moving through Branch 1 19
+calls, and ending at Cost — nothing
+
+00:36:32.017 --> 00:36:36.410
+reaches level three. Notice how each step
+connects directly to the next.
+
+00:36:47.233 --> 00:36:51.763
+Declare agent capabilities in Agent Cards
+and cap depth and fan-out on every hop.
+
+00:36:52.933 --> 00:36:58.272
+When a service message is read by both
+binary protobuf and JSON consumers, what
+
+00:36:58.272 --> 00:37:01.043
+three CI checks prevent breaking changes?
+
+00:37:08.433 --> 00:37:13.182
+Wire-compatibility checks to protect
+binary field tags, field-name checks to
+
+00:37:13.182 --> 00:37:16.743
+protect JSON parsers, and consumer-driven
+contract tests.
+
+00:37:17.933 --> 00:37:22.458
+Section 32.12 routes traffic to self-
+hosted model servers. Instead of blind
+
+00:37:22.458 --> 00:37:27.220
+round-robin across four replicas, use an
+inference gateway whose picker balances
+
+00:37:27.220 --> 00:37:30.673
+prefix KV-cache locality against live
+replica queue depth.
+
+00:37:31.467 --> 00:37:35.247
+Route self-hosted LLM requests with a
+cache- and queue-aware inference gateway
+
+00:37:35.247 --> 00:37:35.587
+picker.
+
+00:37:46.100 --> 00:37:51.627
+Take a look at this diagram from the book
+on Who owns the picker: a disagreement
+
+00:37:51.627 --> 00:37:57.085
+between two pages. It traces the flow
+starting at Gateway — any proxy with ext-
+
+00:37:57.085 --> 00:38:02.475
+proc and Gateway API, moving through
+InferencePool group of model server pods,
+
+00:38:02.475 --> 00:38:07.587
+and ending at Older repository keeps a
+light picker?. Notice how each step
+
+00:38:07.587 --> 00:38:09.660
+connects directly to the next.
+
+00:38:20.167 --> 00:38:25.205
+Take a look at this diagram from the book
+on 32.12 Routing to Model Servers:
+
+00:38:25.205 --> 00:38:30.707
+Inference Gateways, Queues and Cache. It
+traces the flow starting at 24 requests, 3
+
+00:38:30.707 --> 00:38:36.275
+prefixes, 4 replicas, moving through Round
+robin mean 1.68 s, 13 hits, and ending at
+
+00:38:36.275 --> 00:38:41.115
+Least work, 7 of 24 on the busiest
+replica. Notice how each step connects
+
+00:38:41.115 --> 00:38:42.507
+directly to the next.
+
+00:38:53.000 --> 00:38:58.048
+Take a look at this diagram from the book
+on The dial, and a policy with no dial. It
+
+00:38:58.048 --> 00:39:02.555
+traces the flow starting at Hash of the
+prefix names a home replica, moving
+
+00:39:02.555 --> 00:39:07.242
+through Do the three prefixes land on
+three replicas?, and ending at No signal
+
+00:39:07.242 --> 00:39:11.990
+says replica is overloaded. Notice how
+each step connects directly to the next.
+
+00:39:22.500 --> 00:39:26.712
+Take a look at this diagram from the book
+on endpointPickerRef. It traces the flow
+
+00:39:26.712 --> 00:39:31.026
+starting at Do you host the model servers
+yourself?, moving through Provider routing
+
+00:39:31.026 --> 00:39:35.135
+is the gateway of Chapter 30, and ending
+at Cache-aware with a tested threshold,
+
+00:39:35.135 --> 00:39:38.320
+fail open. Notice how each step connects
+directly to the next.
+
+00:39:49.167 --> 00:39:54.023
+Use inference gateways that balance KV-
+cache locality with live replica queue
+
+00:39:54.023 --> 00:39:54.397
+depth.
+
+00:39:55.567 --> 00:40:01.177
+Section 32.13 evaluates sidecar-less
+ambient meshes. Instead of paying a full
+
+00:40:01.177 --> 00:40:06.861
+L7 sidecar tax on every pod, ambient mode
+handles L4 mTLS per node and adds L7
+
+00:40:06.861 --> 00:40:10.577
+waypoint proxies only on paths that need
+L7 policy.
+
+00:40:11.367 --> 00:40:17.319
+Use ambient mode for cheap L4 mTLS and add
+L7 waypoints only where L7 rules are
+
+00:40:17.319 --> 00:40:17.847
+needed.
+
+00:40:28.333 --> 00:40:33.293
+Take a look at this diagram from the book
+on 32.13 Sidecar-Less Meshes: Ambient
+
+00:40:33.293 --> 00:40:38.191
+Mode, Waypoints and What a Proxy. It
+traces the flow starting at Sidecar proxy
+
+00:40:38.191 --> 00:40:43.276
+one per pod, moving through Bill grows
+with pods 48 pods = 48 proxies, and ending
+
+00:40:43.276 --> 00:40:48.425
+at Total proxies — 48, 6, or 10 for 6 + 4
+waypoints. Notice how each step connects
+
+00:40:48.425 --> 00:40:49.743
+directly to the next.
+
+00:41:00.233 --> 00:41:05.619
+Take a look at this diagram from the book
+on 32.13 Sidecar-Less Meshes: Ambient
+
+00:41:05.619 --> 00:41:10.868
+Mode, Waypoints and What a Proxy. It
+traces the flow starting at Ambient plan
+
+00:41:10.868 --> 00:41:16.254
+1408 MB in all, moving through Per-node
+proxies 384 MB, and ending at Every pod
+
+00:41:16.254 --> 00:41:21.640
+pays whether it needs layer 7 or not.
+Notice how each step connects directly to
+
+00:41:21.640 --> 00:41:22.253
+the next.
+
+00:41:32.767 --> 00:41:37.518
+Take a look at this diagram from the book
+on 32.13 Sidecar-Less Meshes: Ambient
+
+00:41:37.518 --> 00:41:42.028
+Mode, Waypoints and What a Proxy. It
+traces the flow starting at Do several
+
+00:41:42.028 --> 00:41:46.599
+services need identity and encrypted
+calls?, moving through Use a library or
+
+00:41:46.599 --> 00:41:51.290
+the gateway; no mesh yet, and ending at
+Keep the plan; review at proxy memory.
+
+00:41:51.290 --> 00:41:54.357
+Notice how each step connects directly to
+the next.
+
+00:42:04.867 --> 00:42:09.452
+Take a look at this diagram from the book
+on 32.13 Sidecar-Less Meshes: Ambient
+
+00:42:09.452 --> 00:42:13.864
+Mode, Waypoints and What a Proxy. It
+traces the flow starting at 1,000 calls
+
+00:42:13.864 --> 00:42:18.449
+between two services, moving through New
+connection each call 1000 set-ups, and
+
+00:42:18.449 --> 00:42:23.267
+ending at Same cost either way. Notice how
+each step connects directly to the next.
+
+00:42:34.100 --> 00:42:39.335
+Ambient meshes give you cluster-wide mTLS
+at L4 and let you pay for L7 waypoints
+
+00:42:39.335 --> 00:42:40.120
+selectively.
+
+00:42:41.300 --> 00:42:45.854
+Why should an inference gateway route
+self-hosted LLM traffic by KV-cache
+
+00:42:45.854 --> 00:42:48.910
+locality and queue depth instead of round-
+robin?
+
+00:42:56.300 --> 00:43:01.354
+Blind round-robin forces every replica to
+recompute shared prompt prefixes; a cache-
+
+00:43:01.354 --> 00:43:05.626
+and queue-aware picker reuses warm KV
+caches while spilling over when a
+
+00:43:05.626 --> 00:43:07.190
+replica's queue saturates.
+
+00:43:08.400 --> 00:43:13.567
+Section 32.14 tackles retry amplification
+and metastable failure. Three layers each
+
+00:43:13.567 --> 00:43:18.672
+trying three times turn a brief dip into a
+crushing storm—retry at one layer only,
+
+00:43:18.672 --> 00:43:23.030
+propagate one shrinking deadline, and cap
+total retries with a budget.
+
+00:43:23.833 --> 00:43:28.383
+Prevent metastable collapse with single-
+layer retries, shrinking deadlines, and
+
+00:43:28.383 --> 00:43:29.463
+hard retry budgets.
+
+00:43:39.967 --> 00:43:44.584
+Take a look at this diagram from the book
+on 32.14 Retry Budgets, Deadlines and
+
+00:43:44.584 --> 00:43:49.084
+Metastable Failure. It traces the flow
+starting at Tries per layer bounds one
+
+00:43:49.084 --> 00:43:53.760
+layer, moving through Leaves — layers
+multiply 3 x 3 x 3 = 27, and ending at Use
+
+00:43:53.760 --> 00:43:58.611
+the dials together — each closes one gap.
+Notice how each step connects directly to
+
+00:43:58.611 --> 00:43:59.137
+the next.
+
+00:44:09.633 --> 00:44:14.171
+Take a look at this diagram from the book
+on 32.14 Retry Budgets, Deadlines and
+
+00:44:14.171 --> 00:44:18.823
+Metastable Failure. It traces the flow
+starting at Trigger — 14 requests a second
+
+00:44:18.823 --> 00:44:23.360
+for 10 seconds, moving through Queue grows
+past what 3 s of waiting allows, and
+
+00:44:23.360 --> 00:44:27.667
+ending at Cut 2 — server skips gone
+requests. Notice how each step connects
+
+00:44:27.667 --> 00:44:28.873
+directly to the next.
+
+00:44:39.367 --> 00:44:43.733
+Take a look at this diagram from the book
+on 32.14 Retry Budgets, Deadlines and
+
+00:44:43.733 --> 00:44:47.877
+Metastable Failure. It traces the flow
+starting at Can the call be repeated
+
+00:44:47.877 --> 00:44:52.299
+safely?, moving through Do not retry it;
+deduplicate (29.11, and ending at Watch
+
+00:44:52.299 --> 00:44:56.609
+attempts per request; set a trigger.
+Notice how each step connects directly to
+
+00:44:56.609 --> 00:44:57.107
+the next.
+
+00:45:07.600 --> 00:45:12.036
+Take a look at this diagram from the book
+on 32.14 Retry Budgets, Deadlines and
+
+00:45:12.036 --> 00:45:16.360
+Metastable Failure. It traces the flow
+starting at Second 0 attempt 1 starts,
+
+00:45:16.360 --> 00:45:21.133
+moving through Second 2 attempt 1 fails; 4
+s left, and ending at A fourth attempt 2 s
+
+00:45:21.133 --> 00:45:25.120
+of work for nobody. Notice how each step
+connects directly to the next.
+
+00:45:35.967 --> 00:45:40.625
+Layered retries cause metastable collapse;
+enforce one retry layer, one deadline, and
+
+00:45:40.625 --> 00:45:41.447
+a retry budget.
+
+00:45:42.600 --> 00:45:48.148
+Section 32.15 scales GPU model servers
+cleanly. Because CPU scaling left Maya
+
+00:45:48.148 --> 00:45:54.128
+stuck at 2 replicas with a queue of 3,360,
+pair queue-based KEDA triggers with warm
+
+00:45:54.128 --> 00:45:59.460
+baseline floors and scale-down cooldowns
+that respect GPU cold-start time.
+
+00:46:00.267 --> 00:46:05.087
+Size warm floors and early KEDA queue
+triggers around real GPU cold-start times.
+
+00:46:15.600 --> 00:46:21.504
+Take a look at this diagram from the book
+on 32.15 Scaling Model Servers: HPA, KEDA,
+
+00:46:21.504 --> 00:46:27.197
+GPUs and Cold Starts. It traces the flow
+starting at Two bursts rise from 2 to 16
+
+00:46:27.197 --> 00:46:32.960
+requests a second, moving through Which
+signal?, and ending at 12 replicas, 2 late
+
+00:46:32.960 --> 00:46:37.810
+steps, 3 changes. Notice how each step
+connects directly to the next.
+
+00:46:48.300 --> 00:46:53.519
+Take a look at this diagram from the book
+on 32.15 Scaling Model Servers: HPA, KEDA,
+
+00:46:53.519 --> 00:46:58.240
+GPUs and Cold Starts. It traces the flow
+starting at A burst arrives and the
+
+00:46:58.240 --> 00:47:03.459
+backlog grows, moving through Is a replica
+already running and ready?, and ending at
+
+00:47:03.459 --> 00:47:08.491
+Replica now takes its share of traffic.
+Notice how each step connects directly to
+
+00:47:08.491 --> 00:47:09.050
+the next.
+
+00:47:19.567 --> 00:47:25.710
+Take a look at this diagram from the book
+on 32.15 Scaling Model Servers: HPA, KEDA,
+
+00:47:25.710 --> 00:47:31.707
+GPUs and Cold Starts. It traces the flow
+starting at Arrival order — 3 1 2 3 3 1 4
+
+00:47:31.707 --> 00:47:37.777
+2 2 1 5 5 4, moving through First fit, and
+ending at Lower bound — 5 nodes, 4 idle.
+
+00:47:37.777 --> 00:47:41.507
+Notice how each step connects directly to
+the next.
+
+00:47:52.000 --> 00:47:56.616
+Take a look at this diagram from the book
+on 32.15 Scaling Model Servers: HPA, KEDA,
+
+00:47:56.616 --> 00:48:01.013
+GPUs and Cold Starts. It traces the flow
+starting at Is a person waiting for the
+
+00:48:01.013 --> 00:48:05.629
+first answer?, moving through Keep a floor
+of at least one ready replica, and ending
+
+00:48:05.629 --> 00:48:09.696
+at Scale to zero and measure the first
+wait. Notice how each step connects
+
+00:48:09.696 --> 00:48:10.850
+directly to the next.
+
+00:48:21.667 --> 00:48:26.423
+Respect GPU cold starts: keep a warm floor
+and scale out early on queue depth via
+
+00:48:26.423 --> 00:48:26.717
+KEDA.
+
+00:48:27.867 --> 00:48:32.748
+How do layered retries across three
+services cause metastable failure, and how
+
+00:48:32.748 --> 00:48:33.687
+do you stop it?
+
+00:48:41.100 --> 00:48:45.960
+Three layers each retrying three times
+amplify a brief dip by 27x, pinning the
+
+00:48:45.960 --> 00:48:50.571
+system in outage even after recovery.
+Retry at one layer only, enforce one
+
+00:48:50.571 --> 00:48:54.060
+shrinking deadline, and cap total retries
+with a budget.
+
+00:48:55.267 --> 00:49:00.527
+Section 32.16 separates service identity
+from user identity across Maya's five-
+
+00:49:00.527 --> 00:49:05.987
+service path. Use SPIFFE-backed mTLS to
+prove which service is calling, and scoped
+
+00:49:05.987 --> 00:49:09.317
+delegated tokens to prove on whose behalf
+it acts.
+
+00:49:10.133 --> 00:49:14.835
+Verify both workload identity via SPIFFE
+mTLS and delegated user scope on every
+
+00:49:14.835 --> 00:49:15.073
+hop.
+
+00:49:25.567 --> 00:49:30.325
+Take a look at this diagram from the book
+on Where identity meets the trace. It
+
+00:49:30.325 --> 00:49:34.661
+traces the flow starting at A request
+reaches the ledger, moving through
+
+00:49:34.661 --> 00:49:39.420
+Certificate — which service is calling,
+and ending at None of the three stops a
+
+00:49:39.420 --> 00:49:43.877
+token that is too big. Notice how each
+step connects directly to the next.
+
+00:49:54.367 --> 00:49:59.618
+Take a look at this diagram from the book
+on 32.16 Service Identity: mTLS, SPIFFE
+
+00:49:59.618 --> 00:50:04.934
+and Tokens for Agents. It traces the flow
+starting at Compromised classifier tries
+
+00:50:04.934 --> 00:50:09.990
+the ledger, moving through Design, and
+ending at 1 service holds ledger-write.
+
+00:50:09.990 --> 00:50:13.297
+Notice how each step connects directly to
+the next.
+
+00:50:23.800 --> 00:50:29.287
+Take a look at this diagram from the book
+on 32.16 Service Identity: mTLS, SPIFFE
+
+00:50:29.287 --> 00:50:34.908
+and Tokens for Agents. It traces the flow
+starting at User token — 4 scopes, moving
+
+00:50:34.908 --> 00:50:40.192
+through Gateway ticket — read, and ending
+at Each token names the user and the
+
+00:50:40.192 --> 00:50:44.730
+acting service. Notice how each step
+connects directly to the next.
+
+00:50:55.233 --> 00:51:00.710
+Take a look at this diagram from the book
+on 32.16 Service Identity: mTLS, SPIFFE
+
+00:51:00.710 --> 00:51:05.782
+and Tokens for Agents. It traces the flow
+starting at Can the callee change
+
+00:51:05.782 --> 00:51:11.259
+something that matters?, moving through
+Workload identity and a shared scope, and
+
+00:51:11.259 --> 00:51:16.533
+ending at Exchange and narrow, record the
+actor. Notice how each step connects
+
+00:51:16.533 --> 00:51:17.953
+directly to the next.
+
+00:51:28.800 --> 00:51:33.828
+Every internal call answers two questions:
+SPIFFE mTLS for the service, delegated
+
+00:51:33.828 --> 00:51:35.070
+tokens for the user.
+
+00:51:36.233 --> 00:51:41.915
+Section 32.17 fixes broken distributed
+traces. When one service fails to copy the
+
+00:51:41.915 --> 00:51:47.035
+trace header, slow tickets vanish halfway
+through—enforce W3C traceparent
+
+00:51:47.035 --> 00:51:51.383
+propagation across all six services and
+tail-sample slow runs.
+
+00:51:52.200 --> 00:51:56.397
+Copy the trace ID across every single
+service hop so slow tickets never lose
+
+00:51:56.397 --> 00:51:57.060
+their trail.
+
+00:52:07.567 --> 00:52:12.236
+Take a look at this diagram from the book
+on 32.17 Observing a Request Across
+
+00:52:12.236 --> 00:52:16.966
+Services. It traces the flow starting at
+Does each caller pass the header on?,
+
+00:52:16.966 --> 00:52:21.999
+moving through One trace id for all six,
+and ending at One path, one search. Notice
+
+00:52:21.999 --> 00:52:24.667
+how each step connects directly to the
+next.
+
+00:52:35.167 --> 00:52:40.666
+Take a look at this diagram from the book
+on 32.17 Observing a Request Across
+
+00:52:40.666 --> 00:52:46.594
+Services. It traces the flow starting at
+service — 6 series 6, moving through route
+
+00:52:46.594 --> 00:52:52.450
+— 8 series 48, and ending at 460800000000
+series — a log, not a metric. Notice how
+
+00:52:52.450 --> 00:52:55.307
+each step connects directly to the next.
+
+00:53:05.800 --> 00:53:10.347
+Take a look at this diagram from the book
+on 32.17 Observing a Request Across
+
+00:53:10.347 --> 00:53:14.658
+Services. It traces the flow starting at
+Does the request cross a process
+
+00:53:14.658 --> 00:53:19.559
+boundary?, moving through A function call
+keeps the context, and ending at A metric
+
+00:53:19.559 --> 00:53:24.165
+label, inside the series budget. Notice
+how each step connects directly to the
+
+00:53:24.165 --> 00:53:24.460
+next.
+
+00:53:34.967 --> 00:53:38.990
+Take a look at this diagram from the book
+on 32.17 Observing a Request Across
+
+00:53:38.990 --> 00:53:43.274
+Services. It traces the flow starting at
+Probe makes a trace id and a traceparent,
+
+00:53:43.274 --> 00:53:47.349
+moving through Each service parses the
+header it got, and ending at Report the
+
+00:53:47.349 --> 00:53:51.477
+first service that differs. Notice how
+each step connects directly to the next.
+
+00:54:02.300 --> 00:54:06.943
+Propagate one trace ID across every
+service hop and tail-sample errors and
+
+00:54:06.943 --> 00:54:07.570
+slow runs.
+
+00:54:08.733 --> 00:54:14.583
+What two distinct identity questions must
+every internal AI microservice hop verify?
+
+00:54:22.000 --> 00:54:27.732
+Which workload is calling—verified via
+SPIFFE-backed mTLS—and on behalf of which
+
+00:54:27.732 --> 00:54:32.820
+human user or tenant—verified via short-
+lived scoped delegated tokens.
+
+00:54:34.033 --> 00:54:39.654
+Section 32.18 addresses retiring the edge
+controller. With Ingress NGINX maintenance
+
+00:54:39.654 --> 00:54:45.341
+ending, migrate your front door cleanly to
+Kubernetes Gateway API using role-oriented
+
+00:54:45.341 --> 00:54:47.683
+routes and phased parallel cutover.
+
+00:54:48.500 --> 00:54:53.847
+Plan your move from Ingress NGINX to
+Kubernetes Gateway API before maintenance
+
+00:54:53.847 --> 00:54:54.190
+ends.
+
+00:55:04.700 --> 00:55:10.017
+Take a look at this diagram from the book
+on 32.18 Retiring the Edge: Ingress NGINX,
+
+00:55:10.017 --> 00:55:15.333
+Gateway API and the Front Door. It traces
+the flow starting at What does the request
+
+00:55:15.333 --> 00:55:20.460
+need to know?, moving through Front door —
+host, path, header, and ending at Each
+
+00:55:20.460 --> 00:55:25.080
+route needs an owner. Notice how each step
+connects directly to the next.
+
+00:55:35.567 --> 00:55:40.703
+Take a look at this diagram from the book
+on 32.18 Retiring the Edge: Ingress NGINX,
+
+00:55:40.703 --> 00:55:45.411
+Gateway API and the Front Door. It traces
+the flow starting at Inventory — 12
+
+00:55:45.411 --> 00:55:50.302
+routes, 8 need a check, moving through
+Parallel run — new door takes no traffic,
+
+00:55:50.302 --> 00:55:55.377
+and ending at Old door stopped. Notice how
+each step connects directly to the next.
+
+00:56:05.867 --> 00:56:10.531
+Take a look at this diagram from the book
+on 32.18 Retiring the Edge: Ingress NGINX,
+
+00:56:10.531 --> 00:56:15.140
+Gateway API and the Front Door. It traces
+the flow starting at Does the route carry
+
+00:56:15.140 --> 00:56:19.582
+live traffic?, moving through Remove it
+and note the owner's name, and ending at
+
+00:56:19.582 --> 00:56:24.247
+Move it, with a rollback rule and a drain.
+Notice how each step connects directly to
+
+00:56:24.247 --> 00:56:24.747
+the next.
+
+00:56:35.567 --> 00:56:40.467
+Retire aging Ingress NGINX controllers
+cleanly onto Kubernetes Gateway API.
+
+00:56:41.633 --> 00:56:46.136
+Section 32.19 delivers Friday's
+Microservices Decision Record—locking
+
+00:56:46.136 --> 00:56:51.225
+Maya's week of boundary math, circuit
+breakers, bulkheads, KEDA scaling, retry
+
+00:56:51.225 --> 00:56:55.923
+budgets, and Gateway API migration into
+one script-checkable signed ADR.
+
+00:56:56.733 --> 00:57:01.248
+Lock every microservice boundary,
+resilience rule, and scaling policy into
+
+00:57:01.248 --> 00:57:02.163
+one signed ADR.
+
+00:57:12.667 --> 00:57:17.103
+Take a look at this diagram from the book
+on 32.19 The Microservices Decision
+
+00:57:17.103 --> 00:57:21.828
+Record: From Evidence to an ADR. It traces
+the flow starting at Ten review checks,
+
+00:57:21.828 --> 00:57:26.495
+moving through Checks that separate the
+five designs — 7 of 10, and ending at Add
+
+00:57:26.495 --> 00:57:31.047
+a row where each one fails. Notice how
+each step connects directly to the next.
+
+00:57:41.533 --> 00:57:46.324
+Take a look at this diagram from the book
+on 32.19 The Microservices Decision
+
+00:57:46.324 --> 00:57:51.612
+Record: From Evidence to an ADR. It traces
+the flow starting at A choice is proposed,
+
+00:57:51.612 --> 00:57:56.714
+moving through Is there a figure line with
+the number?, and ending at A reader can
+
+00:57:56.714 --> 00:58:01.753
+reopen it one line at a time. Notice how
+each step connects directly to the next.
+
+00:58:12.267 --> 00:58:16.969
+Take a look at this diagram from the book
+on 32.19 The Microservices Decision
+
+00:58:16.969 --> 00:58:22.160
+Record: From Evidence to an ADR. It traces
+the flow starting at Can the owner undo it
+
+00:58:22.160 --> 00:58:27.168
+in a day?, moving through A line in the
+repository with the flip value, and ending
+
+00:58:27.168 --> 00:58:32.054
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+00:58:32.054 --> 00:58:33.337
+directly to the next.
+
+00:58:44.167 --> 00:58:48.477
+Seal your microservices design in one
+signed ADR that automation can enforce.
+
+00:58:49.633 --> 00:58:55.223
+Why should teams plan a migration from
+Ingress NGINX to Kubernetes Gateway API?
+
+00:59:02.633 --> 00:59:06.858
+Because Ingress NGINX maintenance is
+ending, and Kubernetes Gateway API
+
+00:59:06.858 --> 00:59:11.143
+provides role-oriented routing and
+InferencePool support cleanly without
+
+00:59:11.143 --> 00:59:12.333
+brittle annotations.
+
+00:59:13.533 --> 00:59:19.509
+What's New in 2025–2026 compares platform
+architecture to a harbour chart: permanent
+
+00:59:19.509 --> 00:59:24.488
+distributed-systems laws are the
+coastline, while Gateway API, Ambient
+
+00:59:24.488 --> 00:59:30.037
+mesh, and Ingress retirement notices
+checked on 4 November 2026 are the moving
+
+00:59:30.037 --> 00:59:30.463
+buoys.
+
+00:59:31.267 --> 00:59:35.053
+Keep permanent microservice laws fixed and
+update your harbour chart for dated
+
+00:59:35.053 --> 00:59:35.927
+platform releases.
+
+00:59:46.433 --> 00:59:51.662
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:59:51.662 --> 00:59:56.828
+flow starting at A claim about a proxy, a
+protocol or a date, moving through Did I
+
+00:59:56.828 --> 01:00:01.616
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+01:00:01.616 --> 01:00:05.143
+day. Notice how each step connects
+directly to the next.
+
+01:00:15.633 --> 01:00:20.995
+Take a look at this diagram from the book
+on Package versions on the day. It traces
+
+01:00:20.995 --> 01:00:26.292
+the flow starting at Inference Pool and
+llm-d Router pages, moving through 32.12 —
+
+01:00:26.292 --> 01:00:31.589
+pool is v1, picker moved, and ending at
+32.17 — new repository, header. Notice how
+
+01:00:31.589 --> 01:00:34.173
+each step connects directly to the next.
+
+01:00:44.667 --> 01:00:50.179
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:00:50.179 --> 01:00:55.757
+flow starting at Earlier What's New — six
+items, five kinds of claim, moving through
+
+01:00:55.757 --> 01:01:01.335
+Maturity and version claims — Unverified,
+retired or, and ending at Kept as habits —
+
+01:01:01.335 --> 01:01:06.715
+name the day, name the page, label. Notice
+how each step connects directly to the
+
+01:01:06.715 --> 01:01:07.047
+next.
+
+01:01:17.867 --> 01:01:21.537
+Know which parts of your stack are fixed
+coastline and which are dated buoys.
+
+01:01:22.700 --> 01:01:26.845
+From the Principal Architect's
+perspective, audit every microservice
+
+01:01:26.845 --> 01:01:31.966
+proposal in five ordered checks: the price
+of the split, dependency isolation, zero-
+
+01:01:31.966 --> 01:01:34.770
+drop rollouts, retry math, and the signed
+ADR.
+
+01:01:35.567 --> 01:01:40.086
+Audit AI microservices in five steps:
+price, dependencies, rollouts, retries,
+
+01:01:40.086 --> 01:01:40.967
+and the record.
+
+01:01:51.467 --> 01:01:57.229
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+01:01:57.229 --> 01:02:02.437
+traces the flow starting at Earlier
+perspective — the tools, moving through
+
+01:02:02.437 --> 01:02:08.199
+Reworked here — 32.19 and F14, and ending
+at A page that can be refused. Notice how
+
+01:02:08.199 --> 01:02:10.977
+each step connects directly to the next.
+
+01:02:21.467 --> 01:02:26.244
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+01:02:26.244 --> 01:02:30.786
+and what the page grants. It traces the
+flow starting at A platform decision,
+
+01:02:30.786 --> 01:02:35.681
+moving through Is it a number you change
+in a minute?, and ending at Approve with a
+
+01:02:35.681 --> 01:02:39.397
+dated redo. Notice how each step connects
+directly to the next.
+
+01:02:50.233 --> 01:02:55.394
+Audit every microservice split in five
+checks: price, dependencies, rollouts,
+
+01:02:55.394 --> 01:02:56.533
+retries, and ADR.
+
+01:02:57.700 --> 01:03:02.793
+Chapter 32 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:03:02.793 --> 01:03:07.885
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:03:07.885 --> 01:03:10.680
+modes, and measurements for AI
+microservices.
+
+01:03:11.800 --> 01:03:16.656
+Thirty L1-to-L5 questions sharpen your
+instincts on service cuts, bulkheads,
+
+01:03:16.656 --> 01:03:18.190
+KEDA, and retry budgets.
+
+01:03:19.367 --> 01:03:24.025
+Every figure Maya carries to Friday's
+review comes from runnable offline
+
+01:03:24.025 --> 01:03:29.071
+toys—testing split pod floors, four cuts
+of nine modules, a 90-second breaker,
+
+01:03:29.071 --> 01:03:34.247
+bulkheads, 24 autoscaler steps, rolling
+updates, cache-aware routing, and three-
+
+01:03:34.247 --> 01:03:35.477
+layer retry storms.
+
+01:03:36.267 --> 01:03:41.147
+Run the local microservice toys to prove
+splits, breakers, KEDA, and retry budgets.
+
+01:03:51.633 --> 01:03:56.355
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:03:56.355 --> 01:04:00.792
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:04:00.792 --> 01:04:05.342
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:04:05.342 --> 01:04:07.333
+step connects directly to the next.
+
+01:04:17.833 --> 01:04:22.185
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:04:22.185 --> 01:04:26.326
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:04:26.326 --> 01:04:30.311
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:04:30.311 --> 01:04:31.883
+connects directly to the next.
+
+01:04:42.700 --> 01:04:47.341
+Run the deterministic microservice kit
+locally to watch splits, KEDA, and retry
+
+01:04:47.341 --> 01:04:48.340
+storms in action.
+
+01:04:49.500 --> 01:04:54.176
+Chapter 32 closes at Priya's Friday
+review: every service cut costs warm pods,
+
+01:04:54.176 --> 01:04:58.793
+hops, and availability, so earn splits
+with measured signals, guard hops with
+
+01:04:58.793 --> 01:05:02.210
+breakers and bulkheads, scale on queues,
+and cap retries.
+
+01:05:03.000 --> 01:05:07.293
+Carry this six-service architecture into
+Chapter 33 to engineer the AI data
+
+01:05:07.293 --> 01:05:08.610
+platform underneath it.
+
+01:05:19.100 --> 01:05:23.935
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:05:23.935 --> 01:05:28.831
+starting at Four problems of a platform of
+services, moving through Price 32.1 to
+
+01:05:28.831 --> 01:05:33.545
+32.4, 32.13, and ending at Permission
+granted, three withheld. Notice how each
+
+01:05:33.545 --> 01:05:35.660
+step connects directly to the next.
+
+01:05:46.167 --> 01:05:50.819
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:05:50.819 --> 01:05:55.358
+starting at Price the boundary — pods,
+floor, hops, moving through Bound the wait
+
+01:05:55.358 --> 01:05:59.842
+— breaker, pool, probe, and ending at The
+first bad night is no longer the first
+
+01:05:59.842 --> 01:06:03.037
+test. Notice how each step connects
+directly to the next.
+
+01:06:13.867 --> 01:06:19.250
+Close Chapter 32 with four habits: earn
+every split, pair breakers with bulkheads,
+
+01:06:19.250 --> 01:06:21.417
+scale on queues, and cap retries.
+
+01:06:22.600 --> 01:06:27.197
+Appendix 32A preserves the earlier first
+edition of Chapter 32—featuring Pierre
+
+01:06:27.197 --> 01:06:31.852
+Lambert at MortgageFlow in Paris serving
+140 French and Belgian lenders—word for
+
+01:06:31.852 --> 01:06:33.540
+word as historical reference.
+
+01:06:34.667 --> 01:06:38.479
+Appendix 32A keeps the Pierre Lambert and
+MortgageFlow edition whole—build from the
+
+01:06:38.479 --> 01:06:39.077
+main chapter.
+
+01:06:40.233 --> 01:06:44.965
+Appendix 32B timestamps all microservice
+and Gateway API reference tables to 4
+
+01:06:44.965 --> 01:06:49.333
+November 2026 with clear Documented,
+Secondary, Observed, and Unverified
+
+01:06:49.333 --> 01:06:52.063
+labels. Pin your builds and verify live
+docs.
+
+01:06:53.200 --> 01:06:57.862
+Appendix 32B dates all microservice
+references to 4 November 2026—pin builds
+
+01:06:57.862 --> 01:06:59.150
+and verify live docs.
+
+01:07:00.333 --> 01:07:06.055
+Lock Chapter 32 in with S-P-L-I-T: Signal-
+gate every monolith split, Protect hops
+
+01:07:06.055 --> 01:07:11.846
+with breakers bulkheads and SPIFFE mTLS,
+Load-balance by KV cache and scale on KEDA
+
+01:07:11.846 --> 01:07:17.289
+queues, Isolate retries to one layer with
+shrinking deadlines, and Track every
+
+01:07:17.289 --> 01:07:22.661
+contract trace and Gateway API cutover.
+Picture six AI services earning their
+
+01:07:22.661 --> 01:07:28.174
+warm-pod floor: wire and consumer checks
+protect eight readers, Agent Cards cap
+
+01:07:28.174 --> 01:07:33.756
+dynamic fan-out, model-loaded probes and
+preStop drains keep rollouts zero-drop,
+
+01:07:33.756 --> 01:07:37.593
+and one signed Microservices ADR locks
+every invariant.
+
+01:07:38.200 --> 01:07:43.499
+Close your eyes and say S-P-L-I-T
+back—Signal-gate splits, Protect hops with
+
+01:07:43.499 --> 01:07:49.357
+breakers and bulkheads, Load-balance by KV
+cache and KEDA queues, Isolate retries to
+
+01:07:49.357 --> 01:07:54.517
+one layer, Track contracts traces and
+Gateway API—and remember: earn every
+
+01:07:54.517 --> 01:07:56.190
+boundary before you cut.

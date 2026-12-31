@@ -1,0 +1,189 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.328
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.21
+
+00:00:06.328 --> 00:00:12.156
+Data and Analytics: Mistakes, Comparison,
+Distinguished-Tier Questions, Principal
+
+00:00:12.156 --> 00:00:17.697
+Review and Questions. We cover all
+sections and diagrams in this chapter, key
+
+00:00:17.697 --> 00:00:21.510
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:22.000 --> 00:00:26.377
+On Wednesday evening Maya Chen finished
+the design half of analytics and found, as
+
+00:00:26.377 --> 00:00:30.220
+she had found with storage, that the
+harder half was still ahead of her.
+
+00:00:31.033 --> 00:00:35.028
+Walk through this diagram: process flow:
+from a data platform that has been
+
+00:00:35.028 --> 00:00:39.182
+designed to one that has been reviewed
+against the mistakes teams really make.
+
+00:00:39.182 --> 00:00:43.123
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:00:53.967 --> 00:00:58.020
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.020 --> 00:00:59.247
+modes before moving on.
+
+00:01:00.400 --> 00:01:04.704
+Walk through this diagram: memory aid: the
+twelve mistakes, grouped by where in the
+
+00:01:04.704 --> 00:01:09.008
+platform they happen. Trace how each step
+connects directly to the chapter's design
+
+00:01:09.008 --> 00:01:09.630
+constraints.
+
+00:01:20.133 --> 00:01:24.272
+Walk through this diagram: process flow:
+one record through the five layers of the
+
+00:01:24.272 --> 00:01:28.512
+platform, with the governance layer beside
+all of them. Trace how each step connects
+
+00:01:28.512 --> 00:01:30.783
+directly to the chapter's design
+constraints.
+
+00:01:41.600 --> 00:02:04.449
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:04.449 --> 00:02:13.530
+failure modes before moving on.
+
+00:02:14.700 --> 00:02:40.722
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:40.722 --> 00:02:47.310
+Plain-English first?
+
+00:02:54.700 --> 00:02:58.385
+On Wednesday evening Maya Chen finished
+the design half of analytics and found, as
+
+00:02:58.385 --> 00:03:01.620
+she had found with storage, that the
+harder half was still ahead of her.
+
+00:03:02.833 --> 00:03:07.091
+Three small programs check the arithmetic
+behind the mistakes and the worked
+
+00:03:07.091 --> 00:03:11.348
+questions. They use only the standard
+library, print only formatted text and
+
+00:03:11.348 --> 00:03:15.213
+talk to no cloud; nothing was run against
+Azure, AWS or Google Cloud.
+
+00:03:16.333 --> 00:03:17.983
+Run each in isolated mode.
+
+00:03:19.133 --> 00:03:23.148
+Focus on the layers before the products,
+because every cloud is the same five
+
+00:03:23.148 --> 00:03:27.475
+layers and every comparison is a question
+about which layers one buys as a product.
+
+00:03:27.475 --> 00:03:31.282
+Focus on the twelve mistakes as a
+checklist that turns into a template, a
+
+00:03:31.282 --> 00:03:34.983
+policy or a review question, since none of
+them is fixed by a purchase.
+
+00:03:36.100 --> 00:03:39.849
+Focus on the arithmetic of rates and
+shares: a tenth of the bytes scanned, a
+
+00:03:39.849 --> 00:03:43.500
+share of a reload that is waste, a
+coverage figure with a named remainder.
+
+00:03:44.667 --> 00:03:50.305
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.305 --> 00:03:52.067
+focus on / what to avoid?
+
+00:03:59.467 --> 00:04:03.851
+Focus on the layers before the products,
+because every cloud is the same five
+
+00:04:03.851 --> 00:04:08.577
+layers and every comparison is a question
+about which layers one buys as a product.
+
+00:04:09.767 --> 00:04:14.361
+Close the page and answer from memory.
+Which five layers does every analytical
+
+00:04:14.361 --> 00:04:18.837
+platform have in any cloud, and which
+layers does Fabric buy as one product?
+
+00:04:19.967 --> 00:04:25.363
+Name the twelve mistakes in the six groups
+of the memory aid (ingest, store, process,
+
+00:04:25.363 --> 00:04:27.077
+serve, operate and govern).
+
+00:04:28.233 --> 00:04:33.532
+Lock 3.21 Data and Analytics: Mistakes,
+Comparison, Distinguished-Tier Questions,
+
+00:04:33.532 --> 00:04:39.093
+Principal Review and Questions in with the
+memory hook D, A, M, C. D stands for Data:
+
+00:04:39.093 --> 00:04:44.195
+clarify the core workload requirements and
+boundaries. A stands for Analytics:
+
+00:04:44.195 --> 00:04:49.298
+compare the architectural trade-offs and
+failure modes. M stands for Mistakes:
+
+00:04:49.298 --> 00:04:54.335
+trace the end-to-end request and data
+flow. C stands for Comparison: validate
+
+00:04:54.335 --> 00:04:57.213
+reliability, security, and cost
+assumptions.
+
+00:04:57.800 --> 00:05:01.858
+Close your eyes and say D, A, M, C back to
+yourself before moving to the next
+
+00:05:01.858 --> 00:05:02.280
+chapter.

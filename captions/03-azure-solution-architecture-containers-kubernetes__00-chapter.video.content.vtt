@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.745
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.7
+
+00:00:05.745 --> 00:00:11.186
+Containers on Azure: AKS, Container Apps,
+Container Registry and the Choice Between
+
+00:00:11.186 --> 00:00:16.431
+Them. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.431 --> 00:00:18.660
+checks, and a closing memory hook.
+
+00:00:19.167 --> 00:00:23.275
+Maya Chen did not start the Tuesday
+afternoon of her fourth week with a
+
+00:00:23.275 --> 00:00:27.847
+diagram. She started it with a cautionary
+tale from the earlier edition of this
+
+00:00:27.847 --> 00:00:32.534
+guide, which she had read twice and now
+retold to herself as a composite, with no
+
+00:00:32.534 --> 00:00:33.807
+names and no outcomes.
+
+00:00:34.600 --> 00:00:39.221
+Walk through this diagram: process flow:
+from a container to the right place to run
+
+00:00:39.221 --> 00:00:43.342
+it on Azure. Trace how each step connects
+directly to the chapter's design
+
+00:00:43.342 --> 00:00:44.010
+constraints.
+
+00:00:54.833 --> 00:00:58.814
+A team inside a telecommunications
+operator needed an internal analytics
+
+00:00:58.814 --> 00:01:00.693
+portal made of two small services.
+
+00:01:01.867 --> 00:01:06.087
+Walk through this diagram: decision flow:
+the five questions that place a container
+
+00:01:06.087 --> 00:01:09.697
+workload. Trace how each step connects
+directly to the chapter's design
+
+00:01:09.697 --> 00:01:10.307
+constraints.
+
+00:01:20.800 --> 00:01:25.023
+Walk through this diagram: process flow:
+the supply chain that keeps an unsigned or
+
+00:01:25.023 --> 00:01:29.144
+vulnerable image out of the cluster. Trace
+how each step connects directly to the
+
+00:01:29.144 --> 00:01:30.620
+chapter's design constraints.
+
+00:01:41.467 --> 00:01:45.463
+The rungs, from the simplest, are Azure
+Container Instances, Azure Container Apps,
+
+00:01:45.463 --> 00:01:48.874
+the Automatic mode of the Kubernetes
+service, the Standard mode of the
+
+00:01:48.874 --> 00:01:51.847
+Kubernetes service, and Kubernetes on
+infrastructure you own.
+
+00:01:53.000 --> 00:01:57.237
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:57.237 --> 00:01:58.310
+Plain-English first?
+
+00:02:05.700 --> 00:02:09.439
+Maya Chen did not start the Tuesday
+afternoon of her fourth week with a
+
+00:02:09.439 --> 00:02:09.860
+diagram.
+
+00:02:11.067 --> 00:02:15.856
+Nothing in this section was run against
+Azure and no cluster was created. The code
+
+00:02:15.856 --> 00:02:20.471
+is of two kinds: offline kit code, which
+uses the standard library alone, exits
+
+00:02:20.471 --> 00:02:25.085
+with status 0 and prints a proof, and
+illustrations in text fences, labelled as
+
+00:02:25.085 --> 00:02:28.707
+not run, for the configuration that a real
+cluster would take.
+
+00:02:29.833 --> 00:02:33.673
+Two kit-style blocks answer two questions
+an architect is asked in review.
+
+00:02:34.833 --> 00:02:39.031
+Use the five-question placement tree for
+every new container workload, starting at
+
+00:02:39.031 --> 00:02:42.460
+the lowest rung that meets the
+requirements. Use Container Apps for
+
+00:02:42.460 --> 00:02:46.197
+event-driven services, small APIs and
+scheduled jobs when the team has no
+
+00:02:46.197 --> 00:02:46.913
+cluster skill.
+
+00:02:48.033 --> 00:02:52.730
+Use the Automatic mode when a Kubernetes
+interface is wanted without cluster
+
+00:02:52.730 --> 00:02:57.797
+operations, and the Standard mode when a
+named requirement, such as a custom plug-
+
+00:02:57.797 --> 00:03:01.443
+in, operators, node tuning or Windows
+pools, needs control.
+
+00:03:02.600 --> 00:03:07.712
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:07.712 --> 00:03:09.310
+focus on / what to avoid?
+
+00:03:16.700 --> 00:03:20.592
+Use the five-question placement tree for
+every new container workload, starting at
+
+00:03:20.592 --> 00:03:22.680
+the lowest rung that meets the
+requirements.
+
+00:03:23.867 --> 00:03:27.956
+Close the page and answer from memory.
+What are the five rungs of the container
+
+00:03:27.956 --> 00:03:31.630
+spectrum on Azure, and which question
+separates Container Apps from the
+
+00:03:31.630 --> 00:03:32.407
+Automatic mode?
+
+00:03:33.533 --> 00:03:40.343
+In figure F4, how many pods fit on a small
+and on a large node for each shape (7 and
+
+00:03:40.343 --> 00:03:46.747
+5; 31 and 25), how many nodes do 120 pods
+need (18, 24, 4 and 5) and why does a
+
+00:03:46.747 --> 00:03:51.043
+request a fifth larger cost a third more
+small nodes?
+
+00:03:52.200 --> 00:03:56.916
+Lock 3.7 Containers on Azure: AKS,
+Container Apps, Container Registry and the
+
+00:03:56.916 --> 00:04:01.816
+Choice Between Them in with the memory
+hook C, A, C, A. C stands for Containers:
+
+00:04:01.816 --> 00:04:06.838
+clarify the core workload requirements and
+boundaries. A stands for Azure: compare
+
+00:04:06.838 --> 00:04:11.799
+the architectural trade-offs and failure
+modes. C stands for Container: trace the
+
+00:04:11.799 --> 00:04:16.944
+end-to-end request and data flow. A stands
+for Apps: validate reliability, security,
+
+00:04:16.944 --> 00:04:18.230
+and cost assumptions.
+
+00:04:18.833 --> 00:04:23.000
+Close your eyes and say C, A, C, A back to
+yourself before moving to the next
+
+00:04:23.000 --> 00:04:23.433
+chapter.

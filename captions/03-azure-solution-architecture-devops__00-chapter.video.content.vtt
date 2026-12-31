@@ -1,0 +1,240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.125
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.44
+
+00:00:06.125 --> 00:00:11.610
+DevOps on Azure: Azure DevOps, GitHub
+Actions, Bicep and Deployment Strategies.
+
+00:00:11.610 --> 00:00:17.305
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.305 --> 00:00:19.110
+and a closing memory hook.
+
+00:00:19.600 --> 00:00:24.297
+The same Friday evening, with the
+monitoring pack of sections 3.41 to 3.43
+
+00:00:24.297 --> 00:00:29.312
+closed, Maya Chen turned to the question
+that every earlier section had quietly
+
+00:00:29.312 --> 00:00:29.820
+assumed.
+
+00:00:30.633 --> 00:00:35.448
+Walk through this diagram: process flow:
+from a commit to a release that can undo
+
+00:00:35.448 --> 00:00:39.550
+itself. Trace how each step connects
+directly to the chapter's design
+
+00:00:39.550 --> 00:00:40.263
+constraints.
+
+00:00:51.100 --> 00:00:54.739
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.739 --> 00:00:55.840
+modes before moving on.
+
+00:00:57.000 --> 00:01:01.310
+Walk through this diagram: decision flow:
+which delivery tool for which Azure
+
+00:01:01.310 --> 00:01:05.676
+infrastructure problem. Trace how each
+step connects directly to the chapter's
+
+00:01:05.676 --> 00:01:06.740
+design constraints.
+
+00:01:17.233 --> 00:01:21.337
+Walk through this diagram: process flow: a
+canary release in four phases with a
+
+00:01:21.337 --> 00:01:25.180
+return path. Trace how each step connects
+directly to the chapter's design
+
+00:01:25.180 --> 00:01:25.803
+constraints.
+
+00:01:36.300 --> 00:01:40.633
+Walk through this diagram: comparison:
+where each release strategy sits between
+
+00:01:40.633 --> 00:01:44.802
+harm and cost. Trace how each step
+connects directly to the chapter's design
+
+00:01:44.802 --> 00:01:45.460
+constraints.
+
+00:01:55.967 --> 00:01:59.688
+Walk through this diagram: process flow:
+sequential deployment across two regions
+
+00:01:59.688 --> 00:02:03.364
+with a gate between them. Trace how each
+step connects directly to the chapter's
+
+00:02:03.364 --> 00:02:04.237
+design constraints.
+
+00:02:14.733 --> 00:02:19.164
+Walk through this diagram: process flow:
+an automated canary decision on Container
+
+00:02:19.164 --> 00:02:22.785
+Apps. Trace how each step connects
+directly to the chapter's design
+
+00:02:22.785 --> 00:02:23.433
+constraints.
+
+00:02:34.267 --> 00:02:38.031
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:38.031 --> 00:02:39.527
+failure modes before moving on.
+
+00:02:40.700 --> 00:02:44.945
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:44.945 --> 00:02:46.020
+Plain-English first?
+
+00:02:53.433 --> 00:02:57.841
+The same Friday evening, with the
+monitoring pack of sections 3.41 to 3.43
+
+00:02:57.841 --> 00:03:02.547
+closed, Maya Chen turned to the question
+that every earlier section had quietly
+
+00:03:02.547 --> 00:03:03.023
+assumed.
+
+00:03:04.233 --> 00:03:08.214
+Figure F20 is the one kit figure of this
+section. It turns four deployment
+
+00:03:08.214 --> 00:03:12.464
+strategies into users harmed, rollback
+minutes and a cost multiple, and a final
+
+00:03:12.464 --> 00:03:16.983
+ratio, with declared inputs and arithmetic
+that run offline in the standard library.
+
+00:03:18.100 --> 00:03:22.552
+The code is pasted from the kit unchanged,
+with its comments, and it includes the
+
+00:03:22.552 --> 00:03:26.950
+three small helper functions that the
+figure uses to build and format its lines.
+
+00:03:28.100 --> 00:03:32.818
+Use the pipeline picture of the opening
+diagram as the frame of any delivery
+
+00:03:32.818 --> 00:03:37.971
+question: one artifact, gated promotion, a
+safe release strategy, observation and a
+
+00:03:37.971 --> 00:03:42.937
+way back. Use OIDC federation with an
+environment subject whenever a prompt asks
+
+00:03:42.937 --> 00:03:45.110
+how a pipeline should authenticate.
+
+00:03:46.233 --> 00:03:50.540
+Use the Bicep and Terraform decision, and
+the distinction between detecting drift
+
+00:03:50.540 --> 00:03:53.783
+and preventing it, whenever infrastructure
+code is the topic.
+
+00:03:54.967 --> 00:03:59.904
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:59.904 --> 00:04:01.447
+focus on / what to avoid?
+
+00:04:08.833 --> 00:04:13.475
+Use the pipeline picture of the opening
+diagram as the frame of any delivery
+
+00:04:13.475 --> 00:04:18.544
+question: one artifact, gated promotion, a
+safe release strategy, observation and a
+
+00:04:18.544 --> 00:04:19.093
+way back.
+
+00:04:20.300 --> 00:04:24.706
+Close the page and answer from memory. Why
+is a federated credential with an
+
+00:04:24.706 --> 00:04:29.345
+environment subject the right way for a
+production pipeline to sign in, and what
+
+00:04:29.345 --> 00:04:33.867
+does it tie together (no stored secret;
+the approval gate and the identity, so
+
+00:04:33.867 --> 00:04:36.650
+that a person who cannot approve cannot
+deploy)?
+
+00:04:37.800 --> 00:04:41.973
+What is the difference between continuous
+delivery and continuous deployment (a
+
+00:04:41.973 --> 00:04:44.350
+manual promotion to production against
+none)?
+
+00:04:45.533 --> 00:04:50.748
+Lock 3.44 DevOps on Azure: Azure DevOps,
+GitHub Actions, Bicep and Deployment
+
+00:04:50.748 --> 00:04:56.098
+Strategies in with the memory hook D, A,
+G, A. D stands for Devops: clarify the
+
+00:04:56.098 --> 00:05:01.110
+core workload requirements and boundaries.
+A stands for Azure: compare the
+
+00:05:01.110 --> 00:05:06.460
+architectural trade-offs and failure
+modes. G stands for Github: trace the end-
+
+00:05:06.460 --> 00:05:12.081
+to-end request and data flow. A stands for
+Actions: validate reliability, security,
+
+00:05:12.081 --> 00:05:13.503
+and cost assumptions.
+
+00:05:14.100 --> 00:05:18.158
+Close your eyes and say D, A, G, A back to
+yourself before moving to the next
+
+00:05:18.158 --> 00:05:18.580
+chapter.

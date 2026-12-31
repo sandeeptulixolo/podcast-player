@@ -1,0 +1,288 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.642
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.32
+
+00:00:06.642 --> 00:00:12.404
+Governance: Mistakes, Comparison, L5
+Level, Questions by Level and Principal
+
+00:00:12.404 --> 00:00:18.622
+Review. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:18.622 --> 00:00:21.200
+checks, and a closing memory hook.
+
+00:00:21.700 --> 00:00:26.707
+Maya Chen's Thursday evening was given to
+the part of governance that nobody enjoys
+
+00:00:26.707 --> 00:00:31.412
+designing and everybody inherits, the
+mistakes. Priya, the director, had asked
+
+00:00:31.412 --> 00:00:36.238
+in narration that the platform team stop
+describing the Helios governance design
+
+00:00:36.238 --> 00:00:40.340
+only as a list of things it did and say
+instead what it would catch.
+
+00:00:41.133 --> 00:00:45.511
+Walk through this diagram: process flow:
+how a governance programme fails, and
+
+00:00:45.511 --> 00:00:50.057
+where each repair belongs. Trace how each
+step connects directly to the chapter's
+
+00:00:50.057 --> 00:00:51.123
+design constraints.
+
+00:01:01.967 --> 00:01:05.774
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.774 --> 00:01:06.927
+modes before moving on.
+
+00:01:08.100 --> 00:01:12.472
+Walk through this diagram: memory aid: the
+same two governance ideas, in the three
+
+00:01:12.472 --> 00:01:16.150
+clouds. Trace how each step connects
+directly to the chapter's design
+
+00:01:16.150 --> 00:01:16.790
+constraints.
+
+00:01:27.633 --> 00:01:32.401
+The earlier edition's correction is to
+follow the landing zone reference with at
+
+00:01:32.401 --> 00:01:36.573
+least Platform, Landing Zones split into
+Corp and Online, and Sandbox.
+
+00:01:37.733 --> 00:01:41.596
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:41.596 --> 00:01:42.573
+Plain-English first?
+
+00:01:49.967 --> 00:01:54.602
+Maya Chen's Thursday evening was given to
+the part of governance that nobody enjoys
+
+00:01:54.602 --> 00:01:57.227
+designing and everybody inherits, the
+mistakes.
+
+00:01:58.433 --> 00:02:02.604
+Walk through this diagram: process flow:
+the eighteen-month programme, ordered by
+
+00:02:02.604 --> 00:02:06.826
+risk and dependency. Trace how each step
+connects directly to the chapter's design
+
+00:02:06.826 --> 00:02:07.443
+constraints.
+
+00:02:18.267 --> 00:02:22.322
+She is looking for three things in
+sequence: whether the candidate frames the
+
+00:02:22.322 --> 00:02:26.589
+problem before solving it, whether the
+plan is ordered by risk and dependency and
+
+00:02:26.589 --> 00:02:27.537
+not by enthusiasm.
+
+00:02:28.700 --> 00:02:32.667
+The earlier edition ran a second ladder of
+questions in this part of the file, from
+
+00:02:32.667 --> 00:02:36.348
+associate to principal, with two extra
+scenario questions at the professional
+
+00:02:36.348 --> 00:02:38.260
+level. They are regrouped here by level.
+
+00:02:39.400 --> 00:02:43.006
+Anchor Questions by level, worked as
+reasoning directly to your workload
+
+00:02:43.006 --> 00:02:45.360
+constraints and failure modes before
+moving on.
+
+00:02:46.533 --> 00:02:51.943
+The earlier edition closed its question
+ladder with a what-is-new block for 2025
+
+00:02:51.943 --> 00:02:57.353
+and 2026. It was written against a world
+in which the landing zone reference had
+
+00:02:57.353 --> 00:03:02.425
+just been refreshed, and it is partly
+overtaken by the pages read on 13 Nov
+
+00:03:02.425 --> 00:03:02.763
+2026.
+
+00:03:03.900 --> 00:03:08.855
+The block is kept in three parts: what the
+earlier edition said and the status now,
+
+00:03:08.855 --> 00:03:13.690
+the 2026 facts that the earlier edition
+could not have known, and the exam notes.
+
+00:03:14.867 --> 00:03:19.589
+The earlier edition ended the file with a
+glossary of about forty terms, including
+
+00:03:19.589 --> 00:03:24.139
+the container registry, the landing zone
+and its security management group, the
+
+00:03:24.139 --> 00:03:28.977
+business associate agreement, break-glass
+accounts, chargeback, configuration drift.
+
+00:03:30.100 --> 00:03:33.636
+Anchor The glossary and the principal
+review directly to your workload
+
+00:03:33.636 --> 00:03:36.010
+constraints and failure modes before
+moving on.
+
+00:03:37.167 --> 00:03:41.324
+This section owns no kit figure, so its
+code is two illustrations and one sketch,
+
+00:03:41.324 --> 00:03:45.584
+none of them run. The first two are text
+because they are not Python, and the third
+
+00:03:45.584 --> 00:03:49.587
+is a Python sketch that needs an export of
+real data and is therefore skipped.
+
+00:03:50.733 --> 00:03:54.771
+The required-tags rule and the residency
+rule are shown above, beside the questions
+
+00:03:54.771 --> 00:03:55.743
+that asked for them.
+
+00:03:56.900 --> 00:04:01.120
+Use this section's checks whenever you
+inherit or review an estate: begin with
+
+00:04:01.120 --> 00:04:05.610
+the tree, then the rollout stage of each
+rule, then metadata, then exceptions, then
+
+00:04:05.610 --> 00:04:09.938
+protections, vending, evidence, drift,
+cost and retirements. Use the cross-cloud
+
+00:04:09.938 --> 00:04:14.103
+idea-first habit in every comparison, the
+audit-before-deny sequence in every
+
+00:04:14.103 --> 00:04:18.161
+brownfield answer, and the Declared-aim
+label on every target that is not a
+
+00:04:18.161 --> 00:04:18.810
+measurement.
+
+00:04:19.933 --> 00:04:24.056
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:24.056 --> 00:04:25.633
+failure modes before moving on.
+
+00:04:26.800 --> 00:04:30.895
+Recall check: what high-value habit or
+design rule should you apply from
+
+00:04:30.895 --> 00:04:33.170
+Questions by level, worked as reasoning?
+
+00:04:40.567 --> 00:04:44.576
+The earlier edition ran a second ladder of
+questions in this part of the file, from
+
+00:04:44.576 --> 00:04:48.295
+associate to principal, with two extra
+scenario questions at the professional
+
+00:04:48.295 --> 00:04:50.227
+level. They are regrouped here by level.
+
+00:04:51.433 --> 00:04:56.691
+Close the page and answer from memory.
+Which four groups did the thirteen
+
+00:04:56.691 --> 00:05:02.524
+mistakes fall into, and which mistake is
+the most expensive (tree shape, rollout,
+
+00:05:02.524 --> 00:05:08.141
+metadata and money, protections and
+exceptions; a deny assigned at the root at
+
+00:05:08.141 --> 00:05:08.573
+once)?
+
+00:05:09.700 --> 00:05:15.832
+What are the role assignment and resource
+group limits of a subscription, and which
+
+00:05:15.832 --> 00:05:21.520
+earlier figure was corrected (5,000 and
+980; the earlier 4,000 became 5,000)?
+
+00:05:22.700 --> 00:05:27.686
+Lock 3.32 Governance: Mistakes,
+Comparison, L5 Level, Questions by Level
+
+00:05:27.686 --> 00:05:33.295
+and Principal Review in with the memory
+hook G, M, C, L. G stands for Governance:
+
+00:05:33.295 --> 00:05:39.181
+clarify the core workload requirements and
+boundaries. M stands for Mistakes: compare
+
+00:05:39.181 --> 00:05:44.860
+the architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:05:44.860 --> 00:05:50.746
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:05:50.746 --> 00:05:52.200
+and cost assumptions.
+
+00:05:52.800 --> 00:05:57.601
+Close your eyes and say G, M, C, L back to
+yourself before moving to the next
+
+00:05:57.601 --> 00:05:58.100
+chapter.

@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.986
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.46
+
+00:00:05.986 --> 00:00:10.525
+Cost Optimization on Azure: FinOps,
+Reservations, Savings Plans and
+
+00:00:10.525 --> 00:00:16.147
+Architecture Levers. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.147 --> 00:00:19.330
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.833 --> 00:00:24.893
+The Friday evening of the fourth week was
+quiet on the platform floor, and Maya Chen
+
+00:00:24.893 --> 00:00:29.832
+had the delivery notes of sections 3.44
+and 3.45 behind her when the last question
+
+00:00:29.832 --> 00:00:34.650
+of the day arrived, the one that finance
+asks of every platform team. Priya, the
+
+00:00:34.650 --> 00:00:39.589
+director, would carry the answer to the
+approvers, and a design that cannot answer
+
+00:00:39.589 --> 00:00:43.203
+that question will not be approved however
+well it is built.
+
+00:00:44.000 --> 00:00:48.464
+Walk through this diagram: process flow:
+from a bill nobody owns to a bill that
+
+00:00:48.464 --> 00:00:53.042
+each team can read. Trace how each step
+connects directly to the chapter's design
+
+00:00:53.042 --> 00:00:53.720
+constraints.
+
+00:01:04.567 --> 00:01:08.313
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.313 --> 00:01:09.447
+modes before moving on.
+
+00:01:10.600 --> 00:01:14.813
+Walk through this diagram: memory aid: the
+layers of a compute commitment, from
+
+00:01:14.813 --> 00:01:19.240
+steady base to burst. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.240 --> 00:01:19.880
+constraints.
+
+00:01:30.367 --> 00:01:34.539
+Walk through this diagram: decision flow:
+choosing the cheapest compute that still
+
+00:01:34.539 --> 00:01:38.456
+meets the need. Trace how each step
+connects directly to the chapter's design
+
+00:01:38.456 --> 00:01:39.067
+constraints.
+
+00:01:49.567 --> 00:01:53.920
+Walk through this diagram: process flow: a
+cost governance loop, from a rule to a
+
+00:01:53.920 --> 00:01:58.112
+measured result. Trace how each step
+connects directly to the chapter's design
+
+00:01:58.112 --> 00:01:58.757
+constraints.
+
+00:02:09.600 --> 00:02:14.095
+It also set out six principles of FinOps
+and what each asks of an architect, and
+
+00:02:14.095 --> 00:02:15.500
+they read best as habits.
+
+00:02:16.667 --> 00:02:20.928
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.928 --> 00:02:22.007
+Plain-English first?
+
+00:02:29.400 --> 00:02:34.254
+The Friday evening of the fourth week was
+quiet on the platform floor, and Maya Chen
+
+00:02:34.254 --> 00:02:38.992
+had the delivery notes of sections 3.44
+and 3.45 behind her when the last question
+
+00:02:38.992 --> 00:02:40.090
+of the day arrived.
+
+00:02:41.300 --> 00:02:45.500
+Nothing here was run against Azure; the
+code is the chapter's offline kit, which
+
+00:02:45.500 --> 00:02:49.805
+needs only the standard library. The first
+program is the kit's figure F21, pasted
+
+00:02:49.805 --> 00:02:50.750
+with its comments.
+
+00:02:51.900 --> 00:02:55.642
+It declares the day, the discount and the
+baseline commitment, defines the function
+
+00:02:55.642 --> 00:02:59.068
+that prices a day under an hourly
+commitment, and prints the two tables that
+
+00:02:59.068 --> 00:02:59.880
+the section reads.
+
+00:03:01.033 --> 00:03:05.443
+Focus on the order of the levers, the
+floor rule for every commitment, the
+
+00:03:05.443 --> 00:03:10.390
+tagging that makes cost belong to someone,
+and the unit cost that links the bill to
+
+00:03:10.390 --> 00:03:15.217
+the business. Focus on the humans in the
+total cost of ownership and on the dated
+
+00:03:15.217 --> 00:03:20.223
+status of anything you recommend, for the
+retirement of a product turns a three-year
+
+00:03:20.223 --> 00:03:21.653
+reservation into a loss.
+
+00:03:22.800 --> 00:03:27.168
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:27.168 --> 00:03:28.840
+failure modes before moving on.
+
+00:03:30.000 --> 00:03:34.815
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:34.815 --> 00:03:36.320
+focus on / what to avoid?
+
+00:03:43.733 --> 00:03:47.677
+Focus on the order of the levers, the
+floor rule for every commitment, the
+
+00:03:47.677 --> 00:03:52.101
+tagging that makes cost belong to someone,
+and the unit cost that links the bill to
+
+00:03:52.101 --> 00:03:52.793
+the business.
+
+00:03:54.000 --> 00:03:58.627
+Close the page and answer from memory.
+What is the order of the levers in the
+
+00:03:58.627 --> 00:04:00.970
+cost process, and which one comes last?
+
+00:04:02.100 --> 00:04:06.904
+What does an hour of unused savings-plan
+commitment do, and what happens to usage
+
+00:04:06.904 --> 00:04:08.150
+above the commitment?
+
+00:04:09.300 --> 00:04:14.454
+Lock 3.46 Cost Optimization on Azure:
+FinOps, Reservations, Savings Plans and
+
+00:04:14.454 --> 00:04:19.407
+Architecture Levers in with the memory
+hook C, O, A, F. C stands for Cost:
+
+00:04:19.407 --> 00:04:24.829
+clarify the core workload requirements and
+boundaries. O stands for Optimization:
+
+00:04:24.829 --> 00:04:30.250
+compare the architectural trade-offs and
+failure modes. A stands for Azure: trace
+
+00:04:30.250 --> 00:04:35.605
+the end-to-end request and data flow. F
+stands for Finops: validate reliability,
+
+00:04:35.605 --> 00:04:37.680
+security, and cost assumptions.
+
+00:04:38.267 --> 00:04:42.280
+Close your eyes and say C, O, A, F back to
+yourself before moving to the next
+
+00:04:42.280 --> 00:04:42.697
+chapter.

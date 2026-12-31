@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.694
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.19
+
+00:00:06.694 --> 00:00:12.965
+Cosmos DB, DocumentDB, Managed Redis and
+the 2026 Database Portfolio. We cover all
+
+00:00:12.965 --> 00:00:19.312
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:19.312 --> 00:00:20.230
+memory hook.
+
+00:00:20.733 --> 00:00:25.173
+On the Wednesday of the fourth week, in
+the late afternoon, Maya Chen looked at
+
+00:00:25.173 --> 00:00:29.332
+the data tier of Helios (a fictional
+teaching composite. The catalogue and
+
+00:00:29.332 --> 00:00:31.523
+carts sat in Cosmos DB, which she knew.
+
+00:00:32.333 --> 00:00:37.187
+Walk through this diagram: process flow:
+from a data tier drawn in 2024 to the same
+
+00:00:37.187 --> 00:00:41.572
+tier checked against the pages of 13 Nov
+2026. Trace how each step connects
+
+00:00:41.572 --> 00:00:44.203
+directly to the chapter's design
+constraints.
+
+00:00:55.033 --> 00:00:58.780
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.780 --> 00:00:59.913
+modes before moving on.
+
+00:01:01.067 --> 00:01:05.383
+Walk through this diagram: memory aid: the
+four decisions of a Cosmos DB design, in
+
+00:01:05.383 --> 00:01:09.439
+the order to take them. Trace how each
+step connects directly to the chapter's
+
+00:01:09.439 --> 00:01:10.427
+design constraints.
+
+00:01:20.933 --> 00:01:25.263
+Walk through this diagram: decision flow:
+choosing between the two document stores
+
+00:01:25.263 --> 00:01:28.960
+of 2026. Trace how each step connects
+directly to the chapter's design
+
+00:01:28.960 --> 00:01:29.593
+constraints.
+
+00:01:40.100 --> 00:01:43.951
+Walk through this diagram: decision flow:
+choosing a tier of Azure Managed Redis
+
+00:01:43.951 --> 00:01:47.514
+from the work the cache does. Trace how
+each step connects directly to the
+
+00:01:47.514 --> 00:01:48.910
+chapter's design constraints.
+
+00:01:59.400 --> 00:02:03.577
+Walk through this diagram: process flow:
+the cache-aside read, with what happens on
+
+00:02:03.577 --> 00:02:07.351
+a miss and on a cache failure. Trace how
+each step connects directly to the
+
+00:02:07.351 --> 00:02:08.810
+chapter's design constraints.
+
+00:02:19.633 --> 00:02:23.347
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:23.347 --> 00:02:24.823
+failure modes before moving on.
+
+00:02:26.000 --> 00:02:30.716
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:30.716 --> 00:02:31.910
+Plain-English first?
+
+00:02:39.300 --> 00:02:43.238
+On the Wednesday of the fourth week, in
+the late afternoon, Maya Chen looked at
+
+00:02:43.238 --> 00:02:46.926
+the data tier of Helios (a fictional
+teaching composite. The catalogue and
+
+00:02:46.926 --> 00:02:48.870
+carts sat in Cosmos DB, which she knew.
+
+00:02:50.067 --> 00:02:53.784
+This section owns no kit figure, so its
+code is two sketches that carry the two
+
+00:02:53.784 --> 00:02:57.736
+habits of the section. The first turns the
+two retirement dates into a calendar that
+
+00:02:57.736 --> 00:02:59.477
+a platform team can run each quarter.
+
+00:03:00.600 --> 00:03:06.523
+It is not run as part of the kit: it is a
+design sketch, and the numbers it prints
+
+00:03:06.523 --> 00:03:12.519
+were checked by hand as arithmetic on the
+dates of the retirement page (138 and 687
+
+00:03:12.519 --> 00:03:14.180
+days from 13 Nov 2026).
+
+00:03:15.333 --> 00:03:19.985
+Focus on the scale model of each store
+before its features, because the exam's
+
+00:03:19.985 --> 00:03:24.756
+scenarios almost always turn on it: out by
+partitions, up by machine size, or in
+
+00:03:24.756 --> 00:03:29.646
+memory by tier. Focus on the dates, since
+the cache decision of 2026 is a calendar
+
+00:03:29.646 --> 00:03:31.793
+decision as much as a technical one.
+
+00:03:32.933 --> 00:03:37.562
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:37.562 --> 00:03:39.333
+failure modes before moving on.
+
+00:03:40.500 --> 00:03:44.934
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:44.934 --> 00:03:46.320
+focus on / what to avoid?
+
+00:03:53.733 --> 00:03:58.409
+Focus on the scale model of each store
+before its features, because the exam's
+
+00:03:58.409 --> 00:04:03.204
+scenarios almost always turn on it: out by
+partitions, up by machine size, or in
+
+00:04:03.204 --> 00:04:04.103
+memory by tier.
+
+00:04:05.300 --> 00:04:11.440
+Close the page and answer from memory.
+Which two retirement dates apply to the
+
+00:04:11.440 --> 00:04:17.658
+old Redis service, how many days from 13
+Nov 2026 is each, and which group goes
+
+00:04:17.658 --> 00:04:22.460
+first (31 Mar 2027 and 30 Sep 2028; 138
+and 687; Enterprise)?
+
+00:04:23.600 --> 00:04:28.199
+Name the four tiers of Azure Managed
+Redis, the ratio of memory to processor in
+
+00:04:28.199 --> 00:04:31.110
+three of them and the one that keeps data
+on NVMe.
+
+00:04:32.267 --> 00:04:37.671
+Lock 3.19 Cosmos DB, DocumentDB, Managed
+Redis and the 2026 Database Portfolio in
+
+00:04:37.671 --> 00:04:42.943
+with the memory hook C, D, M, R. C stands
+for Cosmos: clarify the core workload
+
+00:04:42.943 --> 00:04:48.214
+requirements and boundaries. D stands for
+Documentdb: compare the architectural
+
+00:04:48.214 --> 00:04:53.819
+trade-offs and failure modes. M stands for
+Managed: trace the end-to-end request and
+
+00:04:53.819 --> 00:04:58.556
+data flow. R stands for Redis: validate
+reliability, security, and cost
+
+00:04:58.556 --> 00:04:59.357
+assumptions.
+
+00:04:59.967 --> 00:05:03.527
+Close your eyes and say C, D, M, R back to
+yourself before moving to the next
+
+00:05:03.527 --> 00:05:03.897
+chapter.

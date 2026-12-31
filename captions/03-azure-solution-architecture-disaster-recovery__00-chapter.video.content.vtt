@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.087
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.39
+
+00:00:06.087 --> 00:00:11.949
+Disaster Recovery on Azure: Site Recovery,
+Backup, RTO and RPO. We cover all sections
+
+00:00:11.949 --> 00:00:17.605
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:17.605 --> 00:00:17.950
+hook.
+
+00:00:18.467 --> 00:00:22.010
+On Friday afternoon of the fourth week,
+Maya Chen opened the last of the
+
+00:00:22.010 --> 00:00:25.897
+reliability sections with the question
+that Priya, the director, had set for it
+
+00:00:25.897 --> 00:00:26.537
+in narration.
+
+00:00:27.333 --> 00:00:32.026
+Walk through this diagram: process flow:
+from a declared disaster to a validated
+
+00:00:32.026 --> 00:00:36.542
+recovery and, later, a failback. Trace how
+each step connects directly to the
+
+00:00:36.542 --> 00:00:38.243
+chapter's design constraints.
+
+00:00:49.067 --> 00:00:52.767
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:52.767 --> 00:00:53.887
+modes before moving on.
+
+00:00:55.067 --> 00:00:59.064
+Walk through this diagram: process flow:
+one recovery plan for a three-tier
+
+00:00:59.064 --> 00:01:03.168
+application, in the order that its groups
+start. Trace how each step connects
+
+00:01:03.168 --> 00:01:05.567
+directly to the chapter's design
+constraints.
+
+00:01:16.067 --> 00:01:19.733
+Walk through this diagram: decision tree:
+choosing a recovery tier from the two
+
+00:01:19.733 --> 00:01:23.121
+numbers the business states. Trace how
+each step connects directly to the
+
+00:01:23.121 --> 00:01:24.467
+chapter's design constraints.
+
+00:01:35.300 --> 00:01:39.357
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:39.357 --> 00:01:40.970
+failure modes before moving on.
+
+00:01:42.133 --> 00:01:46.004
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:46.004 --> 00:01:46.983
+Plain-English first?
+
+00:01:54.400 --> 00:01:57.671
+On Friday afternoon of the fourth week,
+Maya Chen opened the last of the
+
+00:01:57.671 --> 00:02:01.259
+reliability sections with the question
+that Priya, the director, had set for it
+
+00:02:01.259 --> 00:02:01.850
+in narration.
+
+00:02:03.067 --> 00:02:06.889
+Walk through this diagram: decision tree:
+what survives each kind of loss, and which
+
+00:02:06.889 --> 00:02:10.621
+tool brings it back. Trace how each step
+connects directly to the chapter's design
+
+00:02:10.621 --> 00:02:11.167
+constraints.
+
+00:02:22.000 --> 00:02:25.935
+An online bank processing ten thousand
+transactions a second must recover in
+
+00:02:25.935 --> 00:02:30.024
+under five minutes with under one minute
+of data loss, keep its data inside the
+
+00:02:30.024 --> 00:02:32.820
+country, and tolerate no inconsistency
+after failover.
+
+00:02:34.000 --> 00:02:37.521
+Nothing here was run against Azure. The
+two programs below are offline, use only
+
+00:02:37.521 --> 00:02:39.590
+the standard library and print their own
+proof.
+
+00:02:40.733 --> 00:02:45.471
+The first is figure F18, copied unchanged
+from the shared kit, and its output is the
+
+00:02:45.471 --> 00:02:46.993
+three tables printed above.
+
+00:02:48.167 --> 00:02:52.156
+Focus on the chain of reasoning: the
+business impact that gives the two
+
+00:02:52.156 --> 00:02:56.821
+numbers, the strategy that meets them for
+the least money, the mechanism that gives
+
+00:02:56.821 --> 00:03:01.260
+the recovery point, the switch that gives
+the recovery time, and the drill that
+
+00:03:01.260 --> 00:03:02.047
+measures both.
+
+00:03:03.167 --> 00:03:07.246
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:07.246 --> 00:03:08.807
+failure modes before moving on.
+
+00:03:09.967 --> 00:03:14.517
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:03:14.517 --> 00:03:15.227
+walkthrough?
+
+00:03:22.633 --> 00:03:25.928
+Nothing here was run against Azure. The
+two programs below are offline, use only
+
+00:03:25.928 --> 00:03:27.863
+the standard library and print their own
+proof.
+
+00:03:29.067 --> 00:03:33.367
+Close the page and answer from memory.
+Give the two numbers that define a
+
+00:03:33.367 --> 00:03:36.667
+recovery target, say who owns each and
+what each drives.
+
+00:03:37.800 --> 00:03:42.049
+Name the four recovery tiers from the
+cheapest to the dearest, and say what
+
+00:03:42.049 --> 00:03:46.467
+figure F18's total column shows at 500
+units an hour and what price of an hour
+
+00:03:46.467 --> 00:03:47.940
+makes the pilot light win.
+
+00:03:49.100 --> 00:03:54.663
+Lock 3.39 Disaster Recovery on Azure: Site
+Recovery, Backup, RTO and RPO in with the
+
+00:03:54.663 --> 00:03:59.432
+memory hook D, R, A, S. D stands for
+Disaster: clarify the core workload
+
+00:03:59.432 --> 00:04:04.995
+requirements and boundaries. R stands for
+Recovery: compare the architectural trade-
+
+00:04:04.995 --> 00:04:10.029
+offs and failure modes. A stands for
+Azure: trace the end-to-end request and
+
+00:04:10.029 --> 00:04:14.665
+data flow. S stands for Site: validate
+reliability, security, and cost
+
+00:04:14.665 --> 00:04:15.460
+assumptions.
+
+00:04:16.067 --> 00:04:19.808
+Close your eyes and say D, R, A, S back to
+yourself before moving to the next
+
+00:04:19.808 --> 00:04:20.197
+chapter.

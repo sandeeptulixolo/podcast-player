@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.041
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.45
+
+00:00:06.041 --> 00:00:11.172
+DevOps: Question Bank, Mistakes,
+Comparison, L5 Level and Principal Review.
+
+00:00:11.172 --> 00:00:16.781
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.781 --> 00:00:18.560
+and a closing memory hook.
+
+00:00:19.067 --> 00:00:24.357
+It was still the Friday of the fourth
+week, late in the afternoon, and Maya Chen
+
+00:00:24.357 --> 00:00:29.185
+had just finished section 3.44, which
+taught her how Azure DevOps, GitHub
+
+00:00:29.185 --> 00:00:34.211
+Actions, Bicep and the deployment
+strategies fit together on Azure. What she
+
+00:00:34.211 --> 00:00:36.857
+had not yet done was test herself on it.
+
+00:00:37.667 --> 00:00:42.075
+Walk through this diagram: process flow:
+from a delivery question to an answer that
+
+00:00:42.075 --> 00:00:46.429
+survives follow-ups. Trace how each step
+connects directly to the chapter's design
+
+00:00:46.429 --> 00:00:47.067
+constraints.
+
+00:00:57.900 --> 00:01:01.961
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.961 --> 00:01:03.190
+modes before moving on.
+
+00:01:04.367 --> 00:01:08.466
+Walk through this diagram: decision flow:
+a safeguard was skipped under pressure, so
+
+00:01:08.466 --> 00:01:12.370
+make skipping impossible. Trace how each
+step connects directly to the chapter's
+
+00:01:12.370 --> 00:01:13.297
+design constraints.
+
+00:01:23.800 --> 00:01:28.252
+Walk through this diagram: memory aid: the
+five stages of an enterprise pipeline and
+
+00:01:28.252 --> 00:01:32.704
+what each one refuses. Trace how each step
+connects directly to the chapter's design
+
+00:01:32.704 --> 00:01:33.340
+constraints.
+
+00:01:44.167 --> 00:01:47.800
+At the second it asks how you would
+implement it, and listens for the order of
+
+00:01:47.800 --> 00:01:49.897
+the steps and for the one step people
+forget.
+
+00:01:51.067 --> 00:01:55.376
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:55.376 --> 00:01:56.467
+Plain-English first?
+
+00:02:03.867 --> 00:02:08.205
+It was still the Friday of the fourth
+week, late in the afternoon, and Maya Chen
+
+00:02:08.205 --> 00:02:12.163
+had just finished section 3.44, which
+taught her how Azure DevOps, GitHub
+
+00:02:12.163 --> 00:02:12.597
+Actions.
+
+00:02:13.800 --> 00:02:18.137
+Nothing in this section was run against
+Azure, so all of the delivery code below
+
+00:02:18.137 --> 00:02:22.582
+is either an illustration in a text fence
+or a short Python sketch that is skipped
+
+00:02:22.582 --> 00:02:26.702
+on purpose. The first block is the shape
+of a team's pipeline file under the
+
+00:02:26.702 --> 00:02:31.148
+governance model of depth five, in which
+the team's file extends a pinned template
+
+00:02:31.148 --> 00:02:32.720
+and cannot remove its stages.
+
+00:02:33.867 --> 00:02:36.317
+Read the comments as the explanation of
+each line.
+
+00:02:37.467 --> 00:02:42.198
+Focus on the control that makes the
+mistake impossible, the price that control
+
+00:02:42.198 --> 00:02:47.110
+charges, and the number that would show it
+works. Focus on the difference between
+
+00:02:47.110 --> 00:02:52.084
+deploying and releasing, on build once and
+deploy the same artifact everywhere, on
+
+00:02:52.084 --> 00:02:56.936
+federated identity in place of stored
+secrets, on the template that teams extend
+
+00:02:56.936 --> 00:02:57.907
+and cannot edit.
+
+00:02:59.033 --> 00:03:04.291
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:04.291 --> 00:03:06.303
+failure modes before moving on.
+
+00:03:07.467 --> 00:03:12.030
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:12.030 --> 00:03:13.457
+focus on / what to avoid?
+
+00:03:20.867 --> 00:03:25.154
+Focus on the control that makes the
+mistake impossible, the price that control
+
+00:03:25.154 --> 00:03:27.847
+charges, and the number that would show it
+works.
+
+00:03:29.033 --> 00:03:33.436
+Close the page and answer from memory.
+What are the three ways a pipeline stage
+
+00:03:33.436 --> 00:03:38.006
+can be made impossible to skip, and which
+one did the skipped-canary scenario rely
+
+00:03:38.006 --> 00:03:38.173
+on?
+
+00:03:39.300 --> 00:03:43.779
+Name the four steps of a federated
+identity from a GitHub workflow to Azure,
+
+00:03:43.779 --> 00:03:45.960
+and the one permission people forget.
+
+00:03:47.133 --> 00:03:52.541
+Lock 3.45 DevOps: Question Bank, Mistakes,
+Comparison, L5 Level and Principal Review
+
+00:03:52.541 --> 00:03:57.241
+in with the memory hook D, Q, B, M. D
+stands for Devops: clarify the core
+
+00:03:57.241 --> 00:04:01.876
+workload requirements and boundaries. Q
+stands for Question: compare the
+
+00:04:01.876 --> 00:04:06.833
+architectural trade-offs and failure
+modes. B stands for Bank: trace the end-
+
+00:04:06.833 --> 00:04:12.241
+to-end request and data flow. M stands for
+Mistakes: validate reliability, security,
+
+00:04:12.241 --> 00:04:13.593
+and cost assumptions.
+
+00:04:14.200 --> 00:04:18.476
+Close your eyes and say D, Q, B, M back to
+yourself before moving to the next
+
+00:04:18.476 --> 00:04:18.920
+chapter.
