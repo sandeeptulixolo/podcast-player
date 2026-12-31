@@ -1,0 +1,233 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.442
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.11
+
+00:00:05.442 --> 00:00:09.758
+Stakeholder Communication Patterns for
+Principal Architects: Reusable
+
+00:00:09.758 --> 00:00:15.075
+Conversations for Hard Audiences. We cover
+all sections and diagrams in this chapter,
+
+00:00:15.075 --> 00:00:18.640
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:19.133 --> 00:00:23.728
+It was Wednesday evening of the eighth
+week, and the day had been spent on how a
+
+00:00:23.728 --> 00:00:28.035
+Principal Architect speaks, in the
+morning, and on the interview room where
+
+00:00:28.035 --> 00:00:32.745
+that speaking is tested, in the afternoon,
+the work of sections 7.9 and 7.10. Maya
+
+00:00:32.745 --> 00:00:37.454
+Chen had come away from the day with one
+honest observation: she could now explain
+
+00:00:37.454 --> 00:00:41.991
+why communication matters, and she still
+could not say what she would do in the
+
+00:00:41.991 --> 00:00:44.173
+first three minutes of a hard meeting.
+
+00:00:44.967 --> 00:00:49.360
+Walk through this diagram: process flow:
+from one decision to a recorded outcome,
+
+00:00:49.360 --> 00:00:53.807
+the ten moves of a prepared conversation.
+Trace how each step connects directly to
+
+00:00:53.807 --> 00:00:55.597
+the chapter's design constraints.
+
+00:01:06.433 --> 00:01:10.310
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.310 --> 00:01:11.483
+modes before moving on.
+
+00:01:12.633 --> 00:01:17.781
+Walk through this diagram: memory aid: one
+decision, four audiences, four formats and
+
+00:01:17.781 --> 00:01:22.747
+the failure of each. Trace how each step
+connects directly to the chapter's design
+
+00:01:22.747 --> 00:01:23.473
+constraints.
+
+00:01:33.967 --> 00:01:37.888
+Walk through this diagram: decision: how
+the same material is ordered when the
+
+00:01:37.888 --> 00:01:41.659
+reader may leave at any slide. Trace how
+each step connects directly to the
+
+00:01:41.659 --> 00:01:43.117
+chapter's design constraints.
+
+00:01:53.633 --> 00:01:57.711
+Walk through this diagram: process flow:
+the six parts of a regulator submission,
+
+00:01:57.711 --> 00:02:01.538
+each ending in something that can be
+inspected. Trace how each step connects
+
+00:02:01.538 --> 00:02:03.803
+directly to the chapter's design
+constraints.
+
+00:02:14.300 --> 00:02:18.532
+Walk through this diagram: process flow:
+the preparation process A to J, with the
+
+00:02:18.532 --> 00:02:22.817
+quality gate in the middle. Trace how each
+step connects directly to the chapter's
+
+00:02:22.817 --> 00:02:23.810
+design constraints.
+
+00:02:34.633 --> 00:02:38.276
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:38.276 --> 00:02:39.723
+failure modes before moving on.
+
+00:02:40.900 --> 00:02:44.882
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:44.882 --> 00:02:45.890
+Plain-English first?
+
+00:02:53.300 --> 00:02:57.016
+It was Wednesday evening of the eighth
+week, and the day had been spent on how a
+
+00:02:57.016 --> 00:03:00.499
+Principal Architect speaks, in the
+morning, and on the interview room where
+
+00:03:00.499 --> 00:03:02.450
+that speaking is tested, in the afternoon.
+
+00:03:03.633 --> 00:03:08.278
+The code of this section has three blocks.
+The first is original offline code that
+
+00:03:08.278 --> 00:03:12.979
+runs and exits with status 0: it takes one
+declared proposal and builds from it the
+
+00:03:12.979 --> 00:03:17.681
+three views of the three-version rule, the
+executive page, the ten slide titles and
+
+00:03:17.681 --> 00:03:19.493
+the headings of a specification.
+
+00:03:20.633 --> 00:03:24.526
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:24.526 --> 00:03:25.363
+before moving on.
+
+00:03:26.533 --> 00:03:30.776
+Focus on the decision the audience must
+take and on the shortest true thing that
+
+00:03:30.776 --> 00:03:34.913
+lets them take it. Compute every figure
+from its inputs and say what each time
+
+00:03:34.913 --> 00:03:35.443
+runs from.
+
+00:03:36.567 --> 00:03:41.218
+State the recommendation first, give the
+cost of doing nothing as an option, and
+
+00:03:41.218 --> 00:03:44.707
+pair every risk with an exposure, a
+mitigation and an owner.
+
+00:03:45.867 --> 00:03:50.910
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.910 --> 00:03:52.487
+focus on / what to avoid?
+
+00:03:59.900 --> 00:04:04.176
+Focus on the decision the audience must
+take and on the shortest true thing that
+
+00:04:04.176 --> 00:04:08.345
+lets them take it. Compute every figure
+from its inputs and say what each time
+
+00:04:08.345 --> 00:04:08.880
+runs from.
+
+00:04:10.067 --> 00:04:14.487
+Close the page and answer from memory. Who
+are the four audiences, what does each
+
+00:04:14.487 --> 00:04:18.417
+decide and what format does each get, and
+which failure belongs to each?
+
+00:04:19.533 --> 00:04:23.996
+What are the six fields of the one-page
+brief, and why is doing nothing always the
+
+00:04:23.996 --> 00:04:24.703
+third option?
+
+00:04:25.867 --> 00:04:30.244
+Lock 7.11 Stakeholder Communication
+Patterns for Principal Architects:
+
+00:04:30.244 --> 00:04:35.185
+Reusable Conversations for Hard Audiences
+in with the memory hook S, C, P, P. S
+
+00:04:35.185 --> 00:04:40.188
+stands for Stakeholder: clarify the core
+workload requirements and boundaries. C
+
+00:04:40.188 --> 00:04:44.816
+stands for Communication: compare the
+architectural trade-offs and failure
+
+00:04:44.816 --> 00:04:49.944
+modes. P stands for Patterns: trace the
+end-to-end request and data flow. P stands
+
+00:04:49.944 --> 00:04:54.197
+for Principal: validate reliability,
+security, and cost assumptions.
+
+00:04:54.800 --> 00:04:58.786
+Close your eyes and say S, C, P, P back to
+yourself before moving to the next
+
+00:04:58.786 --> 00:04:59.200
+chapter.

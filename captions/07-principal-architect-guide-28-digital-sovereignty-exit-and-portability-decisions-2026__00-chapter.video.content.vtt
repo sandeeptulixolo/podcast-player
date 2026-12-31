@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.800
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.38
+
+00:00:05.800 --> 00:00:11.167
+Digital Sovereignty Exit and Portability
+Decisions in 2026: Executive Choices on
+
+00:00:11.167 --> 00:00:16.802
+Lock-in, Switching Rights and Exit Plans.
+We cover all sections and diagrams in this
+
+00:00:16.802 --> 00:00:21.230
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:21.733 --> 00:00:26.337
+Friday of the ninth week began, for Maya
+Chen , with a question that Priya, the
+
+00:00:26.337 --> 00:00:31.115
+director, had asked to have answered in
+the board pack: if Helios had to leave one
+
+00:00:31.115 --> 00:00:35.835
+of its cloud providers, how long would it
+take, what would it cost, and how would
+
+00:00:35.835 --> 00:00:40.380
+anyone know? Helios is the fictional
+enterprise of this book, and every Helios
+
+00:00:40.380 --> 00:00:44.633
+number here is a teaching composite and
+not any real organisation's data.
+
+00:00:45.433 --> 00:00:50.029
+Walk through this diagram: process flow:
+from the question of leaving to a verdict
+
+00:00:50.029 --> 00:00:54.568
+on whether the plan fits its window. Trace
+how each step connects directly to the
+
+00:00:54.568 --> 00:00:56.193
+chapter's design constraints.
+
+00:01:07.033 --> 00:01:11.186
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:11.186 --> 00:01:12.443
+modes before moving on.
+
+00:01:13.600 --> 00:01:18.122
+Walk through this diagram: decision aid:
+what to do when the transfer days do not
+
+00:01:18.122 --> 00:01:22.420
+fit the window. Trace how each step
+connects directly to the chapter's design
+
+00:01:22.420 --> 00:01:23.090
+constraints.
+
+00:01:33.600 --> 00:01:38.598
+Walk through this diagram: memory aid: the
+portability ladder, what each tier means
+
+00:01:38.598 --> 00:01:43.054
+and the decision it asks for. Trace how
+each step connects directly to the
+
+00:01:43.054 --> 00:01:44.800
+chapter's design constraints.
+
+00:01:55.633 --> 00:01:58.183
+Neither side of that bargain is wrong in
+itself.
+
+00:01:59.367 --> 00:02:04.458
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:04.458 --> 00:02:05.747
+Plain-English first?
+
+00:02:13.133 --> 00:02:17.773
+Friday of the ninth week began, for Maya
+Chen , with a question that Priya, the
+
+00:02:17.773 --> 00:02:21.003
+director, had asked to have answered in
+the board pack.
+
+00:02:22.200 --> 00:02:27.440
+The code of this section is two programs,
+both standard library only, with no clock,
+
+00:02:27.440 --> 00:02:32.617
+no network and no random draws, and each
+exits with status zero and prints a proof.
+
+00:02:32.617 --> 00:02:37.420
+The first is figure F14 of the shared kit,
+pasted verbatim with its comments.
+
+00:02:38.567 --> 00:02:43.726
+It declares three datasets, two link
+speeds, an efficiency, a per-terabyte
+
+00:02:43.726 --> 00:02:49.373
+charge, five workloads with a portability
+tier and an effort in engineer-weeks, a
+
+00:02:49.373 --> 00:02:50.977
+window and a team size.
+
+00:02:52.133 --> 00:02:56.630
+The things to focus on are the ones an
+executive panel scores. Say that lock-in
+
+00:02:56.630 --> 00:03:01.070
+is a price to be recorded with each
+platform choice and not a sin, and that an
+
+00:03:01.070 --> 00:03:04.713
+exit has two clocks, the van and the work,
+which are kept apart.
+
+00:03:05.833 --> 00:03:10.424
+Say that the datasets share a link, so
+their days add, and that the window is a
+
+00:03:10.424 --> 00:03:11.993
+constraint on the schedule.
+
+00:03:13.167 --> 00:03:18.546
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:18.546 --> 00:03:20.227
+focus on / what to avoid?
+
+00:03:27.633 --> 00:03:31.013
+The things to focus on are the ones an
+executive panel scores.
+
+00:03:32.200 --> 00:03:36.133
+Close the page and answer from memory.
+What are the two clocks of an exit, and
+
+00:03:36.133 --> 00:03:39.814
+why must they be kept apart (the van, the
+time to move the data, which is
+
+00:03:39.814 --> 00:03:43.495
+arithmetic, and the work inside the flat,
+the effort to rebuild, which is
+
+00:03:43.495 --> 00:03:44.050
+judgement)?
+
+00:03:45.200 --> 00:03:48.518
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:03:48.518 --> 00:03:49.270
+before moving on.
+
+00:03:50.433 --> 00:03:55.535
+Lock 7.38 Digital Sovereignty Exit and
+Portability Decisions in 2026: Executive
+
+00:03:55.535 --> 00:04:00.766
+Choices on Lock-in, Switching Rights and
+Exit Plans in with the memory hook D, S,
+
+00:04:00.766 --> 00:04:06.062
+E, P. D stands for Digital: clarify the
+core workload requirements and boundaries.
+
+00:04:06.062 --> 00:04:10.841
+S stands for Sovereignty: compare the
+architectural trade-offs and failure
+
+00:04:10.841 --> 00:04:16.201
+modes. E stands for Exit: trace the end-
+to-end request and data flow. P stands for
+
+00:04:16.201 --> 00:04:20.463
+Portability: validate reliability,
+security, and cost assumptions.
+
+00:04:21.067 --> 00:04:24.889
+Close your eyes and say D, S, E, P back to
+yourself before moving to the next
+
+00:04:24.889 --> 00:04:25.287
+chapter.

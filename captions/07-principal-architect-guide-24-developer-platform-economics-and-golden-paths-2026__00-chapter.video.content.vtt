@@ -1,0 +1,222 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.472
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.21
+
+00:00:06.472 --> 00:00:12.142
+Developer Platform Economics in 2026:
+Golden-Path Adoption, Cognitive Load,
+
+00:00:12.142 --> 00:00:17.736
+Platform as a Product and the Case for
+Stopping. We cover all sections and
+
+00:00:17.736 --> 00:00:24.010
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:24.500 --> 00:00:28.853
+Late on that Friday afternoon of the
+eighth week, Maya Chen was still looking
+
+00:00:28.853 --> 00:00:33.375
+at a radar chart. Section 7.20 had taught
+her how to place a platform on a five-
+
+00:00:33.375 --> 00:00:38.010
+stage teaching ladder of maturity and how
+to draw the result so that a board could
+
+00:00:38.010 --> 00:00:42.080
+read it, and the platform of the
+enterprise she was advising came out on
+
+00:00:42.080 --> 00:00:43.550
+that chart as respectable.
+
+00:00:44.367 --> 00:00:48.447
+Walk through this diagram: process flow:
+the five questions a Principal Architect
+
+00:00:48.447 --> 00:00:52.577
+asks before funding, keeping or stopping
+an internal platform. Trace how each step
+
+00:00:52.577 --> 00:00:55.297
+connects directly to the chapter's design
+constraints.
+
+00:01:06.133 --> 00:01:09.956
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.956 --> 00:01:11.113
+modes before moving on.
+
+00:01:12.267 --> 00:01:16.881
+Walk through this diagram: memory aid: the
+break-even ladder of F7, five rungs from a
+
+00:01:16.881 --> 00:01:20.844
+platform that costs to a platform that
+pays. Trace how each step connects
+
+00:01:20.844 --> 00:01:23.287
+directly to the chapter's design
+constraints.
+
+00:01:33.800 --> 00:01:37.988
+Walk through this diagram: memory aid:
+which interaction mode a platform team
+
+00:01:37.988 --> 00:01:42.393
+should use for a need, and what each costs
+the platform team. Trace how each step
+
+00:01:42.393 --> 00:01:45.330
+connects directly to the chapter's design
+constraints.
+
+00:01:55.833 --> 00:01:59.909
+Walk through this diagram: decision flow:
+the review at which a platform is kept,
+
+00:01:59.909 --> 00:02:03.884
+shrunk, merged, bought or stopped. Trace
+how each step connects directly to the
+
+00:02:03.884 --> 00:02:05.343
+chapter's design constraints.
+
+00:02:16.167 --> 00:02:20.017
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:20.017 --> 00:02:21.547
+failure modes before moving on.
+
+00:02:22.700 --> 00:02:27.225
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:27.225 --> 00:02:28.370
+Plain-English first?
+
+00:02:35.767 --> 00:02:39.150
+Late on that Friday afternoon of the
+eighth week, Maya Chen was still looking
+
+00:02:39.150 --> 00:02:39.897
+at a radar chart.
+
+00:02:41.100 --> 00:02:45.069
+The code of this section has two blocks.
+The first is figure F7 of the kit, pasted
+
+00:02:45.069 --> 00:02:48.795
+verbatim with its comments: it uses only
+the standard library, reads Declared
+
+00:02:48.795 --> 00:02:52.473
+inputs for a toy enterprise, and prints
+the three tables the section quotes,
+
+00:02:52.473 --> 00:02:53.780
+followed by one proof line.
+
+00:02:54.900 --> 00:02:59.472
+The second is a short program of its own,
+whose inputs are the same Declared numbers
+
+00:02:59.472 --> 00:03:03.990
+and whose job is to move them, so that the
+reader sees how fragile a break-even is.
+
+00:03:05.167 --> 00:03:09.741
+Focus on the denominator and on effective
+adoption: the number of services that run
+
+00:03:09.741 --> 00:03:13.819
+through the path in a month, not the
+number of teams that have visited it.
+
+00:03:13.819 --> 00:03:18.393
+Focus on the break-even as a number that
+can be checked by counting, on the date of
+
+00:03:18.393 --> 00:03:22.527
+the next review, and on the owner and last
+verification date of every path.
+
+00:03:23.667 --> 00:03:28.257
+Focus on the platform's own cognitive load
+as well as its users', and on the ratio of
+
+00:03:28.257 --> 00:03:32.307
+requests answered by a link or an action
+to requests answered by a meeting.
+
+00:03:33.467 --> 00:03:38.030
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:38.030 --> 00:03:39.457
+focus on / what to avoid?
+
+00:03:46.867 --> 00:03:50.869
+Focus on the denominator and on effective
+adoption: the number of services that run
+
+00:03:50.869 --> 00:03:54.437
+through the path in a month, not the
+number of teams that have visited it.
+
+00:03:55.633 --> 00:04:01.107
+Close the page and answer from memory. In
+F7, what does one adopting team save in a
+
+00:04:01.107 --> 00:04:06.515
+month, and how many teams are needed to
+break even (6,000 PLACEHOLDER units; 30 of
+
+00:04:06.515 --> 00:04:08.163
+40, which is 75 percent)?
+
+00:04:09.300 --> 00:04:17.300
+What is the net at 10, 25, 50, 75 and 100
+percent adoption (minus 156,000, minus
+
+00:04:17.300 --> 00:04:21.300
+120,000, minus 60,000, zero and 60,000)?
+
+00:04:22.467 --> 00:04:27.419
+Lock 7.21 Developer Platform Economics in
+2026: Golden-Path Adoption, Cognitive
+
+00:04:27.419 --> 00:04:32.622
+Load, Platform as a Product and the Case
+for Stopping in with the memory hook D, P,
+
+00:04:32.622 --> 00:04:37.888
+E, G. D stands for Developer: clarify the
+core workload requirements and boundaries.
+
+00:04:37.888 --> 00:04:42.339
+P stands for Platform: compare the
+architectural trade-offs and failure
+
+00:04:42.339 --> 00:04:47.542
+modes. E stands for Economics: trace the
+end-to-end request and data flow. G stands
+
+00:04:47.542 --> 00:04:51.617
+for Golden: validate reliability,
+security, and cost assumptions.
+
+00:04:52.200 --> 00:04:55.688
+Close your eyes and say D, P, E, G back to
+yourself before moving to the next
+
+00:04:55.688 --> 00:04:56.050
+chapter.

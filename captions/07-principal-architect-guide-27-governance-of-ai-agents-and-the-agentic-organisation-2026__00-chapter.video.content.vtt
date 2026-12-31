@@ -1,0 +1,219 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.239
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.37
+
+00:00:06.239 --> 00:00:11.470
+Governing AI Agents and the Agentic
+Organisation in 2026: Identity, Tool
+
+00:00:11.470 --> 00:00:17.645
+Grants, Autonomy Tiers and Accountability.
+We cover all sections and diagrams in this
+
+00:00:17.645 --> 00:00:22.440
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:22.933 --> 00:00:27.701
+The last section of the Thursday afternoon
+of the ninth week began, for Maya Chen ,
+
+00:00:27.701 --> 00:00:32.411
+with a list that a platform engineer at
+Helios had pasted into a ticket. Helios is
+
+00:00:32.411 --> 00:00:37.064
+the fictional enterprise of this book, and
+every Helios number here is a teaching
+
+00:00:37.064 --> 00:00:39.763
+composite and not any real organisation's
+data.
+
+00:00:40.567 --> 00:00:45.301
+Walk through this diagram: process flow:
+from an agent's request to an action, and
+
+00:00:45.301 --> 00:00:49.862
+the four checks that stand in between.
+Trace how each step connects directly to
+
+00:00:49.862 --> 00:00:51.767
+the chapter's design constraints.
+
+00:01:02.600 --> 00:01:06.369
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.369 --> 00:01:07.510
+modes before moving on.
+
+00:01:08.667 --> 00:01:13.478
+Walk through this diagram: decision aid:
+how a team gets from a master key to a cut
+
+00:01:13.478 --> 00:01:18.116
+key, in the order that costs least. Trace
+how each step connects directly to the
+
+00:01:18.116 --> 00:01:19.797
+chapter's design constraints.
+
+00:01:30.300 --> 00:01:34.894
+Walk through this diagram: memory aid: a
+delegation chain, where each hand-off can
+
+00:01:34.894 --> 00:01:39.376
+only keep or drop a tool. Trace how each
+step connects directly to the chapter's
+
+00:01:39.376 --> 00:01:40.440
+design constraints.
+
+00:01:50.933 --> 00:01:55.441
+Walk through this diagram: decision aid:
+four places a rule can live, strongest at
+
+00:01:55.441 --> 00:01:59.454
+the bottom. Trace how each step connects
+directly to the chapter's design
+
+00:01:59.454 --> 00:02:00.113
+constraints.
+
+00:02:10.933 --> 00:02:14.879
+A workload identity, sometimes called a
+service account or a managed identity,
+
+00:02:14.879 --> 00:02:18.976
+belongs to a program, is proved with a key
+or a short-lived token, and is held to
+
+00:02:18.976 --> 00:02:21.353
+account through the team that owns the
+program.
+
+00:02:22.533 --> 00:02:26.659
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:26.659 --> 00:02:27.703
+Plain-English first?
+
+00:02:35.100 --> 00:02:39.089
+The last section of the Thursday afternoon
+of the ninth week began, for Maya Chen ,
+
+00:02:39.089 --> 00:02:42.550
+with a list that a platform engineer at
+Helios had pasted into a ticket.
+
+00:02:43.767 --> 00:02:48.841
+The code of this section is two programs,
+both standard library only, with no clock,
+
+00:02:48.841 --> 00:02:53.855
+no network and no random draws, and each
+exits with status zero and prints a proof.
+
+00:02:53.855 --> 00:02:58.507
+The first is figure F13 of the shared kit,
+pasted verbatim with its comments.
+
+00:02:59.633 --> 00:03:04.369
+It declares five tools, three agents with
+the tools they hold and the tools their
+
+00:03:04.369 --> 00:03:08.929
+tasks need, four actions with an impact
+and a reversibility, and a three-party
+
+00:03:08.929 --> 00:03:09.923
+delegation chain.
+
+00:03:11.100 --> 00:03:15.694
+The things to focus on are the ones a
+review panel scores. Say that an agent is
+
+00:03:15.694 --> 00:03:20.114
+a third kind of actor, with its own
+identity and a named sponsor, and that a
+
+00:03:20.114 --> 00:03:24.010
+shared login defeats the log, the grant
+and the off switch at once.
+
+00:03:25.133 --> 00:03:29.876
+Say that the safe size of a grant is the
+size of the smallest task, that the audit
+
+00:03:29.876 --> 00:03:34.503
+is subtractive, and that the first real
+audit gives a real percentage to report.
+
+00:03:35.667 --> 00:03:40.512
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:40.512 --> 00:03:42.027
+focus on / what to avoid?
+
+00:03:49.433 --> 00:03:52.333
+The things to focus on are the ones a
+review panel scores.
+
+00:03:53.533 --> 00:03:57.590
+Close the page and answer from memory.
+What are the three kinds of actor an
+
+00:03:57.590 --> 00:04:01.917
+enterprise runs, why is a shared login the
+wrong identity for an agent, and what
+
+00:04:01.917 --> 00:04:06.028
+field carries accountability (human,
+workload and agent; it defeats the log,
+
+00:04:06.028 --> 00:04:08.353
+the grant and the off switch; the
+sponsor)?
+
+00:04:09.500 --> 00:04:12.997
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:12.997 --> 00:04:13.790
+before moving on.
+
+00:04:14.967 --> 00:04:19.812
+Lock 7.37 Governing AI Agents and the
+Agentic Organisation in 2026: Identity,
+
+00:04:19.812 --> 00:04:24.406
+Tool Grants, Autonomy Tiers and
+Accountability in with the memory hook G,
+
+00:04:24.406 --> 00:04:29.125
+A, A, O. G stands for Governing: clarify
+the core workload requirements and
+
+00:04:29.125 --> 00:04:34.222
+boundaries. A stands for Agents: compare
+the architectural trade-offs and failure
+
+00:04:34.222 --> 00:04:39.319
+modes. A stands for Agentic: trace the
+end-to-end request and data flow. O stands
+
+00:04:39.319 --> 00:04:43.787
+for Organisation: validate reliability,
+security, and cost assumptions.
+
+00:04:44.400 --> 00:04:48.060
+Close your eyes and say G, A, A, O back to
+yourself before moving to the next
+
+00:04:48.060 --> 00:04:48.440
+chapter.

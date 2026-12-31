@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.625
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.40
+
+00:00:05.625 --> 00:00:10.815
+The Architect Career Ladder and Staff-Plus
+Influence in 2026: Scope, Archetypes,
+
+00:00:10.815 --> 00:00:16.006
+Sponsorship and Leaving the Work Better
+Than You Found It. We cover all sections
+
+00:00:16.006 --> 00:00:21.326
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:21.326 --> 00:00:21.650
+hook.
+
+00:00:22.133 --> 00:00:26.701
+It was the evening of the last Friday, the
+ninth week, and the floor of Helios where
+
+00:00:26.701 --> 00:00:30.889
+the architecture team sat had emptied
+except for Maya Chen , who was reading,
+
+00:00:30.889 --> 00:00:35.402
+for what she knew would be the last time
+before it went to the board. Helios is the
+
+00:00:35.402 --> 00:00:39.698
+fictional enterprise of this book, and
+every Helios number in this section is a
+
+00:00:39.698 --> 00:00:42.743
+teaching composite and not any real
+organisation's data.
+
+00:00:43.533 --> 00:00:48.441
+Walk through this diagram: process flow:
+from the work of a week to a loop that
+
+00:00:48.441 --> 00:00:53.348
+runs without you. Trace how each step
+connects directly to the chapter's design
+
+00:00:53.348 --> 00:00:54.093
+constraints.
+
+00:01:04.933 --> 00:01:09.079
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.079 --> 00:01:10.333
+modes before moving on.
+
+00:01:11.500 --> 00:01:16.709
+Walk through this diagram: memory aid: one
+foundation of staff-plus work, four shapes
+
+00:01:16.709 --> 00:01:21.245
+of the week. Trace how each step connects
+directly to the chapter's design
+
+00:01:21.245 --> 00:01:21.980
+constraints.
+
+00:01:32.467 --> 00:01:36.908
+Walk through this diagram: decision aid:
+who should own a decision, by how hard it
+
+00:01:36.908 --> 00:01:40.916
+is to undo and where it sits. Trace how
+each step connects directly to the
+
+00:01:40.916 --> 00:01:42.487
+chapter's design constraints.
+
+00:01:53.000 --> 00:01:57.564
+Walk through this diagram: process flow:
+how a practice moves from one person to
+
+00:01:57.564 --> 00:02:02.070
+two. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:02:12.900 --> 00:02:17.244
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:17.244 --> 00:02:18.970
+failure modes before moving on.
+
+00:02:20.133 --> 00:02:24.418
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:24.418 --> 00:02:25.503
+Plain-English first?
+
+00:02:32.900 --> 00:02:37.335
+It was the evening of the last Friday, the
+ninth week, and the floor of Helios where
+
+00:02:37.335 --> 00:02:41.400
+the architecture team sat had emptied
+except for Maya Chen , who was reading.
+
+00:02:42.600 --> 00:02:47.322
+The code of this section is two programs,
+both standard library only, with no clock,
+
+00:02:47.322 --> 00:02:51.988
+no network and no random draws, and each
+exits with status zero and prints a proof.
+
+00:02:51.988 --> 00:02:56.654
+The first is figure F16 of the shared kit,
+pasted verbatim with its comments, which
+
+00:02:56.654 --> 00:03:00.982
+declares a week of six activities, a
+quarter of 48 decisions and the scope of
+
+00:03:00.982 --> 00:03:04.580
+three levels and prints the three tables
+the section has quoted.
+
+00:03:05.700 --> 00:03:09.387
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:09.387 --> 00:03:10.180
+before moving on.
+
+00:03:11.333 --> 00:03:15.506
+The things to focus on are the ones a
+panel scores at this level. Say that a
+
+00:03:15.506 --> 00:03:19.350
+level is a scope, the part of the
+organisation a person's judgement is
+
+00:03:19.350 --> 00:03:23.578
+responsible for, and that the shape of the
+technical ladder, a choice between
+
+00:03:23.578 --> 00:03:26.433
+management and the staff-plus path after
+some years.
+
+00:03:27.567 --> 00:03:31.928
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:31.928 --> 00:03:33.597
+failure modes before moving on.
+
+00:03:34.767 --> 00:03:39.590
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:39.590 --> 00:03:41.097
+focus on / what to avoid?
+
+00:03:48.500 --> 00:03:51.720
+The things to focus on are the ones a
+panel scores at this level.
+
+00:03:52.933 --> 00:03:56.857
+Close the page and answer from memory.
+What is a level, in the sense of this
+
+00:03:56.857 --> 00:04:00.677
+section, and what do the published
+descriptions say about the choice after
+
+00:04:00.677 --> 00:04:03.413
+some years of senior work (a scope of
+responsibility.
+
+00:04:04.533 --> 00:04:07.941
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:07.941 --> 00:04:08.713
+before moving on.
+
+00:04:09.867 --> 00:04:14.435
+Lock 7.40 The Architect Career Ladder and
+Staff-Plus Influence in 2026: Scope,
+
+00:04:14.435 --> 00:04:19.179
+Archetypes, Sponsorship and Leaving the
+Work Better Than You Found It in with the
+
+00:04:19.179 --> 00:04:23.454
+memory hook A, C, L, S. A stands for
+Architect: clarify the core workload
+
+00:04:23.454 --> 00:04:28.256
+requirements and boundaries. C stands for
+Career: compare the architectural trade-
+
+00:04:28.256 --> 00:04:32.766
+offs and failure modes. L stands for
+Ladder: trace the end-to-end request and
+
+00:04:32.766 --> 00:04:36.924
+data flow. S stands for Staff: validate
+reliability, security, and cost
+
+00:04:36.924 --> 00:04:37.627
+assumptions.
+
+00:04:38.233 --> 00:04:42.047
+Close your eyes and say A, C, L, S back to
+yourself before moving to the next
+
+00:04:42.047 --> 00:04:42.443
+chapter.

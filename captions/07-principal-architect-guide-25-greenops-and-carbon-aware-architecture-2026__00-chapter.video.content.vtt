@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.665
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.24
+
+00:00:05.665 --> 00:00:11.157
+GreenOps and Carbon-Aware Architecture in
+2026: Measuring Software Carbon Intensity,
+
+00:00:11.157 --> 00:00:16.192
+Shifting Work in Time and Place and
+Reporting Honestly. We cover all sections
+
+00:00:16.192 --> 00:00:21.553
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:21.553 --> 00:00:21.880
+hook.
+
+00:00:22.367 --> 00:00:26.858
+The last hour of Friday began, for Maya
+Chen , with a question from the person at
+
+00:00:26.858 --> 00:00:31.294
+Helios who prepares the sustainability
+pages of the annual report. Helios is the
+
+00:00:31.294 --> 00:00:35.730
+fictional enterprise of this chapter, and
+every Helios number here is a teaching
+
+00:00:35.730 --> 00:00:38.337
+composite and not any real organisation's
+data.
+
+00:00:39.133 --> 00:00:43.704
+Walk through this diagram: process flow:
+from one service call to a carbon figure
+
+00:00:43.704 --> 00:00:48.274
+the board can read, and where the figure
+goes wrong. Trace how each step connects
+
+00:00:48.274 --> 00:00:50.813
+directly to the chapter's design
+constraints.
+
+00:01:01.300 --> 00:01:05.907
+Walk through this diagram: decision flow:
+the four levers in the order a Principal
+
+00:01:05.907 --> 00:01:10.401
+tries them, with the price of each. Trace
+how each step connects directly to the
+
+00:01:10.401 --> 00:01:12.030
+chapter's design constraints.
+
+00:01:22.867 --> 00:01:26.751
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:26.751 --> 00:01:27.927
+modes before moving on.
+
+00:01:29.100 --> 00:01:33.514
+Walk through this diagram: decision flow:
+what the first table tells an architect to
+
+00:01:33.514 --> 00:01:37.666
+do in a clean grid and in a dirty one.
+Trace how each step connects directly to
+
+00:01:37.666 --> 00:01:39.400
+the chapter's design constraints.
+
+00:01:49.900 --> 00:01:54.241
+Walk through this diagram: decision flow:
+a region is chosen through four walls
+
+00:01:54.241 --> 00:01:58.197
+first, then on carbon, cost and
+resilience. Trace how each step connects
+
+00:01:58.197 --> 00:02:00.670
+directly to the chapter's design
+constraints.
+
+00:02:11.500 --> 00:02:15.092
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:15.092 --> 00:02:16.520
+failure modes before moving on.
+
+00:02:17.700 --> 00:02:22.073
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:22.073 --> 00:02:23.180
+Plain-English first?
+
+00:02:30.567 --> 00:02:34.462
+The last hour of Friday began, for Maya
+Chen , with a question from the person at
+
+00:02:34.462 --> 00:02:37.637
+Helios who prepares the sustainability
+pages of the annual report.
+
+00:02:38.833 --> 00:02:43.439
+The code of this section is two programs,
+both standard library only, with no clock,
+
+00:02:43.439 --> 00:02:47.990
+no network and no random draws, and each
+exits with status zero and prints a proof.
+
+00:02:47.990 --> 00:02:52.321
+The first is figure F9 of the shared kit,
+pasted verbatim with its comments: it
+
+00:02:52.321 --> 00:02:55.995
+declares a workload's energy, its
+allocated embodied emissions, its
+
+00:02:55.995 --> 00:03:00.655
+functional units, three regions with their
+grid intensities and one toy day of hourly
+
+00:03:00.655 --> 00:03:01.313
+intensities.
+
+00:03:02.433 --> 00:03:06.408
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:06.408 --> 00:03:07.263
+before moving on.
+
+00:03:08.433 --> 00:03:12.609
+The things to focus on are the ones a
+review panel scores. Say that the rate
+
+00:03:12.609 --> 00:03:17.004
+belongs to the software and the total
+belongs to the inventory, and keep the two
+
+00:03:17.004 --> 00:03:17.333
+apart.
+
+00:03:18.467 --> 00:03:22.057
+Choose the functional unit the business
+already counts.
+
+00:03:23.233 --> 00:03:27.401
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:27.401 --> 00:03:28.703
+focus on / what to avoid?
+
+00:03:36.100 --> 00:03:39.975
+The things to focus on are the ones a
+review panel scores. Say that the rate
+
+00:03:39.975 --> 00:03:44.054
+belongs to the software and the total
+belongs to the inventory, and keep the two
+
+00:03:44.054 --> 00:03:44.360
+apart.
+
+00:03:45.567 --> 00:03:49.811
+Close the page and answer from memory.
+What are the three ingredients of the
+
+00:03:49.811 --> 00:03:54.110
+software carbon intensity, and why is it a
+rate and not a total (operational,
+
+00:03:54.110 --> 00:03:58.522
+embodied and a functional unit; a rate
+falls when engineering improves whatever
+
+00:03:58.522 --> 00:03:59.527
+the traffic does)?
+
+00:04:00.667 --> 00:04:03.919
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:03.919 --> 00:04:04.657
+before moving on.
+
+00:04:05.833 --> 00:04:10.570
+Lock 7.24 GreenOps and Carbon-Aware
+Architecture in 2026: Measuring Software
+
+00:04:10.570 --> 00:04:15.556
+Carbon Intensity, Shifting Work in Time
+and Place and Reporting Honestly in with
+
+00:04:15.556 --> 00:04:20.293
+the memory hook G, C, A, M. G stands for
+Greenops: clarify the core workload
+
+00:04:20.293 --> 00:04:25.404
+requirements and boundaries. C stands for
+Carbon: compare the architectural trade-
+
+00:04:25.404 --> 00:04:30.141
+offs and failure modes. A stands for
+Aware: trace the end-to-end request and
+
+00:04:30.141 --> 00:04:34.815
+data flow. M stands for Measuring:
+validate reliability, security, and cost
+
+00:04:34.815 --> 00:04:35.563
+assumptions.
+
+00:04:36.167 --> 00:04:40.008
+Close your eyes and say G, C, A, M back to
+yourself before moving to the next
+
+00:04:40.008 --> 00:04:40.407
+chapter.
