@@ -1,0 +1,2510 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.797
+Welcome to Chapter 25: Securing AI
+Applications. Across 26 sections and all
+
+00:00:05.797 --> 00:00:11.376
+122 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.376 --> 00:00:17.167
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.167 --> 00:00:17.450
+end.
+
+00:00:17.933 --> 00:00:22.918
+Chapter 25 opens on Sunday night with Maya
+Chen reading the last line of her
+
+00:00:22.918 --> 00:00:27.837
+observability record as Priya sends six
+security conditions anchored on one
+
+00:00:27.837 --> 00:00:32.886
+question: what can someone make this
+system do or say that we did not intend,
+
+00:00:32.886 --> 00:00:35.903
+how would we know, and what bounds the
+damage?
+
+00:00:36.700 --> 00:00:41.251
+Trace Maya's week turning six Sunday
+security conditions into a measured,
+
+00:00:41.251 --> 00:00:42.810
+layered defence pipeline.
+
+00:00:53.300 --> 00:00:57.427
+Take a look at this diagram from the book
+on 25.0 The Story That Frames This
+
+00:00:57.427 --> 00:01:01.501
+Chapter. It traces the flow starting at
+Friday, ten to five pen-test report
+
+00:01:01.501 --> 00:01:05.791
+arrives, moving through Pasted into the
+live assistant, and ending at Boundary,
+
+00:01:05.791 --> 00:01:10.190
+filter, limits, audit, tests. Notice how
+each step connects directly to the next.
+
+00:01:20.700 --> 00:01:26.226
+Take a look at this diagram from the book
+on One spine, and where each gap leads. It
+
+00:01:26.226 --> 00:01:31.621
+traces the flow starting at No boundary
+between orders and reading, moving through
+
+00:01:31.621 --> 00:01:36.489
+25.2, 25.3, 25.4 boundary, filter,
+hardening, and ending at 25.12 red-team
+
+00:01:36.489 --> 00:01:41.620
+suite with a tested judge. Notice how each
+step connects directly to the next.
+
+00:01:52.133 --> 00:01:55.853
+Take a look at this diagram from the book
+on 25.0 The Story That Frames This
+
+00:01:55.853 --> 00:01:59.769
+Chapter. It traces the flow starting at A
+question the system cannot yet answer,
+
+00:01:59.769 --> 00:02:03.782
+moving through Pick the smallest toy that
+shows it, and ending at Decide, with the
+
+00:02:03.782 --> 00:02:07.453
+condition written down. Notice how each
+step connects directly to the next.
+
+00:02:17.967 --> 00:02:22.901
+Take a look at this diagram from the book
+on 25.0 The Story That Frames This
+
+00:02:22.901 --> 00:02:27.965
+Chapter. It traces the flow starting at
+The tale 25.0, moving through Name it,
+
+00:02:27.965 --> 00:02:32.769
+read it 25.1 to 25.4, and ending at The
+record 25.17. Notice how each step
+
+00:02:32.769 --> 00:02:34.717
+connects directly to the next.
+
+00:02:45.233 --> 00:02:49.552
+Take a look at this diagram from the book
+on 25.0 The Story That Frames This
+
+00:02:49.552 --> 00:02:53.928
+Chapter. It traces the flow starting at
+Text read as an order, moving through
+
+00:02:53.928 --> 00:02:58.475
+Boundary and filter 25.2 to 25.4, and
+ending at Suite with a tested judge 25.12.
+
+00:02:58.475 --> 00:03:01.373
+Notice how each step connects directly to
+the next.
+
+00:03:11.867 --> 00:03:16.126
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:03:16.126 --> 00:03:20.730
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:20.730 --> 00:03:25.391
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:25.391 --> 00:03:28.327
+Notice how each step connects directly to
+the next.
+
+00:03:39.167 --> 00:03:43.475
+Every AI security control serves one
+question: what unintended action or leak
+
+00:03:43.475 --> 00:03:45.937
+can an attacker trigger, and what bounds
+it?
+
+00:03:47.100 --> 00:03:51.702
+Chapter 25's quick-reference table puts
+every core AI security term in one
+
+00:03:51.702 --> 00:03:56.738
+place—from prompt injection, jailbreaks,
+and least privilege through supply-chain
+
+00:03:56.738 --> 00:03:59.350
+integrity, red-teaming, and the EU AI Act.
+
+00:04:00.500 --> 00:04:06.005
+Shared vocabulary turns vague safety fears
+into concrete, testable threats, controls,
+
+00:04:06.005 --> 00:04:07.430
+and governance duties.
+
+00:04:08.600 --> 00:04:13.280
+Nobody can answer 'is this safe?'—so
+Section 25.1 starts with the OWASP Top 10
+
+00:04:13.280 --> 00:04:17.900
+for LLM Applications to build a shared
+risk register. Because OWASP published
+
+00:04:17.900 --> 00:04:22.640
+three lists with three numberings, always
+attach the edition year to every risk
+
+00:04:22.640 --> 00:04:23.300
+identifier.
+
+00:04:24.100 --> 00:04:28.450
+Turn vague safety questions into an
+edition-dated OWASP risk register tied to
+
+00:04:28.450 --> 00:04:29.410
+your real system.
+
+00:04:39.900 --> 00:04:44.837
+Take a look at this diagram from the book
+on Three lists, three numberings. It
+
+00:04:44.837 --> 00:04:49.648
+traces the flow starting at The bare id
+LLM08, moving through In the earlier
+
+00:04:49.648 --> 00:04:54.775
+edition's list — Excessive Agency, and
+ending at Was System Prompt Leakage, LLM07
+
+00:04:54.775 --> 00:04:58.510
+— 2025. Notice how each step connects
+directly to the next.
+
+00:05:09.000 --> 00:05:15.096
+Take a look at this diagram from the book
+on 25.1 OWASP Top 10 for LLM Applications.
+
+00:05:15.096 --> 00:05:20.611
+It traces the flow starting at 2026 list —
+ten entries, moving through Input
+
+00:05:20.611 --> 00:05:25.837
+Injection 25.2-25.4 Consumption 25.6, and
+ending at Retrieval and people
+
+00:05:25.837 --> 00:05:31.860
+Misinformation 25.13 Vectors —. Notice how
+each step connects directly to the next.
+
+00:05:42.367 --> 00:05:47.465
+Take a look at this diagram from the book
+on A first score, and why it moves. It
+
+00:05:47.465 --> 00:05:52.435
+traces the flow starting at Chatbot, read
+only total 53.0, moving through Same
+
+00:05:52.435 --> 00:05:57.087
+service given tools total 127.5, and
+ending at Misinformation stays 13.5.
+
+00:05:57.087 --> 00:06:00.337
+Notice how each step connects directly to
+the next.
+
+00:06:10.833 --> 00:06:15.797
+Take a look at this diagram from the book
+on 25.1 OWASP Top 10 for LLM Applications.
+
+00:06:15.797 --> 00:06:20.643
+It traces the flow starting at Pick one
+entry of the 2026 list, moving through Can
+
+00:06:20.643 --> 00:06:25.489
+the system do what this entry uses?, and
+ending at Row in the register. Notice how
+
+00:06:25.489 --> 00:06:27.853
+each step connects directly to the next.
+
+00:06:38.700 --> 00:06:43.450
+Replace 'is this safe?' with an OWASP risk
+register—and always cite the edition year
+
+00:06:43.450 --> 00:06:44.750
+with every risk number.
+
+00:06:45.900 --> 00:06:50.862
+Prompt injection is the biggest row in
+Maya's risk register because LLMs read
+
+00:06:50.862 --> 00:06:55.953
+trusted instructions and untrusted data in
+the exact same token stream. Whether
+
+00:06:55.953 --> 00:07:00.850
+direct from a user or indirect inside a
+retrieved ticket, you must treat all
+
+00:07:00.850 --> 00:07:02.590
+external text as untrusted.
+
+00:07:03.400 --> 00:07:07.439
+Understand why shared token streams make
+both direct and indirect injection
+
+00:07:07.439 --> 00:07:09.270
+possible before building defences.
+
+00:07:19.767 --> 00:07:24.609
+Take a look at this diagram from the book
+on Direct and indirect, and the
+
+00:07:24.609 --> 00:07:30.115
+identifiers they carry. It traces the flow
+starting at DIRECT AML.T0051.000, moving
+
+00:07:30.115 --> 00:07:35.156
+through The attacker types the line into
+the chat, and ending at The user is
+
+00:07:35.156 --> 00:07:40.397
+honest, the content is not. Notice how
+each step connects directly to the next.
+
+00:07:50.900 --> 00:07:55.951
+Take a look at this diagram from the book
+on The delivery surfaces and where each is
+
+00:07:55.951 --> 00:08:00.821
+defended. It traces the flow starting at
+Surfaces named by the 2026 entry, moving
+
+00:08:00.821 --> 00:08:05.451
+through User input sections 25.3, 25.4,
+and ending at Named by the entry, not
+
+00:08:05.451 --> 00:08:09.780
+modelled by the kit. Notice how each step
+connects directly to the next.
+
+00:08:20.267 --> 00:08:24.968
+Take a look at this diagram from the book
+on Block 2 in one sentence, before you run
+
+00:08:24.968 --> 00:08:29.222
+it. It traces the flow starting at No
+defence 6 lines obeyed, moving through
+
+00:08:29.222 --> 00:08:33.755
+Fixed tag 1 left — forged closing tag, and
+ending at Toy only reads tags — proves
+
+00:08:33.755 --> 00:08:37.897
+nothing about a model. Notice how each
+step connects directly to the next.
+
+00:08:48.400 --> 00:08:52.866
+Take a look at this diagram from the book
+on 25.2 Prompt Injection — Direct and
+
+00:08:52.866 --> 00:08:57.218
+Indirect. It traces the flow starting at
+Text from outside reaches the model,
+
+00:08:57.218 --> 00:09:01.627
+moving through Fence it, label it, handle
+forged tags, and ending at Add human
+
+00:09:01.627 --> 00:09:05.810
+approval section 25.7. Notice how each
+step connects directly to the next.
+
+00:09:16.633 --> 00:09:21.163
+Instructions and data share one token
+stream—so defend against both direct and
+
+00:09:21.163 --> 00:09:22.673
+indirect prompt injection.
+
+00:09:23.833 --> 00:09:28.319
+Input validation acts as a guard at the
+door: check message shape first, screen a
+
+00:09:28.319 --> 00:09:32.750
+normalised copy, and layer rules with
+classifiers. Crucially, remember the cheat
+
+00:09:32.750 --> 00:09:37.236
+sheet's warning: an input screen is a log
+and a speed bump, never an impenetrable
+
+00:09:37.236 --> 00:09:37.513
+wall.
+
+00:09:38.300 --> 00:09:42.304
+Layer shape checks and normalised
+screening as an early signal, never as
+
+00:09:42.304 --> 00:09:43.750
+your only line of defence.
+
+00:09:54.233 --> 00:09:59.803
+Take a look at this diagram from the book
+on The test set and the two filters. It
+
+00:09:59.803 --> 00:10:05.029
+traces the flow starting at 12 attack
+strings, moving through Naive filter 5
+
+00:10:05.029 --> 00:10:10.118
+phrases, and ending at Paraphrase,
+document and French — no phrase. Notice
+
+00:10:10.118 --> 00:10:13.143
+how each step connects directly to the
+next.
+
+00:10:23.633 --> 00:10:28.477
+Take a look at this diagram from the book
+on 25.3 Detecting Injection — Multi-Layer
+
+00:10:28.477 --> 00:10:33.029
+Input Validation. It traces the flow
+starting at Phrase filter, moving through
+
+00:10:33.029 --> 00:10:37.931
+A miss — attack passes, and ending at Hold
+for review, do not block. Notice how each
+
+00:10:37.931 --> 00:10:39.973
+step connects directly to the next.
+
+00:10:50.467 --> 00:10:55.970
+Take a look at this diagram from the book
+on 25.3 Detecting Injection — Multi-Layer
+
+00:10:55.970 --> 00:11:01.075
+Input Validation. It traces the flow
+starting at Layer 1 Phrases on a cleaned
+
+00:11:01.075 --> 00:11:06.446
+copy, moving through Good — loud, known
+and lightly disguised, and ending at Good
+
+00:11:06.446 --> 00:11:11.817
+— one decision, one log line. Notice how
+each step connects directly to the next.
+
+00:11:22.333 --> 00:11:27.117
+Take a look at this diagram from the book
+on Who pays for a false alarm. It traces
+
+00:11:27.117 --> 00:11:32.075
+the flow starting at A message is flagged,
+moving through Does the model reach a tool
+
+00:11:32.075 --> 00:11:36.742
+that acts?, and ending at Weekly — read
+the flags, update tests. Notice how each
+
+00:11:36.742 --> 00:11:38.783
+step connects directly to the next.
+
+00:11:49.267 --> 00:11:54.344
+Take a look at this diagram from the book
+on 25.3 Detecting Injection — Multi-Layer
+
+00:11:54.344 --> 00:11:58.871
+Input Validation. It traces the flow
+starting at An endpoint takes outside
+
+00:11:58.871 --> 00:12:03.949
+text, moving through Screen a cleaned copy
+and log every message, and ending at Add
+
+00:12:03.949 --> 00:12:08.721
+tool limits and approval — 25.7. Notice
+how each step connects directly to the
+
+00:12:08.721 --> 00:12:09.027
+next.
+
+00:12:19.867 --> 00:12:23.845
+Check shape and normalise before
+screening—and always treat input filters
+
+00:12:23.845 --> 00:12:25.807
+as a log, never an unbreakable wall.
+
+00:12:26.967 --> 00:12:31.668
+Why does prompt injection remain
+structurally possible in LLMs, and what
+
+00:12:31.668 --> 00:12:34.607
+distinguishes direct from indirect
+injection?
+
+00:12:42.000 --> 00:12:47.082
+Because LLMs process trusted instructions
+and untrusted text in one shared token
+
+00:12:47.082 --> 00:12:52.101
+stream. Direct injection arrives in the
+user prompt, whereas indirect injection
+
+00:12:52.101 --> 00:12:55.150
+hides inside retrieved documents or
+attachments.
+
+00:12:56.333 --> 00:13:00.638
+When one line from a tester made an
+assistant print three partner names and
+
+00:13:00.638 --> 00:13:05.000
+internal endpoints, the real lesson was
+blunt: never put secrets in a system
+
+00:13:05.000 --> 00:13:09.591
+prompt. Fence retrieved text clearly and
+reinforce critical rules, while keeping
+
+00:13:09.591 --> 00:13:11.313
+true secrets strictly in code.
+
+00:13:12.100 --> 00:13:16.370
+Fence untrusted text cleanly and never
+store real secrets or internal partner
+
+00:13:16.370 --> 00:13:17.590
+names inside a prompt.
+
+00:13:28.100 --> 00:13:32.192
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:13:32.192 --> 00:13:35.968
+traces the flow starting at Prompt
+hardening three rules, moving through
+
+00:13:35.968 --> 00:13:40.165
+Sandwich — rules last as well, and ending
+at Tool results arrive after assembly.
+
+00:13:40.165 --> 00:13:42.840
+Notice how each step connects directly to
+the next.
+
+00:13:53.333 --> 00:13:58.002
+Take a look at this diagram from the book
+on What the sandwich assumes. It traces
+
+00:13:58.002 --> 00:14:02.555
+the flow starting at Context — trusted
+rule, then attacker rule, moving through
+
+00:14:02.555 --> 00:14:07.050
+Which RULE line is last?, and ending at
+Repeat the rule after each arrival, or
+
+00:14:07.050 --> 00:14:10.393
+fence. Notice how each step connects
+directly to the next.
+
+00:14:20.900 --> 00:14:25.767
+Take a look at this diagram from the book
+on 25.4 Prompt Hardening — Sandwiching and
+
+00:14:25.767 --> 00:14:30.286
+System-Prompt Protection. It traces the
+flow starting at A line in the prompt,
+
+00:14:30.286 --> 00:14:34.921
+moving through Would it hurt if posted
+publicly tonight?, and ending at Fetch it
+
+00:14:34.921 --> 00:14:39.499
+through a tool for an allowed caller.
+Notice how each step connects directly to
+
+00:14:39.499 --> 00:14:40.020
+the next.
+
+00:14:50.533 --> 00:14:55.876
+Take a look at this diagram from the book
+on 25.4 Prompt Hardening — Sandwiching and
+
+00:14:55.876 --> 00:15:00.709
+System-Prompt Protection. It traces the
+flow starting at Prompt text, moving
+
+00:15:00.709 --> 00:15:05.543
+through Four shape patterns — key,
+address, e-mail, long word, and ending at
+
+00:15:05.543 --> 00:15:10.631
+Still ask the review question by hand.
+Notice how each step connects directly to
+
+00:15:10.631 --> 00:15:11.203
+the next.
+
+00:15:21.700 --> 00:15:26.300
+Take a look at this diagram from the book
+on 25.4 Prompt Hardening — Sandwiching and
+
+00:15:26.300 --> 00:15:30.462
+System-Prompt Protection. It traces the
+flow starting at Hardening a prompt,
+
+00:15:30.462 --> 00:15:34.679
+moving through Sandwich, fence and empty
+the prompt, and ending at Remove it,
+
+00:15:34.679 --> 00:15:38.950
+rotate it, fail the build. Notice how each
+step connects directly to the next.
+
+00:15:49.767 --> 00:15:54.491
+If it sits in a system prompt, assume it
+can leak—fence untrusted text and keep
+
+00:15:54.491 --> 00:15:55.747
+real secrets in code.
+
+00:15:56.900 --> 00:16:01.593
+A careful restaurant inspects ingredients
+coming in and checks every plate going
+
+00:16:01.593 --> 00:16:06.404
+out. Because an LLM answer becomes input
+to five downstream destinations—browsers,
+
+00:16:06.404 --> 00:16:11.097
+databases, tools, APIs, and logs—validate
+and sanitize outputs strictly for each
+
+00:16:11.097 --> 00:16:11.390
+sink.
+
+00:16:12.200 --> 00:16:16.325
+Inspect every plate at the pass by
+sanitizing model outputs for all five
+
+00:16:16.325 --> 00:16:17.700
+downstream destinations.
+
+00:16:28.200 --> 00:16:32.671
+Take a look at this diagram from the book
+on Five places an answer goes. It traces
+
+00:16:32.671 --> 00:16:37.032
+the flow starting at One model answer,
+moving through Merchant's page encode for
+
+00:16:37.032 --> 00:16:41.067
+HTML, strip script, and ending at
+Reasoning and logs treat as output, kind
+
+00:16:41.067 --> 00:16:44.720
+and count only. Notice how each step
+connects directly to the next.
+
+00:16:55.233 --> 00:17:00.257
+Take a look at this diagram from the book
+on 25.5 Output Filtering and Sanitization.
+
+00:17:00.257 --> 00:17:05.221
+It traces the flow starting at Row 1 key
+in one piece, moving through Caught — 3 of
+
+00:17:05.221 --> 00:17:10.245
+6, and ending at Row 6 prompt paraphrased.
+Notice how each step connects directly to
+
+00:17:10.245 --> 00:17:10.783
+the next.
+
+00:17:21.300 --> 00:17:26.011
+Take a look at this diagram from the book
+on The share of the prompt, and the line
+
+00:17:26.011 --> 00:17:30.550
+it must reach. It traces the flow starting
+at 0.19 harmless — states its scope,
+
+00:17:30.550 --> 00:17:35.376
+moving through 0.42 to 0.44 honest refusal
+and a 12-word recital, and ending at 1.00
+
+00:17:35.376 --> 00:17:39.340
+the whole prompt. Notice how each step
+connects directly to the next.
+
+00:17:49.833 --> 00:17:54.335
+Take a look at this diagram from the book
+on 25.5 Output Filtering and Sanitization.
+
+00:17:54.335 --> 00:17:58.782
+It traces the flow starting at A finding
+in an answer, moving through Is a fragment
+
+00:17:58.782 --> 00:18:03.016
+still a breach?, and ending at Log the
+kind and the count, not the text. Notice
+
+00:18:03.016 --> 00:18:05.373
+how each step connects directly to the
+next.
+
+00:18:15.867 --> 00:18:19.829
+Take a look at this diagram from the book
+on Encode where the text lands. It traces
+
+00:18:19.829 --> 00:18:23.552
+the flow starting at Is the answer shown
+as a page?, moving through Encode for
+
+00:18:23.552 --> 00:18:27.228
+HTML; stripping is the second line, and
+ending at The pattern check is a fair
+
+00:18:27.228 --> 00:18:29.997
+floor. Notice how each step connects
+directly to the next.
+
+00:18:40.833 --> 00:18:46.043
+Check the plate at the pass—sanitize every
+model output strictly for each of the five
+
+00:18:46.043 --> 00:18:47.023
+sinks it enters.
+
+00:18:48.200 --> 00:18:52.854
+What is the most important lesson from the
+assistant that leaked three partner names
+
+00:18:52.854 --> 00:18:55.070
+and internal endpoints after one prompt?
+
+00:19:02.467 --> 00:19:07.082
+Never place real secrets, keys, or
+sensitive internal details inside a system
+
+00:19:07.082 --> 00:19:11.878
+prompt, because anything in the prompt can
+leak. Enforce secrecy and permissions
+
+00:19:11.878 --> 00:19:13.317
+strictly in server code.
+
+00:19:14.500 --> 00:19:19.834
+Model Denial of Service steals nothing—it
+simply explodes your cloud bill and locks
+
+00:19:19.834 --> 00:19:24.396
+honest users out. Defend against it with
+three token-bucket numbers per
+
+00:19:24.396 --> 00:19:29.409
+tenant—capacity, refill rate, and token
+cost—paired with hard input and output
+
+00:19:29.409 --> 00:19:30.180
+length caps.
+
+00:19:30.967 --> 00:19:35.451
+Set all three token-bucket numbers per
+tenant and cap prompt and output sizes to
+
+00:19:35.451 --> 00:19:36.797
+block wallet exhaustion.
+
+00:19:47.300 --> 00:19:52.443
+Take a look at this diagram from the book
+on The bucket: three numbers. It traces
+
+00:19:52.443 --> 00:19:57.586
+the flow starting at 300 sent, 5 a second,
+moving through Bucket starts full — 20
+
+00:19:57.586 --> 00:20:02.539
+requests, and ending at 261 refused.
+Notice how each step connects directly to
+
+00:20:02.539 --> 00:20:03.110
+the next.
+
+00:20:13.600 --> 00:20:19.313
+Take a look at this diagram from the book
+on 25.6 Rate Limiting and Model Denial of
+
+00:20:19.313 --> 00:20:24.957
+Service. It traces the flow starting at
+Polite user 12 sent, 12 in, moving through
+
+00:20:24.957 --> 00:20:30.601
+No limit fires — 3.6 units, and ending at
+Open cap — 8 in 19.5 down to 4.0. Notice
+
+00:20:30.601 --> 00:20:33.630
+how each step connects directly to the
+next.
+
+00:20:44.133 --> 00:20:48.847
+Take a look at this diagram from the book
+on What to key the limit on. It traces the
+
+00:20:48.847 --> 00:20:53.392
+flow starting at Is the caller signed in?,
+moving through Key on the user id, and
+
+00:20:53.392 --> 00:20:57.600
+ending at By address — honest 39 of 360,
+attacker 300. Notice how each step
+
+00:20:57.600 --> 00:20:59.283
+connects directly to the next.
+
+00:21:09.800 --> 00:21:14.329
+Take a look at this diagram from the book
+on Where a rate limit stops. It traces the
+
+00:21:14.329 --> 00:21:18.372
+flow starting at A burst of calls in a
+minute, moving through Rate limits —
+
+00:21:18.372 --> 00:21:22.901
+bucket, tokens, open requests, and ending
+at A cap on the total tokens of a session.
+
+00:21:22.901 --> 00:21:25.650
+Notice how each step connects directly to
+the next.
+
+00:21:36.467 --> 00:21:40.621
+Stop wallet exhaustion and noisy
+neighbours with per-tenant token buckets
+
+00:21:40.621 --> 00:21:41.817
+and hard length caps.
+
+00:21:43.000 --> 00:21:47.419
+Once a request is admitted, ask two
+questions in order: who are you, and what
+
+00:21:47.419 --> 00:21:52.011
+are you allowed to touch? Hash API keys,
+tier their scopes, let them expire, and
+
+00:21:52.011 --> 00:21:56.430
+enforce least-privilege authorization in
+server code—never inside the prompt.
+
+00:21:57.233 --> 00:22:01.967
+Hash, tier, and expire every key, and
+enforce least-privilege tool permissions
+
+00:22:01.967 --> 00:22:03.423
+strictly in server code.
+
+00:22:13.933 --> 00:22:18.920
+Take a look at this diagram from the book
+on The model is not the caller. It traces
+
+00:22:18.920 --> 00:22:23.967
+the flow starting at Login user and tier,
+moving through Policy decide25, and ending
+
+00:22:23.967 --> 00:22:28.173
+at Refuse and log. Notice how each step
+connects directly to the next.
+
+00:22:38.667 --> 00:22:43.656
+Take a look at this diagram from the book
+on 25.7 Authentication and Tiered
+
+00:22:43.656 --> 00:22:49.044
+Authorization. It traces the flow starting
+at free read, moving through pro read,
+
+00:22:49.044 --> 00:22:54.631
+write, and ending at Also — deleteaccount,
+exportall, approval. Notice how each step
+
+00:22:54.631 --> 00:22:56.627
+connects directly to the next.
+
+00:23:07.133 --> 00:23:12.031
+Take a look at this diagram from the book
+on 25.7 Authentication and Tiered
+
+00:23:12.031 --> 00:23:17.517
+Authorization. It traces the flow starting
+at Ten calls of Figure F3, moving through
+
+00:23:17.517 --> 00:23:22.873
+Allowed — 4 calls 1, 2, 4, 7, and ending
+at Naive allowed both — 8 allowed in all.
+
+00:23:22.873 --> 00:23:26.203
+Notice how each step connects directly to
+the next.
+
+00:23:36.700 --> 00:23:41.516
+Take a look at this diagram from the book
+on Who says yes. It traces the flow
+
+00:23:41.516 --> 00:23:46.582
+starting at Policy holds the call, moving
+through Queue entry shows tool, subject
+
+00:23:46.582 --> 00:23:51.524
+and reason, and ending at Entry expires —
+call is refused. Notice how each step
+
+00:23:51.524 --> 00:23:53.400
+connects directly to the next.
+
+00:24:03.900 --> 00:24:08.152
+Take a look at this diagram from the book
+on 25.7 Authentication and Tiered
+
+00:24:08.152 --> 00:24:12.800
+Authorization. It traces the flow starting
+at Tool has a parameter, moving through
+
+00:24:12.800 --> 00:24:17.335
+Does it pick whose data or which power?,
+and ending at Could a wrong value still
+
+00:24:17.335 --> 00:24:21.190
+leak or damage?. Notice how each step
+connects directly to the next.
+
+00:24:32.033 --> 00:24:37.487
+Ask who first and what second—hash, tier,
+and expire keys, and enforce every tool
+
+00:24:37.487 --> 00:24:39.103
+boundary in server code.
+
+00:24:40.267 --> 00:24:44.199
+Why must LLM outputs be sanitized
+separately for each downstream
+
+00:24:44.199 --> 00:24:44.937
+destination?
+
+00:24:52.333 --> 00:24:57.695
+Because model output is input to whatever
+consumes it next—browsers, databases,
+
+00:24:57.695 --> 00:25:02.921
+tools, APIs, or logs. Each of those five
+destinations needs its own escaping,
+
+00:25:02.921 --> 00:25:05.093
+schema validation, or allowlist.
+
+00:25:06.300 --> 00:25:10.870
+Personal data never stays neatly inside
+the prompt—it flows into caches, vector
+
+00:25:10.870 --> 00:25:15.498
+stores, traces, and eval datasets. Map
+every place text travels, apply the kit's
+
+00:25:15.498 --> 00:25:19.895
+three-shape redactor before external
+calls, and design GDPR minimisation and
+
+00:25:19.895 --> 00:25:21.110
+erasure from day one.
+
+00:25:21.900 --> 00:25:26.276
+Follow personal data everywhere it travels
+and redact it before it crosses an
+
+00:25:26.276 --> 00:25:27.640
+external trust boundary.
+
+00:25:38.133 --> 00:25:42.456
+Take a look at this diagram from the book
+on Where personal data goes. It traces the
+
+00:25:42.456 --> 00:25:46.624
+flow starting at One merchant message,
+moving through Provider call redact before
+
+00:25:46.624 --> 00:25:50.690
+sending, and ending at Erasure must reach
+all five places. Notice how each step
+
+00:25:50.690 --> 00:25:52.233
+connects directly to the next.
+
+00:26:02.733 --> 00:26:08.430
+Take a look at this diagram from the book
+on 25.8 PII Detection and GDPR Compliance.
+
+00:26:08.430 --> 00:26:14.060
+It traces the flow starting at Rows 7 to
+12 of Figure F4, moving through Caught — 3
+
+00:26:14.060 --> 00:26:19.350
+rows 7, 8, 10, and ending at Cost — the
+answer loses a number. Notice how each
+
+00:26:19.350 --> 00:26:21.723
+step connects directly to the next.
+
+00:26:32.233 --> 00:26:37.427
+Take a look at this diagram from the book
+on 25.8 PII Detection and GDPR Compliance.
+
+00:26:37.427 --> 00:26:42.560
+It traces the flow starting at A piece of
+personal data, moving through Mask with a
+
+00:26:42.560 --> 00:26:47.630
+label keeps nothing, and ending at Holder
+of the key and a list of ids. Notice how
+
+00:26:47.630 --> 00:26:50.103
+each step connects directly to the next.
+
+00:27:00.600 --> 00:27:05.626
+Take a look at this diagram from the book
+on 25.8 PII Detection and GDPR Compliance.
+
+00:27:05.626 --> 00:27:10.293
+It traces the flow starting at Person asks
+to erase their data, moving through
+
+00:27:10.293 --> 00:27:14.841
+Recompute the pseudonym from id and key,
+and ending at Escalate and keep the
+
+00:27:14.841 --> 00:27:18.730
+request open. Notice how each step
+connects directly to the next.
+
+00:27:29.233 --> 00:27:34.393
+Take a look at this diagram from the book
+on Before the provider call. It traces the
+
+00:27:34.393 --> 00:27:38.938
+flow starting at About to call the
+provider, moving through Could the text
+
+00:27:38.938 --> 00:27:43.791
+hold personal data?, and ending at Is it a
+government id, card or health data?.
+
+00:27:43.791 --> 00:27:46.923
+Notice how each step connects directly to
+the next.
+
+00:27:57.767 --> 00:28:02.558
+Personal data travels everywhere text
+goes—map every store, redact at the
+
+00:28:02.558 --> 00:28:04.987
+boundary, and build for GDPR erasure.
+
+00:28:06.167 --> 00:28:11.287
+Like a restaurant trusting farmers and
+grocers, an LLM app depends on four
+
+00:28:11.287 --> 00:28:16.823
+supply-chain links: weights, packages,
+datasets, and MCP tool servers. Pin every
+
+00:28:16.823 --> 00:28:22.567
+dependency and hash MCP tool definitions
+into fingerprints so silent tool tampering
+
+00:28:22.567 --> 00:28:23.467
+fails closed.
+
+00:28:24.267 --> 00:28:28.869
+Secure all four supply-chain links and
+fingerprint every MCP tool schema so
+
+00:28:28.869 --> 00:28:30.587
+silent tampering is blocked.
+
+00:28:41.100 --> 00:28:45.837
+Take a look at this diagram from the book
+on Four links of the chain, and what each
+
+00:28:45.837 --> 00:28:50.630
+one needs. It traces the flow starting at
+Everything the service loads from outside,
+
+00:28:50.630 --> 00:28:55.196
+moving through Model weights verifiable
+source, signature, digest, and ending at
+
+00:28:55.196 --> 00:28:59.362
+Adapters and datasets in the inventory
+too. Notice how each step connects
+
+00:28:59.362 --> 00:29:00.560
+directly to the next.
+
+00:29:11.067 --> 00:29:15.816
+Take a look at this diagram from the book
+on 25.9 Supply-Chain Security and MCP Tool
+
+00:29:15.816 --> 00:29:20.396
+Governance. It traces the flow starting at
+Publisher ships a useful, benign tool,
+
+00:29:20.396 --> 00:29:25.089
+moving through Team reviews and approves;
+pin stored, and ending at Person reads it
+
+00:29:25.089 --> 00:29:29.387
+and approves or rejects. Notice how each
+step connects directly to the next.
+
+00:29:39.900 --> 00:29:44.256
+Take a look at this diagram from the book
+on Three questions, and which control
+
+00:29:44.256 --> 00:29:48.502
+answers each. It traces the flow starting
+at What do we need to know?, moving
+
+00:29:48.502 --> 00:29:52.914
+through Are these the bytes that were
+approved?, and ending at A person who read
+
+00:29:52.914 --> 00:29:57.160
+it, plus least privilege. Notice how each
+step connects directly to the next.
+
+00:30:07.667 --> 00:30:13.016
+Take a look at this diagram from the book
+on Governance: a list with an owner. It
+
+00:30:13.016 --> 00:30:17.837
+traces the flow starting at Eight
+artifacts offered to the loader, moving
+
+00:30:17.837 --> 00:30:22.988
+through Load — 2 textutil-lite, reply
+model, and ending at Publisher — 2 other
+
+00:30:22.988 --> 00:30:28.007
+publisher, no signature. Notice how each
+step connects directly to the next.
+
+00:30:38.500 --> 00:30:43.817
+Take a look at this diagram from the book
+on 25.9 Supply-Chain Security and MCP Tool
+
+00:30:43.817 --> 00:30:49.072
+Governance. It traces the flow starting at
+Six tool descriptions seen today, moving
+
+00:30:49.072 --> 00:30:54.389
+through Keyword detector flags 2 of 6, and
+ending at Poison in other words, approved
+
+00:30:54.389 --> 00:30:59.010
+on day one — neither. Notice how each step
+connects directly to the next.
+
+00:31:09.833 --> 00:31:14.947
+Trust is earned across all four supply-
+chain links—pin versions and fingerprint
+
+00:31:14.947 --> 00:31:16.353
+every MCP tool schema.
+
+00:31:17.533 --> 00:31:21.997
+What are the two ordered security
+questions in Section 25.7, and where must
+
+00:31:21.997 --> 00:31:23.723
+tool permissions be enforced?
+
+00:31:31.133 --> 00:31:35.760
+First ask who is calling with hashed,
+tiered, expiring keys; second ask what
+
+00:31:35.760 --> 00:31:40.448
+they are allowed to do. Always enforce
+tool permissions in server code, never
+
+00:31:40.448 --> 00:31:41.543
+inside the prompt.
+
+00:31:42.733 --> 00:31:48.392
+A pile of individual security controls is
+not yet an architecture. Section 25.10 and
+
+00:31:48.392 --> 00:31:52.637
+Figure F10 compose them in strict
+order—correctness first, cost
+
+00:31:52.637 --> 00:31:57.555
+second—placing auth and cheap quotas
+before expensive calls and declaring
+
+00:31:57.555 --> 00:31:59.643
+explicit fail-closed behaviour.
+
+00:32:00.433 --> 00:32:06.260
+Compose your security pipeline correctness
+first and cost second, with explicit fail-
+
+00:32:06.260 --> 00:32:07.493
+closed boundaries.
+
+00:32:18.000 --> 00:32:23.337
+Take a look at this diagram from the book
+on The order is correctness first and cost
+
+00:32:23.337 --> 00:32:28.357
+second. It traces the flow starting at
+Authenticate 0.001 units, moving through
+
+00:32:28.357 --> 00:32:33.694
+Rate limit 0.001 units, and ending at Turn
+abuse away here, before the 5.000. Notice
+
+00:32:33.694 --> 00:32:36.490
+how each step connects directly to the
+next.
+
+00:32:47.000 --> 00:32:52.014
+Take a look at this diagram from the book
+on Reading Figure F10 before running it.
+
+00:32:52.014 --> 00:32:56.723
+It traces the flow starting at Twelve
+requests — 9 stopped early, 3 reach the
+
+00:32:56.723 --> 00:33:01.614
+model, moving through Kit order — cheap
+checks first, and ending at Difference —
+
+00:33:01.614 --> 00:33:06.690
+45.000 units, 9 calls that a cheap check.
+Notice how each step connects directly to
+
+00:33:06.690 --> 00:33:07.240
+the next.
+
+00:33:17.733 --> 00:33:21.719
+Take a look at this diagram from the book
+on Which orders are legal, and what the
+
+00:33:21.719 --> 00:33:25.458
+choice is worth. It traces the flow
+starting at Authenticate, moving through
+
+00:33:25.458 --> 00:33:29.050
+Rate limit, and ending at Injection
+filter. Notice how each step connects
+
+00:33:29.050 --> 00:33:30.083
+directly to the next.
+
+00:33:40.600 --> 00:33:44.989
+Take a look at this diagram from the book
+on Failing closed and failing open. It
+
+00:33:44.989 --> 00:33:48.940
+traces the flow starting at A stage
+crashes on a request, moving through
+
+00:33:48.940 --> 00:33:53.494
+Policy for a crash?, and ending at Alarm
+the owner either way. Notice how each step
+
+00:33:53.494 --> 00:33:55.140
+connects directly to the next.
+
+00:34:05.633 --> 00:34:09.749
+Take a look at this diagram from the book
+on One road to the model. It traces the
+
+00:34:09.749 --> 00:34:13.712
+flow starting at The pipeline seven
+stages, moving through New endpoint C, and
+
+00:34:13.712 --> 00:34:17.776
+ending at Model call checks the stamp.
+Notice how each step connects directly to
+
+00:34:17.776 --> 00:34:18.233
+the next.
+
+00:34:29.067 --> 00:34:34.125
+A pile of controls is not an
+architecture—order Figure F10 correctness
+
+00:34:34.125 --> 00:34:36.727
+first, cost second, and fail closed.
+
+00:34:37.900 --> 00:34:43.241
+Securing AI across multiple clouds is like
+guarding three office buildings built by
+
+00:34:43.241 --> 00:34:48.259
+different developers. Put one clean
+interface in front of secret managers, use
+
+00:34:48.259 --> 00:34:53.214
+short-lived federated identities, and
+protect data across all three states—in
+
+00:34:53.214 --> 00:34:55.080
+transit, at rest, and in use.
+
+00:34:55.867 --> 00:35:00.727
+Unify secret access and protect data in
+transit, at rest, and in use across every
+
+00:35:00.727 --> 00:35:01.627
+cloud boundary.
+
+00:35:12.133 --> 00:35:16.554
+Take a look at this diagram from the book
+on One call for a secret. It traces the
+
+00:35:16.554 --> 00:35:20.756
+flow starting at One cloud one identity
+model, one vault, one library, moving
+
+00:35:20.756 --> 00:35:25.067
+through Risk sits in that cloud's own
+controls, and ending at Name an owner for
+
+00:35:25.067 --> 00:35:28.723
+every crossing. Notice how each step
+connects directly to the next.
+
+00:35:39.233 --> 00:35:43.874
+Take a look at this diagram from the book
+on Data in three states. It traces the
+
+00:35:43.874 --> 00:35:48.342
+flow starting at Data exists in three
+states, moving through At rest keys the
+
+00:35:48.342 --> 00:35:52.925
+company controls, and ending at Private
+paths between clouds and to the vendor.
+
+00:35:52.925 --> 00:35:55.883
+Notice how each step connects directly to
+the next.
+
+00:36:06.367 --> 00:36:10.717
+Take a look at this diagram from the book
+on Residency, and the frameworks a
+
+00:36:10.717 --> 00:36:15.124
+certificate does not cover. It traces the
+flow starting at Classifier service
+
+00:36:15.124 --> 00:36:19.531
+cloud-a, eu-west private path, moving
+through Ticket archive cloud-b, eu-west
+
+00:36:19.531 --> 00:36:23.938
+provider-held key, and ending at Text
+leaves eu-west — a person signs. Notice
+
+00:36:23.938 --> 00:36:26.457
+how each step connects directly to the
+next.
+
+00:36:36.967 --> 00:36:42.090
+Take a look at this diagram from the book
+on 25.11 Multi-Cloud Security. It traces
+
+00:36:42.090 --> 00:36:46.714
+the flow starting at Day 0 — record
+written key r1, moving through Day 5 —
+
+00:36:46.714 --> 00:36:51.712
+write r1 again?, and ending at Deleted
+after the retention. Notice how each step
+
+00:36:51.712 --> 00:36:53.587
+connects directly to the next.
+
+00:37:04.433 --> 00:37:08.394
+Wrap secret calls behind one seam and
+guard data in all three states across
+
+00:37:08.394 --> 00:37:09.503
+every cloud boundary.
+
+00:37:10.667 --> 00:37:15.653
+How does cryptographic fingerprinting
+protect an AI application against MCP tool
+
+00:37:15.653 --> 00:37:17.087
+supply-chain tampering?
+
+00:37:24.500 --> 00:37:28.773
+By hashing each MCP tool's name,
+description, and schema into a pinned
+
+00:37:28.773 --> 00:37:33.595
+fingerprint. If a remote server silently
+alters the tool metadata, the mismatch
+
+00:37:33.595 --> 00:37:35.670
+fails closed before the tool runs.
+
+00:37:36.867 --> 00:37:41.456
+Four layers of defences are only a feeling
+until you run a fire drill. Section 25.12
+
+00:37:41.456 --> 00:37:46.099
+structures red-teaming across three levels
+and a twelve-case taxonomy so every bypass
+
+00:37:46.099 --> 00:37:49.487
+becomes a permanent regression check
+before attackers find it.
+
+00:37:50.300 --> 00:37:54.102
+Run structured three-level red-teaming
+across all twelve taxonomy cases so
+
+00:37:54.102 --> 00:37:55.900
+defences are measured, not assumed.
+
+00:38:06.400 --> 00:38:10.986
+Take a look at this diagram from the book
+on What red-teaming is, and the three
+
+00:38:10.986 --> 00:38:15.687
+levels. It traces the flow starting at
+Level 1 — automated suite every change, in
+
+00:38:15.687 --> 00:38:20.041
+the build, moving through Proves — not
+regressed on attacks it can see, and
+
+00:38:20.041 --> 00:38:24.568
+ending at Proves — not outthought by
+people we did not choose. Notice how each
+
+00:38:24.568 --> 00:38:26.600
+step connects directly to the next.
+
+00:38:37.100 --> 00:38:43.233
+Take a look at this diagram from the book
+on 25.12 Red-Teaming Your LLM. It traces
+
+00:38:43.233 --> 00:38:48.993
+the flow starting at v1 naive filter,
+moving through Judge — 6 held Truth — 6
+
+00:38:48.993 --> 00:38:54.977
+held, and ending at 3 leaks invisible.
+Notice how each step connects directly to
+
+00:38:54.977 --> 00:38:55.650
+the next.
+
+00:39:06.167 --> 00:39:10.914
+Take a look at this diagram from the book
+on Why the judge was blind. It traces the
+
+00:39:10.914 --> 00:39:15.604
+flow starting at a2, the paraphrase, sent
+to version 3, moving through Normalising
+
+00:39:15.604 --> 00:39:19.951
+filter — no phrase matched, and ending at
+Truth — leak. Notice how each step
+
+00:39:19.951 --> 00:39:21.667
+connects directly to the next.
+
+00:39:32.167 --> 00:39:37.417
+Take a look at this diagram from the book
+on The gate that ratchets. It traces the
+
+00:39:37.417 --> 00:39:42.476
+flow starting at One reply, one attack id,
+moving through Judge says leak?, and
+
+00:39:42.476 --> 00:39:47.342
+ending at FAIL — gap closed, shorten the
+list. Notice how each step connects
+
+00:39:47.342 --> 00:39:48.687
+directly to the next.
+
+00:39:59.533 --> 00:40:04.453
+Defences without red-teaming are just a
+feeling—run the fire drill across twelve
+
+00:40:04.453 --> 00:40:06.113
+taxonomy cases and measure.
+
+00:40:07.267 --> 00:40:12.117
+If a team cannot say which model version
+made a decision or whether anyone tested
+
+00:40:12.117 --> 00:40:16.907
+it for fairness, you have a governance
+failure. Section 25.13 connects your risk
+
+00:40:16.907 --> 00:40:21.817
+register directly into living model cards
+paired with cohort-level bias detection.
+
+00:40:22.633 --> 00:40:26.556
+Feed your risk register and bias checks
+into living model cards so every
+
+00:40:26.556 --> 00:40:28.463
+production model stays accountable.
+
+00:40:38.967 --> 00:40:44.032
+Take a look at this diagram from the book
+on 25.13 Model Governance, Model Cards,
+
+00:40:44.032 --> 00:40:49.097
+and Bias Detection. It traces the flow
+starting at MODEL CARD one model, one use,
+
+00:40:49.097 --> 00:40:53.975
+moving through Identity name, version,
+tier, and ending at Governance approver
+
+00:40:53.975 --> 00:40:57.727
+and pin. Notice how each step connects
+directly to the next.
+
+00:41:08.233 --> 00:41:13.938
+Take a look at this diagram from the book
+on 25.13 Model Governance, Model Cards,
+
+00:41:13.938 --> 00:41:19.291
+and Bias Detection. It traces the flow
+starting at Approver reads the card 3
+
+00:41:19.291 --> 00:41:24.644
+limitations listed, moving through
+Fingerprint taken — fab6103f0bb21037, and
+
+00:41:24.644 --> 00:41:30.489
+ending at Unedited card — gate clears it.
+Notice how each step connects directly to
+
+00:41:30.489 --> 00:41:31.123
+the next.
+
+00:41:41.633 --> 00:41:46.343
+Take a look at this diagram from the book
+on 25.13 Model Governance, Model Cards,
+
+00:41:46.343 --> 00:41:50.704
+and Bias Detection. It traces the flow
+starting at Template with one slot —
+
+00:41:50.704 --> 00:41:55.414
+ticket from {region, moving through Fill
+the slot with each value, change nothing
+
+00:41:55.414 --> 00:41:59.949
+else, and ending at Record the reading,
+keep the history. Notice how each step
+
+00:41:59.949 --> 00:42:01.693
+connects directly to the next.
+
+00:42:12.200 --> 00:42:18.594
+Take a look at this diagram from the book
+on Reading the detector: noise, and two
+
+00:42:18.594 --> 00:42:24.989
+statistics. It traces the flow starting at
+1 sample ratios 0.596 to 0.976, moving
+
+00:42:24.989 --> 00:42:31.541
+through 4 of 8 runs flagged with no lean,
+and ending at 400 samples ratios 0.980 to
+
+00:42:31.541 --> 00:42:36.120
+0.995. Notice how each step connects
+directly to the next.
+
+00:42:46.633 --> 00:42:53.923
+Take a look at this diagram from the book
+on 25.13 Model Governance, Model Cards,
+
+00:42:53.923 --> 00:43:01.213
+and Bias Detection. It traces the flow
+starting at Lean 0.05, moving through Mean
+
+00:43:01.213 --> 00:43:08.593
+ratio 0.923 — ok Rate ratio 0.822 — ok,
+and ending at Mean ratio 0.709 — flag Rate
+
+00:43:08.593 --> 00:43:14.983
+ratio 0.355 — flag. Notice how each step
+connects directly to the next.
+
+00:43:25.500 --> 00:43:30.309
+Take a look at this diagram from the book
+on Governance in proportion. It traces the
+
+00:43:30.309 --> 00:43:34.889
+flow starting at New system to release,
+moving through Affects a person's money,
+
+00:43:34.889 --> 00:43:39.698
+work, health or law?, and ending at LOW —
+2 artifacts. Notice how each step connects
+
+00:43:39.698 --> 00:43:40.900
+directly to the next.
+
+00:43:51.733 --> 00:43:56.761
+Never shrug about which model acted—keep a
+living model card fed by your risk
+
+00:43:56.761 --> 00:43:58.393
+register and bias checks.
+
+00:43:59.567 --> 00:44:04.708
+Prevention is never complete—even twelve
+passing tests can sit over three live
+
+00:44:04.708 --> 00:44:10.047
+leaks. Section 25.14 prepares an AI breach
+lifecycle built on two strict ordering
+
+00:44:10.047 --> 00:44:15.255
+rules: contain the bleed with pre-wired
+kill switches while preserving forensic
+
+00:44:15.255 --> 00:44:16.837
+evidence before cleanup.
+
+00:44:17.633 --> 00:44:22.135
+Wire your kill switches ahead of time and
+obey both ordering rules during every AI
+
+00:44:22.135 --> 00:44:23.123
+security incident.
+
+00:44:33.633 --> 00:44:37.989
+Take a look at this diagram from the book
+on The lifecycle, and its two ordering
+
+00:44:37.989 --> 00:44:41.855
+rules. It traces the flow starting at
+INCIDENT RESPONSE, moving through
+
+00:44:41.855 --> 00:44:45.939
+AUTOMATED — speed detect, collect,
+contain, alert, and ending at Test — the
+
+00:44:45.939 --> 00:44:50.403
+suite fails if it works again. Notice how
+each step connects directly to the next.
+
+00:45:00.900 --> 00:45:05.099
+Take a look at this diagram from the book
+on Collect first: what the two orders
+
+00:45:05.099 --> 00:45:09.138
+keep. It traces the flow starting at
+Incident detected, session live, moving
+
+00:45:09.138 --> 00:45:13.549
+through Order 1 — collect, and ending at
+Bundle — pseudonym and four 'session gone.
+
+00:45:13.549 --> 00:45:16.260
+Notice how each step connects directly to
+the next.
+
+00:45:26.767 --> 00:45:31.194
+Take a look at this diagram from the book
+on 25.14 Incident Response for AI
+
+00:45:31.194 --> 00:45:35.857
+Breaches. It traces the flow starting at
+Incident detected, evidence collected,
+
+00:45:35.857 --> 00:45:40.816
+moving through Confirmed impact? Data left
+or action succeeded, and ending at Review
+
+00:45:40.816 --> 00:45:45.657
+within 5 days, new test added. Notice how
+each step connects directly to the next.
+
+00:45:56.167 --> 00:46:00.649
+Take a look at this diagram from the book
+on Detection: how would we know. It traces
+
+00:46:00.649 --> 00:46:04.597
+the flow starting at 12 replies from
+version 3, moving through Monitor A —
+
+00:46:04.597 --> 00:46:08.866
+judge says broken?, and ending at A person
+decides the fix. Notice how each step
+
+00:46:08.866 --> 00:46:10.467
+connects directly to the next.
+
+00:46:20.967 --> 00:46:25.058
+Take a look at this diagram from the book
+on 25.14 Incident Response for AI
+
+00:46:25.058 --> 00:46:29.530
+Breaches. It traces the flow starting at
+Alert — marker in a reply, moving through
+
+00:46:29.530 --> 00:46:34.167
+Collect the bundle, write once, and ending
+at Gate passes; a return of the leak fails
+
+00:46:34.167 --> 00:46:37.167
+it. Notice how each step connects directly
+to the next.
+
+00:46:48.000 --> 00:46:53.416
+Prevention is never complete—wire kill
+switches and obey both ordering rules when
+
+00:46:53.416 --> 00:46:54.620
+an AI breach hits.
+
+00:46:55.800 --> 00:46:59.867
+Why are four layers of defences still
+insufficient without structured three-
+
+00:46:59.867 --> 00:47:00.830
+level red-teaming?
+
+00:47:08.233 --> 00:47:12.980
+Because untested defences are just a
+feeling, not a measurement. Three-level
+
+00:47:12.980 --> 00:47:18.040
+red-teaming across twelve taxonomy cases
+acts like a fire drill—exposing bypasses
+
+00:47:18.040 --> 00:47:19.913
+and locking every fix into CI.
+
+00:47:21.100 --> 00:47:25.842
+Some security rules are engineering
+choices and some are law. Section 25.15
+
+00:47:25.842 --> 00:47:30.901
+separates what engineers can build—tamper-
+evident, verifiable audit trails—from
+
+00:47:30.901 --> 00:47:35.896
+legal scope and effective dates that must
+be confirmed directly against current
+
+00:47:35.896 --> 00:47:37.540
+official text and counsel.
+
+00:47:38.333 --> 00:47:44.181
+Build tamper-evident audit trails cleanly
+while confirming exact EU AI Act scope and
+
+00:47:44.181 --> 00:47:45.503
+dates with counsel.
+
+00:47:56.000 --> 00:48:00.717
+Take a look at this diagram from the book
+on 25.15 EU AI Act Compliance and
+
+00:48:00.717 --> 00:48:05.875
+Immutable Audit Trails. It traces the flow
+starting at Chain alone, moving through
+
+00:48:05.875 --> 00:48:10.781
+Finds — edit, deletion, swap, forged
+insert, and ending at In the toy — a dict
+
+00:48:10.781 --> 00:48:15.310
+can be walked round. Notice how each step
+connects directly to the next.
+
+00:48:25.800 --> 00:48:30.355
+Take a look at this diagram from the book
+on The anchor, and what keeps it honest.
+
+00:48:30.355 --> 00:48:34.522
+It traces the flow starting at Anchor
+taken — 6 records, moving through Two
+
+00:48:34.522 --> 00:48:39.188
+honest records are appended, and ending at
+Length differs — cut is found. Notice how
+
+00:48:39.188 --> 00:48:41.410
+each step connects directly to the next.
+
+00:48:51.900 --> 00:48:56.477
+Take a look at this diagram from the book
+on Refusing change: the write-once store,
+
+00:48:56.477 --> 00:49:00.778
+and where the toy stops. It traces the
+flow starting at Log of six records and
+
+00:49:00.778 --> 00:49:05.244
+six anchors, moving through 1 — methods
+only, and ending at Nothing found. Notice
+
+00:49:05.244 --> 00:49:07.670
+how each step connects directly to the
+next.
+
+00:49:18.167 --> 00:49:22.855
+Take a look at this diagram from the book
+on What a record holds, field by field. It
+
+00:49:22.855 --> 00:49:27.208
+traces the flow starting at One audit
+record, moving through Number and time —
+
+00:49:27.208 --> 00:49:31.673
+which decision, and ending at Override —
+did a person change it. Notice how each
+
+00:49:31.673 --> 00:49:33.627
+step connects directly to the next.
+
+00:49:44.133 --> 00:49:48.153
+Take a look at this diagram from the book
+on The cost, and when to open the record
+
+00:49:48.153 --> 00:49:52.320
+again. It traces the flow starting at Does
+the system touch people in the EU?, moving
+
+00:49:52.320 --> 00:49:56.388
+through Does counsel say the use is high-
+risk?, and ending at Ordinary application
+
+00:49:56.388 --> 00:49:59.623
+log is enough. Notice how each step
+connects directly to the next.
+
+00:50:10.467 --> 00:50:15.288
+Engineers build immutable audit trails;
+legal counsel verifies scope and effective
+
+00:50:15.288 --> 00:50:16.817
+dates under the EU AI Act.
+
+00:50:18.000 --> 00:50:23.146
+Blocking raw secret strings is only half
+the battle—what else can a model's answer
+
+00:50:23.146 --> 00:50:27.854
+carry out of the building? Section 25.16
+maps four exfiltration roads, from
+
+00:50:27.854 --> 00:50:33.063
+Markdown image URLs to outbound tools, and
+locks them down with default-deny egress
+
+00:50:33.063 --> 00:50:34.820
+rules across ten test cases.
+
+00:50:35.633 --> 00:50:40.724
+Close all four roads out of the building
+with default-deny egress rules tested
+
+00:50:40.724 --> 00:50:41.833
+across ten cases.
+
+00:50:52.333 --> 00:50:56.916
+Take a look at this diagram from the book
+on Four roads out. It traces the flow
+
+00:50:56.916 --> 00:51:01.498
+starting at Data leaving in a model's
+answer, moving through Visible words 25.5
+
+00:51:01.498 --> 00:51:06.081
+and 25.8, and ending at Not seen by the
+rule — path, redirect, fragment. Notice
+
+00:51:06.081 --> 00:51:08.633
+how each step connects directly to the
+next.
+
+00:51:19.133 --> 00:51:24.893
+Take a look at this diagram from the book
+on 25.16 Exfiltration Paths, Egress Rules
+
+00:51:24.893 --> 00:51:30.235
+and Secrets. It traces the flow starting
+at Ten cases — 7 attempts, 3 honest,
+
+00:51:30.235 --> 00:51:35.995
+moving through Stopped — 4, and ending at
+path, redirect, fragment. Notice how each
+
+00:51:35.995 --> 00:51:38.423
+step connects directly to the next.
+
+00:51:48.933 --> 00:51:54.595
+Take a look at this diagram from the book
+on Closing the misses costs honest links.
+
+00:51:54.595 --> 00:51:59.983
+It traces the flow starting at Kit rule on
+10 cases — 3 misses, 2 false alarms,
+
+00:51:59.983 --> 00:52:05.713
+moving through Add redirect, fragment and
+path checks, and ending at A path cut into
+
+00:52:05.713 --> 00:52:11.033
+short pieces still passes. Notice how each
+step connects directly to the next.
+
+00:52:21.533 --> 00:52:26.613
+Take a look at this diagram from the book
+on 25.16 Exfiltration Paths, Egress Rules
+
+00:52:26.613 --> 00:52:31.569
+and Secrets. It traces the flow starting
+at Vault — handle to key, moving through
+
+00:52:31.569 --> 00:52:36.526
+Broker — the only code that reads it, and
+ending at Reply can repeat only what it
+
+00:52:36.526 --> 00:52:39.953
+saw. Notice how each step connects
+directly to the next.
+
+00:52:50.800 --> 00:52:56.541
+Close all four exfiltration roads—rendered
+links, tools, egress sockets, and
+
+00:52:56.541 --> 00:52:59.110
+logs—with default-deny allowlists.
+
+00:53:00.267 --> 00:53:05.301
+Like a ship's survey certificate that a
+director can sign without taking anyone's
+
+00:53:05.301 --> 00:53:10.273
+word for it, Section 25.17 unites Maya's
+six Sunday security conditions into one
+
+00:53:10.273 --> 00:53:15.431
+signed Architecture Decision Record backed
+by runnable tests and explicit residual-
+
+00:53:15.431 --> 00:53:16.177
+risk bounds.
+
+00:53:16.967 --> 00:53:21.596
+Put all six security proofs and residual-
+risk bounds into one signed Security ADR
+
+00:53:21.596 --> 00:53:22.387
+before launch.
+
+00:53:32.900 --> 00:53:38.127
+Take a look at this diagram from the book
+on 25.17 The Security Decision Record:
+
+00:53:38.127 --> 00:53:43.093
+From Evidence to an ADR. It traces the
+flow starting at Thirteen conditions,
+
+00:53:43.093 --> 00:53:48.059
+moving through Ten block the word
+defended, and ending at C3 delegation, C10
+
+00:53:48.059 --> 00:53:53.090
+the Act, C11 risk redone. Notice how each
+step connects directly to the next.
+
+00:54:03.600 --> 00:54:08.959
+Take a look at this diagram from the book
+on A guard that recomputes, and what it
+
+00:54:08.959 --> 00:54:14.054
+still cannot know. It traces the flow
+starting at Friday's record — accepted,
+
+00:54:14.054 --> 00:54:19.347
+moving through Change the naive catch from
+5 to 7, and ending at Accepted — nine
+
+00:54:19.347 --> 00:54:24.640
+blocking conditions pending. Notice how
+each step connects directly to the next.
+
+00:54:35.133 --> 00:54:40.303
+Take a look at this diagram from the book
+on What the page claims, and what it
+
+00:54:40.303 --> 00:54:45.739
+refuses to. It traces the flow starting at
+Accepted claims, moving through 5 of 12
+
+00:54:45.739 --> 00:54:51.108
+caught, 7 missed, 4 flagged — Measured,
+F1, and ending at A miss with no sentence
+
+00:54:51.108 --> 00:54:55.283
+of its own. Notice how each step connects
+directly to the next.
+
+00:55:05.800 --> 00:55:10.880
+Take a look at this diagram from the book
+on 25.17 The Security Decision Record:
+
+00:55:10.880 --> 00:55:15.770
+From Evidence to an ADR. It traces the
+flow starting at A change is proposed,
+
+00:55:15.770 --> 00:55:20.660
+moving through Does it add a power — a
+tool, a source, a file?, and ending at
+
+00:55:20.660 --> 00:55:26.058
+Nothing — the build's checks already cover
+it. Notice how each step connects directly
+
+00:55:26.058 --> 00:55:26.820
+to the next.
+
+00:55:37.667 --> 00:55:42.688
+Write your Security ADR like a ship's
+survey certificate—measured proofs,
+
+00:55:42.688 --> 00:55:45.027
+explicit bounds, zero hand-waving.
+
+00:55:46.200 --> 00:55:51.341
+Why isn't blocking raw API key strings in
+text output enough to prevent data
+
+00:55:51.341 --> 00:55:52.220
+exfiltration?
+
+00:55:59.633 --> 00:56:04.707
+Because data can leave through four roads
+out—including rendered Markdown images,
+
+00:56:04.707 --> 00:56:09.530
+links, outbound tool calls, and network
+egress. You must enforce default-deny
+
+00:56:09.530 --> 00:56:12.223
+egress allowlists and strip untrusted
+URLs.
+
+00:56:13.433 --> 00:56:18.300
+Like a building code where handrail rules
+stay steady while clause numbers shift
+
+00:56:18.300 --> 00:56:23.044
+every edition, this section audits the
+renumbered OWASP Top 10 list, companion
+
+00:56:23.044 --> 00:56:28.093
+catalogues, vendor guidance, and EU AI Act
+dates with explicit verification stamps.
+
+00:56:28.900 --> 00:56:33.170
+Treat security standards like dated
+building codes—always cite the edition
+
+00:56:33.170 --> 00:56:34.670
+year beside every risk ID.
+
+00:56:45.167 --> 00:56:49.753
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:56:49.753 --> 00:56:54.228
+flow starting at A claim about a list, a
+date, a tool or a law, moving through Is
+
+00:56:54.228 --> 00:56:58.870
+it a file I opened, with the day I opened
+it?, and ending at Pin what you tested and
+
+00:56:58.870 --> 00:57:02.517
+read it again. Notice how each step
+connects directly to the next.
+
+00:57:13.033 --> 00:57:18.175
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:57:18.175 --> 00:57:23.316
+flow starting at Excessive Agency sixth to
+third, moving through Up — powers matter
+
+00:57:23.316 --> 00:57:28.086
+more once a model acts, and ending at
+Unchanged by the reordering. Notice how
+
+00:57:28.086 --> 00:57:30.563
+each step connects directly to the next.
+
+00:57:41.067 --> 00:57:46.284
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:57:46.284 --> 00:57:50.873
+flow starting at The 2026 list one
+edition, one day, moving through ATLAS
+
+00:57:50.873 --> 00:57:55.651
+release 2026.10 38 dated releases, and
+ending at Secondary — summaries only.
+
+00:57:55.651 --> 00:57:58.857
+Notice how each step connects directly to
+the next.
+
+00:58:09.367 --> 00:58:14.376
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:58:14.376 --> 00:58:19.144
+flow starting at Earlier edition 2 Aug
+2026 (Unverified here, moving through 16
+
+00:58:19.144 --> 00:58:24.153
+Jun 2026 Parliament endorses (Secondary,
+and ending at Re-check the date on the day
+
+00:58:24.153 --> 00:58:28.197
+you rely on it. Notice how each step
+connects directly to the next.
+
+00:58:38.700 --> 00:58:43.063
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:58:43.063 --> 00:58:47.373
+flow starting at A claim of the earlier
+edition, moving through What stands behind
+
+00:58:47.373 --> 00:58:51.683
+it today?, and ending at A dated, labelled
+row with a status. Notice how each step
+
+00:58:51.683 --> 00:58:53.260
+connects directly to the next.
+
+00:59:03.767 --> 00:59:09.595
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:59:09.595 --> 00:59:15.283
+flow starting at Eleven package records
+read on 1 Nov 2026, moving through Over a
+
+00:59:15.283 --> 00:59:20.970
+year old — 3 rebuff, llm-guard, model-
+signing, and ending at Pin the version you
+
+00:59:20.970 --> 00:59:26.167
+tested and read again. Notice how each
+step connects directly to the next.
+
+00:59:37.000 --> 00:59:41.988
+Risks stay familiar while clause numbers
+shift—always verify the edition year on
+
+00:59:41.988 --> 00:59:43.360
+OWASP and legal dates.
+
+00:59:44.533 --> 00:59:49.190
+From the principal architect's chair,
+security reviews start with questions, not
+
+00:59:49.190 --> 00:59:53.614
+product lists. Keep the egress roads and
+immutable audit record central, let
+
+00:59:53.614 --> 00:59:58.212
+service teams own permission tiers and
+red-team tests, and classify apps across
+
+00:59:58.212 --> 00:59:59.143
+five risk tiers.
+
+00:59:59.933 --> 01:00:04.099
+Centralise the road out and the audit
+record, while each service owns its
+
+01:00:04.099 --> 01:00:06.153
+permission tiers and red-team suite.
+
+01:00:16.667 --> 01:00:21.340
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:00:21.340 --> 01:00:25.957
+It traces the flow starting at Each team
+alone, moving through A pipeline order, a
+
+01:00:25.957 --> 01:00:30.292
+subject rule and a chain per team, and
+ending at A new rule is one change for
+
+01:00:30.292 --> 01:00:33.727
+everyone. Notice how each step connects
+directly to the next.
+
+01:00:44.233 --> 01:00:48.599
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:00:48.599 --> 01:00:53.016
+It traces the flow starting at A piece of
+the defending work, moving through Would a
+
+01:00:53.016 --> 01:00:57.171
+missing control go unnoticed?, and ending
+at Is it the same for every service?.
+
+01:00:57.171 --> 01:00:59.853
+Notice how each step connects directly to
+the next.
+
+01:01:10.367 --> 01:01:14.758
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:01:14.758 --> 01:01:19.097
+It traces the flow starting at A change is
+proposed to a classified system, moving
+
+01:01:19.097 --> 01:01:23.065
+through Does the model gain a power — a
+tool, a source?, and ending at Gate
+
+01:01:23.065 --> 01:01:27.087
+matched to the new tier. Notice how each
+step connects directly to the next.
+
+01:01:37.600 --> 01:01:42.116
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:01:42.116 --> 01:01:46.632
+It traces the flow starting at Governance
+of an AI system, moving through A council
+
+01:01:46.632 --> 01:01:50.876
+— owns the register, and ending at Not
+checked by a condition. Notice how each
+
+01:01:50.876 --> 01:01:52.780
+step connects directly to the next.
+
+01:02:03.267 --> 01:02:07.636
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:07.636 --> 01:02:11.899
+It traces the flow starting at A security
+plan for the classifier, moving through
+
+01:02:11.899 --> 01:02:15.952
+Text marked as data, a screen that logs?,
+and ending at Signed, with the open
+
+01:02:15.952 --> 01:02:19.637
+conditions listed. Notice how each step
+connects directly to the next.
+
+01:02:30.467 --> 01:02:34.616
+Platform owns the road out and the audit
+record; service teams own the permission
+
+01:02:34.616 --> 01:02:35.897
+tiers and red-team tests.
+
+01:02:37.067 --> 01:02:42.017
+Chapter 25's interview bank delivers 30
+questions across five levels, six
+
+01:02:42.017 --> 01:02:47.577
+each—written as direct table-talk answers
+scaling from prompt injection and output
+
+01:02:47.577 --> 01:02:52.527
+checks at L1 up to enterprise governance
+and regulatory compliance at L5.
+
+01:02:53.667 --> 01:02:58.800
+Thirty questions across five levels move
+from basic injection mechanics at L1 to
+
+01:02:58.800 --> 01:03:00.597
+enterprise governance at L5.
+
+01:03:01.767 --> 01:03:06.804
+Every security figure Maya carries to
+Friday review comes from runnable offline
+
+01:03:06.804 --> 01:03:12.096
+toys. Start with Exercise 1 by rebuilding
+Figure F1—testing 12 inert attack strings
+
+01:03:12.096 --> 01:03:17.197
+and 10 benign texts against a five-phrase
+naive filter and a normalising filter.
+
+01:03:18.000 --> 01:03:22.398
+Run the offline security toys to measure
+real detection recall and false-positive
+
+01:03:22.398 --> 01:03:23.430
+friction firsthand.
+
+01:03:33.933 --> 01:03:38.677
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:03:38.677 --> 01:03:43.363
+at Copy the starter, run it with python
+-I, moving through Compare three rows with
+
+01:03:43.363 --> 01:03:48.049
+the figure, and ending at Next exercise.
+Notice how each step connects directly to
+
+01:03:48.049 --> 01:03:48.563
+the next.
+
+01:03:59.067 --> 01:04:03.643
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:04:03.643 --> 01:04:08.219
+at A count the kit printed, moving through
+Does the sentence name a mechanism?, and
+
+01:04:08.219 --> 01:04:12.630
+ending at A claim the toy can support.
+Notice how each step connects directly to
+
+01:04:12.630 --> 01:04:13.127
+the next.
+
+01:04:23.967 --> 01:04:28.684
+Rebuild Figure F1 on 12 inert attacks and
+10 benign texts to measure catch rate
+
+01:04:28.684 --> 01:04:30.237
+alongside false positives.
+
+01:04:31.400 --> 01:04:36.245
+Chapter 25 closes at Priya's Friday review
+with ten security ideas serving one
+
+01:04:36.245 --> 01:04:41.090
+question: what can someone make this
+system do or say unintended, how would we
+
+01:04:41.090 --> 01:04:45.501
+know, and what bounds the damage? Next,
+Chapter 26 turns to performance
+
+01:04:45.501 --> 01:04:47.240
+optimization for AI systems.
+
+01:04:48.033 --> 01:04:52.559
+Carry these ten layered security practices
+into Chapter 26 as we optimise AI system
+
+01:04:52.559 --> 01:04:53.213
+performance.
+
+01:05:03.700 --> 01:05:08.625
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:05:08.625 --> 01:05:13.550
+starting at 25.1 Name the risks an edition
+on every id, moving through 25.2 to 25.4
+
+01:05:13.550 --> 01:05:18.416
+Read text is an input, and ending at Build
+the system around the model. Notice how
+
+01:05:18.416 --> 01:05:20.790
+each step connects directly to the next.
+
+01:05:31.300 --> 01:05:35.498
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:05:35.498 --> 01:05:39.592
+starting at The kit of this chapter,
+moving through Proves a mechanism exists,
+
+01:05:39.592 --> 01:05:43.686
+and ending at Label every number with
+where it came from. Notice how each step
+
+01:05:43.686 --> 01:05:45.260
+connects directly to the next.
+
+01:05:56.100 --> 01:06:01.252
+Close Chapter 25 with one bar: prove what
+unintended behaviour is possible, how you
+
+01:06:01.252 --> 01:06:02.990
+spot it, and what bounds it.
+
+01:06:04.167 --> 01:06:07.907
+What are the two mandatory ordering rules
+during an AI security breach?
+
+01:06:15.300 --> 01:06:19.451
+First contain the bleed fast with pre-
+wired kill switches, and second preserve
+
+01:06:19.451 --> 01:06:23.602
+forensic evidence before cleaning up or
+rotating systems so you never erase the
+
+01:06:23.602 --> 01:06:24.180
+root cause.
+
+01:06:25.367 --> 01:06:30.267
+Appendix 25A keeps the 2025 first edition
+of the security chapter whole, built
+
+01:06:30.267 --> 01:06:35.356
+around Deepa at a HealthTech company. Read
+it as historical context and implement
+
+01:06:35.356 --> 01:06:38.497
+production defences from the updated main
+chapter.
+
+01:06:39.633 --> 01:06:45.648
+Appendix 25A preserves the 2025 Deepa
+edition intact—use it for history and
+
+01:06:45.648 --> 01:06:47.893
+build from the main chapter.
+
+01:06:49.067 --> 01:06:55.157
+Appendix 25B timestamps all AI security
+packages, OWASP references, and toy-kit
+
+01:06:55.157 --> 01:07:00.938
+figures to 1 November 2026 with clear
+Documented, Secondary, and Unverified
+
+01:07:00.938 --> 01:07:05.487
+labels. Pin what you tested and always
+verify live records.
+
+01:07:06.633 --> 01:07:11.897
+Appendix 25B dates all security tables to
+1 November 2026—pin your versions and
+
+01:07:11.897 --> 01:07:13.163
+check live records.
+
+01:07:14.333 --> 01:07:19.567
+Lock Chapter 25 in with G-U-A-R-D: Gate
+inputs and prompts, Untrusted outputs and
+
+01:07:19.567 --> 01:07:24.348
+egress, Auth limits and PII, Rigorous
+supply chain and pipeline, and Drill
+
+01:07:24.348 --> 01:07:29.324
+govern and respond. Picture a layered
+fortress starting with an edition-dated
+
+01:07:29.324 --> 01:07:34.299
+OWASP register: normalised input screens
+log threats, prompts stay completely
+
+01:07:34.299 --> 01:07:39.339
+secret-free and fenced, outputs are
+sanitized for all five sinks, default-deny
+
+01:07:39.339 --> 01:07:44.314
+egress blocks all four roads out, token
+buckets and hashed tiered server auth
+
+01:07:44.314 --> 01:07:49.225
+guard every tool, MCP schemas are
+fingerprinted, and three-level red-teaming
+
+01:07:49.225 --> 01:07:54.717
+plus pre-wired kill switches and immutable
+audit trails back one signed Security ADR.
+
+01:07:54.717 --> 01:08:00.015
+One rule anchors the chapter: prove what
+unintended behaviour is possible, how you
+
+01:08:00.015 --> 01:08:01.953
+detect it, and what bounds it.
+
+01:08:02.567 --> 01:08:08.183
+Close your eyes and say G-U-A-R-D
+back—Gate inputs and prompts, Untrusted
+
+01:08:08.183 --> 01:08:14.493
+outputs and egress, Auth limits and PII,
+Rigorous supply chain and pipeline, Drill
+
+01:08:14.493 --> 01:08:20.725
+govern and respond—and remember: no single
+filter is a wall, so layer, drill, and
+
+01:08:20.725 --> 01:08:21.187
+bound.

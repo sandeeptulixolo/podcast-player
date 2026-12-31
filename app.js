@@ -368,6 +368,18 @@ function closeVideo() {
 V.addEventListener("timeupdate", () => { if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1)); });
 V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); closeVideo(); });
 $("vclose").onclick = closeVideo;
+// ---- auto-hide: the bar and the close button fade after 3 s of play; a tap, mouse move or key brings them back ----
+let vbarTimer = 0;
+function showVbar() {
+  clearTimeout(vbarTimer); $("vwrap").classList.remove("idle");
+  if (!V.paused) vbarTimer = setTimeout(() => {
+    if (document.activeElement === $("vspeed")) showVbar(); else $("vwrap").classList.add("idle");
+  }, 3000);
+}
+["pointerdown", "pointermove", "focusin"].forEach((n) => $("vwrap").addEventListener(n, showVbar));
+["play", "pause"].forEach((n) => V.addEventListener(n, showVbar));
+document.addEventListener("keydown", () => { if (!$("vwrap").classList.contains("hidden")) showVbar(); });
+$("vspeed").addEventListener("change", () => $("vspeed").blur());
 // ---- video controls: 10 s back / forward, speed, captions ----
 function setVideoSpeed(r) { V.defaultPlaybackRate = r; V.playbackRate = r; V.preservesPitch = true; $("vspeed").value = String(r); }
 function skipVideo(sec) { V.currentTime = Math.max(0, Math.min(V.duration || 1e9, V.currentTime + sec)); }

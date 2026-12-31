@@ -1,0 +1,2609 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.998
+Welcome to Chapter 24: Observability for
+AI Systems — Seeing Inside the Black Box.
+
+00:00:05.998 --> 00:00:11.160
+Across 26 sections and all 127 book
+diagrams, we will walk through every core
+
+00:00:11.160 --> 00:00:16.792
+mechanism, failure mode, and architectural
+decision, with spaced recall checks and a
+
+00:00:16.792 --> 00:00:18.870
+chapter memory hook at the end.
+
+00:00:19.367 --> 00:00:24.423
+Chapter 24 opens on Sunday night with Maya
+Chen finishing her deployment record for
+
+00:00:24.423 --> 00:00:29.113
+the 2.4 million ticket classifier across
+twelve rules. Priya sends six Sunday
+
+00:00:29.113 --> 00:00:33.864
+questions anchored on one standard: a
+service is entitled to be called serving
+
+00:00:33.864 --> 00:00:38.007
+only when you know what will be seen when
+it is wrong, and how soon.
+
+00:00:38.800 --> 00:00:44.296
+Follow Maya's week turning a silent black
+box into an observable, auditable AI
+
+00:00:44.296 --> 00:00:44.860
+service.
+
+00:00:55.367 --> 00:01:00.215
+Take a look at this diagram from the book
+on 24.0 The Story That Frames This
+
+00:01:00.215 --> 00:01:05.382
+Chapter. It traces the flow starting at
+Launch a flat log of raw requests, moving
+
+00:01:05.382 --> 00:01:10.293
+through Silent update October 7th, and
+ending at Next silent update detected.
+
+00:01:10.293 --> 00:01:13.547
+Notice how each step connects directly to
+the next.
+
+00:01:24.033 --> 00:01:29.787
+Take a look at this diagram from the book
+on One spine, and where each absence
+
+00:01:29.787 --> 00:01:35.837
+leads. It traces the flow starting at No
+quality metric a 200 is not right, moving
+
+00:01:35.837 --> 00:01:41.738
+through 24.1, 24.2, 24.12 score, label,
+judge, and ending at 24.5, 24.12 sampled
+
+00:01:41.738 --> 00:01:46.533
+online judge. Notice how each step
+connects directly to the next.
+
+00:01:57.033 --> 00:02:01.227
+Take a look at this diagram from the book
+on 24.0 The Story That Frames This
+
+00:02:01.227 --> 00:02:05.806
+Chapter. It traces the flow starting at A
+question the status cannot answer, moving
+
+00:02:05.806 --> 00:02:10.055
+through Choose the smallest instrument for
+it, and ending at Decide, with the
+
+00:02:10.055 --> 00:02:14.193
+condition written down. Notice how each
+step connects directly to the next.
+
+00:02:24.700 --> 00:02:29.925
+Take a look at this diagram from the book
+on 24.0 The Story That Frames This
+
+00:02:29.925 --> 00:02:35.562
+Chapter. It traces the flow starting at
+The tale 24.0, moving through Why and what
+
+00:02:35.562 --> 00:02:40.718
+to count 24.1 to 24.2, and ending at The
+record 24.17. Notice how each step
+
+00:02:40.718 --> 00:02:42.780
+connects directly to the next.
+
+00:02:53.267 --> 00:02:57.780
+Take a look at this diagram from the book
+on 24.0 The Story That Frames This
+
+00:02:57.780 --> 00:03:02.590
+Chapter. It traces the flow starting at A
+green status and a wrong answer, moving
+
+00:03:02.590 --> 00:03:07.340
+through Ask beyond the status judge a
+sample 24.1, and ending at Two windows and
+
+00:03:07.340 --> 00:03:11.497
+a burn rate 24.16. Notice how each step
+connects directly to the next.
+
+00:03:22.000 --> 00:03:25.954
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:03:25.954 --> 00:03:30.228
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:30.228 --> 00:03:34.555
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:34.555 --> 00:03:37.280
+Notice how each step connects directly to
+the next.
+
+00:03:48.100 --> 00:03:52.758
+A service is truly serving only when its
+owner can say what appears when it is
+
+00:03:52.758 --> 00:03:54.430
+wrong and how soon you know.
+
+00:03:55.600 --> 00:04:00.626
+Chapter 24's quick-reference table
+organises observability vocabulary along
+
+00:04:00.626 --> 00:04:05.251
+Maya's week—from signals and traces
+through counting, sampling, cost,
+
+00:04:05.251 --> 00:04:09.540
+objectives, quality drift, audit records,
+and tracing platforms.
+
+00:04:10.667 --> 00:04:16.736
+Follow the vocabulary in order: look with
+traces, count with metrics, alert on burn
+
+00:04:16.736 --> 00:04:18.857
+rate, and keep audit records.
+
+00:04:20.033 --> 00:04:25.229
+An assistant told a claimant that a
+$48,000 benefit was zero for six weeks
+
+00:04:25.229 --> 00:04:30.564
+while every monitoring dashboard glowed
+green. Status codes only confirm the
+
+00:04:30.564 --> 00:04:36.391
+machinery ran; Section 24.1 lays out the
+five AI failure modes a status monitor can
+
+00:04:36.391 --> 00:04:37.093
+never see.
+
+00:04:37.900 --> 00:04:43.618
+Look past HTTP 200 to the five AI failure
+modes that traditional uptime monitors are
+
+00:04:43.618 --> 00:04:44.980
+completely blind to.
+
+00:04:55.467 --> 00:05:00.934
+Take a look at this diagram from the book
+on 24.1 Why AI Observability Is Different.
+
+00:05:00.934 --> 00:05:06.206
+It traces the flow starting at 200 OK the
+one signal a status monitor has, moving
+
+00:05:06.206 --> 00:05:11.413
+through Response quality, and ending at
+Counters and a cost record, 24.2. Notice
+
+00:05:11.413 --> 00:05:14.277
+how each step connects directly to the
+next.
+
+00:05:24.767 --> 00:05:29.610
+Take a look at this diagram from the book
+on Three pillars and a fourth. It traces
+
+00:05:29.610 --> 00:05:34.157
+the flow starting at Logs what happened to
+one request, moving through Covers
+
+00:05:34.157 --> 00:05:38.705
+conventional software, and ending at
+Observability of a model-backed service.
+
+00:05:38.705 --> 00:05:41.717
+Notice how each step connects directly to
+the next.
+
+00:05:52.233 --> 00:05:56.750
+Take a look at this diagram from the book
+on Visible failures and invisible ones. It
+
+00:05:56.750 --> 00:06:00.944
+traces the flow starting at Failures of a
+model-backed service, moving through
+
+00:06:00.944 --> 00:06:05.407
+Visible — the machinery reports them, and
+ending at Refusal returned as 200. Notice
+
+00:06:05.407 --> 00:06:07.773
+how each step connects directly to the
+next.
+
+00:06:18.267 --> 00:06:23.530
+Take a look at this diagram from the book
+on One invisible failure, scored. It
+
+00:06:23.530 --> 00:06:28.929
+traces the flow starting at Normal day —
+mean length 357.5, 1000 answers, moving
+
+00:06:28.929 --> 00:06:34.327
+through Divergence of the two shapes —
+0.0226, and ending at Noticed. Notice how
+
+00:06:34.327 --> 00:06:37.027
+each step connects directly to the next.
+
+00:06:47.533 --> 00:06:52.350
+Take a look at this diagram from the book
+on 24.1 Why AI Observability Is Different.
+
+00:06:52.350 --> 00:06:57.110
+It traces the flow starting at Who relies
+on the answers?, moving through Prototype
+
+00:06:57.110 --> 00:07:01.870
+— log to a file, and ending at Add audit,
+redaction, compliance reports. Notice how
+
+00:07:01.870 --> 00:07:04.163
+each step connects directly to the next.
+
+00:07:15.000 --> 00:07:20.617
+A $48,000 mistake ran green for six weeks
+because status codes check machinery,
+
+00:07:20.617 --> 00:07:22.110
+never answer quality.
+
+00:07:23.267 --> 00:07:28.667
+Just as you cannot read fuel level from a
+speedometer, one latency metric cannot
+
+00:07:28.667 --> 00:07:33.527
+diagnose an LLM service. Section 24.2
+defines the taxonomy of model-call
+
+00:07:33.527 --> 00:07:38.994
+metrics—separating TTFT, token breakdowns,
+cost, and what can be measured live on
+
+00:07:38.994 --> 00:07:39.737
+every call.
+
+00:07:40.533 --> 00:07:46.926
+Instrument the full LLM metric taxonomy so
+latency, tokens, cost, and quality each
+
+00:07:46.926 --> 00:07:48.563
+have their own gauge.
+
+00:07:59.067 --> 00:08:04.801
+Take a look at this diagram from the book
+on 24.2 LLM-Specific Metrics. It traces
+
+00:08:04.801 --> 00:08:10.040
+the flow starting at One record per
+request, moving through Latency — four
+
+00:08:10.040 --> 00:08:15.350
+numbers, and ending at Judge — a sample
+only. Notice how each step connects
+
+00:08:15.350 --> 00:08:16.837
+directly to the next.
+
+00:08:27.333 --> 00:08:34.030
+Take a look at this diagram from the book
+on Four latency numbers, not one. It
+
+00:08:34.030 --> 00:08:40.984
+traces the flow starting at 0 ms request
+starts, moving through 133 ms model call
+
+00:08:40.984 --> 00:08:48.110
+starts, and ending at overheadms = 3140 -
+2990 = 150. Notice how each step connects
+
+00:08:48.110 --> 00:08:49.913
+directly to the next.
+
+00:09:00.400 --> 00:09:05.137
+Take a look at this diagram from the book
+on Counter, gauge and histogram: which
+
+00:09:05.137 --> 00:09:10.051
+question each answers. It traces the flow
+starting at What is the question?, moving
+
+00:09:10.051 --> 00:09:14.788
+through Counter requests, tokens, errors,
+and ending at Read as percentiles from
+
+00:09:14.788 --> 00:09:18.340
+buckets. Notice how each step connects
+directly to the next.
+
+00:09:28.833 --> 00:09:33.757
+Take a look at this diagram from the book
+on 24.2 LLM-Specific Metrics. It traces
+
+00:09:33.757 --> 00:09:38.376
+the flow starting at A field of the
+record, moving through Log always — ids,
+
+00:09:38.376 --> 00:09:43.360
+tier, tokens, latency, cost, and ending at
+The JSON log line. Notice how each step
+
+00:09:43.360 --> 00:09:45.183
+connects directly to the next.
+
+00:09:55.700 --> 00:10:00.564
+Take a look at this diagram from the book
+on 24.2 LLM-Specific Metrics. It traces
+
+00:10:00.564 --> 00:10:05.427
+the flow starting at Messages of a call,
+moving through Role?, and ending at INFO
+
+00:10:05.427 --> 00:10:08.910
+level. Notice how each step connects
+directly to the next.
+
+00:10:19.400 --> 00:10:23.631
+Take a look at this diagram from the book
+on Matching the stack to the risk. It
+
+00:10:23.631 --> 00:10:27.861
+traces the flow starting at What stage is
+the project?, moving through Log to a
+
+00:10:27.861 --> 00:10:32.145
+file, read it by hand, and ending at Stay
+minimal. Notice how each step connects
+
+00:10:32.145 --> 00:10:33.270
+directly to the next.
+
+00:10:44.100 --> 00:10:49.544
+You cannot infer fuel from speed—give
+latency, tokens, cost, and quality their
+
+00:10:49.544 --> 00:10:51.010
+own dedicated gauges.
+
+00:10:52.167 --> 00:10:56.695
+A slow p95 is only a shadow of the
+problem—it tells you requests took
+
+00:10:56.695 --> 00:11:01.815
+seconds, not where those seconds went.
+Section 24.3 wires OpenTelemetry traces
+
+00:11:01.815 --> 00:11:06.672
+with parent-child spans so every
+retrieval, tool call, and model hop shows
+
+00:11:06.672 --> 00:11:08.707
+up in one end-to-end waterfall.
+
+00:11:09.500 --> 00:11:15.549
+Trace every request through parent and
+child spans so slow p95 shadows turn into
+
+00:11:15.549 --> 00:11:16.910
+exact root causes.
+
+00:11:27.400 --> 00:11:32.690
+Take a look at this diagram from the book
+on Self time and the critical path. It
+
+00:11:32.690 --> 00:11:37.980
+traces the flow starting at auth 8 ms,
+moving through embed 45 ms, and ending at
+
+00:11:37.980 --> 00:11:43.269
+keywordsearch 60 ms, off the path. Notice
+how each step connects directly to the
+
+00:11:43.269 --> 00:11:43.600
+next.
+
+00:11:54.100 --> 00:11:59.229
+Take a look at this diagram from the book
+on Where the time goes inside a model
+
+00:11:59.229 --> 00:12:04.553
+call. It traces the flow starting at Same
+ten spans, four requests, moving through
+
+00:12:04.553 --> 00:12:09.748
+Normal 3140 ms, and ending at The largest
+piece names the lever. Notice how each
+
+00:12:09.748 --> 00:12:12.020
+step connects directly to the next.
+
+00:12:22.533 --> 00:12:26.668
+Take a look at this diagram from the book
+on 24.3 Distributed Tracing with
+
+00:12:26.668 --> 00:12:31.138
+OpenTelemetry. It traces the flow starting
+at Slow request found, moving through
+
+00:12:31.138 --> 00:12:35.273
+Which piece of the critical path is
+largest?, and ending at No gain here —
+
+00:12:35.273 --> 00:12:39.463
+look at the path again. Notice how each
+step connects directly to the next.
+
+00:12:49.967 --> 00:12:54.680
+Take a look at this diagram from the book
+on 24.3 Distributed Tracing with
+
+00:12:54.680 --> 00:13:00.030
+OpenTelemetry. It traces the flow starting
+at traceparent — one line of text, moving
+
+00:13:00.030 --> 00:13:04.998
+through version 2 hex, 00, and ending at
+Ignore the header, start a new trace.
+
+00:13:04.998 --> 00:13:08.247
+Notice how each step connects directly to
+the next.
+
+00:13:18.733 --> 00:13:23.430
+Take a look at this diagram from the book
+on The header that one service forgets. It
+
+00:13:23.430 --> 00:13:27.959
+traces the flow starting at Gateway trace
+A, root, moving through Retriever joins
+
+00:13:27.959 --> 00:13:32.376
+trace A, and ending at Two ids, two roots
+for one request. Notice how each step
+
+00:13:32.376 --> 00:13:34.053
+connects directly to the next.
+
+00:13:44.567 --> 00:13:49.431
+Take a look at this diagram from the book
+on The wiring: from a toy to the library.
+
+00:13:49.431 --> 00:13:54.119
+It traces the flow starting at Your code
+opens and closes a span, moving through
+
+00:13:54.119 --> 00:13:58.749
+Finished span goes to a queue of up to
+2048, and ending at The request does not
+
+00:13:58.749 --> 00:14:03.027
+wait for the network. Notice how each step
+connects directly to the next.
+
+00:14:13.533 --> 00:14:18.235
+Take a look at this diagram from the book
+on 24.3 Distributed Tracing with
+
+00:14:18.235 --> 00:14:23.635
+OpenTelemetry. It traces the flow starting
+at Does a request cross more than one step
+
+00:14:23.635 --> 00:14:28.463
+or service?, moving through Logs and
+metrics are enough, and ending at Check
+
+00:14:28.463 --> 00:14:33.546
+that the header reaches every hop. Notice
+how each step connects directly to the
+
+00:14:33.546 --> 00:14:33.863
+next.
+
+00:14:44.700 --> 00:14:51.276
+Metrics show the p95 shadow; OpenTelemetry
+parent-child spans show the exact hop that
+
+00:14:51.276 --> 00:14:52.050
+caused it.
+
+00:14:53.233 --> 00:14:58.978
+Why did the assistant reporting a 48,000
+dollar benefit as zero stay green on
+
+00:14:58.978 --> 00:15:01.663
+monitoring dashboards for six weeks?
+
+00:15:09.067 --> 00:15:13.279
+Because HTTP 200 only confirms the
+machinery finished without crashing.
+
+00:15:13.279 --> 00:15:17.729
+Status monitors cannot see hallucinations,
+retrieval drops, or wrong policy
+
+00:15:17.729 --> 00:15:20.637
+calculations hidden inside a valid text
+response.
+
+00:15:21.833 --> 00:15:26.114
+A trace explains one ticket, while a
+dashboard answers the morning question
+
+00:15:26.114 --> 00:15:30.567
+across all of them: is the classifier
+healthy right now, and if not, for whom?
+
+00:15:30.567 --> 00:15:35.133
+Give every panel a single operational job
+and slice by model version and caller.
+
+00:15:35.933 --> 00:15:40.404
+Design every dashboard panel to answer one
+triage question in seconds during an
+
+00:15:40.404 --> 00:15:40.913
+incident.
+
+00:15:51.400 --> 00:15:56.807
+Take a look at this diagram from the book
+on 24.4 Monitoring Dashboards. It traces
+
+00:15:56.807 --> 00:16:02.016
+the flow starting at Dashboard — nine
+panels, one question each, moving through
+
+00:16:02.016 --> 00:16:07.357
+Row 1, symptoms — what users feel, and
+ending at Row 3 on the way out, then stop.
+
+00:16:07.357 --> 00:16:10.720
+Notice how each step connects directly to
+the next.
+
+00:16:21.233 --> 00:16:26.469
+Take a look at this diagram from the book
+on Percentiles read from buckets. It
+
+00:16:26.469 --> 00:16:31.503
+traces the flow starting at 11 requests
+lie between 10.1 and 12.7 s, moving
+
+00:16:31.503 --> 00:16:37.208
+through They share one bucket, 10 to 30 s,
+and ending at 3 more series for each label
+
+00:16:37.208 --> 00:16:41.503
+combination. Notice how each step connects
+directly to the next.
+
+00:16:52.000 --> 00:16:57.729
+Take a look at this diagram from the book
+on The fleet's percentile is not the
+
+00:16:57.729 --> 00:17:03.898
+average of the instances' percentiles. It
+traces the flow starting at Instance A 200
+
+00:17:03.898 --> 00:17:09.994
+requests, moving through p95 of A — 8.034
+s, and ending at Exact pooled p95 — 9.305
+
+00:17:09.994 --> 00:17:13.960
+s. Notice how each step connects directly
+to the next.
+
+00:17:24.467 --> 00:17:29.709
+Take a look at this diagram from the book
+on Labels multiply series. It traces the
+
+00:17:29.709 --> 00:17:35.142
+flow starting at Model x status x endpoint
+18 series, moving through Add ticket class
+
+00:17:35.142 --> 00:17:39.809
+216 series, and ending at Unbounded —
+never a label. Notice how each step
+
+00:17:39.809 --> 00:17:41.727
+connects directly to the next.
+
+00:17:52.233 --> 00:17:57.153
+Take a look at this diagram from the book
+on 24.4 Monitoring Dashboards. It traces
+
+00:17:57.153 --> 00:18:01.953
+the flow starting at Is the set of values
+small and known?, moving through Not a
+
+00:18:01.953 --> 00:18:06.453
+label — put it in the log line or the
+trace, and ending at Add it, name the
+
+00:18:06.453 --> 00:18:11.253
+question it answers, count series. Notice
+how each step connects directly to the
+
+00:18:11.253 --> 00:18:11.553
+next.
+
+00:18:22.067 --> 00:18:27.248
+Take a look at this diagram from the book
+on A class of 1 percent. It traces the
+
+00:18:27.248 --> 00:18:31.912
+flow starting at 20,000 tickets, 12
+classes class 0 is 1 percent, moving
+
+00:18:31.912 --> 00:18:37.223
+through From ticket 10,000 class 0 fails
+60 percent, not 2, and ending at Show the
+
+00:18:37.223 --> 00:18:42.016
+count beside it — 24 to 35 tickets a
+window. Notice how each step connects
+
+00:18:42.016 --> 00:18:43.377
+directly to the next.
+
+00:18:53.867 --> 00:18:58.556
+Take a look at this diagram from the book
+on A dashboard written as data. It traces
+
+00:18:58.556 --> 00:19:02.793
+the flow starting at Is the service in
+production?, moving through Wait — a
+
+00:19:02.793 --> 00:19:06.973
+dashboard with no traffic is noise, and
+ending at Add a panel only when an
+
+00:19:06.973 --> 00:19:11.267
+investigation needs one. Notice how each
+step connects directly to the next.
+
+00:19:22.100 --> 00:19:27.315
+Every dashboard panel should answer one
+question fast: is the system healthy right
+
+00:19:27.315 --> 00:19:28.460
+now, and for whom?
+
+00:19:29.633 --> 00:19:34.093
+A dashboard without alerts is a smoke
+detector with no battery—nobody watches
+
+00:19:34.093 --> 00:19:38.784
+graphs at three in the morning. Section
+24.5 walks three steps from a metric to a
+
+00:19:38.784 --> 00:19:43.533
+person, pairing fast leading indicators
+with lagging quality alerts while avoiding
+
+00:19:43.533 --> 00:19:44.343
+pager fatigue.
+
+00:19:45.133 --> 00:19:49.318
+Put a battery in your smoke detector by
+pairing leading proxies with lagging
+
+00:19:49.318 --> 00:19:50.143
+quality alerts.
+
+00:20:00.633 --> 00:20:05.622
+Take a look at this diagram from the book
+on Three steps from a number to a person.
+
+00:20:05.622 --> 00:20:09.769
+It traces the flow starting at What can
+wake a person, moving through
+
+00:20:09.769 --> 00:20:14.818
+Infrastructure errors, timeouts, restarts,
+and ending at Catches loops, not quality.
+
+00:20:14.818 --> 00:20:17.883
+Notice how each step connects directly to
+the next.
+
+00:20:28.367 --> 00:20:33.077
+Take a look at this diagram from the book
+on Rules shaped like the failures. It
+
+00:20:33.077 --> 00:20:37.608
+traces the flow starting at What does the
+failure look like?, moving through
+
+00:20:37.608 --> 00:20:42.438
+30-minute outage, 20 percent errors, and
+ending at Naive — 10 pages; burn rules —
+
+00:20:42.438 --> 00:20:45.837
+none. Notice how each step connects
+directly to the next.
+
+00:20:56.333 --> 00:21:01.657
+Take a look at this diagram from the book
+on 24.5 Alerting on Quality Degradation.
+
+00:21:01.657 --> 00:21:06.980
+It traces the flow starting at Minute 150
+outage begins, 20 percent errors, moving
+
+00:21:06.980 --> 00:21:12.303
+through Minute 155 naive line pages, and
+ending at After 180 both windows clear at
+
+00:21:12.303 --> 00:21:16.003
+once. Notice how each step connects
+directly to the next.
+
+00:21:26.500 --> 00:21:31.258
+Take a look at this diagram from the book
+on The class of 1 percent. It traces the
+
+00:21:31.258 --> 00:21:35.841
+flow starting at Class of 10 in every 1000
+requests, moving through Half of its
+
+00:21:35.841 --> 00:21:40.599
+requests turn bad at minute 50, and ending
+at A page worth taking. Notice how each
+
+00:21:40.599 --> 00:21:42.630
+step connects directly to the next.
+
+00:21:53.133 --> 00:21:57.431
+Take a look at this diagram from the book
+on Severity and routing. It traces the
+
+00:21:57.431 --> 00:22:01.514
+flow starting at A rule fires, moving
+through Severity label?, and ending at
+
+00:22:01.514 --> 00:22:05.543
+Reviewed on a schedule. Notice how each
+step connects directly to the next.
+
+00:22:16.033 --> 00:22:20.460
+Take a look at this diagram from the book
+on A/B tests need alerts of their own. It
+
+00:22:20.460 --> 00:22:24.833
+traces the flow starting at Response text,
+moving through Refusal phrase present?,
+
+00:22:24.833 --> 00:22:28.993
+and ending at Increment the counter.
+Notice how each step connects directly to
+
+00:22:28.993 --> 00:22:29.473
+the next.
+
+00:22:39.967 --> 00:22:44.199
+Take a look at this diagram from the book
+on When an alert is the wrong tool. It
+
+00:22:44.199 --> 00:22:48.537
+traces the flow starting at Does a person
+own the response?, moving through Do not
+
+00:22:48.537 --> 00:22:52.875
+alert — assign an owner first, and ending
+at Page, with a runbook. Notice how each
+
+00:22:52.875 --> 00:22:54.727
+step connects directly to the next.
+
+00:23:05.567 --> 00:23:11.553
+A dashboard without alerts has no
+battery—wire three disciplined steps from
+
+00:23:11.553 --> 00:23:14.587
+leading and lagging signals to action.
+
+00:23:15.767 --> 00:23:21.637
+Why does Section 24.3 call a p95 latency
+metric a shadow of the problem, and what
+
+00:23:21.637 --> 00:23:22.507
+resolves it?
+
+00:23:29.900 --> 00:23:34.183
+A p95 metric shows that requests were slow
+without showing where the time went. An
+
+00:23:34.183 --> 00:23:38.361
+OpenTelemetry trace with parent and child
+spans reveals the exact hop—retrieval,
+
+00:23:38.361 --> 00:23:40.450
+tool, or model—that caused the slowdown.
+
+00:23:41.633 --> 00:23:46.352
+User feedback and cost tracking belong
+together because both attach after the
+
+00:23:46.352 --> 00:23:51.562
+model call returns. Capture three feedback
+tiers—implicit actions, thumbs, and expert
+
+00:23:51.562 --> 00:23:55.913
+overrides—while joining exact per-call
+token cost to the same trace ID.
+
+00:23:56.700 --> 00:24:01.274
+Join three tiers of user feedback and
+exact per-call cost to every trace for
+
+00:24:01.274 --> 00:24:03.080
+complete post-call visibility.
+
+00:24:13.567 --> 00:24:18.228
+Take a look at this diagram from the book
+on 24.6 User Feedback Collection. It
+
+00:24:18.228 --> 00:24:23.247
+traces the flow starting at Feedback from
+a person, moving through Tier 1 — thumbs 5
+
+00:24:23.247 --> 00:24:28.326
+to 15 percent, and ending at Improvement —
+labelled examples after review. Notice how
+
+00:24:28.326 --> 00:24:30.717
+each step connects directly to the next.
+
+00:24:41.233 --> 00:24:46.989
+Take a look at this diagram from the book
+on What a thumb is a measure of. It traces
+
+00:24:46.989 --> 00:24:52.128
+the flow starting at 6000 answers a day,
+moving through 372 truly wrong 6.2
+
+00:24:52.128 --> 00:24:57.678
+percent, and ending at Precision — 31 of
+63 is 49.2 percent. Notice how each step
+
+00:24:57.678 --> 00:24:59.733
+connects directly to the next.
+
+00:25:10.233 --> 00:25:14.899
+Take a look at this diagram from the book
+on A label that has not been spoiled. It
+
+00:25:14.899 --> 00:25:19.450
+traces the flow starting at requestid
+r007, moving through Log line and trace of
+
+00:25:19.450 --> 00:25:23.888
+the answer, and ending at Reviewed text
+joins the weekly label set. Notice how
+
+00:25:23.888 --> 00:25:26.163
+each step connects directly to the next.
+
+00:25:36.667 --> 00:25:41.319
+Take a look at this diagram from the book
+on The ledger: cost as the second loop. It
+
+00:25:41.319 --> 00:25:45.695
+traces the flow starting at A model call,
+moving through Tokens — input, cached
+
+00:25:45.695 --> 00:25:49.960
+input, output; tier, and ending at
+Reconcile with the provider's bill. Notice
+
+00:25:49.960 --> 00:25:52.397
+how each step connects directly to the
+next.
+
+00:26:02.900 --> 00:26:07.211
+Take a look at this diagram from the book
+on The guard: limits that each catch a
+
+00:26:07.211 --> 00:26:11.361
+different failure. It traces the flow
+starting at A call is about to be made,
+
+00:26:11.361 --> 00:26:15.295
+moving through Over the per-request
+limit?, and ending at Allow, and warn
+
+00:26:15.295 --> 00:26:19.660
+above 80 percent of the hour. Notice how
+each step connects directly to the next.
+
+00:26:30.167 --> 00:26:36.115
+Take a look at this diagram from the book
+on The earlier edition's five cost levers.
+
+00:26:36.115 --> 00:26:42.134
+It traces the flow starting at Baseline 60
+calls, 436.06 units, moving through Prompt
+
+00:26:42.134 --> 00:26:47.798
+cache of the stable half — saves 69.41,
+and ending at All five together — 126.74
+
+00:26:47.798 --> 00:26:52.897
+units, saves 309.32. Notice how each step
+connects directly to the next.
+
+00:27:03.400 --> 00:27:07.989
+Take a look at this diagram from the book
+on When feedback is the wrong tool. It
+
+00:27:07.989 --> 00:27:12.349
+traces the flow starting at Can a person
+see the answer?, moving through Use
+
+00:27:12.349 --> 00:27:16.996
+automated evaluators instead, and ending
+at Thumbs first, then categories. Notice
+
+00:27:16.996 --> 00:27:19.520
+how each step connects directly to the
+next.
+
+00:27:30.367 --> 00:27:35.484
+Thumbs alone skew heavily—combine all
+three feedback tiers with exact per-call
+
+00:27:35.484 --> 00:27:36.797
+cost on every trace.
+
+00:27:37.967 --> 00:27:42.230
+Operational logs and traces are allowed to
+be sampled, rotated, or dropped;
+
+00:27:42.230 --> 00:27:46.949
+compliance audit records are not. Section
+24.7 separates three distinct records and
+
+00:27:46.949 --> 00:27:51.327
+defines the exact fields an immutable
+audit entry must preserve for questions
+
+00:27:51.327 --> 00:27:52.407
+asked months later.
+
+00:27:53.200 --> 00:27:57.163
+Keep compliance audit records strictly
+separate from sampled telemetry so future
+
+00:27:57.163 --> 00:27:58.500
+audits never come up empty.
+
+00:28:09.000 --> 00:28:14.226
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:28:14.226 --> 00:28:19.388
+traces the flow starting at One ticket,
+one request, moving through Application
+
+00:28:19.388 --> 00:28:24.810
+log for debugging, and ending at Reader —
+an auditor or Priya. Notice how each step
+
+00:28:24.810 --> 00:28:26.770
+connects directly to the next.
+
+00:28:37.267 --> 00:28:41.828
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:28:41.828 --> 00:28:46.333
+traces the flow starting at A system makes
+or shapes a decision about a person,
+
+00:28:46.333 --> 00:28:50.837
+moving through Could someone ask later
+why, and need proof?, and ending at Keep
+
+00:28:50.837 --> 00:28:54.487
+as designed. Notice how each step connects
+directly to the next.
+
+00:29:05.000 --> 00:29:10.539
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:29:10.539 --> 00:29:16.285
+traces the flow starting at Genesis — 64
+zeros, moving through h0 = hash of genesis
+
+00:29:16.285 --> 00:29:21.616
++ record 0, and ending at Carry on to
+record 3. Notice how each step connects
+
+00:29:21.616 --> 00:29:23.070
+directly to the next.
+
+00:29:33.567 --> 00:29:37.945
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:29:37.945 --> 00:29:42.159
+traces the flow starting at Someone with
+write access changes the log, moving
+
+00:29:42.159 --> 00:29:46.537
+through What did they do?, and ending at
+Found — link will not match. Notice how
+
+00:29:46.537 --> 00:29:48.727
+each step connects directly to the next.
+
+00:29:59.233 --> 00:30:03.646
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:30:03.646 --> 00:30:07.949
+traces the flow starting at Ten records
+ever written anchor — 10 and the head,
+
+00:30:07.949 --> 00:30:12.307
+moving through Retire the oldest four on
+the owner's schedule, and ending at An
+
+00:30:12.307 --> 00:30:16.555
+edit of a kept record is found at its
+position. Notice how each step connects
+
+00:30:16.555 --> 00:30:17.713
+directly to the next.
+
+00:30:28.200 --> 00:30:32.582
+Take a look at this diagram from the book
+on 24.7 Audit Logging & Compliance. It
+
+00:30:32.582 --> 00:30:36.746
+traces the flow starting at AuditLogger
+starts with a storage client, moving
+
+00:30:36.746 --> 00:30:41.183
+through Lock enabled and a default rule
+present?, and ending at exportauditreport
+
+00:30:41.183 --> 00:30:45.620
+— one day's prefix at a time. Notice how
+each step connects directly to the next.
+
+00:30:56.467 --> 00:31:00.952
+Telemetry can be sampled and rotated;
+audit records must survive intact for
+
+00:31:00.952 --> 00:31:02.687
+questions asked months later.
+
+00:31:03.867 --> 00:31:08.899
+A home-grown tracer teaches the mechanism,
+but it stores nothing. Section 24.8
+
+00:31:08.899 --> 00:31:14.060
+examines LangSmith as a managed tracing
+platform—mapping its vocabulary directly
+
+00:31:14.060 --> 00:31:19.092
+beside OpenTelemetry so you gain turnkey
+trace trees without losing conceptual
+
+00:31:19.092 --> 00:31:19.867
+portability.
+
+00:31:20.667 --> 00:31:25.751
+Map managed tracing features directly onto
+OpenTelemetry terms so you get speed
+
+00:31:25.751 --> 00:31:27.167
+without blind lock-in.
+
+00:31:37.667 --> 00:31:42.093
+Take a look at this diagram from the book
+on The platform's words, beside
+
+00:31:42.093 --> 00:31:46.579
+OpenTelemetry's. It traces the flow
+starting at One ticket arrives, moving
+
+00:31:46.579 --> 00:31:51.611
+through OpenTelemetry words (section 24.3,
+and ending at Trajectory — the session's
+
+00:31:51.611 --> 00:31:55.977
+messages, flattened. Notice how each step
+connects directly to the next.
+
+00:32:06.467 --> 00:32:11.761
+Take a look at this diagram from the book
+on 24.8 LangSmith Integration. It traces
+
+00:32:11.761 --> 00:32:17.056
+the flow starting at A decorated function
+is called, moving through Is another run
+
+00:32:17.056 --> 00:32:21.964
+already open?, and ending at Close the
+run; hand it on if the trace is kept.
+
+00:32:21.964 --> 00:32:25.257
+Notice how each step connects directly to
+the next.
+
+00:32:35.767 --> 00:32:40.789
+Take a look at this diagram from the book
+on 24.8 LangSmith Integration. It traces
+
+00:32:40.789 --> 00:32:45.689
+the flow starting at A run is about to be
+sent, moving through May this tenant's
+
+00:32:45.689 --> 00:32:50.650
+data be traced at all?, and ending at Send
+the run. Notice how each step connects
+
+00:32:50.650 --> 00:32:51.937
+directly to the next.
+
+00:33:02.433 --> 00:33:07.283
+Take a look at this diagram from the book
+on From an alert to a run. It traces the
+
+00:33:07.283 --> 00:33:11.777
+flow starting at 10,000 requests; 44
+failing rare-class runs, moving through
+
+00:33:11.777 --> 00:33:16.449
+Sampling rate chosen before the request,
+and ending at Nothing to open; use the
+
+00:33:16.449 --> 00:33:20.293
+audit record. Notice how each step
+connects directly to the next.
+
+00:33:30.800 --> 00:33:35.546
+Take a look at this diagram from the book
+on Retention, and why two pages disagree.
+
+00:33:35.546 --> 00:33:39.948
+It traces the flow starting at One
+classifier decision, moving through Run in
+
+00:33:39.948 --> 00:33:44.237
+the trace store, and ending at Question
+after the tier ends — use the audit
+
+00:33:44.237 --> 00:33:47.610
+record. Notice how each step connects
+directly to the next.
+
+00:33:58.100 --> 00:34:03.513
+Take a look at this diagram from the book
+on The second route in: OpenTelemetry and
+
+00:34:03.513 --> 00:34:08.599
+a Collector. It traces the flow starting
+at Classifier service, moving through
+
+00:34:08.599 --> 00:34:13.686
+Platform SDK — decorator or wrapper, and
+ending at Tail sampling and redaction
+
+00:34:13.686 --> 00:34:17.990
+(24.14, 24.15. Notice how each step
+connects directly to the next.
+
+00:34:28.500 --> 00:34:32.957
+Take a look at this diagram from the book
+on When to use it, and when not to, re-
+
+00:34:32.957 --> 00:34:37.360
+read. It traces the flow starting at Need
+a trace store with views built for LLM
+
+00:34:37.360 --> 00:34:41.707
+calls, moving through May runs leave your
+infrastructure?, and ending at Decide
+
+00:34:41.707 --> 00:34:45.834
+retention and masking either way, in
+writing. Notice how each step connects
+
+00:34:45.834 --> 00:34:46.990
+directly to the next.
+
+00:34:57.833 --> 00:35:02.528
+Managed platforms like LangSmith store and
+visualise runs fast—just keep every
+
+00:35:02.528 --> 00:35:04.453
+concept mapped to OpenTelemetry.
+
+00:35:05.633 --> 00:35:09.713
+Why can't your operational logs and traces
+double as your compliance audit record?
+
+00:35:17.100 --> 00:35:21.259
+Because operational telemetry is allowed
+to be sampled, rotated, or dropped to save
+
+00:35:21.259 --> 00:35:25.218
+cost. Audit records must be unsampled,
+tamper-evident, and intact for questions
+
+00:35:25.218 --> 00:35:26.170
+asked months later.
+
+00:35:27.367 --> 00:35:32.298
+Langfuse, Phoenix, OpenLLMetry, and
+Helicone are four names for three very
+
+00:35:32.298 --> 00:35:37.096
+different kinds of software: trace
+backends, OTel instrumentation, and a
+
+00:35:37.096 --> 00:35:42.694
+proxy gateway. Knowing each role lets you
+keep traces on your own servers and switch
+
+00:35:42.694 --> 00:35:43.827
+backends cleanly.
+
+00:35:44.633 --> 00:35:50.395
+Group open-source tools by role—SDK,
+proxy, or backend—so you compose a clean,
+
+00:35:50.395 --> 00:35:51.503
+portable stack.
+
+00:36:02.000 --> 00:36:06.888
+Take a look at this diagram from the book
+on 24.9 Open-Source Tracing Platforms:
+
+00:36:06.888 --> 00:36:11.592
+Langfuse, Phoenix, OpenLLMetry and. It
+traces the flow starting at Classifier
+
+00:36:11.592 --> 00:36:16.296
+service, moving through OpenLLMetry
+instrumentations (library, no server, and
+
+00:36:16.296 --> 00:36:21.245
+ending at Helicone logs and screen. Notice
+how each step connects directly to the
+
+00:36:21.245 --> 00:36:21.550
+next.
+
+00:36:32.067 --> 00:36:37.805
+Take a look at this diagram from the book
+on 24.9 Open-Source Tracing Platforms:
+
+00:36:37.805 --> 00:36:43.401
+Langfuse, Phoenix, OpenLLMetry and. It
+traces the flow starting at 1000 traces
+
+00:36:43.401 --> 00:36:49.068
+14000 spans 22 errors, moving through
+Sample 10% of whole traces, and ending at
+
+00:36:49.068 --> 00:36:54.878
+1394 spans stored 0 of 22 readable. Notice
+how each step connects directly to the
+
+00:36:54.878 --> 00:36:55.237
+next.
+
+00:37:05.733 --> 00:37:10.798
+Take a look at this diagram from the book
+on 24.9 Open-Source Tracing Platforms:
+
+00:37:10.798 --> 00:37:15.800
+Langfuse, Phoenix, OpenLLMetry and. It
+traces the flow starting at May raw text
+
+00:37:15.800 --> 00:37:20.992
+leave the service process?, moving through
+Mask in the SDK hook before export, and
+
+00:37:20.992 --> 00:37:25.994
+ending at Keep a raw copy only where
+policy says. Notice how each step connects
+
+00:37:25.994 --> 00:37:27.323
+directly to the next.
+
+00:37:37.833 --> 00:37:42.393
+Take a look at this diagram from the book
+on 24.9 Open-Source Tracing Platforms:
+
+00:37:42.393 --> 00:37:46.839
+Langfuse, Phoenix, OpenLLMetry and. It
+traces the flow starting at Do you need
+
+00:37:46.839 --> 00:37:51.456
+one place for keys and fallbacks?, moving
+through Trace beside the path — SDK and
+
+00:37:51.456 --> 00:37:55.845
+Collector, and ending at Choose the
+platform by the fixed requirement. Notice
+
+00:37:55.845 --> 00:37:58.353
+how each step connects directly to the
+next.
+
+00:38:09.200 --> 00:38:13.763
+Four popular names are actually three
+distinct roles—SDK, proxy, and
+
+00:38:13.763 --> 00:38:15.910
+backend—united by OpenTelemetry.
+
+00:38:17.067 --> 00:38:21.481
+When your gateway sits in one cloud and
+your vector store in another, each cloud's
+
+00:38:21.481 --> 00:38:25.895
+native monitor sees only half the story.
+Placing an OpenTelemetry Collector at the
+
+00:38:25.895 --> 00:38:30.202
+seam—as a sidecar, node agent, or central
+gateway—unifies telemetry across every
+
+00:38:30.202 --> 00:38:30.687
+provider.
+
+00:38:31.500 --> 00:38:35.574
+Use the OpenTelemetry Collector as your
+neutral seam across clouds so no provider
+
+00:38:35.574 --> 00:38:36.630
+traps your telemetry.
+
+00:38:47.133 --> 00:38:51.544
+Take a look at this diagram from the book
+on The seam: what a Collector is, and
+
+00:38:51.544 --> 00:38:55.955
+three places to put one. It traces the
+flow starting at Does one Collector next
+
+00:38:55.955 --> 00:39:00.422
+to each service suffice?, moving through
+Agent pattern sidecar or DaemonSet, and
+
+00:39:00.422 --> 00:39:05.001
+ending at Two tiers — first tier routes by
+trace id. Notice how each step connects
+
+00:39:05.001 --> 00:39:06.173
+directly to the next.
+
+00:39:16.667 --> 00:39:22.679
+Take a look at this diagram from the book
+on 24.10 Cloud-Native Observability for
+
+00:39:22.679 --> 00:39:28.320
+AI. It traces the flow starting at 1000
+traces 14 spans each, moving through
+
+00:39:28.320 --> 00:39:33.961
+Routed by trace id, and ending at Each
+judges fragments of about 996 traces.
+
+00:39:33.961 --> 00:39:37.747
+Notice how each step connects directly to
+the next.
+
+00:39:48.233 --> 00:39:53.216
+Take a look at this diagram from the book
+on The header across a cloud boundary. It
+
+00:39:53.216 --> 00:39:58.139
+traces the flow starting at Is the other
+side run by this company?, moving through
+
+00:39:58.139 --> 00:40:02.941
+Forward the header and test the count, and
+ending at Log the pair of ids on both
+
+00:40:02.941 --> 00:40:06.423
+sides. Notice how each step connects
+directly to the next.
+
+00:40:16.933 --> 00:40:21.802
+Take a look at this diagram from the book
+on 24.10 Cloud-Native Observability for
+
+00:40:21.802 --> 00:40:26.730
+AI. It traces the flow starting at Does
+the request stay inside one cloud?, moving
+
+00:40:26.730 --> 00:40:31.478
+through Add a Collector at each seam, and
+ending at Single tier, head sampling.
+
+00:40:31.478 --> 00:40:34.543
+Notice how each step connects directly to
+the next.
+
+00:40:45.367 --> 00:40:50.884
+Put an OpenTelemetry Collector at the
+seam—sidecar, node, or gateway—to unify
+
+00:40:50.884 --> 00:40:52.747
+multi-cloud observability.
+
+00:40:53.900 --> 00:40:58.651
+This section draws the complete stack from
+the first line of instrumentation to the 3
+
+00:40:58.651 --> 00:41:02.955
+a.m. on-call screen. Emitting correlated
+metrics, logs, and traces from every
+
+00:41:02.955 --> 00:41:07.650
+request lets Grafana jump straight from a
+dashboard spike to the exact failing span.
+
+00:41:08.433 --> 00:41:13.380
+Correlate all three signals on one trace
+ID so Grafana takes you from alert to root
+
+00:41:13.380 --> 00:41:14.393
+cause in seconds.
+
+00:41:24.900 --> 00:41:30.126
+Take a look at this diagram from the book
+on 24.11 The Full OpenTelemetry Stack and
+
+00:41:30.126 --> 00:41:35.353
+Grafana Dashboard Architecture. It traces
+the flow starting at Service SDK and OTLP
+
+00:41:35.353 --> 00:41:40.453
+wire to a Collector, moving through Logs
+signal stable in the spec, and ending at
+
+00:41:40.453 --> 00:41:45.553
+Langfuse endpoint — HTTP only, no gRPC.
+Notice how each step connects directly to
+
+00:41:45.553 --> 00:41:46.120
+the next.
+
+00:41:56.633 --> 00:42:01.881
+Take a look at this diagram from the book
+on One request, three signals. It traces
+
+00:42:01.881 --> 00:42:06.937
+the flow starting at Log line answered,
+3140 ms, moving through Trace id on the
+
+00:42:06.937 --> 00:42:11.929
+log line, and ending at Metric panel p95
+is red. Notice how each step connects
+
+00:42:11.929 --> 00:42:13.273
+directly to the next.
+
+00:42:23.767 --> 00:42:28.720
+Take a look at this diagram from the book
+on The dashboard as four rows and one
+
+00:42:28.720 --> 00:42:33.861
+tile. It traces the flow starting at First
+tile — is something on fire right now?,
+
+00:42:33.861 --> 00:42:39.002
+moving through Row 1 — traffic, latency
+p50 p95 p99, errors, and ending at Message
+
+00:42:39.002 --> 00:42:43.077
+for next day. Notice how each step
+connects directly to the next.
+
+00:42:53.567 --> 00:42:58.380
+Take a look at this diagram from the book
+on 24.11 The Full OpenTelemetry Stack and
+
+00:42:58.380 --> 00:43:03.252
+Grafana Dashboard Architecture. It traces
+the flow starting at Does the team already
+
+00:43:03.252 --> 00:43:07.891
+run metrics and traces stores?, moving
+through Add model signals to the existing
+
+00:43:07.891 --> 00:43:12.647
+stack, and ending at One wire, replaceable
+ends, tested join. Notice how each step
+
+00:43:12.647 --> 00:43:14.387
+connects directly to the next.
+
+00:43:25.233 --> 00:43:30.748
+One request, three correlated signals—wire
+OTel to Grafana so 3 a.m. triage takes
+
+00:43:30.748 --> 00:43:31.973
+clicks, not hours.
+
+00:43:33.133 --> 00:43:37.923
+What role does an OpenTelemetry Collector
+play in a multi-cloud AI system?
+
+00:43:45.333 --> 00:43:50.193
+It acts as a vendor-neutral seam across
+clouds—receiving telemetry once, handling
+
+00:43:50.193 --> 00:43:54.993
+redaction and sampling, and exporting to
+any backend so your app stays portable.
+
+00:43:56.200 --> 00:44:01.524
+Even when every request returns 200, live
+answers can quietly degrade as merchant
+
+00:44:01.524 --> 00:44:06.453
+phrasing shifts. Pair two instruments:
+Jensen-Shannon divergence to measure
+
+00:44:06.453 --> 00:44:11.514
+distribution drift and continuous sampled
+evaluation to detect falling answer
+
+00:44:11.514 --> 00:44:12.040
+quality.
+
+00:44:12.833 --> 00:44:18.239
+Pair Jensen-Shannon drift scores with
+continuous sampled evals so silent decay
+
+00:44:18.239 --> 00:44:19.763
+never goes undetected.
+
+00:44:30.267 --> 00:44:35.539
+Take a look at this diagram from the book
+on 24.12 Drift Detection and Continuous
+
+00:44:35.539 --> 00:44:40.942
+Evaluation. It traces the flow starting at
+Five pairs of the same day, 1000 answers
+
+00:44:40.942 --> 00:44:46.345
+each, moving through Largest score 0.0026,
+and ending at The earlier edition's rule
+
+00:44:46.345 --> 00:44:50.577
+stays silent. Notice how each step
+connects directly to the next.
+
+00:45:01.067 --> 00:45:06.590
+Take a look at this diagram from the book
+on 24.12 Drift Detection and Continuous
+
+00:45:06.590 --> 00:45:11.909
+Evaluation. It traces the flow starting at
+0.5 percent 30 judged a day, moving
+
+00:45:11.909 --> 00:45:17.501
+through Alert after 23 hours, and ending
+at 2.40 units a day. Notice how each step
+
+00:45:17.501 --> 00:45:19.547
+connects directly to the next.
+
+00:45:30.033 --> 00:45:34.400
+Take a look at this diagram from the book
+on The pipeline in CI, and where this
+
+00:45:34.400 --> 00:45:38.546
+fits. It traces the flow starting at
+Change opened — prompt, model or rule,
+
+00:45:38.546 --> 00:45:43.024
+moving through Run the golden cases on
+both systems, and ending at Merge allowed.
+
+00:45:43.024 --> 00:45:45.843
+Notice how each step connects directly to
+the next.
+
+00:45:56.333 --> 00:46:01.085
+Take a look at this diagram from the book
+on 24.12 Drift Detection and Continuous
+
+00:46:01.085 --> 00:46:05.778
+Evaluation. It traces the flow starting at
+Fewer than 100 values in the window?,
+
+00:46:05.778 --> 00:46:10.353
+moving through Do not score; wait for
+more, and ending at Score against a line
+
+00:46:10.353 --> 00:46:14.283
+set from noise. Notice how each step
+connects directly to the next.
+
+00:46:25.133 --> 00:46:30.038
+Green 200s hide silent decay—pair Jensen-
+Shannon drift checks with continuous
+
+00:46:30.038 --> 00:46:31.233
+sampled evaluation.
+
+00:46:32.400 --> 00:46:37.360
+When an auditor or customer asks for the
+exact record behind a past decision,
+
+00:46:37.360 --> 00:46:42.256
+scrambling is too late. Section 24.13
+defines what regulated operation adds:
+
+00:46:42.256 --> 00:46:47.024
+regional residency bounds, verifiable
+audit exports, and crisp AI incident
+
+00:46:47.024 --> 00:46:47.990
+classification.
+
+00:46:48.800 --> 00:46:53.149
+Design audit exports, residency bounds,
+and incident severity tiers upfront for
+
+00:46:53.149 --> 00:46:54.360
+regulated deployments.
+
+00:47:04.867 --> 00:47:09.584
+Take a look at this diagram from the book
+on 24.13 Regulated Operation: Audit
+
+00:47:09.584 --> 00:47:14.178
+Exports and Incident Classification. It
+traces the flow starting at Gateway
+
+00:47:14.178 --> 00:47:18.772
+counter — 1200 requests, moving through
+Compare, and ending at Accepted and
+
+00:47:18.772 --> 00:47:22.387
+sealed. Notice how each step connects
+directly to the next.
+
+00:47:32.900 --> 00:47:37.519
+Take a look at this diagram from the book
+on Who holds what. It traces the flow
+
+00:47:37.519 --> 00:47:41.846
+starting at Platform traces, moving
+through Guards — nothing; an expiry is
+
+00:47:41.846 --> 00:47:46.466
+allowed, and ending at Audit question —
+which one failed?. Notice how each step
+
+00:47:46.466 --> 00:47:48.220
+connects directly to the next.
+
+00:47:58.733 --> 00:48:03.730
+Take a look at this diagram from the book
+on 24.13 Regulated Operation: Audit
+
+00:48:03.730 --> 00:48:08.985
+Exports and Incident Classification. It
+traces the flow starting at Quality alert
+
+00:48:08.985 --> 00:48:14.371
+fires; impact is estimated, moving through
+Over the major limits? 100000 clients or
+
+00:48:14.371 --> 00:48:19.497
+1000000, and ending at MINOR — 88 or 473
+track internally. Notice how each step
+
+00:48:19.497 --> 00:48:21.443
+connects directly to the next.
+
+00:48:31.933 --> 00:48:36.915
+Take a look at this diagram from the book
+on 24.13 Regulated Operation: Audit
+
+00:48:36.915 --> 00:48:42.156
+Exports and Incident Classification. It
+traces the flow starting at Does the data
+
+00:48:42.156 --> 00:48:47.591
+hold personal or financial detail?, moving
+through Hosted platform, short retention,
+
+00:48:47.591 --> 00:48:52.702
+and ending at Self-host, export with
+manifest and counter. Notice how each step
+
+00:48:52.702 --> 00:48:54.643
+connects directly to the next.
+
+00:49:05.467 --> 00:49:10.340
+Regulated operation demands three
+guarantees upfront: where data lives,
+
+00:49:10.340 --> 00:49:13.497
+clean audit exports, and clear incident
+tiers.
+
+00:49:14.667 --> 00:49:19.820
+Why does Section 24.12 pair Jensen-Shannon
+divergence with continuous sampled
+
+00:49:19.820 --> 00:49:20.557
+evaluation?
+
+00:49:27.967 --> 00:49:32.463
+Jensen-Shannon divergence catches shifts
+in live traffic distributions, while
+
+00:49:32.463 --> 00:49:36.434
+continuous sampled evaluation checks
+whether answer quality actually
+
+00:49:36.434 --> 00:49:39.587
+fell—together exposing silent decay behind
+green 200s.
+
+00:49:40.800 --> 00:49:45.276
+Merchant dispute tickets are packed with
+names, emails, phones, and card numbers
+
+00:49:45.276 --> 00:49:49.305
+that should never land in searchable
+engineering logs. Redact PII before
+
+00:49:49.305 --> 00:49:53.838
+storage and verify your redactor with a
+simple loop: plant synthetic secrets, run
+
+00:49:53.838 --> 00:49:55.740
+the pipeline, and count any leaks.
+
+00:49:56.533 --> 00:50:01.209
+Scrub PII before storage and prove it
+works with repeatable plant, run, and
+
+00:50:01.209 --> 00:50:02.393
+count verification.
+
+00:50:12.900 --> 00:50:18.150
+Take a look at this diagram from the book
+on Testing a redactor: plant, run, count.
+
+00:50:18.150 --> 00:50:22.830
+It traces the flow starting at Eleven
+planted lines, four patterns, moving
+
+00:50:22.830 --> 00:50:27.763
+through 5 fully redacted — email, card,
+phone, SSN, card with, and ending at 1
+
+00:50:27.763 --> 00:50:32.570
+clean — nothing planted. Notice how each
+step connects directly to the next.
+
+00:50:43.067 --> 00:50:48.382
+Take a look at this diagram from the book
+on 24.14 Redaction and PII: Logs That Do
+
+00:50:48.382 --> 00:50:53.049
+Not Leak. It traces the flow starting at
+Must the string never leave the
+
+00:50:53.049 --> 00:50:58.364
+application process?, moving through Mask
+in the SDK, in every service, and ending
+
+00:50:58.364 --> 00:51:03.225
+at Test with planted strings on every
+change. Notice how each step connects
+
+00:51:03.225 --> 00:51:04.587
+directly to the next.
+
+00:51:15.100 --> 00:51:19.658
+Take a look at this diagram from the book
+on A filter that does not filter. It
+
+00:51:19.658 --> 00:51:24.157
+traces the flow starting at logger.info
+with a template and arguments, moving
+
+00:51:24.157 --> 00:51:28.949
+through Template — ticket text — %s, and
+ending at Leaks via the formatter. Notice
+
+00:51:28.949 --> 00:51:31.520
+how each step connects directly to the
+next.
+
+00:51:42.033 --> 00:51:47.159
+Take a look at this diagram from the book
+on 24.14 Redaction and PII: Logs That Do
+
+00:51:47.159 --> 00:51:51.972
+Not Leak. It traces the flow starting at
+Does the field hold free text from a
+
+00:51:51.972 --> 00:51:56.973
+person?, moving through Keep it on an
+allow-list; mask by pattern, and ending at
+
+00:51:56.973 --> 00:52:01.661
+Better detector, limited readers, short
+life. Notice how each step connects
+
+00:52:01.661 --> 00:52:02.973
+directly to the next.
+
+00:52:13.800 --> 00:52:18.059
+Never assume your redactor catches
+everything—scrub before storage and prove
+
+00:52:18.059 --> 00:52:19.740
+it with plant, run, and count.
+
+00:52:20.900 --> 00:52:25.237
+Watching everything at full fidelity
+creates a second cloud bill across
+
+00:52:25.237 --> 00:52:30.123
+ingestion, storage, and metric series.
+Keep raw IDs out of metric labels to stop
+
+00:52:30.123 --> 00:52:35.314
+cardinality explosions, and use tail-based
+sampling to keep every error and slow call
+
+00:52:35.314 --> 00:52:37.330
+while thinning routine successes.
+
+00:52:38.133 --> 00:52:43.023
+Bound label cardinality and apply tail-
+based sampling so observability stays
+
+00:52:43.023 --> 00:52:44.293
+affordable at scale.
+
+00:52:54.800 --> 00:53:00.035
+Take a look at this diagram from the book
+on Two services, two coins. It traces the
+
+00:53:00.035 --> 00:53:05.270
+flow starting at 1000 traces — 22 errors,
+35 slow, moving through Head 10 percent —
+
+00:53:05.270 --> 00:53:10.253
+decides at the root, and ending at Sees
+the failure, but needs a stateful tier.
+
+00:53:10.253 --> 00:53:13.470
+Notice how each step connects directly to
+the next.
+
+00:53:23.967 --> 00:53:29.414
+Take a look at this diagram from the book
+on 24.15 Sampling and Cardinality: The
+
+00:53:29.414 --> 00:53:34.522
+Cost of Observing. It traces the flow
+starting at 2 traces a second arrive,
+
+00:53:34.522 --> 00:53:39.969
+moving through Each trace is held 3 s + 30
+s wait, and ending at 940 traces lost
+
+00:53:39.969 --> 00:53:45.077
+early, 21 of 22 errors. Notice how each
+step connects directly to the next.
+
+00:53:55.567 --> 00:54:00.335
+Take a look at this diagram from the book
+on 24.15 Sampling and Cardinality: The
+
+00:54:00.335 --> 00:54:04.866
+Cost of Observing. It traces the flow
+starting at How many traces a second?,
+
+00:54:04.866 --> 00:54:09.754
+moving through Tens a second or fewer?,
+and ending at Errors and slow traces kept,
+
+00:54:09.754 --> 00:54:13.927
+2 percent of rest. Notice how each step
+connects directly to the next.
+
+00:54:24.433 --> 00:54:29.072
+Take a look at this diagram from the book
+on 24.15 Sampling and Cardinality: The
+
+00:54:29.072 --> 00:54:33.362
+Cost of Observing. It traces the flow
+starting at A value to keep — model,
+
+00:54:33.362 --> 00:54:37.943
+class, ticket id, moving through Metric
+label, and ending at Answers — what was
+
+00:54:37.943 --> 00:54:42.233
+said, after redaction. Notice how each
+step connects directly to the next.
+
+00:54:53.067 --> 00:54:57.893
+Observability has three bills—cap metric
+label cardinality and use tail sampling to
+
+00:54:57.893 --> 00:54:59.347
+keep every error cheaply.
+
+00:55:00.500 --> 00:55:05.176
+How does the plant, run, count method
+verify that your telemetry logs do not
+
+00:55:05.176 --> 00:55:05.730
+leak PII?
+
+00:55:13.133 --> 00:55:17.421
+You plant known synthetic PII into test
+payloads, run them through your redactor
+
+00:55:17.421 --> 00:55:21.762
+before storage, and count any leaks—giving
+quantitative proof instead of guessing
+
+00:55:21.762 --> 00:55:23.423
+your regexes caught everything.
+
+00:55:24.633 --> 00:55:29.355
+When should a number actually wake someone
+at night? Section 24.16 derives error
+
+00:55:29.355 --> 00:55:34.253
+budgets and burn-rate alerts—showing why
+naive thresholds fail twice and how multi-
+
+00:55:34.253 --> 00:55:38.679
+window burn rates page fast on real
+incidents while staying silent on brief
+
+00:55:38.679 --> 00:55:39.033
+blips.
+
+00:55:39.833 --> 00:55:56.125
+Use multi-window burn-rate alerts so
+pagers fire on real budget threats and
+
+00:55:56.125 --> 00:56:01.773
+stay quiet on brief blips.
+
+00:56:12.267 --> 00:56:17.980
+Take a look at this diagram from the book
+on Two windows, and why the short one
+
+00:56:17.980 --> 00:56:23.622
+matters. It traces the flow starting at
+Minute 150 — 20 percent fail, burn 40,
+
+00:56:23.622 --> 00:56:29.191
+moving through Minute 155 — naive rule
+pages, and ending at Naive — 6 buckets
+
+00:56:29.191 --> 00:56:34.037
+above the line. Notice how each step
+connects directly to the next.
+
+00:56:44.533 --> 00:56:50.753
+Take a look at this diagram from the book
+on Where 14.4 and 6 come from. It traces
+
+00:56:50.753 --> 00:56:56.745
+the flow starting at A failure burns at b
+times the allowance, moving through b
+
+00:56:56.745 --> 00:57:02.889
+above 14.4?, and ending at Budget report
+only — no rule sees burn 1.4. Notice how
+
+00:57:02.889 --> 00:57:05.923
+each step connects directly to the next.
+
+00:57:16.433 --> 00:57:22.313
+Take a look at this diagram from the book
+on 24.16 SLOs and Burn-Rate Alerts: When a
+
+00:57:22.313 --> 00:57:27.913
+Number Should Wake Someone. It traces the
+flow starting at Burn 14.4 and up fast
+
+00:57:27.913 --> 00:57:33.233
+page, 1 h and 5 min, moving through
+Outages — speaks in 5 to 60 minutes, and
+
+00:57:33.233 --> 00:57:38.763
+ending at Weekly budget report, read by a
+person. Notice how each step connects
+
+00:57:38.763 --> 00:57:40.233
+directly to the next.
+
+00:57:50.733 --> 00:57:55.388
+Take a look at this diagram from the book
+on When a burn-rate alert is the wrong
+
+00:57:55.388 --> 00:57:59.984
+tool. It traces the flow starting at A
+signal someone wants an alert on, moving
+
+00:57:59.984 --> 00:58:04.406
+through Is a user hurt when it is bad?,
+and ending at Assign an owner first.
+
+00:58:04.406 --> 00:58:07.373
+Notice how each step connects directly to
+the next.
+
+00:58:18.200 --> 00:58:23.128
+An SLO is an error allowance—page on
+multi-window burn rates instead of noisy
+
+00:58:23.128 --> 00:58:24.280
+static thresholds.
+
+00:58:25.433 --> 00:58:30.470
+On Friday, Priya reads one page against
+her six Sunday questions. Section 24.17
+
+00:58:30.470 --> 00:58:35.761
+pulls Maya's observability stack—signals,
+Collector seam, redaction proof, sampling
+
+00:58:35.761 --> 00:58:40.797
+budget, audit records, and burn-rate
+SLOs—into one signed Architecture Decision
+
+00:58:40.797 --> 00:58:41.243
+Record.
+
+00:58:42.033 --> 00:58:47.083
+Put every telemetry, redaction, sampling,
+and paging decision into one signed
+
+00:58:47.083 --> 00:58:48.263
+Observability ADR.
+
+00:58:58.767 --> 00:59:03.341
+Take a look at this diagram from the book
+on 24.17 The Observability Decision
+
+00:59:03.341 --> 00:59:08.034
+Record: From Evidence to an ADR. It traces
+the flow starting at Traces to keep,
+
+00:59:08.034 --> 00:59:12.846
+moving through All now, tail policy above
+the owner's line, and ending at F11 and
+
+00:59:12.846 --> 00:59:16.767
+section 24.12. Notice how each step
+connects directly to the next.
+
+00:59:27.267 --> 00:59:32.055
+Take a look at this diagram from the book
+on 24.17 The Observability Decision
+
+00:59:32.055 --> 00:59:37.154
+Record: From Evidence to an ADR. It traces
+the flow starting at Nine conditions of
+
+00:59:37.154 --> 00:59:42.315
+the record, moving through Block calling
+it serving — six, and ending at C3 traces,
+
+00:59:42.315 --> 00:59:47.166
+C7 audit, C9 spend — repairable. Notice
+how each step connects directly to the
+
+00:59:47.166 --> 00:59:47.477
+next.
+
+00:59:57.967 --> 01:00:02.708
+Take a look at this diagram from the book
+on A guard that recomputes, and what it
+
+01:00:02.708 --> 01:00:07.331
+still cannot know. It traces the flow
+starting at Record says — fast rule pages
+
+01:00:07.331 --> 01:00:12.131
+for the mild leak, moving through Guard
+runs the kit's two-window rule, and ending
+
+01:00:12.131 --> 01:00:15.877
+at Accepted. Notice how each step connects
+directly to the next.
+
+01:00:26.367 --> 01:00:30.744
+Take a look at this diagram from the book
+on What the record cannot do, and when to
+
+01:00:30.744 --> 01:00:35.016
+open it again. It traces the flow starting
+at A proposed change to the observing,
+
+01:00:35.016 --> 01:00:39.288
+moving through Does it change a condition
+or an owner?, and ending at New record,
+
+01:00:39.288 --> 01:00:43.297
+with its own conditions. Notice how each
+step connects directly to the next.
+
+01:00:54.133 --> 01:00:58.348
+Close the week with one signed
+Observability ADR answering all six Sunday
+
+01:00:58.348 --> 01:00:59.733
+questions with evidence.
+
+01:01:00.900 --> 01:01:05.863
+How do you prevent observability costs
+from exploding on a high-volume LLM
+
+01:01:05.863 --> 01:01:06.400
+service?
+
+01:01:13.800 --> 01:01:18.849
+Keep unbounded IDs out of metric labels to
+stop cardinality explosions, and apply
+
+01:01:18.849 --> 01:01:23.337
+tail-based trace sampling so you keep
+every error and slow outlier while
+
+01:01:23.337 --> 01:01:25.020
+thinning routine successes.
+
+01:01:26.233 --> 01:01:30.635
+Like a nautical chart stamped with its
+last correction date, this section audits
+
+01:01:30.635 --> 01:01:34.652
+where OpenTelemetry's GenAI semantic
+conventions actually stand today and
+
+01:01:34.652 --> 01:01:38.503
+reconciles the earlier edition's claims
+against current primary pages.
+
+01:01:39.300 --> 01:01:43.458
+Read observability standards like a
+nautical chart—verify the correction date
+
+01:01:43.458 --> 01:01:44.700
+before locking schemas.
+
+01:01:55.200 --> 01:02:00.217
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:00.217 --> 01:02:05.295
+flow starting at A name, an attribute or a
+processor you want to use, moving through
+
+01:02:05.295 --> 01:02:10.071
+Does its page give a status word?, and
+ending at Use it, give it an owner and a
+
+01:02:10.071 --> 01:02:13.940
+review date. Notice how each step connects
+directly to the next.
+
+01:02:24.433 --> 01:02:29.024
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:29.024 --> 01:02:33.559
+flow starting at A claim of the earlier
+edition, moving through What stands behind
+
+01:02:33.559 --> 01:02:38.094
+it today?, and ending at A dated, labelled
+row with a status. Notice how each step
+
+01:02:38.094 --> 01:02:39.753
+connects directly to the next.
+
+01:02:50.267 --> 01:02:54.593
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:54.593 --> 01:02:58.920
+flow starting at A release note, an upload
+or a vendor announcement, moving through
+
+01:02:58.920 --> 01:03:03.038
+Does it change a mechanism the kit shows?,
+and ending at Update the row and the
+
+01:03:03.038 --> 01:03:07.156
+section named in its last column. Notice
+how each step connects directly to the
+
+01:03:07.156 --> 01:03:07.417
+next.
+
+01:03:18.267 --> 01:03:22.133
+Read the correction date in the
+margin—verify which OpenTelemetry GenAI
+
+01:03:22.133 --> 01:03:23.767
+conventions are settled today.
+
+01:03:24.933 --> 01:03:28.286
+From the principal architect's
+perspective, the telemetry wire and
+
+01:03:28.286 --> 01:03:32.146
+immutable audit record belong to the
+central platform, while quality classes
+
+01:03:32.146 --> 01:03:36.158
+and evaluation samples belong to each
+service team—guided across five recurring
+
+01:03:36.158 --> 01:03:37.123
+platform scenarios.
+
+01:03:37.933 --> 01:03:42.482
+Centralise the wire and audit store, keep
+quality classes in the service, and test
+
+01:03:42.482 --> 01:03:43.813
+five platform scenarios.
+
+01:03:54.300 --> 01:03:58.992
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:58.992 --> 01:04:03.458
+It traces the flow starting at Each team
+alone, moving through A header rule, a
+
+01:04:03.458 --> 01:04:07.811
+label review and a chain per team, and
+ending at A new rule is one change for
+
+01:04:07.811 --> 01:04:11.260
+everyone. Notice how each step connects
+directly to the next.
+
+01:04:21.767 --> 01:04:26.353
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:26.353 --> 01:04:30.994
+It traces the flow starting at A piece of
+the observing work, moving through Would a
+
+01:04:30.994 --> 01:04:35.359
+missing control go unnoticed?, and ending
+at Is it the same for every service?.
+
+01:04:35.359 --> 01:04:38.177
+Notice how each step connects directly to
+the next.
+
+01:04:48.667 --> 01:04:53.122
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:53.122 --> 01:04:57.363
+It traces the flow starting at One layer
+of the observing stack, moving through
+
+01:04:57.363 --> 01:05:01.174
+Does it carry the service's own
+judgement?, and ending at Read the page
+
+01:05:01.174 --> 01:05:05.468
+and write the day beside it first. Notice
+how each step connects directly to the
+
+01:05:05.468 --> 01:05:05.737
+next.
+
+01:05:16.233 --> 01:05:20.874
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:05:20.874 --> 01:05:24.900
+It traces the flow starting at An
+observability plan for the classifier,
+
+01:05:24.900 --> 01:05:29.205
+moving through A score on the answer, a
+version on the record?, and ending at
+
+01:05:29.205 --> 01:05:33.790
+Signed, with the open conditions listed.
+Notice how each step connects directly to
+
+01:05:33.790 --> 01:05:34.293
+the next.
+
+01:05:45.133 --> 01:05:48.908
+Platform owns the wire and the audit
+record; service teams own the quality
+
+01:05:48.908 --> 01:05:50.183
+classes and eval samples.
+
+01:05:51.333 --> 01:05:55.686
+Chapter 24's interview bank delivers 30
+questions across five levels, six
+
+01:05:55.686 --> 01:06:00.636
+each—written as direct table-talk answers
+moving from basic LLM gauges and spans at
+
+01:06:00.636 --> 01:06:04.273
+L1 up to regulated multi-cloud
+observability platforms at L5.
+
+01:06:05.400 --> 01:06:10.259
+Thirty questions across five levels test
+one arc: from a single span at L1 to
+
+01:06:10.259 --> 01:06:11.900
+regulated platforms at L5.
+
+01:06:13.067 --> 01:06:17.598
+Everything Maya takes to Friday review
+comes from runnable offline toys—ten-span
+
+01:06:17.598 --> 01:06:21.846
+requests, dictionary metrics, and local
+redactors. Start with Exercise 1 by
+
+01:06:21.846 --> 01:06:26.094
+rebuilding Figure F4 across 400 requests
+to see how histogram bucket design
+
+01:06:26.094 --> 01:06:27.567
+distorts tail percentiles.
+
+01:06:28.367 --> 01:06:32.745
+Run the 400-request histogram toy offline
+so you see exactly what bucket design can
+
+01:06:32.745 --> 01:06:33.747
+and cannot measure.
+
+01:06:44.233 --> 01:06:48.587
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:06:48.587 --> 01:06:52.521
+at Copy the starter, run it with python
+-I, moving through Check three rows
+
+01:06:52.521 --> 01:06:56.612
+against the figure, and ending at Next
+exercise. Notice how each step connects
+
+01:06:56.612 --> 01:06:57.713
+directly to the next.
+
+01:07:08.200 --> 01:07:12.734
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:07:12.734 --> 01:07:17.322
+at A number you want to put in a sentence,
+moving through Is it a row of a fixed kit
+
+01:07:17.322 --> 01:07:21.801
+figure?, and ending at Mechanism only —
+never a real service. Notice how each step
+
+01:07:21.801 --> 01:07:23.440
+connects directly to the next.
+
+01:07:34.267 --> 01:07:39.215
+Rebuild Figure F4 on 400 requests and
+verify every observability number with
+
+01:07:39.215 --> 01:07:40.257
+repeatable code.
+
+01:07:41.433 --> 01:07:46.527
+Chapter 24 closes at Priya's Friday review
+with ten connected ideas and one clear
+
+01:07:46.527 --> 01:07:51.558
+standard: a service is entitled to be
+called serving only when its owner can say
+
+01:07:51.558 --> 01:07:56.777
+what will be seen when it is wrong and how
+soon. Next, Chapter 25 turns to securing
+
+01:07:56.777 --> 01:07:57.783
+AI applications.
+
+01:07:58.600 --> 01:08:04.025
+Carry these ten observability practices
+into Chapter 25 so every security control
+
+01:08:04.025 --> 01:08:05.700
+is visible and auditable.
+
+01:08:16.200 --> 01:08:20.911
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:08:20.911 --> 01:08:25.799
+starting at A service about to be called
+serving, moving through Why and count 24.1
+
+01:08:25.799 --> 01:08:30.333
+status, 24.2 counts, and ending at Fix the
+record first. Notice how each step
+
+01:08:30.333 --> 01:08:32.100
+connects directly to the next.
+
+01:08:42.600 --> 01:08:47.103
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:08:47.103 --> 01:08:51.382
+starting at What the toy proves, moving
+through A mechanism fires — a header
+
+01:08:51.382 --> 01:08:55.941
+drops, a rule sleeps, a, and ending at
+Whether your judge is valid and your masks
+
+01:08:55.941 --> 01:08:59.150
+hold. Notice how each step connects
+directly to the next.
+
+01:09:10.000 --> 01:09:14.908
+Close Chapter 24 with one bar: prove what
+you will see when the model is wrong, and
+
+01:09:14.908 --> 01:09:15.440
+how soon.
+
+01:09:16.600 --> 01:09:22.150
+Why do multi-window SLO burn-rate alerts
+outperform simple static error thresholds?
+
+01:09:29.533 --> 01:09:34.079
+Static thresholds either cry wolf on brief
+blips or react too slowly to sustained
+
+01:09:34.079 --> 01:09:38.456
+failures. Multi-window burn-rate alerts
+page quickly when your error budget is
+
+01:09:38.456 --> 01:09:41.093
+truly threatened and stay quiet on brief
+noise.
+
+01:09:42.300 --> 01:09:46.703
+Appendix 24A preserves the 2025 first
+edition of the observability chapter word
+
+01:09:46.703 --> 01:09:50.660
+for word so nothing gets lost between
+editions. Treat it as history and
+
+01:09:50.660 --> 01:09:54.060
+implement production telemetry from the
+updated main chapter.
+
+01:09:55.200 --> 01:09:59.646
+Appendix 24A keeps the 2025 edition
+whole—read it as history and instrument
+
+01:09:59.646 --> 01:10:00.950
+from the main chapter.
+
+01:10:02.133 --> 01:10:07.075
+Appendix 24B timestamps all observability
+package versions, vendor pages, and toy-
+
+01:10:07.075 --> 01:10:11.837
+kit figures to 1 November 2026 with clear
+Documented, Secondary, and Unverified
+
+01:10:11.837 --> 01:10:15.513
+labels. Pin what you tested and always
+check live registries.
+
+01:10:16.633 --> 01:10:21.570
+Appendix 24B dates all observability
+tables to 1 November 2026—pin your SDKs
+
+01:10:21.570 --> 01:10:23.323
+and verify live registries.
+
+01:10:24.500 --> 01:10:29.763
+Lock Chapter 24 in with T-R-A-C-E:
+Taxonomy and traces, Redaction and audit,
+
+01:10:29.763 --> 01:10:35.233
+Alerts and burn rates, Cost cardinality
+and drift, and End-to-end Collector and
+
+01:10:35.233 --> 01:10:40.565
+ADR. Picture a glass-walled control room
+where every request emits correlated
+
+01:10:40.565 --> 01:10:46.243
+OpenTelemetry metrics, logs, and parent-
+child spans, passes a plant-run-count PII
+
+01:10:46.243 --> 01:10:51.713
+scrubber, sends unsampled proofs to an
+immutable audit vault, controls cost via
+
+01:10:51.713 --> 01:10:56.976
+cardinality caps and tail sampling,
+watches silent decay with Jensen-Shannon
+
+01:10:56.976 --> 01:11:02.654
+drift and continuous eval, and pages only
+on multi-window SLO burn rates. One rule
+
+01:11:02.654 --> 01:11:08.193
+anchors the chapter: a service is truly
+serving only when you know what shows up
+
+01:11:08.193 --> 01:11:10.340
+when it is wrong, and how soon.
+
+01:11:10.933 --> 01:11:16.892
+Close your eyes and say T-R-A-C-E
+back—Taxonomy and traces, Redaction and
+
+01:11:16.892 --> 01:11:22.442
+audit, Alerts and burn rates, Cost
+cardinality and drift, End-to-end
+
+01:11:22.442 --> 01:11:28.563
+Collector and ADR—and remember: HTTP 200
+never proves the answer was right.

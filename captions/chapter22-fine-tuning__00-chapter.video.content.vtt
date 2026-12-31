@@ -1,0 +1,2214 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.672
+Welcome to Chapter 22: Fine-Tuning and
+Post-Training. Across 24 sections and all
+
+00:00:05.672 --> 00:00:10.780
+102 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:10.780 --> 00:00:16.081
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.081 --> 00:00:16.340
+end.
+
+00:00:16.833 --> 00:00:21.258
+Chapter 22 opens on Sunday night with Maya
+Chen reading a one-line fine-tuning
+
+00:00:21.258 --> 00:00:25.513
+proposal under her dispute-ticket
+classifier that sorts 2.4 million tickets
+
+00:00:25.513 --> 00:00:30.278
+a month. Priya responds with six questions
+that set the standard for the week: prove
+
+00:00:30.278 --> 00:00:34.873
+whether changing weights is even warranted
+before you spend a dollar on training.
+
+00:00:35.667 --> 00:00:40.365
+Trace Maya's week turning a one-line
+tuning pitch into a disciplined, evidence-
+
+00:00:40.365 --> 00:00:41.317
+backed decision.
+
+00:00:51.800 --> 00:00:56.549
+Take a look at this diagram from the book
+on 22.0 The Story That Frames This
+
+00:00:56.549 --> 00:01:01.297
+Chapter. It traces the flow starting at
+Baseline measured 18 months earlier,
+
+00:01:01.297 --> 00:01:06.109
+moving through Programme 5 months, 3
+engineers, and ending at Student 94.1 at
+
+00:01:06.109 --> 00:01:10.420
+1/22 of the cost. Notice how each step
+connects directly to the next.
+
+00:01:20.933 --> 00:01:25.462
+Take a look at this diagram from the book
+on One spine, and where each failure goes.
+
+00:01:25.462 --> 00:01:29.882
+It traces the flow starting at Re-baseline
+today best prompt and retrieval on the,
+
+00:01:29.882 --> 00:01:33.817
+moving through What did the failed case
+need?, and ending at Proceed with
+
+00:01:33.817 --> 00:01:37.213
+conditions. Notice how each step connects
+directly to the next.
+
+00:01:47.700 --> 00:01:51.795
+Take a look at this diagram from the book
+on 22.0 The Story That Frames This
+
+00:01:51.795 --> 00:01:55.837
+Chapter. It traces the flow starting at
+Decide what the tune is for, moving
+
+00:01:55.837 --> 00:02:00.094
+through Build the data and the run, and
+ending at Next adapter. Notice how each
+
+00:02:00.094 --> 00:02:01.980
+step connects directly to the next.
+
+00:02:12.467 --> 00:02:16.030
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:02:16.030 --> 00:02:19.881
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:02:19.881 --> 00:02:23.781
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:02:23.781 --> 00:02:26.237
+Notice how each step connects directly to
+the next.
+
+00:02:37.067 --> 00:02:40.844
+A fine-tuning proposal earns a yes only
+when runnable proof beats your re-
+
+00:02:40.844 --> 00:02:42.427
+baselined prompt and retriever.
+
+00:02:43.600 --> 00:02:48.470
+The Chapter 22 jargon table follows Maya's
+week in order: training stages and low-
+
+00:02:48.470 --> 00:02:53.399
+rank vocabulary first, then preference and
+reward tuning, data audits, catastrophic
+
+00:02:53.399 --> 00:02:57.200
+forgetting, multi-adapter serving, cost
+ledgers, and governance.
+
+00:02:58.333 --> 00:03:04.375
+Follow the glossary along the exact
+lifecycle of a tuned model: train, verify,
+
+00:03:04.375 --> 00:03:06.543
+serve, maintain, and govern.
+
+00:03:07.700 --> 00:03:12.573
+The most common fine-tuning mistake is
+changing weights too early. Section 22.1
+
+00:03:12.573 --> 00:03:17.385
+lays out a strict decision ladder: first
+re-baseline your prompt and retrieval
+
+00:03:17.385 --> 00:03:22.443
+properly, then ask whether you need fine-
+tuning for behaviour or distillation for
+
+00:03:22.443 --> 00:03:23.800
+lower per-answer cost.
+
+00:03:24.600 --> 00:03:28.962
+Climb the ladder in order so you never pay
+training and maintenance costs for a
+
+00:03:28.962 --> 00:03:29.790
+promptable fix.
+
+00:03:40.300 --> 00:03:44.704
+Take a look at this diagram from the book
+on The branch that reframed the story:
+
+00:03:44.704 --> 00:03:48.997
+quality or cost. It traces the flow
+starting at Rung 1 — prompting hours, undo
+
+00:03:48.997 --> 00:03:53.511
+at once, moving through Rung 2 — retrieval
+days, undo at once, and ending at Fixes
+
+00:03:53.511 --> 00:03:57.805
+cost and speed at fixed quality. Notice
+how each step connects directly to the
+
+00:03:57.805 --> 00:03:58.080
+next.
+
+00:04:08.567 --> 00:04:13.630
+Take a look at this diagram from the book
+on 22.1 The Decision — Prompt, Retrieve,
+
+00:04:13.630 --> 00:04:18.261
+Tune, or Distil. It traces the flow
+starting at Tuned model scores 0.921 on
+
+00:04:18.261 --> 00:04:23.078
+30000 cases, moving through Compared with
+which number?, and ending at reject.
+
+00:04:23.078 --> 00:04:26.227
+Notice how each step connects directly to
+the next.
+
+00:04:36.733 --> 00:04:41.940
+Take a look at this diagram from the book
+on 22.1 The Decision — Prompt, Retrieve,
+
+00:04:41.940 --> 00:04:46.513
+Tune, or Distil. It traces the flow
+starting at Tuned 0.960 against best
+
+00:04:46.513 --> 00:04:51.593
+untuned 0.947, moving through 300 cases —
+resolves 0.045, and ending at The gate
+
+00:04:51.593 --> 00:04:56.546
+moves on to the retention check. Notice
+how each step connects directly to the
+
+00:04:56.546 --> 00:04:56.863
+next.
+
+00:05:07.367 --> 00:05:12.241
+Take a look at this diagram from the book
+on 22.1 The Decision — Prompt, Retrieve,
+
+00:05:12.241 --> 00:05:16.581
+Tune, or Distil. It traces the flow
+starting at tuned, comparison, cases,
+
+00:05:16.581 --> 00:05:21.040
+retention drop, moving through gain =
+tuned minus comparison, and ending at
+
+00:05:21.040 --> 00:05:24.607
+proceed. Notice how each step connects
+directly to the next.
+
+00:05:35.100 --> 00:05:39.496
+Take a look at this diagram from the book
+on The gate for a distillation. It traces
+
+00:05:39.496 --> 00:05:43.256
+the flow starting at Student score,
+teacher score, drop, moving through
+
+00:05:43.256 --> 00:05:47.652
+Teacher minus student is above 0.01?, and
+ending at The saving then decides whether
+
+00:05:47.652 --> 00:05:51.200
+to ship (22.10. Notice how each step
+connects directly to the next.
+
+00:06:02.033 --> 00:06:06.171
+Climb the ladder in order: prompt,
+retrieve, then tune for behaviour or
+
+00:06:06.171 --> 00:06:07.103
+distil for cost.
+
+00:06:08.267 --> 00:06:13.209
+You do not replace a car engine to fix an
+empty fuel tank. Section 22.2 sorts
+
+00:06:13.209 --> 00:06:17.702
+sampled errors by what each failure
+actually needs: missing facts need
+
+00:06:17.702 --> 00:06:22.388
+retrieval, not weights, and the share of
+truly tunable errors sets a hard
+
+00:06:22.388 --> 00:06:26.047
+arithmetic ceiling on how much fine-tuning
+can ever help.
+
+00:06:26.833 --> 00:06:31.642
+Sort your errors first because the tunable
+share puts a hard arithmetic ceiling on
+
+00:06:31.642 --> 00:06:32.463
+any fine-tune.
+
+00:06:42.967 --> 00:06:48.358
+Take a look at this diagram from the book
+on 22.2 What Fine-Tuning Can and Cannot
+
+00:06:48.358 --> 00:06:53.815
+Fix. It traces the flow starting at 400
+sampled errors, moving through 188 missing
+
+00:06:53.815 --> 00:06:59.140
+policy fact, and ending at Rung 3 — a tune
+may be proposed. Notice how each step
+
+00:06:59.140 --> 00:07:01.137
+connects directly to the next.
+
+00:07:11.633 --> 00:07:16.695
+Take a look at this diagram from the book
+on The ceiling is arithmetic. It traces
+
+00:07:16.695 --> 00:07:21.569
+the flow starting at Error rate 0.100,
+moving through Tunable share 18 percent
+
+00:07:21.569 --> 00:07:26.444
+(72 of 400, and ending at The other 82
+percent of errors are untouched. Notice
+
+00:07:26.444 --> 00:07:29.193
+how each step connects directly to the
+next.
+
+00:07:39.700 --> 00:07:44.601
+Take a look at this diagram from the book
+on 22.2 What Fine-Tuning Can and Cannot
+
+00:07:44.601 --> 00:07:49.380
+Fix. It traces the flow starting at One
+sampled error, moving through Is a fact
+
+00:07:49.380 --> 00:07:54.160
+missing or out of date?, and ending at
+Beyond the base model — change the model
+
+00:07:54.160 --> 00:07:57.790
+or task. Notice how each step connects
+directly to the next.
+
+00:08:08.300 --> 00:08:13.418
+Take a look at this diagram from the book
+on The one legitimate argument that is
+
+00:08:13.418 --> 00:08:18.345
+often overlooked. It traces the flow
+starting at 4,000-token block, 500-token
+
+00:08:18.345 --> 00:08:23.591
+question, moving through Plain — 4.500 per
+call, and ending at 133,334 calls for a
+
+00:08:23.591 --> 00:08:28.390
+one-time cost of 20000. Notice how each
+step connects directly to the next.
+
+00:08:38.900 --> 00:08:43.485
+Take a look at this diagram from the book
+on 22.2 What Fine-Tuning Can and Cannot
+
+00:08:43.485 --> 00:08:47.958
+Fix. It traces the flow starting at ERRS —
+category, count, need, tunable flag,
+
+00:08:47.958 --> 00:08:52.713
+moving through total = sum of the counts,
+and ending at Change one flag in the list.
+
+00:08:52.713 --> 00:08:55.600
+Notice how each step connects directly to
+the next.
+
+00:09:06.433 --> 00:09:10.929
+The ceiling is arithmetic—sort your errors
+before tuning so you never replace an
+
+00:09:10.929 --> 00:09:12.333
+engine for an empty tank.
+
+00:09:13.500 --> 00:09:18.874
+Why does Section 22.1 require a full re-
+baseline before measuring any fine-tuning
+
+00:09:18.874 --> 00:09:19.660
+improvement?
+
+00:09:27.067 --> 00:09:31.455
+Because comparing a fine-tune against a
+weak prompt credits weight training with
+
+00:09:31.455 --> 00:09:36.008
+gains you could have gotten cheaply from
+prompting or retrieval. Always re-baseline
+
+00:09:36.008 --> 00:09:36.337
+first.
+
+00:09:37.533 --> 00:09:42.248
+Instead of reprinting an entire textbook,
+LoRA freezes the base model and trains a
+
+00:09:42.248 --> 00:09:47.021
+thin low-rank strip—about 0.8 percent of
+the parameters. That cuts optimizer memory
+
+00:09:47.021 --> 00:09:50.643
+dramatically while keeping the shared base
+intact across tasks.
+
+00:09:51.433 --> 00:09:55.765
+See why a thin low-rank strip beats
+rewriting the entire base model for most
+
+00:09:55.765 --> 00:09:56.733
+production tasks.
+
+00:10:07.233 --> 00:10:12.497
+Take a look at this diagram from the book
+on 22.3 The Methods. It traces the flow
+
+00:10:12.497 --> 00:10:17.370
+starting at W frozen, A random, B all
+zeros, moving through Output with B =
+
+00:10:17.370 --> 00:10:22.764
+zeros — W x + s B A x, and ending at Rank
+of B A is at most r. Notice how each step
+
+00:10:22.764 --> 00:10:24.713
+connects directly to the next.
+
+00:10:35.200 --> 00:10:41.693
+Take a look at this diagram from the book
+on 22.3 The Methods. It traces the flow
+
+00:10:41.693 --> 00:10:48.186
+starting at One layer, rank 16, moving
+through Query — 16 x = 131,072, and ending
+
+00:10:48.186 --> 00:10:54.439
+at 0.170 percent of 8.0 billion. Notice
+how each step connects directly to the
+
+00:10:54.439 --> 00:10:54.840
+next.
+
+00:11:05.333 --> 00:11:09.972
+Take a look at this diagram from the book
+on 22.3 The Methods. It traces the flow
+
+00:11:09.972 --> 00:11:14.381
+starting at Start at r = 16, moving
+through Train, read the curves, score the
+
+00:11:14.381 --> 00:11:18.963
+held-out set, and ending at Weigh the cost
+— the earlier edition says it rarely.
+
+00:11:18.963 --> 00:11:21.883
+Notice how each step connects directly to
+the next.
+
+00:11:32.400 --> 00:11:38.486
+Take a look at this diagram from the book
+on 22.3 The Methods. It traces the flow
+
+00:11:38.486 --> 00:11:44.122
+starting at Same assumptions — 16-bit
+weights and gradients, moving through
+
+00:11:44.122 --> 00:11:50.208
+Memory floor at rank 16, and ending at
+Rank 128 on a 16-bit base — 17.3 GB floor.
+
+00:11:50.208 --> 00:11:54.040
+Notice how each step connects directly to
+the next.
+
+00:12:04.533 --> 00:12:10.225
+Take a look at this diagram from the book
+on 22.3 The Methods. It traces the flow
+
+00:12:10.225 --> 00:12:15.846
+starting at A behaviour gap to close,
+moving through Experts can write one right
+
+00:12:15.846 --> 00:12:21.468
+answer per input?, and ending at Cost or
+latency at fixed quality — distillation
+
+00:12:21.468 --> 00:12:25.543
+(22.6. Notice how each step connects
+directly to the next.
+
+00:12:36.033 --> 00:12:40.527
+Take a look at this diagram from the book
+on When the shape is preference, not
+
+00:12:40.527 --> 00:12:45.021
+supervision. It traces the flow starting
+at Experts have judged model outputs,
+
+00:12:45.021 --> 00:12:49.458
+moving through Can they write the one
+canonical answer?, and ending at Do not
+
+00:12:49.458 --> 00:12:53.663
+pick one answer arbitrarily from a
+ranking. Notice how each step connects
+
+00:12:53.663 --> 00:12:54.873
+directly to the next.
+
+00:13:05.700 --> 00:13:10.765
+Keep the printed textbook frozen and train
+a thin LoRA strip of roughly 0.8 percent
+
+00:13:10.765 --> 00:13:11.680
+of the weights.
+
+00:13:12.833 --> 00:13:17.799
+An adapter of 13.6 million numbers is
+completely obedient: any flaw in your
+
+00:13:17.799 --> 00:13:23.162
+training rows gets taught and rewarded.
+Section 22.4 makes data auditing the main
+
+00:13:23.162 --> 00:13:28.326
+job—counting duplicates, label conflicts,
+format drift, and train-eval leakage
+
+00:13:28.326 --> 00:13:30.113
+before a single epoch runs.
+
+00:13:30.900 --> 00:13:35.672
+Audit your rows ruthlessly because a LoRA
+adapter will faithfully learn every flaw
+
+00:13:35.672 --> 00:13:36.370
+you feed it.
+
+00:13:46.867 --> 00:13:52.408
+Take a look at this diagram from the book
+on 22.4 The Data Is the Whole Job. It
+
+00:13:52.408 --> 00:13:57.949
+traces the flow starting at 1000 rows
+received, moving through Exact copies out
+
+00:13:57.949 --> 00:14:03.491
+— 960 left, and ending at Still wrong in
+the 840 — about 0.099 (toy. Notice how
+
+00:14:03.491 --> 00:14:06.297
+each step connects directly to the next.
+
+00:14:16.800 --> 00:14:21.527
+Take a look at this diagram from the book
+on 22.4 The Data Is the Whole Job. It
+
+00:14:21.527 --> 00:14:25.715
+traces the flow starting at A gap to
+teach, moving through Do you have
+
+00:14:25.715 --> 00:14:30.622
+production outputs experts can correct?,
+and ending at Never use synthetic rows to
+
+00:14:30.622 --> 00:14:34.930
+discover categories. Notice how each step
+connects directly to the next.
+
+00:14:45.433 --> 00:14:50.296
+Take a look at this diagram from the book
+on 22.4 The Data Is the Whole Job. It
+
+00:14:50.296 --> 00:14:55.467
+traces the flow starting at 60000 points,
+11 percent flipped, moving through Learner
+
+00:14:55.467 --> 00:15:00.391
+that copies — 1 neighbour, and ending at
+Random noise was outvoted; a systematic
+
+00:15:00.391 --> 00:15:04.453
+one would not. Notice how each step
+connects directly to the next.
+
+00:15:14.967 --> 00:15:20.263
+Take a look at this diagram from the book
+on 22.4 The Data Is the Whole Job. It
+
+00:15:20.263 --> 00:15:25.693
+traces the flow starting at 930 distinct
+rows, moving through Random by row — 726
+
+00:15:25.693 --> 00:15:30.989
+train, 204 held-out, and ending at Guard
+says ok. Notice how each step connects
+
+00:15:30.989 --> 00:15:32.397
+directly to the next.
+
+00:15:42.900 --> 00:15:47.585
+Take a look at this diagram from the book
+on 22.4 The Data Is the Whole Job. It
+
+00:15:47.585 --> 00:15:52.330
+traces the flow starting at Two experts
+label the same 200 items, moving through
+
+00:15:52.330 --> 00:15:57.134
+Compute observed and chance agreement, and
+ending at Label again; do not add more
+
+00:15:57.134 --> 00:16:00.870
+data first. Notice how each step connects
+directly to the next.
+
+00:16:11.367 --> 00:16:17.750
+Take a look at this diagram from the book
+on The shape of the records. It traces the
+
+00:16:17.750 --> 00:16:23.601
+flow starting at rows22 — 1000 rows,
+moving through dedup22 — 930, and ending
+
+00:16:23.601 --> 00:16:29.757
+at LeakError22 stops the run. Notice how
+each step connects directly to the next.
+
+00:16:40.600 --> 00:16:45.330
+The data is the whole job—audit every row
+before training because 13.6 million
+
+00:16:45.330 --> 00:16:47.270
+adapter numbers obey every flaw.
+
+00:16:48.433 --> 00:16:52.783
+What does the ceiling is arithmetic mean
+when deciding whether to fine-tune?
+
+00:17:00.167 --> 00:17:04.547
+When you sort sampled errors by cause,
+fine-tuning can only fix the tunable
+
+00:17:04.547 --> 00:17:09.337
+behavioural slice—never missing facts or
+broken retrieval. That tunable share sets
+
+00:17:09.337 --> 00:17:11.907
+a hard arithmetic ceiling on possible
+gains.
+
+00:17:13.100 --> 00:17:17.724
+When a fine-tuning run starts, never trust
+a falling training loss by itself. Read
+
+00:17:17.724 --> 00:17:21.784
+two numbers at every checkpoint: when
+training loss keeps dropping while
+
+00:17:21.784 --> 00:17:25.787
+validation loss turns up, the adapter has
+started memorising instead of
+
+00:17:25.787 --> 00:17:26.520
+generalising.
+
+00:17:27.333 --> 00:17:31.153
+Always pair training and validation curves
+at every checkpoint so you pick the
+
+00:17:31.153 --> 00:17:32.083
+generalising model.
+
+00:17:42.600 --> 00:17:48.486
+Take a look at this diagram from the book
+on 22.5 Running the Job and Reading the
+
+00:17:48.486 --> 00:17:54.008
+Curves. It traces the flow starting at
+Epoch 1 train 0.617 validation 0.685,
+
+00:17:54.008 --> 00:17:59.530
+moving through Epoch 4, the best train
+0.474 validation 0.677, and ending at
+
+00:17:59.530 --> 00:18:04.834
+Accuracy still 0.62 — it does not warn
+you. Notice how each step connects
+
+00:18:04.834 --> 00:18:06.360
+directly to the next.
+
+00:18:16.867 --> 00:18:21.659
+Take a look at this diagram from the book
+on 22.5 Running the Job and Reading the
+
+00:18:21.659 --> 00:18:26.393
+Curves. It traces the flow starting at
+Mean token loss falls from 2.018 to under
+
+00:18:26.393 --> 00:18:30.831
+0.13, moving through What happened to the
+answer-token loss?, and ending at
+
+00:18:30.831 --> 00:18:35.564
+Continue, and check retention in 22.7.
+Notice how each step connects directly to
+
+00:18:35.564 --> 00:18:36.097
+the next.
+
+00:18:46.600 --> 00:18:51.126
+Take a look at this diagram from the book
+on 22.5 Running the Job and Reading the
+
+00:18:51.126 --> 00:18:55.820
+Curves. It traces the flow starting at Two
+curves and a task metric at a checkpoint,
+
+00:18:55.820 --> 00:19:00.458
+moving through Held-out loss falling?, and
+ending at Loss counts the wrong tokens —
+
+00:19:00.458 --> 00:19:04.370
+see 22.1 and 22.2. Notice how each step
+connects directly to the next.
+
+00:19:14.867 --> 00:19:19.395
+Take a look at this diagram from the book
+on The alarm, and what it cost to build.
+
+00:19:19.395 --> 00:19:23.536
+It traces the flow starting at New
+checkpoint, moving through Mean loss and
+
+00:19:23.536 --> 00:19:28.064
+task accuracy read, and ending at Train
+on. Notice how each step connects directly
+
+00:19:28.064 --> 00:19:28.727
+to the next.
+
+00:19:39.567 --> 00:19:44.164
+Never trust training loss alone—watch
+validation loss at every checkpoint and
+
+00:19:44.164 --> 00:19:45.717
+pick the best generaliser.
+
+00:19:46.900 --> 00:19:51.536
+While fine-tuning usually chases accuracy,
+distillation targets unit cost: teaching a
+
+00:19:51.536 --> 00:19:55.736
+small, fast student model from a strong
+system that already works. Figure F10
+
+00:19:55.736 --> 00:20:00.263
+shows the load-bearing step is filtering
+teacher outputs so the student learns only
+
+00:20:00.263 --> 00:20:01.190
+verified answers.
+
+00:20:02.000 --> 00:20:06.828
+Filter every teacher output before student
+training so distillation slashes cost
+
+00:20:06.828 --> 00:20:08.880
+without inheriting teacher errors.
+
+00:20:19.367 --> 00:20:24.808
+Take a look at this diagram from the book
+on 22.6 Distillation — the Strongest
+
+00:20:24.808 --> 00:20:30.389
+Economic Case. It traces the flow starting
+at 1000 teacher outputs 947 right, 53
+
+00:20:30.389 --> 00:20:35.552
+wrong, moving through Validator, and
+ending at Share wrong 0.0139, student
+
+00:20:35.552 --> 00:20:40.087
+error 0.0509. Notice how each step
+connects directly to the next.
+
+00:20:50.600 --> 00:20:54.965
+Take a look at this diagram from the book
+on 22.6 Distillation — the Strongest
+
+00:20:54.965 --> 00:20:59.497
+Economic Case. It traces the flow starting
+at What can you reach of the teacher?,
+
+00:20:59.497 --> 00:21:04.085
+moving through Capture outputs, filter,
+fine-tune, and ending at No stored outputs
+
+00:21:04.085 --> 00:21:08.450
+— the filter has no place. Notice how each
+step connects directly to the next.
+
+00:21:18.933 --> 00:21:23.164
+Take a look at this diagram from the book
+on 22.6 Distillation — the Strongest
+
+00:21:23.164 --> 00:21:27.502
+Economic Case. It traces the flow starting
+at Candidate student and its teacher,
+
+00:21:27.502 --> 00:21:31.732
+moving through Gives up at most 0.01
+against the teacher?, and ending at Ship,
+
+00:21:31.732 --> 00:21:36.125
+and write the break-even in the record.
+Notice how each step connects directly to
+
+00:21:36.125 --> 00:21:36.613
+the next.
+
+00:21:47.433 --> 00:21:51.156
+Distillation is the strongest economic
+case for tuning—just remember that
+
+00:21:51.156 --> 00:21:53.093
+filtering the teacher is load-bearing.
+
+00:21:54.267 --> 00:21:58.681
+What does it mean when training loss keeps
+falling while validation loss turns
+
+00:21:58.681 --> 00:21:59.077
+upward?
+
+00:22:06.467 --> 00:22:10.665
+It means the adapter has shifted from
+learning to memorising the training rows.
+
+00:22:10.665 --> 00:22:14.757
+Pick the earlier checkpoint at minimum
+validation loss and confirm it on real
+
+00:22:14.757 --> 00:22:15.767
+evaluation metrics.
+
+00:22:16.967 --> 00:22:21.567
+A higher target score alone never earns a
+production rollout. Section 22.7 requires
+
+00:22:21.567 --> 00:22:25.447
+four readings before issuing a
+verdict—including retention suites that
+
+00:22:25.447 --> 00:22:29.936
+catch catastrophic forgetting, as Figure
+F9 demonstrates when three tunes achieve
+
+00:22:29.936 --> 00:22:33.207
+the same target lift with very different
+collateral damage.
+
+00:22:34.000 --> 00:22:37.898
+Never ship on target lift alone—run
+retention and safety checks to expose
+
+00:22:37.898 --> 00:22:39.180
+catastrophic forgetting.
+
+00:22:49.667 --> 00:22:54.627
+Take a look at this diagram from the book
+on Catastrophic forgetting, and the story
+
+00:22:54.627 --> 00:22:59.528
+that gave it a price. It traces the flow
+starting at A tuned model, moving through
+
+00:22:59.528 --> 00:23:04.309
+1 Target gain on held-out merchants, and
+ending at One verdict with its reasons.
+
+00:23:04.309 --> 00:23:07.357
+Notice how each step connects directly to
+the next.
+
+00:23:17.867 --> 00:23:23.831
+Take a look at this diagram from the book
+on The retention set, built before the
+
+00:23:23.831 --> 00:23:29.720
+run. It traces the flow starting at Gains
+0.064 to 0.075 on 300 held-out cases,
+
+00:23:29.720 --> 00:23:35.535
+moving through Full fine-tune, k 0.30
+worst drop 0.090, and ending at Proceed.
+
+00:23:35.535 --> 00:23:39.337
+Notice how each step connects directly to
+the next.
+
+00:23:49.833 --> 00:23:55.143
+Take a look at this diagram from the book
+on 22.7 Evaluating a Fine-Tune. It traces
+
+00:23:55.143 --> 00:24:00.261
+the flow starting at LoRA, high rate, k
+0.10, moving through Which retention set
+
+00:24:00.261 --> 00:24:05.314
+was run?, and ending at Ships, and the
+German drop goes unseen. Notice how each
+
+00:24:05.314 --> 00:24:07.553
+step connects directly to the next.
+
+00:24:18.067 --> 00:24:23.829
+Take a look at this diagram from the book
+on 22.7 Evaluating a Fine-Tune. It traces
+
+00:24:23.829 --> 00:24:29.106
+the flow starting at Tuned model scores
+0.921 on 30000 cases, moving through
+
+00:24:29.106 --> 00:24:34.730
+Compared with the stale baseline, 0.912,
+and ending at The best untuned one — the
+
+00:24:34.730 --> 00:24:39.937
+first answer was wrong. Notice how each
+step connects directly to the next.
+
+00:24:50.433 --> 00:24:54.801
+Take a look at this diagram from the book
+on A review that can refuse. It traces the
+
+00:24:54.801 --> 00:24:59.012
+flow starting at A review card for one
+tuned candidate, moving through Comparison
+
+00:24:59.012 --> 00:25:02.704
+is the best untuned, and recent?, and
+ending at Verdict, with the three
+
+00:25:02.704 --> 00:25:06.603
+measurements beside it. Notice how each
+step connects directly to the next.
+
+00:25:17.433 --> 00:25:22.742
+Same target gain can hide catastrophic
+forgetting—check all four verdict gates
+
+00:25:22.742 --> 00:25:24.783
+before shipping a tuned model.
+
+00:25:25.967 --> 00:25:30.236
+Think of multi-adapter serving like a
+print shop: one big press running a rack
+
+00:25:30.236 --> 00:25:34.615
+of thin plates. Serving multiple LoRA
+adapters on a single shared base amortises
+
+00:25:34.615 --> 00:25:38.775
+GPU cost cleanly, as long as you verify
+what vLLM documents and test adapter
+
+00:25:38.775 --> 00:25:40.417
+switching under your own load.
+
+00:25:41.233 --> 00:25:46.249
+Share one base model across thin LoRA
+plates to cut GPU footprint without losing
+
+00:25:46.249 --> 00:25:47.503
+task specialisation.
+
+00:25:58.000 --> 00:26:02.355
+Take a look at this diagram from the book
+on Why one base can carry many adapters.
+
+00:26:02.355 --> 00:26:06.497
+It traces the flow starting at Eleven
+tenants, eleven tuned behaviours, moving
+
+00:26:06.497 --> 00:26:10.586
+through Eleven full deployments, and
+ending at One model to run, eleven files
+
+00:26:10.586 --> 00:26:14.250
+with a base each. Notice how each step
+connects directly to the next.
+
+00:26:24.733 --> 00:26:29.893
+Take a look at this diagram from the book
+on 22.8 Serving — Adapters and Multi-
+
+00:26:29.893 --> 00:26:35.379
+Tenancy. It traces the flow starting at 40
+requests from six tenants, moving through
+
+00:26:35.379 --> 00:26:40.734
+Cache of 2 21 cold loads, and ending at
+4.12 units a request. Notice how each step
+
+00:26:40.734 --> 00:26:42.693
+connects directly to the next.
+
+00:26:53.200 --> 00:26:58.357
+Take a look at this diagram from the book
+on The base moves: Figure F12, row 4. It
+
+00:26:58.357 --> 00:27:03.075
+traces the flow starting at Provider
+retires the base model, moving through
+
+00:27:03.075 --> 00:27:08.043
+Move a staging server to the new base, and
+ending at Registry points at the new
+
+00:27:08.043 --> 00:27:11.880
+adapters. Notice how each step connects
+directly to the next.
+
+00:27:22.367 --> 00:27:26.671
+Take a look at this diagram from the book
+on Rollback is a registry edit. It traces
+
+00:27:26.671 --> 00:27:31.027
+the flow starting at A tenant reports that
+its adapter is wrong, moving through Edit
+
+00:27:31.027 --> 00:27:35.072
+the registry, and ending at Cheaper, and
+the tenant loses its tuned behaviour.
+
+00:27:35.072 --> 00:27:37.717
+Notice how each step connects directly to
+the next.
+
+00:27:48.233 --> 00:27:53.049
+Take a look at this diagram from the book
+on 22.8 Serving — Adapters and Multi-
+
+00:27:53.049 --> 00:27:57.682
+Tenancy. It traces the flow starting at
+Manifest of an adapter — base, rank,
+
+00:27:57.682 --> 00:28:02.620
+review, moving through Base equals the
+server's base?, and ending at Server loads
+
+00:28:02.620 --> 00:28:07.253
+it on the first request. Notice how each
+step connects directly to the next.
+
+00:28:18.100 --> 00:28:22.643
+Run one shared base press with thin LoRA
+plates—and verify your serving engine's
+
+00:28:22.643 --> 00:28:24.120
+real multi-adapter limits.
+
+00:28:25.300 --> 00:28:29.680
+Why is filtering teacher outputs called
+the load-bearing step in distillation?
+
+00:28:37.067 --> 00:28:41.422
+Because a student model copies every
+mistake the teacher makes. Filtering
+
+00:28:41.422 --> 00:28:46.375
+teacher outputs first ensures distillation
+slashes unit cost without baking teacher
+
+00:28:46.375 --> 00:28:47.807
+errors into the student.
+
+00:28:49.000 --> 00:28:53.898
+Training once is cheap; maintaining a
+tuned model for years is the line item
+
+00:28:53.898 --> 00:28:58.731
+almost everyone leaves out. External
+clocks—base-model deprecations, policy
+
+00:28:58.731 --> 00:29:03.629
+changes, and drift—force recurring re-
+tunes, which Figure F13 puts into one
+
+00:29:03.629 --> 00:29:05.240
+honest multi-year ledger.
+
+00:29:06.033 --> 00:29:10.157
+Price the external clocks in Figure F13 so
+maintenance never blindsides your fine-
+
+00:29:10.157 --> 00:29:11.213
+tuning business case.
+
+00:29:21.700 --> 00:29:26.868
+Take a look at this diagram from the book
+on 22.9 The Maintenance Cost Nobody
+
+00:29:26.868 --> 00:29:32.036
+Budgets. It traces the flow starting at
+Ledger rule — adapters times 2 cycles
+
+00:29:32.036 --> 00:29:37.606
+times 3500, moving through 2 cycles 7000
+units, and ending at Twenty prompt edits —
+
+00:29:37.606 --> 00:29:42.170
+20 units a year. Notice how each step
+connects directly to the next.
+
+00:29:52.667 --> 00:29:56.480
+Take a look at this diagram from the book
+on Why the forced cycles arrive together.
+
+00:29:56.480 --> 00:30:00.201
+It traces the flow starting at A prompt
+edit, moving through Change the text, and
+
+00:30:00.201 --> 00:30:03.922
+ending at A dependency for as long as it
+is served. Notice how each step connects
+
+00:30:03.922 --> 00:30:04.887
+directly to the next.
+
+00:30:15.400 --> 00:30:19.677
+Take a look at this diagram from the book
+on 22.9 The Maintenance Cost Nobody
+
+00:30:19.677 --> 00:30:24.175
+Budgets. It traces the flow starting at
+Review 400 tickets from this week, moving
+
+00:30:24.175 --> 00:30:28.674
+through Count the correct ones, and ending
+at Keep watching. Notice how each step
+
+00:30:28.674 --> 00:30:30.340
+connects directly to the next.
+
+00:30:40.833 --> 00:30:44.868
+Take a look at this diagram from the book
+on Refresh, retire or move: ask the ladder
+
+00:30:44.868 --> 00:30:48.663
+again, and ask it first. It traces the
+flow starting at Base retirement notice,
+
+00:30:48.663 --> 00:30:52.458
+moving through Old tune against today's
+best untuned — any gain?, and ending at
+
+00:30:52.458 --> 00:30:56.253
+Ship the refreshed adapter. Notice how
+each step connects directly to the next.
+
+00:31:07.100 --> 00:31:11.633
+Training is a one-time bill, but
+maintenance runs on clocks you do not
+
+00:31:11.633 --> 00:31:13.900
+own—put Figure F13 in the proposal.
+
+00:31:15.067 --> 00:31:20.053
+Fine-tuning is fundamentally a cost and
+security decision: it rarely pays back on
+
+00:31:20.053 --> 00:31:24.485
+quality alone, winning instead when
+request volume crosses break-even in
+
+00:31:24.485 --> 00:31:29.471
+Figure F11. Rank every line of the bill by
+size and protect training data against
+
+00:31:29.471 --> 00:31:31.257
+poisoning and tenant leakage.
+
+00:31:32.067 --> 00:31:37.115
+Compute your Figure F11 break-even volume
+and lock down training pipelines against
+
+00:31:37.115 --> 00:31:37.977
+poisoned rows.
+
+00:31:48.467 --> 00:31:54.101
+Take a look at this diagram from the book
+on 22.10 Cost, Scaling, Security, and
+
+00:31:54.101 --> 00:32:00.022
+Cloud. It traces the flow starting at One-
+time cost — 224960 units, moving through
+
+00:32:00.022 --> 00:32:05.799
+Dataset curation 200000, 88.9 percent, and
+ending at The price of a labelled row.
+
+00:32:05.799 --> 00:32:09.437
+Notice how each step connects directly to
+the next.
+
+00:32:19.933 --> 00:32:24.440
+Take a look at this diagram from the book
+on 22.10 Cost, Scaling, Security, and
+
+00:32:24.440 --> 00:32:29.061
+Cloud. It traces the flow starting at Does
+it remove a cost already paid?, moving
+
+00:32:29.061 --> 00:32:33.625
+through Distillation shape — price per
+item times volume, and ending at Does not
+
+00:32:33.625 --> 00:32:38.303
+pay — stay on the lower rungs. Notice how
+each step connects directly to the next.
+
+00:32:48.800 --> 00:32:54.307
+Take a look at this diagram from the book
+on 22.10 Cost, Scaling, Security, and
+
+00:32:54.307 --> 00:33:00.024
+Cloud. It traces the flow starting at One
+call — 4000 + 500 tokens, moving through
+
+00:33:00.024 --> 00:33:05.810
+Plain 4.500 units, and ending at At 78904
+tickets a day — 1.7 days. Notice how each
+
+00:33:05.810 --> 00:33:08.250
+step connects directly to the next.
+
+00:33:18.733 --> 00:33:23.728
+Take a look at this diagram from the book
+on 22.10 Cost, Scaling, Security, and
+
+00:33:23.728 --> 00:33:28.912
+Cloud. It traces the flow starting at Data
+leaves the boundary, moving through PII
+
+00:33:28.912 --> 00:33:33.906
+scan, lineage — 25.8 and 33.7, and ending
+at Read the terms, file them, name an
+
+00:33:33.906 --> 00:33:37.573
+owner. Notice how each step connects
+directly to the next.
+
+00:33:48.400 --> 00:33:52.781
+Fine-tuning pays off past break-even—rank
+every cost line honestly and guard your
+
+00:33:52.781 --> 00:33:54.350
+training data from poisoning.
+
+00:33:55.533 --> 00:33:59.307
+Why can two fine-tunes with identical
+target-slice gains still produce
+
+00:33:59.307 --> 00:34:01.193
+completely different ship verdicts?
+
+00:34:08.600 --> 00:34:12.689
+Because one checkpoint can preserve
+general skills while another suffers
+
+00:34:12.689 --> 00:34:17.005
+catastrophic forgetting on retention or
+safety suites. Always check all four
+
+00:34:17.005 --> 00:34:19.220
+verdict gates, never target lift alone.
+
+00:34:20.433 --> 00:34:25.412
+When a task has no single right answer,
+ranked preference pairs beat rigid labels.
+
+00:34:25.412 --> 00:34:30.330
+Section 22.11 compares Direct Preference
+Optimization against the classic reward-
+
+00:34:30.330 --> 00:34:35.248
+model pipeline, using Figure F8 to show
+why expert agreement on pairs still makes
+
+00:34:35.248 --> 00:34:36.523
+or breaks the result.
+
+00:34:37.333 --> 00:34:41.538
+Use ranked pairs and DPO when comparing
+better versus worse is clearer than
+
+00:34:41.538 --> 00:34:42.883
+writing one gold answer.
+
+00:34:53.400 --> 00:34:57.961
+Take a look at this diagram from the book
+on What a ranking carries that a label
+
+00:34:57.961 --> 00:35:02.635
+does not. It traces the flow starting at
+Supervised fine-tuning — one right output
+
+00:35:02.635 --> 00:35:07.253
+per input, moving through The loss pulls
+the model toward that output, and ending
+
+00:35:07.253 --> 00:35:11.643
+at Needs rankings, a reward model and
+sampling. Notice how each step connects
+
+00:35:11.643 --> 00:35:12.840
+directly to the next.
+
+00:35:23.333 --> 00:35:28.350
+Take a look at this diagram from the book
+on 22.11 Preference Tuning: Ranked Pairs,
+
+00:35:28.350 --> 00:35:33.124
+DPO and the Reward-Model Pipeline. It
+traces the flow starting at Four prompts,
+
+00:35:33.124 --> 00:35:38.141
+three candidates each — 12 pairs, moving
+through p1 — 3 pairs kept, and ending at 7
+
+00:35:38.141 --> 00:35:42.613
+pairs kept, 5 dropped. Notice how each
+step connects directly to the next.
+
+00:35:53.100 --> 00:35:59.437
+Take a look at this diagram from the book
+on 22.11 Preference Tuning: Ranked Pairs,
+
+00:35:59.437 --> 00:36:05.469
+DPO and the Reward-Model Pipeline. It
+traces the flow starting at Reward = beta
+
+00:36:05.469 --> 00:36:11.425
+times the log-ratio to the reference,
+moving through Policy equals reference —
+
+00:36:11.425 --> 00:36:17.533
+margin 0.00, and ending at Loss 2.127.
+Notice how each step connects directly to
+
+00:36:17.533 --> 00:36:18.220
+the next.
+
+00:36:28.733 --> 00:36:33.711
+Take a look at this diagram from the book
+on When pairs are the wrong tool. It
+
+00:36:33.711 --> 00:36:38.497
+traces the flow starting at Can experts
+write the one right answer?, moving
+
+00:36:38.497 --> 00:36:42.708
+through Supervised examples and a
+validator, if any, and ending at
+
+00:36:42.708 --> 00:36:47.813
+Preference pairs and DPO, after supervised
+tuning. Notice how each step connects
+
+00:36:47.813 --> 00:36:49.153
+directly to the next.
+
+00:37:00.000 --> 00:37:04.747
+When there is no single right string,
+ranked preference pairs and DPO teach the
+
+00:37:04.747 --> 00:37:06.550
+boundary between good and bad.
+
+00:37:07.733 --> 00:37:13.593
+Moving from static examples to live scores
+brings RLHF, RLAIF, and reinforcement
+
+00:37:13.593 --> 00:37:18.646
+fine-tuning—four names for three score
+sources: humans, AI judges, or
+
+00:37:18.646 --> 00:37:23.700
+programmatic graders. Whenever a model
+optimises a proxy score, watch
+
+00:37:23.700 --> 00:37:26.043
+relentlessly for reward hacking.
+
+00:37:26.833 --> 00:37:31.157
+Match your reward source to verifiable
+graders whenever possible and monitor
+
+00:37:31.157 --> 00:37:32.693
+closely for reward hacking.
+
+00:37:43.200 --> 00:37:49.537
+Take a look at this diagram from the book
+on Best-of-n: the cheapest way to watch a
+
+00:37:49.537 --> 00:37:55.187
+score being optimised, Figure F18. It
+traces the flow starting at n = 1 no
+
+00:37:55.187 --> 00:38:01.142
+choice 0.482, 187 words, moving through n
+= 4 biased 0.746, 218 words verifier
+
+00:38:01.142 --> 00:38:06.792
+0.790, 182 words, and ending at The
+length-biased scorer costs quality and
+
+00:38:06.792 --> 00:38:11.220
+words. Notice how each step connects
+directly to the next.
+
+00:38:21.733 --> 00:38:27.844
+Take a look at this diagram from the book
+on 22.12 Rewards and Graders: RLHF, RLAIF,
+
+00:38:27.844 --> 00:38:33.808
+Reinforcement Fine-Tuning and. It traces
+the flow starting at Select the best of n
+
+00:38:33.808 --> 00:38:39.410
+with a length-biased scorer, moving
+through Scorer's own score 0.951 to 1.588
+
+00:38:39.410 --> 00:38:45.083
+gain 0.638, and ending at Watch a signal
+the scorer does not produce — length.
+
+00:38:45.083 --> 00:38:48.793
+Notice how each step connects directly to
+the next.
+
+00:38:59.300 --> 00:39:05.271
+Take a look at this diagram from the book
+on 22.12 Rewards and Graders: RLHF, RLAIF,
+
+00:39:05.271 --> 00:39:11.100
+Reinforcement Fine-Tuning and. It traces
+the flow starting at A score is chosen as
+
+00:39:11.100 --> 00:39:16.645
+a stand-in for what you want, moving
+through An optimiser pushes the score up,
+
+00:39:16.645 --> 00:39:22.687
+and ending at Alarm — audit the scorer, do
+not raise n. Notice how each step connects
+
+00:39:22.687 --> 00:39:24.180
+directly to the next.
+
+00:39:34.667 --> 00:39:40.714
+Take a look at this diagram from the book
+on Verifiable rewards and their holes: the
+
+00:39:40.714 --> 00:39:46.690
+floor, the group and the tests. It traces
+the flow starting at One reason code, one
+
+00:39:46.690 --> 00:39:52.161
+verified label, moving through Strict
+exact JSON, allowed code, equal to the
+
+00:39:52.161 --> 00:39:58.065
+label, and ending at Floor 1.000 say all
+five codes. Notice how each step connects
+
+00:39:58.065 --> 00:39:59.577
+directly to the next.
+
+00:40:10.067 --> 00:40:15.340
+Take a look at this diagram from the book
+on 22.12 Rewards and Graders: RLHF, RLAIF,
+
+00:40:15.340 --> 00:40:20.488
+Reinforcement Fine-Tuning and. It traces
+the flow starting at 200 kit tickets with
+
+00:40:20.488 --> 00:40:25.321
+verified labels, moving through Eight
+policies write a completion per ticket,
+
+00:40:25.321 --> 00:40:30.343
+and ending at Keep the grader whose floor
+is the base rate. Notice how each step
+
+00:40:30.343 --> 00:40:32.227
+connects directly to the next.
+
+00:40:42.733 --> 00:40:47.910
+Take a look at this diagram from the book
+on 22.12 Rewards and Graders: RLHF, RLAIF,
+
+00:40:47.910 --> 00:40:52.964
+Reinforcement Fine-Tuning and. It traces
+the flow starting at Is there a checkable
+
+00:40:52.964 --> 00:40:57.772
+answer for each case?, moving through
+Write a strict grader as a function, and
+
+00:40:57.772 --> 00:41:02.579
+ending at Fix the grader before anything
+trains. Notice how each step connects
+
+00:41:02.579 --> 00:41:03.873
+directly to the next.
+
+00:41:14.700 --> 00:41:19.929
+Four RL names map to three score
+sources—and every proxy reward invites
+
+00:41:19.929 --> 00:41:22.360
+reward hacking if left unwatched.
+
+00:41:23.533 --> 00:41:28.013
+Why is maintenance called the cost nobody
+budgets in a fine-tuning business case?
+
+00:41:35.400 --> 00:41:40.160
+Because proposals price the first training
+run while ignoring external clocks like
+
+00:41:40.160 --> 00:41:44.689
+base-model sunsets, policy shifts, and
+drift that force recurring re-tunes and
+
+00:41:44.689 --> 00:41:46.140
+re-evaluations for years.
+
+00:41:47.333 --> 00:41:51.508
+Managed fine-tuning services remove GPU
+headaches, but what their documentation
+
+00:41:51.508 --> 00:41:55.999
+leaves out matters just as much as what it
+lists. Audit every vendor route for weight
+
+00:41:55.999 --> 00:41:59.909
+portability, data retention, inference
+markups, and base-model deprecation
+
+00:41:59.909 --> 00:42:01.283
+windows before locking in.
+
+00:42:02.067 --> 00:42:05.856
+Read vendor fine-tuning pages for what
+they leave out, especially weight
+
+00:42:05.856 --> 00:42:07.277
+ownership and sunset rules.
+
+00:42:17.767 --> 00:42:21.869
+Take a look at this diagram from the book
+on What the pages leave out: the ten
+
+00:42:21.869 --> 00:42:26.288
+questions. It traces the flow starting at
+Who does each job?, moving through Managed
+
+00:42:26.288 --> 00:42:30.232
+service, and ending at Team owns
+retirement and the retraining bill. Notice
+
+00:42:30.232 --> 00:42:32.547
+how each step connects directly to the
+next.
+
+00:42:43.033 --> 00:42:48.936
+Take a look at this diagram from the book
+on The missing number decides: the hosting
+
+00:42:48.936 --> 00:42:54.558
+charge, Figure F11 and Block 2. It traces
+the flow starting at No hosting charge
+
+00:42:54.558 --> 00:43:00.250
+distillation 3.2 quality only 40.8, moving
+through 1,000 a month distillation 3.3
+
+00:43:00.250 --> 00:43:05.871
+quality only 50.0, and ending at Ceiling
+for 24 months — 60,043 and none. Notice
+
+00:43:05.871 --> 00:43:08.963
+how each step connects directly to the
+next.
+
+00:43:19.467 --> 00:43:29.712
+Take a look at this diagram from the book
+on The toolchain pages: what the open-
+
+00:43:29.712 --> 00:43:39.958
+weights route can cite. It traces the flow
+starting at Which route does the team
+
+00:43:39.958 --> 00:43:50.076
+already use?, moving through No tuning
+route found prompts, schema, validation,
+
+00:43:50.076 --> 00:44:00.834
+or, and ending at Ledger, gate, exit plan.
+Notice how each step connects directly to
+
+00:44:00.834 --> 00:44:01.987
+the next.
+
+00:44:12.500 --> 00:44:16.820
+Take a look at this diagram from the book
+on A tuned model is a chain of
+
+00:44:16.820 --> 00:44:21.800
+dependencies, and the vendor owns links of
+it. It traces the flow starting at Data,
+
+00:44:21.800 --> 00:44:26.300
+eval set and recipe, moving through
+Training job, and ending at Tuned model
+
+00:44:26.300 --> 00:44:29.720
+ends. Notice how each step connects
+directly to the next.
+
+00:44:40.567 --> 00:44:45.156
+With managed fine-tuning, what the docs
+leave out—exportability and sunset
+
+00:44:45.156 --> 00:44:47.327
+clocks—decides your long-term risk.
+
+00:44:48.500 --> 00:44:53.436
+Once weights change, you own a brand-new
+artifact. Base-model safety clearances do
+
+00:44:53.436 --> 00:44:58.311
+not carry over automatically—fine-tuning
+can weaken refusals—and licences on base
+
+00:44:58.311 --> 00:45:03.067
+weights, teacher outputs, and training
+rows all travel with the model alongside
+
+00:45:03.067 --> 00:45:04.090
+EU AI Act duties.
+
+00:45:04.900 --> 00:45:09.406
+Treat every tuned checkpoint as a new
+governed artifact requiring fresh safety
+
+00:45:09.406 --> 00:45:10.850
+tests and licence checks.
+
+00:45:21.367 --> 00:45:26.423
+Take a look at this diagram from the book
+on 22.14 Governing a Tuned Model:
+
+00:45:26.423 --> 00:45:31.615
+Licences, Safety Re-Tests and the EU AI.
+It traces the flow starting at Tuned
+
+00:45:31.615 --> 00:45:36.942
+weights and the base, moving through
+Retention set (section 22.7, and ending at
+
+00:45:36.942 --> 00:45:41.257
+Do not ship. Notice how each step connects
+directly to the next.
+
+00:45:51.767 --> 00:45:56.237
+Take a look at this diagram from the book
+on Who is the provider of a tuned model?
+
+00:45:56.237 --> 00:46:00.435
+The compute rule of thumb. It traces the
+flow starting at A modification of a
+
+00:46:00.435 --> 00:46:04.797
+general-purpose model, moving through Is
+the original's training compute known?,
+
+00:46:04.797 --> 00:46:09.158
+and ending at Not the provider on this
+test; read section 25.15. Notice how each
+
+00:46:09.158 --> 00:46:11.067
+step connects directly to the next.
+
+00:46:21.567 --> 00:46:27.281
+Take a look at this diagram from the book
+on 22.14 Governing a Tuned Model:
+
+00:46:27.281 --> 00:46:33.451
+Licences, Safety Re-Tests and the EU AI.
+It traces the flow starting at Run — 8e9
+
+00:46:33.451 --> 00:46:39.470
+parameters 2e7 tokens, moving through
+9.60e+17 operations, and ending at 34,722
+
+00:46:39.470 --> 00:46:45.641
+times the run, a different kind of job.
+Notice how each step connects directly to
+
+00:46:45.641 --> 00:46:46.327
+the next.
+
+00:46:56.833 --> 00:47:01.916
+Take a look at this diagram from the book
+on The record of a tuned model: what it
+
+00:47:01.916 --> 00:47:06.623
+adds to the card of section 25.13. It
+traces the flow starting at Card of a
+
+00:47:06.623 --> 00:47:11.267
+tuned model (section 25.13 plus five,
+moving through Base — tier, version,
+
+00:47:11.267 --> 00:47:16.036
+licence read on a date, and ending at
+Operations — owner, refresh date, file
+
+00:47:16.036 --> 00:47:19.613
+hash. Notice how each step connects
+directly to the next.
+
+00:47:30.433 --> 00:47:35.173
+Base-model safety never carries over by
+assumption—every tuned model needs fresh
+
+00:47:35.173 --> 00:47:37.483
+safety tests and clean licence lineage.
+
+00:47:38.633 --> 00:47:43.219
+By Friday, Priya needs one page she can
+sign without taking anyone's word for it.
+
+00:47:43.219 --> 00:47:47.918
+Section 22.15 compiles Maya's week into a
+five-heading Architecture Decision Record
+
+00:47:47.918 --> 00:47:52.051
+that maps all six Sunday questions
+directly to runnable figures and clear
+
+00:47:52.051 --> 00:47:53.013
+revisit triggers.
+
+00:47:53.800 --> 00:47:58.227
+Put all six answers and their figures into
+one five-heading ADR before approving or
+
+00:47:58.227 --> 00:47:59.400
+deferring a fine-tune.
+
+00:48:09.900 --> 00:48:16.173
+Take a look at this diagram from the book
+on 22.15 The Tuning Decision Record: From
+
+00:48:16.173 --> 00:48:21.690
+Evidence to an ADR. It traces the flow
+starting at Decision record of the
+
+00:48:21.690 --> 00:48:27.509
+classifier, moving through 1 Today's
+number F14 rows 1 and 2, and ending at 6
+
+00:48:27.509 --> 00:48:33.480
+Who keeps it F11, F12, F13. Notice how
+each step connects directly to the next.
+
+00:48:43.967 --> 00:48:49.814
+Take a look at this diagram from the book
+on The finding that shapes the decision: a
+
+00:48:49.814 --> 00:48:55.384
+perfect tune is invisible on a small set.
+It traces the flow starting at Ceiling
+
+00:48:55.384 --> 00:49:00.605
+from F1 — gain at most 0.0180, moving
+through Smallest shift that 300 cases
+
+00:49:00.605 --> 00:49:06.244
+resolve — 0.0453, and ending at Build the
+set first, disjoint by merchant. Notice
+
+00:49:06.244 --> 00:49:09.307
+how each step connects directly to the
+next.
+
+00:49:19.800 --> 00:49:24.354
+Take a look at this diagram from the book
+on What the record cannot do. It traces
+
+00:49:24.354 --> 00:49:28.964
+the flow starting at A change is proposed,
+moving through Does it change weights?,
+
+00:49:28.964 --> 00:49:33.349
+and ending at Sign the conditions, not the
+tune. Notice how each step connects
+
+00:49:33.349 --> 00:49:34.530
+directly to the next.
+
+00:49:45.367 --> 00:49:51.495
+Unite all six Sunday questions in one
+five-heading Tuning ADR so every decision
+
+00:49:51.495 --> 00:49:52.737
+stays auditable.
+
+00:49:53.900 --> 00:49:57.892
+Why must every fine-tuned model undergo
+fresh safety testing before production
+
+00:49:57.892 --> 00:49:58.250
+launch?
+
+00:50:05.633 --> 00:50:10.472
+Because changing weights can strip away
+base-model refusals. Safety clearance
+
+00:50:10.472 --> 00:50:15.374
+never carries over automatically—every
+tuned checkpoint is a new artifact that
+
+00:50:15.374 --> 00:50:17.133
+needs fresh safety re-tests.
+
+00:50:18.333 --> 00:50:22.412
+Like a nautical chart whose soundings
+depend on survey day, this section puts
+
+00:50:22.412 --> 00:50:26.703
+explicit dates on the earlier edition's
+five fine-tuning developments—re-checking
+
+00:50:26.703 --> 00:50:30.835
+what current primary pages actually show
+for toolchains, managed services, and
+
+00:50:30.835 --> 00:50:31.153
+rules.
+
+00:50:31.967 --> 00:50:36.493
+Read fine-tuning trends like a nautical
+chart—always check the survey date on
+
+00:50:36.493 --> 00:50:37.257
+primary docs.
+
+00:50:47.767 --> 00:50:52.378
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:50:52.378 --> 00:50:56.934
+flow starting at A claim of the earlier
+edition, moving through What stands behind
+
+00:50:56.934 --> 00:51:01.490
+it today?, and ending at A dated, labelled
+row with a status. Notice how each step
+
+00:51:01.490 --> 00:51:03.157
+connects directly to the next.
+
+00:51:13.667 --> 00:51:18.647
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:51:18.647 --> 00:51:23.627
+flow starting at A release note, an upload
+or a vendor announcement, moving through
+
+00:51:23.627 --> 00:51:28.367
+Does it change a mechanism the kit shows?,
+and ending at Update the row and the
+
+00:51:28.367 --> 00:51:33.107
+section named in its last column. Notice
+how each step connects directly to the
+
+00:51:33.107 --> 00:51:33.407
+next.
+
+00:51:44.233 --> 00:51:48.267
+Harbours silt and buoys move—check the
+survey date on every fine-tuning toolchain
+
+00:51:48.267 --> 00:51:49.113
+and vendor claim.
+
+00:51:50.267 --> 00:51:54.355
+From the principal architect's
+perspective, owning model weights couples
+
+00:51:54.355 --> 00:51:58.444
+your classifier, agents, gateway, and
+scorecard to a new lifecycle. Keep
+
+00:51:58.444 --> 00:52:02.930
+training machinery central, leave data and
+verdicts in the domain, and walk six
+
+00:52:02.930 --> 00:52:04.747
+framing steps before committing.
+
+00:52:05.533 --> 00:52:09.382
+Walk all six framing steps and keep
+training pipelines central while domain
+
+00:52:09.382 --> 00:52:10.973
+teams own the data and verdict.
+
+00:52:21.467 --> 00:52:25.938
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:52:25.938 --> 00:52:30.301
+It traces the flow starting at Each team
+alone, moving through A trainer per team
+
+00:52:30.301 --> 00:52:34.556
+and a different split, and ending at A
+base upgrade is one ledger entry. Notice
+
+00:52:34.556 --> 00:52:36.927
+how each step connects directly to the
+next.
+
+00:52:47.433 --> 00:52:51.916
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:52:51.916 --> 00:52:56.290
+It traces the flow starting at A piece of
+the tuning work, moving through Does it
+
+00:52:56.290 --> 00:53:00.665
+behave the same whatever the domain?, and
+ending at Owner and review date written
+
+00:53:00.665 --> 00:53:04.013
+beside it. Notice how each step connects
+directly to the next.
+
+00:53:14.500 --> 00:53:18.947
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:53:18.947 --> 00:53:23.287
+It traces the flow starting at One layer
+of the tuning stack, moving through Does
+
+00:53:23.287 --> 00:53:27.574
+it carry the domain's judgement?, and
+ending at Price a range, not a number, and
+
+00:53:27.574 --> 00:53:31.110
+read the page. Notice how each step
+connects directly to the next.
+
+00:53:41.600 --> 00:53:45.929
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:53:45.929 --> 00:53:50.311
+It traces the flow starting at A proposal
+to change the weights, moving through Does
+
+00:53:50.311 --> 00:53:54.588
+it beat the best untuned configuration?,
+and ending at Sign the conditions and not
+
+00:53:54.588 --> 00:53:57.770
+the tune. Notice how each step connects
+directly to the next.
+
+00:54:08.600 --> 00:54:13.177
+Run the six architect steps first, keeping
+machinery central and data plus verdicts
+
+00:54:13.177 --> 00:54:14.280
+owned by the domain.
+
+00:54:15.433 --> 00:54:20.503
+Chapter 22 closes its teaching with 30
+interview questions across five levels,
+
+00:54:20.503 --> 00:54:25.833
+six each—written in first-person table-
+talk style from LoRA and loss basics at L1
+
+00:54:25.833 --> 00:54:29.083
+up to org-wide governance and exit
+strategy at L5.
+
+00:54:30.233 --> 00:54:35.777
+Thirty questions across five levels test
+one arc: from LoRA mechanics at L1 to full
+
+00:54:35.777 --> 00:54:37.313
+model governance at L5.
+
+00:54:38.467 --> 00:54:43.320
+None of these exercises train a real GPU
+model—instead they run the deterministic
+
+00:54:43.320 --> 00:54:48.294
+toys behind Maya's Friday numbers. Start
+with Exercise 1 by rebuilding Figure F1 on
+
+00:54:48.294 --> 00:54:52.967
+400 sampled errors to see how baseline
+error rate and tunable share set a hard
+
+00:54:52.967 --> 00:54:53.447
+ceiling.
+
+00:54:54.233 --> 00:54:58.403
+Run the deterministic toy kit offline to
+verify error ceilings, distillation
+
+00:54:58.403 --> 00:55:00.103
+filters, and break-even curves.
+
+00:55:10.600 --> 00:55:14.966
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:55:14.966 --> 00:55:19.070
+at Run the starter it prints a figure,
+moving through Read one row and predict
+
+00:55:19.070 --> 00:55:23.015
+the next change, and ending at Next
+exercise. Notice how each step connects
+
+00:55:23.015 --> 00:55:24.120
+directly to the next.
+
+00:55:34.633 --> 00:55:39.993
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:55:39.993 --> 00:55:45.159
+at A line the toy prints, moving through
+Is it a row of a fixed kit figure?, and
+
+00:55:45.159 --> 00:55:50.066
+ending at Label it Documented, Secondary
+or Unverified. Notice how each step
+
+00:55:50.066 --> 00:55:52.003
+connects directly to the next.
+
+00:56:02.833 --> 00:56:08.751
+Rebuild Figure F1 on 400 sampled errors
+and prove the arithmetic ceiling before
+
+00:56:08.751 --> 00:56:10.473
+ever spinning up a GPU.
+
+00:56:11.633 --> 00:56:17.366
+Chapter 22 closes at Priya's Friday review
+with ten connected ideas and one clear
+
+00:56:17.366 --> 00:56:23.027
+rule: a fine-tune earns a claim only after
+runnable proof answers ceiling, data,
+
+00:56:23.027 --> 00:56:28.901
+forgetting, serving, and multi-year cost.
+Next, Chapter 23 deploys LLM applications
+
+00:56:28.901 --> 00:56:30.033
+into production.
+
+00:56:30.833 --> 00:56:35.675
+Carry this evidence-first tuning
+discipline into Chapter 23 as we deploy
+
+00:56:35.675 --> 00:56:37.423
+LLM systems to production.
+
+00:56:47.933 --> 00:56:53.059
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:56:53.059 --> 00:56:57.877
+starting at A proposal to change the
+weights, moving through Re-baseline — the
+
+00:56:57.877 --> 00:57:03.003
+best untuned number today, and ending at
+Sign the conditions — base, owner, ledger,
+
+00:57:03.003 --> 00:57:06.523
+exit. Notice how each step connects
+directly to the next.
+
+00:57:17.033 --> 00:57:22.026
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+00:57:22.026 --> 00:57:26.956
+starting at The toy proves a mechanism,
+moving through A stale baseline flips a
+
+00:57:26.956 --> 00:57:31.949
+verdict, and ending at How many crafted
+rows a real model needs. Notice how each
+
+00:57:31.949 --> 00:57:34.133
+step connects directly to the next.
+
+00:57:44.967 --> 00:57:49.907
+Close Chapter 22 with one standard: earn
+every weight change with runs, not slides.
+
+00:57:51.067 --> 00:57:54.997
+What role does the five-heading Tuning ADR
+play at Priya's Friday review?
+
+00:58:02.400 --> 00:58:06.491
+It unites all six Sunday questions on one
+auditable page backed by runnable
+
+00:58:06.491 --> 00:58:10.581
+figures—and states explicit revisit
+triggers so the team knows when a newer
+
+00:58:10.581 --> 00:58:12.490
+model should overturn the decision.
+
+00:58:13.700 --> 00:58:18.523
+Appendix 22A preserves the earlier edition
+of Chapter 22 whole, opening with
+
+00:58:18.523 --> 00:58:23.854
+Principal Engineer Sofia Marchetti's five-
+month, 340,000 euro fine-tuning review in
+
+00:58:23.854 --> 00:58:28.550
+Turin. Keep it as edition history and
+build from the updated main chapter.
+
+00:58:29.700 --> 00:58:33.891
+Appendix 22A preserves the earlier Turin
+edition intact—use it for comparison and
+
+00:58:33.891 --> 00:58:35.340
+build from the main chapter.
+
+00:58:36.500 --> 00:58:41.915
+Appendix 22B lists package versions,
+vendor pages, and toy-kit figures verified
+
+00:58:41.915 --> 00:58:47.672
+on 31 October 2026 with clear Documented,
+Secondary, and Unverified labels. Pin what
+
+00:58:47.672 --> 00:58:51.510
+you tested and always re-read live docs
+before training.
+
+00:58:52.633 --> 00:58:57.943
+Appendix 22B timestamps all external
+tables to 31 October 2026—pin what you
+
+00:58:57.943 --> 00:58:59.783
+test and verify live docs.
+
+00:59:00.967 --> 00:59:06.430
+Lock Chapter 22 in with W-E-I-G-H: Wait
+and re-baseline first, Examine every row
+
+00:59:06.430 --> 00:59:11.620
+and curve, Inspect distillation and
+rewards, Guard retention and safety, and
+
+00:59:11.620 --> 00:59:17.220
+Hold the full lifecycle ledger. Picture a
+precision balance scale before you touch
+
+00:59:17.220 --> 00:59:22.137
+any weights: re-baseline prompts and
+retrieval, sort errors to prove the
+
+00:59:22.137 --> 00:59:27.737
+arithmetic ceiling, audit every training
+row for a thin LoRA strip, read both loss
+
+00:59:27.737 --> 00:59:32.654
+curves, filter distillation teachers,
+check retention and safety against
+
+00:59:32.654 --> 00:59:38.323
+forgetting, share base GPUs across adapter
+plates, and sign a five-heading ADR with
+
+00:59:38.323 --> 00:59:43.376
+honest maintenance clocks. One rule
+anchors the chapter: earn every weight
+
+00:59:43.376 --> 00:59:45.357
+change with runs, not slides.
+
+00:59:45.967 --> 00:59:50.527
+Close your eyes and say W-E-I-G-H
+back—Wait and re-baseline, Examine rows
+
+00:59:50.527 --> 00:59:55.399
+and curves, Inspect distillation and
+rewards, Guard retention and safety, Hold
+
+00:59:55.399 --> 01:00:00.272
+the full lifecycle ledger—and remember:
+earn every weight change with runnable
+
+01:00:00.272 --> 01:00:00.647
+proof.

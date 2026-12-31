@@ -1,0 +1,1868 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.342
+Welcome to Chapter 20: AI Agent
+Reliability Patterns. Across 20 sections
+
+00:00:05.342 --> 00:00:10.454
+and all 87 book diagrams, we will walk
+through every core mechanism, failure
+
+00:00:10.454 --> 00:00:15.834
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:15.834 --> 00:00:16.910
+hook at the end.
+
+00:00:17.400 --> 00:00:21.828
+Chapter 20 opens on Sunday night with Maya
+Chen reading a clean refund log—and
+
+00:00:21.828 --> 00:00:26.199
+worrying precisely because nothing has
+failed yet. Three agents now share one
+
+00:00:26.199 --> 00:00:30.853
+ticket server, quietly assuming the other
+side will always answer. Priya sends six
+
+00:00:30.853 --> 00:00:35.395
+Sunday questions with one bar: prove what
+a bad day costs in numbers, with a run
+
+00:00:35.395 --> 00:00:36.530
+rather than a slide.
+
+00:00:37.333 --> 00:00:41.431
+Follow Maya's week turning six Sunday
+questions into measurable, runnable
+
+00:00:41.431 --> 00:00:44.013
+reliability controls before unattended
+launch.
+
+00:00:54.500 --> 00:00:59.109
+Take a look at this diagram from the book
+on 20.0 The Story That Frames This
+
+00:00:59.109 --> 00:01:03.899
+Chapter. It traces the flow starting at A
+rebooking task for 340 guests, moving
+
+00:01:03.899 --> 00:01:08.872
+through Retry at once, 47 times, no wait,
+and ending at Eight quiet months. Notice
+
+00:01:08.872 --> 00:01:11.540
+how each step connects directly to the
+next.
+
+00:01:22.033 --> 00:01:26.793
+Take a look at this diagram from the book
+on Five patterns, not one. It traces the
+
+00:01:26.793 --> 00:01:31.669
+flow starting at A tool call fails, moving
+through Wait longer, spread the retries —
+
+00:01:31.669 --> 00:01:36.022
+20.2, and ending at A person looks and
+decides — 20.7. Notice how each step
+
+00:01:36.022 --> 00:01:37.763
+connects directly to the next.
+
+00:01:48.267 --> 00:01:52.117
+Take a look at this diagram from the book
+on 20.0 The Story That Frames This
+
+00:01:52.117 --> 00:01:55.968
+Chapter. It traces the flow starting at
+Name the failure one of five shapes,
+
+00:01:55.968 --> 00:01:59.818
+moving through Write the number what it
+may cost, and ending at Next failure
+
+00:01:59.818 --> 00:02:02.757
+shape. Notice how each step connects
+directly to the next.
+
+00:02:13.267 --> 00:02:17.505
+Take a look at this diagram from the book
+on 20.0 The Story That Frames This
+
+00:02:17.505 --> 00:02:22.077
+Chapter. It traces the flow starting at
+20.1 Failure shapes name the enemy, moving
+
+00:02:22.077 --> 00:02:26.482
+through 20.2 Backoff, jitter spread the
+retries, and ending at A bad day with a
+
+00:02:26.482 --> 00:02:30.107
+number on it. Notice how each step
+connects directly to the next.
+
+00:02:40.600 --> 00:02:44.634
+Take a look at this diagram from the book
+on 20.0 The Story That Frames This
+
+00:02:44.634 --> 00:02:48.774
+Chapter. It traces the flow starting at
+Retry at once, again and again, moving
+
+00:02:48.774 --> 00:02:52.808
+through A wait that grows and spreads —
+20.2, and ending at A chaos check on
+
+00:02:52.808 --> 00:02:56.470
+behaviour — 20.8. Notice how each step
+connects directly to the next.
+
+00:03:06.967 --> 00:03:11.262
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:03:11.262 --> 00:03:15.905
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:15.905 --> 00:03:20.607
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:20.607 --> 00:03:23.567
+Notice how each step connects directly to
+the next.
+
+00:03:34.400 --> 00:03:39.514
+A clean log proves nothing—an agent
+platform is ready to run unattended when
+
+00:03:39.514 --> 00:03:42.610
+you can state what a bad day costs in
+numbers.
+
+00:03:43.767 --> 00:03:49.219
+The Chapter 20 quick-reference table packs
+50 reliability terms ordered along Maya's
+
+00:03:49.219 --> 00:03:54.542
+bad day—from failure and retry vocabulary
+through idempotency, limits, dead-letter
+
+00:03:54.542 --> 00:03:58.047
+queues, human gates, chaos tests, and
+deadline clocks.
+
+00:03:59.167 --> 00:04:04.678
+Fifty terms trace the exact path of a bad
+day from the first failed tool call to
+
+00:04:04.678 --> 00:04:06.607
+observability and deadlines.
+
+00:04:07.767 --> 00:04:12.747
+Teams often describe agent incidents as 'a
+bad night' or 'the agent went mad'—words
+
+00:04:12.747 --> 00:04:17.427
+you can never count on a dashboard.
+Because an agent fails in more ways than a
+
+00:04:17.427 --> 00:04:22.047
+plain request handler, Section 20.1
+separates five distinct failure shapes so
+
+00:04:22.047 --> 00:04:24.687
+each gets its own metric and
+countermeasure.
+
+00:04:25.500 --> 00:04:29.801
+Classify every incident into one of the
+five failure modes so your dashboards and
+
+00:04:29.801 --> 00:04:31.500
+controls respond with precision.
+
+00:04:42.000 --> 00:04:47.085
+Take a look at this diagram from the book
+on 20.1 The Five Failure Modes of Agents
+
+00:04:47.085 --> 00:04:52.107
+in Production. It traces the flow starting
+at Ask in order — stop, spend, repeat,
+
+00:04:52.107 --> 00:04:56.262
+vanish, spread, moving through
+infiniteloop, and ending at Backoff,
+
+00:04:56.262 --> 00:05:00.850
+breaker 20.2 and 20.4. Notice how each
+step connects directly to the next.
+
+00:05:11.333 --> 00:05:15.998
+Take a look at this diagram from the book
+on Reading Figure F1, row by row. It
+
+00:05:15.998 --> 00:05:20.903
+traces the flow starting at ToolFailure20
+status 500, moving through Did the queue
+
+00:05:20.903 --> 00:05:25.687
+receive the task?, and ending at Task now
+visible. Notice how each step connects
+
+00:05:25.687 --> 00:05:26.943
+directly to the next.
+
+00:05:37.433 --> 00:05:41.880
+Take a look at this diagram from the book
+on The result subtypes of an agent SDK,
+
+00:05:41.880 --> 00:05:46.161
+mapped to shapes. It traces the flow
+starting at An agent SDK run ends, moving
+
+00:05:46.161 --> 00:05:50.608
+through Which result subtype?, and ending
+at Dashboard column — shape. Notice how
+
+00:05:50.608 --> 00:05:52.803
+each step connects directly to the next.
+
+00:06:03.300 --> 00:06:07.708
+Take a look at this diagram from the book
+on 20.1 The Five Failure Modes of Agents
+
+00:06:07.708 --> 00:06:12.171
+in Production. It traces the flow starting
+at A new agent is heading to production,
+
+00:06:12.171 --> 00:06:16.418
+moving through More than one agent or
+anyone on call?, and ending at Review the
+
+00:06:16.418 --> 00:06:20.880
+uncategorised pile every month. Notice how
+each step connects directly to the next.
+
+00:06:31.700 --> 00:06:35.287
+You cannot dashboard 'a bad
+night'—classify failures into five crisp
+
+00:06:35.287 --> 00:06:37.660
+shapes and wire each to its matching
+control.
+
+00:06:38.833 --> 00:06:43.598
+Exponential backoff with jitter answers
+Maya's second question: what to retry, how
+
+00:06:43.598 --> 00:06:48.421
+long to wait, and what to refuse. A wait
+does two jobs—giving the backend breathing
+
+00:06:48.421 --> 00:06:53.012
+room and breaking up the thundering herd
+across five wait rules—while permanent
+
+00:06:53.012 --> 00:06:56.033
+errors must fail immediately without a
+single retry.
+
+00:06:56.833 --> 00:07:00.995
+Compare the five wait rules to see why
+jitter is essential whenever multiple
+
+00:07:00.995 --> 00:07:02.363
+agents share one backend.
+
+00:07:12.867 --> 00:07:18.815
+Take a look at this diagram from the book
+on 20.2 Exponential Backoff with Jitter.
+
+00:07:18.815 --> 00:07:24.690
+It traces the flow starting at 30 agents
+fail at s 0 service back at s 10, moving
+
+00:07:24.690 --> 00:07:30.565
+through Fixed 1 s, and ending at 177 sent,
+peak 6 last success s 39.4. Notice how
+
+00:07:30.565 --> 00:07:33.467
+each step connects directly to the next.
+
+00:07:43.967 --> 00:07:49.609
+Take a look at this diagram from the book
+on 20.2 Exponential Backoff with Jitter.
+
+00:07:49.609 --> 00:07:55.320
+It traces the flow starting at Seconds 0,
+1, 3, 7 30 sent each time service down —,
+
+00:07:55.320 --> 00:08:01.168
+moving through Second 10 service back, and
+ending at Second 151 5 sent, 5 served last
+
+00:08:01.168 --> 00:08:05.297
+success. Notice how each step connects
+directly to the next.
+
+00:08:15.800 --> 00:08:20.274
+Take a look at this diagram from the book
+on 20.2 Exponential Backoff with Jitter.
+
+00:08:20.274 --> 00:08:24.857
+It traces the flow starting at A response
+arrives, moving through Status below 400?,
+
+00:08:24.857 --> 00:08:29.167
+and ending at Give up and report. Notice
+how each step connects directly to the
+
+00:08:29.167 --> 00:08:29.440
+next.
+
+00:08:39.933 --> 00:08:44.632
+Take a look at this diagram from the book
+on Retries multiply when every layer has
+
+00:08:44.632 --> 00:08:49.332
+its own. It traces the flow starting at
+Gateway tries 3, moving through Agent step
+
+00:08:49.332 --> 00:08:53.744
+tries 3, and ending at Failing service 243
+calls arrive. Notice how each step
+
+00:08:53.744 --> 00:08:55.463
+connects directly to the next.
+
+00:09:05.967 --> 00:09:10.453
+Take a look at this diagram from the book
+on The retry that is not safe. It traces
+
+00:09:10.453 --> 00:09:15.104
+the flow starting at A call failed, moving
+through Can a wait cure it?, and ending at
+
+00:09:15.104 --> 00:09:19.098
+Do not retry yet — add a key, section
+20.3. Notice how each step connects
+
+00:09:19.098 --> 00:09:20.247
+directly to the next.
+
+00:09:30.733 --> 00:09:35.347
+Take a look at this diagram from the book
+on The wait as four parts. It traces the
+
+00:09:35.347 --> 00:09:39.904
+flow starting at Wait after failure n,
+moving through Grow base x 2 to the n, and
+
+00:09:39.904 --> 00:09:44.292
+ending at Sleep, then try again. Notice
+how each step connects directly to the
+
+00:09:44.292 --> 00:09:44.573
+next.
+
+00:09:55.400 --> 00:09:59.335
+Backoff gives the service space; jitter
+breaks the thundering herd; and permanent
+
+00:09:59.335 --> 00:10:00.550
+errors are never retried.
+
+00:10:01.733 --> 00:10:07.079
+Why does Section 20.1 insist on naming
+five specific agent failure modes instead
+
+00:10:07.079 --> 00:10:09.083
+of logging an outage or a bug?
+
+00:10:16.467 --> 00:10:21.140
+Because vague words like a bug or a bad
+night cannot be counted on a dashboard or
+
+00:10:21.140 --> 00:10:25.583
+mapped to the right defence. Naming the
+five failure shapes ensures transient
+
+00:10:25.583 --> 00:10:28.987
+faults get retried while permanent errors
+fail immediately.
+
+00:10:30.200 --> 00:10:35.613
+Persistence has a dark side: a retry that
+succeeds twice is a refund paid twice.
+
+00:10:35.613 --> 00:10:40.756
+When a call times out, the agent cannot
+tell whether the action ran or never
+
+00:10:40.756 --> 00:10:45.290
+arrived. An idempotency key names the
+logical intent and does three
+
+00:10:45.290 --> 00:10:50.636
+jobs—deduplicating retries, replaying the
+original result, and catching payload
+
+00:10:50.636 --> 00:10:51.380
+mismatches.
+
+00:10:52.167 --> 00:10:57.539
+Generate one idempotency key per logical
+action so retries after timeouts stay
+
+00:10:57.539 --> 00:10:58.917
+completely harmless.
+
+00:11:09.433 --> 00:11:15.237
+Take a look at this diagram from the book
+on 20.3 Idempotency Keys. It traces the
+
+00:11:15.237 --> 00:11:20.826
+flow starting at Run id R12, moving
+through Key R12 — G1 — book, and ending at
+
+00:11:20.826 --> 00:11:25.053
+Replay. Notice how each step connects
+directly to the next.
+
+00:11:35.567 --> 00:11:40.612
+Take a look at this diagram from the book
+on 20.3 Idempotency Keys. It traces the
+
+00:11:40.612 --> 00:11:45.719
+flow starting at Repeated calls (Figure
+F4, moving through No key, and ending at 1
+
+00:11:45.719 --> 00:11:49.457
+booking. Notice how each step connects
+directly to the next.
+
+00:11:59.967 --> 00:12:04.802
+Take a look at this diagram from the book
+on 20.3 Idempotency Keys. It traces the
+
+00:12:04.802 --> 00:12:09.220
+flow starting at Instance asks — is the
+key known?, moving through Another
+
+00:12:09.220 --> 00:12:14.235
+instance asked before the row exists?, and
+ending at Fix — the service keeps the key
+
+00:12:14.235 --> 00:12:17.817
+as well. Notice how each step connects
+directly to the next.
+
+00:12:28.300 --> 00:12:32.506
+Take a look at this diagram from the book
+on How long a key lives. It traces the
+
+00:12:32.506 --> 00:12:36.291
+flow starting at Hour 0 first attempt,
+moving through Row written with a
+
+00:12:36.291 --> 00:12:40.497
+lifetime, and ending at Second effect.
+Notice how each step connects directly to
+
+00:12:40.497 --> 00:12:40.970
+the next.
+
+00:12:51.467 --> 00:12:55.991
+Take a look at this diagram from the book
+on 20.3 Idempotency Keys. It traces the
+
+00:12:55.991 --> 00:13:00.181
+flow starting at An agent tool call,
+moving through Does it change anything
+
+00:13:00.181 --> 00:13:04.482
+outside?, and ending at Key required —
+build it in a shared store. Notice how
+
+00:13:04.482 --> 00:13:06.717
+each step connects directly to the next.
+
+00:13:17.533 --> 00:13:22.416
+A retry without an idempotency key is a
+duplicate refund waiting to happen—bind
+
+00:13:22.416 --> 00:13:24.393
+one key to every logical intent.
+
+00:13:25.567 --> 00:13:30.108
+Why is plain exponential backoff without
+jitter dangerous when three agents share
+
+00:13:30.108 --> 00:13:31.117
+one ticket server?
+
+00:13:38.500 --> 00:13:42.787
+Without jitter, all three agents wait the
+exact same intervals and slam the ticket
+
+00:13:42.787 --> 00:13:46.761
+server together in a thundering herd.
+Jitter randomises the waits so retries
+
+00:13:46.761 --> 00:13:48.800
+spread out and let the service recover.
+
+00:13:50.000 --> 00:13:55.119
+Retries and idempotency handle one blip,
+but what if the refund tool stays down for
+
+00:13:55.119 --> 00:14:00.115
+an hour? Three agents retrying politely
+still hammer a wounded service. A circuit
+
+00:14:00.115 --> 00:14:04.494
+breaker cycles through three
+states—Closed, Open, and Half-Open, traced
+
+00:14:04.494 --> 00:14:08.380
+row by row in Figure F5—to fail fast and
+probe recovery gently.
+
+00:14:09.167 --> 00:14:13.364
+Read Figure F5 to see how Closed, Open,
+and Half-Open states protect both the
+
+00:14:13.364 --> 00:14:15.217
+agents and the struggling backend.
+
+00:14:25.700 --> 00:14:29.958
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:14:29.958 --> 00:14:34.271
+traces the flow starting at CLOSED, moving
+through Failed 5 times in 60 s?, and
+
+00:14:34.271 --> 00:14:38.639
+ending at Did the one test call work?.
+Notice how each step connects directly to
+
+00:14:38.639 --> 00:14:39.130
+the next.
+
+00:14:49.633 --> 00:14:54.784
+Take a look at this diagram from the book
+on 20.4 Circuit Breakers. It traces the
+
+00:14:54.784 --> 00:14:59.934
+flow starting at Which setting is wrong?,
+moving through Threshold, and ending at
+
+00:14:59.934 --> 00:15:05.211
+Too long, 200 — first ok at 220, not 100.
+Notice how each step connects directly to
+
+00:15:05.211 --> 00:15:05.783
+the next.
+
+00:15:16.300 --> 00:15:21.233
+Take a look at this diagram from the book
+on 20.4 Circuit Breakers. It traces the
+
+00:15:21.233 --> 00:15:26.348
+flow starting at Three instances, service
+down for good, moving through Own state in
+
+00:15:26.348 --> 00:15:31.463
+each instance, and ending at The store is
+now a dependency too. Notice how each step
+
+00:15:31.463 --> 00:15:33.290
+connects directly to the next.
+
+00:15:43.800 --> 00:15:48.854
+Take a look at this diagram from the book
+on Where the breaker sits. It traces the
+
+00:15:48.854 --> 00:15:53.661
+flow starting at Agent loop, moving
+through Refund tool, and ending at Wrong —
+
+00:15:53.661 --> 00:15:58.900
+one breaker for both lookups answered 4 of
+30. Notice how each step connects directly
+
+00:15:58.900 --> 00:15:59.640
+to the next.
+
+00:16:10.133 --> 00:16:14.821
+Take a look at this diagram from the book
+on 20.4 Circuit Breakers. It traces the
+
+00:16:14.821 --> 00:16:19.451
+flow starting at A call from the agent,
+moving through Does it cross a network?,
+
+00:16:19.451 --> 00:16:24.197
+and ending at Shared state, a probe limit,
+an alert, a gauge. Notice how each step
+
+00:16:24.197 --> 00:16:25.933
+connects directly to the next.
+
+00:16:36.767 --> 00:16:41.390
+Retries are for blips; circuit
+breakers—Closed, Open, Half-Open—are for
+
+00:16:41.390 --> 00:16:42.237
+real outages.
+
+00:16:43.400 --> 00:16:48.229
+Maya needs two guards for two different
+accidents: an iteration cap stops runaway
+
+00:16:48.229 --> 00:16:52.403
+loops, while a cost ceiling stops a
+handful of huge-context calls from
+
+00:16:52.403 --> 00:16:57.352
+exploding the bill. Crucially, check both
+ceilings before dispatching each step—not
+
+00:16:57.352 --> 00:17:00.810
+after—so you can state the exact worst-
+case cost per run.
+
+00:17:01.600 --> 00:17:06.007
+Enforce iteration and cost ceilings before
+every step so no single run can ever
+
+00:17:06.007 --> 00:17:07.680
+exceed your worst-case budget.
+
+00:17:18.167 --> 00:17:23.002
+Take a look at this diagram from the book
+on Check before, not after. It traces the
+
+00:17:23.002 --> 00:17:27.662
+flow starting at 45 units a step, ceiling
+1000, moving through Check before — 22
+
+00:17:27.662 --> 00:17:32.439
+steps, 990 spent, and ending at Stops 35
+units over the line. Notice how each step
+
+00:17:32.439 --> 00:17:34.187
+connects directly to the next.
+
+00:17:44.700 --> 00:17:48.985
+Take a look at this diagram from the book
+on 20.5 Iteration and Cost Ceilings. It
+
+00:17:48.985 --> 00:17:53.111
+traces the flow starting at Step cap
+counts steps, moving through Stops a loop
+
+00:17:53.111 --> 00:17:57.343
+that costs little a step, and ending at
+Leave headroom for that response. Notice
+
+00:17:57.343 --> 00:17:59.670
+how each step connects directly to the
+next.
+
+00:18:10.167 --> 00:18:14.595
+Take a look at this diagram from the book
+on Choosing the numbers from observed
+
+00:18:14.595 --> 00:18:18.743
+cost. It traces the flow starting at
+Twenty staging runs of one task type,
+
+00:18:18.743 --> 00:18:23.115
+moving through pctl20 — sort the costs,
+and ending at Run finishes. Notice how
+
+00:18:23.115 --> 00:18:25.357
+each step connects directly to the next.
+
+00:18:35.867 --> 00:18:40.934
+Take a look at this diagram from the book
+on 20.5 Iteration and Cost Ceilings. It
+
+00:18:40.934 --> 00:18:45.688
+traces the flow starting at A new task
+type, moving through Runs observed in
+
+00:18:45.688 --> 00:18:50.567
+staging?, and ending at Keep it and re-
+read it as data grows. Notice how each
+
+00:18:50.567 --> 00:18:52.757
+step connects directly to the next.
+
+00:19:03.267 --> 00:19:08.146
+Take a look at this diagram from the book
+on 20.5 Iteration and Cost Ceilings. It
+
+00:19:08.146 --> 00:19:13.086
+traces the flow starting at A path in an
+agent, moving through Can it call a model
+
+00:19:13.086 --> 00:19:18.086
+or a tool twice?, and ending at Estimate
+first, then true up with real cost. Notice
+
+00:19:18.086 --> 00:19:20.737
+how each step connects directly to the
+next.
+
+00:19:31.567 --> 00:19:36.279
+Use two guards—iteration cap and cost
+ceiling—and always check both before
+
+00:19:36.279 --> 00:19:37.807
+executing the next step.
+
+00:19:38.967 --> 00:19:43.247
+What are the three jobs of an idempotency
+key when an agent retries a timed-out
+
+00:19:43.247 --> 00:19:43.897
+refund call?
+
+00:19:51.300 --> 00:19:55.645
+An idempotency key deduplicates retries of
+the same logical refund, returns the
+
+00:19:55.645 --> 00:20:00.045
+stored first result safely, and rejects
+conflicting payloads—preventing a timed-
+
+00:20:00.045 --> 00:20:01.640
+out refund from paying twice.
+
+00:20:02.833 --> 00:20:07.616
+Retries, breakers, and ceilings all end
+the same way when a task still cannot
+
+00:20:07.616 --> 00:20:12.834
+finish—the run stops. Section 20.6 answers
+Priya's fifth question: where does failed
+
+00:20:12.834 --> 00:20:17.803
+work go, and who looks at it? Route every
+exhausted run into a Dead Letter Queue
+
+00:20:17.803 --> 00:20:21.343
+carrying full replay context and an
+explicit human owner.
+
+00:20:22.133 --> 00:20:26.986
+Wire every exhausted failure path into a
+Dead Letter Queue with complete context,
+
+00:20:26.986 --> 00:20:28.783
+alerts, and idempotent replay.
+
+00:20:39.267 --> 00:20:43.873
+Take a look at this diagram from the book
+on 20.6 Dead Letter Queue. It traces the
+
+00:20:43.873 --> 00:20:48.199
+flow starting at A log line says what
+happened, moving through No payload, no
+
+00:20:48.199 --> 00:20:52.637
+retry count, and ending at Task seen and
+decided. Notice how each step connects
+
+00:20:52.637 --> 00:20:53.817
+directly to the next.
+
+00:21:04.333 --> 00:21:09.654
+Take a look at this diagram from the book
+on The processor, pass by pass. It traces
+
+00:21:09.654 --> 00:21:15.038
+the flow starting at Six tasks fail, T1 to
+T6, moving through T3 sent twice — second
+
+00:21:15.038 --> 00:21:19.910
+refused, and ending at T5 goes to a
+person, depth is 0. Notice how each step
+
+00:21:19.910 --> 00:21:21.833
+connects directly to the next.
+
+00:21:32.333 --> 00:21:36.523
+Take a look at this diagram from the book
+on Watch the depth and the age. It traces
+
+00:21:36.523 --> 00:21:40.763
+the flow starting at The hour ticks — the
+processor wakes, moving through Probe — is
+
+00:21:40.763 --> 00:21:45.003
+the service back?, and ending at Escalate
+to a person. Notice how each step connects
+
+00:21:45.003 --> 00:21:46.063
+directly to the next.
+
+00:21:56.567 --> 00:22:00.932
+Take a look at this diagram from the book
+on 20.6 Dead Letter Queue. It traces the
+
+00:22:00.932 --> 00:22:05.085
+flow starting at Queue state after a pass,
+moving through Depth at or over the
+
+00:22:05.085 --> 00:22:09.557
+limit?, and ending at Neither alert fires.
+Notice how each step connects directly to
+
+00:22:09.557 --> 00:22:10.037
+the next.
+
+00:22:20.533 --> 00:22:24.834
+Take a look at this diagram from the book
+on 20.6 Dead Letter Queue. It traces the
+
+00:22:24.834 --> 00:22:29.083
+flow starting at An agent task, moving
+through Does a failure change anything for
+
+00:22:29.083 --> 00:22:33.332
+a person?, and ending at Alert on depth
+and on age. Notice how each step connects
+
+00:22:33.332 --> 00:22:34.433
+directly to the next.
+
+00:22:45.267 --> 00:22:49.190
+When retries and breakers give up, land
+the task in an owned Dead Letter
+
+00:22:49.190 --> 00:22:51.097
+Queue—never let failed work vanish.
+
+00:22:52.267 --> 00:22:57.061
+How do the three states of a circuit
+breaker protect a service that is down for
+
+00:22:57.061 --> 00:22:57.547
+an hour?
+
+00:23:04.933 --> 00:23:09.433
+Closed passes normal traffic until
+failures trip it to Open, which fails fast
+
+00:23:09.433 --> 00:23:14.283
+so agents stop hammering the dead service.
+After a cooldown, Half-Open sends a tiny
+
+00:23:14.283 --> 00:23:16.503
+probe to test recovery before closing.
+
+00:23:17.700 --> 00:23:22.700
+Every control so far repairs after a
+failure, but a paid refund cannot be
+
+00:23:22.700 --> 00:23:28.385
+recalled by a better queue. Section 20.7
+introduces a durable six-state, nine-arrow
+
+00:23:28.385 --> 00:23:34.071
+lifecycle state machine—traced in Figure
+F10—that pauses cleanly at a human-in-the-
+
+00:23:34.071 --> 00:23:37.290
+loop gate before any irreversible action
+fires.
+
+00:23:38.100 --> 00:23:43.240
+Use an explicit six-state, nine-arrow
+lifecycle machine so irreversible steps
+
+00:23:43.240 --> 00:23:45.510
+pause safely for a human decision.
+
+00:23:56.000 --> 00:24:00.659
+Take a look at this diagram from the book
+on 20.7 Lifecycle State Machine and Human-
+
+00:24:00.659 --> 00:24:05.097
+in-the-Loop. It traces the flow starting
+at INITIALISED, moving through RUNNING,
+
+00:24:05.097 --> 00:24:08.980
+and ending at DLQ. Notice how each step
+connects directly to the next.
+
+00:24:19.467 --> 00:24:24.236
+Take a look at this diagram from the book
+on What the dashboard is for. It traces
+
+00:24:24.236 --> 00:24:28.535
+the flow starting at A mistake or an
+injected instruction, moving through
+
+00:24:28.535 --> 00:24:33.069
+Autonomous agent calls the refund, and
+ending at Blast radius — what the rule
+
+00:24:33.069 --> 00:24:36.897
+lets through. Notice how each step
+connects directly to the next.
+
+00:24:47.400 --> 00:24:52.233
+Take a look at this diagram from the book
+on The four parts of a gate. It traces the
+
+00:24:52.233 --> 00:24:56.261
+flow starting at A consequential step is
+due, moving through 1 Trigger
+
+00:24:56.261 --> 00:25:01.036
+reviewpolicy20, and ending at The run goes
+on, fails, or is queued. Notice how each
+
+00:25:01.036 --> 00:25:03.050
+step connects directly to the next.
+
+00:25:13.533 --> 00:25:18.192
+Take a look at this diagram from the book
+on Real oversight and theatre. It traces
+
+00:25:18.192 --> 00:25:22.339
+the flow starting at Bare question —
+approve this? yes/no, moving through
+
+00:25:22.339 --> 00:25:27.054
+Reviewer cannot judge the case, and ending
+at Decision can be audited later. Notice
+
+00:25:27.054 --> 00:25:29.553
+how each step connects directly to the
+next.
+
+00:25:40.067 --> 00:25:44.352
+Take a look at this diagram from the book
+on 20.7 Lifecycle State Machine and Human-
+
+00:25:44.352 --> 00:25:48.535
+in-the-Loop. It traces the flow starting
+at A step the agent wants to take, moving
+
+00:25:48.535 --> 00:25:52.412
+through Can it be undone cheaply and
+quickly?, and ending at Gate it — card,
+
+00:25:52.412 --> 00:25:56.647
+record, window, sweeper, owner. Notice how
+each step connects directly to the next.
+
+00:26:07.467 --> 00:26:12.597
+For actions you cannot undo, put a durable
+human gate inside a six-state, nine-arrow
+
+00:26:12.597 --> 00:26:13.697
+lifecycle machine.
+
+00:26:14.867 --> 00:26:19.274
+Maya's six controls each passed their own
+unit test, but Priya's sixth question
+
+00:26:19.274 --> 00:26:23.291
+asks: how will you know they work
+together? Chaos testing combines three
+
+00:26:23.291 --> 00:26:27.586
+parts—a fault schedule, a harness, and
+hard assertions in Figure F12—to prove
+
+00:26:27.586 --> 00:26:31.157
+zero duplicate refunds and bounded cost
+under simulated outages.
+
+00:26:31.967 --> 00:26:36.934
+Run deterministic chaos schedules in CI so
+you prove all six reliability controls
+
+00:26:36.934 --> 00:26:38.897
+hold together before production.
+
+00:26:49.400 --> 00:26:54.663
+Take a look at this diagram from the book
+on 20.8 Chaos Testing for Agents. It
+
+00:26:54.663 --> 00:27:00.129
+traces the flow starting at Fault schedule
+Injector20 — first n fail, then every,
+
+00:27:00.129 --> 00:27:05.055
+moving through Harness agentstep20 —
+retry, breaker, queue, and ending at
+
+00:27:05.055 --> 00:27:10.723
+Verdict — green on the good build, red on
+the damaged. Notice how each step connects
+
+00:27:10.723 --> 00:27:12.140
+directly to the next.
+
+00:27:22.633 --> 00:27:27.717
+Take a look at this diagram from the book
+on Which faults to inject. It traces the
+
+00:27:27.717 --> 00:27:32.677
+flow starting at Inject a fault, moving
+through Transient 503 tests the backoff,
+
+00:27:32.677 --> 00:27:37.203
+and ending at Evidence — calls, waits,
+state, queue. Notice how each step
+
+00:27:37.203 --> 00:27:39.063
+connects directly to the next.
+
+00:27:49.567 --> 00:27:54.452
+Take a look at this diagram from the book
+on One scenario for each of the five
+
+00:27:54.452 --> 00:27:59.213
+shapes. It traces the flow starting at
+Chaos suite — one scenario per shape,
+
+00:27:59.213 --> 00:28:04.475
+moving through infiniteloop assert — stops
+at step 50, and ending at Each check runs
+
+00:28:04.475 --> 00:28:09.423
+twice — green on the good build, red.
+Notice how each step connects directly to
+
+00:28:09.423 --> 00:28:09.987
+the next.
+
+00:28:20.500 --> 00:28:24.757
+Take a look at this diagram from the book
+on Where to run it. It traces the flow
+
+00:28:24.757 --> 00:28:29.119
+starting at A chaos check, moving through
+Fakes and virtual time only?, and ending
+
+00:28:29.119 --> 00:28:33.110
+at Do not run it there. Notice how each
+step connects directly to the next.
+
+00:28:43.933 --> 00:28:48.723
+Unit tests check parts; chaos
+tests—schedule, harness, assertion—prove
+
+00:28:48.723 --> 00:28:51.733
+the whole agent platform survives a bad
+day.
+
+00:28:52.900 --> 00:28:57.523
+Why must an agent check both iteration
+caps and cost ceilings before each step
+
+00:28:57.523 --> 00:28:58.590
+rather than after?
+
+00:29:06.000 --> 00:29:10.316
+Because iteration caps stop runaway loops
+while cost ceilings stop huge-context
+
+00:29:10.316 --> 00:29:14.687
+calls from exploding the bill—and checking
+before each step guarantees you never
+
+00:29:14.687 --> 00:29:16.490
+spend past your worst-case limit.
+
+00:29:17.700 --> 00:29:22.349
+Printing lines to a console is not
+watching a production fleet. Section 20.9
+
+00:29:22.349 --> 00:29:26.631
+pairs three signals—structured logs,
+distributed step spans, and fleet
+
+00:29:26.631 --> 00:29:31.587
+metrics—with explicit SLOs on completion
+rate, breaker trips, DLQ depth, and cost
+
+00:29:31.587 --> 00:29:34.890
+per run so you catch trouble long before
+merchants do.
+
+00:29:35.700 --> 00:29:40.975
+Connect every run into structured logs,
+step spans, and SLO metrics so production
+
+00:29:40.975 --> 00:29:43.320
+health is always visible in numbers.
+
+00:29:53.833 --> 00:29:58.079
+Take a look at this diagram from the book
+on Three signals, three questions. It
+
+00:29:58.079 --> 00:30:02.486
+traces the flow starting at What did this
+call do?, moving through Logs — one line
+
+00:30:02.486 --> 00:30:06.732
+per event, and ending at A person opens
+the logs and the trace. Notice how each
+
+00:30:06.732 --> 00:30:08.613
+step connects directly to the next.
+
+00:30:19.100 --> 00:30:24.025
+Take a look at this diagram from the book
+on Counters, gauges and histograms. It
+
+00:30:24.025 --> 00:30:29.011
+traces the flow starting at A number you
+want, moving through Does it only grow?,
+
+00:30:29.011 --> 00:30:33.443
+and ending at Sampled too rarely, it
+misses a move. Notice how each step
+
+00:30:33.443 --> 00:30:35.290
+connects directly to the next.
+
+00:30:45.800 --> 00:30:50.982
+Take a look at this diagram from the book
+on What a percentile hides, and what a
+
+00:30:50.982 --> 00:30:56.359
+mean hides. It traces the flow starting at
+Twenty toy runs, moving through p50 cost
+
+00:30:56.359 --> 00:31:01.476
+is 45 — the typical run, and ending at
+Watch cost per run by task type as well.
+
+00:31:01.476 --> 00:31:04.780
+Notice how each step connects directly to
+the next.
+
+00:31:15.267 --> 00:31:21.405
+Take a look at this diagram from the book
+on 20.9 Observability, Metrics and SLOs.
+
+00:31:21.405 --> 00:31:27.692
+It traces the flow starting at Hours 0 to
+2 burn 0.4 to 0.6, moving through Hour 3 —
+
+00:31:27.692 --> 00:31:33.606
+10 percent burn 2.0, ticket, and ending at
+Budget used after twelve hours — 3.1
+
+00:31:33.606 --> 00:31:38.097
+percent. Notice how each step connects
+directly to the next.
+
+00:31:48.600 --> 00:31:53.189
+Take a look at this diagram from the book
+on Gauges that lie. It traces the flow
+
+00:31:53.189 --> 00:31:57.777
+starting at Second 10 — gauge reads 0,
+moving through Second 35 — five failures,
+
+00:31:57.777 --> 00:32:02.079
+opens, and ending at Two samples say
+nothing happened. Notice how each step
+
+00:32:02.079 --> 00:32:03.800
+connects directly to the next.
+
+00:32:14.300 --> 00:32:19.346
+Take a look at this diagram from the book
+on 20.9 Observability, Metrics and SLOs.
+
+00:32:19.346 --> 00:32:24.331
+It traces the flow starting at Level 1 —
+print statements Lost with the terminal,
+
+00:32:24.331 --> 00:32:29.500
+moving through Level 2 — structured lines
+What did this call do?, and ending at Take
+
+00:32:29.500 --> 00:32:33.500
+on-call here. Notice how each step
+connects directly to the next.
+
+00:32:44.333 --> 00:32:48.866
+Three signals answer three questions: logs
+explain what happened, spans show where
+
+00:32:48.866 --> 00:32:51.243
+time went, and SLO metrics guard the
+fleet.
+
+00:32:52.400 --> 00:32:56.777
+Once a circuit breaker opens, the question
+shifts from 'will this call work?' to
+
+00:32:56.777 --> 00:33:01.044
+'what does the user get right now?'
+Ordered fallback chains step gracefully to
+
+00:33:01.044 --> 00:33:05.420
+a backup model, cached context, or clean
+human handoff—while staying transparent
+
+00:33:05.420 --> 00:33:08.320
+about what each degraded level actually
+accomplished.
+
+00:33:09.133 --> 00:33:13.134
+Design fallback chains behind your circuit
+breakers so outages degrade transparently
+
+00:33:13.134 --> 00:33:14.753
+instead of leaving users stranded.
+
+00:33:25.267 --> 00:33:29.928
+Take a look at this diagram from the book
+on What a chain is, and what it is not. It
+
+00:33:29.928 --> 00:33:34.478
+traces the flow starting at A plain try
+block with a handler, moving through Which
+
+00:33:34.478 --> 00:33:38.917
+path served? Not recorded, and ending at
+The team can see the best path is gone.
+
+00:33:38.917 --> 00:33:41.747
+Notice how each step connects directly to
+the next.
+
+00:33:52.233 --> 00:33:56.457
+Take a look at this diagram from the book
+on What each level's success means. It
+
+00:33:56.457 --> 00:34:00.891
+traces the flow starting at 1000 requests,
+moving through Level 1 primary — down for
+
+00:34:00.891 --> 00:34:05.009
+400, and ending at Served — 600. Notice
+how each step connects directly to the
+
+00:34:05.009 --> 00:34:05.273
+next.
+
+00:34:15.767 --> 00:34:20.255
+Take a look at this diagram from the book
+on A fallback is a second path to the same
+
+00:34:20.255 --> 00:34:24.422
+effect. It traces the flow starting at
+Book one room, guest G7, moving through
+
+00:34:24.422 --> 00:34:28.537
+Level 1 books, the answer is lost, and
+ending at One booking. Notice how each
+
+00:34:28.537 --> 00:34:30.407
+step connects directly to the next.
+
+00:34:40.900 --> 00:34:45.503
+Take a look at this diagram from the book
+on 20.10 Fallback Chains and Graceful
+
+00:34:45.503 --> 00:34:50.049
+Degradation. It traces the flow starting
+at All requests — 100 percent, moving
+
+00:34:50.049 --> 00:34:54.769
+through Level 1 target — 95 percent, and
+ending at Alert — the best path is being
+
+00:34:54.769 --> 00:34:58.090
+left. Notice how each step connects
+directly to the next.
+
+00:35:08.600 --> 00:35:13.399
+Take a look at this diagram from the book
+on 20.10 Fallback Chains and Graceful
+
+00:35:13.399 --> 00:35:18.137
+Degradation. It traces the flow starting
+at A blip — the primary is down for 5
+
+00:35:18.137 --> 00:35:22.997
+requests, moving through Window of 10, and
+ending at The long window forgave the
+
+00:35:22.997 --> 00:35:26.460
+blip. Notice how each step connects
+directly to the next.
+
+00:35:36.967 --> 00:35:41.870
+Take a look at this diagram from the book
+on 20.10 Fallback Chains and Graceful
+
+00:35:41.870 --> 00:35:46.710
+Degradation. It traces the flow starting
+at A tool action, moving through Is a
+
+00:35:46.710 --> 00:35:51.427
+partial result worse than nothing?, and
+ending at Alert on the lower levels'
+
+00:35:51.427 --> 00:35:55.027
+share. Notice how each step connects
+directly to the next.
+
+00:36:05.867 --> 00:36:11.364
+When a breaker opens, step down an honest
+fallback chain rather than dead-ending the
+
+00:36:11.364 --> 00:36:13.197
+user or faking full success.
+
+00:36:14.367 --> 00:36:19.044
+Why can't a Dead Letter Queue replace a
+human-in-the-loop gate for Maya's refund
+
+00:36:19.044 --> 00:36:19.337
+tool?
+
+00:36:26.733 --> 00:36:30.962
+Because a Dead Letter Queue only helps
+after a failure, and a paid refund cannot
+
+00:36:30.962 --> 00:36:35.243
+be undone once sent. Irreversible steps
+must pause at a durable human gate inside
+
+00:36:35.243 --> 00:36:37.833
+the six-state lifecycle machine before
+executing.
+
+00:36:39.033 --> 00:36:43.666
+Even after building every control, Maya
+still could not state worst-case run time
+
+00:36:43.666 --> 00:36:48.241
+because retries, breakers, fallbacks, and
+gates all spend time—and nested layers
+
+00:36:48.241 --> 00:36:52.874
+multiply waits. Run two clocks: a per-call
+timeout and an end-to-end run deadline
+
+00:36:52.874 --> 00:36:56.763
+propagated down every hop, paired with
+exact provider error mapping.
+
+00:36:57.567 --> 00:37:02.492
+Always pair per-call timeouts with an end-
+to-end run deadline so nested layers can
+
+00:37:02.492 --> 00:37:04.747
+never multiply wait times unboundedly.
+
+00:37:15.233 --> 00:37:20.695
+Take a look at this diagram from the book
+on Two clocks, not one. It traces the flow
+
+00:37:20.695 --> 00:37:25.702
+starting at Attempt 1 cut off at 30 s,
+moving through Wait 2 s, and ending at
+
+00:37:25.702 --> 00:37:30.838
+Deadline 60 s — 60 s, 2 attempts. Notice
+how each step connects directly to the
+
+00:37:30.838 --> 00:37:31.163
+next.
+
+00:37:41.667 --> 00:37:46.578
+Take a look at this diagram from the book
+on 20.11 Timeouts, Deadlines and the
+
+00:37:46.578 --> 00:37:51.427
+Provider's Error Surface. It traces the
+flow starting at A reply or an error,
+
+00:37:51.427 --> 00:37:56.401
+moving through 200 and a clean end?, and
+ending at Queue the task now, with the
+
+00:37:56.401 --> 00:38:00.117
+reason. Notice how each step connects
+directly to the next.
+
+00:38:10.600 --> 00:38:15.149
+Take a look at this diagram from the book
+on 20.11 Timeouts, Deadlines and the
+
+00:38:15.149 --> 00:38:19.582
+Provider's Error Surface. It traces the
+flow starting at Status 200 arrives,
+
+00:38:19.582 --> 00:38:24.014
+moving through Text pieces go into a
+private buffer, and ending at Queue the
+
+00:38:24.014 --> 00:38:28.680
+task, reason — stream broke. Notice how
+each step connects directly to the next.
+
+00:38:39.167 --> 00:38:45.136
+Take a look at this diagram from the book
+on A deadline needs somewhere to send the
+
+00:38:45.136 --> 00:38:50.818
+work. It traces the flow starting at Five
+hanging tasks, deadline 120 s, moving
+
+00:38:50.818 --> 00:38:56.787
+through T1 uses 96 s and 3 attempts, and
+ending at 120 s, 4 attempts, 5 tasks, none
+
+00:38:56.787 --> 00:39:00.887
+lost. Notice how each step connects
+directly to the next.
+
+00:39:11.400 --> 00:39:17.002
+Take a look at this diagram from the book
+on Whose time is it?. It traces the flow
+
+00:39:17.002 --> 00:39:22.057
+starting at The word timeout, moving
+through Call timeout one attempt, and
+
+00:39:22.057 --> 00:39:27.795
+ending at Kit 24 h or 7 days section 20.3.
+Notice how each step connects directly to
+
+00:39:27.795 --> 00:39:28.410
+the next.
+
+00:39:38.900 --> 00:39:43.527
+Take a look at this diagram from the book
+on 20.11 Timeouts, Deadlines and the
+
+00:39:43.527 --> 00:39:48.035
+Provider's Error Surface. It traces the
+flow starting at A new step or tool,
+
+00:39:48.035 --> 00:39:52.840
+moving through Does it wait for a person?,
+and ending at Pass the time left down;
+
+00:39:52.840 --> 00:39:57.230
+queue what is cut off. Notice how each
+step connects directly to the next.
+
+00:40:08.067 --> 00:40:13.263
+Timeouts add up and nested layers multiply
+them—always enforce two clocks: per-call
+
+00:40:13.263 --> 00:40:15.517
+timeout and end-to-end run deadline.
+
+00:40:16.667 --> 00:40:21.253
+Instead of a hype list, this section
+audits nine developments from the earlier
+
+00:40:21.253 --> 00:40:25.899
+edition—checking what still holds, what
+moved, and what nobody could trace to a
+
+00:40:25.899 --> 00:40:30.897
+source—and grounds provider error surfaces
+and loop limits directly in primary pages.
+
+00:40:31.700 --> 00:40:35.482
+Audit every reliability claim against
+primary provider docs rather than
+
+00:40:35.482 --> 00:40:37.080
+repeating untraceable numbers.
+
+00:40:47.567 --> 00:40:52.457
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:40:52.457 --> 00:40:57.171
+flow starting at A claim that aged, moving
+through A name, a version or a status
+
+00:40:57.171 --> 00:41:01.884
+word, and ending at Cure — run the toy,
+show the SDK as skipped. Notice how each
+
+00:41:01.884 --> 00:41:03.947
+step connects directly to the next.
+
+00:41:14.433 --> 00:41:19.326
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:41:19.326 --> 00:41:24.161
+flow starting at A fact from this record,
+moving through Is it a version, a status
+
+00:41:24.161 --> 00:41:28.995
+or a date?, and ending at Keep the date,
+pin what you tested. Notice how each step
+
+00:41:28.995 --> 00:41:30.763
+connects directly to the next.
+
+00:41:41.600 --> 00:41:46.032
+Nine audited developments remind us: trust
+primary provider error docs, not
+
+00:41:46.032 --> 00:41:47.450
+untraceable blog claims.
+
+00:41:48.600 --> 00:41:53.327
+Why does Section 20.11 require two clocks,
+a per-call timeout and an end-to-end run
+
+00:41:53.327 --> 00:41:53.840
+deadline?
+
+00:42:01.233 --> 00:42:05.930
+Because per-call timeouts add up and
+nested retry layers multiply them
+
+00:42:05.930 --> 00:42:11.230
+silently. Pairing per-call timeouts with
+one propagated end-to-end run deadline
+
+00:42:11.230 --> 00:42:13.913
+guarantees an exact worst-case duration.
+
+00:42:15.100 --> 00:42:19.586
+From the principal architect's seat,
+reliability is a platform capability, not
+
+00:42:19.586 --> 00:42:24.303
+a per-team habit. Put jittered retries,
+idempotency enforcement, circuit breakers,
+
+00:42:24.303 --> 00:42:29.192
+ceilings, DLQ routing, and deadline clocks
+into one shared runtime so every new agent
+
+00:42:29.192 --> 00:42:30.630
+inherits them by default.
+
+00:42:31.433 --> 00:42:35.619
+Ship reliability as a shared platform
+layer and grade every launch against
+
+00:42:35.619 --> 00:42:37.033
+runnable bad-day numbers.
+
+00:42:47.533 --> 00:42:51.982
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:42:51.982 --> 00:42:56.269
+It traces the flow starting at Team A
+writes its own breaker, moving through Two
+
+00:42:56.269 --> 00:43:00.664
+breakers that differ in one detail, and
+ending at Cost — an owning team, a release
+
+00:43:00.664 --> 00:43:03.933
+schedule. Notice how each step connects
+directly to the next.
+
+00:43:14.433 --> 00:43:20.717
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:43:20.717 --> 00:43:26.470
+It traces the flow starting at A control
+an agent needs on a bad day, moving
+
+00:43:26.470 --> 00:43:32.754
+through Does a second team need the same
+control?, and ending at Make it a platform
+
+00:43:32.754 --> 00:43:38.583
+capability with a config. Notice how each
+step connects directly to the next.
+
+00:43:49.100 --> 00:43:54.103
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:43:54.103 --> 00:43:58.984
+It traces the flow starting at A design
+arrives for review, moving through Does a
+
+00:43:58.984 --> 00:44:03.806
+platform own the patterns?, and ending at
+Sign-off for this agent, this quarter.
+
+00:44:03.806 --> 00:44:06.880
+Notice how each step connects directly to
+the next.
+
+00:44:17.700 --> 00:44:23.378
+Reliability fails when left to per-team
+habit—bake every control into a shared
+
+00:44:23.378 --> 00:44:24.470
+platform layer.
+
+00:44:25.633 --> 00:44:30.945
+The interview bank delivers 30 questions
+across five levels, six each—moving from
+
+00:44:30.945 --> 00:44:36.125
+tying a single control to one printable
+signal at L1, through diagnosing broken
+
+00:44:36.125 --> 00:44:41.699
+runs at L2, to designing chaos tests, two-
+clock budgets, and org-wide autonomy gates
+
+00:44:41.699 --> 00:44:42.813
+at L3 through L5.
+
+00:44:43.933 --> 00:44:49.477
+Thirty questions across five levels test
+one progression: from printing one signal
+
+00:44:49.477 --> 00:44:51.843
+at L1 to bounding fleet risk at L5.
+
+00:44:53.000 --> 00:44:57.571
+Because Maya's Friday numbers came from a
+deterministic toy where services are
+
+00:44:57.571 --> 00:45:01.965
+scripts and time moves by hand, these
+exercises must be run, not just read.
+
+00:45:01.965 --> 00:45:06.653
+Execute the drills on failure naming,
+jittered herds, idempotency contracts, and
+
+00:45:06.653 --> 00:45:09.700
+breaker thresholds to prove every
+guarantee locally.
+
+00:45:10.500 --> 00:45:15.368
+Run the deterministic toy kit offline so
+you verify every reliability number with
+
+00:45:15.368 --> 00:45:16.570
+repeatable evidence.
+
+00:45:27.067 --> 00:45:31.816
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:45:31.816 --> 00:45:36.394
+at Run the starter it prints a baseline,
+moving through Predict the change write
+
+00:45:36.394 --> 00:45:40.685
+the number down, and ending at Next
+exercise. Notice how each step connects
+
+00:45:40.685 --> 00:45:41.887
+directly to the next.
+
+00:45:52.400 --> 00:45:57.027
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:45:57.027 --> 00:46:01.709
+at The toy prints a count, moving through
+Does a page read state the same rule?, and
+
+00:46:01.709 --> 00:46:06.168
+ending at Never inferred from the toy.
+Notice how each step connects directly to
+
+00:46:06.168 --> 00:46:06.670
+the next.
+
+00:46:17.500 --> 00:46:22.026
+Move time by hand in the deterministic toy
+kit to prove every reliability number
+
+00:46:22.026 --> 00:46:23.440
+before unattended launch.
+
+00:46:24.600 --> 00:46:30.397
+Chapter 20 closes at Priya's Friday review
+with one unifying claim: an agent platform
+
+00:46:30.397 --> 00:46:36.057
+is ready to run unattended when its owner
+can say what a bad day costs, in numbers.
+
+00:46:36.057 --> 00:46:41.308
+Every one of the ten chapter ideas serves
+that bar. Next, Chapter 21 turns to
+
+00:46:41.308 --> 00:46:43.900
+evaluating LLM systems systematically.
+
+00:46:44.700 --> 00:46:49.497
+With bad-day reliability bounded in
+numbers, Chapter 21 tackles evaluating
+
+00:46:49.497 --> 00:46:52.220
+whether your LLM system is actually right.
+
+00:47:02.733 --> 00:47:08.026
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:47:08.026 --> 00:47:13.192
+starting at Name it five shapes, a reason
+beside each label, moving through Retry
+
+00:47:13.192 --> 00:47:18.357
+what can succeed, grow the wait, spread
+it, one, and ending at A platform you can
+
+00:47:18.357 --> 00:47:23.203
+review, test and defend. Notice how each
+step connects directly to the next.
+
+00:47:34.033 --> 00:47:39.361
+Carry Chapter 20's one big lesson into
+Chapter 21: never run unattended until you
+
+00:47:39.361 --> 00:47:42.123
+can state what a bad day costs in numbers.
+
+00:47:43.300 --> 00:47:47.334
+What is the single readiness standard
+Priya sets before an AI agent platform may
+
+00:47:47.334 --> 00:47:48.090
+run unattended?
+
+00:47:55.500 --> 00:48:00.173
+An agent platform is ready to run
+unattended only when its owner can state
+
+00:48:00.173 --> 00:48:05.161
+what a bad day costs in numbers—and prove
+those bounds with a run rather than a
+
+00:48:05.161 --> 00:48:05.540
+slide.
+
+00:48:06.733 --> 00:48:11.057
+Appendix 20A preserves the entire first
+edition of the reliability chapter word
+
+00:48:11.057 --> 00:48:15.326
+for word so nothing gets lost between
+editions. Treat it as historical context
+
+00:48:15.326 --> 00:48:18.773
+and follow the updated main chapter for
+every production build.
+
+00:48:19.900 --> 00:48:24.248
+Appendix 20A keeps the earlier edition
+whole—read it as history and implement
+
+00:48:24.248 --> 00:48:25.490
+from the main chapter.
+
+00:48:26.667 --> 00:48:31.773
+Appendix 20B records package versions,
+provider pages, and toy-kit figures read
+
+00:48:31.773 --> 00:48:36.492
+on 31 October 2026, tagging every single
+row as Documented, Secondary, or
+
+00:48:36.492 --> 00:48:41.987
+Unverified. Pin what you tested and always
+re-check live registries before deploying.
+
+00:48:43.133 --> 00:48:47.816
+Appendix 20B timestamps all external
+tables to 31 October 2026 with clear
+
+00:48:47.816 --> 00:48:50.703
+Documented, Secondary, and Unverified
+labels.
+
+00:48:51.867 --> 00:48:57.464
+Lock Chapter 20 in with R-E-L-A-Y: Retry
+with jitter, Every key idempotent, Limits
+
+00:48:57.464 --> 00:49:02.925
+breakers and clocks, Approval and DLQ, and
+Yardstick—chaos, SLOs, and fallbacks.
+
+00:49:02.925 --> 00:49:08.522
+Picture a precision relay track built for
+a bad day: transient blips back off with
+
+00:49:08.522 --> 00:49:13.915
+jitter, every side effect carries an
+idempotency key, circuit breakers and pre-
+
+00:49:13.915 --> 00:49:19.034
+step ceilings pair with two clocks to
+bound outages and spend, irreversible
+
+00:49:19.034 --> 00:49:24.495
+steps pause at a six-state human gate
+while exhausted runs land in an owned Dead
+
+00:49:24.495 --> 00:49:29.819
+Letter Queue, and deterministic chaos
+tests plus logs, spans, SLOs, and honest
+
+00:49:29.819 --> 00:49:35.348
+fallbacks prove the whole platform holds.
+One rule anchors the chapter: never run
+
+00:49:35.348 --> 00:49:39.717
+unattended until you can state what a bad
+day costs, in numbers.
+
+00:49:40.333 --> 00:49:44.972
+Close your eyes and say R-E-L-A-Y
+back—Retry with jitter, Every key
+
+00:49:44.972 --> 00:49:50.650
+idempotent, Limits breakers and clocks,
+Approval and DLQ, Yardstick chaos SLOs and
+
+00:49:50.650 --> 00:49:56.119
+fallbacks—and remember: a clean log proves
+nothing until you price a bad day in
+
+00:49:56.119 --> 00:49:56.673
+numbers.

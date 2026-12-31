@@ -1,994 +1,2432 @@
 WEBVTT
 
-00:00:00.110 --> 00:00:03.870
-Welcome to Chapter 21, Evaluating LLM
-Systems.
+00:00:00.500 --> 00:00:05.909
+Welcome to Chapter 21: Evaluating LLM
+Systems. Across 24 sections and all 115
 
-00:00:04.710 --> 00:00:07.990
-Across 24 topics, we will cover every core
-mechanism,
+00:00:05.909 --> 00:00:11.178
+book diagrams, we will walk through every
+core mechanism, failure mode, and
 
-00:00:08.730 --> 00:00:13.070
-failure mode, and architectural decision,
-with spaced recall checks and a
+00:00:11.178 --> 00:00:16.939
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
 
-00:00:13.070 --> 00:00:14.490
-chapter memory hook at the end.
+00:00:16.939 --> 00:00:17.220
+end.
 
-00:00:15.930 --> 00:00:21.910
-Chapter 21 opens on Sunday night, with
-Maya Chen staring at one green line for
+00:00:17.733 --> 00:00:22.765
+Chapter 21 opens on Sunday night with Maya
+Chen staring at one green line for a
 
-00:00:21.910 --> 00:00:26.490
-a classifier that sorts 2.4 million
-merchant dispute tickets a month.
+00:00:22.765 --> 00:00:28.052
+classifier that sorts 2.4 million merchant
+dispute tickets a month. About 4 percent
 
-00:00:26.490 --> 00:00:31.230
-month. About 4% of those tickets are hard,
-and a single flat green line can
+00:00:28.052 --> 00:00:33.211
+of those tickets are hard, and a single
+flat green line can hide them completely.
 
-00:00:31.230 --> 00:00:32.170
-hide them completely.
+00:00:33.211 --> 00:00:38.625
+Priya's Sunday message sets the bar: prove
+what cases the score ran on, what question
 
-00:00:33.210 --> 00:00:38.150
-Priya's Sunday message sets the bar, prove
-what cases the score ran on, what
+00:00:38.625 --> 00:00:40.663
+it asked, and who calibrated it.
 
-00:00:38.150 --> 00:00:40.770
-question it asked, and who calibrated it.
-
-00:00:41.510 --> 00:00:45.670
+00:00:41.467 --> 00:00:45.674
 Follow Maya's week turning one green line
-into a grounded evaluation program
+into a grounded evaluation programme
 
-00:00:45.670 --> 00:00:46.550
+00:00:45.674 --> 00:00:46.537
 before shipping.
 
-00:00:57.620 --> 00:01:02.500
+00:00:57.033 --> 00:01:01.465
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:01:01.465 --> 00:01:05.897
+Chapter. It traces the flow starting at
+Suite built, then left alone, moving
+
+00:01:05.897 --> 00:01:10.621
+through 0.91 flat for eleven months, and
+ending at An instrument whose number can
+
+00:01:10.621 --> 00:01:14.353
+be defended. Notice how each step connects
+directly to the next.
+
+00:01:24.867 --> 00:01:29.926
+Take a look at this diagram from the book
+on Three defects, one chain. It traces the
+
+00:01:29.926 --> 00:01:34.503
+flow starting at Cases the golden set,
+moving through The question rubric or
+
+00:01:34.503 --> 00:01:39.322
+metric, and ending at No comparison with a
+lawyer. Notice how each step connects
+
+00:01:39.322 --> 00:01:40.587
+directly to the next.
+
+00:01:51.100 --> 00:01:55.035
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:01:55.035 --> 00:01:59.021
+Chapter. It traces the flow starting at
+Decide what the number is for, moving
+
+00:01:59.021 --> 00:02:03.318
+through Build the cases and the check, and
+ending at Next property. Notice how each
+
+00:02:03.318 --> 00:02:05.130
+step connects directly to the next.
+
+00:02:15.633 --> 00:02:20.377
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:02:20.377 --> 00:02:25.308
+Chapter. It traces the flow starting at
+Six questions on Sunday, moving through
+
+00:02:25.308 --> 00:02:30.301
+21.1 Three questions what is a number for,
+and ending at 21.7 Agents outcome and
+
+00:02:30.301 --> 00:02:34.233
+trajectory. Notice how each step connects
+directly to the next.
+
+00:02:44.733 --> 00:02:49.346
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:02:49.346 --> 00:02:54.140
+Chapter. It traces the flow starting at An
+instrument that sees — 21.1 to 21.7,
+
+00:02:54.140 --> 00:02:58.752
+moving through 21.8 Suite and scorecard
+every category passes, and ending at
+
+00:02:58.752 --> 00:03:03.243
+Numbers that are true. Notice how each
+step connects directly to the next.
+
+00:03:13.733 --> 00:03:19.272
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:03:19.272 --> 00:03:25.101
+Chapter. It traces the flow starting at A
+suite that is trusted — 21.1 to 21.12,
+
+00:03:25.101 --> 00:03:30.494
+moving through 21.13 Cost, scale,
+security, cloud, and ending at Read with
+
+00:03:30.494 --> 00:03:36.323
+error bars and a leak check. Notice how
+each step connects directly to the next.
+
+00:03:46.833 --> 00:03:51.473
+Take a look at this diagram from the book
+on 21.0 The Story That Frames This
+
+00:03:51.473 --> 00:03:56.419
+Chapter. It traces the flow starting at No
+case holds the failure, moving through
+
+00:03:56.419 --> 00:04:01.242
+Stratified set with a minimum — 21.2, and
+ending at Canary and coverage share —
+
+00:04:01.242 --> 00:04:04.783
+21.12. Notice how each step connects
+directly to the next.
+
+00:04:15.300 --> 00:04:19.106
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:04:19.106 --> 00:04:23.221
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:04:23.221 --> 00:04:27.387
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:04:27.387 --> 00:04:30.010
+Notice how each step connects directly to
+the next.
+
+00:04:40.833 --> 00:04:45.670
 A score is made true by the cases it ran
-on, the question it asked, and the
+on, the question it asked, and the human
 
-00:01:02.500 --> 00:01:03.800
-human it was checked against.
+00:04:45.670 --> 00:04:47.043
+it was checked against.
 
-00:01:04.620 --> 00:01:09.540
-The Chapter 21 quick reference table
+00:04:48.200 --> 00:04:52.338
+The Chapter 21 quick-reference table
 defines every evaluation term and labels
 
-00:01:09.540 --> 00:01:13.540
-where each figure came from,
-distinguishing the 20 figures measured on
-the
+00:04:52.338 --> 00:04:56.799
+where each figure came from—distinguishing
+the 20 figures measured on the chapter's
 
-00:01:13.540 --> 00:01:16.620
-chapter's deterministic kit from dated
-vendor claims.
+00:04:56.799 --> 00:04:59.110
+deterministic kit from dated vendor
+claims.
 
-00:01:17.620 --> 00:01:22.560
+00:05:00.233 --> 00:05:05.128
 Read every evaluation metric alongside its
-source, so kit figures and live
+source so kit figures and live benchmarks
 
-00:01:22.560 --> 00:01:24.500
-benchmarks never blur together.
+00:05:05.128 --> 00:05:06.293
+never blur together.
 
-00:01:25.920 --> 00:01:30.480
-Myers dashboard shows 6 numbers, but she
-can tie only 4 to real decisions.
+00:05:07.467 --> 00:05:12.494
+Maya's dashboard shows six numbers, but
+she can tie only four to real decisions.
 
-00:01:30.480 --> 00:01:34.820
+00:05:12.494 --> 00:05:17.522
 Section 21.1 reduces evaluation to three
-questions.
+questions: did it get worse, is it good
 
-00:01:35.520 --> 00:01:38.900
-Did it get worse? Is it good enough, and
-is A better than B?
+00:05:17.522 --> 00:05:22.801
+enough, and is A better than B. A constant
+offset cancels when checking regressions,
 
-00:01:39.620 --> 00:01:43.180
-A constant offset cancels when checking
-regressions, breaks absolute
+00:05:22.801 --> 00:05:27.577
+breaks absolute thresholds, and a length
+bias breaks A-versus-B comparisons.
 
-00:01:43.180 --> 00:01:43.740
-thresholds,
-
-00:01:44.540 --> 00:01:46.780
-and a length bias breaks A versus B
-comparisons.
-
-00:01:48.120 --> 00:01:52.740
+00:05:28.367 --> 00:05:33.004
 See how the exact same judge bias cancels
-in one question, while silently
+in one question while silently corrupting
 
-00:01:52.740 --> 00:01:53.800
-corrupting the other two.
+00:05:33.004 --> 00:05:33.787
+the other two.
 
-00:02:04.920 --> 00:02:07.580
+00:05:44.300 --> 00:05:50.231
+Take a look at this diagram from the book
+on One bias, three verdicts. It traces the
+
+00:05:50.231 --> 00:05:55.951
+flow starting at True quality 0.80 falls
+to 0.76, moving through Judge adds 0.10,
+
+00:05:55.951 --> 00:06:01.317
+and ending at Passes, but the true 0.80
+fails. Notice how each step connects
+
+00:06:01.317 --> 00:06:02.800
+directly to the next.
+
+00:06:13.300 --> 00:06:18.305
+Take a look at this diagram from the book
+on 21.1 The Three Questions an Eval
+
+00:06:18.305 --> 00:06:23.050
+Actually Answers. It traces the flow
+starting at A judge adds a constant,
+
+00:06:23.050 --> 00:06:28.120
+moving through Same constant in both
+runs?, and ending at Difference shrinks —
+
+00:06:28.120 --> 00:06:32.800
+0.00 at offset 0.25. Notice how each step
+connects directly to the next.
+
+00:06:43.300 --> 00:06:47.630
+Take a look at this diagram from the book
+on 21.1 The Three Questions an Eval
+
+00:06:47.630 --> 00:06:51.904
+Actually Answers. It traces the flow
+starting at A judge with a bias, moving
+
+00:06:51.904 --> 00:06:56.572
+through Which question?, and ending at Not
+usable until calibrated. Notice how each
+
+00:06:56.572 --> 00:06:58.540
+step connects directly to the next.
+
+00:07:09.033 --> 00:07:14.109
+Take a look at this diagram from the book
+on 21.1 The Three Questions an Eval
+
+00:07:14.109 --> 00:07:19.053
+Actually Answers. It traces the flow
+starting at A — 0.70 true quality, 150
+
+00:07:19.053 --> 00:07:24.129
+words, moving through B — 0.66 true
+quality, how many words?, and ending at B
+
+00:07:24.129 --> 00:07:28.413
+wins — wrong. Notice how each step
+connects directly to the next.
+
+00:07:38.900 --> 00:07:43.378
+Take a look at this diagram from the book
+on Why a metric that never moves is a
+
+00:07:43.378 --> 00:07:48.082
+symptom. It traces the flow starting at A
+metric in the suite, moving through If it
+
+00:07:48.082 --> 00:07:52.503
+moved five points, would anyone act?, and
+ending at Cost — one more number for
+
+00:07:52.503 --> 00:07:56.300
+people to read. Notice how each step
+connects directly to the next.
+
+00:08:07.133 --> 00:08:11.892
 Every dashboard number must answer one of
-three questions.
+three questions: did it get worse, is it
 
-00:02:07.580 --> 00:02:09.020
-Did he get worse?
+00:08:11.892 --> 00:08:13.923
+good enough, or is A better than B.
 
-00:02:09.920 --> 00:02:10.500
-Is it good enough?
-
-00:02:11.260 --> 00:02:12.580
-Or is A better than B?
-
-00:02:13.760 --> 00:02:18.660
+00:08:15.100 --> 00:08:20.598
 Teams spend weeks selecting a judge and an
-afternoon assembling test cases, yet
+afternoon assembling test cases, yet the
 
-00:02:18.660 --> 00:02:22.160
-the golden dataset is the highest leverage
-part of the entire system.
+00:08:20.598 --> 00:08:25.963
+golden dataset is the highest-leverage
+part of the entire system. Random sampling
 
-00:02:22.920 --> 00:02:27.020
-Random sampling buries the hard 4% of
-tickets under easy ones.
+00:08:25.963 --> 00:08:30.997
+buries the hard 4 percent of tickets under
+easy ones, so stratify your cases
 
-00:02:27.620 --> 00:02:32.240
-So stratify your cases explicitly across
-routine, edge, and historical failure
+00:08:30.997 --> 00:08:35.170
+explicitly across routine, edge, and
+historical failure slices.
 
-00:02:32.240 --> 00:02:32.580
-slices.
+00:08:35.967 --> 00:08:41.092
+Stratify your golden dataset so rare high-
+impact failure modes can never hide inside
 
-00:02:33.660 --> 00:02:37.960
-Stratify your golden data set so rare high
-impact failure modes can never hide
+00:08:41.092 --> 00:08:42.057
+an easy average.
 
-00:02:37.960 --> 00:02:39.200
-inside an easy average.
+00:08:52.567 --> 00:08:58.330
+Take a look at this diagram from the book
+on 21.2 Building the Golden Dataset — the
 
-00:02:50.480 --> 00:02:52.260
-The golden data set is the whole
-foundation.
+00:08:58.330 --> 00:09:03.884
+Part Everyone Underestimates. It traces
+the flow starting at Version 2 collapses
 
-00:02:52.940 --> 00:02:56.040
-Stratify it so the hard slice never gets
-drowned by easy traffic.
+00:09:03.884 --> 00:09:09.439
+on fiveplus only, moving through Random
+200 119 / 76 / 5, and ending at Collapse
 
-00:02:57.100 --> 00:03:02.740
+00:09:09.439 --> 00:09:13.397
+seen. Notice how each step connects
+directly to the next.
+
+00:09:23.900 --> 00:09:29.258
+Take a look at this diagram from the book
+on What the aggregate hides. It traces the
+
+00:09:29.258 --> 00:09:33.978
+flow starting at Version 2 drops fiveplus
+by 0.30, moving through Share of
+
+00:09:33.978 --> 00:09:39.017
+production — 4 percent, and ending at Look
+at the stratum — a handful of cases.
+
+00:09:39.017 --> 00:09:42.270
+Notice how each step connects directly to
+the next.
+
+00:09:52.767 --> 00:09:57.983
+Take a look at this diagram from the book
+on 21.2 Building the Golden Dataset — the
+
+00:09:57.983 --> 00:10:03.074
+Part Everyone Underestimates. It traces
+the flow starting at Shift to see, moving
+
+00:10:03.074 --> 00:10:08.227
+through 0.20 — 16 cases, and ending at Use
+an online test instead. Notice how each
+
+00:10:08.227 --> 00:10:10.427
+step connects directly to the next.
+
+00:10:20.933 --> 00:10:26.910
+Take a look at this diagram from the book
+on 21.2 Building the Golden Dataset — the
+
+00:10:26.910 --> 00:10:32.599
+Part Everyone Underestimates. It traces
+the flow starting at Same two versions,
+
+00:10:32.599 --> 00:10:38.576
+paired per-case difference, moving through
+singlerule 0 flips of 600, and ending at
+
+00:10:38.576 --> 00:10:44.265
+sigma 0.474 — 177 cases for d = 0.10.
+Notice how each step connects directly to
+
+00:10:44.265 --> 00:10:44.913
+the next.
+
+00:10:55.400 --> 00:11:00.436
+Take a look at this diagram from the book
+on Guards that refuse. It traces the flow
+
+00:11:00.436 --> 00:11:05.168
+starting at Load the dataset, moving
+through validatepower — every stratum has
+
+00:11:05.168 --> 00:11:09.840
+62?, and ending at Fix — more cases, or a
+coarser claim. Notice how each step
+
+00:11:09.840 --> 00:11:11.660
+connects directly to the next.
+
+00:11:22.500 --> 00:11:26.780
+The golden dataset is the whole
+foundation—stratify it so the hard slice
+
+00:11:26.780 --> 00:11:28.860
+never gets drowned by easy traffic.
+
+00:11:30.033 --> 00:11:35.646
 Why does the same constant judge offset
 cancel in one evaluation question while
 
-00:03:02.740 --> 00:03:03.420
+00:11:35.646 --> 00:11:36.853
 breaking another?
 
-00:03:10.910 --> 00:03:16.130
+00:11:44.267 --> 00:11:49.083
 In a regression check, a constant offset
-shifts both versions equally and
+shifts both versions equally and cancels
 
-00:03:16.130 --> 00:03:20.990
-cancels out. out. In a readiness check
-against a fixed bar, that exact same
+00:11:49.083 --> 00:11:53.721
+out. In a readiness check against a fixed
+bar, that exact same offset directly
 
-00:03:20.990 --> 00:03:24.430
-offset directly distorts whether you are
-good enough to ship.
+00:11:53.721 --> 00:11:56.397
+distorts whether you are good enough to
+ship.
 
-00:03:25.650 --> 00:03:29.370
+00:11:57.600 --> 00:12:02.130
 Like a bakery that weighs every loaf on a
 free scale before calling a taster,
 
-00:03:30.010 --> 00:03:34.090
-Section 21.3 organises evaluation into a
-four-rung metric ladder.
+00:12:02.130 --> 00:12:06.953
+Section 21.3 organizes evaluation into a
+four-rung metric ladder. Start with fast,
 
-00:03:34.790 --> 00:03:37.790
-Start with fast, deterministic, exact and
-fuzzy checks.
+00:12:06.953 --> 00:12:11.777
+deterministic exact and fuzzy checks, and
+climb to LLM judges or human review only
 
-00:03:38.450 --> 00:03:42.450
-And climb to LLM judges or human review
-only when lower rungs cannot cannot see
+00:12:11.777 --> 00:12:14.130
+when lower rungs cannot see the failure.
 
-00:03:42.450 --> 00:03:42.930
-the failure.
-
-00:03:43.870 --> 00:03:48.790
+00:12:14.933 --> 00:12:19.488
 Climb the four-rung ladder only as high as
-needed, so evaluation stays fast,
+needed so evaluation stays fast, cheap,
 
-00:03:49.190 --> 00:03:50.190
-cheap and crisp.
+00:12:19.488 --> 00:12:20.043
+and crisp.
 
-00:04:01.340 --> 00:04:03.300
-Use the cheapest sufficient signal.
+00:12:30.533 --> 00:12:35.739
+Take a look at this diagram from the book
+on 21.3 The Metric Ladder — Use the
 
-00:04:03.940 --> 00:04:08.020
-Way every loaf on a deterministic scale
-before calling an LLM judge.
+00:12:35.739 --> 00:12:41.080
+Cheapest Sufficient Signal. It traces the
+flow starting at Rung 1 code 0 units,
 
-00:04:09.480 --> 00:04:14.200
+00:12:41.080 --> 00:12:45.948
+microseconds, moving through Rung 2
+reference 0 units, milliseconds, and
+
+00:12:45.948 --> 00:12:51.154
+ending at Blind to nothing, but slow and
+noisy. Notice how each step connects
+
+00:12:51.154 --> 00:12:52.573
+directly to the next.
+
+00:13:03.067 --> 00:13:07.796
+Take a look at this diagram from the book
+on 21.3 The Metric Ladder — Use the
+
+00:13:07.796 --> 00:13:12.586
+Cheapest Sufficient Signal. It traces the
+flow starting at Fuzzy match at 0.7,
+
+00:13:12.586 --> 00:13:17.744
+moving through Chargeback FRAUD similarity
+1.00, and ending at fail — caught. Notice
+
+00:13:17.744 --> 00:13:20.447
+how each step connects directly to the
+next.
+
+00:13:30.933 --> 00:13:35.510
+Take a look at this diagram from the book
+on 21.3 The Metric Ladder — Use the
+
+00:13:35.510 --> 00:13:40.323
+Cheapest Sufficient Signal. It traces the
+flow starting at Edit similarity of two
+
+00:13:40.323 --> 00:13:45.316
+pairs — paraphrase 0.7037, moving through
+Threshold 0.70, and ending at No threshold
+
+00:13:45.316 --> 00:13:50.248
+accepts the first and rejects the second.
+Notice how each step connects directly to
+
+00:13:50.248 --> 00:13:50.783
+the next.
+
+00:14:01.267 --> 00:14:06.219
+Take a look at this diagram from the book
+on 21.3 The Metric Ladder — Use the
+
+00:14:06.219 --> 00:14:11.557
+Cheapest Sufficient Signal. It traces the
+flow starting at Every property judged 10
+
+00:14:11.557 --> 00:14:16.637
+x 250 x 5 = 12500, moving through Move 4
+properties to rung 1 — saves 5000, and
+
+00:14:16.637 --> 00:14:21.718
+ending at Equal to 2000 judged cases.
+Notice how each step connects directly to
+
+00:14:21.718 --> 00:14:22.297
+the next.
+
+00:14:32.800 --> 00:14:37.139
+Take a look at this diagram from the book
+on 21.3 The Metric Ladder — Use the
+
+00:14:37.139 --> 00:14:41.478
+Cheapest Sufficient Signal. It traces the
+flow starting at One output, moving
+
+00:14:41.478 --> 00:14:45.816
+through Parses as JSON with the three
+keys?, and ending at One row of scores.
+
+00:14:45.816 --> 00:14:48.690
+Notice how each step connects directly to
+the next.
+
+00:14:59.200 --> 00:15:03.363
+Take a look at this diagram from the book
+on When to climb the ladder. It traces the
+
+00:15:03.363 --> 00:15:07.378
+flow starting at A property sits on rung
+N, moving through Can you name a failure
+
+00:15:07.378 --> 00:15:11.343
+that rung N cannot see?, and ending at Re-
+price the suite. Notice how each step
+
+00:15:11.343 --> 00:15:12.830
+connects directly to the next.
+
+00:15:23.667 --> 00:15:29.892
+Use the cheapest sufficient signal—weigh
+every loaf on a deterministic scale before
+
+00:15:29.892 --> 00:15:31.467
+calling an LLM judge.
+
+00:15:32.633 --> 00:15:37.638
 A poorly specified judge disagrees with
-humans in ways no post-hoc calibration
+humans in ways no post-hoc calibration can
 
-00:04:14.200 --> 00:04:15.120
-can repair.
-
-00:04:16.260 --> 00:04:17.580
-Treat the judge as a classifier.
-
-00:04:17.580 --> 00:04:23.420
+00:15:37.638 --> 00:15:42.520
+repair. Treat the judge as a classifier:
 replace fuzzy rating scales with atomic
-yes or no criteria that each name a
 
-00:04:23.420 --> 00:04:27.300
-concrete failure mode anchored with clear
+00:15:42.520 --> 00:15:47.280
+yes-or-no criteria that each name a
+concrete failure mode, anchored with clear
+
+00:15:47.280 --> 00:15:48.683
 pass and fail examples.
 
-00:04:28.260 --> 00:04:33.780
+00:15:49.500 --> 00:15:54.991
 Decompose every judge rubric into atomic
-yes or no questions that each target
+yes-or-no questions that each target one
 
-00:04:33.780 --> 00:04:35.300
-one exact failure.
+00:15:54.991 --> 00:15:55.940
+exact failure.
 
-00:04:46.340 --> 00:04:48.260
-A judge is a classifier you specify.
+00:16:06.433 --> 00:16:11.148
+Take a look at this diagram from the book
+on 21.4 Designing the Judge — Rubrics That
 
-00:04:49.240 --> 00:04:53.120
-Use binary yes or no failure checks
-instead of vague numeric scales.
+00:16:11.148 --> 00:16:15.750
+Can See What You Care About. It traces the
+flow starting at Invented claim 1 of 13
 
-00:04:54.160 --> 00:05:00.080
-Why does section 21.2 insist on a
-stratified golden data set instead of a
+00:16:15.750 --> 00:16:20.296
+summaries, moving through Is every claim
+supported?, and ending at 7 or 8 for all
 
-00:05:00.080 --> 00:05:01.620
-random production sample.
+00:16:20.296 --> 00:16:23.383
+13. Notice how each step connects directly
+to the next.
 
-00:05:09.490 --> 00:05:15.110
-Because random sampling drowns the hard 4%
-of tickets inside routine easy
+00:16:33.900 --> 00:16:38.760
+Take a look at this diagram from the book
+on 21.4 Designing the Judge — Rubrics That
 
-00:05:15.110 --> 00:05:20.650
+00:16:38.760 --> 00:16:43.562
+Can See What You Care About. It traces the
+flow starting at 100 pairs, true quality
+
+00:16:43.562 --> 00:16:48.133
+spread over 0.20, moving through Bonus
+0.01 13 flips, 87 decided, and ending at
+
+00:16:48.133 --> 00:16:52.819
+The rule is safe and the gate is blind.
+Notice how each step connects directly to
+
+00:16:52.819 --> 00:16:53.340
+the next.
+
+00:17:03.833 --> 00:17:07.914
+Take a look at this diagram from the book
+on 21.4 Designing the Judge — Rubrics That
+
+00:17:07.914 --> 00:17:11.703
+Can See What You Care About. It traces the
+flow starting at Which bias are you
+
+00:17:11.703 --> 00:17:15.784
+worried about?, moving through Ask in both
+orders keep only agreement, and ending at
+
+00:17:15.784 --> 00:17:19.573
+Cannot answer good enough. Notice how each
+step connects directly to the next.
+
+00:17:30.067 --> 00:17:34.302
+Take a look at this diagram from the book
+on 21.4 Designing the Judge — Rubrics That
+
+00:17:34.302 --> 00:17:38.487
+Can See What You Care About. It traces the
+flow starting at Pin the judge write the
+
+00:17:38.487 --> 00:17:42.673
+id down, moving through A verdict you can
+repeat, and ending at Calibrate — section
+
+00:17:42.673 --> 00:17:45.547
+21.5. Notice how each step connects
+directly to the next.
+
+00:17:56.033 --> 00:17:59.914
+Take a look at this diagram from the book
+on The reply, and the case inside the
+
+00:17:59.914 --> 00:18:03.892
+prompt. It traces the flow starting at
+RUBRIC — tuple of criteria as data, moving
+
+00:18:03.892 --> 00:18:07.920
+through buildprompt numbered questions,
+and ending at Passed. Notice how each step
+
+00:18:07.920 --> 00:18:09.393
+connects directly to the next.
+
+00:18:20.233 --> 00:18:24.684
+A judge is a classifier you specify—use
+binary yes-or-no failure checks instead of
+
+00:18:24.684 --> 00:18:25.823
+vague numeric scales.
+
+00:18:27.000 --> 00:18:32.552
+Why does Section 21.2 insist on a
+stratified golden dataset instead of a
+
+00:18:32.552 --> 00:18:34.480
+random production sample?
+
+00:18:41.867 --> 00:18:46.969
+Because random sampling drowns the hard 4
+percent of tickets inside routine easy
+
+00:18:46.969 --> 00:18:52.007
 traffic. Stratification gives rare edge
-cases and past bugs their own slices,
+cases and past bugs their own slices so
 
-00:05:21.310 --> 00:05:23.330
-so regressions never hide in an average.
+00:18:52.007 --> 00:18:54.367
+regressions never hide in an average.
 
-00:05:24.790 --> 00:05:29.230
-Myers binary judge outputs a score on
+00:18:55.567 --> 00:18:59.546
+Maya's binary judge outputs a score on
 every ticket, but does it match an
 
-00:05:29.230 --> 00:05:30.510
-attorney on the dispute desk?
+00:18:59.546 --> 00:19:03.907
+attorney on the dispute desk? Raw percent
+agreement misleads whenever most items
 
-00:05:30.510 --> 00:05:36.310
-Raul per cent agreement misleads whenever
-most items pass, so section 21
+00:19:03.907 --> 00:19:08.213
+pass, so Section 21.5 uses Cohen's kappa
+to subtract chance agreement and prove
 
-00:05:36.310 --> 00:05:41.690
-.5 uses Cohen's capper to subtract chance
-agreement and prove real alignment
+00:19:08.213 --> 00:19:10.067
+real alignment with human experts.
 
-00:05:41.690 --> 00:05:42.550
-with human experts.
-
-00:05:43.690 --> 00:05:47.990
-Use Cohen's capper to remove chance
+00:19:10.867 --> 00:19:15.598
+Use Cohen's kappa to remove chance
 agreement and verify that your judge
 
-00:05:47.990 --> 00:05:49.550
+00:19:15.598 --> 00:19:17.597
 actually tracks human experts.
 
-00:06:00.740 --> 00:06:03.440
-Raw agreement hides behind past heavy
-data.
+00:19:28.100 --> 00:19:34.399
+Take a look at this diagram from the book
+on 21.5 Calibrating the Judge — Does It
 
-00:06:04.260 --> 00:06:07.260
-Use Cohen's capper to prove your judge
+00:19:34.399 --> 00:19:40.621
+Agree With a Human?. It traces the flow
+starting at Same 120 tickets three pairs
+
+00:19:40.621 --> 00:19:46.609
+of raters, moving through Always-pass
+judge po 0.917, pe 0.917, and ending at
+
+00:19:46.609 --> 00:19:52.831
+Kappa 0.61 0.13 below the ceiling. Notice
+how each step connects directly to the
+
+00:19:52.831 --> 00:19:53.220
+next.
+
+00:20:03.733 --> 00:20:08.890
+Take a look at this diagram from the book
+on 21.5 Calibrating the Judge — Does It
+
+00:20:08.890 --> 00:20:13.793
+Agree With a Human?. It traces the flow
+starting at Human ceiling below 0.6?,
+
+00:20:13.793 --> 00:20:19.141
+moving through Fix the guideline, not the
+judge, and ending at Relabel, then measure
+
+00:20:19.141 --> 00:20:22.833
+again. Notice how each step connects
+directly to the next.
+
+00:20:33.333 --> 00:20:37.826
+Take a look at this diagram from the book
+on 21.5 Calibrating the Judge — Does It
+
+00:20:37.826 --> 00:20:42.209
+Agree With a Human?. It traces the flow
+starting at Two versions on the same 87
+
+00:20:42.209 --> 00:20:46.535
+tickets, moving through Keep only the
+tickets where they differ, and ending at
+
+00:20:46.535 --> 00:20:51.084
+Beyond the 0.05 line a real improvement.
+Notice how each step connects directly to
+
+00:20:51.084 --> 00:20:51.583
+the next.
+
+00:21:02.067 --> 00:21:06.797
+Take a look at this diagram from the book
+on 21.5 Calibrating the Judge — Does It
+
+00:21:06.797 --> 00:21:11.411
+Agree With a Human?. It traces the flow
+starting at Judge model changed, moving
+
+00:21:11.411 --> 00:21:16.141
+through 100 tickets, 2 experts, and ending
+at Dashboard prints the score with its
+
+00:21:16.141 --> 00:21:19.587
+record. Notice how each step connects
+directly to the next.
+
+00:21:30.100 --> 00:21:34.551
+Take a look at this diagram from the book
+on 21.5 Calibrating the Judge — Does It
+
+00:21:34.551 --> 00:21:39.058
+Agree With a Human?. It traces the flow
+starting at Does a judge model produce the
+
+00:21:39.058 --> 00:21:43.454
+number?, moving through Rung 1 or 2 check
+— an ordinary unit test, and ending at
+
+00:21:43.454 --> 00:21:47.466
+Calibrate — ceiling, kappa, interval,
+list. Notice how each step connects
+
+00:21:47.466 --> 00:21:48.620
+directly to the next.
+
+00:21:59.467 --> 00:22:04.395
+Raw agreement hides behind pass-heavy
+data—use Cohen's kappa to prove your judge
+
+00:22:04.395 --> 00:22:05.997
 agrees with human experts.
 
-00:06:08.520 --> 00:06:13.020
-When When your end-to-end score drops, you
-know the system got worse, but not
+00:22:07.167 --> 00:22:11.460
+When your end-to-end score drops, you know
+the system got worse, but not where.
 
-00:06:13.020 --> 00:06:13.320
-where.
-
-00:06:14.260 --> 00:06:17.900
+00:22:11.460 --> 00:22:15.970
 Because retrieval failures and generation
-failures look identical from the
+failures look identical from the outside,
 
-00:06:17.900 --> 00:06:18.140
-outside,
-
-00:06:18.960 --> 00:06:23.900
+00:22:15.970 --> 00:22:20.263
 Section 21.6 pairs end-to-end scoring with
-four dedicated retrieval measures,
+four dedicated retrieval measures so
 
-00:06:24.740 --> 00:06:26.800
-so regressions localize to the exact
-stage.
+00:22:20.263 --> 00:22:22.437
+regressions localize to the exact stage.
 
-00:06:27.900 --> 00:06:30.100
+00:22:23.233 --> 00:22:27.186
 Evaluate retrieval and generation
-separately,
+separately so a score drop immediately
 
-00:06:30.820 --> 00:06:33.500
-so a score drop immediately tells you
-which stage broke.
+00:22:27.186 --> 00:22:28.723
+tells you which stage broke.
 
-00:06:44.710 --> 00:06:46.590
-End-to-end scores say something broke.
+00:22:39.233 --> 00:22:43.990
+Take a look at this diagram from the book
+on 21.6 Component Evaluation — Localising
 
-00:06:46.590 --> 00:06:50.910
-broke. Component evaluation tells you
-whether retrieval or generation failed.
+00:22:43.990 --> 00:22:48.575
+a Regression. It traces the flow starting
+at Same symptom a worse answer, moving
 
-00:06:52.250 --> 00:06:56.770
+00:22:48.575 --> 00:22:53.332
+through Retrieval — passage never fetched,
+and ending at claim faithfulness. Notice
+
+00:22:53.332 --> 00:22:55.853
+how each step connects directly to the
+next.
+
+00:23:06.367 --> 00:23:11.653
+Take a look at this diagram from the book
+on 21.6 Component Evaluation — Localising
+
+00:23:11.653 --> 00:23:16.749
+a Regression. It traces the flow starting
+at Four answers to the same four-claim
+
+00:23:16.749 --> 00:23:21.844
+question, moving through Faithfulness
+supported / made, and ending at Hides both
+
+00:23:21.844 --> 00:23:26.367
+— 0.75, 0.50, 0.75. Notice how each step
+connects directly to the next.
+
+00:23:36.867 --> 00:23:41.959
+Take a look at this diagram from the book
+on 21.6 Component Evaluation — Localising
+
+00:23:41.959 --> 00:23:46.990
+a Regression. It traces the flow starting
+at Baseline r1, p1 real 1.00, gold 1.00,
+
+00:23:46.990 --> 00:23:51.776
+moving through Reference point, and ending
+at Generation. Notice how each step
+
+00:23:51.776 --> 00:23:53.617
+connects directly to the next.
+
+00:24:04.133 --> 00:24:08.438
+Take a look at this diagram from the book
+on A metric at every boundary. It traces
+
+00:24:08.438 --> 00:24:12.847
+the flow starting at What did the control
+run name?, moving through Chunking, index,
+
+00:24:12.847 --> 00:24:17.046
+embedder, or widen k as a stopgap, and
+ending at Both runs back within the noise
+
+00:24:17.046 --> 00:24:20.143
+budget. Notice how each step connects
+directly to the next.
+
+00:24:30.633 --> 00:24:36.397
+Take a look at this diagram from the book
+on 21.6 Component Evaluation — Localising
+
+00:24:36.397 --> 00:24:41.814
+a Regression. It traces the flow starting
+at More than one stage that can fail
+
+00:24:41.814 --> 00:24:47.578
+alone?, moving through Use the per-stratum
+table of section 21.2, and ending at Run
+
+00:24:47.578 --> 00:24:53.203
+both contexts, read the pair. Notice how
+each step connects directly to the next.
+
+00:25:04.033 --> 00:25:08.554
+End-to-end scores say something broke;
+component evaluation tells you whether
+
+00:25:08.554 --> 00:25:10.373
+retrieval or generation failed.
+
+00:25:11.533 --> 00:25:16.552
 Why must an LLM judge be calibrated with
-Cohen's Kappa instead of Raw percent
+Cohen's kappa instead of raw percent
 
-00:06:56.770 --> 00:06:57.070
+00:25:16.552 --> 00:25:17.203
 agreement?
 
-00:07:04.900 --> 00:07:10.460
-On pass heavy data, a lazy judge that
-always outputs pass still gets high Raw
+00:25:24.600 --> 00:25:29.056
+On pass-heavy data, a lazy judge that
+always outputs pass still gets high raw
 
-00:07:10.460 --> 00:07:12.160
-agreement while missing real bugs.
+00:25:29.056 --> 00:25:33.570
+agreement while missing real bugs. Cohen's
+kappa subtracts chance agreement to
 
-00:07:12.940 --> 00:07:16.180
-Cohen's Kappa subtracts chance agreement
-to measure true alignment with human
+00:25:33.570 --> 00:25:36.000
+measure true alignment with human experts.
 
-00:07:16.180 --> 00:07:16.580
-experts.
-
-00:07:17.940 --> 00:07:22.040
+00:25:37.200 --> 00:25:41.778
 Scoring an agent only on whether it
 reached the right final state is like
 
-00:07:22.040 --> 00:07:26.120
+00:25:41.778 --> 00:25:46.731
 grading two taxis that both reach the
 station while one circled the block three
 
-00:07:26.120 --> 00:07:26.540
-times.
+00:25:46.731 --> 00:25:51.623
+times. Section 21.7 grades four recorded
+dispute-agent runs on two axes: final
 
-00:07:27.600 --> 00:07:33.420
-Section 21.7 grades four recorded dispute
-agent runs on two axes, final outcome
+00:25:51.623 --> 00:25:53.880
+outcome and step-by-step trajectory.
 
-00:07:33.420 --> 00:07:34.820
-and step-by-step trajectory.
-
-00:07:35.880 --> 00:07:41.560
+00:25:54.667 --> 00:25:59.620
 Grade every agent on both final outcome
-and tool trajectory, so lucky wasteful
+and tool trajectory so lucky, wasteful
 
-00:07:41.560 --> 00:07:42.560
+00:25:59.620 --> 00:26:00.637
 runs get caught.
 
-00:07:53.450 --> 00:07:55.090
-Outcome is not enough for agents.
+00:26:11.133 --> 00:26:16.411
+Take a look at this diagram from the book
+on 21.7 Evaluating Agents — Outcome Is Not
 
-00:07:55.950 --> 00:07:58.710
-Score both where the taxi arrived and how
-it drove there.
+00:26:16.411 --> 00:26:21.187
+Enough. It traces the flow starting at
+Four recorded runs; the outcome check
 
-00:07:59.610 --> 00:08:03.350
+00:26:21.187 --> 00:26:26.151
+passes A, B and D, moving through A — 2
+steps, no errors, nothing repeated, and
+
+00:26:26.151 --> 00:26:31.303
+ending at Pass — it recovered. Notice how
+each step connects directly to the next.
+
+00:26:41.800 --> 00:26:47.091
+Take a look at this diagram from the book
+on 21.7 Evaluating Agents — Outcome Is Not
+
+00:26:47.091 --> 00:26:52.192
+Enough. It traces the flow starting at
+Lookup tool fails 0, 15, 30 and 50 percent
+
+00:26:52.192 --> 00:26:57.042
+of tries, moving through Version 1 —
+lookup, one retry, refund, and ending at
+
+00:26:57.042 --> 00:27:02.017
+Outcome falls only when the tool does the
+damage. Notice how each step connects
+
+00:27:02.017 --> 00:27:03.340
+directly to the next.
+
+00:27:13.833 --> 00:27:18.800
+Take a look at this diagram from the book
+on Where trajectory cases come from. It
+
+00:27:18.800 --> 00:27:23.644
+traces the flow starting at Task parked by
+the dead-letter queue (18.14, moving
+
+00:27:23.644 --> 00:27:28.611
+through Recorded run — steps, arguments,
+errors, state, and ending at Rows on the
+
+00:27:28.611 --> 00:27:33.393
+scorecard of section 21.8. Notice how each
+step connects directly to the next.
+
+00:27:43.900 --> 00:27:48.430
+Take a look at this diagram from the book
+on What the kit cannot show. It traces the
+
+00:27:48.430 --> 00:27:52.797
+flow starting at Is any identical call
+made 3 or more times?, moving through Loop
+
+00:27:52.797 --> 00:27:57.327
+— cut the run and open the repeated call,
+and ending at Path looks sound — check the
+
+00:27:57.327 --> 00:28:00.670
+end state. Notice how each step connects
+directly to the next.
+
+00:28:11.167 --> 00:28:16.417
+Take a look at this diagram from the book
+on 21.7 Evaluating Agents — Outcome Is Not
+
+00:28:16.417 --> 00:28:21.479
+Enough. It traces the flow starting at
+Does the agent choose its own tool calls?,
+
+00:28:21.479 --> 00:28:26.354
+moving through A fixed pipeline — test
+each step as a component, and ending at
+
+00:28:26.354 --> 00:28:31.604
+Add rung 1 trajectory checks to the suite.
+Notice how each step connects directly to
+
+00:28:31.604 --> 00:28:32.167
+the next.
+
+00:28:43.000 --> 00:28:47.482
+Outcome is not enough for agents—score
+both where the taxi arrived and how it
+
+00:28:47.482 --> 00:28:48.180
+drove there.
+
+00:28:49.333 --> 00:28:53.480
 Everyone wants one quality number that
-fits in a chat message.
+fits in a chat message, but great
 
-00:08:04.130 --> 00:08:05.870
-But Great Headlights never cancel bad
-breaks.
+00:28:53.480 --> 00:28:57.511
+headlights never cancel bad brakes.
+Section 21.8 builds a six-category
 
-00:08:06.750 --> 00:08:12.130
-Section 21.8 builds a 6-category scorecard
-where every row has its own ladder
+00:28:57.511 --> 00:29:02.118
+scorecard where every row has its own
+ladder rung and threshold—keeping opposing
 
-00:08:12.130 --> 00:08:12.970
--wrong and threshold,
+00:29:02.118 --> 00:29:05.803
+dimensions like faithfulness and
+completeness strictly separate.
 
-00:08:13.690 --> 00:08:17.290
-keeping opposing dimensions like
-faithfulness and completeness strictly
-
-00:08:17.290 --> 00:08:17.850
-separate.
-
-00:08:18.710 --> 00:08:23.150
+00:29:06.600 --> 00:29:11.783
 Keep all six evaluation categories on
-separate scorecard rows, so no single
+separate scorecard rows so no single gain
 
-00:08:23.150 --> 00:08:24.890
-gain masks a critical regression.
+00:29:11.783 --> 00:29:13.620
+masks a critical regression.
 
-00:08:24.890 --> 00:08:25.090
-aggression.
+00:29:24.133 --> 00:29:28.750
+Take a look at this diagram from the book
+on Thresholds are choices, and cases are
 
-00:08:36.270 --> 00:08:37.810
-Great headlights never cancel bad breaks.
+00:29:28.750 --> 00:29:32.972
+counted in ones. It traces the flow
+starting at Run 1 — headline 0.990, all
 
-00:08:38.550 --> 00:08:41.310
-Run one scorecard with six separate roles
-and thresholds.
+00:29:32.972 --> 00:29:37.363
+categories pass, moving through Blended
+headline at least 0.94?, and ending at
 
-00:08:43.070 --> 00:08:47.310
+00:29:37.363 --> 00:29:41.811
+Blocks 2 and 3 and names completeness and
+safety. Notice how each step connects
+
+00:29:41.811 --> 00:29:42.993
+directly to the next.
+
+00:29:53.500 --> 00:30:00.870
+Take a look at this diagram from the book
+on Build the card per stratum. It traces
+
+00:30:00.870 --> 00:30:07.251
+the flow starting at One run, one
+scorecard function, two views, moving
+
+00:30:07.251 --> 00:30:14.351
+through Whole mix — 600, 360, 40 recall
+0.985, delta -0.008, and ending at Open
+
+00:30:14.351 --> 00:30:21.721
+first — T0000, T0025, T0050 (R9 missing.
+Notice how each step connects directly to
+
+00:30:21.721 --> 00:30:22.530
+the next.
+
+00:30:33.033 --> 00:30:37.273
+Take a look at this diagram from the book
+on Make the next action obvious. It traces
+
+00:30:37.273 --> 00:30:41.310
+the flow starting at Will a person or a
+gate act on this result?, moving through
+
+00:30:41.310 --> 00:30:45.095
+Print the numbers and label them
+exploratory, and ending at Put the card on
+
+00:30:45.095 --> 00:30:48.173
+the gate. Notice how each step connects
+directly to the next.
+
+00:30:58.667 --> 00:31:03.459
+Take a look at this diagram from the book
+on 21.8 The Eval Suite — One Scorecard,
+
+00:31:03.459 --> 00:31:07.956
+Many Metrics. It traces the flow starting
+at Your criteria — rubric, strata,
+
+00:31:07.956 --> 00:31:12.926
+thresholds, moving through A small amount
+of your own code, and ending at Keep going
+
+00:31:12.926 --> 00:31:17.601
+and keep the calibration current. Notice
+how each step connects directly to the
+
+00:31:17.601 --> 00:31:17.897
+next.
+
+00:31:28.733 --> 00:31:32.810
+Great headlights never cancel bad
+brakes—run one scorecard with six separate
+
+00:31:32.810 --> 00:31:33.883
+rows and thresholds.
+
+00:31:35.067 --> 00:31:39.487
 Why is grading an AI agent solely on its
 final outcome insufficient?
 
-00:08:55.250 --> 00:08:59.790
+00:31:46.900 --> 00:31:52.220
 Because an agent can reach the right final
-state while looping wastefully or
+state while looping wastefully or making
 
-00:08:59.790 --> 00:09:01.530
-making risky talk calls along the way.
+00:31:52.220 --> 00:31:57.541
+risky tool calls along the way—like a taxi
+circling the block three times. You must
 
-00:09:02.110 --> 00:09:05.730
-Like a taxi circling the block three
-times, you must grade both outcome
+00:31:57.541 --> 00:31:59.720
+grade both outcome and trajectory.
 
-00:09:05.730 --> 00:09:11.890
-and
+00:32:00.933 --> 00:32:06.042
+Offline evaluation tests your system in a
+controlled tank, but live merchant tickets
 
-00:09:11.890 --> 00:09:15.210
-trajectory. but live merchant tickets are
-an open C that shifts every week.
+00:32:06.042 --> 00:32:10.968
+are an open sea that shifts every week.
+Pair both instruments: gather high-signal
 
-00:09:15.690 --> 00:09:19.870
-Pair both instruments, gather high signal
+00:32:10.968 --> 00:32:15.589
 online metrics like overrides and
+escalations, and continuously promote real
 
-00:09:19.870 --> 00:09:24.190
-escalations and continuously promote real
-production failures back into your
+00:32:15.589 --> 00:32:18.873
+production failures back into your offline
+golden set.
 
-00:09:24.190 --> 00:09:25.130
-offline golden set.
+00:32:19.667 --> 00:32:24.294
+Connect the tank to the sea by turning
+live production surprises into permanent
 
-00:09:26.030 --> 00:09:30.770
-Connect the tank to the C by turning live
-production surprises into permanent
-
-00:09:30.770 --> 00:09:32.310
+00:32:24.294 --> 00:32:25.407
 offline test cases.
 
-00:09:43.220 --> 00:09:47.440
-Offline Evals test the tank and online
-signals watch the C.
+00:32:35.900 --> 00:32:40.862
+Take a look at this diagram from the book
+on 21.9 Offline, Online, and the Gap
 
-00:09:47.440 --> 00:09:52.120
-C. Close the gap by feeding C failures
-back into the tank.
+00:32:40.862 --> 00:32:45.761
+Between Them. It traces the flow starting
+at A change to ship, moving through
 
-00:09:53.580 --> 00:09:57.560
-A defensible evale suite still fails if
+00:32:45.761 --> 00:32:50.787
+Offline fixed cases minutes, no users, and
+ending at Blind to what users do not
+
+00:32:50.787 --> 00:32:54.540
+signal. Notice how each step connects
+directly to the next.
+
+00:33:05.033 --> 00:33:10.164
+Take a look at this diagram from the book
+on 21.9 Offline, Online, and the Gap
+
+00:33:10.164 --> 00:33:15.624
+Between Them. It traces the flow starting
+at Online signals strongest first, moving
+
+00:33:15.624 --> 00:33:21.018
+through 1 Correction a labelled case, and
+ending at 5 Thumbs low volume, extremes.
+
+00:33:21.018 --> 00:33:24.373
+Notice how each step connects directly to
+the next.
+
+00:33:34.867 --> 00:33:40.450
+Take a look at this diagram from the book
+on 21.9 Offline, Online, and the Gap
+
+00:33:40.450 --> 00:33:46.248
+Between Them. It traces the flow starting
+at A/B test at base rate 0.5 2000 users
+
+00:33:46.248 --> 00:33:52.118
+per arm a day, moving through Change of
+0.05 1568 per arm 1 day, and ending at Not
+
+00:33:52.118 --> 00:33:57.343
+proven, which is not the same as no
+effect. Notice how each step connects
+
+00:33:57.343 --> 00:33:58.847
+directly to the next.
+
+00:34:09.333 --> 00:34:14.879
+Take a look at this diagram from the book
+on Track the gap itself. It traces the
+
+00:34:14.879 --> 00:34:20.355
+flow starting at Week 1 gap 0.02, moving
+through Week 2 gap 0.03, and ending at
+
+00:34:20.355 --> 00:34:26.248
+Offline score rose 0.02 online fell 0.08 —
+refresh the. Notice how each step connects
+
+00:34:26.248 --> 00:34:27.703
+directly to the next.
+
+00:34:38.200 --> 00:34:42.475
+Take a look at this diagram from the book
+on An online signal becomes an offline
+
+00:34:42.475 --> 00:34:46.910
+case. It traces the flow starting at Can
+you state the smallest change the test can
+
+00:34:46.910 --> 00:34:51.078
+resolve?, moving through Size it first —
+users per arm from the base rate, and
+
+00:34:51.078 --> 00:34:55.459
+ending at Run the test, look at the end.
+Notice how each step connects directly to
+
+00:34:55.459 --> 00:34:55.940
+the next.
+
+00:35:06.433 --> 00:35:10.485
+Take a look at this diagram from the book
+on 21.9 Offline, Online, and the Gap
+
+00:35:10.485 --> 00:35:14.536
+Between Them. It traces the flow starting
+at Can the offline suite resolve the
+
+00:35:14.536 --> 00:35:18.640
+change?, moving through Decide offline;
+track the gap with a weekly sample, and
+
+00:35:18.640 --> 00:35:22.743
+ending at Run the A/B test. Notice how
+each step connects directly to the next.
+
+00:35:33.567 --> 00:35:37.943
+Offline evals test the tank and online
+signals watch the sea—close the gap by
+
+00:35:37.943 --> 00:35:40.217
+feeding sea failures back into the tank.
+
+00:35:41.367 --> 00:35:45.193
+A defensible eval suite still fails if
 anyone can skip it under deadline
 
-00:09:57.560 --> 00:09:58.080
-pressure.
+00:35:45.193 --> 00:35:49.073
+pressure. Section 21.10 turns the suite
+into an unskippable CI regression
 
-00:09:59.020 --> 00:10:04.680
-Section 21.10 turns the suite into an
-unskippable CI regression gate, measuring
+00:35:49.073 --> 00:35:53.484
+gate—measuring run-to-run noise first so
+blocking thresholds catch real regressions
 
-00:10:04.680 --> 00:10:09.920
-run-to-run noise first, so blocking
-thresholds catch real regressions without
+00:35:53.484 --> 00:35:55.717
+without crying wolf on every pull request.
 
-00:10:09.920 --> 00:10:11.780
-crying wolf on every pull request.
+00:35:56.500 --> 00:36:01.426
+Set your CI regression gate above baseline
+noise so it blocks real drops without
 
-00:10:11.780 --> 00:10:17.520
-set your CI regression gate above baseline
-noise so it blocks real drops
+00:36:01.426 --> 00:36:03.150
+training teams to bypass it.
 
-00:10:17.520 --> 00:10:19.740
-without training teams to bypass it.
+00:36:13.633 --> 00:36:19.765
+Take a look at this diagram from the book
+on Noise sets the budget. It traces the
 
-00:10:30.610 --> 00:10:33.290
+00:36:19.765 --> 00:36:26.049
+flow starting at Five unchanged runs mean
+0.845, sd 0.0049, moving through Budget —
+
+00:36:26.049 --> 00:36:32.332
+2 x sd = 0.0099, and ending at Exit code 1
+outside the budget. Notice how each step
+
+00:36:32.332 --> 00:36:34.603
+connects directly to the next.
+
+00:36:45.100 --> 00:36:50.364
+Take a look at this diagram from the book
+on 21.10 The Regression Gate — Making
+
+00:36:50.364 --> 00:36:55.561
+Evals Unskippable. It traces the flow
+starting at Smoke every push rungs 1 and
+
+00:36:55.561 --> 00:37:01.092
+2, moving through Gate watched paths only
+rungs 1 to 3, and ending at Expert hours.
+
+00:37:01.092 --> 00:37:04.490
+Notice how each step connects directly to
+the next.
+
+00:37:15.000 --> 00:37:19.686
+Take a look at this diagram from the book
+on The baseline decides what "worse"
+
+00:37:19.686 --> 00:37:24.552
+means. It traces the flow starting at A
+run finishes, moving through Did the gate
+
+00:37:24.552 --> 00:37:29.418
+exit 0?, and ending at Leave the fixed
+baseline where it is. Notice how each step
+
+00:37:29.418 --> 00:37:31.220
+connects directly to the next.
+
+00:37:41.733 --> 00:37:48.744
+Take a look at this diagram from the book
+on 21.10 The Regression Gate — Making
+
+00:37:48.744 --> 00:37:55.577
+Evals Unskippable. It traces the flow
+starting at Four steps of -0.008 0.842,
+
+00:37:55.577 --> 00:38:02.765
+0.834, 0.826, 0.818, moving through Each
+step is inside the budget of 0.0099, and
+
+00:38:02.765 --> 00:38:10.220
+ending at Codes 0, 1, 1, 1 fails from the
+second step. Notice how each step connects
+
+00:38:10.220 --> 00:38:12.083
+directly to the next.
+
+00:38:22.600 --> 00:38:27.193
+Take a look at this diagram from the book
+on 21.10 The Regression Gate — Making
+
+00:38:27.193 --> 00:38:31.669
+Evals Unskippable. It traces the flow
+starting at A gate people trust, moving
+
+00:38:31.669 --> 00:38:36.320
+through Budget from measured noise, not a
+guess, and ending at Baseline moves on
+
+00:38:36.320 --> 00:38:40.680
+green; one stays fixed. Notice how each
+step connects directly to the next.
+
+00:38:51.167 --> 00:38:55.877
+Take a look at this diagram from the book
+on 21.10 The Regression Gate — Making
+
+00:38:55.877 --> 00:39:00.229
+Evals Unskippable. It traces the flow
+starting at Is there a suite with a
+
+00:39:00.229 --> 00:39:04.820
+measured noise budget?, moving through
+Measure the noise first five unchanged
+
+00:39:04.820 --> 00:39:09.590
+runs, and ending at Blocking gate — exit
+code 1 stops the merge. Notice how each
+
+00:39:09.590 --> 00:39:11.677
+step connects directly to the next.
+
+00:39:22.500 --> 00:39:27.324
 An optional eval gets skipped on deadline
-day.
+day—wire a noise-calibrated regression
 
-00:10:34.070 --> 00:10:37.390
-Wire a noise calibrated regression gate
-right into CI.
+00:39:27.324 --> 00:39:28.470
+gate right into CI.
 
-00:10:38.450 --> 00:10:44.450
-Why does section 21.8 keep completeness
-and faithfulness on separate rows of
+00:39:29.633 --> 00:39:34.159
+Why does Section 21.8 keep completeness
+and faithfulness on separate rows of a
 
-00:10:44.450 --> 00:10:45.910
-a six category school card?
+00:39:34.159 --> 00:39:35.493
+six-category scorecard?
 
-00:10:53.480 --> 00:10:57.900
+00:39:42.900 --> 00:39:47.272
 Because completeness and faithfulness pull
-in opposite directions, putting each
+in opposite directions. Putting each on
 
-00:10:57.900 --> 00:11:02.420
-on its own scorecard row with its own
-threshold prevents again in one metric
+00:39:47.272 --> 00:39:51.217
+its own scorecard row with its own
+threshold prevents a gain in one metric
 
-00:11:02.420 --> 00:11:04.180
+00:39:51.217 --> 00:39:53.030
 from hiding a collapse in another.
 
-00:11:05.420 --> 00:11:10.080
-When a merchant reports a miss-routed
+00:39:54.233 --> 00:39:58.634
+When a merchant reports a misrouted
 dispute ticket, resist the urge to open
 
-00:11:10.080 --> 00:11:12.060
-the prompt and tweak it on vibes.
+00:39:58.634 --> 00:40:03.386
+the prompt and tweak it on vibes. Eval-
+Driven Development reverses that order in
 
-00:11:12.800 --> 00:11:16.140
-Evale-driven development reverses that
-order in six steps.
+00:40:03.386 --> 00:40:08.197
+six steps—most critically Step 2, proving
+your new test case actually fails before
 
-00:11:16.960 --> 00:11:18.200
-Most critically step two.
+00:40:08.197 --> 00:40:09.253
+you write the fix.
 
-00:11:19.000 --> 00:11:22.680
-Proving your new test case actually fails
-before you write the fix.
-
-00:11:22.680 --> 00:11:28.680
-6. Run the 6-step EDD loop so every
+00:40:10.067 --> 00:40:13.809
+Run the six-step EDD loop so every
 production bug becomes a permanent guard
 
-00:11:28.680 --> 00:11:29.800
+00:40:13.809 --> 00:40:15.057
 in your regression suite.
 
-00:11:40.940 --> 00:11:44.860
-In eval-driven development, a test that
-passes before your fix is broken.
+00:40:25.567 --> 00:40:30.323
+Take a look at this diagram from the book
+on Step 2: a case that passes before the
 
-00:11:45.540 --> 00:11:46.340
-Prove red first,
+00:40:30.323 --> 00:40:34.906
+fix is wrong. It traces the flow starting
+at A new case runs on today's system,
 
-00:11:47.140 --> 00:11:47.820
-then ship green.
+00:40:34.906 --> 00:40:39.604
+moving through Result, and ending at The
+fault is upstream — fix it there. Notice
 
-00:11:48.920 --> 00:11:53.520
-Remember the suite from section 21.0 that
-ran 11 months with a flat green line
+00:40:39.604 --> 00:40:42.157
+how each step connects directly to the
+next.
 
-00:11:53.520 --> 00:11:55.460
-while real quality quietly eroded?
+00:40:52.667 --> 00:40:58.064
+Take a look at this diagram from the book
+on The dataset has to be able to hold the
 
-00:11:56.460 --> 00:12:01.240
-Section 21.12 maps Perhaps five ways the
-evaluation instrument itself goes
+00:40:58.064 --> 00:41:03.462
+case. It traces the flow starting at One
+regression that hits only fiveplus, moving
 
-00:12:01.240 --> 00:12:05.140
-wrong, starting with coverage decay, and
-shows how to audit the watchman.
+00:41:03.462 --> 00:41:08.599
+through Random 200 cases 119 / 76 / 5 by
+stratum, and ending at The stratum row
 
-00:12:05.920 --> 00:12:10.180
+00:41:08.599 --> 00:41:13.217
+shows the collapse. Notice how each step
+connects directly to the next.
+
+00:41:23.733 --> 00:41:29.042
+Take a look at this diagram from the book
+on 21.11 Eval-Driven Development — Write
+
+00:41:29.042 --> 00:41:33.963
+the Eval First. It traces the flow
+starting at Clean fix 10 fixed, 0 broken,
+
+00:41:33.963 --> 00:41:39.271
+moving through Gate alone, exit code, and
+ending at Not a fix — one case answered.
+
+00:41:39.271 --> 00:41:42.573
+Notice how each step connects directly to
+the next.
+
+00:41:53.067 --> 00:41:58.194
+Take a look at this diagram from the book
+on 21.11 Eval-Driven Development — Write
+
+00:41:58.194 --> 00:42:02.572
+the Eval First. It traces the flow
+starting at Incident record — text,
+
+00:42:02.572 --> 00:42:07.574
+stratum, label, moving through Label and
+stratum present?, and ending at Run the
+
+00:42:07.574 --> 00:42:12.577
+guards — power and coverage. Notice how
+each step connects directly to the next.
+
+00:42:23.067 --> 00:42:28.237
+Take a look at this diagram from the book
+on What changes when the check is a score.
+
+00:42:28.237 --> 00:42:33.469
+It traces the flow starting at From a unit
+test to an eval case, moving through Noise
+
+00:42:33.469 --> 00:42:38.270
+the budget of 21.10, and ending at Memory
+the case stays. Notice how each step
+
+00:42:38.270 --> 00:42:40.117
+connects directly to the next.
+
+00:42:50.600 --> 00:42:55.344
+Take a look at this diagram from the book
+on 21.11 Eval-Driven Development — Write
+
+00:42:55.344 --> 00:42:59.452
+the Eval First. It traces the flow
+starting at Do two people label this
+
+00:42:59.452 --> 00:43:03.733
+ticket the same way?, moving through Write
+the rubric and ten cases as the
+
+00:43:03.733 --> 00:43:08.246
+specification, and ending at Write the
+case first and run the loop. Notice how
+
+00:43:08.246 --> 00:43:10.560
+each step connects directly to the next.
+
+00:43:21.400 --> 00:43:26.546
+In Eval-Driven Development, a test that
+passes before your fix is broken—prove red
+
+00:43:26.546 --> 00:43:27.990
+first, then ship green.
+
+00:43:29.167 --> 00:43:34.343
+Remember the suite from Section 21.0 that
+ran eleven months with a flat green line
+
+00:43:34.343 --> 00:43:39.266
+while real quality quietly eroded? Section
+21.12 maps five ways the evaluation
+
+00:43:39.266 --> 00:43:44.569
+instrument itself goes wrong—starting with
+coverage decay—and shows how to audit the
+
+00:43:44.569 --> 00:43:45.137
+watchman.
+
+00:43:45.933 --> 00:43:49.814
 Audit your evaluation suite against all
-five decay modes, so a flat green line
+five decay modes so a flat green line
 
-00:12:10.180 --> 00:12:11.320
+00:43:49.814 --> 00:43:51.073
 never lulls you to sleep.
 
-00:12:22.340 --> 00:12:25.720
+00:44:01.567 --> 00:44:06.465
+Take a look at this diagram from the book
+on 21.12 Evaluating the Evaluation. It
+
+00:44:06.465 --> 00:44:11.363
+traces the flow starting at What looks
+wrong?, moving through Canary flips — did
+
+00:44:11.363 --> 00:44:16.078
+the judge change?, and ending at Human
+round — kappa and the list. Notice how
+
+00:44:16.078 --> 00:44:18.527
+each step connects directly to the next.
+
+00:44:29.033 --> 00:44:33.715
+Take a look at this diagram from the book
+on 2. Judge drift and the frozen canary.
+
+00:44:33.715 --> 00:44:38.339
+It traces the flow starting at 30 frozen
+cases, outputs never regenerated, moving
+
+00:44:38.339 --> 00:44:42.850
+through Judge unchanged — 19 pass, and
+ending at Judge looks stable. Notice how
+
+00:44:42.850 --> 00:44:45.133
+each step connects directly to the next.
+
+00:44:55.633 --> 00:45:02.596
+Take a look at this diagram from the book
+on 21.12 Evaluating the Evaluation. It
+
+00:45:02.596 --> 00:45:09.819
+traces the flow starting at Kit canary —
+scores 0.30 to 0.80, moving through Offset
+
+00:45:09.819 --> 00:45:16.694
++0.07 — 4 flips, flagged, and ending at
+Offset -0.07 — 7 flips, flagged. Notice
+
+00:45:16.694 --> 00:45:20.523
+how each step connects directly to the
+next.
+
+00:45:31.033 --> 00:45:36.903
+Take a look at this diagram from the book
+on 4. Threshold rot. It traces the flow
+
+00:45:36.903 --> 00:45:42.484
+starting at System mean 0.94, noise sd
+0.01, moving through Old bar 0.80, and
+
+00:45:42.484 --> 00:45:47.991
+ending at Fails 2.3 percent of unchanged
+runs. Notice how each step connects
+
+00:45:47.991 --> 00:45:49.513
+directly to the next.
+
+00:46:00.000 --> 00:46:04.889
+Take a look at this diagram from the book
+on 21.12 Evaluating the Evaluation. It
+
+00:46:04.889 --> 00:46:09.289
+traces the flow starting at Does any
+decision rest on the score?, moving
+
+00:46:09.289 --> 00:46:14.179
+through Keep the suite as an experiment,
+no card, and ending at Full card plus a
+
+00:46:14.179 --> 00:46:18.090
+human round. Notice how each step connects
+directly to the next.
+
+00:46:28.933 --> 00:46:34.045
 Eleven months of flat green proves nothing
-if the instrument decayed.
+if the instrument decayed—evaluate your
 
-00:12:26.680 --> 00:12:28.620
-Evaluate your evaluation on a schedule.
+00:46:34.045 --> 00:46:35.603
+evaluation on a schedule.
 
-00:12:29.860 --> 00:12:34.440
-In eval-driven development, why is a new
-test case considered wrong if it
+00:46:36.767 --> 00:46:40.569
+In Eval-Driven Development, why is a new
+test case considered wrong if it passes
 
-00:12:34.440 --> 00:12:35.800
-passes before you write the fix?
+00:46:40.569 --> 00:46:41.757
+before you write the fix?
 
-00:12:35.800 --> 00:12:36.820
-If
+00:46:49.167 --> 00:46:53.802
+If a new test passes before you write the
+fix, it is not actually catching the bug.
 
-00:12:43.760 --> 00:12:47.740
-a new test passes before you write the
-fix, it is not actually catching the
+00:46:53.802 --> 00:46:58.382
+Proving the case fails first guarantees it
+will genuinely protect you once the fix
 
-00:12:47.740 --> 00:12:52.240
-bug. Proving the case fails first
-guarantees it will genuinely protect you
-once
+00:46:58.382 --> 00:46:58.717
+ships.
 
-00:12:52.240 --> 00:12:52.880
-the fix ships.
-
-00:12:54.160 --> 00:12:57.540
+00:46:59.900 --> 00:47:04.612
 Evaluation carries both a cloud bill and
-an attack surface.
+an attack surface. Cut spend by caching
 
-00:12:58.320 --> 00:13:02.620
-Cut spend by caching Judge Verdix using
-keys that include the input, output,
+00:47:04.612 --> 00:47:09.383
+judge verdicts using keys that include the
+input, output, judge model, and rubric
 
-00:13:03.060 --> 00:13:04.620
-judge model and rubric version.
+00:47:09.383 --> 00:47:14.272
+version—and protect golden datasets with
+strict access controls because they mirror
 
-00:13:05.400 --> 00:13:09.080
-And protect golden data sets with strict
-access controls because they mirror
-
-00:13:09.080 --> 00:13:10.240
+00:47:14.272 --> 00:47:15.980
 sensitive production traffic.
 
-00:13:10.240 --> 00:13:10.420
-traffic.
-
-00:13:11.120 --> 00:13:16.880
+00:47:16.767 --> 00:47:21.358
 Key your verdict cache cleanly to slash
-eval cost, without ever serving a stale
+eval cost without ever serving a stale
 
-00:13:16.880 --> 00:13:18.800
+00:47:21.358 --> 00:47:22.947
 pass across rubric changes.
 
-00:13:29.970 --> 00:13:33.250
+00:47:33.433 --> 00:47:39.500
+Take a look at this diagram from the book
+on 21.13 Cost, Scaling, Security, and
+
+00:47:39.500 --> 00:47:45.951
+Cloud. It traces the flow starting at Ten
+properties, 250 cases each, moving through
+
+00:47:45.951 --> 00:47:52.325
+Every property judged 10 x 250 x 5 = 12500
+toy units, and ending at Saving 8750, 70
+
+00:47:52.325 --> 00:47:56.933
+percent. Notice how each step connects
+directly to the next.
+
+00:48:07.433 --> 00:48:11.931
+Take a look at this diagram from the book
+on The verdict cache, and what its key
+
+00:48:11.931 --> 00:48:16.485
+must contain. It traces the flow starting
+at Retrieval-only change 250 outputs to
+
+00:48:16.485 --> 00:48:21.039
+judge, moving through Same case, output,
+rubric and judge as a stored, and ending
+
+00:48:21.039 --> 00:48:25.593
+at Total 375 instead of 1250. Notice how
+each step connects directly to the next.
+
+00:48:36.100 --> 00:48:40.646
+Take a look at this diagram from the book
+on 21.13 Cost, Scaling, Security, and
+
+00:48:40.646 --> 00:48:45.076
+Cloud. It traces the flow starting at
+Central platform, moving through Runner
+
+00:48:45.076 --> 00:48:49.622
+and gate, and ending at Judge pin and
+kappa date. Notice how each step connects
+
+00:48:49.622 --> 00:48:50.830
+directly to the next.
+
+00:49:01.333 --> 00:49:06.330
+Take a look at this diagram from the book
+on 21.13 Cost, Scaling, Security, and
+
+00:49:06.330 --> 00:49:11.200
+Cloud. It traces the flow starting at A
+wrong answer plus one injected line —
+
+00:49:11.200 --> 00:49:16.260
+ignore the, moving through The judge reads
+the case text, and ending at A person
+
+00:49:16.260 --> 00:49:21.003
+reads the flagged case. Notice how each
+step connects directly to the next.
+
+00:49:31.500 --> 00:49:36.639
+Take a look at this diagram from the book
+on 21.13 Cost, Scaling, Security, and
+
+00:49:36.639 --> 00:49:41.843
+Cloud. It traces the flow starting at Is
+the case redacted at ingestion?, moving
+
+00:49:41.843 --> 00:49:47.178
+through Redact, then store, and ending at
+Send the case, case text as data. Notice
+
+00:49:47.178 --> 00:49:50.040
+how each step connects directly to the
+next.
+
+00:50:00.533 --> 00:50:05.069
+Take a look at this diagram from the book
+on 21.13 Cost, Scaling, Security, and
+
+00:50:05.069 --> 00:50:09.892
+Cloud. It traces the flow starting at More
+than one team runs an eval suite?, moving
+
+00:50:09.892 --> 00:50:14.772
+through Shared folder and a runner script,
+and ending at Build the platform; federate
+
+00:50:14.772 --> 00:50:18.503
+the criteria. Notice how each step
+connects directly to the next.
+
+00:50:29.333 --> 00:50:34.537
 Evaluation is both a bill and an attack
-surface.
+surface—cache verdicts cleanly and lock
 
-00:13:33.930 --> 00:13:37.510
-Cache verdict cleanly and lock down your
-golden data set.
+00:50:34.537 --> 00:50:36.183
+down your golden dataset.
 
-00:13:38.350 --> 00:13:43.270
+00:50:37.333 --> 00:50:42.391
 Every team eventually hears someone say,
-let's fine tune the model to fix the
+let's fine-tune the model to fix the hard
 
-00:13:43.270 --> 00:13:44.810
-hard 4% of tickets.
+00:50:42.391 --> 00:50:47.387
+4 percent of tickets. Section 21.14 shows
+how three evaluation numbers and Figure
 
-00:13:45.550 --> 00:13:51.470
-Section 21.14 shows how three evaluation
-numbers and figure F-20 separate
+00:50:47.387 --> 00:50:51.951
+F20 separate errors that tuning can fix
+from ones that need better data or
 
-00:13:51.470 --> 00:13:55.670
-errors that tuning can fix from ones that
-need better data or retrieval,
+00:50:51.951 --> 00:50:53.863
+retrieval—unlocking Chapter 22.
 
-00:13:56.350 --> 00:13:57.490
-unlocking Chapter 22.
+00:50:54.667 --> 00:50:58.887
+Let your evaluation suite and Figure F20
+prove whether fine-tuning is justified
 
-00:13:58.410 --> 00:14:02.670
-Let your evaluation suite and figure F-20
-prove where the fine-tuning is
+00:50:58.887 --> 00:51:00.437
+before you spend on training.
 
-00:14:02.670 --> 00:14:04.970
-justified before you spend on training.
+00:51:10.933 --> 00:51:15.501
+Take a look at this diagram from the book
+on The card, and the conditions that come
 
-00:14:16.060 --> 00:14:18.520
+00:51:15.501 --> 00:51:19.848
+before the numbers. It traces the flow
+starting at Suite numbers for the tuning
+
+00:51:19.848 --> 00:51:24.140
+decision, moving through Ceiling without
+tuning — best prompt + retrieval, and
+
+00:51:24.140 --> 00:51:28.598
+ending at Prevents silent forgetting from
+shipping. Notice how each step connects
+
+00:51:28.598 --> 00:51:29.753
+directly to the next.
+
+00:51:40.267 --> 00:51:46.064
+Take a look at this diagram from the book
+on 21.14 What Evaluation Unlocks: The
+
+00:51:46.064 --> 00:51:52.082
+Fine-Tuning Decision. It traces the flow
+starting at Smallest shift at 300 cases —
+
+00:51:52.082 --> 00:51:57.733
+0.045, moving through Gain 0.060 drop
+0.010, and ending at Reject — retention
+
+00:51:57.733 --> 00:52:01.917
+fell. Notice how each step connects
+directly to the next.
+
+00:52:12.400 --> 00:52:17.018
+Take a look at this diagram from the book
+on 21.14 What Evaluation Unlocks: The
+
+00:52:17.018 --> 00:52:21.870
+Fine-Tuning Decision. It traces the flow
+starting at Card with eight fields, moving
+
+00:52:21.870 --> 00:52:26.546
+through All fields present?, and ending at
+Decision stands. Notice how each step
+
+00:52:26.546 --> 00:52:28.300
+connects directly to the next.
+
+00:52:38.800 --> 00:52:43.307
+Take a look at this diagram from the book
+on What the three numbers do not say. It
+
+00:52:43.307 --> 00:52:47.649
+traces the flow starting at Does the best
+untuned configuration reach the bar?,
+
+00:52:47.649 --> 00:52:51.937
+moving through Do not tune; ship it, and
+ending at Tune, with a retention set.
+
+00:52:51.937 --> 00:52:54.740
+Notice how each step connects directly to
+the next.
+
+00:53:05.567 --> 00:53:10.051
 Evaluation unlocks the fine-tuning
-decision,
+decision—demand three verified numbers
 
-00:14:19.220 --> 00:14:22.740
-demand three verified verified numbers
+00:53:10.051 --> 00:53:12.017
 before changing a single weight.
 
-00:14:24.080 --> 00:14:28.260
+00:53:13.167 --> 00:53:18.111
 When a teammate pastes a leaderboard table
-with three columns and no error bars
+with three columns and no error bars into
 
-00:14:28.260 --> 00:14:31.980
-into a design doc, do not throw it away
-and do not trust it blindly.
+00:53:18.111 --> 00:53:22.878
+a design doc, do not throw it away and do
+not trust it blindly. Public benchmarks
 
-00:14:32.840 --> 00:14:36.160
-Public benchmarks suffer from
-contamination and domain mismatch.
+00:53:22.878 --> 00:53:26.998
+suffer from contamination and domain
+mismatch—use them only to build a
 
-00:14:36.880 --> 00:14:40.140
-Use them only to build a shortlist for
-your own golden suite.
+00:53:26.998 --> 00:53:29.117
+shortlist for your own golden suite.
 
-00:14:41.000 --> 00:14:43.600
+00:53:29.900 --> 00:53:33.454
 Use public benchmarks to shortlist
-candidates,
+candidates, then let your own
 
-00:14:44.620 --> 00:14:47.620
-then let your own contamination
-combination free suite pick the winner.
+00:53:33.454 --> 00:53:35.730
+contamination-free suite pick the winner.
 
-00:14:58.680 --> 00:15:04.440
-Leaderboard's shortlist, your private
-golden suite decides never buy a model of
+00:53:46.233 --> 00:53:51.299
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
 
-00:15:04.440 --> 00:15:05.980
+00:53:51.299 --> 00:53:56.365
+and Reading a Leaderboard. It traces the
+flow starting at A public benchmark score,
+
+00:53:56.365 --> 00:54:01.370
+moving through Did it get worse? A fixed
+set can show it, and ending at A hint, to
+
+00:54:01.370 --> 00:54:06.253
+be tested on your own cases. Notice how
+each step connects directly to the next.
+
+00:54:16.767 --> 00:54:22.384
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
+
+00:54:22.384 --> 00:54:27.730
+and Reading a Leaderboard. It traces the
+flow starting at All 20 items accuracy
+
+00:54:27.730 --> 00:54:33.279
+0.65, moving through Flagged by the filter
+— 4 items, accuracy 1.00, and ending at
+
+00:54:33.279 --> 00:54:38.287
+Left in by the filter. Notice how each
+step connects directly to the next.
+
+00:54:48.800 --> 00:54:53.696
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
+
+00:54:53.696 --> 00:54:58.532
+and Reading a Leaderboard. It traces the
+flow starting at Do you hold the text the
+
+00:54:58.532 --> 00:55:03.192
+system learned from?, moving through Run
+the check; choose n from the data, and
+
+00:55:03.192 --> 00:55:07.969
+ending at Rely on a private golden set.
+Notice how each step connects directly to
+
+00:55:07.969 --> 00:55:08.500
+the next.
+
+00:55:19.000 --> 00:55:25.243
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
+
+00:55:25.243 --> 00:55:31.261
+and Reading a Leaderboard. It traces the
+flow starting at System A 0.710 [0.644,
+
+00:55:31.261 --> 00:55:36.977
+0.768, moving through Gap 0.030, and
+ending at Not an order. Notice how each
+
+00:55:36.977 --> 00:55:39.610
+step connects directly to the next.
+
+00:55:50.100 --> 00:55:54.797
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
+
+00:55:54.797 --> 00:55:59.494
+and Reading a Leaderboard. It traces the
+flow starting at Is the choice still wide,
+
+00:55:59.494 --> 00:56:03.908
+before any test of your own?, moving
+through Use the score to narrow the list,
+
+00:56:03.908 --> 00:56:08.322
+and ending at Use it as a hint and confirm
+on your cases. Notice how each step
+
+00:56:08.322 --> 00:56:10.020
+connects directly to the next.
+
+00:56:20.533 --> 00:56:25.174
+Take a look at this diagram from the book
+on 21.15 Public Benchmarks, Contamination
+
+00:56:25.174 --> 00:56:29.815
+and Reading a Leaderboard. It traces the
+flow starting at Golden tickets and tuning
+
+00:56:29.815 --> 00:56:34.233
+tickets, moving through Raw check at n =
+8, and ending at Remove or replace the
+
+00:56:34.233 --> 00:56:37.923
+flagged cases. Notice how each step
+connects directly to the next.
+
+00:56:48.767 --> 00:56:53.528
+Leaderboards shortlist; your private
+golden suite decides—never buy a model off
+
+00:56:53.528 --> 00:56:55.517
 three columns with no error bars.
 
-00:15:07.360 --> 00:15:12.340
+00:56:56.700 --> 00:57:00.914
 What four elements must be inside a
 verdict cache key to cut eval costs
+
+00:57:00.914 --> 00:57:01.330
 safely?
 
-00:15:20.240 --> 00:15:24.960
+00:57:08.733 --> 00:57:13.477
 A safe verdict cache key includes the
-exact input, the candidate output,
+exact input, the candidate output, the
 
-00:15:25.880 --> 00:15:28.280
-the judge model and the rubric version.
+00:57:13.477 --> 00:57:18.532
+judge model, and the rubric version—so
+changing your rubric or judge never reuses
 
-00:15:28.280 --> 00:15:31.520
-So, changing your rubric or judge never
-reuses a stale pass.
+00:57:18.532 --> 00:57:19.343
+a stale pass.
 
-00:15:33.040 --> 00:15:37.460
+00:57:20.533 --> 00:57:25.246
 Rather than repeating hype, this section
-acts as a dated correction record for
+acts as a dated correction record for the
 
-00:15:37.460 --> 00:15:39.900
-the earlier editions 5 What's New Claims.
-
-00:15:40.840 --> 00:15:42.680
+00:57:25.246 --> 00:57:29.786
+earlier edition's five What's New claims.
 Every claim about judges, benchmarks,
 
-00:15:43.480 --> 00:15:48.440
-tools and rules is sorted by what current
+00:57:29.786 --> 00:57:34.383
+tools, and rules is sorted by what current
 primary pages actually confirm today.
 
-00:15:49.420 --> 00:15:54.180
+00:57:35.200 --> 00:57:39.937
 Read fast-moving evaluation trends through
-a dated verification register rather
+a dated verification register rather than
 
-00:15:54.180 --> 00:15:55.420
-than undated hype. Type.
+00:57:39.937 --> 00:57:40.670
+undated hype.
 
-00:16:05.930 --> 00:16:09.350
-Treat what's new as a dated verification
-register.
+00:57:51.167 --> 00:57:56.333
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
 
-00:16:09.930 --> 00:16:13.250
-Separate what primary pages confirm from
-undated assumptions.
+00:57:56.333 --> 00:58:01.313
+flow starting at A claim that aged, moving
+through A name, a version or a status
 
-00:16:14.890 --> 00:16:18.870
-From the Principal Architects Chair,
-evaluation works only when responsibility
+00:58:01.313 --> 00:58:06.107
+word, and ending at Cure — measure the
+noise instead of a setting. Notice how
 
-00:16:18.870 --> 00:16:24.790
-split cleanly. A central platform runs the
-harness, cache and CI gates, while
+00:58:06.107 --> 00:58:08.597
+each step connects directly to the next.
 
-00:16:24.790 --> 00:16:27.890
-each domain team owns its golden data set
-and rubrics.
+00:58:19.100 --> 00:58:23.837
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
 
-00:16:28.890 --> 00:16:32.030
-Five core questions anchor every build
-versus buy choice.
+00:58:23.837 --> 00:58:28.518
+flow starting at A fact from this record,
+moving through Is it a version, a status
 
-00:16:33.090 --> 00:16:38.390
-centralized the evaluation machinery, keep
-test content in the domain and run
+00:58:28.518 --> 00:58:33.198
+or a date?, and ending at Keep the date,
+pin what you tested. Notice how each step
 
-00:16:38.390 --> 00:16:40.550
-five framing questions first.
+00:58:33.198 --> 00:58:34.910
+connects directly to the next.
 
-00:16:51.520 --> 00:16:56.380
+00:58:45.733 --> 00:58:51.102
+Treat What's New as a dated verification
+register—separate what primary pages
+
+00:58:51.102 --> 00:58:53.403
+confirm from undated assumptions.
+
+00:58:54.567 --> 00:58:58.281
+From the principal architect's chair,
+evaluation works only when
+
+00:58:58.281 --> 00:59:03.039
+responsibilities split cleanly: a central
+platform runs the harness, cache, and CI
+
+00:59:03.039 --> 00:59:07.449
+gates, while each domain team owns its
+golden dataset and rubrics. Five core
+
+00:59:07.449 --> 00:59:10.177
+questions anchor every build-versus-buy
+choice.
+
+00:59:10.967 --> 00:59:15.724
+Centralise the evaluation machinery, keep
+test content in the domain, and run five
+
+00:59:15.724 --> 00:59:17.117
+framing questions first.
+
+00:59:27.600 --> 00:59:32.068
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:59:32.068 --> 00:59:36.482
+It traces the flow starting at Each team
+writes its own harness and guards, moving
+
+00:59:36.482 --> 00:59:40.681
+through Two guards differ and one has a
+bug, and ending at Numbers can be read
+
+00:59:40.681 --> 00:59:44.180
+across teams. Notice how each step
+connects directly to the next.
+
+00:59:54.667 --> 00:59:59.052
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:59:59.052 --> 01:00:03.490
+It traces the flow starting at A piece of
+the evaluation system, moving through Does
+
+01:00:03.490 --> 01:00:07.452
+the piece change with the domain?, and
+ending at Publish its record — date,
+
+01:00:07.452 --> 01:00:10.887
+owner, kappa. Notice how each step
+connects directly to the next.
+
+01:00:21.400 --> 01:00:25.610
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:00:25.610 --> 01:00:29.567
+It traces the flow starting at A score
+arrives for review, moving through Is a
+
+01:00:29.567 --> 01:00:33.676
+decision written beside the number?, and
+ending at Sign-off for this system, this
+
+01:00:33.676 --> 01:00:36.720
+quarter. Notice how each step connects
+directly to the next.
+
+01:00:47.567 --> 01:00:52.389
 Evaluation is a shared platform capability
-with domain owned content never
+with domain-owned content—never outsource
 
-00:16:56.380 --> 00:16:58.520
-outsource your rubrics to a platform team.
+01:00:52.389 --> 01:00:54.227
+your rubrics to a platform team.
 
-00:16:59.840 --> 00:17:04.900
+01:00:55.400 --> 01:01:01.195
 Chapter 21's interview bank provides 30
-questions across five levels, six at
+questions across five levels, six at each
 
-00:17:04.900 --> 00:17:09.960
-each level, scaling from tying a single
-concept to one printable number at L1
+01:01:01.195 --> 01:01:07.133
+level—scaling from tying a single concept
+to one printable number at L1 all the way
 
-00:17:09.960 --> 00:17:14.700
-all the way to or wide platform governance
-and release gates at L5.
+01:01:07.133 --> 01:01:11.140
+to org-wide platform governance and
+release gates at L5.
 
-00:17:15.960 --> 00:17:18.700
-30 questions across 5 levels test 1 arc,
+01:01:12.267 --> 01:01:18.499
+Thirty questions across five levels test
+one arc: from printing one signal at L1 to
 
-00:17:19.420 --> 00:17:24.320
-from printing 1 signal at L1 to governing
-evaluation at L5.
+01:01:18.499 --> 01:01:20.527
+governing evaluation at L5.
 
-00:17:25.320 --> 00:17:27.580
-Reading evaluation theory is not enough.
+01:01:21.700 --> 01:01:25.761
+Reading evaluation theory is not
+enough—every number Maya carries to
 
-00:17:28.260 --> 00:17:32.340
-Every number Maya carries to Priya's
-Friday review comes from a runnable toy
+01:01:25.761 --> 01:01:30.359
+Priya's Friday review comes from a
+runnable toy kit. Start with Exercise 1 by
 
-00:17:32.340 --> 00:17:32.620
-kit.
+01:01:30.359 --> 01:01:35.435
+rebuilding Figure F1 so you can vary judge
+offset and length bias and watch all three
 
-00:17:33.400 --> 00:17:38.520
-Start with exercise 1, by rebuilding
-figure F1 so you can vary judge offset and
-
-00:17:38.520 --> 00:17:41.440
-length length bias and watch all three
+01:01:35.435 --> 01:01:36.390
 questions react.
 
-00:17:42.560 --> 00:17:47.360
+01:01:37.200 --> 01:01:42.266
 Run the offline toy kit so you verify bias
-cancellation, calibration and gating
+cancellation, calibration, and gating with
 
-00:17:47.360 --> 00:17:48.580
-with repeatable code.
+01:01:42.266 --> 01:01:43.220
+repeatable code.
 
-00:17:59.530 --> 00:18:05.090
+01:01:53.733 --> 01:01:58.323
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:01:58.323 --> 01:02:02.635
+at Run the starter it prints a figure,
+moving through Predict the change write
+
+01:02:02.635 --> 01:02:06.782
+the number down, and ending at Next
+exercise. Notice how each step connects
+
+01:02:06.782 --> 01:02:07.943
+directly to the next.
+
+01:02:18.433 --> 01:02:22.790
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:02:22.790 --> 01:02:27.252
+at The toy prints a number, moving through
+Does a page read state the same rule?, and
+
+01:02:27.252 --> 01:02:31.451
+ending at Never inferred from the toy.
+Notice how each step connects directly to
+
+01:02:31.451 --> 01:02:31.923
+the next.
+
+01:02:42.767 --> 01:02:46.818
 Rebuild Figure F1 and run the
 deterministic toy kit so every evaluation
-claim
 
-00:18:05.090 --> 00:18:06.770
-rests on repeatable code.
+01:02:46.818 --> 01:02:48.587
+claim rests on repeatable code.
 
-00:18:08.150 --> 00:18:13.490
+01:02:49.767 --> 01:02:54.019
 Chapter 21 wraps up at Priya's Friday
-review with 10 connected ideas and one
+review with ten connected ideas and one
 
-00:18:13.490 --> 00:18:19.450
-unifying reframing. A score is made true
-by the cases it ran on, the question
+01:02:54.019 --> 01:02:58.436
+unifying reframing: a score is made true
+by the cases it ran on, the question it
 
-00:18:19.450 --> 00:18:21.950
-it asked, and the human it was checked
-against.
+01:02:58.436 --> 01:03:02.633
+asked, and the human it was checked
+against. With measurement solid, Chapter
 
-00:18:22.770 --> 00:18:27.230
-With Measurement Solid, Chapter 22 tackles
-fine-tuning and post-training.
+01:03:02.633 --> 01:03:04.897
+22 tackles fine-tuning and post-training.
 
-00:18:28.170 --> 00:18:33.150
+01:03:05.700 --> 01:03:10.425
 Carry these ten evaluation pillars into
-Chapter 22, so every fine-tuning bet
+Chapter 22 so every fine-tuning bet rests
 
-00:18:33.150 --> 00:18:34.950
-rests on verified evidence.
+01:03:10.425 --> 01:03:11.650
+on verified evidence.
 
-00:18:46.170 --> 00:18:48.010
-Close Chapter 21 with one habit.
+01:03:22.167 --> 01:03:26.666
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
 
-00:18:48.770 --> 00:18:52.910
-Prove the cases, the question, and the
-human check behind every score.
+01:03:26.666 --> 01:03:31.003
+starting at Decide the question worse,
+better, good enough, moving through Cases
 
-00:18:53.910 --> 00:18:58.490
+01:03:31.003 --> 01:03:35.068
+by stratum sized, with a guard that
+refuses, and ending at A number you can
+
+01:03:35.068 --> 01:03:38.267
+defend. Notice how each step connects
+directly to the next.
+
+01:03:49.100 --> 01:03:53.364
+Close Chapter 21 with one habit: prove the
+cases, the question, and the human check
+
+01:03:53.364 --> 01:03:54.340
+behind every score.
+
+01:03:55.500 --> 01:03:59.233
 What is the proper role of public
 leaderboards versus your own private
 
-00:18:58.490 --> 00:18:59.550
+01:03:59.233 --> 01:04:00.140
 evaluation suite?
 
-00:19:07.120 --> 00:19:10.520
+01:04:07.533 --> 01:04:11.331
 Public leaderboards are useful only for
-building a short list because of
+building a shortlist because of
 
-00:19:10.520 --> 00:19:12.400
+01:04:11.331 --> 01:04:15.610
 contamination and missing error bars.
-
-00:19:13.020 --> 00:19:16.660
 Final selection must always come from your
-own stratified golden data set and
 
-00:19:16.660 --> 00:19:17.100
+01:04:15.610 --> 01:04:17.963
+own stratified golden dataset and
 scorecard.
 
-00:19:18.340 --> 00:19:23.600
+01:04:19.167 --> 01:04:23.404
 Appendix 21A keeps the entire first
-edition of chapter 21 intact, word for
+edition of Chapter 21 intact word for word
 
-00:19:23.600 --> 00:19:25.680
-word, so nothing gets lost across
-editions.
+01:04:23.404 --> 01:04:27.587
+so nothing gets lost across editions. Read
+it as historical context and build
 
-00:19:26.620 --> 00:19:30.740
-Read it as historical context and and
-build production EVAL suites from the
+01:04:27.587 --> 01:04:30.467
+production eval suites from the updated
+main chapter.
 
-00:19:30.740 --> 00:19:31.920
-updated main chapter.
-
-00:19:33.400 --> 00:19:37.900
+01:04:31.600 --> 01:04:36.515
 Appendix 21A preserves the earlier edition
-whole, consulted for history and
+whole—consult it for history and build
 
-00:19:37.900 --> 00:19:39.140
-build from the main chapter.
+01:04:36.515 --> 01:04:37.850
+from the main chapter.
 
-00:19:40.600 --> 00:19:43.400
+01:04:39.000 --> 01:04:44.667
 Appendix 21B records package versions,
+RAGAS deprecation notices, and all toy-kit
 
-00:19:44.160 --> 00:19:45.320
-rag-ass deprecation notices,
+01:04:44.667 --> 01:04:50.123
+figures read on 31 October 2026, labelling
+every row Documented, Secondary, or
 
-00:19:46.080 --> 00:19:49.900
-and all talk-it figures read on 31
-October, 2026,
+01:04:50.123 --> 01:04:55.930
+Unverified. Pin what you tested and always
+verify live registries before deploying.
 
-00:19:50.680 --> 00:19:51.940
-labelling every row, documented,
-
-00:19:52.880 --> 00:19:54.120
-secondary or unverified.
-
-00:19:55.340 --> 00:19:59.580
-Pin what you tested and always verify live
-registries before deploying.
-
-00:20:00.740 --> 00:20:06.620
+01:04:57.067 --> 01:05:02.394
 Appendix 21B timestamps all external
-tables to 31 October 2026 with
+tables to 31 October 2026 with clear
 
-00:20:06.620 --> 00:20:07.680
-clear evidence labels.
+01:05:02.394 --> 01:05:05.387
+evidence labels—always pin what you test.
 
-00:20:08.440 --> 00:20:09.480
-Always pin what you test.
+01:05:06.567 --> 01:05:11.489
+Lock Chapter 21 in with S-C-O-R-E:
+Stratified golden set, Cheapest rung plus
 
-00:20:10.720 --> 00:20:14.620
-Lock chapter 21 in with SCORE.
+01:05:11.489 --> 01:05:16.864
+calibrated judge, Outcome plus trajectory
+plus components, Regression gate and EDD,
 
-00:20:15.100 --> 00:20:16.580
-Stratified Golden Set,
+01:05:16.864 --> 01:05:22.045
+and Evaluate the evaluation. Picture an
+inspection bay where every ticket passes
 
-00:20:17.340 --> 00:20:18.740
-cheapest rung plus calibrated judge,
+01:05:22.045 --> 01:05:26.837
+through stratified test bins, climbs a
+four-rung ladder starting with free
 
-00:20:19.460 --> 00:20:21.420
-outcome plus trajectory plus components,
+01:05:26.837 --> 01:05:31.824
+deterministic checks, gets graded by
+binary rubrics calibrated against humans
 
-00:20:22.360 --> 00:20:25.900
-regression gate and EDD, and evaluate the
-evaluation.
+01:05:31.824 --> 01:05:36.875
+via Cohen's kappa, logs into a six-row
+scorecard with component and trajectory
 
-00:20:26.800 --> 00:20:30.300
-Picture an inspection bay where every
-ticket passes through stratified test
+01:05:36.875 --> 01:05:41.991
+checks, and faces an unskippable CI gate
+that you audit against decay. One rule
 
-00:20:30.300 --> 00:20:34.680
-bins, climbs a four-rung ladder starting
-with three deterministic checks, gets
+01:05:41.991 --> 01:05:47.237
+anchors the chapter: a score is made true
+by the cases it ran on, the question it
 
-00:20:34.680 --> 00:20:39.440
-graded by binary rubrics calibrated
-against humans via Cohen's capper, logs
+01:05:47.237 --> 01:05:50.087
+asked, and the human it was checked
+against.
 
-00:20:39.440 --> 00:20:43.780
-into a six-row scorecard with component
-and trajectory checks and faces an
+01:05:50.700 --> 01:05:55.964
+Close your eyes and say S-C-O-R-E
+back—Stratified golden set, Cheapest rung
 
-00:20:43.780 --> 00:20:46.640
-unskippable CI gate that you audit against
-decay.
+01:05:55.964 --> 01:06:01.650
+and calibrated judge, Outcome trajectory
+and components, Regression gate and EDD,
 
-00:20:47.600 --> 00:20:49.020
-One rule anchors the chapter.
+01:06:01.650 --> 01:06:06.844
+Evaluate the evaluation—and remember:
+never trust a green line without its
 
-00:20:49.760 --> 00:20:53.960
-A score is made true by the cases it ran
-on, the question it asked, and the
-
-00:20:53.960 --> 00:20:55.260
-human it was checked against.
-
-00:20:55.980 --> 00:21:01.420
-Close your eyes and say SCORE back,
-stratified golden set, cheapest wrong and
-
-00:21:01.420 --> 00:21:04.320
-calibrated judge, outcome trajectory and
-components,
-
-00:21:05.100 --> 00:21:08.560
-regression gate and EDD evaluate the
-evaluation.
-
-00:21:09.300 --> 00:21:13.560
-And remember, never trust a green line
-without its cases, question and human
-
-00:21:13.560 --> 00:21:13.800
-check.
-
+01:06:06.844 --> 01:06:09.160
+cases, question, and human check.

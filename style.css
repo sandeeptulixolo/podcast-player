@@ -137,3 +137,6 @@ pre.mermaid.drawn{position:relative}
 #vbar button.on{background:var(--accent);border-color:var(--accent)}
 #vbar .hidden{display:none}
 #vbar select{width:auto;flex:none}
+/* auto-hide */
+#vbar,#vclose{transition:opacity .3s,visibility .3s}
+#vwrap.idle #vbar,#vwrap.idle #vclose{opacity:0;visibility:hidden}
