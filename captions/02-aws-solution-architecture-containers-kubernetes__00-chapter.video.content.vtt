@@ -1,0 +1,258 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.467
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.9
+
+00:00:06.467 --> 00:00:12.433
+Containers on AWS: ECS, EKS, Fargate and
+the Choice Between Them. We cover all
+
+00:00:12.433 --> 00:00:18.782
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:18.782 --> 00:00:19.700
+memory hook.
+
+00:00:20.200 --> 00:00:24.608
+Tuesday afternoon of the third week was
+the part of the day that Maya Chen had
+
+00:00:24.608 --> 00:00:28.959
+been dreading less than the morning's
+compute decisions and respecting more .
+
+00:00:28.959 --> 00:00:33.594
+The week's task, from the director Priya
+in the story so far, was to bring Helios,
+
+00:00:33.594 --> 00:00:37.945
+the fictional order platform of these
+books, onto an AWS design that the team
+
+00:00:37.945 --> 00:00:42.240
+could defend in front of the architecture
+review board and in the AWS exams.
+
+00:00:43.033 --> 00:00:47.660
+Walk through this diagram: process flow:
+from one workload to a container platform,
+
+00:00:47.660 --> 00:00:51.785
+in the order an architect asks the
+questions. Trace how each step connects
+
+00:00:51.785 --> 00:00:54.293
+directly to the chapter's design
+constraints.
+
+00:01:05.133 --> 00:01:08.857
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.857 --> 00:01:09.983
+modes before moving on.
+
+00:01:11.133 --> 00:01:15.412
+Walk through this diagram: memory aid: the
+container spectrum, from least control to
+
+00:01:15.412 --> 00:01:19.232
+most control. Trace how each step connects
+directly to the chapter's design
+
+00:01:19.232 --> 00:01:19.843
+constraints.
+
+00:01:30.333 --> 00:01:34.542
+Walk through this diagram: memory aid:
+Karpenter against the Cluster Autoscaler,
+
+00:01:34.542 --> 00:01:38.804
+one pending pod at a time. Trace how each
+step connects directly to the chapter's
+
+00:01:38.804 --> 00:01:39.803
+design constraints.
+
+00:01:50.300 --> 00:01:54.057
+Walk through this diagram: decision aid:
+the cost of choosing Kubernetes early, and
+
+00:01:54.057 --> 00:01:57.497
+the conditions that justify it. Trace how
+each step connects directly to the
+
+00:01:57.497 --> 00:01:58.810
+chapter's design constraints.
+
+00:02:09.300 --> 00:02:13.695
+Walk through this diagram: worked example
+with F5 values: the same 100 pods on small
+
+00:02:13.695 --> 00:02:17.932
+and on large nodes. Trace how each step
+connects directly to the chapter's design
+
+00:02:17.932 --> 00:02:18.560
+constraints.
+
+00:02:29.067 --> 00:02:33.545
+Walk through this diagram: memory aid:
+three ways a pod gets AWS credentials, and
+
+00:02:33.545 --> 00:02:37.913
+the one to avoid. Trace how each step
+connects directly to the chapter's design
+
+00:02:37.913 --> 00:02:38.577
+constraints.
+
+00:02:49.067 --> 00:02:52.853
+Walk through this diagram: process flow:
+the image supply chain, with the control
+
+00:02:52.853 --> 00:02:56.311
+and the failure at each step. Trace how
+each step connects directly to the
+
+00:02:56.311 --> 00:02:57.667
+chapter's design constraints.
+
+00:03:08.167 --> 00:03:11.847
+Walk through this diagram: worked example:
+the Helios container decision from the
+
+00:03:11.847 --> 00:03:15.299
+declared facts of this section. Trace how
+each step connects directly to the
+
+00:03:15.299 --> 00:03:16.617
+chapter's design constraints.
+
+00:03:27.433 --> 00:03:31.173
+Next is ECS on Fargate, which runs tasks
+without hosts.
+
+00:03:32.333 --> 00:03:36.850
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:36.850 --> 00:03:37.993
+Plain-English first?
+
+00:03:45.400 --> 00:03:49.471
+Tuesday afternoon of the third week was
+the part of the day that Maya Chen had
+
+00:03:49.471 --> 00:03:53.490
+been dreading less than the morning's
+compute decisions and respecting more .
+
+00:03:54.700 --> 00:03:59.611
+Nothing in this section was run against
+AWS, and no cluster was installed. The
+
+00:03:59.611 --> 00:04:04.396
+code is of two kinds: offline kit code,
+which runs with the standard library
+
+00:04:04.396 --> 00:04:09.433
+alone, exits with status 0 and prints a
+proof, and illustrations in text fences,
+
+00:04:09.433 --> 00:04:14.470
+labelled as not run, for the configuration
+files that a real cluster would take.
+
+00:04:15.600 --> 00:04:19.444
+The three kit blocks that follow answer
+three questions an architect is asked in
+
+00:04:19.444 --> 00:04:19.780
+review.
+
+00:04:20.933 --> 00:04:25.550
+Focus on the order of the decisions. First
+decide how much of the platform the team
+
+00:04:25.550 --> 00:04:29.945
+can own, then choose the orchestrator,
+then choose who runs the hosts, and last
+
+00:04:29.945 --> 00:04:30.723
+tune the cost.
+
+00:04:31.867 --> 00:04:36.248
+Focus on identities, the two roles of an
+ECS task and the one role per service
+
+00:04:36.248 --> 00:04:40.741
+account in EKS, because a wrong answer
+there is both an exam loss and a security
+
+00:04:40.741 --> 00:04:41.247
+incident.
+
+00:04:42.400 --> 00:04:47.063
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:47.063 --> 00:04:48.520
+focus on / what to avoid?
+
+00:04:55.933 --> 00:05:00.465
+Focus on the order of the decisions. First
+decide how much of the platform the team
+
+00:05:00.465 --> 00:05:04.779
+can own, then choose the orchestrator,
+then choose who runs the hosts, and last
+
+00:05:04.779 --> 00:05:05.543
+tune the cost.
+
+00:05:06.733 --> 00:05:10.636
+Close the page and answer from memory.
+What are the two dials and the pager of a
+
+00:05:10.636 --> 00:05:11.563
+container platform?
+
+00:05:12.700 --> 00:05:16.809
+Which role pulls the image and fetches the
+secret in an ECS task, and which belongs
+
+00:05:16.809 --> 00:05:17.750
+to the application?
+
+00:05:18.900 --> 00:05:24.766
+Lock 2.9 Containers on AWS: ECS, EKS,
+Fargate and the Choice Between Them in
+
+00:05:24.766 --> 00:05:31.171
+with the memory hook C, F, C, B. C stands
+for Containers: clarify the core workload
+
+00:05:31.171 --> 00:05:37.577
+requirements and boundaries. F stands for
+Fargate: compare the architectural trade-
+
+00:05:37.577 --> 00:05:43.520
+offs and failure modes. C stands for
+Choice: trace the end-to-end request and
+
+00:05:43.520 --> 00:05:49.154
+data flow. B stands for Between: validate
+reliability, security, and cost
+
+00:05:49.154 --> 00:05:50.080
+assumptions.
+
+00:05:50.667 --> 00:05:55.667
+Close your eyes and say C, F, C, B back to
+yourself before moving to the next
+
+00:05:55.667 --> 00:05:56.187
+chapter.

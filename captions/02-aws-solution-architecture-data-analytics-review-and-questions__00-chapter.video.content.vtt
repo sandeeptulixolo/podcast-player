@@ -1,0 +1,196 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.024
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.22
+
+00:00:06.024 --> 00:00:11.758
+Data and Analytics: Comparison, L5 Level,
+Principal Review and Questions. We cover
+
+00:00:11.758 --> 00:00:17.282
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:17.282 --> 00:00:18.680
+closing memory hook.
+
+00:00:19.167 --> 00:00:23.477
+By Wednesday evening of the third week the
+Helios analytics design stood on three
+
+00:00:23.477 --> 00:00:27.786
+pages in Maya Chen's notebook, and the
+part she had not yet done was the part she
+
+00:00:27.786 --> 00:00:29.117
+had been told to expect .
+
+00:00:29.900 --> 00:00:34.072
+Walk through this diagram: process flow:
+from a platform design to a defended
+
+00:00:34.072 --> 00:00:38.461
+answer in the review room. Trace how each
+step connects directly to the chapter's
+
+00:00:38.461 --> 00:00:39.490
+design constraints.
+
+00:00:50.333 --> 00:00:54.533
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.533 --> 00:00:55.803
+modes before moving on.
+
+00:00:56.967 --> 00:01:01.437
+Walk through this diagram: memory aid: the
+five layers and the one thing each layer
+
+00:01:01.437 --> 00:01:05.800
+is accountable for. Trace how each step
+connects directly to the chapter's design
+
+00:01:05.800 --> 00:01:06.447
+constraints.
+
+00:01:16.933 --> 00:01:21.388
+Walk through this diagram: worked example:
+the migration in three waves, and what
+
+00:01:21.388 --> 00:01:25.733
+each wave proves. Trace how each step
+connects directly to the chapter's design
+
+00:01:25.733 --> 00:01:26.393
+constraints.
+
+00:01:37.233 --> 00:01:41.412
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:41.412 --> 00:01:43.073
+failure modes before moving on.
+
+00:01:44.233 --> 00:01:49.205
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:49.205 --> 00:01:50.463
+Plain-English first?
+
+00:01:57.867 --> 00:02:02.198
+By Wednesday evening of the third week the
+Helios analytics design stood on three
+
+00:02:02.198 --> 00:02:06.530
+pages in Maya Chen's notebook, and the
+part she had not yet done was the part she
+
+00:02:06.530 --> 00:02:07.867
+had been told to expect .
+
+00:02:09.067 --> 00:02:12.947
+Four short programs put numbers and a
+sketch behind the section's claims.
+
+00:02:12.947 --> 00:02:16.935
+Nothing talks to AWS and nothing was run
+against a cloud: three programs do
+
+00:02:16.935 --> 00:02:21.188
+arithmetic on Declared inputs, and one is
+the earlier edition's Flink checkpoint
+
+00:02:21.188 --> 00:02:23.527
+settings, shown as a sketch that is not
+run.
+
+00:02:24.667 --> 00:02:28.347
+The first program is the model behind the
+exactly-once answer.
+
+00:02:29.500 --> 00:02:33.546
+Focus on the same jobs on every cloud:
+name the job first, then the three
+
+00:02:33.546 --> 00:02:37.481
+products, then where the equivalence
+breaks. Focus on the layer and its
+
+00:02:37.481 --> 00:02:41.860
+accountability when placing any service:
+ingest, store, process, serve, govern.
+
+00:02:43.000 --> 00:02:46.989
+Focus on level calibration: a level-one
+answer ends with a definition, a level-
+
+00:02:46.989 --> 00:02:50.978
+three answer with a trade, a level-five
+answer with an owner and a first ninety
+
+00:02:50.978 --> 00:02:51.230
+days.
+
+00:02:52.400 --> 00:02:58.457
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:58.457 --> 00:03:00.350
+focus on / what to avoid?
+
+00:03:07.733 --> 00:03:12.450
+Focus on the same jobs on every cloud:
+name the job first, then the three
+
+00:03:12.450 --> 00:03:15.293
+products, then where the equivalence
+breaks.
+
+00:03:16.500 --> 00:03:21.006
+Close the page and answer from memory.
+Name the five layers of the pipeline
+
+00:03:21.006 --> 00:03:23.590
+picture and the one accountability of
+each.
+
+00:03:24.733 --> 00:03:29.266
+In the replay program, why does the
+appending sink total 300 and the keyed
+
+00:03:29.266 --> 00:03:33.553
+sink 210 from the same six events, and
+which component protects which?
+
+00:03:34.733 --> 00:03:40.261
+Lock 2.22 Data and Analytics: Comparison,
+L5 Level, Principal Review and Questions
+
+00:03:40.261 --> 00:03:45.655
+in with the memory hook D, A, C, L. D
+stands for Data: clarify the core workload
+
+00:03:45.655 --> 00:03:50.913
+requirements and boundaries. A stands for
+Analytics: compare the architectural
+
+00:03:50.913 --> 00:03:56.508
+trade-offs and failure modes. C stands for
+Comparison: trace the end-to-end request
+
+00:03:56.508 --> 00:04:01.564
+and data flow. L stands for Level:
+validate reliability, security, and cost
+
+00:04:01.564 --> 00:04:02.373
+assumptions.
+
+00:04:02.967 --> 00:04:07.088
+Close your eyes and say D, A, C, L back to
+yourself before moving to the next
+
+00:04:07.088 --> 00:04:07.517
+chapter.

@@ -1,0 +1,204 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.995
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.46
+
+00:00:05.995 --> 00:00:11.698
+Cost Optimization: Estimation Exercises,
+L5 Level, Principal Review and Questions.
+
+00:00:11.698 --> 00:00:17.402
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.402 --> 00:00:19.210
+and a closing memory hook.
+
+00:00:19.700 --> 00:00:24.172
+Maya Chen closed the cost story of section
+2.45 on the same Friday afternoon, and
+
+00:00:24.172 --> 00:00:28.588
+then did what Chapter 1's interview loop
+had taught her to do with any idea that
+
+00:00:28.588 --> 00:00:32.894
+she believed she understood: she asked
+someone to test it. Alex, the colleague
+
+00:00:32.894 --> 00:00:37.144
+who had interviewed her in the Thursday
+mock of section 1.6, took the earlier
+
+00:00:37.144 --> 00:00:41.340
+edition's five estimation exercises,
+covered the answers, and gave her forty
+
+00:00:41.340 --> 00:00:42.720
+minutes and a blank page.
+
+00:00:43.533 --> 00:00:47.667
+Walk through this diagram: process flow:
+how to estimate the cost of an
+
+00:00:47.667 --> 00:00:51.975
+architecture in an interview. Trace how
+each step connects directly to the
+
+00:00:51.975 --> 00:00:53.663
+chapter's design constraints.
+
+00:01:04.500 --> 00:01:08.507
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.507 --> 00:01:09.720
+modes before moving on.
+
+00:01:10.900 --> 00:01:15.320
+Walk through this diagram: memory aid: the
+input check that comes before the total.
+
+00:01:15.320 --> 00:01:19.260
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:29.767 --> 00:01:34.237
+Walk through this diagram: memory aid: the
+four phases of the FinOps cycle and what
+
+00:01:34.237 --> 00:01:38.330
+each one owns. Trace how each step
+connects directly to the chapter's design
+
+00:01:38.330 --> 00:01:38.977
+constraints.
+
+00:01:49.800 --> 00:01:53.791
+Use napkin arithmetic, which means
+rounding to convenient numbers so that the
+
+00:01:53.791 --> 00:01:54.880
+structure is visible.
+
+00:01:56.033 --> 00:02:00.741
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:00.741 --> 00:02:01.933
+Plain-English first?
+
+00:02:09.333 --> 00:02:13.640
+Maya Chen closed the cost story of section
+2.45 on the same Friday afternoon, and
+
+00:02:13.640 --> 00:02:17.894
+then did what Chapter 1's interview loop
+had taught her to do with any idea that
+
+00:02:17.894 --> 00:02:19.383
+she believed she understood.
+
+00:02:20.600 --> 00:02:25.314
+The code of this section has no new
+figure, because the figure of cost is F22
+
+00:02:25.314 --> 00:02:29.905
+in section 2.45. It has three original
+blocks that use Declared PLACEHOLDER
+
+00:02:29.905 --> 00:02:33.700
+inputs, and a text fence labelled as an
+illustration, not run.
+
+00:02:34.833 --> 00:02:39.622
+Nothing was run against AWS, Azure or
+Google Cloud and nothing was installed,
+
+00:02:39.622 --> 00:02:41.363
+and no block prints a price.
+
+00:02:42.533 --> 00:02:48.191
+Focus on these habits, which an estimation
+exercise or a Level 5 question is built to
+
+00:02:48.191 --> 00:02:53.316
+find: - Write quantity times rate for
+every line, name the biggest line first
+
+00:02:53.316 --> 00:02:58.375
+and state the assumptions aloud. - Test
+the inputs against each other before
+
+00:02:58.375 --> 00:03:03.633
+totalling: traffic against capacity, hours
+against averages, rows against rows.
+
+00:03:04.767 --> 00:03:09.210
+- Keep two break-evens apart, the
+commitment's one minus the discount and
+
+00:03:09.210 --> 00:03:13.167
+the capacity mode's price ratio, and say
+which one you are using.
+
+00:03:14.333 --> 00:03:18.935
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:18.935 --> 00:03:20.373
+focus on / what to avoid?
+
+00:03:27.767 --> 00:03:32.607
+Write quantity times rate for every line,
+name the biggest line first and state the
+
+00:03:32.607 --> 00:03:33.657
+assumptions aloud.
+
+00:03:34.867 --> 00:03:38.781
+Close the page and answer from memory.
+What are the steps of the estimation
+
+00:03:38.781 --> 00:03:42.487
+routine, and what is the extra step this
+section adds before the total?
+
+00:03:43.633 --> 00:03:48.912
+Why was the table of the serverless
+exercise too large (3.8 calls a second on
+
+00:03:48.912 --> 00:03:54.533
+average, 11.4 at the peak, 12 and 58 units
+needed against 1,000 and 5,000 stated).
+
+00:03:55.700 --> 00:04:01.138
+Lock 2.46 Cost Optimization: Estimation
+Exercises, L5 Level, Principal Review and
+
+00:04:01.138 --> 00:04:06.576
+Questions in with the memory hook C, O, E,
+E. C stands for Cost: clarify the core
+
+00:04:06.576 --> 00:04:11.678
+workload requirements and boundaries. O
+stands for Optimization: compare the
+
+00:04:11.678 --> 00:04:16.915
+architectural trade-offs and failure
+modes. E stands for Estimation: trace the
+
+00:04:16.915 --> 00:04:22.219
+end-to-end request and data flow. E stands
+for Exercises: validate reliability,
+
+00:04:22.219 --> 00:04:24.300
+security, and cost assumptions.
+
+00:04:24.900 --> 00:04:28.668
+Close your eyes and say C, O, E, E back to
+yourself before moving to the next
+
+00:04:28.668 --> 00:04:29.060
+chapter.

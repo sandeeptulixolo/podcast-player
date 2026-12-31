@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.322
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.8
+
+00:00:06.322 --> 00:00:12.293
+Graviton, Nitro and Custom Silicon in
+2026: Price-Performance as an Architecture
+
+00:00:12.293 --> 00:00:18.040
+Decision. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:18.040 --> 00:00:21.100
+recall checks, and a closing memory hook.
+
+00:00:21.600 --> 00:00:26.430
+On the Tuesday evening of the third week,
+with the review lens of Section 2.7 in her
+
+00:00:26.430 --> 00:00:30.742
+notebook, Maya Chen turned to the one
+compute decision that her two earlier
+
+00:00:30.742 --> 00:00:33.790
+sections had mentioned in passing and
+never settled .
+
+00:00:34.600 --> 00:00:39.419
+Walk through this diagram: process flow:
+how a processor decision is made, from a
+
+00:00:39.419 --> 00:00:44.357
+measured workload to a reversible rollout.
+Trace how each step connects directly to
+
+00:00:44.357 --> 00:00:46.320
+the chapter's design constraints.
+
+00:00:57.167 --> 00:01:01.535
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.535 --> 00:01:02.857
+modes before moving on.
+
+00:01:04.033 --> 00:01:08.170
+Walk through this diagram: memory aid:
+what moves for free and what must be
+
+00:01:08.170 --> 00:01:12.858
+rebuilt when a service changes instruction
+set. Trace how each step connects directly
+
+00:01:12.858 --> 00:01:14.843
+to the chapter's design constraints.
+
+00:01:25.333 --> 00:01:29.747
+Walk through this diagram: memory aid:
+what the Nitro System divides between
+
+00:01:29.747 --> 00:01:34.510
+cards, chip and hypervisor. Trace how each
+step connects directly to the chapter's
+
+00:01:34.510 --> 00:01:35.613
+design constraints.
+
+00:01:46.100 --> 00:01:50.780
+Walk through this diagram: decision: which
+silicon for which job, and the effort each
+
+00:01:50.780 --> 00:01:55.019
+choice carries. Trace how each step
+connects directly to the chapter's design
+
+00:01:55.019 --> 00:01:55.680
+constraints.
+
+00:02:06.500 --> 00:02:10.371
+Throughput is what the kit calls relative
+throughput, a number scaled so that the
+
+00:02:10.371 --> 00:02:11.470
+baseline family is one.
+
+00:02:12.633 --> 00:02:17.166
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:17.166 --> 00:02:18.313
+Plain-English first?
+
+00:02:25.700 --> 00:02:30.419
+On the Tuesday evening of the third week,
+with the review lens of Section 2.7 in her
+
+00:02:30.419 --> 00:02:34.632
+notebook, Maya Chen turned to the one
+compute decision that her two earlier
+
+00:02:34.632 --> 00:02:37.610
+sections had mentioned in passing and
+never settled .
+
+00:02:38.800 --> 00:02:43.178
+The scenarios below are original; each is
+a Helios situation, and none reproduces a
+
+00:02:43.178 --> 00:02:47.608
+published or leaked exam question. In each
+I say what the interviewer or the exam is
+
+00:02:47.608 --> 00:02:51.300
+looking for, give the reasoning that earns
+the mark and name the trap.
+
+00:02:52.433 --> 00:02:55.523
+The numbers are Declared unless a label
+says otherwise.
+
+00:02:56.700 --> 00:03:00.909
+The code of this section has three jobs
+and nothing in it calls AWS. The first
+
+00:03:00.909 --> 00:03:05.226
+block pastes the kit's definitions for
+figure F4, the three tables that the text
+
+00:03:05.226 --> 00:03:08.140
+copied above, and prints them exactly as
+the kit does.
+
+00:03:09.267 --> 00:03:13.389
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:13.389 --> 00:03:14.277
+before moving on.
+
+00:03:15.433 --> 00:03:19.546
+Compare processors by cost per unit of
+work on your own traffic and say which
+
+00:03:19.546 --> 00:03:24.032
+limit the service hits, the processor, the
+memory bandwidth or the network. Make the
+
+00:03:24.032 --> 00:03:28.357
+dependency inventory the first step and
+name the native libraries, the agents and
+
+00:03:28.357 --> 00:03:32.843
+the base images, because they, and not the
+runtime, decide whether the move is free.
+
+00:03:33.967 --> 00:03:38.371
+Use the Lambda page's checklist and the
+weighted alias for functions, and a multi-
+
+00:03:38.371 --> 00:03:40.197
+architecture image for containers.
+
+00:03:41.367 --> 00:03:45.156
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:03:45.156 --> 00:03:45.747
+walkthrough?
+
+00:03:53.133 --> 00:03:57.100
+The code of this section has three jobs
+and nothing in it calls AWS. The first
+
+00:03:57.100 --> 00:04:01.167
+block pastes the kit's definitions for
+figure F4, the three tables that the text
+
+00:04:01.167 --> 00:04:03.913
+copied above, and prints them exactly as
+the kit does.
+
+00:04:05.100 --> 00:04:12.671
+Close the page and answer from memory.
+What is the cost of one unit of work, and
+
+00:04:12.671 --> 00:04:18.350
+what are the three values of it in F4
+(1.000, 0.727, 0.857)?
+
+00:04:19.500 --> 00:04:24.744
+Why does the Arm family's saving of 27.3
+percent have two causes, and what would a
+
+00:04:24.744 --> 00:04:28.070
+10 percent throughput gain save alone (9.1
+percent)?
+
+00:04:29.233 --> 00:04:34.040
+Lock 2.8 Graviton, Nitro and Custom
+Silicon in 2026: Price-Performance as an
+
+00:04:34.040 --> 00:04:39.100
+Architecture Decision in with the memory
+hook G, N, C, S. G stands for Graviton:
+
+00:04:39.100 --> 00:04:44.286
+clarify the core workload requirements and
+boundaries. N stands for Nitro: compare
+
+00:04:44.286 --> 00:04:49.536
+the architectural trade-offs and failure
+modes. C stands for Custom: trace the end-
+
+00:04:49.536 --> 00:04:54.785
+to-end request and data flow. S stands for
+Silicon: validate reliability, security,
+
+00:04:54.785 --> 00:04:56.113
+and cost assumptions.
+
+00:04:56.700 --> 00:05:00.441
+Close your eyes and say G, N, C, S back to
+yourself before moving to the next
+
+00:05:00.441 --> 00:05:00.830
+chapter.

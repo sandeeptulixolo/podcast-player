@@ -1,0 +1,308 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.329
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.17
+
+00:00:06.329 --> 00:00:12.083
+Databases on AWS: Purpose-Built Choice,
+Services and Design Considerations. We
+
+00:00:12.083 --> 00:00:17.912
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.912 --> 00:00:19.830
+and a closing memory hook.
+
+00:00:20.333 --> 00:00:25.029
+It was Wednesday of the third week, and
+the storage sections were behind Maya Chen
+
+00:00:25.029 --> 00:00:29.552
+. Priya, the director, had set the goal
+that the Helios order platform be moved
+
+00:00:29.552 --> 00:00:34.248
+onto an AWS design the team could defend
+in front of the architecture review board
+
+00:00:34.248 --> 00:00:38.886
+and in the AWS exams, and so far Maya had
+placed the objects, the volumes and the
+
+00:00:38.886 --> 00:00:39.573
+file shares.
+
+00:00:40.367 --> 00:00:45.009
+Walk through this diagram: process flow:
+from an access pattern to an engine, and
+
+00:00:45.009 --> 00:00:49.365
+what the choice fixes for good. Trace how
+each step connects directly to the
+
+00:00:49.365 --> 00:00:51.027
+chapter's design constraints.
+
+00:01:01.867 --> 00:01:06.182
+What remained was the part that she knew
+from experience was the hardest to change
+
+00:01:06.182 --> 00:01:07.287
+later: the databases.
+
+00:01:08.467 --> 00:01:13.121
+Walk through this diagram: memory aid: the
+access pattern picks the family, then the
+
+00:01:13.121 --> 00:01:17.554
+details pick the service. Trace how each
+step connects directly to the chapter's
+
+00:01:17.554 --> 00:01:18.607
+design constraints.
+
+00:01:29.100 --> 00:01:33.086
+Walk through this diagram: memory aid:
+where each availability feature of the
+
+00:01:33.086 --> 00:01:37.176
+relational family lives. Trace how each
+step connects directly to the chapter's
+
+00:01:37.176 --> 00:01:38.160
+design constraints.
+
+00:01:48.667 --> 00:01:52.782
+Walk through this diagram: failure
+behaviour: one skewed key throttles while
+
+00:01:52.782 --> 00:01:57.167
+the total stays low; a spread key does
+not. Trace how each step connects directly
+
+00:01:57.167 --> 00:01:59.117
+to the chapter's design constraints.
+
+00:02:09.933 --> 00:02:13.526
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:13.526 --> 00:02:14.953
+failure modes before moving on.
+
+00:02:16.133 --> 00:02:20.179
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.179 --> 00:02:21.203
+Plain-English first?
+
+00:02:28.600 --> 00:02:32.799
+It was Wednesday of the third week, and
+the storage sections were behind Maya Chen
+
+00:02:32.799 --> 00:02:32.949
+.
+
+00:02:34.067 --> 00:02:38.080
+Walk through this diagram: memory aid:
+what each multi-Region pattern guarantees
+
+00:02:38.080 --> 00:02:42.093
+on a primary Region loss. Trace how each
+step connects directly to the chapter's
+
+00:02:42.093 --> 00:02:43.047
+design constraints.
+
+00:02:53.867 --> 00:02:58.069
+On access patterns, relational tolerates
+flexible questions that evolve over time,
+
+00:02:58.069 --> 00:03:02.118
+while DynamoDB needs the finite list of
+questions to be known before the key is
+
+00:03:02.118 --> 00:03:02.477
+chosen.
+
+00:03:03.633 --> 00:03:08.193
+The earlier edition closed its first half
+with four real-world scenarios, and Maya
+
+00:03:08.193 --> 00:03:12.585
+used them as the rehearsal for the review
+board, retold here with Helios as the
+
+00:03:12.585 --> 00:03:16.867
+example and without the earlier edition's
+figures that were never traced to a
+
+00:03:16.867 --> 00:03:21.426
+source. Each is a design question an exam
+or an interview can pose, and each shows
+
+00:03:21.426 --> 00:03:25.763
+the same habit: the constraint first, then
+the service, then what is given up.
+
+00:03:26.900 --> 00:03:31.417
+Anchor Four worked designs for Helios
+directly to your workload constraints and
+
+00:03:31.417 --> 00:03:33.190
+failure modes before moving on.
+
+00:03:34.367 --> 00:03:38.924
+Because an architect is asked to defend a
+choice and not only to name it, each
+
+00:03:38.924 --> 00:03:43.540
+purpose-built role has a counterpart on
+the other two large clouds. The mapping
+
+00:03:43.540 --> 00:03:48.448
+below is the earlier edition's comparison,
+a Secondary source whose product statuses
+
+00:03:48.448 --> 00:03:52.654
+were not re-read on 13 Nov 2026
+(Unverified), and the cloud-neutral idea
+
+00:03:52.654 --> 00:03:54.057
+comes first in each row.
+
+00:03:55.200 --> 00:03:59.369
+Anchor The parallel answers on Azure and
+Google Cloud directly to your workload
+
+00:03:59.369 --> 00:04:01.850
+constraints and failure modes before
+moving on.
+
+00:04:03.000 --> 00:04:07.137
+A Principal Architect is paid to ask what
+happens when things go wrong, so Maya
+
+00:04:07.137 --> 00:04:11.169
+listed the behaviour of her design at ten
+times the load and in the loss of a
+
+00:04:11.169 --> 00:04:14.730
+Region. At ten times the load, the engines
+fail in different places.
+
+00:04:15.867 --> 00:04:19.932
+Anchor Failure behaviour, operating model
+and the debt of the pragmatic path
+
+00:04:19.932 --> 00:04:23.837
+directly to your workload constraints and
+failure modes before moving on.
+
+00:04:25.000 --> 00:04:29.851
+Four small programs put numbers behind the
+section's claims. Nothing talks to AWS:
+
+00:04:29.851 --> 00:04:34.405
+the unit rules and the per-partition
+maxima were read by hand on 13 Nov 2026,
+
+00:04:34.405 --> 00:04:38.960
+and the programs only do arithmetic on
+Declared inputs and PLACEHOLDER rates.
+
+00:04:40.100 --> 00:04:44.322
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:44.322 --> 00:04:45.230
+before moving on.
+
+00:04:46.400 --> 00:04:51.164
+Focus on these habits when an exam or an
+interview asks you to choose a database.
+
+00:04:51.164 --> 00:04:55.634
+Write the access patterns with numbers
+before naming a service, and let each
+
+00:04:55.634 --> 00:05:00.281
+pattern pick its own engine; accept more
+than one engine only when the team can
+
+00:05:00.281 --> 00:05:00.810
+staff it.
+
+00:05:01.933 --> 00:05:06.023
+Check cardinality and concentration of
+every DynamoDB key against the per-
+
+00:05:06.023 --> 00:05:10.223
+partition maxima, and put the questions
+you need on indexes, not on the key.
+
+00:05:11.400 --> 00:05:16.237
+Recall check: what high-value habit or
+design rule should you apply from Four
+
+00:05:16.237 --> 00:05:17.870
+worked designs for Helios?
+
+00:05:25.267 --> 00:05:29.468
+The earlier edition closed its first half
+with four real-world scenarios, and Maya
+
+00:05:29.468 --> 00:05:31.927
+used them as the rehearsal for the review
+board.
+
+00:05:33.133 --> 00:05:37.627
+Close the page and answer from memory.
+What are the two things a partition key
+
+00:05:37.627 --> 00:05:42.409
+decides, and what was wrong with a key of
+four values even though the table's total
+
+00:05:42.409 --> 00:05:43.503
+capacity was large?
+
+00:05:44.633 --> 00:05:49.507
+For a 3.5 KB item, how many read units
+does one strongly consistent read take and
+
+00:05:49.507 --> 00:05:51.973
+how many write units does one write take.
+
+00:05:53.133 --> 00:05:59.291
+Lock 2.17 Databases on AWS: Purpose-Built
+Choice, Services and Design Considerations
+
+00:05:59.291 --> 00:06:04.861
+in with the memory hook D, P, B, C. D
+stands for Databases: clarify the core
+
+00:06:04.861 --> 00:06:10.066
+workload requirements and boundaries. P
+stands for Purpose: compare the
+
+00:06:10.066 --> 00:06:15.783
+architectural trade-offs and failure
+modes. B stands for Built: trace the end-
+
+00:06:15.783 --> 00:06:21.794
+to-end request and data flow. C stands for
+Choice: validate reliability, security,
+
+00:06:21.794 --> 00:06:23.333
+and cost assumptions.
+
+00:06:23.933 --> 00:06:28.155
+Close your eyes and say D, P, B, C back to
+yourself before moving to the next
+
+00:06:28.155 --> 00:06:28.593
+chapter.

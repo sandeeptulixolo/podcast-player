@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.355
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.43
+
+00:00:06.355 --> 00:00:12.283
+DevOps on AWS: CI/CD, Infrastructure as
+Code and Deployment Strategies. We cover
+
+00:00:12.283 --> 00:00:18.138
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:18.138 --> 00:00:19.620
+closing memory hook.
+
+00:00:20.133 --> 00:00:25.183
+It was still Friday of the third week, and
+Maya Chen had spent the morning on alarms
+
+00:00:25.183 --> 00:00:30.112
+and error budgets, which meant that the
+question left on her list was the plainest
+
+00:00:30.112 --> 00:00:31.073
+one of the week.
+
+00:00:31.867 --> 00:00:36.852
+Walk through this diagram: process flow:
+from a commit to a release that can undo
+
+00:00:36.852 --> 00:00:41.098
+itself. Trace how each step connects
+directly to the chapter's design
+
+00:00:41.098 --> 00:00:41.837
+constraints.
+
+00:00:52.667 --> 00:00:57.557
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.557 --> 00:00:59.037
+modes before moving on.
+
+00:01:00.200 --> 00:01:04.755
+Walk through this diagram: memory aid: the
+three permissions that must line up for a
+
+00:01:04.755 --> 00:01:09.309
+cross-account release. Trace how each step
+connects directly to the chapter's design
+
+00:01:09.309 --> 00:01:09.960
+constraints.
+
+00:01:20.467 --> 00:01:25.414
+Walk through this diagram: memory aid:
+choosing a release strategy by the cost of
+
+00:01:25.414 --> 00:01:29.934
+being wrong. Trace how each step connects
+directly to the chapter's design
+
+00:01:29.934 --> 00:01:30.667
+constraints.
+
+00:01:41.167 --> 00:01:45.794
+Walk through this diagram: memory aid: the
+GitOps reconciliation loop and who holds
+
+00:01:45.794 --> 00:01:50.198
+which credential. Trace how each step
+connects directly to the chapter's design
+
+00:01:50.198 --> 00:01:50.867
+constraints.
+
+00:02:01.700 --> 00:02:06.135
+A status is a fact about a page on a date,
+so every row carries the date, and a row
+
+00:02:06.135 --> 00:02:10.409
+that says Unverified means that the page
+could not be read or did not settle the
+
+00:02:10.409 --> 00:02:10.890
+question.
+
+00:02:12.067 --> 00:02:16.727
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:16.727 --> 00:02:17.907
+Plain-English first?
+
+00:02:25.300 --> 00:02:29.611
+It was still Friday of the third week, and
+Maya Chen had spent the morning on alarms
+
+00:02:29.611 --> 00:02:33.819
+and error budgets, which meant that the
+question left on her list was the plainest
+
+00:02:33.819 --> 00:02:34.640
+one of the week.
+
+00:02:35.833 --> 00:02:40.873
+The code of this section has two kinds of
+block, and nothing in either calls AWS.
+
+00:02:40.873 --> 00:02:45.663
+Nothing was run against AWS, Azure or
+Google Cloud and nothing was installed.
+
+00:02:46.800 --> 00:02:50.931
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:50.931 --> 00:02:51.820
+before moving on.
+
+00:02:53.000 --> 00:02:57.338
+Make the pipeline the only door to
+production, and say so in the guardrails:
+
+00:02:57.338 --> 00:03:01.905
+a policy that lets only the deployment
+role change running services, and a trust
+
+00:03:01.905 --> 00:03:06.357
+relationship that admits exactly one
+workflow. Build the artifact once, tag it
+
+00:03:06.357 --> 00:03:10.410
+immutably, and promote the same digest
+from environment to environment.
+
+00:03:11.533 --> 00:03:15.540
+Keep each secret in a store and reference
+it at run time, and prefer federation that
+
+00:03:15.540 --> 00:03:17.973
+issues short-lived credentials over any
+stored key.
+
+00:03:19.133 --> 00:03:23.377
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:23.377 --> 00:03:24.703
+focus on / what to avoid?
+
+00:03:32.100 --> 00:03:36.404
+Make the pipeline the only door to
+production, and say so in the guardrails:
+
+00:03:36.404 --> 00:03:40.935
+a policy that lets only the deployment
+role change running services, and a trust
+
+00:03:40.935 --> 00:03:43.540
+relationship that admits exactly one
+workflow.
+
+00:03:44.733 --> 00:03:49.055
+Close the page and answer from memory.
+What single feature separates continuous
+
+00:03:49.055 --> 00:03:53.213
+delivery from continuous deployment, and
+why might a regulated firm keep it?
+
+00:03:54.333 --> 00:03:58.116
+What are the three permissions that must
+line up for a cross-account deployment to
+
+00:03:58.116 --> 00:04:01.853
+work (the assumable role, the key that
+decrypts the artifact, the bucket policy)?
+
+00:04:03.033 --> 00:04:07.539
+Lock 2.43 DevOps on AWS: CI/CD,
+Infrastructure as Code and Deployment
+
+00:04:07.539 --> 00:04:12.698
+Strategies in with the memory hook D, I,
+C, D. D stands for Devops: clarify the
+
+00:04:12.698 --> 00:04:18.118
+core workload requirements and boundaries.
+I stands for Infrastructure: compare the
+
+00:04:18.118 --> 00:04:23.146
+architectural trade-offs and failure
+modes. C stands for Code: trace the end-
+
+00:04:23.146 --> 00:04:28.109
+to-end request and data flow. D stands for
+Deployment: validate reliability,
+
+00:04:28.109 --> 00:04:30.133
+security, and cost assumptions.
+
+00:04:30.733 --> 00:04:34.275
+Close your eyes and say D, I, C, D back to
+yourself before moving to the next
+
+00:04:34.275 --> 00:04:34.643
+chapter.

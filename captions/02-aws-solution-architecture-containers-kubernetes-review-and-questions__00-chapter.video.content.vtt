@@ -1,0 +1,273 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.853
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.10
+
+00:00:05.853 --> 00:00:10.326
+Containers: Mistakes, Cross-Cloud
+Comparison, Principal Review and
+
+00:00:10.326 --> 00:00:15.612
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.612 --> 00:00:18.390
+recall checks, and a closing memory hook.
+
+00:00:18.900 --> 00:00:23.367
+By the end of Tuesday afternoon Maya Chen
+had the services of Helios placed on
+
+00:00:23.367 --> 00:00:28.121
+containers and the reasons written down,
+and what she did not yet have was a way of
+
+00:00:28.121 --> 00:00:32.359
+finding out whether the design would
+survive a review . Her task, from the
+
+00:00:32.359 --> 00:00:37.055
+director Priya in the story so far, was a
+short container review that the platform
+
+00:00:37.055 --> 00:00:41.121
+team could run on any proposal, its own
+included, before it went to the
+
+00:00:41.121 --> 00:00:42.610
+architecture review board.
+
+00:00:43.400 --> 00:00:47.965
+Walk through this diagram: process flow:
+how a container design is reviewed, from
+
+00:00:47.965 --> 00:00:52.136
+the mistakes to the sign-off. Trace how
+each step connects directly to the
+
+00:00:52.136 --> 00:00:53.770
+chapter's design constraints.
+
+00:01:04.600 --> 00:01:08.469
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.469 --> 00:01:09.640
+modes before moving on.
+
+00:01:10.800 --> 00:01:15.018
+Walk through this diagram: memory aid:
+twelve mistakes in five families, each a
+
+00:01:15.018 --> 00:01:19.289
+deferred decision. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.289 --> 00:01:19.930
+constraints.
+
+00:01:30.433 --> 00:01:34.896
+Walk through this diagram: worked example:
+the layers of an enterprise EKS cluster,
+
+00:01:34.896 --> 00:01:38.390
+from the control plane down to
+observability. Trace how each step
+
+00:01:38.390 --> 00:01:41.293
+connects directly to the chapter's design
+constraints.
+
+00:01:51.800 --> 00:01:55.327
+Walk through this diagram: failure
+behaviour: the first hour after a
+
+00:01:55.327 --> 00:01:59.476
+container-escape finding, in order. Trace
+how each step connects directly to the
+
+00:01:59.476 --> 00:02:00.980
+chapter's design constraints.
+
+00:02:11.467 --> 00:02:15.576
+Walk through this diagram: process flow:
+four phases of a fleet upgrade programme,
+
+00:02:15.576 --> 00:02:19.585
+with the control at each. Trace how each
+step connects directly to the chapter's
+
+00:02:19.585 --> 00:02:20.537
+design constraints.
+
+00:02:31.033 --> 00:02:35.474
+Walk through this diagram: decision aid:
+moving a service account from IRSA to Pod
+
+00:02:35.474 --> 00:02:39.914
+Identity, and when to stop. Trace how each
+step connects directly to the chapter's
+
+00:02:39.914 --> 00:02:40.943
+design constraints.
+
+00:02:51.433 --> 00:02:55.493
+Walk through this diagram: decision aid:
+the sign-off gate, five conditions and
+
+00:02:55.493 --> 00:02:59.707
+what each one stops. Trace how each step
+connects directly to the chapter's design
+
+00:02:59.707 --> 00:03:00.323
+constraints.
+
+00:03:11.167 --> 00:03:15.108
+The memory aid below is the grouping, and
+the paragraphs that follow give each
+
+00:03:15.108 --> 00:03:17.887
+mistake its reasoning, its consequence and
+its control.
+
+00:03:19.067 --> 00:03:23.863
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:23.863 --> 00:03:25.077
+Plain-English first?
+
+00:03:32.467 --> 00:03:36.695
+By the end of Tuesday afternoon Maya Chen
+had the services of Helios placed on
+
+00:03:36.695 --> 00:03:41.195
+containers and the reasons written down,
+and what she did not yet have was a way of
+
+00:03:41.195 --> 00:03:44.177
+finding out whether the design would
+survive a review .
+
+00:03:45.367 --> 00:03:49.959
+This section owns no figure of its own:
+figure F5 and the packing and address
+
+00:03:49.959 --> 00:03:54.612
+arithmetic belong to section 2.9, and the
+cost-commitment kit, F22, belongs to
+
+00:03:54.612 --> 00:03:59.562
+section 2.45. What it adds are two small
+offline programs that turn the review into
+
+00:03:59.562 --> 00:04:04.036
+evidence: a support calendar for a
+declared fleet, which answers the fleet-
+
+00:04:04.036 --> 00:04:08.807
+governance question, and a scorer for the
+eight checks and five red flags, which
+
+00:04:08.807 --> 00:04:10.597
+answers the sign-off question.
+
+00:04:11.733 --> 00:04:13.753
+Nothing was run against AWS.
+
+00:04:14.933 --> 00:04:19.243
+Focus on the mistakes as deferred
+decisions and on the control that catches
+
+00:04:19.243 --> 00:04:23.840
+each, since a reviewer who can say what
+evidence would have shown the problem is
+
+00:04:23.840 --> 00:04:28.667
+useful in an exam and in a meeting. Focus
+on the five groups of the glossary as five
+
+00:04:28.667 --> 00:04:33.322
+vocabularies, running on ECS, running on
+EKS, networking and policy, delivery and
+
+00:04:33.322 --> 00:04:37.804
+configuration, resources and policy,
+because most exam distractors confuse two
+
+00:04:37.804 --> 00:04:39.413
+terms from different groups.
+
+00:04:40.533 --> 00:04:44.446
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:44.446 --> 00:04:45.943
+failure modes before moving on.
+
+00:04:47.100 --> 00:04:51.527
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:51.527 --> 00:04:52.910
+focus on / what to avoid?
+
+00:05:00.300 --> 00:05:03.991
+Focus on the mistakes as deferred
+decisions and on the control that catches
+
+00:05:03.991 --> 00:05:07.928
+each, since a reviewer who can say what
+evidence would have shown the problem is
+
+00:05:07.928 --> 00:05:09.650
+useful in an exam and in a meeting.
+
+00:05:10.833 --> 00:05:14.146
+Close the page and answer from memory.
+Name the five families of the twelve
+
+00:05:14.146 --> 00:05:15.603
+mistakes and one mistake in each.
+
+00:05:16.733 --> 00:05:21.089
+Which two clouds have a serverless
+container product separate from their
+
+00:05:21.089 --> 00:05:26.050
+Kubernetes service, and what is the cloud-
+neutral idea behind pod identity on all
+
+00:05:26.050 --> 00:05:26.413
+three?
+
+00:05:27.567 --> 00:05:32.589
+Lock 2.10 Containers: Mistakes, Cross-
+Cloud Comparison, Principal Review and
+
+00:05:32.589 --> 00:05:37.938
+Questions in with the memory hook C, M, C,
+C. C stands for Containers: clarify the
+
+00:05:37.938 --> 00:05:42.960
+core workload requirements and boundaries.
+M stands for Mistakes: compare the
+
+00:05:42.960 --> 00:05:48.048
+architectural trade-offs and failure
+modes. C stands for Cross: trace the end-
+
+00:05:48.048 --> 00:05:53.005
+to-end request and data flow. C stands for
+Comparison: validate reliability,
+
+00:05:53.005 --> 00:05:55.027
+security, and cost assumptions.
+
+00:05:55.633 --> 00:06:00.262
+Close your eyes and say C, M, C, C back to
+yourself before moving to the next
+
+00:06:00.262 --> 00:06:00.743
+chapter.

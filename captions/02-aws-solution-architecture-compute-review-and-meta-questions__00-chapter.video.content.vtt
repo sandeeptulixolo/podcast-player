@@ -1,0 +1,374 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.430
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.7
+
+00:00:05.430 --> 00:00:10.108
+Compute: Principal Review, Interview
+Questions by Level and Strategy Meta-
+
+00:00:10.108 --> 00:00:15.038
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.038 --> 00:00:17.630
+recall checks, and a closing memory hook.
+
+00:00:18.133 --> 00:00:22.080
+On the late afternoon of Tuesday in the
+third week, Maya Chen had finished
+
+00:00:22.080 --> 00:00:26.293
+drilling the compute question bank of
+Section 2.6 and was left with a different
+
+00:00:26.293 --> 00:00:30.293
+kind of question . In the story's
+narration, Priya, the director, had asked
+
+00:00:30.293 --> 00:00:34.560
+that the platform team's compute design
+for Helios, the fictional order platform
+
+00:00:34.560 --> 00:00:38.773
+of the owner's books, go in front of the
+architecture review board on Thursday.
+
+00:00:39.567 --> 00:00:43.577
+Walk through this diagram: process flow:
+how a Principal reviews a compute design,
+
+00:00:43.577 --> 00:00:47.686
+from the failure at two in the morning to
+the signed-off record. Trace how each step
+
+00:00:47.686 --> 00:00:50.327
+connects directly to the chapter's design
+constraints.
+
+00:01:01.167 --> 00:01:05.182
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.182 --> 00:01:06.397
+modes before moving on.
+
+00:01:07.567 --> 00:01:11.753
+Walk through this diagram: memory aid: the
+three families of the compute review and
+
+00:01:11.753 --> 00:01:15.434
+the questions each one asks. Trace how
+each step connects directly to the
+
+00:01:15.434 --> 00:01:16.897
+chapter's design constraints.
+
+00:01:27.400 --> 00:01:31.723
+Walk through this diagram: decision: which
+compute for this Helios workload (the
+
+00:01:31.723 --> 00:01:35.937
+earlier edition's framework, retold).
+Trace how each step connects directly to
+
+00:01:35.937 --> 00:01:37.720
+the chapter's design constraints.
+
+00:01:48.233 --> 00:01:52.555
+Walk through this diagram: memory aid:
+leading measures steer, lagging measures
+
+00:01:52.555 --> 00:01:56.877
+report (Helios, Declared targets). Trace
+how each step connects directly to the
+
+00:01:56.877 --> 00:01:58.463
+chapter's design constraints.
+
+00:02:09.300 --> 00:02:13.028
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:13.028 --> 00:02:14.510
+failure modes before moving on.
+
+00:02:15.667 --> 00:02:20.558
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.558 --> 00:02:21.797
+Plain-English first?
+
+00:02:29.200 --> 00:02:33.207
+On the late afternoon of Tuesday in the
+third week, Maya Chen had finished
+
+00:02:33.207 --> 00:02:37.485
+drilling the compute question bank of
+Section 2.6 and was left with a different
+
+00:02:37.485 --> 00:02:38.460
+kind of question .
+
+00:02:39.667 --> 00:02:43.926
+The earlier edition ends its compute
+material with a glossary of about thirty
+
+00:02:43.926 --> 00:02:48.627
+terms, and it wrote each term three times:
+a sentence for a beginner, a paragraph for
+
+00:02:48.627 --> 00:02:53.052
+a practitioner and a paragraph for an
+expert. The device is good, and it is kept
+
+00:02:53.052 --> 00:02:57.256
+here, but as prose and not as a table,
+because an architect learns a term by
+
+00:02:57.256 --> 00:03:01.625
+hearing the beginner's picture first and
+then the expert's trap, and a table of
+
+00:03:01.625 --> 00:03:03.617
+three columns hides the progression.
+
+00:03:04.733 --> 00:03:06.953
+Each term below is told in that order.
+
+00:03:08.133 --> 00:03:12.414
+The earlier edition's questions are graded
+by level, and the grades are a useful map
+
+00:03:12.414 --> 00:03:16.644
+of what an examiner expects at each rung.
+At the associate level the examiner wants
+
+00:03:16.644 --> 00:03:19.243
+the definition, the use case and the one
+trade-off.
+
+00:03:20.367 --> 00:03:24.077
+At the professional level the examiner
+wants an implementation that would work.
+
+00:03:25.233 --> 00:03:28.990
+The question asks how to choose a
+container platform for a microservices
+
+00:03:28.990 --> 00:03:33.007
+application, and it is testing whether you
+decide on operating maturity, cost
+
+00:03:33.007 --> 00:03:36.920
+sensitivity and orchestration needs and
+not on fashion. The earlier edition
+
+00:03:36.920 --> 00:03:38.693
+compares the three on six factors.
+
+00:03:39.833 --> 00:03:44.857
+Operating overhead is high for ECS on EC2,
+where you patch nodes, update images and
+
+00:03:44.857 --> 00:03:47.943
+plan capacity, and low for the two Fargate
+options.
+
+00:03:49.100 --> 00:03:53.461
+Walk through this diagram: worked example:
+the latency budget of the global API,
+
+00:03:53.461 --> 00:03:57.659
+Declared ranges in milliseconds. Trace how
+each step connects directly to the
+
+00:03:57.659 --> 00:03:59.240
+chapter's design constraints.
+
+00:04:10.067 --> 00:04:13.954
+Anchor Interview questions by level: the
+design rung directly to your workload
+
+00:04:13.954 --> 00:04:16.297
+constraints and failure modes before
+moving on.
+
+00:04:17.467 --> 00:04:21.321
+The question is testing strategic
+thinking: compute choices that evolve with
+
+00:04:21.321 --> 00:04:25.277
+the organisation, not the best service
+today. The earlier edition's answer has
+
+00:04:25.277 --> 00:04:25.937
+three phases.
+
+00:04:27.067 --> 00:04:32.143
+In the first year, with fewer than fifty
+engineers, simplicity wins: ECS on Fargate
+
+00:04:32.143 --> 00:04:35.507
+or Elastic Beanstalk, Lambda for events,
+no Kubernetes.
+
+00:04:36.667 --> 00:04:41.971
+The earlier edition numbers its principal
+questions again from ten, so this is its
+
+00:04:41.971 --> 00:04:47.211
+Level 4 question ten, not the associate
+question ten above. The scenario is 2,000
+
+00:04:47.211 --> 00:04:52.580
+instances in fifteen accounts and a target
+of a forty percent reduction with better
+
+00:04:52.580 --> 00:04:53.357
+reliability.
+
+00:04:54.500 --> 00:04:59.593
+The question is testing whether you can
+plan a programme in phases with owners,
+
+00:04:59.593 --> 00:05:01.140
+controls and arithmetic.
+
+00:05:02.300 --> 00:05:06.621
+Walk through this diagram: failure path:
+loss of a zone at peak, with the step
+
+00:05:06.621 --> 00:05:10.942
+where a human would break the target.
+Trace how each step connects directly to
+
+00:05:10.942 --> 00:05:12.770
+the chapter's design constraints.
+
+00:05:23.600 --> 00:05:27.945
+Anchor The generic question block and the
+running example of the earlier edition
+
+00:05:27.945 --> 00:05:31.910
+directly to your workload constraints and
+failure modes before moving on.
+
+00:05:33.067 --> 00:05:37.417
+The chapter ends with the notes of two
+review passes, five rounds each, and they
+
+00:05:37.417 --> 00:05:41.007
+are useful as evidence of what was changed
+rather than as content.
+
+00:05:42.133 --> 00:05:45.947
+Anchor The earlier edition's reviewer
+notes, and what they tell a reader
+
+00:05:45.947 --> 00:05:49.813
+directly to your workload constraints and
+failure modes before moving on.
+
+00:05:50.967 --> 00:05:55.330
+The code of this section has three jobs
+and nothing in it calls AWS. The first
+
+00:05:55.330 --> 00:05:59.525
+block redoes the batch estimate of
+Question thirteen with the unit of every
+
+00:05:59.525 --> 00:06:04.168
+quantity written next to it, and shows the
+factor of two that the earlier edition's
+
+00:06:04.168 --> 00:06:05.287
+EC2 alternative hid.
+
+00:06:06.433 --> 00:06:10.507
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:06:10.507 --> 00:06:11.383
+before moving on.
+
+00:06:12.567 --> 00:06:17.451
+Run every review through the three
+families of the diagram, money, failure
+
+00:06:17.451 --> 00:06:22.467
+and security, and insist on the word
+tested for the failure checks. Read the
+
+00:06:22.467 --> 00:06:27.615
+red flags as conditions that turn the
+first fault into an outage, data loss or
+
+00:06:27.615 --> 00:06:29.067
+an unauditable estate.
+
+00:06:30.200 --> 00:06:34.170
+Write the decision record with a revisit
+trigger that has a number and a window.
+
+00:06:35.333 --> 00:06:39.772
+Recall check: what high-value habit or
+design rule should you apply from
+
+00:06:39.772 --> 00:06:42.793
+Interview questions by level: the
+associate rung?
+
+00:06:50.200 --> 00:06:54.689
+The earlier edition's questions are graded
+by level, and the grades are a useful map
+
+00:06:54.689 --> 00:06:56.880
+of what an examiner expects at each rung.
+
+00:06:58.067 --> 00:07:01.575
+Close the page and answer from memory.
+What are the eight checks of the decision
+
+00:07:01.575 --> 00:07:04.732
+checklist, grouped into the three
+families, and which two of each family
+
+00:07:04.732 --> 00:07:06.487
+would you take if you had half the time?
+
+00:07:07.633 --> 00:07:12.243
+Name the five red flags and say why each
+is a blocker and not a weakness.
+
+00:07:13.400 --> 00:07:18.830
+Lock 2.7 Compute: Principal Review,
+Interview Questions by Level and Strategy
+
+00:07:18.830 --> 00:07:24.754
+Meta-Questions in with the memory hook C,
+P, R, I. C stands for Compute: clarify the
+
+00:07:24.754 --> 00:07:30.254
+core workload requirements and boundaries.
+P stands for Principal: compare the
+
+00:07:30.254 --> 00:07:35.825
+architectural trade-offs and failure
+modes. R stands for Review: trace the end-
+
+00:07:35.825 --> 00:07:41.819
+to-end request and data flow. I stands for
+Interview: validate reliability, security,
+
+00:07:41.819 --> 00:07:43.300
+and cost assumptions.
+
+00:07:43.900 --> 00:07:48.031
+Close your eyes and say C, P, R, I back to
+yourself before moving to the next
+
+00:07:48.031 --> 00:07:48.460
+chapter.

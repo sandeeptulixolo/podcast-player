@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.871
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.6
+
+00:00:05.871 --> 00:00:10.830
+Compute: Mistakes, Comparisons,
+Organisation-Scale Cost and the Question
+
+00:00:10.830 --> 00:00:16.339
+Bank. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.339 --> 00:00:18.680
+checks, and a closing memory hook.
+
+00:00:19.167 --> 00:00:23.285
+Tuesday afternoon of the third week was
+spent on a different kind of work from the
+
+00:00:23.285 --> 00:00:27.151
+morning. In the morning Maya Chen had
+placed Helios on the compute spectrum ;
+
+00:00:27.151 --> 00:00:31.269
+now Priya, the director, had asked, as the
+narration reports it, that the platform
+
+00:00:31.269 --> 00:00:32.977
+team have something to drill with.
+
+00:00:33.767 --> 00:00:38.014
+Walk through this diagram: process flow:
+how a compute question is read and
+
+00:00:38.014 --> 00:00:42.488
+answered, from the stem to the number that
+would change it. Trace how each step
+
+00:00:42.488 --> 00:00:45.547
+connects directly to the chapter's design
+constraints.
+
+00:00:56.367 --> 00:01:00.182
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.182 --> 00:01:01.337
+modes before moving on.
+
+00:01:02.500 --> 00:01:07.185
+Walk through this diagram: memory aid: the
+five families of compute mistake and the
+
+00:01:07.185 --> 00:01:11.588
+one question each asks. Trace how each
+step connects directly to the chapter's
+
+00:01:11.588 --> 00:01:12.660
+design constraints.
+
+00:01:23.167 --> 00:01:27.479
+Walk through this diagram: worked example:
+the order in which to look when a scaling
+
+00:01:27.479 --> 00:01:31.791
+group will not launch. Trace how each step
+connects directly to the chapter's design
+
+00:01:31.791 --> 00:01:32.407
+constraints.
+
+00:01:42.900 --> 00:01:47.479
+Walk through this diagram: memory aid: the
+order of the eight cost levers, by effort
+
+00:01:47.479 --> 00:01:51.676
+against impact. Trace how each step
+connects directly to the chapter's design
+
+00:01:51.676 --> 00:01:52.330
+constraints.
+
+00:02:02.833 --> 00:02:06.863
+Walk through this diagram: process flow: a
+twelve-month compute cost programme in
+
+00:02:06.863 --> 00:02:10.694
+three phases, with the governance that
+keeps it. Trace how each step connects
+
+00:02:10.694 --> 00:02:12.933
+directly to the chapter's design
+constraints.
+
+00:02:23.767 --> 00:02:25.497
+The first family is selection.
+
+00:02:26.667 --> 00:02:31.032
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:31.032 --> 00:02:32.137
+Plain-English first?
+
+00:02:39.533 --> 00:02:43.214
+Tuesday afternoon of the third week was
+spent on a different kind of work from the
+
+00:02:43.214 --> 00:02:43.573
+morning.
+
+00:02:44.767 --> 00:02:49.160
+The code of this section has three jobs,
+and nothing in it calls AWS. The first
+
+00:02:49.160 --> 00:02:53.387
+block uses the kit's F3 inputs from
+Section 2.5 to compare a function with a
+
+00:02:53.387 --> 00:02:57.391
+small fleet of servers at four monthly
+volumes, and corrects the earlier
+
+00:02:57.391 --> 00:03:00.117
+edition's arithmetic for 5,000 requests a
+second.
+
+00:03:01.233 --> 00:03:05.300
+The second block recomputes the power-
+tuning example of the earlier edition with
+
+00:03:05.300 --> 00:03:08.363
+the kit's PLACEHOLDER rate and shows the
+U-shaped cost curve.
+
+00:03:09.533 --> 00:03:14.162
+Answer every compute question with the
+chain of the process-flow diagram: the
+
+00:03:14.162 --> 00:03:18.851
+deciding characteristic, the model it
+implies, its failure mode, the number at
+
+00:03:18.851 --> 00:03:23.540
+which you would move, the price and the
+owner of the pager. Learn the order of
+
+00:03:23.540 --> 00:03:28.469
+attack for cost, which is measure, then
+right-size, then commit to the floor, then
+
+00:03:28.469 --> 00:03:30.933
+Spot and Arm, and only then re-architect.
+
+00:03:32.067 --> 00:03:36.152
+Learn the order in which to look when a
+group will not launch, because the order
+
+00:03:36.152 --> 00:03:36.867
+is the answer.
+
+00:03:38.033 --> 00:03:42.948
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:42.948 --> 00:03:44.483
+focus on / what to avoid?
+
+00:03:51.900 --> 00:03:55.779
+Answer every compute question with the
+chain of the process-flow diagram: the
+
+00:03:55.779 --> 00:03:59.708
+deciding characteristic, the model it
+implies, its failure mode, the number at
+
+00:03:59.708 --> 00:04:02.680
+which you would move, the price and the
+owner of the pager.
+
+00:04:03.867 --> 00:04:07.789
+Close the page and answer from memory.
+What are the five links of the chain an
+
+00:04:07.789 --> 00:04:10.857
+answer should follow, and which of them
+most candidates omit?
+
+00:04:12.000 --> 00:04:15.971
+In which order do you look when a scaling
+group will not launch an instance, and
+
+00:04:15.971 --> 00:04:17.560
+what are the first three places?
+
+00:04:18.733 --> 00:04:23.857
+Lock 2.6 Compute: Mistakes, Comparisons,
+Organisation-Scale Cost and the Question
+
+00:04:23.857 --> 00:04:28.854
+Bank in with the memory hook C, M, C, O. C
+stands for Compute: clarify the core
+
+00:04:28.854 --> 00:04:33.408
+workload requirements and boundaries. M
+stands for Mistakes: compare the
+
+00:04:33.408 --> 00:04:38.406
+architectural trade-offs and failure
+modes. C stands for Comparisons: trace the
+
+00:04:38.406 --> 00:04:43.592
+end-to-end request and data flow. O stands
+for Organisation: validate reliability,
+
+00:04:43.592 --> 00:04:45.553
+security, and cost assumptions.
+
+00:04:46.167 --> 00:04:50.705
+Close your eyes and say C, M, C, O back to
+yourself before moving to the next
+
+00:04:50.705 --> 00:04:51.177
+chapter.

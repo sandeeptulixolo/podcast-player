@@ -1,0 +1,239 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.629
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.19
+
+00:00:05.629 --> 00:00:10.823
+Databases: L5 Questions, Principal Review,
+What's New and Questions by Level. We
+
+00:00:10.823 --> 00:00:15.952
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:15.952 --> 00:00:17.640
+and a closing memory hook.
+
+00:00:18.133 --> 00:00:22.508
+It was still Wednesday of the third week
+when Maya Chen finished the part of the
+
+00:00:22.508 --> 00:00:26.555
+database material that she had been
+dreading . In the narration Priya, the
+
+00:00:26.555 --> 00:00:31.039
+director, had asked that the Helios order
+platform be moved onto an AWS design the
+
+00:00:31.039 --> 00:00:35.085
+team could defend in front of the
+architecture review board and in the AWS
+
+00:00:35.085 --> 00:00:35.413
+exams.
+
+00:00:36.200 --> 00:00:40.799
+Walk through this diagram: process flow:
+from a level-five database question to an
+
+00:00:40.799 --> 00:00:45.229
+answer that survives the review board.
+Trace how each step connects directly to
+
+00:00:45.229 --> 00:00:47.080
+the chapter's design constraints.
+
+00:00:57.900 --> 00:01:01.646
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.646 --> 00:01:02.780
+modes before moving on.
+
+00:01:03.933 --> 00:01:08.480
+Walk through this diagram: worked design:
+four paths for the fintech, each on the
+
+00:01:08.480 --> 00:01:13.140
+engine that suits it. Trace how each step
+connects directly to the chapter's design
+
+00:01:13.140 --> 00:01:13.813
+constraints.
+
+00:01:24.300 --> 00:01:28.607
+Walk through this diagram: decision: which
+multi-Region database matches the sentence
+
+00:01:28.607 --> 00:01:32.712
+in the requirement. Trace how each step
+connects directly to the chapter's design
+
+00:01:32.712 --> 00:01:33.320
+constraints.
+
+00:01:43.833 --> 00:01:48.578
+Walk through this diagram: memory aid: the
+order of the cost levers, each unlocking
+
+00:01:48.578 --> 00:01:53.037
+the next, with the one-way door last.
+Trace how each step connects directly to
+
+00:01:53.037 --> 00:01:54.923
+the chapter's design constraints.
+
+00:02:05.433 --> 00:02:09.973
+Walk through this diagram: worked design:
+the paved road for fifty databases, from
+
+00:02:09.973 --> 00:02:14.402
+new request to exception. Trace how each
+step connects directly to the chapter's
+
+00:02:14.402 --> 00:02:15.453
+design constraints.
+
+00:02:25.967 --> 00:02:29.762
+Walk through this diagram: decision
+framework: which database for a new
+
+00:02:29.762 --> 00:02:34.092
+workload, with the review gates at the
+end. Trace how each step connects directly
+
+00:02:34.092 --> 00:02:36.017
+to the chapter's design constraints.
+
+00:02:46.833 --> 00:02:50.504
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:50.504 --> 00:02:51.963
+failure modes before moving on.
+
+00:02:53.133 --> 00:02:57.299
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:57.299 --> 00:02:58.353
+Plain-English first?
+
+00:03:05.767 --> 00:03:09.525
+It was still Wednesday of the third week
+when Maya Chen finished the part of the
+
+00:03:09.525 --> 00:03:11.687
+database material that she had been
+dreading .
+
+00:03:12.900 --> 00:03:17.669
+Nothing in this section was run against
+AWS, and no AWS account, database or
+
+00:03:17.669 --> 00:03:22.439
+console was touched. The six blocks below
+are small offline Python models on
+
+00:03:22.439 --> 00:03:27.334
+Declared inputs with PLACEHOLDER money,
+each of which runs to exit zero on the
+
+00:03:27.334 --> 00:03:31.350
+standard library alone and prints
+something that proves a point.
+
+00:03:32.500 --> 00:03:36.829
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:36.829 --> 00:03:37.760
+before moving on.
+
+00:03:38.933 --> 00:03:43.141
+Focus on these habits when a database
+question is at level three or above. -
+
+00:03:43.141 --> 00:03:47.404
+Diagnose the limit before naming a cure: a
+write ceiling, lock contention and
+
+00:03:47.404 --> 00:03:51.943
+connection exhaustion look alike from the
+application and need different remedies.
+
+00:03:53.067 --> 00:03:57.384
+- Give every path its own engine for a
+stated reason, and name the engine that is
+
+00:03:57.384 --> 00:03:59.197
+the source of truth for each fact.
+
+00:04:00.367 --> 00:04:04.847
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:04.847 --> 00:04:06.247
+focus on / what to avoid?
+
+00:04:13.633 --> 00:04:17.551
+Diagnose the limit before naming a cure: a
+write ceiling, lock contention and
+
+00:04:17.551 --> 00:04:21.723
+connection exhaustion look alike from the
+application and need different remedies.
+
+00:04:22.933 --> 00:04:26.979
+Close the page and answer from memory.
+What are the three limits that can stop a
+
+00:04:26.979 --> 00:04:31.075
+single relational engine at fifty thousand
+transactions a second, and what is the
+
+00:04:31.075 --> 00:04:31.783
+cure for each?
+
+00:04:32.933 --> 00:04:36.690
+Why does a conditional write on a version
+attribute protect two writers in one
+
+00:04:36.690 --> 00:04:40.640
+Region and not necessarily two Regions,
+and what are the three ways a multi-Region
+
+00:04:40.640 --> 00:04:42.133
+database can settle a conflict?
+
+00:04:43.300 --> 00:04:47.806
+Lock 2.19 Databases: L5 Questions,
+Principal Review, What's New and Questions
+
+00:04:47.806 --> 00:04:52.488
+by Level in with the memory hook D, Q, P,
+R. D stands for Databases: clarify the
+
+00:04:52.488 --> 00:04:57.052
+core workload requirements and boundaries.
+Q stands for Questions: compare the
+
+00:04:57.052 --> 00:05:01.558
+architectural trade-offs and failure
+modes. P stands for Principal: trace the
+
+00:05:01.558 --> 00:05:06.006
+end-to-end request and data flow. R stands
+for Review: validate reliability,
+
+00:05:06.006 --> 00:05:07.820
+security, and cost assumptions.
+
+00:05:08.433 --> 00:05:12.700
+Close your eyes and say D, Q, P, R back to
+yourself before moving to the next
+
+00:05:12.700 --> 00:05:13.143
+chapter.

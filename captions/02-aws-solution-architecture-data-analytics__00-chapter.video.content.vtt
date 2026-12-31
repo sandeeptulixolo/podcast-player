@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.993
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.21
+
+00:00:05.993 --> 00:00:10.999
+Data and Analytics on AWS: Lakes,
+Warehouses and Streaming Pipelines. We
+
+00:00:10.999 --> 00:00:16.492
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.492 --> 00:00:18.300
+and a closing memory hook.
+
+00:00:18.800 --> 00:00:23.452
+It was still Wednesday of the third week,
+the databases were behind Maya Chen, and
+
+00:00:23.452 --> 00:00:27.764
+the question that Helios had left
+unanswered in the previous section was now
+
+00:00:27.764 --> 00:00:32.020
+the only one on her list . Priya, the
+director, had asked, as the narration
+
+00:00:32.020 --> 00:00:36.842
+reports it, that the Helios order platform
+be moved onto an AWS design the team could
+
+00:00:36.842 --> 00:00:40.530
+defend before the architecture review
+board and in the AWS exams.
+
+00:00:41.333 --> 00:00:46.135
+Walk through this diagram: process flow:
+from a source system to an answer, without
+
+00:00:46.135 --> 00:00:50.879
+touching production. Trace how each step
+connects directly to the chapter's design
+
+00:00:50.879 --> 00:00:51.573
+constraints.
+
+00:01:02.400 --> 00:01:06.622
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.622 --> 00:01:07.900
+modes before moving on.
+
+00:01:09.067 --> 00:01:13.545
+Walk through this diagram: memory aid:
+pick the pipeline shape from how fresh the
+
+00:01:13.545 --> 00:01:17.803
+answer must be. Trace how each step
+connects directly to the chapter's design
+
+00:01:17.803 --> 00:01:18.467
+constraints.
+
+00:01:28.967 --> 00:01:33.160
+Walk through this diagram: memory aid: the
+three moves that shrink what a query
+
+00:01:33.160 --> 00:01:36.770
+reads. Trace how each step connects
+directly to the chapter's design
+
+00:01:36.770 --> 00:01:37.407
+constraints.
+
+00:01:47.900 --> 00:01:52.290
+Walk through this diagram: worked example:
+a data mesh as accounts, grants and a
+
+00:01:52.290 --> 00:01:56.351
+marketplace. Trace how each step connects
+directly to the chapter's design
+
+00:01:56.351 --> 00:01:57.010
+constraints.
+
+00:02:07.833 --> 00:02:11.655
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:11.655 --> 00:02:13.173
+failure modes before moving on.
+
+00:02:14.333 --> 00:02:18.475
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:18.475 --> 00:02:19.523
+Plain-English first?
+
+00:02:26.933 --> 00:02:31.274
+It was still Wednesday of the third week,
+the databases were behind Maya Chen, and
+
+00:02:31.274 --> 00:02:35.297
+the question that Helios had left
+unanswered in the previous section was now
+
+00:02:35.297 --> 00:02:36.673
+the only one on her list .
+
+00:02:37.867 --> 00:02:42.729
+Three small programs put numbers behind
+the section's claims. Nothing talks to
+
+00:02:42.729 --> 00:02:47.466
+AWS: the programs do arithmetic on
+Declared inputs, and the per-shard limits
+
+00:02:47.466 --> 00:02:51.767
+in the second were read by hand from the
+Kinesis page on 13 Nov 2026.
+
+00:02:52.900 --> 00:02:54.390
+Nothing was run against a cloud.
+
+00:02:55.567 --> 00:03:00.891
+Focus on the pattern before the service:
+name lake, warehouse, lakehouse, mesh,
+
+00:03:00.891 --> 00:03:06.349
+batch, stream, Lambda or Kappa, then the
+service that realises it. Focus on bytes
+
+00:03:06.349 --> 00:03:12.010
+scanned: columnar format, column pruning,
+partition pruning and large files, in that
+
+00:03:12.010 --> 00:03:14.167
+order, with F12 as the evidence.
+
+00:03:15.300 --> 00:03:19.307
+Focus on the one-way doors, which are the
+raw zone, the table format and the
+
+00:03:19.307 --> 00:03:23.102
+partition layout, and on the two-way
+doors, which are the warehouse, the
+
+00:03:23.102 --> 00:03:25.000
+dashboard tool and the orchestrator.
+
+00:03:26.167 --> 00:03:31.127
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:31.127 --> 00:03:32.677
+focus on / what to avoid?
+
+00:03:40.067 --> 00:03:45.101
+Focus on the pattern before the service:
+name lake, warehouse, lakehouse, mesh,
+
+00:03:45.101 --> 00:03:49.307
+batch, stream, Lambda or Kappa, then the
+service that realises it.
+
+00:03:50.500 --> 00:03:55.156
+Close the page and answer from memory. Why
+do analysts querying the production
+
+00:03:55.156 --> 00:03:59.692
+database fail, and which three kinds of
+structure keep the two kinds of work
+
+00:03:59.692 --> 00:04:00.050
+apart?
+
+00:04:01.200 --> 00:04:07.166
+In F12, how many gigabytes does the 1,000
+GB text table scan after the columnar
+
+00:04:07.166 --> 00:04:13.057
+copy, after four of forty columns, and
+after one day of 365 (250.00, 25.00 and
+
+00:04:13.057 --> 00:04:13.510
+0.07).
+
+00:04:14.667 --> 00:04:20.159
+Lock 2.21 Data and Analytics on AWS:
+Lakes, Warehouses and Streaming Pipelines
+
+00:04:20.159 --> 00:04:25.793
+in with the memory hook D, A, L, W. D
+stands for Data: clarify the core workload
+
+00:04:25.793 --> 00:04:31.285
+requirements and boundaries. A stands for
+Analytics: compare the architectural
+
+00:04:31.285 --> 00:04:37.060
+trade-offs and failure modes. L stands for
+Lakes: trace the end-to-end request and
+
+00:04:37.060 --> 00:04:42.412
+data flow. W stands for Warehouses:
+validate reliability, security, and cost
+
+00:04:42.412 --> 00:04:43.257
+assumptions.
+
+00:04:43.867 --> 00:04:47.599
+Close your eyes and say D, A, L, W back to
+yourself before moving to the next
+
+00:04:47.599 --> 00:04:47.987
+chapter.

@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.327
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.44
+
+00:00:06.327 --> 00:00:12.228
+DevOps: Mistakes, Comparison, L5 Level,
+Principal Review and Questions. We cover
+
+00:00:12.228 --> 00:00:18.055
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:18.055 --> 00:00:19.530
+closing memory hook.
+
+00:00:20.033 --> 00:00:23.753
+The pipeline was built and the numbers
+were in, and Maya Chen noticed what was
+
+00:00:23.753 --> 00:00:27.616
+missing from her notes at the end of that
+Friday afternoon: none of them said how
+
+00:00:27.616 --> 00:00:29.333
+the review of such a thing would go.
+
+00:00:30.133 --> 00:00:34.363
+Walk through this diagram: process flow:
+how a Principal Architect reviews a
+
+00:00:34.363 --> 00:00:38.815
+delivery platform. Trace how each step
+connects directly to the chapter's design
+
+00:00:38.815 --> 00:00:39.483
+constraints.
+
+00:00:50.333 --> 00:00:53.903
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.903 --> 00:00:54.983
+modes before moving on.
+
+00:00:56.133 --> 00:01:00.474
+Walk through this diagram: memory aid: the
+twelve mistakes sorted into four families.
+
+00:01:00.474 --> 00:01:04.253
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:14.767 --> 00:01:19.259
+Walk through this diagram: memory aid: the
+five stages of an enterprise pipeline and
+
+00:01:19.259 --> 00:01:23.645
+what gates each one. Trace how each step
+connects directly to the chapter's design
+
+00:01:23.645 --> 00:01:24.287
+constraints.
+
+00:01:34.800 --> 00:01:38.914
+Walk through this diagram: memory aid:
+where the five-minute budget goes and what
+
+00:01:38.914 --> 00:01:42.571
+breaks it. Trace how each step connects
+directly to the chapter's design
+
+00:01:42.571 --> 00:01:43.180
+constraints.
+
+00:01:54.000 --> 00:01:57.953
+The twelve fall into four families, and
+naming the family is a quick way to answer
+
+00:01:57.953 --> 00:01:58.290
+a stem.
+
+00:01:59.467 --> 00:02:03.776
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:03.776 --> 00:02:04.867
+Plain-English first?
+
+00:02:12.267 --> 00:02:16.415
+The pipeline was built and the numbers
+were in, and Maya Chen noticed what was
+
+00:02:16.415 --> 00:02:20.722
+missing from her notes at the end of that
+Friday afternoon: none of them said how
+
+00:02:20.722 --> 00:02:22.637
+the review of such a thing would go.
+
+00:02:23.833 --> 00:02:28.332
+The code of this section checks the
+earlier edition's arithmetic and shows one
+
+00:02:28.332 --> 00:02:32.716
+idea as code. Nothing in it calls AWS,
+nothing was run against AWS, Azure or
+
+00:02:32.716 --> 00:02:35.023
+Google Cloud, and nothing was installed.
+
+00:02:36.167 --> 00:02:40.363
+Four blocks are Python on the standard
+library that exit with code 0 and print a
+
+00:02:40.363 --> 00:02:44.664
+proof, and one is a sketch that needs an
+AWS account and is marked so on its first
+
+00:02:44.664 --> 00:02:44.927
+line.
+
+00:02:46.100 --> 00:02:51.021
+Sort every story into one of the four
+families of mistakes, identity, artifacts,
+
+00:02:51.021 --> 00:02:56.065
+release safety and learning, and name the
+cure before the interviewer finishes the
+
+00:02:56.065 --> 00:03:00.556
+sentence. Move each control into a
+template or a policy so that a machine
+
+00:03:00.556 --> 00:03:03.570
+enforces it, and make the safe path the
+easy one.
+
+00:03:04.700 --> 00:03:08.736
+In a rollback requirement, budget
+detection first, because detection is
+
+00:03:08.736 --> 00:03:09.930
+where the minutes go.
+
+00:03:11.100 --> 00:03:15.824
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:15.824 --> 00:03:17.300
+focus on / what to avoid?
+
+00:03:24.700 --> 00:03:29.420
+Sort every story into one of the four
+families of mistakes, identity, artifacts,
+
+00:03:29.420 --> 00:03:34.259
+release safety and learning, and name the
+cure before the interviewer finishes the
+
+00:03:34.259 --> 00:03:34.790
+sentence.
+
+00:03:36.000 --> 00:03:40.318
+Close the page and answer from memory.
+What are the four families into which the
+
+00:03:40.318 --> 00:03:44.529
+twelve mistakes fall, and which mistake
+belongs to the artifact family and the
+
+00:03:44.529 --> 00:03:48.307
+learning family (rebuilding per
+environment, the latest tag and manual
+
+00:03:48.307 --> 00:03:51.870
+changes; untested infrastructure code and
+unmeasured deployments)?
+
+00:03:53.000 --> 00:03:58.319
+What is the five-minute budget split into,
+and which part is largest (2.0, 0.5 and
+
+00:03:58.319 --> 00:04:03.120
+2.5 minutes; rollback is largest and
+detection decides whether it is met)?
+
+00:04:04.300 --> 00:04:09.612
+Lock 2.44 DevOps: Mistakes, Comparison, L5
+Level, Principal Review and Questions in
+
+00:04:09.612 --> 00:04:14.668
+with the memory hook D, M, C, L. D stands
+for Devops: clarify the core workload
+
+00:04:14.668 --> 00:04:20.044
+requirements and boundaries. M stands for
+Mistakes: compare the architectural trade-
+
+00:04:20.044 --> 00:04:24.972
+offs and failure modes. C stands for
+Comparison: trace the end-to-end request
+
+00:04:24.972 --> 00:04:29.772
+and data flow. L stands for Level:
+validate reliability, security, and cost
+
+00:04:29.772 --> 00:04:30.540
+assumptions.
+
+00:04:31.133 --> 00:04:35.273
+Close your eyes and say D, M, C, L back to
+yourself before moving to the next
+
+00:04:35.273 --> 00:04:35.703
+chapter.

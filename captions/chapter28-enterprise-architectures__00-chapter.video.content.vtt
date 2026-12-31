@@ -1,0 +1,2565 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.735
+Welcome to Chapter 28: Enterprise AI
+Architectures. Across 26 sections and all
+
+00:00:05.735 --> 00:00:11.038
+126 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.038 --> 00:00:16.542
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.542 --> 00:00:16.810
+end.
+
+00:00:17.300 --> 00:00:22.203
+Chapter 28 scales Maya Chen's work from
+one dispute-ticket classifier to a shared
+
+00:00:22.203 --> 00:00:27.046
+enterprise AI platform serving a dozen
+teams. The central question is ownership:
+
+00:00:27.046 --> 00:00:31.587
+who owns the door, the counter, the
+ledger, and the gold sets, and what may
+
+00:00:31.587 --> 00:00:33.100
+each product team decide?
+
+00:00:33.900 --> 00:00:38.468
+Follow Maya's week turning one working AI
+service into a governed multi-team
+
+00:00:38.468 --> 00:00:39.670
+enterprise platform.
+
+00:00:50.167 --> 00:00:55.232
+Take a look at this diagram from the book
+on Plain-English first. It traces the flow
+
+00:00:55.232 --> 00:00:59.815
+starting at The food hall one roof, a
+dozen stalls, moving through The meter
+
+00:00:59.815 --> 00:01:04.941
+shared power, fair shares, and ending at A
+team decides prompt, model tier, features.
+
+00:01:04.941 --> 00:01:08.017
+Notice how each step connects directly to
+the next.
+
+00:01:18.500 --> 00:01:23.517
+Take a look at this diagram from the book
+on 28.0 The Story That Frames This
+
+00:01:23.517 --> 00:01:28.864
+Chapter. It traces the flow starting at
+PROBLEM one batch job starves the others,
+
+00:01:28.864 --> 00:01:33.881
+moving through FIX weighted fair share
+(28.5, and ending at FIX on-behalf-of
+
+00:01:33.881 --> 00:01:38.370
+exchange (28.15. Notice how each step
+connects directly to the next.
+
+00:01:48.867 --> 00:01:53.441
+Take a look at this diagram from the book
+on One spine, and where each gap leads. It
+
+00:01:53.441 --> 00:01:58.016
+traces the flow starting at Count the pool
+capacity, tenants, quotas, moving through
+
+00:01:58.016 --> 00:02:02.427
+Charge each use tags, ledger, showback,
+and ending at Reopen it when the rules or
+
+00:02:02.427 --> 00:02:05.967
+traffic move. Notice how each step
+connects directly to the next.
+
+00:02:16.467 --> 00:02:21.403
+Take a look at this diagram from the book
+on 28.0 The Story That Frames This
+
+00:02:21.403 --> 00:02:26.794
+Chapter. It traces the flow starting at A
+decision comes up, moving through Does it
+
+00:02:26.794 --> 00:02:31.990
+change what another team gets?, and ending
+at Tell the platform if the guardrail
+
+00:02:31.990 --> 00:02:35.887
+pinches. Notice how each step connects
+directly to the next.
+
+00:02:46.400 --> 00:02:50.971
+Take a look at this diagram from the book
+on The earlier edition's platform, kept as
+
+00:02:50.971 --> 00:02:55.161
+ideas. It traces the flow starting at
+Level 1 Ad hoc every team alone, moving
+
+00:02:55.161 --> 00:02:59.622
+through Level 2 Repeatable shared gateway,
+cost tracking, and ending at 28.12 runs
+
+00:02:59.622 --> 00:03:04.030
+the check on declared inputs. Notice how
+each step connects directly to the next.
+
+00:03:14.533 --> 00:03:18.823
+Take a look at this diagram from the book
+on Ten kinds of numbers, and the
+
+00:03:18.823 --> 00:03:23.461
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:23.461 --> 00:03:28.157
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:28.157 --> 00:03:31.113
+Notice how each step connects directly to
+the next.
+
+00:03:41.600 --> 00:03:46.334
+Take a look at this diagram from the book
+on 28.0 The Story That Frames This
+
+00:03:46.334 --> 00:03:51.318
+Chapter. It traces the flow starting at A
+second team asks to share the gateway,
+
+00:03:51.318 --> 00:03:55.741
+moving through Is there a count of
+capacity and tenants?, and ending at
+
+00:03:55.741 --> 00:04:00.849
+Change one thing, measure before, after.
+Notice how each step connects directly to
+
+00:04:00.849 --> 00:04:01.410
+the next.
+
+00:04:12.233 --> 00:04:17.306
+Enterprise AI is about inheritance: build
+the door, counter, and ledger once for
+
+00:04:17.306 --> 00:04:18.003
+every team.
+
+00:04:19.167 --> 00:04:24.939
+Chapter 28's quick-reference table defines
+seventeen enterprise AI terms—from multi-
+
+00:04:24.939 --> 00:04:30.231
+tenancy, AI gateways, and tenant isolation
+through data classification, model
+
+00:04:30.231 --> 00:04:35.317
+registries, cost attribution, incident
+response, and EU AI Act compliance.
+
+00:04:36.433 --> 00:04:41.455
+Shared enterprise vocabulary bridges
+engineering platforms, FinOps budgets, and
+
+00:04:41.455 --> 00:04:42.853
+regulatory governance.
+
+00:04:44.033 --> 00:04:48.686
+Section 28.1 maps the five additions that
+turn a prototype into an enterprise
+
+00:04:48.686 --> 00:04:53.520
+platform: shared admission, identity and
+permissions, tenant isolation, cost and
+
+00:04:53.520 --> 00:04:58.173
+audit trails, and release gates—all
+inherited by the next team that onboards.
+
+00:04:58.967 --> 00:05:02.962
+Add the five enterprise layers once so
+every new team inherits them
+
+00:05:02.962 --> 00:05:03.797
+automatically.
+
+00:05:14.300 --> 00:05:19.312
+Take a look at this diagram from the book
+on 28.1 From Prototype to Enterprise
+
+00:05:19.312 --> 00:05:24.323
+Platform. It traces the flow starting at
+Chapter 27 hand-off — who owns what?,
+
+00:05:24.323 --> 00:05:29.399
+moving through The door identity and
+audit, and ending at Name the owner before
+
+00:05:29.399 --> 00:05:33.640
+building more. Notice how each step
+connects directly to the next.
+
+00:05:44.133 --> 00:05:48.824
+Take a look at this diagram from the book
+on A reference architecture is a map, not
+
+00:05:48.824 --> 00:05:53.233
+a product. It traces the flow starting at
+Six teams, six homes, moving through
+
+00:05:53.233 --> 00:05:57.641
+Identity written six times, and ending at
+A gap is found once and closed once.
+
+00:05:57.641 --> 00:06:00.523
+Notice how each step connects directly to
+the next.
+
+00:06:11.033 --> 00:06:16.162
+Take a look at this diagram from the book
+on 28.1 From Prototype to Enterprise
+
+00:06:16.162 --> 00:06:21.292
+Platform. It traces the flow starting at
+Six teams, four code concerns, moving
+
+00:06:21.292 --> 00:06:26.618
+through No door — 24 implementations, and
+ending at Four homes, one for each code
+
+00:06:26.618 --> 00:06:30.563
+concern. Notice how each step connects
+directly to the next.
+
+00:06:41.067 --> 00:06:45.765
+Take a look at this diagram from the book
+on The smallest control plane. It traces
+
+00:06:45.765 --> 00:06:50.233
+the flow starting at 8 requests reach the
+door, moving through Known key?, and
+
+00:06:50.233 --> 00:06:54.931
+ending at Audit log — 8 rows, 8 digests.
+Notice how each step connects directly to
+
+00:06:54.931 --> 00:06:55.447
+the next.
+
+00:07:05.933 --> 00:07:10.925
+Take a look at this diagram from the book
+on 28.1 From Prototype to Enterprise
+
+00:07:10.925 --> 00:07:16.109
+Platform. It traces the flow starting at
+How many teams build AI?, moving through
+
+00:07:16.109 --> 00:07:20.909
+Any regulated or personal data?, and
+ending at Name an owner for each home.
+
+00:07:20.909 --> 00:07:24.173
+Notice how each step connects directly to
+the next.
+
+00:07:35.000 --> 00:07:40.195
+A prototype serves one team; an enterprise
+platform lets the second team inherit all
+
+00:07:40.195 --> 00:07:42.050
+five guardrails automatically.
+
+00:07:43.200 --> 00:07:47.798
+Section 28.2 builds five-layer enterprise
+RAG with a hard permission wall inside
+
+00:07:47.798 --> 00:07:52.166
+retrieval. Check caller entitlements
+before any chunk enters the prompt, and
+
+00:07:52.166 --> 00:07:55.730
+ensure revoked access blocks restricted
+documents immediately.
+
+00:07:56.533 --> 00:08:01.347
+Put the permission wall inside retrieval
+so unauthorized chunks never touch the
+
+00:08:01.347 --> 00:08:01.773
+prompt.
+
+00:08:12.267 --> 00:08:16.506
+Take a look at this diagram from the book
+on 28.2 Enterprise RAG Systems
+
+00:08:16.506 --> 00:08:21.392
+Architecture. It traces the flow starting
+at Candidates ranked by relevance, moving
+
+00:08:21.392 --> 00:08:26.161
+through When is the permission check?, and
+ending at Full results, forbidden text
+
+00:08:26.161 --> 00:08:30.047
+never fetched. Notice how each step
+connects directly to the next.
+
+00:08:40.533 --> 00:08:45.409
+Take a look at this diagram from the book
+on 28.2 Enterprise RAG Systems
+
+00:08:45.409 --> 00:08:50.961
+Architecture. It traces the flow starting
+at u1 reads d1, d2, d3, d9 and d10 only,
+
+00:08:50.961 --> 00:08:55.904
+moving through Query 3 is about legal
+documents, and ending at 5 readable
+
+00:08:55.904 --> 00:09:01.253
+documents, loosely related. Notice how
+each step connects directly to the next.
+
+00:09:11.767 --> 00:09:16.487
+Take a look at this diagram from the book
+on 28.2 Enterprise RAG Systems
+
+00:09:16.487 --> 00:09:21.929
+Architecture. It traces the flow starting
+at 120 documents returned by the top 5 of
+
+00:09:21.929 --> 00:09:27.043
+24 pairs, moving through May the caller
+read the document?, and ending at Pre-
+
+00:09:27.043 --> 00:09:32.157
+filter — 105 of 105 found. Notice how each
+step connects directly to the next.
+
+00:09:42.667 --> 00:09:47.961
+Take a look at this diagram from the book
+on A bigger window softens the defect and
+
+00:09:47.961 --> 00:09:52.872
+does not repair it. It traces the flow
+starting at Window 5 18 pairs starved,
+
+00:09:52.872 --> 00:09:57.848
+moving through Window 8 6 pairs starved,
+and ending at 105 of 105 found, after
+
+00:09:57.848 --> 00:10:02.377
+reading everything. Notice how each step
+connects directly to the next.
+
+00:10:12.867 --> 00:10:18.044
+Take a look at this diagram from the book
+on The stale copy: what revocation does to
+
+00:10:18.044 --> 00:10:22.913
+a correct-looking design. It traces the
+flow starting at Index built — u3 holds
+
+00:10:22.913 --> 00:10:27.844
+all and hr, moving through u3 leaves hr at
+the source, and ending at 0 documents
+
+00:10:27.844 --> 00:10:32.652
+returned that u3 can no longer read.
+Notice how each step connects directly to
+
+00:10:32.652 --> 00:10:33.207
+the next.
+
+00:10:43.700 --> 00:10:47.930
+Take a look at this diagram from the book
+on 28.2 Enterprise RAG Systems
+
+00:10:47.930 --> 00:10:52.454
+Architecture. It traces the flow starting
+at Do different users see different
+
+00:10:52.454 --> 00:10:56.802
+documents?, moving through Simple
+retrieval — skip the group metadata, and
+
+00:10:56.802 --> 00:11:01.326
+ending at Pre-filter, audit row on every
+query. Notice how each step connects
+
+00:11:01.326 --> 00:11:02.560
+directly to the next.
+
+00:11:13.400 --> 00:11:18.477
+In enterprise RAG, enforce permissions
+before retrieval returns chunks—never ask
+
+00:11:18.477 --> 00:11:20.190
+a prompt to forget secrets.
+
+00:11:21.367 --> 00:11:26.599
+Section 28.3 shifts from standalone chat
+boxes to embedded AI copilots. Capture
+
+00:11:26.599 --> 00:11:31.699
+live context inside the tool people
+already use, route by whether the user is
+
+00:11:31.699 --> 00:11:35.077
+waiting inline, and drop stale suggestions
+cleanly.
+
+00:11:35.867 --> 00:11:41.205
+Bring AI inside the user's workflow and
+route every copilot call by whether the
+
+00:11:41.205 --> 00:11:42.287
+user is waiting.
+
+00:11:52.800 --> 00:11:58.018
+Take a look at this diagram from the book
+on Three moves and one decision. It traces
+
+00:11:58.018 --> 00:12:02.800
+the flow starting at One engine, one
+router, moving through Inline completion
+
+00:12:02.800 --> 00:12:07.769
+user is typing, not waiting budget, and
+ending at Set the two budgets first, let
+
+00:12:07.769 --> 00:12:12.490
+models fill them second. Notice how each
+step connects directly to the next.
+
+00:12:23.000 --> 00:12:29.379
+Take a look at this diagram from the book
+on 28.3 AI Copilot Architecture. It traces
+
+00:12:29.379 --> 00:12:35.607
+the flow starting at Ten requests, four
+policies, moving through Always frontier 0
+
+00:12:35.607 --> 00:12:42.062
+of 6 inline on time 10 of 10 adequate, and
+ending at 49.0 units. Notice how each step
+
+00:12:42.062 --> 00:12:44.340
+connects directly to the next.
+
+00:12:54.833 --> 00:13:00.344
+Take a look at this diagram from the book
+on Why the four of six is the right answer
+
+00:13:00.344 --> 00:13:05.724
+to a badly posed question. It traces the
+flow starting at c3 — inline, 1k context,
+
+00:13:05.724 --> 00:13:11.170
+difficulty 3, moving through Fast tier —
+cap 2, and ending at Product choice — show
+
+00:13:11.170 --> 00:13:15.893
+weak, wait, or hide. Notice how each step
+connects directly to the next.
+
+00:13:26.400 --> 00:13:31.263
+Take a look at this diagram from the book
+on 28.3 AI Copilot Architecture. It traces
+
+00:13:31.263 --> 00:13:35.837
+the flow starting at Two inline requests
+are too hard for the fast tier, moving
+
+00:13:35.837 --> 00:13:40.237
+through Wait for the middle tier, and
+ending at 6 on time, 0 hidden, 2 weak.
+
+00:13:40.237 --> 00:13:43.190
+Notice how each step connects directly to
+the next.
+
+00:13:53.700 --> 00:13:59.560
+Take a look at this diagram from the book
+on The budget as arithmetic. It traces the
+
+00:13:59.560 --> 00:14:05.070
+flow starting at Budget 200 ms 2 of 6,
+moving through Budget 250 ms 3 of 6, and
+
+00:14:05.070 --> 00:14:10.860
+ending at Budget 520 ms 6 of 6. Notice how
+each step connects directly to the next.
+
+00:14:21.367 --> 00:14:26.236
+Take a look at this diagram from the book
+on 28.3 AI Copilot Architecture. It traces
+
+00:14:26.236 --> 00:14:30.468
+the flow starting at Is the user already
+inside one tool?, moving through
+
+00:14:30.468 --> 00:14:35.338
+Standalone knowledge assistant (28.4, and
+ending at Ship the inline path. Notice how
+
+00:14:35.338 --> 00:14:37.657
+each step connects directly to the next.
+
+00:14:48.500 --> 00:14:53.498
+Great copilots live inside the user's tool
+and route fast when the user is actively
+
+00:14:53.498 --> 00:14:53.980
+waiting.
+
+00:14:55.133 --> 00:14:59.638
+In enterprise RAG, why must document
+permissions be enforced inside the
+
+00:14:59.638 --> 00:15:02.493
+retrieval layer rather than after
+generation?
+
+00:15:09.900 --> 00:15:14.360
+Because once restricted text enters the
+prompt, the model can leak or paraphrase
+
+00:15:14.360 --> 00:15:18.877
+it. Enforcing caller ACLs inside retrieval
+prevents unauthorized chunks from ever
+
+00:15:18.877 --> 00:15:21.720
+reaching the model and respects instant
+revocation.
+
+00:15:22.933 --> 00:15:28.752
+Section 28.4 examines what changes when an
+enterprise assistant moves from answering
+
+00:15:28.752 --> 00:15:34.085
+to acting. Every tool-calling request must
+pass four walls—allowlisted tools,
+
+00:15:34.085 --> 00:15:39.003
+delegated permissions, approval gates for
+writes, and hard stop limits.
+
+00:15:39.800 --> 00:15:44.362
+When an assistant can change real records,
+guard every action with four explicit
+
+00:15:44.362 --> 00:15:45.160
+control walls.
+
+00:15:55.667 --> 00:16:00.576
+Take a look at this diagram from the book
+on 28.4 Enterprise Knowledge Assistant
+
+00:16:00.576 --> 00:16:05.607
+Design. It traces the flow starting at A
+user across many sessions, moving through
+
+00:16:05.607 --> 00:16:10.271
+Memory what did this user say?, and ending
+at Answers, bounded actions, safe
+
+00:16:10.271 --> 00:16:14.137
+escalation. Notice how each step connects
+directly to the next.
+
+00:16:24.633 --> 00:16:29.779
+Take a look at this diagram from the book
+on 28.4 Enterprise Knowledge Assistant
+
+00:16:29.779 --> 00:16:34.925
+Design. It traces the flow starting at A
+run of steps, moving through Step limit
+
+00:16:34.925 --> 00:16:40.264
+counts steps, and ending at Use all four.
+Notice how each step connects directly to
+
+00:16:40.264 --> 00:16:40.843
+the next.
+
+00:16:51.333 --> 00:16:55.901
+Take a look at this diagram from the book
+on 28.4 Enterprise Knowledge Assistant
+
+00:16:55.901 --> 00:17:00.412
+Design. It traces the flow starting at
+Model proposes an action, moving through
+
+00:17:00.412 --> 00:17:04.751
+Finish, hand off or use a tool?, and
+ending at Audit row written in finally.
+
+00:17:04.751 --> 00:17:07.663
+Notice how each step connects directly to
+the next.
+
+00:17:18.167 --> 00:17:22.912
+Take a look at this diagram from the book
+on 28.4 Enterprise Knowledge Assistant
+
+00:17:22.912 --> 00:17:27.597
+Design. It traces the flow starting at
+Does the tool only read?, moving through
+
+00:17:27.597 --> 00:17:32.402
+Grant it, log every call, and ending at
+Allowlist and role list updated together.
+
+00:17:32.402 --> 00:17:35.427
+Notice how each step connects directly to
+the next.
+
+00:17:46.267 --> 00:17:51.295
+Reading is cheap; acting changes state—put
+four control walls around every tool-
+
+00:17:51.295 --> 00:17:52.427
+calling assistant.
+
+00:17:53.600 --> 00:17:58.295
+Section 28.5 builds the shared multi-
+tenant floor beneath a dozen teams.
+
+00:17:58.295 --> 00:18:03.570
+Enforce tenant admission and weighted fair
+quotas against noisy neighbors, isolate
+
+00:18:03.570 --> 00:18:06.850
+caches and indexes, and meter every call
+by tenant.
+
+00:18:07.667 --> 00:18:11.758
+Share the pool fairly while isolating
+every tenant's data, cache, quota, and
+
+00:18:11.758 --> 00:18:12.027
+bill.
+
+00:18:22.533 --> 00:18:27.480
+Take a look at this diagram from the book
+on 28.5 Multi-Tenant AI Platforms. It
+
+00:18:27.480 --> 00:18:32.428
+traces the flow starting at Batch tenant
+bursts — 800 units in a minute, moving
+
+00:18:32.428 --> 00:18:37.312
+through First come, first served, and
+ending at Interactive tenants whole, 0.0
+
+00:18:37.312 --> 00:18:41.883
+refused, batch waits. Notice how each step
+connects directly to the next.
+
+00:18:52.400 --> 00:18:57.123
+Take a look at this diagram from the book
+on The data wall: three levels of
+
+00:18:57.123 --> 00:19:02.287
+isolation. It traces the flow starting at
+Namespace one index, filter by id wall =
+
+00:19:02.287 --> 00:19:07.199
+software, moving through Lowest cost,
+lowest assurance, and ending at Written,
+
+00:19:07.199 --> 00:19:11.670
+signed, per tenant. Notice how each step
+connects directly to the next.
+
+00:19:22.167 --> 00:19:28.193
+Take a look at this diagram from the book
+on The race in the earlier tenant manager.
+
+00:19:28.193 --> 00:19:34.220
+It traces the flow starting at Request 1 8
+units, moving through Check — 90 + 8 = 98
+
+00:19:34.220 --> 00:19:39.816
+passes, and ending at Second — 106 over
+100, refused with 429. Notice how each
+
+00:19:39.816 --> 00:19:42.327
+step connects directly to the next.
+
+00:19:52.833 --> 00:19:57.858
+Take a look at this diagram from the book
+on 28.5 Multi-Tenant AI Platforms. It
+
+00:19:57.858 --> 00:20:02.883
+traces the flow starting at How sensitive
+is the tenant's data?, moving through
+
+00:20:02.883 --> 00:20:07.654
+Namespace isolation with a signed
+exception, and ending at Write the choice
+
+00:20:07.654 --> 00:20:12.233
+and the reason down. Notice how each step
+connects directly to the next.
+
+00:20:23.067 --> 00:20:28.860
+Multi-tenancy rests on three pillars: fair
+admission quotas, strict data isolation,
+
+00:20:28.860 --> 00:20:30.187
+and tagged billing.
+
+00:20:31.367 --> 00:20:36.120
+What changes architecturally when an
+enterprise assistant moves from answering
+
+00:20:36.120 --> 00:20:37.827
+questions to taking actions?
+
+00:20:45.233 --> 00:20:49.356
+Acting assistants can change real state,
+so they need four control walls:
+
+00:20:49.356 --> 00:20:53.705
+allowlisted tools, delegated caller
+permissions, human approval for impactful
+
+00:20:53.705 --> 00:20:55.343
+writes, and hard stop limits.
+
+00:20:56.533 --> 00:21:02.470
+Section 28.6 answers Priya's fifth Sunday
+question: if a regulator or merchant asks
+
+00:21:02.470 --> 00:21:08.264
+which AI responses used which data in the
+last six months, how fast can you prove
+
+00:21:08.264 --> 00:21:12.913
+it? Classify data at intake, mask PII, and
+log queryable lineage.
+
+00:21:13.700 --> 00:21:19.168
+Classify data, mask PII, and retain
+lineage so six-month regulator audits take
+
+00:21:19.168 --> 00:21:20.500
+minutes, not weeks.
+
+00:21:31.000 --> 00:21:36.276
+Take a look at this diagram from the book
+on 28.6 Data Governance for AI. It traces
+
+00:21:36.276 --> 00:21:41.552
+the flow starting at One crash at event 3,
+moving through Commit, then produce, and
+
+00:21:41.552 --> 00:21:46.828
+ending at Duplicate absorbed — 6 results.
+Notice how each step connects directly to
+
+00:21:46.828 --> 00:21:47.400
+the next.
+
+00:21:57.900 --> 00:22:03.085
+Take a look at this diagram from the book
+on 28.6 Data Governance for AI. It traces
+
+00:22:03.085 --> 00:22:08.208
+the flow starting at Five things done to a
+log, moving through Hash per entry, and
+
+00:22:08.208 --> 00:22:13.018
+ending at Sees all five, if the anchor is
+safe. Notice how each step connects
+
+00:22:13.018 --> 00:22:14.330
+directly to the next.
+
+00:22:24.833 --> 00:22:29.687
+Take a look at this diagram from the book
+on Immutable and erasable at once. It
+
+00:22:29.687 --> 00:22:34.357
+traces the flow starting at Erasure
+request for user u3, moving through Find
+
+00:22:34.357 --> 00:22:39.580
+u3's rows by the user field, and ending at
+Text was inside the row — redesign. Notice
+
+00:22:39.580 --> 00:22:42.283
+how each step connects directly to the
+next.
+
+00:22:52.767 --> 00:22:57.709
+Take a look at this diagram from the book
+on 28.6 Data Governance for AI. It traces
+
+00:22:57.709 --> 00:23:02.413
+the flow starting at poll for a message,
+moving through Anything received?, and
+
+00:23:02.413 --> 00:23:07.177
+ending at Commit the offset. Notice how
+each step connects directly to the next.
+
+00:23:17.667 --> 00:23:23.054
+Take a look at this diagram from the book
+on 28.6 Data Governance for AI. It traces
+
+00:23:23.054 --> 00:23:28.311
+the flow starting at Does the system touch
+regulated data or make, moving through
+
+00:23:28.311 --> 00:23:33.828
+Full governance — classes, lineage, chain,
+anchor, and ending at Review when the data
+
+00:23:33.828 --> 00:23:38.437
+or the use changes. Notice how each step
+connects directly to the next.
+
+00:23:49.267 --> 00:23:54.536
+Good data governance answers a six-month
+regulator question fast: classify, mask,
+
+00:23:54.536 --> 00:23:55.577
+and log lineage.
+
+00:23:56.733 --> 00:24:01.748
+Section 28.7 defines AI engineering team
+structures. Platform engineers own the
+
+00:24:01.748 --> 00:24:06.762
+shared door, counters, and harnesses;
+product teams own domain prompts and gold
+
+00:24:06.762 --> 00:24:11.395
+sets; and automated onboarding reserves
+human review strictly for genuine
+
+00:24:11.395 --> 00:24:12.093
+exceptions.
+
+00:24:12.900 --> 00:24:17.886
+Automate routine platform onboarding so
+human reviewers focus only on judgment
+
+00:24:17.886 --> 00:24:19.420
+calls rules cannot make.
+
+00:24:29.933 --> 00:24:34.746
+Take a look at this diagram from the book
+on Three ways two teams can work together.
+
+00:24:34.746 --> 00:24:39.158
+It traces the flow starting at Platform
+team, moving through X-as-a-Service —
+
+00:24:39.158 --> 00:24:43.741
+door, counter, ledger, and ending at The
+new capability is offered as a service.
+
+00:24:43.741 --> 00:24:46.663
+Notice how each step connects directly to
+the next.
+
+00:24:57.167 --> 00:25:01.836
+Take a look at this diagram from the book
+on Who decides what: the counter, the
+
+00:25:01.836 --> 00:25:06.564
+ledger, the door and the gold sets. It
+traces the flow starting at Who decides?,
+
+00:25:06.564 --> 00:25:11.469
+moving through Platform decides — limits,
+prices, tiers, the release, and ending at
+
+00:25:11.469 --> 00:25:16.375
+Teams inherit it and do not re-decide it.
+Notice how each step connects directly to
+
+00:25:16.375 --> 00:25:16.907
+the next.
+
+00:25:27.400 --> 00:25:32.363
+Take a look at this diagram from the book
+on 28.7 Team Structures for AI
+
+00:25:32.363 --> 00:25:37.946
+Engineering. It traces the flow starting
+at Month 1 6 ask, 2 in 4 waiting, moving
+
+00:25:37.946 --> 00:25:43.254
+through Month 2 6 ask, 4 in 8 waiting, and
+ending at Month 6 12 in, 10 left 0
+
+00:25:43.254 --> 00:25:47.390
+waiting. Notice how each step connects
+directly to the next.
+
+00:25:57.900 --> 00:26:01.841
+Take a look at this diagram from the book
+on 28.7 Team Structures for AI
+
+00:26:01.841 --> 00:26:05.783
+Engineering. It traces the flow starting
+at A second team wants the same
+
+00:26:05.783 --> 00:26:10.162
+capability, moving through More than a
+handful of teams building AI?, and ending
+
+00:26:10.162 --> 00:26:14.760
+at Measure teams on, own path and waiting
+every month. Notice how each step connects
+
+00:26:14.760 --> 00:26:15.910
+directly to the next.
+
+00:26:26.733 --> 00:26:31.571
+Clear team boundaries prevent bottlenecks:
+platform owns the rails, product owns the
+
+00:26:31.571 --> 00:26:33.183
+domain, automation onboards.
+
+00:26:34.333 --> 00:26:39.108
+Section 28.8 establishes the ADR habit for
+AI platforms. Write down every major
+
+00:26:39.108 --> 00:26:43.702
+decision with its evidence, explicitly
+record the alternative that lost, and
+
+00:26:43.702 --> 00:26:47.993
+supersede old records cleanly rather than
+silently overwriting history.
+
+00:26:48.800 --> 00:26:53.536
+Write down what won, what lost, and what
+evidence would trigger a new superseding
+
+00:26:53.536 --> 00:26:53.770
+ADR.
+
+00:27:04.267 --> 00:27:08.776
+Take a look at this diagram from the book
+on The seven parts, and what an AI
+
+00:27:08.776 --> 00:27:13.759
+decision adds. It traces the flow starting
+at One AI decision record, moving through
+
+00:27:13.759 --> 00:27:18.446
+The earlier seven parts — title, context,
+decision, and ending at Record can be
+
+00:27:18.446 --> 00:27:21.947
+sealed. Notice how each step connects
+directly to the next.
+
+00:27:32.433 --> 00:27:37.622
+Take a look at this diagram from the book
+on 28.8 Architecture Decision Records for
+
+00:27:37.622 --> 00:27:42.622
+AI. It traces the flow starting at Context
+— intent classification under 200 ms,
+
+00:27:42.622 --> 00:27:47.685
+moving through Two options, and ending at
+Review in six months or on a new model.
+
+00:27:47.685 --> 00:27:50.873
+Notice how each step connects directly to
+the next.
+
+00:28:01.367 --> 00:28:06.904
+Take a look at this diagram from the book
+on Maya's record for how a team joins the
+
+00:28:06.904 --> 00:28:12.374
+platform. It traces the flow starting at
+Figure F7, moving through Gatekeeper, 2 a
+
+00:28:12.374 --> 00:28:17.511
+month — 12 on, 10 own path, and ending at
+Review on 2027-02-01 or when a team
+
+00:28:17.511 --> 00:28:21.447
+leaves. Notice how each step connects
+directly to the next.
+
+00:28:31.933 --> 00:28:36.237
+Take a look at this diagram from the book
+on Which decisions deserve a record. It
+
+00:28:36.237 --> 00:28:40.594
+traces the flow starting at A decision is
+made, moving through Count yes answers —
+
+00:28:40.594 --> 00:28:45.004
+tempted to undo it, ground can, and ending
+at Listed in the register with an owner.
+
+00:28:45.004 --> 00:28:47.713
+Notice how each step connects directly to
+the next.
+
+00:28:58.533 --> 00:29:03.288
+A great ADR records the winner, the loser,
+and the exact trigger that would make you
+
+00:29:03.288 --> 00:29:04.363
+revisit the choice.
+
+00:29:05.533 --> 00:29:10.480
+How does an enterprise AI platform prepare
+to answer a regulator asking which AI
+
+00:29:10.480 --> 00:29:13.633
+responses used which data over the last
+six months?
+
+00:29:21.033 --> 00:29:25.711
+Classify data at intake, mask PII at
+boundaries, and store queryable lineage
+
+00:29:25.711 --> 00:29:30.143
+linking every response to its data
+sources, prompts, and model versions.
+
+00:29:31.333 --> 00:29:36.484
+Section 28.9 corrects the classic finance
+mistake of reading only the model API
+
+00:29:36.484 --> 00:29:41.569
+invoice. Across Maya's six TCO categories,
+people—engineering, evaluation, and
+
+00:29:41.569 --> 00:29:46.523
+operations—outweigh token bills, so always
+price and label the whole system.
+
+00:29:47.333 --> 00:29:52.242
+Never confuse the model API bill with
+total cost—price all six TCO categories
+
+00:29:52.242 --> 00:29:53.963
+and label every assumption.
+
+00:30:04.467 --> 00:30:09.352
+Take a look at this diagram from the book
+on The six categories, one at a time. It
+
+00:30:09.352 --> 00:30:13.999
+traces the flow starting at Total 210.5
+thousand units a month, moving through
+
+00:30:13.999 --> 00:30:19.004
+Model API 15.0 (7.1 percent, and ending at
+The line that moves the total. Notice how
+
+00:30:19.004 --> 00:30:21.387
+each step connects directly to the next.
+
+00:30:31.900 --> 00:30:37.459
+Take a look at this diagram from the book
+on 28.9 Total Cost of Ownership Analysis.
+
+00:30:37.459 --> 00:30:42.818
+It traces the flow starting at Base total
+210.5, moving through Model API halved
+
+00:30:42.818 --> 00:30:48.444
+203.0, -3.56%, and ending at Fewer people
+moves the total about six times as far as.
+
+00:30:48.444 --> 00:30:51.860
+Notice how each step connects directly to
+the next.
+
+00:31:02.367 --> 00:31:07.601
+Take a look at this diagram from the book
+on Volume, price and quantity. It traces
+
+00:31:07.601 --> 00:31:12.645
+the flow starting at 1 times volume API
+7.1 percent, moving through 2 times API
+
+00:31:12.645 --> 00:31:17.688
+13.3 percent, and ending at The lines
+cross near 11.67 times the volume. Notice
+
+00:31:17.688 --> 00:31:20.497
+how each step connects directly to the
+next.
+
+00:31:31.000 --> 00:31:35.833
+Take a look at this diagram from the book
+on 28.9 Total Cost of Ownership Analysis.
+
+00:31:35.833 --> 00:31:40.199
+It traces the flow starting at A cost
+number will be quoted, moving through
+
+00:31:40.199 --> 00:31:44.566
+Comparing two models on the same
+platform?, and ending at Never call it the
+
+00:31:44.566 --> 00:31:48.700
+cost of the system. Notice how each step
+connects directly to the next.
+
+00:31:59.533 --> 00:32:04.974
+Tokens are rarely the biggest line—always
+build a six-category TCO model with
+
+00:32:04.974 --> 00:32:05.963
+labelled rows.
+
+00:32:07.133 --> 00:32:12.324
+Section 28.10 applies security across
+multiple enterprise assistants—helpdesk,
+
+00:32:12.324 --> 00:32:17.383
+HR, and disputes. Map exactly what each
+wall sees and blocks so adding a new
+
+00:32:17.383 --> 00:32:20.843
+department's assistant never opens a
+cross-app leak.
+
+00:32:21.633 --> 00:32:26.526
+As new departmental assistants onboard,
+verify what every security wall sees and
+
+00:32:26.526 --> 00:32:26.893
+stops.
+
+00:32:37.400 --> 00:32:42.348
+Take a look at this diagram from the book
+on Why an AI system fails quietly. It
+
+00:32:42.348 --> 00:32:46.921
+traces the flow starting at A request
+reaches the gateway, moving through
+
+00:32:46.921 --> 00:32:51.243
+Ordinary attack — the request is
+malformed, and ending at Only a wall
+
+00:32:51.243 --> 00:32:56.316
+outside the model and a log can see it.
+Notice how each step connects directly to
+
+00:32:56.316 --> 00:32:56.880
+the next.
+
+00:33:07.367 --> 00:33:12.221
+Take a look at this diagram from the book
+on 28.10 Security Considerations. It
+
+00:33:12.221 --> 00:33:17.263
+traces the flow starting at Four quiet
+threats, moving through Prompt injection —
+
+00:33:17.263 --> 00:33:22.242
+text acts as an order, and ending at Pins,
+reviews and a routed fallback (28.11.
+
+00:33:22.242 --> 00:33:25.417
+Notice how each step connects directly to
+the next.
+
+00:33:35.900 --> 00:33:40.900
+Take a look at this diagram from the book
+on 28.10 Security Considerations. It
+
+00:33:40.900 --> 00:33:45.836
+traces the flow starting at Flat string —
+6 of 7 runs do harm, moving through
+
+00:33:45.836 --> 00:33:50.964
+Separate roles — 4 harms left, and ending
+at Egress list removed c7 — send to an
+
+00:33:50.964 --> 00:33:55.130
+outside host. Notice how each step
+connects directly to the next.
+
+00:34:05.633 --> 00:34:09.870
+Take a look at this diagram from the book
+on 28.10 Security Considerations. It
+
+00:34:09.870 --> 00:34:14.107
+traces the flow starting at Release
+candidate reaches the gate, moving through
+
+00:34:14.107 --> 00:34:18.453
+Load the red-team cases and the benign
+case, and ending at Release may continue.
+
+00:34:18.453 --> 00:34:21.223
+Notice how each step connects directly to
+the next.
+
+00:34:31.733 --> 00:34:35.858
+Take a look at this diagram from the book
+on 28.10 Security Considerations. It
+
+00:34:35.858 --> 00:34:39.719
+traces the flow starting at Does the
+assistant read text from outside the
+
+00:34:39.719 --> 00:34:44.056
+team?, moving through Does it hold data
+that is not public?, and ending at Name an
+
+00:34:44.056 --> 00:34:47.863
+owner for each wall. Notice how each step
+connects directly to the next.
+
+00:34:58.700 --> 00:35:03.582
+Know what every wall sees and stops before
+onboarding HR, finance, or dispute
+
+00:35:03.582 --> 00:35:05.420
+assistants onto one platform.
+
+00:35:06.600 --> 00:35:12.131
+Why is reading only the model API invoice
+misleading for enterprise AI Total Cost of
+
+00:35:12.131 --> 00:35:12.790
+Ownership?
+
+00:35:20.200 --> 00:35:25.112
+Because full TCO spans six
+categories—model APIs, infrastructure,
+
+00:35:25.112 --> 00:35:31.233
+engineering, evaluation, compliance, and
+operations—and people typically cost far
+
+00:35:31.233 --> 00:35:32.820
+more than raw tokens.
+
+00:35:34.033 --> 00:35:38.724
+Section 28.11 designs an enterprise multi-
+cloud strategy. Route all traffic through
+
+00:35:38.724 --> 00:35:43.024
+one gateway that locks the required
+geographic region first—ensuring failover
+
+00:35:43.024 --> 00:35:46.653
+never sends residency-bound data to an
+unauthorized cloud region.
+
+00:35:47.467 --> 00:35:52.514
+Decide the region before the endpoint so
+multi-cloud failover never violates data
+
+00:35:52.514 --> 00:35:53.137
+residency.
+
+00:36:03.633 --> 00:36:08.686
+Take a look at this diagram from the book
+on 28.11 Enterprise Multi-Cloud AI
+
+00:36:08.686 --> 00:36:14.072
+Strategy. It traces the flow starting at
+One cloud — one contract, one catalogue,
+
+00:36:14.072 --> 00:36:19.257
+moving through An outage is total for
+every team, and ending at More endpoints
+
+00:36:19.257 --> 00:36:24.443
+to run, watch and pay for. Notice how each
+step connects directly to the next.
+
+00:36:34.933 --> 00:36:39.454
+Take a look at this diagram from the book
+on Routing by tier, by region and by
+
+00:36:39.454 --> 00:36:44.381
+provider. It traces the flow starting at A
+request to route, moving through 1. Region
+
+00:36:44.381 --> 00:36:48.844
+— where may the data go?, and ending at
+May fail over to another cloud in the
+
+00:36:48.844 --> 00:36:52.263
+region. Notice how each step connects
+directly to the next.
+
+00:37:02.767 --> 00:37:07.676
+Take a look at this diagram from the book
+on Residency is a routing constraint, not
+
+00:37:07.676 --> 00:37:12.407
+a preference. It traces the flow starting
+at q1 — EU-only, workhorse, restricted
+
+00:37:12.407 --> 00:37:17.316
+data, moving through Favourite only — e3
+is down, and ending at Served by e1 in the
+
+00:37:17.316 --> 00:37:21.397
+EU — data stayed. Notice how each step
+connects directly to the next.
+
+00:37:31.900 --> 00:37:36.703
+Take a look at this diagram from the book
+on 28.11 Enterprise Multi-Cloud AI
+
+00:37:36.703 --> 00:37:41.884
+Strategy. It traces the flow starting at
+Frontier request, EU only, moving through
+
+00:37:41.884 --> 00:37:46.687
+EU frontier endpoint healthy? (e7, and
+ending at Use it, flag the step down.
+
+00:37:46.687 --> 00:37:49.910
+Notice how each step connects directly to
+the next.
+
+00:38:00.400 --> 00:38:05.009
+Take a look at this diagram from the book
+on 28.11 Enterprise Multi-Cloud AI
+
+00:38:05.009 --> 00:38:09.678
+Strategy. It traces the flow starting at
+routerequest(request, moving through
+
+00:38:09.678 --> 00:38:14.650
+Restricted or confidential and no region
+named?, and ending at Record spend, audit
+
+00:38:14.650 --> 00:38:19.380
+row, return RoutingResult. Notice how each
+step connects directly to the next.
+
+00:38:29.867 --> 00:38:34.204
+Take a look at this diagram from the book
+on 28.11 Enterprise Multi-Cloud AI
+
+00:38:34.204 --> 00:38:38.714
+Strategy. It traces the flow starting at
+Is single-cloud risk material?, moving
+
+00:38:38.714 --> 00:38:43.280
+through Stay on one cloud, behind the
+gateway, and ending at Multi-cloud stays a
+
+00:38:43.280 --> 00:38:47.047
+config change. Notice how each step
+connects directly to the next.
+
+00:38:57.867 --> 00:39:03.287
+In multi-cloud AI, lock the region first
+and choose the provider endpoint second.
+
+00:39:04.467 --> 00:39:09.505
+Section 28.12 defines the AI Center of
+Excellence. Rather than becoming a slow
+
+00:39:09.505 --> 00:39:14.221
+gatekeeper, a healthy CoE owns shared
+orphan work—gold sets, model cards,
+
+00:39:14.221 --> 00:39:18.937
+templates, and incident playbooks—funded
+around clear quarterly outcomes.
+
+00:39:19.733 --> 00:39:25.138
+Make your AI Center of Excellence an
+enablement engine tied to funded quarterly
+
+00:39:25.138 --> 00:39:25.753
+outcomes.
+
+00:39:36.267 --> 00:39:41.303
+Take a look at this diagram from the book
+on 28.12 The AI Center of Excellence. It
+
+00:39:41.303 --> 00:39:45.909
+traces the flow starting at What is the
+Centre's first visible act?, moving
+
+00:39:45.909 --> 00:39:50.884
+through Seen as a roadblock approvals by
+ticket, and ending at Governance follows
+
+00:39:50.884 --> 00:39:54.877
+the adoption. Notice how each step
+connects directly to the next.
+
+00:40:05.367 --> 00:40:11.084
+Take a look at this diagram from the book
+on 28.12 The AI Center of Excellence. It
+
+00:40:11.084 --> 00:40:16.453
+traces the flow starting at Capacity 8 of
+19 gap points, moving through Model
+
+00:40:16.453 --> 00:40:22.101
+governance gap 3, priority 9, and ending
+at Talent development gap 1, priority 1.
+
+00:40:22.101 --> 00:40:25.657
+Notice how each step connects directly to
+the next.
+
+00:40:36.167 --> 00:40:41.758
+Take a look at this diagram from the book
+on 28.12 The AI Center of Excellence. It
+
+00:40:41.758 --> 00:40:47.076
+traces the flow starting at Capacity 8
+left 8, moving through Model governance
+
+00:40:47.076 --> 00:40:52.599
+gap 3, fits left 5, and ending at Funded —
+4 areas, 8 points, 23 priority points.
+
+00:40:52.599 --> 00:40:56.077
+Notice how each step connects directly to
+the next.
+
+00:41:06.567 --> 00:41:12.148
+Take a look at this diagram from the book
+on 28.12 The AI Center of Excellence. It
+
+00:41:12.148 --> 00:41:17.389
+traces the flow starting at Level 1 Ad Hoc
+6 of 6 met, moving through Level 2
+
+00:41:17.389 --> 00:41:22.494
+Repeatable 5 of 6 met, and ending at
+Highest level reached is 2. Notice how
+
+00:41:22.494 --> 00:41:25.217
+each step connects directly to the next.
+
+00:41:35.700 --> 00:41:40.521
+Take a look at this diagram from the book
+on 28.12 The AI Center of Excellence. It
+
+00:41:40.521 --> 00:41:45.284
+traces the flow starting at Many teams
+depend on shared AI parts?, moving through
+
+00:41:45.284 --> 00:41:49.929
+A weekly conversation is enough, and
+ending at A Centre — central now, advisory
+
+00:41:49.929 --> 00:41:53.810
+as it matures. Notice how each step
+connects directly to the next.
+
+00:42:04.633 --> 00:42:09.517
+An AI Center of Excellence succeeds by
+shipping shared rails and standards, never
+
+00:42:09.517 --> 00:42:10.783
+by becoming red tape.
+
+00:42:11.967 --> 00:42:16.758
+In a multi-cloud AI gateway, why must data
+residency region be decided before
+
+00:42:16.758 --> 00:42:19.807
+selecting or failing over to a provider
+endpoint?
+
+00:42:27.200 --> 00:42:31.720
+Because locking the region first ensures
+that neither normal routing nor provider
+
+00:42:31.720 --> 00:42:35.682
+failover can ever send residency-
+restricted data outside its permitted
+
+00:42:35.682 --> 00:42:36.240
+geography.
+
+00:42:37.433 --> 00:42:42.415
+Section 28.13 tackles build versus buy
+across gateways, vector stores, eval
+
+00:42:42.415 --> 00:42:47.329
+harnesses, and observability. Check hard
+non-negotiable rules first, score
+
+00:42:47.329 --> 00:42:52.443
+surviving options across five clear
+criteria, and lock the verdict in an ADR.
+
+00:42:53.233 --> 00:42:58.015
+Check non-negotiable rules first, score
+build versus buy second, and record the
+
+00:42:58.015 --> 00:42:58.923
+fork in an ADR.
+
+00:43:09.433 --> 00:43:13.989
+Take a look at this diagram from the book
+on The four dimensions and their weights.
+
+00:43:13.989 --> 00:43:18.655
+It traces the flow starting at Build score
+and buy score, moving through Rule first —
+
+00:43:18.655 --> 00:43:23.157
+must it be owned?, and ending at Gap under
+0.10 means hybrid. Notice how each step
+
+00:43:23.157 --> 00:43:24.803
+connects directly to the next.
+
+00:43:35.300 --> 00:43:40.379
+Take a look at this diagram from the book
+on 28.13 Build vs Buy for AI Stack
+
+00:43:40.379 --> 00:43:45.859
+Components. It traces the flow starting at
+Seven components of the declared stack,
+
+00:43:45.859 --> 00:43:51.273
+moving through Buy — foundation model,
+vector store, observability, and ending at
+
+00:43:51.273 --> 00:43:56.686
+The edge is the definition of good. Notice
+how each step connects directly to the
+
+00:43:56.686 --> 00:43:57.020
+next.
+
+00:44:07.533 --> 00:44:12.614
+Take a look at this diagram from the book
+on 28.13 Build vs Buy for AI Stack
+
+00:44:12.614 --> 00:44:18.162
+Components. It traces the flow starting at
+Build score 0.535, moving through Gap is
+
+00:44:18.162 --> 00:44:23.778
+0.013, and ending at Says plainly that the
+call is a close one. Notice how each step
+
+00:44:23.778 --> 00:44:25.783
+connects directly to the next.
+
+00:44:36.267 --> 00:44:41.238
+Take a look at this diagram from the book
+on 28.13 Build vs Buy for AI Stack
+
+00:44:41.238 --> 00:44:46.602
+Components. It traces the flow starting at
+A build or buy question arrives, moving
+
+00:44:46.602 --> 00:44:52.097
+through Does a rule already say it must be
+owned?, and ending at Record the decision
+
+00:44:52.097 --> 00:44:56.807
+and its alternative. Notice how each step
+connects directly to the next.
+
+00:45:07.633 --> 00:45:12.513
+Buy commodities that pass hard compliance
+rules, build true differentiators, and log
+
+00:45:12.513 --> 00:45:13.733
+every fork in an ADR.
+
+00:45:14.900 --> 00:45:20.172
+Section 28.14 ends lump-sum invoice
+arguments with Enterprise FinOps. Tag
+
+00:45:20.172 --> 00:45:26.022
+every call at the gateway with team, app,
+and token rates so a 15.0-thousand-unit
+
+00:45:26.022 --> 00:45:30.500
+monthly bill turns into clear showback and
+chargeback reports.
+
+00:45:31.300 --> 00:45:35.830
+Tag every call at the gateway so every
+team sees and owns its exact AI spend.
+
+00:45:46.333 --> 00:45:53.325
+Take a look at this diagram from the book
+on 28.14 Enterprise FinOps for AI. It
+
+00:45:53.325 --> 00:46:00.494
+traces the flow starting at Total 343.500
+units 14 priced records, moving through
+
+00:46:00.494 --> 00:46:07.840
+Analytics 99.000 28.8 percent, and ending
+at Untagged 19.700 5.7 percent, no owner.
+
+00:46:07.840 --> 00:46:12.353
+Notice how each step connects directly to
+the next.
+
+00:46:22.867 --> 00:46:27.423
+Take a look at this diagram from the book
+on 28.14 Enterprise FinOps for AI. It
+
+00:46:27.423 --> 00:46:32.326
+traces the flow starting at A usage record
+arrives, moving through Is the tier in the
+
+00:46:32.326 --> 00:46:36.768
+rate table?, and ending at A silent
+undercount nobody checks. Notice how each
+
+00:46:36.768 --> 00:46:38.787
+step connects directly to the next.
+
+00:46:49.300 --> 00:46:54.907
+Take a look at this diagram from the book
+on 28.14 Enterprise FinOps for AI. It
+
+00:46:54.907 --> 00:47:00.443
+traces the flow starting at Shared cost
+300.0 six tagged teams, moving through
+
+00:47:00.443 --> 00:47:06.051
+Equal analytics 50.0, and ending at A
+floor plus a signal. Notice how each step
+
+00:47:06.051 --> 00:47:08.180
+connects directly to the next.
+
+00:47:18.667 --> 00:47:23.892
+Take a look at this diagram from the book
+on 28.14 Enterprise FinOps for AI. It
+
+00:47:23.892 --> 00:47:29.184
+traces the flow starting at Tags on every
+call coverage reported, moving through
+
+00:47:29.184 --> 00:47:33.947
+Showback — the team sees units, charged
+none, and ending at Chargeback —
+
+00:47:33.947 --> 00:47:39.437
+production to the product team. Notice how
+each step connects directly to the next.
+
+00:47:49.933 --> 00:47:55.141
+Take a look at this diagram from the book
+on 28.14 Enterprise FinOps for AI. It
+
+00:47:55.141 --> 00:48:00.217
+traces the flow starting at Is AI spend
+material and shared by teams?, moving
+
+00:48:00.217 --> 00:48:05.161
+through Provider project tags are enough,
+and ending at Then chargeback for
+
+00:48:05.161 --> 00:48:09.973
+production inference. Notice how each step
+connects directly to the next.
+
+00:48:20.800 --> 00:48:25.996
+Lump-sum AI bills start arguments—tag
+every call at the gateway and report spend
+
+00:48:25.996 --> 00:48:26.580
+per team.
+
+00:48:27.733 --> 00:48:33.255
+In a build-vs-buy evaluation for AI stack
+components, why do mandatory compliance
+
+00:48:33.255 --> 00:48:35.573
+rules run before weighted scoring?
+
+00:48:42.967 --> 00:48:47.575
+Because no amount of speed or low price
+can excuse failing hard residency or
+
+00:48:47.575 --> 00:48:51.940
+security rules. Filter non-negotiables
+first, then score only the viable
+
+00:48:51.940 --> 00:48:52.547
+survivors.
+
+00:48:53.733 --> 00:48:59.347
+Section 28.15 solves enterprise identity
+for agents. Never give an agent a broad
+
+00:48:59.347 --> 00:49:05.031
+shared service key; instead use scoped
+delegated tokens so every tool call checks
+
+00:49:05.031 --> 00:49:10.013
+both human and agent rights and writes two
+names onto the audit record.
+
+00:49:10.800 --> 00:49:15.633
+Carry scoped delegated tokens end to end
+and stamp both human and agent identities
+
+00:49:15.633 --> 00:49:16.930
+on every audit record.
+
+00:49:27.433 --> 00:49:32.520
+Take a look at this diagram from the book
+on 28.15 Enterprise Identity, Entitlements
+
+00:49:32.520 --> 00:49:37.304
+and Delegated Access for AI. It traces the
+flow starting at Eight actions, four
+
+00:49:37.304 --> 00:49:42.209
+users, moving through Service identity
+agent's own pass, and ending at 4 allowed,
+
+00:49:42.209 --> 00:49:46.993
+0 over, 0 under, 1 step-up. Notice how
+each step connects directly to the next.
+
+00:49:57.500 --> 00:50:02.276
+Take a look at this diagram from the book
+on 28.15 Enterprise Identity, Entitlements
+
+00:50:02.276 --> 00:50:06.996
+and Delegated Access for AI. It traces the
+flow starting at Four questions on every
+
+00:50:06.996 --> 00:50:11.431
+agent call, moving through Who is the
+user? identity provider team, and ending
+
+00:50:11.431 --> 00:50:15.696
+at One table of owners, read at every
+review. Notice how each step connects
+
+00:50:15.696 --> 00:50:16.890
+directly to the next.
+
+00:50:27.400 --> 00:50:32.489
+Take a look at this diagram from the book
+on Step-up: the agent cannot ask a person.
+
+00:50:32.489 --> 00:50:37.093
+It traces the flow starting at a6 — u4
+asks to read a finance record, moving
+
+00:50:37.093 --> 00:50:42.000
+through Exchange — u4 holds fin — read,
+the agent may ask for, and ending at Tool
+
+00:50:42.000 --> 00:50:46.725
+runs, record names u4 and the agent.
+Notice how each step connects directly to
+
+00:50:46.725 --> 00:50:47.270
+the next.
+
+00:50:57.767 --> 00:51:02.940
+Take a look at this diagram from the book
+on 28.15 Enterprise Identity, Entitlements
+
+00:51:02.940 --> 00:51:07.929
+and Delegated Access for AI. It traces the
+flow starting at Minute 22 — directory
+
+00:51:07.929 --> 00:51:12.857
+removes hr — read for u3, moving through
+60 minute token — exposed 38 minutes, 4
+
+00:51:12.857 --> 00:51:17.845
+calls let, and ending at Live check on
+every call — exposed 0 minutes, 7 lookups.
+
+00:51:17.845 --> 00:51:20.987
+Notice how each step connects directly to
+the next.
+
+00:51:31.500 --> 00:51:36.644
+Take a look at this diagram from the book
+on 28.15 Enterprise Identity, Entitlements
+
+00:51:36.644 --> 00:51:41.603
+and Delegated Access for AI. It traces the
+flow starting at Does the agent act on
+
+00:51:41.603 --> 00:51:46.257
+behalf of a person?, moving through
+Service identity with a narrow scope and
+
+00:51:46.257 --> 00:51:51.217
+its own name, and ending at Plain token
+lifetime, log both names. Notice how each
+
+00:51:51.217 --> 00:51:53.360
+step connects directly to the next.
+
+00:52:04.200 --> 00:52:09.188
+Never give agents god-mode keys—intersect
+user and agent scopes and log both names
+
+00:52:09.188 --> 00:52:10.040
+on every call.
+
+00:52:11.200 --> 00:52:16.279
+Section 28.16 builds the AI governance
+operating model. Register every AI system
+
+00:52:16.279 --> 00:52:21.294
+in a live inventory, assign risk tiers
+aligned with EU AI Act obligations, name
+
+00:52:21.294 --> 00:52:25.230
+an accountable owner, and review each
+system until retirement.
+
+00:52:26.033 --> 00:52:31.864
+Count every AI system in one inventory,
+tier its risk, name its owner, and review
+
+00:52:31.864 --> 00:52:33.303
+it until retirement.
+
+00:52:43.800 --> 00:52:48.749
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:52:48.749 --> 00:52:53.454
+Model Inventory, Risk Tiering and. It
+traces the flow starting at One system,
+
+00:52:53.454 --> 00:52:58.464
+four facts, moving through A practice the
+toy treats as prohibited?, and ending at
+
+00:52:58.464 --> 00:53:02.130
+Minimal. Notice how each step connects
+directly to the next.
+
+00:53:12.633 --> 00:53:18.266
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:53:18.266 --> 00:53:23.412
+Model Inventory, Risk Tiering and. It
+traces the flow starting at Fourteen
+
+00:53:23.412 --> 00:53:28.559
+declared systems, moving through As
+declared 1, 4, 4, 5 nothing moves, and
+
+00:53:28.559 --> 00:53:33.983
+ending at The order and the list are the
+policy. Notice how each step connects
+
+00:53:33.983 --> 00:53:35.443
+directly to the next.
+
+00:53:45.933 --> 00:53:50.542
+Take a look at this diagram from the book
+on Two frameworks that are not law. It
+
+00:53:50.542 --> 00:53:54.690
+traces the flow starting at Four
+functions, one register, moving through
+
+00:53:54.690 --> 00:53:59.241
+Govern — named owner, policy, a council
+for novel risks, and ending at Evidence
+
+00:53:59.241 --> 00:54:03.965
+kept by tier, change log with an anchor.
+Notice how each step connects directly to
+
+00:54:03.965 --> 00:54:04.483
+the next.
+
+00:54:15.000 --> 00:54:20.907
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:54:20.907 --> 00:54:26.231
+Model Inventory, Risk Tiering and. It
+traces the flow starting at Earlier
+
+00:54:26.231 --> 00:54:31.773
+edition's date 2026-08-02, 92 days ago,
+moving through Today 2026-11-02, and
+
+00:54:31.773 --> 00:54:37.242
+ending at Re-read every date at each
+quarterly review. Notice how each step
+
+00:54:37.242 --> 00:54:39.430
+connects directly to the next.
+
+00:54:49.933 --> 00:54:55.940
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:54:55.940 --> 00:55:01.872
+Model Inventory, Risk Tiering and. It
+traces the flow starting at Annex III date
+
+00:55:01.872 --> 00:55:07.879
+2027-12-02, 395 days away, moving through
+6 months from today finishes 2027-05-02
+
+00:55:07.879 --> 00:55:13.366
+214 days of, and ending at Late by 5
+months. Notice how each step connects
+
+00:55:13.366 --> 00:55:14.923
+directly to the next.
+
+00:55:25.433 --> 00:55:30.874
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:55:30.874 --> 00:55:35.911
+Model Inventory, Risk Tiering and. It
+traces the flow starting at Trigger —
+
+00:55:35.911 --> 00:55:41.016
+model tier, data, audience, area,
+incident, moving through Owner updates the
+
+00:55:41.016 --> 00:55:46.658
+line in the register, and ending at Change
+appended to the chained log; anchor kept.
+
+00:55:46.658 --> 00:55:50.083
+Notice how each step connects directly to
+the next.
+
+00:56:00.567 --> 00:56:05.529
+Take a look at this diagram from the book
+on 28.16 AI Governance Operating Model:
+
+00:56:05.529 --> 00:56:10.368
+Model Inventory, Risk Tiering and. It
+traces the flow starting at More than one
+
+00:56:10.368 --> 00:56:15.514
+team runs AI that reaches people?, moving
+through Spreadsheet register with an owner
+
+00:56:15.514 --> 00:56:20.109
+column, and ending at Re-read the dates
+every quarter. Notice how each step
+
+00:56:20.109 --> 00:56:21.947
+connects directly to the next.
+
+00:56:32.767 --> 00:56:38.793
+You cannot govern shadow AI—register every
+system, tier its risk, assign an owner,
+
+00:56:38.793 --> 00:56:40.777
+and track it to retirement.
+
+00:56:41.933 --> 00:56:46.765
+Why should an enterprise agent never run
+on a shared god-mode service account, and
+
+00:56:46.765 --> 00:56:49.063
+what should every audit record contain?
+
+00:56:56.467 --> 00:57:01.623
+Shared service keys let agents exceed the
+caller's permissions. Use scoped delegated
+
+00:57:01.623 --> 00:57:06.228
+tokens that intersect user and agent
+rights, and stamp both human and agent
+
+00:57:06.228 --> 00:57:07.947
+names on every audit record.
+
+00:57:09.133 --> 00:57:13.993
+Section 28.17 delivers Friday's Enterprise
+ADR. One signed, script-checkable page
+
+00:57:13.993 --> 00:57:18.553
+answers all six of Priya's Sunday
+questions—locking down platform ownership,
+
+00:57:18.553 --> 00:57:22.693
+tenant walls, FinOps attribution,
+delegated identity, and governance.
+
+00:57:23.500 --> 00:57:28.738
+Seal the enterprise platform design with
+one signed ADR that scripts can check and
+
+00:57:28.738 --> 00:57:29.760
+teams can trust.
+
+00:57:40.267 --> 00:57:45.549
+Take a look at this diagram from the book
+on 28.17 The Enterprise Architecture
+
+00:57:45.549 --> 00:57:50.763
+Decision Record: From Evidence to an. It
+traces the flow starting at Thirteen
+
+00:57:50.763 --> 00:57:56.181
+choices, one per figure, moving through
+The counter K1 pool, K7 gate, and ending
+
+00:57:56.181 --> 00:58:01.598
+at The limits K8 Centre, K11 list. Notice
+how each step connects directly to the
+
+00:58:01.598 --> 00:58:01.937
+next.
+
+00:58:12.433 --> 00:58:16.888
+Take a look at this diagram from the book
+on 28.17 The Enterprise Architecture
+
+00:58:16.888 --> 00:58:21.229
+Decision Record: From Evidence to an. It
+traces the flow starting at Sixteen
+
+00:58:21.229 --> 00:58:25.512
+conditions, moving through Block
+permission 1 C1, C2, C3, C4, and ending at
+
+00:58:25.512 --> 00:58:30.309
+Scheduled and owned, re-read each quarter.
+Notice how each step connects directly to
+
+00:58:30.309 --> 00:58:30.823
+the next.
+
+00:58:41.333 --> 00:58:46.338
+Take a look at this diagram from the book
+on A guard that recomputes, and what it
+
+00:58:46.338 --> 00:58:51.157
+still cannot know. It traces the flow
+starting at 855.0 changed to 85.5 in one
+
+00:58:51.157 --> 00:58:55.976
+line, moving through Guard recomputes with
+the kit, and ending at A toy has no
+
+00:58:55.976 --> 00:58:59.683
+latency. Notice how each step connects
+directly to the next.
+
+00:59:10.200 --> 00:59:14.280
+Take a look at this diagram from the book
+on 28.17 The Enterprise Architecture
+
+00:59:14.280 --> 00:59:18.570
+Decision Record: From Evidence to an. It
+traces the flow starting at A sentence of
+
+00:59:18.570 --> 00:59:22.650
+the record, moving through Which label
+does it carry?, and ending at Accepted,
+
+00:59:22.650 --> 00:59:26.940
+with the toy's limits in view. Notice how
+each step connects directly to the next.
+
+00:59:37.433 --> 00:59:41.769
+Take a look at this diagram from the book
+on What the record cannot do, and when to
+
+00:59:41.769 --> 00:59:46.210
+open it again. It traces the flow starting
+at Something changed, moving through Is it
+
+00:59:46.210 --> 00:59:50.389
+a number the kit prints?, and ending at
+Write a new record that supersedes; keep
+
+00:59:50.389 --> 00:59:53.523
+the old. Notice how each step connects
+directly to the next.
+
+01:00:04.367 --> 01:00:08.988
+Make the platform-to-product contract
+explicit in one signed, script-checkable
+
+01:00:08.988 --> 01:00:09.877
+Enterprise ADR.
+
+01:00:11.033 --> 01:00:15.449
+What's New in 2025–2026 compares
+enterprise rules to a lobby notice board:
+
+01:00:15.449 --> 01:00:20.403
+permanent safety rules stay bolted to the
+wall while dated regulatory deadlines and
+
+01:00:20.403 --> 01:00:23.983
+tool releases checked on 2 November 2026
+rotate on schedule.
+
+01:00:24.767 --> 01:00:28.822
+Bolt the permanent platform controls to
+the wall and track dated regulatory
+
+01:00:28.822 --> 01:00:30.337
+milestones on your calendar.
+
+01:00:40.833 --> 01:00:46.072
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:46.072 --> 01:00:51.122
+flow starting at A claim about a rule, a
+date or a product, moving through Did I
+
+01:00:51.122 --> 01:00:55.919
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+01:00:55.919 --> 01:00:59.453
+day. Notice how each step connects
+directly to the next.
+
+01:01:09.967 --> 01:01:15.437
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:15.437 --> 01:01:20.908
+flow starting at Earlier edition — 2 Aug
+2026 for high-risk systems, moving through
+
+01:01:20.908 --> 01:01:26.313
+Superseded by the Omnibus (Documented, and
+ending at Reread the dates each quarter
+
+01:01:26.313 --> 01:01:30.927
+and write the day. Notice how each step
+connects directly to the next.
+
+01:01:41.433 --> 01:01:46.339
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:46.339 --> 01:01:50.713
+flow starting at Microsoft pages — on-
+behalf-of passes the user's, moving
+
+01:01:50.713 --> 01:01:55.678
+through Shared rule — the call carries the
+user, narrowed to, and ending at Exchange
+
+01:01:55.678 --> 01:02:00.288
+with the intersection of scopes. Notice
+how each step connects directly to the
+
+01:02:00.288 --> 01:02:00.583
+next.
+
+01:02:11.100 --> 01:02:16.285
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:16.285 --> 01:02:21.471
+flow starting at Earlier What's New — five
+groups of claims, moving through Teams —
+
+01:02:21.471 --> 01:02:26.594
+vocabulary claim retired, modes kept, and
+ending at Watch list with an owner each.
+
+01:02:26.594 --> 01:02:29.780
+Notice how each step connects directly to
+the next.
+
+01:02:40.267 --> 01:02:44.534
+Take a look at this diagram from the book
+on What stays true, and what the register
+
+01:02:44.534 --> 01:02:48.749
+is for. It traces the flow starting at A
+row of the register, moving through Has a
+
+01:02:48.749 --> 01:02:52.810
+reopen event happened?, and ending at
+Record the change and move on. Notice how
+
+01:02:52.810 --> 01:02:54.867
+each step connects directly to the next.
+
+01:03:05.700 --> 01:03:10.060
+Build durable governance rails and track
+dated regulatory deadlines proactively.
+
+01:03:11.233 --> 01:03:15.668
+From the Principal Architect's
+perspective, judge an enterprise platform
+
+01:03:15.668 --> 01:03:20.103
+by runnable proofs, not slide
+decks—checking the door, retrieval filter,
+
+01:03:20.103 --> 01:03:24.907
+budgets, multi-tenant pool, audit trail,
+region lock, FinOps ledger, delegated
+
+01:03:24.907 --> 01:03:27.063
+tokens, owners, inventory, and ADR.
+
+01:03:27.867 --> 01:03:32.243
+Audit enterprise platforms with runnable
+proofs across all eleven layers, never
+
+01:03:32.243 --> 01:03:32.797
+slideware.
+
+01:03:43.300 --> 01:03:47.370
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:47.370 --> 01:03:51.146
+It traces the flow starting at Each team
+writes its own key and meter, moving
+
+01:03:51.146 --> 01:03:54.677
+through Fast first demo, different
+numbers, and ending at Teams keep the
+
+01:03:54.677 --> 01:03:58.110
+product decisions. Notice how each step
+connects directly to the next.
+
+01:04:08.600 --> 01:04:13.782
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:13.782 --> 01:04:18.651
+It traces the flow starting at 1. One
+door, one owner for each concern, moving
+
+01:04:18.651 --> 01:04:23.895
+through 2. Filter inside the search, bound
+the agent, and ending at Write the record
+
+01:04:23.895 --> 01:04:28.390
+with its conditions. Notice how each step
+connects directly to the next.
+
+01:04:38.900 --> 01:04:43.328
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:43.328 --> 01:04:47.435
+It traces the flow starting at Earlier —
+months 1 to 3 secure and instrument,
+
+01:04:47.435 --> 01:04:51.489
+moving through Earlier — months 4 to 8
+standardise and enable, and ending at
+
+01:04:51.489 --> 01:04:55.810
+Permission 2 when its blockers are met.
+Notice how each step connects directly to
+
+01:04:55.810 --> 01:04:56.290
+the next.
+
+01:05:06.800 --> 01:05:11.645
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:05:11.645 --> 01:05:16.549
+It traces the flow starting at Maya's page
+arrives, moving through Does every number
+
+01:05:16.549 --> 01:05:21.277
+carry its label?, and ending at Sign what
+the met blockers allow. Notice how each
+
+01:05:21.277 --> 01:05:23.320
+step connects directly to the next.
+
+01:05:34.167 --> 01:05:38.748
+Demand runnable proofs for every
+enterprise guardrail—doors, filters,
+
+01:05:38.748 --> 01:05:40.607
+quotas, ledgers, and tokens.
+
+01:05:41.767 --> 01:05:46.718
+Chapter 28 closes with 30 interview
+questions across five levels, six each—Q1
+
+01:05:46.718 --> 01:05:51.990
+through Q30—written as direct table-talk
+answers covering first moves, trade-offs,
+
+01:05:51.990 --> 01:05:55.527
+failure modes, and metrics for enterprise
+AI platforms.
+
+01:05:56.667 --> 01:06:01.178
+Thirty L1-to-L5 questions train you to
+design clear ownership splits, shared
+
+01:06:01.178 --> 01:06:03.137
+rails, and measurable governance.
+
+01:06:04.300 --> 01:06:08.686
+Every figure Maya carries to Friday's
+review comes from runnable offline
+
+01:06:08.686 --> 01:06:13.377
+toys—simulating weighted tenant pools,
+ACL-filtered documents, scoped tokens,
+
+01:06:13.377 --> 01:06:16.910
+FinOps ledgers, build-vs-buy scorecards,
+and risk tiering.
+
+01:06:17.700 --> 01:06:22.151
+Run the deterministic enterprise kit
+locally to verify tenancy, ACLs,
+
+01:06:22.151 --> 01:06:24.280
+delegation, and FinOps firsthand.
+
+01:06:34.767 --> 01:06:39.587
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:06:39.587 --> 01:06:44.118
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:06:44.118 --> 01:06:48.764
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:06:48.764 --> 01:06:50.797
+step connects directly to the next.
+
+01:07:01.300 --> 01:07:05.301
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:07:05.301 --> 01:07:09.110
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:07:09.110 --> 01:07:12.774
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:07:12.774 --> 01:07:14.220
+connects directly to the next.
+
+01:07:25.067 --> 01:07:29.497
+Prove your enterprise rails
+locally—simulate quotas, ACL revocation,
+
+01:07:29.497 --> 01:07:31.387
+delegated tokens, and FinOps.
+
+01:07:32.567 --> 01:07:36.806
+Chapter 28 closes at Priya's Friday
+review: a twelve-team AI platform is ready
+
+01:07:36.806 --> 01:07:41.045
+only when its owner proves who owns the
+door, the counter, the ledger, and the
+
+01:07:41.045 --> 01:07:44.959
+gold sets, what teams inherit
+automatically, and what evidence stays for
+
+01:07:44.959 --> 01:07:45.557
+regulators.
+
+01:07:46.367 --> 01:07:50.494
+Carry this enterprise platform
+architecture into Chapter 29 as we size
+
+01:07:50.494 --> 01:07:53.207
+and design one high-load AI system end to
+end.
+
+01:08:03.700 --> 01:08:09.224
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:08:09.224 --> 01:08:14.609
+starting at A call arrives from a team
+28.1, moving through Who and for whom —
+
+01:08:14.609 --> 01:08:19.719
+identity, scopes 28.15, and ending at
+Reading plus the record 28.8, 28.17.
+
+01:08:19.719 --> 01:08:23.240
+Notice how each step connects directly to
+the next.
+
+01:08:33.733 --> 01:08:38.869
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:08:38.869 --> 01:08:43.323
+starting at The kit's toy — declared
+numbers, no model, no clock, moving
+
+01:08:43.323 --> 01:08:48.335
+through Every printed number carries its
+label, and ending at Only then write the
+
+01:08:48.335 --> 01:08:52.913
+words ready, accurate. Notice how each
+step connects directly to the next.
+
+01:09:03.733 --> 01:09:08.971
+Close Chapter 28 with four shared pillars:
+the door, the counter, the ledger, and the
+
+01:09:08.971 --> 01:09:10.203
+governance register.
+
+01:09:11.367 --> 01:09:16.251
+What four elements make an AI governance
+operating model work across a twelve-team
+
+01:09:16.251 --> 01:09:16.907
+enterprise?
+
+01:09:24.300 --> 01:09:28.731
+A central AI inventory, risk tiering
+aligned with obligations like the EU AI
+
+01:09:28.731 --> 01:09:33.570
+Act, a named owner for every system, and
+continuous review until formal retirement.
+
+01:09:34.767 --> 01:09:39.415
+Appendix 28A preserves the earlier first
+edition of Chapter 28—featuring Sofia
+
+01:09:39.415 --> 01:09:44.361
+Lindqvist and twenty-two teams at TradeFin
+in Stockholm—word for word as historical
+
+01:09:44.361 --> 01:09:44.957
+reference.
+
+01:09:46.100 --> 01:09:50.649
+Appendix 28A keeps the Sofia and TradeFin
+edition intact—build current platforms
+
+01:09:50.649 --> 01:09:51.900
+from the main chapter.
+
+01:09:53.067 --> 01:09:58.069
+Appendix 28B timestamps all enterprise
+package versions and governance records to
+
+01:09:58.069 --> 01:10:02.576
+2 November 2026 with Documented,
+Secondary, and Unverified labels, noting
+
+01:10:02.576 --> 01:10:07.517
+that the chapter's verification kit runs
+on Python 3.10+ standard library alone.
+
+01:10:08.667 --> 01:10:14.030
+Appendix 28B dates all enterprise records
+to 2 November 2026—pin your builds and
+
+01:10:14.030 --> 01:10:15.237
+verify live dates.
+
+01:10:16.400 --> 01:10:21.417
+Lock Chapter 28 in with S-C-A-L-E: Shared
+rails and ACLs, Capacity and multi-
+
+01:10:21.417 --> 01:10:26.825
+tenancy, Accountability and FinOps, Least-
+privilege delegation, and Enablement and
+
+01:10:26.825 --> 01:10:31.387
+governance. Picture a twelve-team
+enterprise AI campus standing on one
+
+01:10:31.387 --> 01:10:36.404
+shared gateway floor: retrieval enforces
+caller permissions before chunks hit
+
+01:10:36.404 --> 01:10:41.551
+prompts, acting assistants pass four
+control walls, multi-tenant queues prevent
+
+01:10:41.551 --> 01:10:46.569
+noisy neighbors, residency locks the
+region before multi-cloud failover, six-
+
+01:10:46.569 --> 01:10:51.977
+category TCO and tagged FinOps end lump-
+sum arguments, delegated tokens stamp both
+
+01:10:51.977 --> 01:10:57.320
+human and agent names on every audit log,
+and an enablement CoE plus a risk-tiered
+
+01:10:57.320 --> 01:11:02.533
+AI inventory back one signed Enterprise
+ADR. One rule anchors the chapter: build
+
+01:11:02.533 --> 01:11:07.550
+the shared guardrails once so every
+product team inherits them automatically.
+
+01:11:08.133 --> 01:11:12.912
+Close your eyes and say S-C-A-L-E
+back—Shared rails and ACLs, Capacity and
+
+01:11:12.912 --> 01:11:18.337
+multi-tenancy, Accountability and FinOps,
+Least-privilege delegation, Enablement and
+
+01:11:18.337 --> 01:11:23.503
+governance—and remember: enterprise scale
+comes from inheriting safe rails once.

@@ -1,0 +1,252 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.791
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.18
+
+00:00:05.791 --> 00:00:11.148
+Databases: The Interview Question Bank,
+Mistakes and the Selection Framework. We
+
+00:00:11.148 --> 00:00:16.439
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.439 --> 00:00:18.180
+and a closing memory hook.
+
+00:00:18.667 --> 00:00:23.372
+On Wednesday afternoon Maya Chen turned
+the morning's design into practice. Priya,
+
+00:00:23.372 --> 00:00:28.134
+the director, had asked, in the story as
+told, for a repeatable way to test whether
+
+00:00:28.134 --> 00:00:32.609
+a candidate understood the Helios data
+layer and not only its diagram, so Maya
+
+00:00:32.609 --> 00:00:36.167
+sat Alex, her colleague from the mock
+interviews of Chapter 1.
+
+00:00:36.967 --> 00:00:41.416
+Walk through this diagram: process flow:
+how to answer a database question so that
+
+00:00:41.416 --> 00:00:45.756
+the reasoning is visible. Trace how each
+step connects directly to the chapter's
+
+00:00:45.756 --> 00:00:46.787
+design constraints.
+
+00:00:57.633 --> 00:01:01.856
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.856 --> 00:01:03.133
+modes before moving on.
+
+00:01:04.300 --> 00:01:08.833
+Walk through this diagram: worked example:
+the unplanned Region-loss runbook for an
+
+00:01:08.833 --> 00:01:13.092
+Aurora global database. Trace how each
+step connects directly to the chapter's
+
+00:01:13.092 --> 00:01:14.130
+design constraints.
+
+00:01:24.633 --> 00:01:29.393
+Walk through this diagram: decision aid:
+telling a hot key from a capacity shortage
+
+00:01:29.393 --> 00:01:33.924
+when throttling appears. Trace how each
+step connects directly to the chapter's
+
+00:01:33.924 --> 00:01:35.013
+design constraints.
+
+00:01:45.833 --> 00:01:50.214
+RDS runs a standard engine, MySQL or
+PostgreSQL or another, on a managed
+
+00:01:50.214 --> 00:01:54.533
+machine with its own attached storage, and
+replicates between machines.
+
+00:01:55.700 --> 00:02:00.017
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:00.017 --> 00:02:01.110
+Plain-English first?
+
+00:02:08.500 --> 00:02:12.090
+On Wednesday afternoon Maya Chen turned
+the morning's design into practice.
+
+00:02:13.300 --> 00:02:17.164
+The earlier edition closed its question
+bank with a table of the mistakes that
+
+00:02:17.164 --> 00:02:21.028
+cost candidates marks and teams outages.
+Maya kept the table because a list of
+
+00:02:21.028 --> 00:02:24.843
+fifteen wrong sentences is the quickest
+revision a candidate can do the night
+
+00:02:24.843 --> 00:02:25.190
+before.
+
+00:02:26.333 --> 00:02:30.717
+Read each row as three things: the
+sentence people say, the reason it fails,
+
+00:02:30.717 --> 00:02:32.563
+and the sentence to say instead.
+
+00:02:33.733 --> 00:02:38.279
+An architect who has chosen the AWS
+service is usually asked what the other
+
+00:02:38.279 --> 00:02:43.249
+clouds would offer, partly to test breadth
+and partly because enterprises run more
+
+00:02:43.249 --> 00:02:48.097
+than one cloud. The earlier edition's
+table is kept whole, and its statuses were
+
+00:02:48.097 --> 00:02:52.946
+not re-read on 13 Nov 2026, so every cell
+is Secondary and Unverified: the first
+
+00:02:52.946 --> 00:02:57.734
+column is the AWS service, the second is
+Azure's nearest counterpart, the third
+
+00:02:57.734 --> 00:02:58.643
+Google Cloud's.
+
+00:02:59.767 --> 00:03:03.956
+Anchor The cross-cloud comparison directly
+to your workload constraints and failure
+
+00:03:03.956 --> 00:03:05.117
+modes before moving on.
+
+00:03:06.300 --> 00:03:10.505
+Walk through this diagram: memory aid: the
+six workload families and the services
+
+00:03:10.505 --> 00:03:14.607
+that answer them. Trace how each step
+connects directly to the chapter's design
+
+00:03:14.607 --> 00:03:15.230
+constraints.
+
+00:03:26.067 --> 00:03:30.927
+Aurora with its serverless and Multi-AZ
+variants, and RDS, answer the first.
+
+00:03:32.100 --> 00:03:36.844
+Three small programs, all standard library
+and offline, derive the numbers that the
+
+00:03:36.844 --> 00:03:39.930
+numeric questions above rely on. Nothing
+talks to AWS.
+
+00:03:41.067 --> 00:03:45.096
+The inputs are Declared, the single rate
+is a PLACEHOLDER, and the figures print
+
+00:03:45.096 --> 00:03:46.507
+the same lines on every run.
+
+00:03:47.667 --> 00:03:51.354
+Focus on these habits when you practise
+the bank. Answer at the level of the
+
+00:03:51.354 --> 00:03:54.847
+question, then be ready to go one level
+deeper when the follow-up comes.
+
+00:03:55.967 --> 00:03:59.659
+Find the hidden constraint first and say
+it in the opening sentence, before any
+
+00:03:59.659 --> 00:04:00.267
+service name.
+
+00:04:01.433 --> 00:04:05.548
+Recall check: what high-value habit or
+design rule should you apply from The
+
+00:04:05.548 --> 00:04:06.793
+cross-cloud comparison?
+
+00:04:14.200 --> 00:04:17.719
+An architect who has chosen the AWS
+service is usually asked what the other
+
+00:04:17.719 --> 00:04:21.566
+clouds would offer, partly to test breadth
+and partly because enterprises run more
+
+00:04:21.566 --> 00:04:22.270
+than one cloud.
+
+00:04:23.467 --> 00:04:27.201
+Close the page and answer from memory.
+State the four traps that hide in database
+
+00:04:27.201 --> 00:04:29.737
+questions, and give one example of each
+from this bank.
+
+00:04:30.867 --> 00:04:35.993
+What changed on 13 Nov 2026 in the answers
+about DynamoDB transactions, Aurora Global
+
+00:04:35.993 --> 00:04:40.637
+Database failover and Aurora Serverless v2
+compared with the earlier edition?
+
+00:04:41.800 --> 00:04:46.672
+Lock 2.18 Databases: The Interview
+Question Bank, Mistakes and the Selection
+
+00:04:46.672 --> 00:04:51.865
+Framework in with the memory hook D, I, Q,
+B. D stands for Databases: clarify the
+
+00:04:51.865 --> 00:04:56.866
+core workload requirements and boundaries.
+I stands for Interview: compare the
+
+00:04:56.866 --> 00:05:01.738
+architectural trade-offs and failure
+modes. Q stands for Question: trace the
+
+00:05:01.738 --> 00:05:07.124
+end-to-end request and data flow. B stands
+for Bank: validate reliability, security,
+
+00:05:07.124 --> 00:05:08.470
+and cost assumptions.
+
+00:05:09.067 --> 00:05:13.197
+Close your eyes and say D, I, Q, B back to
+yourself before moving to the next
+
+00:05:13.197 --> 00:05:13.627
+chapter.

@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.382
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.5
+
+00:00:06.382 --> 00:00:12.112
+Compute on AWS: EC2, Lambda and the
+Control-Against-Abstraction Spectrum. We
+
+00:00:12.112 --> 00:00:18.069
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:18.069 --> 00:00:20.030
+and a closing memory hook.
+
+00:00:20.533 --> 00:00:25.096
+Tuesday of the third week began with a
+sentence Maya Chen had been avoiding since
+
+00:00:25.096 --> 00:00:29.716
+Monday evening . Priya, the director, had
+asked in narration, as she had asked for
+
+00:00:29.716 --> 00:00:34.053
+everything in this chapter, that the
+platform team move Helios, the fictional
+
+00:00:34.053 --> 00:00:35.743
+order platform of these books.
+
+00:00:36.533 --> 00:00:41.115
+Walk through this diagram: process flow:
+one question, which pager do you want to
+
+00:00:41.115 --> 00:00:45.528
+carry, places a workload on the compute
+spectrum. Trace how each step connects
+
+00:00:45.528 --> 00:00:48.073
+directly to the chapter's design
+constraints.
+
+00:00:58.900 --> 00:01:01.620
+Monday had been about the exam pages and
+the patterns.
+
+00:01:02.800 --> 00:01:07.160
+Walk through this diagram: memory aid: the
+purchasing ladder, from no commitment to
+
+00:01:07.160 --> 00:01:11.310
+deepest discount. Trace how each step
+connects directly to the chapter's design
+
+00:01:11.310 --> 00:01:11.940
+constraints.
+
+00:01:22.433 --> 00:01:27.060
+Walk through this diagram: the cold path
+and the warm path of one function, and the
+
+00:01:27.060 --> 00:01:31.184
+three fixes. Trace how each step connects
+directly to the chapter's design
+
+00:01:31.184 --> 00:01:31.853
+constraints.
+
+00:01:42.367 --> 00:01:46.528
+Walk through this diagram: worked example
+with F3 values: from arrival rate and
+
+00:01:46.528 --> 00:01:50.689
+duration to concurrency and the limit.
+Trace how each step connects directly to
+
+00:01:50.689 --> 00:01:52.427
+the chapter's design constraints.
+
+00:02:02.933 --> 00:02:07.418
+Walk through this diagram: decision aid:
+three questions in order pick the compute
+
+00:02:07.418 --> 00:02:11.137
+model. Trace how each step connects
+directly to the chapter's design
+
+00:02:11.137 --> 00:02:11.793
+constraints.
+
+00:02:22.300 --> 00:02:26.200
+Walk through this diagram: failure
+behaviour: one zone is lost at peak, and
+
+00:02:26.200 --> 00:02:30.412
+nothing waits for a pager. Trace how each
+step connects directly to the chapter's
+
+00:02:30.412 --> 00:02:31.400
+design constraints.
+
+00:02:42.233 --> 00:02:45.997
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:45.997 --> 00:02:47.493
+failure modes before moving on.
+
+00:02:48.667 --> 00:02:53.064
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:53.064 --> 00:02:54.177
+Plain-English first?
+
+00:03:01.567 --> 00:03:05.341
+Tuesday of the third week began with a
+sentence Maya Chen had been avoiding since
+
+00:03:05.341 --> 00:03:06.087
+Monday evening .
+
+00:03:07.300 --> 00:03:11.744
+The code of this section has three jobs,
+and nothing in it calls AWS. The first
+
+00:03:11.744 --> 00:03:16.188
+block reproduces the shared kit's figure
+F3, so that the concurrency table, the
+
+00:03:16.188 --> 00:03:19.450
+cold-start table and the crossover are not
+taken on trust.
+
+00:03:20.600 --> 00:03:24.879
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:24.879 --> 00:03:25.800
+before moving on.
+
+00:03:26.967 --> 00:03:31.557
+Learn the spectrum as a trade of toil
+against price and limits, and say which
+
+00:03:31.557 --> 00:03:36.326
+characteristic of the workload decides
+each move: duration and statelessness for
+
+00:03:36.326 --> 00:03:41.155
+Lambda, sustained load and memory state
+for containers, hardware or licence needs
+
+00:03:41.155 --> 00:03:46.163
+for instances. Learn the concurrency rule
+and use it for every Lambda question: rate
+
+00:03:46.163 --> 00:03:50.157
+times duration, compared with the pool and
+with ten times the pool.
+
+00:03:51.300 --> 00:03:54.860
+Learn the purchase ladder and the habit of
+committing only to the floor.
+
+00:03:56.033 --> 00:04:01.092
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:01.092 --> 00:04:02.673
+focus on / what to avoid?
+
+00:04:10.067 --> 00:04:14.149
+Learn the spectrum as a trade of toil
+against price and limits, and say which
+
+00:04:14.149 --> 00:04:16.747
+characteristic of the workload decides
+each move.
+
+00:04:17.933 --> 00:04:24.060
+Close the page and answer from memory.
+What is the rule that turns a request rate
+
+00:04:24.060 --> 00:04:30.035
+and a duration into Lambda concurrency,
+and what are the concurrency figures at
+
+00:04:30.035 --> 00:04:36.085
+50, 500 and 5,000 requests a second in F3
+with and without cold starts (10.0 and
+
+00:04:36.085 --> 00:04:39.413
+10.8; 100.0 and 108.0; 1,000.0 and
+1,080.0)?
+
+00:04:40.533 --> 00:04:44.568
+Which two limits must a Lambda design
+pass, and why does a very short function
+
+00:04:44.568 --> 00:04:45.913
+meet one before the other?
+
+00:04:47.067 --> 00:04:52.395
+Lock 2.5 Compute on AWS: EC2, Lambda and
+the Control-Against-Abstraction Spectrum
+
+00:04:52.395 --> 00:04:57.263
+in with the memory hook C, L, C, A. C
+stands for Compute: clarify the core
+
+00:04:57.263 --> 00:05:01.868
+workload requirements and boundaries. L
+stands for Lambda: compare the
+
+00:05:01.868 --> 00:05:06.802
+architectural trade-offs and failure
+modes. C stands for Control: trace the
+
+00:05:06.802 --> 00:05:11.867
+end-to-end request and data flow. A stands
+for Against: validate reliability,
+
+00:05:11.867 --> 00:05:13.907
+security, and cost assumptions.
+
+00:05:14.500 --> 00:05:18.567
+Close your eyes and say C, L, C, A back to
+yourself before moving to the next
+
+00:05:18.567 --> 00:05:18.990
+chapter.
