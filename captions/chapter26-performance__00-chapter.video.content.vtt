@@ -1,919 +1,2551 @@
 WEBVTT
 
-00:00:00.140 --> 00:00:04.840
-Welcome to Chapter 26, Performance
-Optimization for AI Systems.
+00:00:00.500 --> 00:00:05.387
+Welcome to Chapter 26: Performance
+Optimization for AI Systems. Across 24
 
-00:00:05.720 --> 00:00:10.740
-Across 24 topics, we will cover every core
-mechanism, failure mode and
+00:00:05.387 --> 00:00:10.608
+sections and all 122 book diagrams, we
+will walk through every core mechanism,
 
-00:00:10.740 --> 00:00:15.420
-architectural decision, with spaced recall
-checks and a chapter memory hook at
+00:00:10.608 --> 00:00:16.030
+failure mode, and architectural decision,
+with spaced recall checks and a chapter
 
-00:00:15.420 --> 00:00:15.720
-the end.
+00:00:16.030 --> 00:00:17.570
+memory hook at the end.
 
-00:00:16.540 --> 00:00:21.760
-Chapter 26 opens on Sunday night, with
-Maya Chen facing six performance
+00:00:18.067 --> 00:00:22.925
+Chapter 26 opens on Sunday night with Maya
+Chen facing six performance questions for
 
-00:00:21.760 --> 00:00:27.280
-questions for the dispute ticket
-classifier, which sorts 2.4 million
-merchant
+00:00:22.925 --> 00:00:27.494
+the dispute-ticket classifier, which sorts
+2.4 million merchant tickets a month
 
-00:00:27.280 --> 00:00:31.920
-tickets a month month, through 12 rules
-with about 4% hard cases.
+00:00:27.494 --> 00:00:32.178
+through twelve rules with about 4 percent
+hard cases. Every change this week must
 
-00:00:32.900 --> 00:00:37.160
-Every change this week must prove where
-the seconds go and what survives under
+00:00:32.178 --> 00:00:35.417
+prove where the seconds go and what
+survives under load.
 
-00:00:37.160 --> 00:00:37.460
-load.
-
-00:00:38.440 --> 00:00:43.300
+00:00:36.233 --> 00:00:40.855
 Follow how Maya turns six Sunday
-performance questions into a measured end-
-to
+performance questions into a measured,
 
-00:00:43.300 --> 00:00:44.640
--end optimization week.
+00:00:40.855 --> 00:00:42.743
+end-to-end optimization week.
 
-00:00:55.750 --> 00:01:00.370
+00:00:53.233 --> 00:00:57.556
+Take a look at this diagram from the book
+on One spine, and where each gap leads. It
+
+00:00:57.556 --> 00:01:01.672
+traces the flow starting at Measure one
+request waterfall, critical path, moving
+
+00:01:01.672 --> 00:01:05.891
+through Does the change touch the critical
+path?, and ending at Reopen it when the
+
+00:01:05.891 --> 00:01:09.853
+traffic or model changes. Notice how each
+step connects directly to the next.
+
+00:01:20.367 --> 00:01:24.889
+Take a look at this diagram from the book
+on 26.0 The Story That Frames This
+
+00:01:24.889 --> 00:01:29.590
+Chapter. It traces the flow starting at A
+blank box for seconds, moving through
+
+00:01:29.590 --> 00:01:34.291
+Stream the answer 26.5, and ending at Find
+the knee 26.14. Notice how each step
+
+00:01:34.291 --> 00:01:36.077
+connects directly to the next.
+
+00:01:46.567 --> 00:01:50.567
+Take a look at this diagram from the book
+on Latency, throughput and cost: three
+
+00:01:50.567 --> 00:01:54.367
+questions that look like one. It traces
+the flow starting at Make it faster,
+
+00:01:54.367 --> 00:01:58.317
+moving through Which question is being
+asked?, and ending at Decide with a gate
+
+00:01:58.317 --> 00:02:01.567
+and a budget. Notice how each step
+connects directly to the next.
+
+00:02:12.067 --> 00:02:15.604
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:02:15.604 --> 00:02:19.427
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:02:19.427 --> 00:02:23.299
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:02:23.299 --> 00:02:25.737
+Notice how each step connects directly to
+the next.
+
+00:02:36.233 --> 00:02:40.106
+Take a look at this diagram from the book
+on 26.0 The Story That Frames This
+
+00:02:40.106 --> 00:02:44.131
+Chapter. It traces the flow starting at A
+service feels slow or costs too much,
+
+00:02:44.131 --> 00:02:48.156
+moving through Is there a trace of one
+whole request?, and ending at Change one
+
+00:02:48.156 --> 00:02:52.283
+thing, measure before, after. Notice how
+each step connects directly to the next.
+
+00:03:03.100 --> 00:03:08.937
 Before tuning any AI service, trace where
-every second goes and define the
+every second goes and define the proof
 
-00:01:00.370 --> 00:01:02.410
-proof each optimization must pass.
+00:03:08.937 --> 00:03:10.980
+each optimization must pass.
 
-00:01:02.410 --> 00:01:08.170
-Chapter 26's quick reference table defines
-17 performance terms.
+00:03:12.133 --> 00:03:17.503
+Chapter 26's quick-reference table defines
+seventeen performance terms—from time to
 
-00:01:08.910 --> 00:01:13.730
-From time to first token, inter-token
-latency and caching layers through model
+00:03:17.503 --> 00:03:22.355
+first token, inter-token latency, and
+caching layers through model routing,
 
-00:01:13.730 --> 00:01:15.150
-routing, quantization,
+00:03:22.355 --> 00:03:27.013
+quantization, key-value caches,
+PagedAttention, and continuous batching.
 
-00:01:15.970 --> 00:01:19.650
-key value caches, page detention and
-continuous batching.
-
-00:01:20.810 --> 00:01:25.810
+00:03:28.133 --> 00:03:33.319
 Shared vocabulary separates user-perceived
-latency from GPU throughput and
+latency from GPU throughput and keeps
 
-00:01:25.810 --> 00:01:27.450
-keeps every optimization grounded.
+00:03:33.319 --> 00:03:35.133
+every optimization grounded.
 
-00:01:28.510 --> 00:01:34.470
+00:03:36.300 --> 00:03:41.458
 Section 26.1 builds the latency budget by
-by tracing one request end to end.
+tracing one request end to end. When Maya
 
-00:01:35.390 --> 00:01:40.690
-When Maya maps the waterfall, the model's
-own reading and writing takes 91% of
+00:03:41.458 --> 00:03:46.120
+maps the waterfall, the model's own
+reading and writing takes 91 percent of
 
-00:01:40.690 --> 00:01:44.630
+00:03:46.120 --> 00:03:51.340
 the request, proving why you must find the
-critical path before optimizing
+critical path before optimizing anything.
 
-00:01:44.630 --> 00:01:45.370
-anything.
+00:03:52.133 --> 00:03:56.857
+Map the critical path first so every
+optimization targets the steps that
 
-00:01:46.250 --> 00:01:47.890
-Map the critical path first.
+00:03:56.857 --> 00:03:58.693
+actually move total latency.
 
-00:01:48.690 --> 00:01:52.450
-So every optimization targets the steps
-that actually move total latency.
+00:04:09.200 --> 00:04:14.289
+Take a look at this diagram from the book
+on The waterfall: start, end, slack and
 
-00:02:03.770 --> 00:02:05.490
-Find the seconds before you spend effort,
+00:04:14.289 --> 00:04:19.000
+the critical path. It traces the flow
+starting at auth 8 ms, moving through
 
-00:02:06.210 --> 00:02:08.690
+00:04:19.000 --> 00:04:24.215
+screen 12 ms, and ending at format 12 ms.
+Notice how each step connects directly to
+
+00:04:24.215 --> 00:04:24.780
+the next.
+
+00:04:35.267 --> 00:04:41.261
+Take a look at this diagram from the book
+on What a change is worth. It traces the
+
+00:04:41.261 --> 00:04:47.328
+flow starting at One request — 3,273 ms,
+moving through Take away the overlap saves
+
+00:04:47.328 --> 00:04:53.248
+minus 60 ms, and ending at Half the answer
+tokens saves 1,320 ms. Notice how each
+
+00:04:53.248 --> 00:04:55.807
+step connects directly to the next.
+
+00:05:06.300 --> 00:05:11.541
+Take a look at this diagram from the book
+on 26.1 The Latency Budget — Find the
+
+00:05:11.541 --> 00:05:17.114
+Seconds Before You Spend Effort. It traces
+the flow starting at Cache hit skips four
+
+00:05:17.114 --> 00:05:22.488
+retrieval steps, moving through embed 45
+ms on the path, and ending at User saves
+
+00:05:22.488 --> 00:05:27.000
+245 ms, not 305. Notice how each step
+connects directly to the next.
+
+00:05:37.500 --> 00:05:41.649
+Take a look at this diagram from the book
+on Slack is a budget, and a gain stops
+
+00:05:41.649 --> 00:05:45.797
+where another path takes over. It traces
+the flow starting at Is the step on the
+
+00:05:45.797 --> 00:05:50.101
+critical path?, moving through Leave it —
+its slack hides any change, and ending at
+
+00:05:50.101 --> 00:05:54.250
+The gain is the full change. Notice how
+each step connects directly to the next.
+
+00:06:04.767 --> 00:06:14.842
+Take a look at this diagram from the book
+on One trace is one sample: the budget is
+
+00:06:14.842 --> 00:06:23.946
+a distribution. It traces the flow
+starting at 1,000 requests — 990 at 1 s,
+
+00:06:23.946 --> 00:06:33.900
+10 at 30 s, moving through Mean 1,290 ms —
+looks mildly slow, and ending at Do not
+
+00:06:33.900 --> 00:06:43.247
+set a target on the mean. Notice how each
+step connects directly to the next.
+
+00:06:53.733 --> 00:06:58.876
+Take a look at this diagram from the book
+on 26.1 The Latency Budget — Find the
+
+00:06:58.876 --> 00:07:04.343
+Seconds Before You Spend Effort. It traces
+the flow starting at A latency complaint,
+
+00:07:04.343 --> 00:07:09.355
+moving through More than two steps, or
+more than one engineer?, and ending at
+
+00:07:09.355 --> 00:07:14.498
+Change one thing, then measure again.
+Notice how each step connects directly to
+
+00:07:14.498 --> 00:07:15.083
+the next.
+
+00:07:25.933 --> 00:07:29.759
+Find the seconds before you spend effort:
 trace the waterfall and target the
+
+00:07:29.759 --> 00:07:30.463
 critical path.
 
-00:02:09.490 --> 00:02:15.130
+00:07:31.633 --> 00:07:36.776
 Section 26.2 stops the service from paying
-twice for the same work by layering
+twice for the same work by layering four
 
-00:02:15.130 --> 00:02:19.970
-four caches in order from strictest exact
-match caches through semantic
+00:07:36.776 --> 00:07:41.918
+caches in order—from strictest exact-match
+caches through semantic response caching
 
-00:02:19.970 --> 00:02:24.430
-response caching down to provider side
-prefix caching with strict key
+00:07:41.918 --> 00:07:45.883
+down to provider-side prefix caching—with
+strict key versioning.
 
-00:02:24.430 --> 00:02:24.990
-versioning.
-
-00:02:25.730 --> 00:02:29.910
+00:07:46.700 --> 00:07:52.299
 Meet each request with the strictest cache
-first then fall through to semantic
+first, then fall through to semantic and
 
-00:02:29.910 --> 00:02:31.450
-and provider prefix caches.
+00:07:52.299 --> 00:07:53.850
+provider prefix caches.
 
-00:02:42.460 --> 00:02:43.240
-Never pay twice
+00:08:04.367 --> 00:08:10.660
+Take a look at this diagram from the book
+on Which step each cache can touch. It
 
-00:02:43.240 --> 00:02:48.840
-for identical work.
+00:08:10.660 --> 00:08:16.559
+traces the flow starting at Ten steps,
+3,273 ms; decode is 2,640 ms, moving
 
-00:02:49.900 --> 00:02:55.540
+00:08:16.559 --> 00:08:22.459
+through Retrieval cache hit skips four
+steps — 245 ms, and ending at Only a
+
+00:08:22.459 --> 00:08:28.673
+stored answer removes the decode. Notice
+how each step connects directly to the
+
+00:08:28.673 --> 00:08:29.067
+next.
+
+00:08:39.567 --> 00:08:45.172
+Take a look at this diagram from the book
+on Layout decides whether the cache earns
+
+00:08:45.172 --> 00:08:50.643
+anything. It traces the flow starting at
+Six requests, 25.44 units with no cache,
+
+00:08:50.643 --> 00:08:56.046
+moving through A — rules, tools, policy
+first; breakpoint after, and ending at 0
+
+00:08:56.046 --> 00:09:00.707
+hits 31.74 units. Notice how each step
+connects directly to the next.
+
+00:09:11.200 --> 00:09:16.953
+Take a look at this diagram from the book
+on Lifetime: a gap longer than the
+
+00:09:16.953 --> 00:09:22.706
+lifetime is a write. It traces the flow
+starting at 0 s — write 4.990 units,
+
+00:09:22.706 --> 00:09:28.610
+moving through 100 s — hit 1.540 units,
+and ending at 4 hits, 2 writes — 16.14
+
+00:09:28.610 --> 00:09:33.000
+units. Notice how each step connects
+directly to the next.
+
+00:09:43.500 --> 00:09:48.280
+Take a look at this diagram from the book
+on The habit: read the usage fields and
+
+00:09:48.280 --> 00:09:53.179
+compute the hit rate. It traces the flow
+starting at Usage fields of the last day's
+
+00:09:53.179 --> 00:09:57.841
+responses, moving through Creation and
+read both zero?, and ending at Healthy —
+
+00:09:57.841 --> 00:10:02.740
+chart the read share every day. Notice how
+each step connects directly to the next.
+
+00:10:13.233 --> 00:10:18.271
+Take a look at this diagram from the book
+on 26.2 Caching — Stop Paying Twice for
+
+00:10:18.271 --> 00:10:23.494
+the Same Work. It traces the flow starting
+at 16 queries, 5 intents, 3 users, moving
+
+00:10:23.494 --> 00:10:28.718
+through Threshold 0.80 — 12 hits, 6 false,
+and ending at No threshold separates them
+
+00:10:28.718 --> 00:10:33.133
+from the true hits. Notice how each step
+connects directly to the next.
+
+00:10:43.633 --> 00:10:48.860
+Take a look at this diagram from the book
+on Choosing among the layers, and what
+
+00:10:48.860 --> 00:10:53.957
+must be true before each. It traces the
+flow starting at A response to cache?,
+
+00:10:53.957 --> 00:10:59.445
+moving through Personal or per-user data?,
+and ending at Skip the answer cache; keep
+
+00:10:59.445 --> 00:11:03.953
+the prefix cache. Notice how each step
+connects directly to the next.
+
+00:11:14.467 --> 00:11:19.327
+Take a look at this diagram from the book
+on 26.2 Caching — Stop Paying Twice for
+
+00:11:19.327 --> 00:11:24.427
+the Same Work. It traces the flow starting
+at Do you know how often requests repeat?,
+
+00:11:24.427 --> 00:11:29.407
+moving through Measure first — a week of
+real queries, and ending at Use the prompt
+
+00:11:29.407 --> 00:11:34.387
+cache and chart the read share. Notice how
+each step connects directly to the next.
+
+00:11:45.233 --> 00:11:50.743
+Never pay twice for identical work: layer
+exact, semantic, and prefix caches with
+
+00:11:50.743 --> 00:11:51.763
+versioned keys.
+
+00:11:52.933 --> 00:11:59.109
 Why does Section 26.1 insist on building a
-per-step latency waterfall
+per-step latency waterfall before tuning
 
-00:02:55.540 --> 00:02:57.820
-before tuning any optimisation?
+00:11:59.109 --> 00:12:00.373
+any optimization?
 
-00:03:05.570 --> 00:03:09.210
+00:12:07.767 --> 00:12:12.371
 Because only steps on the critical path
-reduce end-to-end latency.
+reduce end-to-end latency. In Maya's
 
-00:03:10.150 --> 00:03:15.190
-In Myers' baseline trace, the model itself
-took 91 per cent of the request, so
+00:12:12.371 --> 00:12:17.278
+baseline trace, the model itself took 91
+percent of the request, so tracing first
 
-00:03:15.190 --> 00:03:19.030
-tracing first keeps effort focused where
-seconds actually live.
+00:12:17.278 --> 00:12:20.247
+keeps effort focused where seconds
+actually live.
 
-00:03:19.970 --> 00:03:23.890
+00:12:21.433 --> 00:12:26.412
 Section 26.3 tackles the requests that
-miss every cache.
+miss every cache. Instead of sending every
 
-00:03:24.950 --> 00:03:29.290
-Instead of sending every ticket to the
-largest model, Maya routes routine cases
+00:12:26.412 --> 00:12:31.328
+ticket to the largest model, Maya routes
+routine cases to smaller tiers and only
 
-00:03:29.290 --> 00:03:33.570
-to smaller tiers and only widens the fast
-lane when a quality gate confirms
+00:12:31.328 --> 00:12:35.323
+widens the fast lane when a quality gate
+confirms accuracy holds.
 
-00:03:33.570 --> 00:03:34.530
-accuracy holds.
-
-00:03:35.450 --> 00:03:39.870
+00:12:36.133 --> 00:12:40.613
 Route each ticket to the smallest model
-that passes your quality gate and
+that passes your quality gate, and
 
-00:03:39.870 --> 00:03:40.930
+00:12:40.613 --> 00:12:41.823
 escalate hard cases.
 
-00:03:52.020 --> 00:03:56.480
-Match model size to ticket difficulty and
+00:12:52.333 --> 00:12:57.363
+Take a look at this diagram from the book
+on 26.3 Model Routing — The Right Model
+
+00:12:57.363 --> 00:13:01.772
+for Each Query. It traces the flow
+starting at Twenty declared queries,
+
+00:13:01.772 --> 00:13:06.988
+moving through Router — guess first, then
+call one tier, and ending at Both fail the
+
+00:13:06.988 --> 00:13:11.893
+gate within 1 of all large. Notice how
+each step connects directly to the next.
+
+00:13:22.400 --> 00:13:27.956
+Take a look at this diagram from the book
+on What a toy router cannot tell you. It
+
+00:13:27.956 --> 00:13:33.579
+traces the flow starting at Large tier 20
+units, 2200 ms, moving through Mid tier 4
+
+00:13:33.579 --> 00:13:39.067
+units, 900 ms, and ending at Send those
+tickets one tier up. Notice how each step
+
+00:13:39.067 --> 00:13:41.100
+connects directly to the next.
+
+00:13:51.600 --> 00:13:57.050
+Take a look at this diagram from the book
+on 26.3 Model Routing — The Right Model
+
+00:13:57.050 --> 00:14:02.096
+for Each Query. It traces the flow
+starting at Figure F8, the five queries,
+
+00:14:02.096 --> 00:14:07.277
+moving through q9 — hard, guessed easy
+router — wrong, and ending at 18 of 20
+
+00:14:07.277 --> 00:14:12.660
+both times, one miss shared. Notice how
+each step connects directly to the next.
+
+00:14:23.167 --> 00:14:27.631
+Take a look at this diagram from the book
+on 26.3 Model Routing — The Right Model
+
+00:14:27.631 --> 00:14:31.710
+for Each Query. It traces the flow
+starting at Considering routing, moving
+
+00:14:31.710 --> 00:14:36.175
+through Do queries differ in difficulty?,
+and ending at Keep tickets on the large
+
+00:14:36.175 --> 00:14:39.317
+tier. Notice how each step connects
+directly to the next.
+
+00:14:49.833 --> 00:14:55.477
+Take a look at this diagram from the book
+on 26.3 Model Routing — The Right Model
+
+00:14:55.477 --> 00:15:00.633
+for Each Query. It traces the flow
+starting at Threshold 70 18 of 20, 96.0
+
+00:15:00.633 --> 00:15:06.416
+units, moving through Gate within 1 of all
+large?, and ending at Same quality, more
+
+00:15:06.416 --> 00:15:11.363
+units — stop at 90. Notice how each step
+connects directly to the next.
+
+00:15:22.200 --> 00:15:26.538
+Match model size to ticket difficulty, and
 widen the fast route only when your
 
-00:03:56.480 --> 00:03:57.620
-quality gate passes. classes.
+00:15:26.538 --> 00:15:27.650
+quality gate passes.
 
-00:03:58.660 --> 00:04:03.860
+00:15:28.800 --> 00:15:33.808
 Section 26.4 shifts from which model runs
-to how much it reads and writes.
+to how much it reads and writes. Because
 
-00:04:04.920 --> 00:04:08.480
-Because output tokens are generated
-sequentially, tightening bloated prompts
+00:15:33.808 --> 00:15:38.206
+output tokens are generated sequentially,
+tightening bloated prompts and
 
-00:04:08.480 --> 00:04:11.820
-and constraining verbose outputs cuts both
-latency and cost.
+00:15:38.206 --> 00:15:43.153
+constraining verbose outputs cuts both
+latency and cost—provided every cut passes
 
-00:04:12.660 --> 00:04:14.600
-Provided every cut passes your eval check.
+00:15:43.153 --> 00:15:44.130
+your eval check.
 
-00:04:15.460 --> 00:04:16.660
-Spend tokens like money.
+00:15:44.933 --> 00:15:50.072
+Spend tokens like money: trim prompt
+bloat, constrain output length, and verify
 
-00:04:17.460 --> 00:04:19.580
-Trim prompts bloat, constrain output
-length,
+00:15:50.072 --> 00:15:51.633
+quality after every cut.
 
-00:04:37.560 --> 00:04:39.580
-and verify quality verify every cut
-against evals.
+00:16:02.133 --> 00:16:07.268
+Take a look at this diagram from the book
+on The four-characters rule, and why it is
 
-00:04:40.640 --> 00:04:43.580
+00:16:07.268 --> 00:16:12.035
+only a rule. It traces the flow starting
+at INPUT tokens prefill phase, moving
+
+00:16:12.035 --> 00:16:17.047
+through Read together 0.25 ms each, and
+ending at Both are declared kit rates, not
+
+00:16:17.047 --> 00:16:20.653
+prices. Notice how each step connects
+directly to the next.
+
+00:16:31.167 --> 00:16:36.330
+Take a look at this diagram from the book
+on 26.4 Prompt and Output Optimization —
+
+00:16:36.330 --> 00:16:41.431
+Spend Tokens Like Money. It traces the
+flow starting at Audit one request, moving
+
+00:16:41.431 --> 00:16:46.405
+through System prompt — repeated or stray
+instructions?, and ending at Undo it.
+
+00:16:46.405 --> 00:16:49.617
+Notice how each step connects directly to
+the next.
+
+00:17:00.100 --> 00:17:06.346
+Take a look at this diagram from the book
+on 26.4 Prompt and Output Optimization —
+
+00:17:06.346 --> 00:17:12.515
+Spend Tokens Like Money. It traces the
+flow starting at 13th request, 12 turns of
+
+00:17:12.515 --> 00:17:18.608
+history, moving through Keep all 1800
+tokens, 4 of 4, 4.140 units, and ending at
+
+00:17:18.608 --> 00:17:24.930
+Pinned facts — 4 of 4 at 3.380. Notice how
+each step connects directly to the next.
+
+00:17:35.433 --> 00:17:40.155
+Take a look at this diagram from the book
+on 26.4 Prompt and Output Optimization —
+
+00:17:40.155 --> 00:17:44.590
+Spend Tokens Like Money. It traces the
+flow starting at A high bill or a slow
+
+00:17:44.590 --> 00:17:49.254
+answer, moving through Which side holds
+the tokens — input or output?, and ending
+
+00:17:49.254 --> 00:17:53.573
+at Put the tokens back. Notice how each
+step connects directly to the next.
+
+00:18:04.067 --> 00:18:10.622
+Take a look at this diagram from the book
+on 26.4 Prompt and Output Optimization —
+
+00:18:10.622 --> 00:18:16.777
+Spend Tokens Like Money. It traces the
+flow starting at Baseline 7.140 units,
+
+00:18:16.777 --> 00:18:23.253
+7860 ms, moving through Cap the answer at
+300 4.140 units, 3060 ms, and ending at
+
+00:18:23.253 --> 00:18:29.488
+Parts of a bill add; whole-bill levers
+multiply. Notice how each step connects
+
+00:18:29.488 --> 00:18:31.167
+directly to the next.
+
+00:18:42.000 --> 00:18:46.917
+Output tokens drive decode latency—trim
+prompts, constrain outputs, and verify
+
+00:18:46.917 --> 00:18:48.430
+every cut against evals.
+
+00:18:49.600 --> 00:18:54.152
 In what order should caching layers meet a
-request?
+request, and why must every cache key be
 
-00:04:44.120 --> 00:04:46.440
-And why must every cache key be versioned?
+00:18:54.152 --> 00:18:54.700
+versioned?
 
-00:04:53.770 --> 00:04:58.610
+00:19:02.100 --> 00:19:06.973
 Layer exact response caching first, then
-semantic response caching, then
+semantic response caching, then provider
 
-00:04:58.610 --> 00:04:59.930
-provide a prefix caching.
+00:19:06.973 --> 00:19:11.727
+prefix caching. Version every key by
+prompt, model, and policy so updates never
 
-00:05:00.750 --> 00:05:05.230
-Version every key by prompt, model, and
-policy, so updates never serve stale
+00:19:11.727 --> 00:19:12.930
+serve stale answers.
 
-00:05:05.230 --> 00:05:05.650
-answers.
-
-00:05:07.070 --> 00:05:10.870
+00:19:14.133 --> 00:19:18.487
 Section 26.5 addresses the remaining work
-that cannot be removed.
+that cannot be removed. Overlap
 
-00:05:10.870 --> 00:05:14.370
-Overlap independent calls with async
-concurrency.
+00:19:18.487 --> 00:19:23.318
+independent calls with async concurrency,
+stream interactive answers so users see
 
-00:05:15.010 --> 00:05:19.690
-Stream interactive answers so users see
-text early and send non-urgent bulk
-
-00:05:19.690 --> 00:05:21.450
+00:19:23.318 --> 00:19:27.433
+text early, and send non-urgent bulk
 workloads to async batch queues.
 
-00:05:22.370 --> 00:05:28.350
-Stop waiting in line. Overlap independent
-IO, stream interactive answers and
+00:19:28.233 --> 00:19:33.248
+Stop waiting in line: overlap independent
+I/O, stream interactive answers, and batch
 
-00:05:28.350 --> 00:05:29.650
-batch background work.
+00:19:33.248 --> 00:19:34.203
+background work.
 
-00:05:40.410 --> 00:05:45.650
+00:19:44.700 --> 00:19:50.719
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:19:50.719 --> 00:19:56.519
+Streaming — Stop Waiting in Line. It
+traces the flow starting at Step starts at
+
+00:19:56.519 --> 00:20:02.611
+0 ms, moving through lookupticket 220 ms,
+slack 80, and ending at composeanswer 100
+
+00:20:02.611 --> 00:20:07.750
+ms, starts at 300. Notice how each step
+connects directly to the next.
+
+00:20:18.233 --> 00:20:23.404
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:20:23.404 --> 00:20:28.133
+Streaming — Stop Waiting in Line. It
+traces the flow starting at 40 queries
+
+00:20:28.133 --> 00:20:33.240
+start at the same moment, moving through
+Is there a semaphore?, and ending at All
+
+00:20:33.240 --> 00:20:38.473
+40 answered, never more than 5. Notice how
+each step connects directly to the next.
+
+00:20:48.967 --> 00:20:54.172
+Take a look at this diagram from the book
+on What the toys cannot tell you. It
+
+00:20:54.172 --> 00:20:59.377
+traces the flow starting at Model writes
+first token at 621 ms, moving through
+
+00:20:59.377 --> 00:21:04.983
+Server frames each token as an event, and
+ending at Pause of 808 ms, end at 4061 ms.
+
+00:21:04.983 --> 00:21:08.387
+Notice how each step connects directly to
+the next.
+
+00:21:18.900 --> 00:21:24.423
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:21:24.423 --> 00:21:29.475
+Streaming — Stop Waiting in Line. It
+traces the flow starting at Waiting in
+
+00:21:29.475 --> 00:21:35.066
+line, moving through Concurrency idle time
+between independent calls, and ending at
+
+00:21:35.066 --> 00:21:40.724
+Saves nothing in total, only what is seen.
+Notice how each step connects directly to
+
+00:21:40.724 --> 00:21:41.330
+the next.
+
+00:21:51.833 --> 00:21:56.915
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:21:56.915 --> 00:22:01.748
+Streaming — Stop Waiting in Line. It
+traces the flow starting at A caller adds
+
+00:22:01.748 --> 00:22:06.644
+one text, moving through Put it in the
+buffer with a future, and ending at Each
+
+00:22:06.644 --> 00:22:11.726
+future gets its own result or the error.
+Notice how each step connects directly to
+
+00:22:11.726 --> 00:22:12.283
+the next.
+
+00:22:22.767 --> 00:22:28.224
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:22:28.224 --> 00:22:33.283
+Streaming — Stop Waiting in Line. It
+traces the flow starting at A workload,
+
+00:22:33.283 --> 00:22:38.341
+moving through Is a person watching a
+screen?, and ending at Batch endpoint,
+
+00:22:38.341 --> 00:22:43.067
+match by custom id. Notice how each step
+connects directly to the next.
+
+00:22:53.567 --> 00:22:58.338
+Take a look at this diagram from the book
+on 26.5 Async Concurrency, Batching, and
+
+00:22:58.338 --> 00:23:02.935
+Streaming — Stop Waiting in Line. It
+traces the flow starting at A slow request
+
+00:23:02.935 --> 00:23:07.823
+or a big job, moving through Do the calls
+depend on each other?, and ending at Batch
+
+00:23:07.823 --> 00:23:11.897
+it if it can wait. Notice how each step
+connects directly to the next.
+
+00:23:22.733 --> 00:23:26.655
 Overlap independent work, stream
-interactive replies early and push offline
+interactive replies early, and push
 
-00:05:45.650 --> 00:05:47.270
-volume to batch queues.
+00:23:26.655 --> 00:23:28.443
+offline volume to batch queues.
 
-00:05:48.170 --> 00:05:53.390
+00:23:29.600 --> 00:23:35.211
 Section 26.6 uncovers a hidden tax that
-basic waterfalls miss.
+basic waterfalls miss: creating a new HTTP
 
-00:05:54.150 --> 00:05:59.370
-Creating a new HTTP client per call
-repeats TCP and TLS
-
-00:05:59.370 --> 00:06:04.250
+00:23:35.211 --> 00:23:40.137
+client per call repeats TCP and TLS
 handshakes. Sharing a properly sized
+
+00:23:40.137 --> 00:23:45.200
 connection pool removes that overhead
+while surfacing queue waits cleanly.
 
-00:06:04.250 --> 00:06:07.510
-while surfacing Q-weights cleanly.
-
-00:06:07.510 --> 00:06:13.350
+00:23:46.000 --> 00:23:51.783
 Reuse warm connections via a shared pool
-so every model call skips the TCP and
+so every model call skips the TCP and TLS
 
-00:06:13.350 --> 00:06:14.610
-TLS TLS handshake tax.
+00:23:51.783 --> 00:23:52.770
+handshake tax.
 
-00:06:25.720 --> 00:06:27.120
-Stop paying the handshake tax.
+00:24:03.267 --> 00:24:08.429
+Take a look at this diagram from the book
+on 26.6 Connection Pooling — Stop Paying
 
-00:06:27.820 --> 00:06:33.040
-Share one warm HTTP connection pool with
-clear size and timeout bounds.
+00:24:08.429 --> 00:24:13.403
+the Handshake Tax. It traces the flow
+starting at One HTTP call, moving through
 
-00:06:34.120 --> 00:06:39.000
+00:24:13.403 --> 00:24:18.377
+Pool — wait for a free connection, and
+ending at A hung call holds a connection
+
+00:24:18.377 --> 00:24:22.407
+for minutes. Notice how each step connects
+directly to the next.
+
+00:24:32.900 --> 00:24:37.634
+Take a look at this diagram from the book
+on 26.6 Connection Pooling — Stop Paying
+
+00:24:37.634 --> 00:24:42.253
+the Handshake Tax. It traces the flow
+starting at Service starts, moving through
+
+00:24:42.253 --> 00:24:46.583
+Build one client with explicit settings,
+and ending at New pool each call —
+
+00:24:46.583 --> 00:24:50.740
+handshake each call. Notice how each step
+connects directly to the next.
+
+00:25:01.233 --> 00:25:07.297
+Take a look at this diagram from the book
+on 26.6 Connection Pooling — Stop Paying
+
+00:25:07.297 --> 00:25:13.065
+the Handshake Tax. It traces the flow
+starting at 50 requests at 0 ms, service
+
+00:25:13.065 --> 00:25:19.350
+1000 ms, moving through First 10 — open 10
+connections, served at 1100, and ending at
+
+00:25:19.350 --> 00:25:25.118
+Pool of 50 serves all 50 at 1100 ms.
+Notice how each step connects directly to
+
+00:25:25.118 --> 00:25:25.783
+the next.
+
+00:25:36.300 --> 00:25:40.903
+Take a look at this diagram from the book
+on 26.6 Connection Pooling — Stop Paying
+
+00:25:40.903 --> 00:25:45.113
+the Handshake Tax. It traces the flow
+starting at A service that makes many
+
+00:25:45.113 --> 00:25:49.660
+calls, moving through Is the client built
+once and shared?, and ending at Look at
+
+00:25:49.660 --> 00:25:54.375
+held connections — read timeout, deadline.
+Notice how each step connects directly to
+
+00:25:54.375 --> 00:25:54.880
+the next.
+
+00:26:05.367 --> 00:26:10.453
+Take a look at this diagram from the book
+on 26.6 Connection Pooling — Stop Paying
+
+00:26:10.453 --> 00:26:14.981
+the Handshake Tax. It traces the flow
+starting at Requests arrive, moving
+
+00:26:14.981 --> 00:26:19.881
+through Semaphore — calls in flight, and
+ending at PoolTimeout — the call never
+
+00:26:19.881 --> 00:26:23.417
+left. Notice how each step connects
+directly to the next.
+
+00:26:34.233 --> 00:26:38.983
+Stop paying the handshake tax: share one
+warm HTTP connection pool with clear size
+
+00:26:38.983 --> 00:26:40.083
+and timeout bounds.
+
+00:26:41.233 --> 00:26:45.858
 Why does cutting unnecessary output tokens
-usually save more latency than
+usually save more latency than trimming
 
-00:06:39.000 --> 00:06:40.760
-trimming the same number of input tokens?
+00:26:45.858 --> 00:26:47.663
+the same number of input tokens?
 
-00:06:48.480 --> 00:06:52.460
+00:26:55.067 --> 00:26:59.448
 Because prompt tokens run in parallel
-during pre-fill, while output tokens are
+during prefill, while output tokens are
 
-00:06:52.460 --> 00:06:54.040
-generated sequentially one by
+00:26:59.448 --> 00:27:03.772
+generated sequentially one by one.
+Trimming verbose outputs cuts decode time
 
-00:06:54.040 --> 00:07:00.140
-one,
+00:27:03.772 --> 00:27:06.447
+directly—always verified against your eval
+set.
 
-00:07:00.140 --> 00:07:04.760
-trimming Section 26.7 turns every
-optimisation claim into evidence.
+00:27:07.633 --> 00:27:12.930
+Section 26.7 turns every optimization
+claim into evidence. Follow a strict
 
-00:07:05.720 --> 00:07:08.560
-Follow a strict measure, change, re-
-measure loop.
+00:27:12.930 --> 00:27:18.727
+measure, change, remeasure loop: isolate
+one variable at a time on representative
 
-00:07:09.320 --> 00:07:14.840
-I select one variable at a time on
-representative traffic and report P50, P95
+00:27:18.727 --> 00:27:23.809
+traffic, and report p50, p95, and p99
+percentiles instead of misleading
 
-00:07:14.840 --> 00:07:18.760
-and P99 per centiles instead of misleading
+00:27:23.809 --> 00:27:24.453
 averages.
 
-00:07:19.860 --> 00:07:21.240
-Keep optimisation honest.
+00:27:25.267 --> 00:27:29.320
+Keep optimization honest: measure
+baseline, change one lever, remeasure
 
-00:07:22.440 --> 00:07:22.720
-Measure baseline.
+00:27:29.320 --> 00:27:31.147
+percentiles, and verify quality.
 
-00:07:23.720 --> 00:07:24.260
-Change one lever.
+00:27:41.633 --> 00:27:47.451
+Take a look at this diagram from the book
+on 26.7 Benchmarking and Profiling — You
 
-00:07:25.000 --> 00:07:27.320
-Re-measure per centiles. And verify
-quality.
+00:27:47.451 --> 00:27:53.268
+Cannot Optimize What You Cannot. It traces
+the flow starting at Prompt sent t = 0,
 
-00:07:27.320 --> 00:07:28.280
-Every
+00:27:53.268 --> 00:27:59.086
+moving through TTFT first text at 621 ms
+queue, prefill, cold start, and ending at
 
-00:07:38.710 --> 00:07:44.450
-optimization is a hypothesis until a
-controlled benchmark proves P50, P95 and
+00:27:59.086 --> 00:28:04.903
+Report all three as percentiles never only
+the mean. Notice how each step connects
 
-00:07:44.450 --> 00:07:45.950
-P99 improved.
+00:28:04.903 --> 00:28:06.393
+directly to the next.
 
-00:07:47.510 --> 00:07:50.690
+00:28:16.900 --> 00:28:21.634
+Take a look at this diagram from the book
+on 26.7 Benchmarking and Profiling — You
+
+00:28:21.634 --> 00:28:26.311
+Cannot Optimize What You Cannot. It traces
+the flow starting at A 10 s stall at 2
+
+00:28:26.311 --> 00:28:30.988
+requests per second, moving through Open
+loop timetable keeps sending, and ending
+
+00:28:30.988 --> 00:28:35.838
+at The open loop, at the rate the service
+really sees. Notice how each step connects
+
+00:28:35.838 --> 00:28:37.050
+directly to the next.
+
+00:28:47.567 --> 00:28:52.573
+Take a look at this diagram from the book
+on 26.7 Benchmarking and Profiling — You
+
+00:28:52.573 --> 00:28:57.763
+Cannot Optimize What You Cannot. It traces
+the flow starting at You have a change and
+
+00:28:57.763 --> 00:29:02.892
+a question, moving through Is the question
+about the tail under load?, and ending at
+
+00:29:02.892 --> 00:29:07.777
+Revert it and look for the real cause.
+Notice how each step connects directly to
+
+00:29:07.777 --> 00:29:08.327
+the next.
+
+00:29:18.833 --> 00:29:24.542
+Take a look at this diagram from the book
+on 26.7 Benchmarking and Profiling — You
+
+00:29:24.542 --> 00:29:30.389
+Cannot Optimize What You Cannot. It traces
+the flow starting at Change — take 100 ms
+
+00:29:30.389 --> 00:29:36.168
+off every request, moving through Other 10
+requests mean 1,100 to 1,495, and ending
+
+00:29:36.168 --> 00:29:41.737
+at The same requests before and after.
+Notice how each step connects directly to
+
+00:29:41.737 --> 00:29:42.363
+the next.
+
+00:29:52.867 --> 00:29:57.559
+Take a look at this diagram from the book
+on 26.7 Benchmarking and Profiling — You
+
+00:29:57.559 --> 00:30:02.079
+Cannot Optimize What You Cannot. It traces
+the flow starting at A check failed,
+
+00:30:02.079 --> 00:30:06.828
+moving through Which one?, and ending at
+Change ONE thing and remeasure. Notice how
+
+00:30:06.828 --> 00:30:09.117
+each step connects directly to the next.
+
+00:30:19.933 --> 00:30:26.506
+Every optimization is a hypothesis until a
+controlled benchmark proves p50, p95, and
+
+00:30:26.506 --> 00:30:27.523
+p99 improved.
+
+00:30:28.700 --> 00:30:33.967
 Section 26.8 moves from code to geography.
-
-00:07:51.450 --> 00:07:55.710
 Network hops across regions set a hard
+
+00:30:33.967 --> 00:30:38.583
 latency floor, so co-locate your
+application, caches, and vector search
 
-00:07:55.710 --> 00:08:00.330
-application, caches and vector search near
-your model endpoints and push
-
-00:08:00.330 --> 00:08:01.810
+00:30:38.583 --> 00:30:42.940
+near your model endpoints, and push
 lightweight checks to the edge.
 
-00:08:02.530 --> 00:08:07.390
+00:30:43.733 --> 00:30:48.415
 Move work closer to the user and co-locate
-your stack with model endpoints to
+your stack with model endpoints to strip
 
-00:08:07.390 --> 00:08:08.530
-strip out network hops.
+00:30:48.415 --> 00:30:49.373
+out network hops.
 
-00:08:19.630 --> 00:08:23.750
-Code cannot beat cross region physics, co-
-locate your hot path and push
+00:30:59.867 --> 00:31:05.525
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
 
-00:08:23.750 --> 00:08:25.150
-lightweight work to the edge.
+00:31:05.525 --> 00:31:10.974
+Move the Work Closer to the User. It
+traces the flow starting at Far user, one
 
-00:08:26.510 --> 00:08:30.330
+00:31:10.974 --> 00:31:16.772
+model call new connection, moving through
+App beside the model first text 1,269 ms,
+
+00:31:16.772 --> 00:31:22.221
+and ending at App beside the model wins —
+1,309 vs 1,613. Notice how each step
+
+00:31:22.221 --> 00:31:24.317
+connects directly to the next.
+
+00:31:34.800 --> 00:31:39.462
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
+
+00:31:39.462 --> 00:31:43.894
+Move the Work Closer to the User. It
+traces the flow starting at Offered load
+
+00:31:43.894 --> 00:31:48.211
+rises from 2.0 to 3.2 per second, moving
+through CPU of one core 3.0 to 4.8
+
+00:31:48.211 --> 00:31:52.931
+percent, and ending at Scale before the
+queue grows. Notice how each step connects
+
+00:31:52.931 --> 00:31:54.140
+directly to the next.
+
+00:32:04.633 --> 00:32:08.625
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
+
+00:32:08.625 --> 00:32:12.271
+Move the Work Closer to the User. It
+traces the flow starting at The model
+
+00:32:12.271 --> 00:32:16.459
+provider's hardware, moving through Cannot
+move — choose the endpoint and its region,
+
+00:32:16.459 --> 00:32:20.599
+and ending at Moves to cheap machines that
+can resume. Notice how each step connects
+
+00:32:20.599 --> 00:32:21.633
+directly to the next.
+
+00:32:32.133 --> 00:32:36.138
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
+
+00:32:36.138 --> 00:32:39.946
+Move the Work Closer to the User. It
+traces the flow starting at A request to
+
+00:32:39.946 --> 00:32:43.704
+add a region or an edge layer, moving
+through Are there readers far from the
+
+00:32:43.704 --> 00:32:47.808
+current region?, and ending at Remeasure
+with the open loop of section 26.7. Notice
+
+00:32:47.808 --> 00:32:49.983
+how each step connects directly to the
+next.
+
+00:33:00.467 --> 00:33:06.722
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
+
+00:33:06.722 --> 00:33:12.669
+Move the Work Closer to the User. It
+traces the flow starting at Load 3.2 per
+
+00:33:12.669 --> 00:33:18.769
+second on 4 workers capacity is 2.97,
+moving through Help after 30 s worst wait
+
+00:33:18.769 --> 00:33:25.334
+8,075 ms, and ending at 8 workers from the
+start worst wait 6,000 ms. Notice how each
+
+00:33:25.334 --> 00:33:28.037
+step connects directly to the next.
+
+00:33:38.533 --> 00:33:43.917
+Take a look at this diagram from the book
+on 26.8 Cloud and Edge Infrastructure —
+
+00:33:43.917 --> 00:33:49.169
+Move the Work Closer to the User. It
+traces the flow starting at A workload for
+
+00:33:49.169 --> 00:33:54.287
+a machine that can be taken, moving
+through Can it stop and resume from saved
+
+00:33:54.287 --> 00:33:59.605
+progress?, and ending at Choose near the
+middle — every 200, 2,175 s. Notice how
+
+00:33:59.605 --> 00:34:02.263
+each step connects directly to the next.
+
+00:34:13.100 --> 00:34:18.354
+Code cannot beat cross-region physics—co-
+locate your hot path and push lightweight
+
+00:34:18.354 --> 00:34:19.430
+work to the edge.
+
+00:34:20.600 --> 00:34:26.937
 Section 26.9 drops below the application
-layer to weight precision.
+layer to weight precision. Quantizing from
 
-00:08:31.270 --> 00:08:36.090
-Quantizing from 16-bit down to 8-bit or
-4-bit formats like AWQ shrinks memory
+00:34:26.937 --> 00:34:33.273
+16-bit down to 8-bit or 4-bit formats like
+AWQ shrinks memory footprint, frees VRAM
 
-00:08:36.090 --> 00:08:39.790
-footprint, frees VRAM for KV caches and
-speeds decode.
+00:34:33.273 --> 00:34:38.770
+for KV caches, and speeds decode—always
+gated on your own task accuracy.
 
-00:08:40.770 --> 00:08:42.910
-Always gated on your own task accuracy.
+00:34:39.567 --> 00:34:44.633
+Smaller weight formats free GPU memory and
+speed decode, provided your own task eval
 
-00:08:43.970 --> 00:08:49.410
-Smaller weight formats, free GPU memory
-and speed decode provided your own task
+00:34:44.633 --> 00:34:45.237
+signs off.
 
-00:08:49.410 --> 00:08:50.350
-eval signs off.
+00:34:55.733 --> 00:35:01.094
+Take a look at this diagram from the book
+on 26.9 Quantization — Make the Model
 
-00:09:01.290 --> 00:09:03.870
+00:35:01.094 --> 00:35:06.319
+Small Enough to Fit. It traces the flow
+starting at 7 billion weights, moving
+
+00:35:06.319 --> 00:35:11.883
+through bf16 — 2 bytes each 13.0 GiB, and
+ending at A ceiling, never a prediction.
+
+00:35:11.883 --> 00:35:15.343
+Notice how each step connects directly to
+the next.
+
+00:35:25.833 --> 00:35:30.322
+Take a look at this diagram from the book
+on The gate on your own task. It traces
+
+00:35:30.322 --> 00:35:34.754
+the flow starting at Candidate format,
+moving through Which task?, and ending at
+
+00:35:34.754 --> 00:35:39.353
+Prefer fp8 for the strict task. Notice how
+each step connects directly to the next.
+
+00:35:49.867 --> 00:35:55.375
+Take a look at this diagram from the book
+on 26.9 Quantization — Make the Model
+
+00:35:55.375 --> 00:36:00.814
+Small Enough to Fit. It traces the flow
+starting at 70B model, one card 72 GiB
+
+00:36:00.814 --> 00:36:06.322
+usable, moving through bf16 — 130.4 GiB,
+and ending at Decide on our own golden
+
+00:36:06.322 --> 00:36:10.227
+set. Notice how each step connects
+directly to the next.
+
+00:36:20.733 --> 00:36:24.568
+Take a look at this diagram from the book
+on Three things that are all called
+
+00:36:24.568 --> 00:36:28.452
+quantisation. It traces the flow starting
+at Three things called quantisation,
+
+00:36:28.452 --> 00:36:32.486
+moving through Weights this section, and
+ending at Each needs its own gate on its
+
+00:36:32.486 --> 00:36:35.523
+own task. Notice how each step connects
+directly to the next.
+
+00:36:46.033 --> 00:36:50.472
+Take a look at this diagram from the book
+on 26.9 Quantization — Make the Model
+
+00:36:50.472 --> 00:36:54.967
+Small Enough to Fit. It traces the flow
+starting at Considering a smaller number
+
+00:36:54.967 --> 00:36:59.350
+format, moving through Do we host the
+model ourselves?, and ending at Stay one
+
+00:36:59.350 --> 00:37:02.833
+format up. Notice how each step connects
+directly to the next.
+
+00:37:13.333 --> 00:37:18.173
+Take a look at this diagram from the book
+on 26.9 Quantization — Make the Model
+
+00:37:18.173 --> 00:37:22.829
+Small Enough to Fit. It traces the flow
+starting at Golden set — 20 prompts,
+
+00:37:22.829 --> 00:37:27.853
+moving through Fake model for one method,
+and ending at Fail — stay up. Notice how
+
+00:37:27.853 --> 00:37:30.303
+each step connects directly to the next.
+
+00:37:41.133 --> 00:37:46.666
 Quantization makes models fit and run
-faster.
+faster—just never ship a smaller format
 
-00:09:04.710 --> 00:09:07.990
-Just never ship a smaller format without
-passing your task gate.
+00:37:46.666 --> 00:37:48.893
+without passing your task gate.
 
-00:09:09.050 --> 00:09:14.730
+00:37:50.067 --> 00:37:54.082
 What two rules keep a performance
-benchmarking loop honest and which latency
+benchmarking loop honest, and which
 
-00:09:14.730 --> 00:09:15.990
-metrics Tricks must it report.
+00:37:54.082 --> 00:37:55.887
+latency metrics must it report?
 
-00:09:23.420 --> 00:09:27.260
+00:38:03.300 --> 00:38:08.955
 Change one variable at a time on a fixed
-representative workload and always
+representative workload, and always report
 
-00:09:27.260 --> 00:09:32.980
-report P50, P95 and P99 percentiles
-instead of averages that hide tail spikes.
+00:38:08.955 --> 00:38:13.860
+p50, p95, and p99 percentiles instead of
+averages that hide tail spikes.
 
-00:09:34.080 --> 00:09:40.040
+00:38:15.067 --> 00:38:19.683
 Section 26.10 explains how modern serving
-engines like VLLM pack a GPU.
+engines like vLLM pack a GPU.
 
-00:09:41.280 --> 00:09:43.700
-Page detention eliminates KV cache
-fragmentation,
+00:38:19.683 --> 00:38:24.559
+PagedAttention eliminates KV-cache
+fragmentation, continuous batching frees
 
-00:09:44.780 --> 00:09:49.240
-continuous batching, freeze-finished slots
-every step, and speculative decoding
+00:38:24.559 --> 00:38:29.696
+finished slots every step, and speculative
+decoding uses a small draft model to
 
-00:09:49.240 --> 00:09:53.660
-uses a small draft model to accelerate
-verification without changing output
+00:38:29.696 --> 00:38:33.337
+accelerate verification without changing
+output quality.
 
-00:09:53.660 --> 00:09:54.220
-quality.
-
-00:09:55.120 --> 00:09:59.560
-Pack GPUs tightly with page detention,
+00:38:34.133 --> 00:38:39.062
+Pack GPUs tightly with PagedAttention,
 continuous batching, and speculative
 
-00:09:59.560 --> 00:10:00.000
+00:38:39.062 --> 00:38:39.653
 decoding.
 
-00:10:11.130 --> 00:10:14.570
-Pack self-hosted GPUs with three levers,
-page detention,
+00:38:50.167 --> 00:38:55.251
+Take a look at this diagram from the book
+on 26.10 vLLM, PagedAttention, and
 
-00:10:15.310 --> 00:10:17.550
-continuous batching, and speculative
-decoding.
+00:38:55.251 --> 00:39:00.536
+Speculative Decoding — Pack the GPU. It
+traces the flow starting at One token's
 
-00:10:18.770 --> 00:10:23.070
-Section 26.11 optimizes the 80 millisecond
-vector search step.
+00:39:00.536 --> 00:39:06.156
+cache entry, moving through x 2 — one key
+vector and one value vector, and ending at
 
-00:10:23.070 --> 00:10:28.390
-Tap. Tune ANN search parameters, apply
-tenant filters safely so you do not lose
+00:39:06.156 --> 00:39:11.040
+32 heads — 4 times as large. 1-byte
+numbers — half.. Notice how each step
 
-00:10:28.390 --> 00:10:33.330
-rows and compress vectors to stay in RAM,
-always checking recall alongside
+00:39:11.040 --> 00:39:13.047
+connects directly to the next.
 
-00:10:33.330 --> 00:10:33.930
-latency.
+00:39:23.533 --> 00:39:29.341
+Take a look at this diagram from the book
+on 26.10 vLLM, PagedAttention, and
 
-00:10:34.770 --> 00:10:39.870
+00:39:29.341 --> 00:39:35.150
+Speculative Decoding — Pack the GPU. It
+traces the flow starting at Ten live
+
+00:39:35.150 --> 00:39:41.493
+sequences, mean 657 tokens, moving through
+Reserve 4096 each — 3,439 tokens idle on
+
+00:39:41.493 --> 00:39:47.606
+average, and ending at About 6.2 times as
+many sequences (Arithmetic. Notice how
+
+00:39:47.606 --> 00:39:50.663
+each step connects directly to the next.
+
+00:40:01.167 --> 00:40:05.721
+Take a look at this diagram from the book
+on Continuous batching, and who waits. It
+
+00:40:05.721 --> 00:40:09.617
+traces the flow starting at Twelve
+requests, four slots, moving through
+
+00:40:09.617 --> 00:40:14.061
+Static — the batch waits for its longest
+request, and ending at Long requests can
+
+00:40:14.061 --> 00:40:18.177
+wait more — check them. Notice how each
+step connects directly to the next.
+
+00:40:28.667 --> 00:40:35.166
+Take a look at this diagram from the book
+on A busy GPU is not a fast service. It
+
+00:40:35.166 --> 00:40:41.505
+traces the flow starting at Slots — 1, 2,
+4, 8, moving through Total tokens/s —
+
+00:40:41.505 --> 00:40:47.844
+42.6, 70.6, 96.9, 120.0, and ending at
+Choose by the pace SLO, not by slot use.
+
+00:40:47.844 --> 00:40:51.937
+Notice how each step connects directly to
+the next.
+
+00:41:02.433 --> 00:41:07.372
+Take a look at this diagram from the book
+on 26.10 vLLM, PagedAttention, and
+
+00:41:07.372 --> 00:41:12.376
+Speculative Decoding — Pack the GPU. It
+traces the flow starting at The draft
+
+00:41:12.376 --> 00:41:17.770
+proposes k tokens — 4 ms each in the toy,
+moving through The target checks all k in
+
+00:41:17.770 --> 00:41:23.164
+one pass — 40 ms, and ending at Does the
+draft cost less than it saved?. Notice how
+
+00:41:23.164 --> 00:41:25.763
+each step connects directly to the next.
+
+00:41:36.267 --> 00:41:41.578
+Take a look at this diagram from the book
+on 26.10 vLLM, PagedAttention, and
+
+00:41:41.578 --> 00:41:47.028
+Speculative Decoding — Pack the GPU. It
+traces the flow starting at A workload
+
+00:41:47.028 --> 00:41:52.479
+with an acceptance rate alpha, moving
+through Measure alpha on our own traffic
+
+00:41:52.479 --> 00:41:58.279
+first, and ending at x0.79 at k=8 — slower
+than none. Notice how each step connects
+
+00:41:58.279 --> 00:41:59.747
+directly to the next.
+
+00:42:10.233 --> 00:42:17.359
+Take a look at this diagram from the book
+on What a toy cannot tell you. It traces
+
+00:42:17.359 --> 00:42:24.310
+the flow starting at 24 GiB card, 90%
+usable, 7B toy model, moving through 32 kv
+
+00:42:24.310 --> 00:42:31.088
+heads — 17,533 tokens, and ending at
+Reserve 4096 — 36 Paged — 226. Notice how
+
+00:42:31.088 --> 00:42:34.563
+each step connects directly to the next.
+
+00:42:45.067 --> 00:42:49.783
+Take a look at this diagram from the book
+on 26.10 vLLM, PagedAttention, and
+
+00:42:49.783 --> 00:42:54.687
+Speculative Decoding — Pack the GPU. It
+traces the flow starting at Planning to
+
+00:42:54.687 --> 00:42:59.714
+serve a model ourselves, moving through
+Many concurrent users and a card we own?,
+
+00:42:59.714 --> 00:43:04.617
+and ending at Leave it off. Notice how
+each step connects directly to the next.
+
+00:43:15.467 --> 00:43:20.668
+Pack self-hosted GPUs with three levers:
+PagedAttention, continuous batching, and
+
+00:43:20.668 --> 00:43:22.017
+speculative decoding.
+
+00:43:23.200 --> 00:43:28.354
+Section 26.11 optimizes the 80-millisecond
+vector search step. Tune ANN search
+
+00:43:28.354 --> 00:43:33.970
+parameters, apply tenant filters safely so
+you do not lose rows, and compress vectors
+
+00:43:33.970 --> 00:43:37.670
+to stay in RAM—always checking recall
+alongside latency.
+
+00:43:38.467 --> 00:43:44.306
 Optimize vector search by balancing ANN
-speed, safe metadata filtering and
+speed, safe metadata filtering, and
 
-00:10:39.870 --> 00:10:40.770
-recall at K.
+00:43:44.306 --> 00:43:45.007
+recall@k.
 
-00:10:51.940 --> 00:10:54.960
+00:43:55.500 --> 00:44:01.303
+Take a look at this diagram from the book
+on 26.11 Vector Search Optimization at
+
+00:44:01.303 --> 00:44:07.106
+Scale. It traces the flow starting at
+Visit 1 list recall 0.498 126 comparisons,
+
+00:44:07.106 --> 00:44:12.982
+moving through Visit 2 lists recall 0.750
+229 comparisons, and ending at Turn the
+
+00:44:12.982 --> 00:44:18.350
+dial up and remeasure. Notice how each
+step connects directly to the next.
+
+00:44:28.833 --> 00:44:34.049
+Take a look at this diagram from the book
+on 26.11 Vector Search Optimization at
+
+00:44:34.049 --> 00:44:39.265
+Scale. It traces the flow starting at 60
+queries want 10 rows from a 10% filter,
+
+00:44:39.265 --> 00:44:44.416
+moving through Candidate list 40 mean 3.45
+rows 0 queries served, and ending at
+
+00:44:44.416 --> 00:44:49.697
+Served; only hard queries pay more. Notice
+how each step connects directly to the
+
+00:44:49.697 --> 00:44:50.023
+next.
+
+00:45:00.533 --> 00:45:04.700
+Take a look at this diagram from the book
+on Reading a vendor's benchmark as a
+
+00:45:04.700 --> 00:45:09.241
+vendor's. It traces the flow starting at A
+search step to speed up, moving through Is
+
+00:45:09.241 --> 00:45:13.729
+the exact scan fast enough?, and ending at
+Ship it and keep the exact scan as ruler.
+
+00:45:13.729 --> 00:45:16.453
+Notice how each step connects directly to
+the next.
+
+00:45:26.967 --> 00:45:32.372
+Take a look at this diagram from the book
+on 26.11 Vector Search Optimization at
+
+00:45:32.372 --> 00:45:37.777
+Scale. It traces the flow starting at 3
+million rows, 1,024 numbers each, moving
+
+00:45:37.777 --> 00:45:43.048
+through Full precision — 4 x 1,024 + 8 =
+4,104 bytes per vector, and ending at
+
+00:45:43.048 --> 00:45:48.318
+Memory is not the limit; measure the exact
+scan. Notice how each step connects
+
+00:45:48.318 --> 00:45:49.737
+directly to the next.
+
+00:46:00.567 --> 00:46:05.280
 A fast vector search that drops the right
-rows fails the pipeline.
+rows fails the pipeline—always pair
 
-00:10:56.000 --> 00:10:57.820
-Always pair latency with recall at K.
+00:46:05.280 --> 00:46:06.627
+latency with recall@k.
 
-00:10:58.680 --> 00:11:00.600
-How do paged attention,
+00:46:07.800 --> 00:46:12.699
+How do PagedAttention, continuous
+batching, and speculative decoding work
 
-00:11:01.420 --> 00:11:06.500
-continuous batching and speculative
-decoding work together to pack a serving
+00:46:12.699 --> 00:46:14.780
+together to pack a serving GPU?
 
-00:11:06.500 --> 00:11:06.820
-GPU?
+00:46:22.167 --> 00:46:25.595
+PagedAttention stops KV-cache
+fragmentation, continuous batching
 
-00:11:14.700 --> 00:11:17.360
-Paged attention stops kv cache
-fragmentation,
+00:46:25.595 --> 00:46:29.720
+recycles finished slots on every decode
+step, and speculative decoding lets a
 
-00:11:18.140 --> 00:11:22.100
-continuous batching recycles finished
-slots on every decode step and
+00:46:29.720 --> 00:46:33.577
+small draft model propose tokens verified
+in parallel by the main model.
 
-00:11:22.100 --> 00:11:26.360
-speculative decoding lets a small draft
-model propose tokens verified in
-
-00:11:26.360 --> 00:11:27.700
-parallel by the main model.
-
-00:11:28.640 --> 00:11:31.960
+00:46:34.767 --> 00:46:39.579
 Section 26.12 warns against optimizing
-blindly.
+blindly. Caches, shared prefixes, and
 
-00:11:32.720 --> 00:11:38.120
-Caches, shared prefixes and trimmed
-histories all share or cut state, so every
+00:46:39.579 --> 00:46:44.075
+trimmed histories all share or cut
+state—so every speedup must pass two
 
-00:11:38.120 --> 00:11:40.280
-speed up must pass two checks before
-shipping,
+00:46:44.075 --> 00:46:49.330
+checks before shipping: zero cross-tenant
+data leakage and verified end-to-end cost
 
-00:11:41.240 --> 00:11:44.820
-zero cross-tenant data leakage and
-verified end-to-end cost savings.
+00:46:49.330 --> 00:46:49.837
+savings.
 
-00:11:45.940 --> 00:11:47.660
-Never trade tenant isolation for speed.
+00:46:50.633 --> 00:46:55.462
+Never trade tenant isolation for speed:
+scope every cache by tenant and prove
 
-00:11:48.480 --> 00:11:51.860
-Scope every cash by tenant and prove full-
-stack savings.
+00:46:55.462 --> 00:46:56.653
+full-stack savings.
 
-00:12:03.060 --> 00:12:04.320
-Optimize without cutting yourself.
+00:47:07.167 --> 00:47:12.501
+Take a look at this diagram from the book
+on 26.12 Security and Cost Governance —
 
-00:12:04.320 --> 00:12:08.660
-itself. Isolate shared caches by tenant
-and verify full stack cost.
+00:47:12.501 --> 00:47:17.572
+Optimize Without Cutting Yourself. It
+traces the flow starting at 16 queries,
 
-00:12:09.840 --> 00:12:13.760
+00:47:17.572 --> 00:47:22.775
+threshold 0.95, moving through No user in
+the key 10 hits, and ending at Do not
+
+00:47:22.775 --> 00:47:27.714
+cache personal intents; check the intent
+for. Notice how each step connects
+
+00:47:27.714 --> 00:47:29.097
+directly to the next.
+
+00:47:39.600 --> 00:47:44.157
+Take a look at this diagram from the book
+on A cached answer needs a way back. It
+
+00:47:44.157 --> 00:47:48.658
+traces the flow starting at A response to
+cache?, moving through Does it contain
+
+00:47:48.658 --> 00:47:53.214
+personal data or depend on the moment?,
+and ending at Store it and record the key
+
+00:47:53.214 --> 00:47:57.040
+with the answer. Notice how each step
+connects directly to the next.
+
+00:48:07.533 --> 00:48:13.191
+Take a look at this diagram from the book
+on 26.12 Security and Cost Governance —
+
+00:48:13.191 --> 00:48:18.500
+Optimize Without Cutting Yourself. It
+traces the flow starting at Baseline —
+
+00:48:18.500 --> 00:48:24.297
+7.140 units, moving through Cap the answer
+4.140 units, 58.0%, and ending at Report
+
+00:48:24.297 --> 00:48:29.396
+each lever after the ones already in
+place. Notice how each step connects
+
+00:48:29.396 --> 00:48:30.863
+directly to the next.
+
+00:48:41.367 --> 00:48:46.307
+Take a look at this diagram from the book
+on 26.12 Security and Cost Governance —
+
+00:48:46.307 --> 00:48:51.004
+Optimize Without Cutting Yourself. It
+traces the flow starting at Per request
+
+00:48:51.004 --> 00:48:55.883
+cap of 5.0 units first refusal — request
+1, moving through Per user 20.0 units a
+
+00:48:55.883 --> 00:49:00.946
+day first refusal — request 6, and ending
+at Owner — the platform and its director.
+
+00:49:00.946 --> 00:49:04.057
+Notice how each step connects directly to
+the next.
+
+00:49:14.900 --> 00:49:19.862
+Optimize without cutting yourself: isolate
+shared caches by tenant and verify full-
+
+00:49:19.862 --> 00:49:20.520
+stack cost.
+
+00:49:21.700 --> 00:49:27.986
 Section 26.13 focuses on the slowest calls
-at the tail.
+at the tail. Sending a delayed hedged copy
 
-00:12:14.360 --> 00:12:19.720
-Sending a delayed hedged copy to a second
-replica cut P99 in Myers-Twi model
+00:49:27.986 --> 00:49:33.828
+to a second replica cut p99 in Maya's toy
+model from 5,700 milliseconds down to
 
-00:12:19.720 --> 00:12:25.420
-from 5700ms down to between 2,130 and 3
+00:49:33.828 --> 00:49:39.965
+between 2,130 and 3,030 milliseconds for
+just 5 extra requests per hundred—provided
 
-00:12:25.420 --> 00:12:29.000
-,030 milliseconds for just 5 extra
-requests per hundred.
+00:49:39.965 --> 00:49:41.740
+requests are idempotent.
 
-00:12:29.660 --> 00:12:31.240
-Provided requests are idempotent.
+00:49:42.533 --> 00:49:47.378
+Delay hedges until the tail threshold so
+you slash p99 latency for only a small
 
-00:12:31.240 --> 00:12:34.260
-• Delay hedges until the tail threshold.
+00:49:47.378 --> 00:49:48.543
+extra-request cost.
 
-00:12:35.040 --> 00:12:39.200
-So you slash P99 latency for only a small
-extra request cost.
+00:49:59.033 --> 00:50:03.906
+Take a look at this diagram from the book
+on 26.13 Tail Latency and Hedged Requests
 
-00:12:50.440 --> 00:12:51.500
-• Pay a little extra at the tail.
+00:50:03.906 --> 00:50:08.837
+— Pay a Little Extra to Cut the. It traces
+the flow starting at Each call is slow 1%
 
-00:12:52.580 --> 00:12:57.540
-• Delay hedged requests slash P99 when
-capped and kept idempotent.
+00:50:08.837 --> 00:50:13.239
+of the time, moving through 1 call 1.0% of
+requests slow, and ending at The
 
-00:12:58.480 --> 00:13:03.380
-• What security risk do shared caches and
-prompt trimming introduce and how do
+00:50:13.239 --> 00:50:17.701
+percentile of the whole request, not the
+call. Notice how each step connects
 
-00:13:03.380 --> 00:13:04.000
-you prevent it?
+00:50:17.701 --> 00:50:18.933
+directly to the next.
 
-00:13:11.550 --> 00:13:15.910
-• Unscoped caches can leak one tenant's
-answer to another and careless trimming
+00:50:29.433 --> 00:50:35.540
+Take a look at this diagram from the book
+on The delay is a dial with a cliff. It
 
-00:13:15.910 --> 00:13:17.110
-can hand-drop safety rules,
+00:50:35.540 --> 00:50:41.269
+traces the flow starting at Never p99
+5,700 ms 0 extra, moving through After
 
-00:13:17.850 --> 00:13:22.510
-always key shared caches by tenant and
-permissions and verify full-stack costs.
+00:50:41.269 --> 00:50:47.526
+2,000 ms p99 3,030 ms 5 extra, and ending
+at The cliff — hedging requests that were
 
-00:13:23.850 --> 00:13:28.830
+00:50:47.526 --> 00:50:51.823
+fine. Notice how each step connects
+directly to the next.
+
+00:51:02.333 --> 00:51:08.248
+Take a look at this diagram from the book
+on 26.13 Tail Latency and Hedged Requests
+
+00:51:08.248 --> 00:51:14.305
+— Pay a Little Extra to Cut the. It traces
+the flow starting at Hedge after 1,100 ms,
+
+00:51:14.305 --> 00:51:20.148
+moving through Healthy replica, budget 5
+copies sent p99 2,130 ms, and ending at A
+
+00:51:20.148 --> 00:51:26.062
+breaker or failover — stop sending to it.
+Notice how each step connects directly to
+
+00:51:26.062 --> 00:51:26.703
+the next.
+
+00:51:37.200 --> 00:51:41.451
+Take a look at this diagram from the book
+on Which calls may be sent twice. It
+
+00:51:41.451 --> 00:51:45.756
+traces the flow starting at A slow call,
+moving through Does it change anything
+
+00:51:45.756 --> 00:51:50.171
+outside the system?, and ending at Hedge
+after the observed p95, inside a budget.
+
+00:51:50.171 --> 00:51:52.950
+Notice how each step connects directly to
+the next.
+
+00:52:03.467 --> 00:52:08.201
+Take a look at this diagram from the book
+on Deadlines, and the breaker that was
+
+00:52:08.201 --> 00:52:12.403
+left half open. It traces the flow
+starting at Replica down for 35 s, 3
+
+00:52:12.403 --> 00:52:17.078
+clients, 1 call a second, moving through
+Forget on close, breaker per client 27
+
+00:52:17.078 --> 00:52:22.049
+calls, success, and ending at Who owns the
+state, and how late recovery may be seen.
+
+00:52:22.049 --> 00:52:25.067
+Notice how each step connects directly to
+the next.
+
+00:52:35.900 --> 00:52:41.720
+Pay a little extra at the tail: delayed
+hedged requests slash p99 when capped and
+
+00:52:41.720 --> 00:52:42.870
+kept idempotent.
+
+00:52:44.033 --> 00:52:48.488
+What security risk do shared caches and
+prompt trimming introduce, and how do you
+
+00:52:48.488 --> 00:52:49.093
+prevent it?
+
+00:52:56.500 --> 00:53:00.609
+Unscoped caches can leak one tenant's
+answer to another, and careless trimming
+
+00:53:00.609 --> 00:53:04.718
+can drop safety rules. Always key shared
+caches by tenant and permissions, and
+
+00:53:04.718 --> 00:53:05.930
+verify full-stack cost.
+
+00:53:07.133 --> 00:53:11.516
 Section 26.14 explains why systems fall
-off a cliff before reaching for
+off a cliff before reaching full
 
-00:13:28.830 --> 00:13:29.510
-utilisation.
+00:53:11.516 --> 00:53:16.020
+utilization. High-variance LLM decode
+times make queues explode early, and
 
-00:13:30.410 --> 00:13:35.410
-High-variance LLM decode times make queues
-explode early, and hedging makes
+00:53:16.020 --> 00:53:20.586
+hedging makes saturation worse—so keep
+capacity headroom, bound queues, and
 
-00:13:35.410 --> 00:13:36.410
-saturation worse.
+00:53:20.586 --> 00:53:22.533
+disable hedges under heavy load.
 
-00:13:37.290 --> 00:13:42.230
-So, keep capacity headroom, bound queues,
-and disable hedges under heavy load.
+00:53:23.333 --> 00:53:27.830
+Respect the queuing knee: keep headroom,
+cap queues, and automatically turn off
 
-00:13:43.310 --> 00:13:44.850
-Respect the queuing knee.
+00:53:27.830 --> 00:53:29.253
+hedging under saturation.
 
-00:13:44.850 --> 00:13:49.870
-Keep headroom, cap cues and automatically
-turn off hedging under saturation.
+00:53:39.767 --> 00:53:45.834
+Take a look at this diagram from the book
+on 26.14 Queues, Load and Capacity — Why
 
-00:14:01.080 --> 00:14:03.200
-Cues explode long before full capacity.
+00:53:45.834 --> 00:53:51.754
+the Knee Comes Early. It traces the flow
+starting at Average load 2.0 per second
 
-00:14:04.100 --> 00:14:07.940
-Hold headroom, bound cues and shut off
-hedges when saturated.
+00:53:51.754 --> 00:53:57.895
+67% of capacity, moving through Burst of 1
+p50 1,100 ms p95 1,200 ms, and ending at
 
-00:14:09.380 --> 00:14:12.660
+00:53:57.895 --> 00:54:03.667
+Waiting adds to it p99 7,050 ms. Notice
+how each step connects directly to the
+
+00:54:03.667 --> 00:54:04.037
+next.
+
+00:54:14.533 --> 00:54:19.520
+Take a look at this diagram from the book
+on 26.14 Queues, Load and Capacity — Why
+
+00:54:19.520 --> 00:54:24.507
+the Knee Comes Early. It traces the flow
+starting at Capacity from the mean — 2.97
+
+00:54:24.507 --> 00:54:29.372
+per second, moving through Short test
+queue not yet built, and ending at Working
+
+00:54:29.372 --> 00:54:33.933
+ceiling 2.5 per second. Notice how each
+step connects directly to the next.
+
+00:54:44.433 --> 00:54:49.470
+Take a look at this diagram from the book
+on 26.14 Queues, Load and Capacity — Why
+
+00:54:49.470 --> 00:54:54.384
+the Knee Comes Early. It traces the flow
+starting at Offered load above capacity
+
+00:54:54.384 --> 00:54:59.359
+for minutes, moving through Is the load
+temporary?, and ending at No decision p99
+
+00:54:59.359 --> 00:55:03.843
+13,512 ms and rising. Notice how each step
+connects directly to the next.
+
+00:55:14.333 --> 00:55:20.817
+Take a look at this diagram from the book
+on 26.14 Queues, Load and Capacity — Why
+
+00:55:20.817 --> 00:55:27.380
+the Knee Comes Early. It traces the flow
+starting at 1 slot full step 23 ms, moving
+
+00:55:27.380 --> 00:55:33.943
+through Mean wait 9,857 ms in a slot 1,909
+ms 84% waiting, and ending at Kept at 1,
+
+00:55:33.943 --> 00:55:39.873
+2, 4 slots broken at 8. Notice how each
+step connects directly to the next.
+
+00:55:50.367 --> 00:55:55.221
+Take a look at this diagram from the book
+on 26.14 Queues, Load and Capacity — Why
+
+00:55:55.221 --> 00:56:00.076
+the Knee Comes Early. It traces the flow
+starting at A service takes more than one
+
+00:56:00.076 --> 00:56:04.812
+request at a time, moving through Is a
+person or a deadline waiting?, and ending
+
+00:56:04.812 --> 00:56:09.133
+at Set the ceiling and a bound on the
+wait. Notice how each step connects
+
+00:56:09.133 --> 00:56:10.377
+directly to the next.
+
+00:56:21.200 --> 00:56:25.257
+Queues explode long before full
+capacity—hold headroom, bound queues, and
+
+00:56:25.257 --> 00:56:26.980
+shut off hedges when saturated.
+
+00:56:28.133 --> 00:56:33.678
 Section 26.15 arrives at Friday's review.
+Maya distills fourteen sections of tables
 
-00:14:13.400 --> 00:14:18.960
-Maya distills 14 sections of tables into
-one performance ADR, answering all six
+00:56:33.678 --> 00:56:38.888
+into one Performance ADR answering all six
+Sunday questions—backed by machine-
 
-00:14:18.960 --> 00:14:23.420
-Sunday questions, backed by machine
-checkable gates, a script can enforce and
-a
-
-00:14:23.420 --> 00:14:24.260
+00:56:38.888 --> 00:56:42.963
+checkable gates a script can enforce and a
 director can sign.
 
-00:14:25.040 --> 00:14:30.840
+00:56:43.767 --> 00:56:48.841
 Turn raw benchmark tables into one
-performance ADR with executable gates and
+Performance ADR with executable gates and
 
-00:14:30.840 --> 00:14:31.940
+00:56:48.841 --> 00:56:50.577
 clear sign-off conditions.
 
-00:14:43.270 --> 00:14:47.590
-And every optimization effort with one
-performance ADR that scripts can check
+00:57:01.067 --> 00:57:05.733
+Take a look at this diagram from the book
+on 26.15 The Performance Decision Record:
 
-00:14:47.590 --> 00:14:48.950
-and leaders can sign.
+00:57:05.733 --> 00:57:10.231
+From Evidence to an ADR. It traces the
+flow starting at Twelve conditions of the
 
-00:14:49.870 --> 00:14:55.550
-Why can hedge requests cut P99 latency
-under normal load, yet
+00:57:10.231 --> 00:57:14.897
+record, moving through Six block the words
+fast enough, and ending at Features stay
 
-00:14:55.550 --> 00:14:57.810
-make an outage worse under saturation?
+00:57:14.897 --> 00:57:18.777
+off or in shadow. Notice how each step
+connects directly to the next.
 
-00:14:57.810 --> 00:14:58.250
-consideration.
+00:57:29.267 --> 00:57:34.551
+Take a look at this diagram from the book
+on 26.15 The Performance Decision Record:
 
-00:15:05.780 --> 00:15:11.020
+00:57:34.551 --> 00:57:39.454
+From Evidence to an ADR. It traces the
+flow starting at The record as written
+
+00:57:39.454 --> 00:57:44.674
+accepted, moving through Copy 2 total set
+to 3000 ms, and ending at Refused — five
+
+00:57:44.674 --> 00:57:49.577
+blocking conditions open. Notice how each
+step connects directly to the next.
+
+00:58:00.067 --> 00:58:04.881
+Take a look at this diagram from the book
+on 26.15 The Performance Decision Record:
+
+00:58:04.881 --> 00:58:09.347
+From Evidence to an ADR. It traces the
+flow starting at A number on the page,
+
+00:58:09.347 --> 00:58:13.987
+moving through Can the kit recompute it?,
+and ending at Refused. Notice how each
+
+00:58:13.987 --> 00:58:16.017
+step connects directly to the next.
+
+00:58:26.533 --> 00:58:31.318
+Take a look at this diagram from the book
+on What the record cannot do, and when to
+
+00:58:31.318 --> 00:58:36.044
+open it again. It traces the flow starting
+at A change is proposed, moving through
+
+00:58:36.044 --> 00:58:40.829
+Does it alter a model, layout, engine or
+mix?, and ending at Write a new record and
+
+00:58:40.829 --> 00:58:44.633
+keep this one. Notice how each step
+connects directly to the next.
+
+00:58:55.467 --> 00:59:00.277
+End every optimization effort with one
+Performance ADR that scripts can check and
+
+00:59:00.277 --> 00:59:01.287
+leaders can sign.
+
+00:59:02.467 --> 00:59:08.058
+Why can hedged requests cut p99 latency
+under normal load yet make an outage worse
+
+00:59:08.058 --> 00:59:09.217
+under saturation?
+
+00:59:16.600 --> 00:59:21.370
 Under normal load, a delayed backup copy
-dodges isolated slow replicas.
+dodges isolated slow replicas. Near the
 
-00:15:11.600 --> 00:15:16.340
-Near the queuing knee, extra copies
-overload saturated replicas and speed up
+00:59:21.370 --> 00:59:25.364
+queuing knee, extra copies overload
+saturated replicas and speed up
 
-00:15:16.340 --> 00:15:16.640
-collapse,
+00:59:25.364 --> 00:59:29.180
+collapse—so disable hedging automatically
+when saturation rises.
 
-00:15:17.480 --> 00:15:20.900
-so disable hedging automatically when
-saturation rises.
+00:59:30.367 --> 00:59:35.396
+What's New in 2025–2026 uses a harbour
+tide table analogy: the rule of the tide
 
-00:15:22.380 --> 00:15:27.000
-What's new in 2025-2026 uses a harbour
-tide table analogy.
+00:59:35.396 --> 00:59:40.679
+stays steady while the printed times move
+daily. Keep the durable performance laws,
 
-00:15:28.120 --> 00:15:31.640
-The rule of the tide stays steady while
-the printer times move daily.
+00:59:40.679 --> 00:59:45.708
+and always date-stamp serving engine
+releases and pricing checked on 1 November
 
-00:15:31.640 --> 00:15:36.940
-Keep the durable performance laws and
-always date stamp serving engine releases
+00:59:45.708 --> 00:59:46.027
+2026.
 
-00:15:36.940 --> 00:15:40.560
-and pricing, checked on 1 November 2026.
-
-00:15:41.580 --> 00:15:45.980
+00:59:46.833 --> 00:59:51.140
 Keep the principles permanent and treat
-every release number and cash price as
+every release number and cache price as a
 
-00:15:45.980 --> 00:15:47.560
-a dated tide table entry.
+00:59:51.140 --> 00:59:52.363
+dated tide-table entry.
 
-00:15:58.550 --> 00:16:02.630
+01:00:02.867 --> 01:00:07.998
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:07.998 --> 01:00:13.191
+flow starting at A claim about a price, a
+speed, a date or a tool, moving through Is
+
+01:00:13.191 --> 01:00:18.446
+it a page or file I opened, with the day?,
+and ending at Pin what you tested and read
+
+01:00:18.446 --> 01:00:22.217
+it again. Notice how each step connects
+directly to the next.
+
+01:00:32.733 --> 01:00:38.444
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:38.444 --> 01:00:43.811
+flow starting at Earlier edition — reads
+about 90 percent cheaper, one, moving
+
+01:00:43.811 --> 01:00:49.522
+through Page, checked 1 Nov 2026 — reads
+0.1, with exceptions, and ending at Reader
+
+01:00:49.522 --> 01:00:54.888
+— read the table for your model, then the
+usage. Notice how each step connects
+
+01:00:54.888 --> 01:00:56.333
+directly to the next.
+
+01:01:06.833 --> 01:01:12.562
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:12.562 --> 01:01:17.877
+flow starting at vLLM and TGI pages read
+on 1 Nov 2026, moving through Prefix
+
+01:01:17.877 --> 01:01:23.537
+caching helps prefill, not decoding, and
+ending at Earlier edition — a P99 win and
+
+01:01:23.537 --> 01:01:28.713
+a hardware mechanism —. Notice how each
+step connects directly to the next.
+
+01:01:39.200 --> 01:01:44.240
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:44.240 --> 01:01:48.915
+flow starting at Sixteen rows of the
+earlier What's New, moving through Seven
+
+01:01:48.915 --> 01:01:53.773
+replaced by a page or a repository file,
+and ending at Kept as mechanisms on the
+
+01:01:53.773 --> 01:01:58.570
+kit, with the number taken. Notice how
+each step connects directly to the next.
+
+01:02:09.067 --> 01:02:14.218
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:14.218 --> 01:02:19.370
+flow starting at 23 package records read
+on 1 Nov 2026, moving through 1 to 10 days
+
+01:02:19.370 --> 01:02:24.584
+old — 8 records, and ending at Ask why it
+is quiet before you adopt. Notice how each
+
+01:02:24.584 --> 01:02:26.757
+step connects directly to the next.
+
+01:02:37.600 --> 01:02:41.580
 Trust the physics of queues and critical
-paths and always date stamp engine
+paths, and always date-stamp engine
 
-00:16:02.630 --> 00:16:03.630
+01:02:41.580 --> 01:02:42.680
 releases and pricing.
 
-00:16:04.790 --> 00:16:08.150
-From the Principal Architects perspective,
-order order matters most.
+01:02:43.833 --> 01:02:48.336
+From the Principal Architect's
+perspective, order matters most. Check the
 
-00:16:08.890 --> 00:16:10.170
-Check the trace, caches,
+01:02:48.336 --> 01:02:53.394
+trace, caches, router, tokens, streams,
+pools, and benchmarks first—only then tune
 
-00:16:10.890 --> 00:16:15.170
-router, tokens, streams, pools and
-benchmarks first.
+01:02:53.394 --> 01:02:58.513
+infrastructure, quantization, GPU packing,
+search, shared state, tails, and queuing
 
-00:16:16.030 --> 00:16:17.670
-Only then tune infrastructure,
+01:02:58.513 --> 01:02:58.883
+knees.
 
-00:16:18.610 --> 00:16:20.990
-quantization, GPU packing, search,
+01:02:59.700 --> 01:03:04.401
+Audit performance in strict top-down order
+so cheap application wins come before
 
-00:16:21.850 --> 00:16:24.030
-shared state, tails and queuing needs.
+01:03:04.401 --> 01:03:05.400
+heavy GPU tuning.
 
-00:16:24.830 --> 00:16:29.750
-Order performance in strict top-down
-order, so cheap application wins come
+01:03:15.900 --> 01:03:20.124
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
 
-00:16:29.750 --> 00:16:31.190
-before heavy GPU tuning.
+01:03:20.124 --> 01:03:24.144
+It traces the flow starting at Each team
+writes its own harness, moving through
 
-00:16:42.120 --> 00:16:43.340
-Follow the architects order.
+01:03:24.144 --> 01:03:28.215
+Fast to start, different numbers, and
+ending at Numbers compare across services.
 
-00:16:44.120 --> 00:16:48.320
-Win at the trace, cache, router and token
-layers before tuning GPUs.
+01:03:28.215 --> 01:03:30.810
+Notice how each step connects directly to
+the next.
 
-00:16:49.960 --> 00:16:54.900
+01:03:41.300 --> 01:03:45.997
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:45.997 --> 01:03:50.580
+It traces the flow starting at A piece of
+performance work, moving through Is its
+
+01:03:50.580 --> 01:03:54.994
+failure silent?, and ending at Service
+owns it, the platform audits the label.
+
+01:03:54.994 --> 01:03:57.880
+Notice how each step connects directly to
+the next.
+
+01:04:08.367 --> 01:04:12.887
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:12.887 --> 01:04:17.245
+It traces the flow starting at 1. Measure
+trace, budget, tail, moving through 2.
+
+01:04:17.245 --> 01:04:21.493
+Remove work caches, batch path, fewer
+tokens, and ending at Stop and write the
+
+01:04:21.493 --> 01:04:24.707
+record. Notice how each step connects
+directly to the next.
+
+01:04:35.200 --> 01:04:40.075
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:04:40.075 --> 01:04:45.008
+It traces the flow starting at Maya's page
+arrives, moving through Does every number
+
+01:04:45.008 --> 01:04:49.824
+carry its label?, and ending at Sign the
+plan with its conditions. Notice how each
+
+01:04:49.824 --> 01:04:51.880
+step connects directly to the next.
+
+01:05:02.700 --> 01:05:08.657
+Follow the architect's order: win at the
+trace, cache, router, and token layers
+
+01:05:08.657 --> 01:05:10.090
+before tuning GPUs.
+
+01:05:11.267 --> 01:05:15.828
 Chapter 26 closes with 30 interview
-questions across five levels, six each,
+questions across five levels, six
 
-00:16:55.420 --> 00:17:00.380
-from Q1 through Q30, written as practical
-table talk answers, naming a first
+01:05:15.828 --> 01:05:20.654
+each—from Q1 through Q30—written as
+practical table-talk answers naming a
 
-00:17:00.380 --> 00:17:03.580
-move, a trade-off, a failure mode and what
-to measure.
+01:05:20.654 --> 01:05:24.687
+first move, a trade-off, a failure mode,
+and what to measure.
 
-00:17:04.840 --> 00:17:09.540
+01:05:25.833 --> 01:05:31.197
 Thirty questions from L1 to L5 train you
-to answer with a first move, a trade
+to answer with a first move, a trade-off,
 
-00:17:09.540 --> 00:17:11.640
--off, a failure mode and a metric.
+01:05:31.197 --> 01:05:33.093
+a failure mode, and a metric.
 
-00:17:12.580 --> 00:17:16.380
+01:05:34.267 --> 01:05:39.166
 Every figure Maya carries into Friday's
-review comes from runnable
+review comes from runnable deterministic
 
-00:17:16.380 --> 00:17:21.300
-deterministic toys, including a 10-step
-pipeline, a clock-driven cache, and a
+01:05:39.166 --> 01:05:43.943
+toys—including a ten-step pipeline, a
+clock-driven cache, and a GPU formula of
 
-00:17:21.300 --> 00:17:27.200
-GPU formula of 20ms plus 3ms per sequence
-plus 40ms per admission.
+01:05:43.943 --> 01:05:48.414
+20 milliseconds plus 3 milliseconds per
+sequence plus 40 milliseconds per
 
-00:17:28.240 --> 00:17:32.700
+01:05:48.414 --> 01:05:49.027
+admission.
+
+01:05:49.833 --> 01:05:54.031
 Run the deterministic toy kit locally to
-prove every latency, caching, and
+prove every latency, caching, and queuing
 
-00:17:32.700 --> 00:17:33.720
-queuing trade off yourself.
+01:05:54.031 --> 01:05:55.003
+trade-off yourself.
 
-00:17:44.650 --> 00:17:49.590
-Don't just read the tables, run the
-deterministic toy kit, it, and watch the Q
+01:06:05.500 --> 01:06:10.331
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
 
-00:17:49.590 --> 00:17:51.150
-&E move first hand.
+01:06:10.331 --> 01:06:15.104
+at Copy the starter, run it with python
+-I, moving through Compare three rows with
 
-00:17:52.450 --> 00:17:56.470
+01:06:15.104 --> 01:06:19.876
+the figure, and ending at Next exercise.
+Notice how each step connects directly to
+
+01:06:19.876 --> 01:06:20.400
+the next.
+
+01:06:30.900 --> 01:06:35.476
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:06:35.476 --> 01:06:39.942
+at A number an exercise printed, moving
+through Is it a row of a kit figure F1 to
+
+01:06:39.942 --> 01:06:44.242
+F12?, and ending at A claim the toy can
+support. Notice how each step connects
+
+01:06:44.242 --> 01:06:45.400
+directly to the next.
+
+01:06:55.900 --> 01:07:00.444
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:07:00.444 --> 01:07:05.042
+at A finished exercise, moving through Is
+every criterion proved by a printed line?,
+
+01:07:05.042 --> 01:07:09.148
+and ending at Rerun the exercise you
+scored lowest on. Notice how each step
+
+01:07:09.148 --> 01:07:10.790
+connects directly to the next.
+
+01:07:21.633 --> 01:07:24.983
+Don't just read the tables—run the
+deterministic toy kit and watch the
+
+01:07:24.983 --> 01:07:26.323
+queuing knee move firsthand.
+
+01:07:27.500 --> 01:07:32.851
 Chapter 26 closes at Priya's Friday review
-with one standard.
+with one standard: an AI service is fast
 
-00:17:57.350 --> 00:18:02.170
-An AI service is fast enough, only when
-its owner knows where every second
+01:07:32.851 --> 01:07:37.880
+enough only when its owner knows where
+every second goes, which seconds can be
 
-00:18:02.170 --> 00:18:07.130
-goes, which seconds can be removed safely,
-and how the slowest calls behave
+01:07:37.880 --> 01:07:42.070
+removed safely, and how the slowest calls
+behave when load rises.
 
-00:18:07.130 --> 00:18:08.570
-when load rises.
-
-00:18:09.630 --> 00:18:15.030
+01:07:42.867 --> 01:07:48.499
 Carry this complete performance playbook
-book forward into Chapter 27 as we add
+forward into Chapter 27 as we add images,
 
-00:18:15.030 --> 00:18:16.990
-images, audio and video.
+01:07:48.499 --> 01:07:49.667
+audio, and video.
 
-00:18:28.010 --> 00:18:33.530
-Can't waste it work first, eliminate
-waiting second and bound tail latency and
+01:08:00.167 --> 01:08:06.583
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
 
-00:18:33.530 --> 00:18:35.370
-queuing knees in your ADR.
+01:08:06.583 --> 01:08:13.239
+starting at M — Measure 26.1, 26.7, moving
+through C — Cache 26.2, 26.4, 26.12, and
 
-00:18:36.150 --> 00:18:42.050
-What makes a performance ADR more useful
-than 14 sections of raw benchmark
+01:08:13.239 --> 01:08:19.736
+ending at Added — the record 26.15. Notice
+how each step connects directly to the
 
-00:18:42.050 --> 00:18:42.650
+01:08:19.736 --> 01:08:20.137
+next.
+
+01:08:30.633 --> 01:08:35.783
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:08:35.783 --> 01:08:40.623
+starting at Trace one request and find the
+chain, moving through Remove work —
+
+01:08:40.623 --> 01:08:45.711
+prefix, batch path, tokens, and ending at
+Fast enough — earned by the service, not
+
+01:08:45.711 --> 01:08:49.433
+the toy. Notice how each step connects
+directly to the next.
+
+01:08:59.933 --> 01:09:04.446
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:09:04.446 --> 01:09:08.507
+starting at The kit's toy declared
+numbers, virtual time, moving through
+
+01:09:08.507 --> 01:09:12.963
+Every printed number carries its label,
+and ending at Only then write the words
+
+01:09:12.963 --> 01:09:16.573
+fast enough. Notice how each step connects
+directly to the next.
+
+01:09:27.400 --> 01:09:32.865
+Cut wasted work first, eliminate waiting
+second, and bound tail latency and queuing
+
+01:09:32.865 --> 01:09:34.050
+knees in your ADR.
+
+01:09:35.200 --> 01:09:39.651
+What makes a Performance ADR more useful
+than fourteen sections of raw benchmark
+
+01:09:39.651 --> 01:09:40.040
 tables?
 
-00:18:50.390 --> 00:18:55.330
-A performance ADR condenses raw tables
+01:09:47.433 --> 01:09:51.748
+A Performance ADR condenses raw tables
 into one signed page tied to your core
 
-00:18:55.330 --> 00:19:00.470
-questions with machine checkable latency,
-quality and capacity gates that block
+01:09:51.748 --> 01:09:56.286
+questions, with machine-checkable latency,
+quality, and capacity gates that block
 
-00:19:00.470 --> 00:19:01.510
+01:09:56.286 --> 01:09:57.743
 regressions automatically.
 
-00:19:03.070 --> 00:19:08.490
+01:09:58.933 --> 01:10:03.797
 Appendix 26A preserves the earlier first
-edition of Chapter 26, featuring Lars
+edition of Chapter 26—featuring Lars and
 
-00:19:08.490 --> 00:19:13.530
-and ShopBot for a Berlin fashion retailer,
-word for word, so nothing is lost,
+01:10:03.797 --> 01:10:08.842
+ShopBot for a Berlin fashion retailer—word
+for word so nothing is lost while current
 
-00:19:13.870 --> 00:19:16.430
-while current practices live in the main
-chapter.
+01:10:08.842 --> 01:10:10.943
+practices live in the main chapter.
 
-00:19:17.770 --> 00:19:23.250
+01:10:12.067 --> 01:10:17.231
 Appendix 26A preserves the Lars and
-ShopBot first edition intact, Act, build
+ShopBot first edition intact—build current
 
-00:19:23.250 --> 00:19:25.150
-current systems from the main chapter.
+01:10:17.231 --> 01:10:19.217
+systems from the main chapter.
 
-00:19:26.950 --> 00:19:32.050
+01:10:20.400 --> 01:10:25.199
 Appendix 26B timestamps all package
-versions and reference tables to one
+versions and reference tables to 1
 
-00:19:32.050 --> 00:19:37.430
-November 2026 with documented, secondary
-and unverified labels,
+01:10:25.199 --> 01:10:30.958
+November 2026 with Documented, Secondary,
+and Unverified labels. Pin what you tested
 
-00:19:38.230 --> 00:19:41.870
-pin what you tested and always verify live
-registry records.
+01:10:30.958 --> 01:10:33.700
+and always verify live registry records.
 
-00:19:42.930 --> 00:19:47.890
-Appendix 26B dates every package row to
-one November 2026,
+01:10:34.833 --> 01:10:40.932
+Appendix 26B dates every package row to 1
+November 2026—pin your versions and verify
 
-00:19:48.650 --> 00:19:51.510
-pin your versions and verify Verify Live
-Registries.
+01:10:40.932 --> 01:10:42.093
+live registries.
 
-00:19:52.370 --> 00:19:56.410
-Lock Chapter 26 in with SPED.
+01:10:43.267 --> 01:10:49.004
+Lock Chapter 26 in with S-P-E-E-D: Spot
+the critical path, Prune duplicate work,
 
-00:19:57.110 --> 00:20:02.490
-Spot the critical path, prune duplicate
-work, eliminate waiting, engine and
+01:10:49.004 --> 01:10:54.168
+Eliminate waiting, Engine and index
+packing, and Defend tails and knees.
 
-00:20:02.490 --> 00:20:05.690
-index packing and defend tails and knees.
+01:10:54.168 --> 01:10:59.691
+Picture a pit-lane performance board
+starting with a critical-path waterfall:
 
-00:20:06.410 --> 00:20:10.370
-Picture a pit lane performance board
-starting with a critical path waterfall.
-
-00:20:11.270 --> 00:20:15.750
-Layer tenant safe caches, route easy
+01:10:59.691 --> 01:11:04.927
+layer tenant-safe caches, route easy
 tickets to small models, cut verbose
 
-00:20:15.750 --> 00:20:20.150
+01:11:04.927 --> 01:11:10.808
 output tokens, overlap async calls, stream
-early, pull connections,
+early, pool connections, pack GPUs with
 
-00:20:20.870 --> 00:20:25.690
-pack GPUs with quantization, page
-detention, continuous batching and
+01:11:10.808 --> 01:11:16.617
+quantization, PagedAttention, continuous
+batching, and speculative decoding, tune
 
-00:20:25.690 --> 00:20:30.990
-speculative decoding, tune vector search
-without losing recall, hedge tails
+01:11:16.617 --> 01:11:22.427
+vector search without losing recall, hedge
+tails only below the queuing knee, and
 
-00:20:30.990 --> 00:20:35.870
-only below the queuing knee and sign one
-checkable performance ADR.
+01:11:22.427 --> 01:11:28.308
+sign one checkable Performance ADR. One
+rule anchors the chapter: find where every
 
-00:20:36.430 --> 00:20:40.990
-One rule anchors the chapter, find where
-every second goes, cut wasted work
+01:11:28.308 --> 01:11:33.257
+second goes, cut wasted work first, and
+prove every bound under load.
 
-00:20:40.990 --> 00:20:43.690
-first and prove every rebound on the load.
+01:11:33.867 --> 01:11:38.205
+Close your eyes and say S-P-E-E-D
+back—Spot the critical path, Prune
 
-00:20:44.470 --> 00:20:47.350
-Close your eyes and say SPEED back.
+01:11:38.205 --> 01:11:43.117
+duplicate work, Eliminate waiting, Engine
+and index packing, Defend tails and
 
-00:20:47.890 --> 00:20:52.590
-Spot the critical path, prune duplicate
-work, eliminate waiting, engine and
+01:11:43.117 --> 01:11:48.349
+knees—and remember: trace before tuning,
+and never trade isolation or queue safety
 
-00:20:52.590 --> 00:20:54.990
-index packing, defend tails and knees.
-
-00:20:55.590 --> 00:20:59.910
-And remember, trace before tuning and
-never trade isolation or queue safety for
-
-00:20:59.910 --> 00:21:00.050
-speed.
-
+01:11:48.349 --> 01:11:48.987
+for speed.
