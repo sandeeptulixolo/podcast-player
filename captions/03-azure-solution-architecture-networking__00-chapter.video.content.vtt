@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.907
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.10
+
+00:00:05.907 --> 00:00:11.047
+Networking on Azure: Virtual Networks,
+Subnets, Routing, Gateways and Private
+
+00:00:11.047 --> 00:00:16.253
+Endpoints. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.253 --> 00:00:18.990
+recall checks, and a closing memory hook.
+
+00:00:19.500 --> 00:00:24.338
+On the Tuesday evening of her fourth week,
+after the container platforms had been
+
+00:00:24.338 --> 00:00:29.294
+placed (the previous section), Maya Chen
+was left with the part of the Azure design
+
+00:00:29.294 --> 00:00:34.192
+that every other part stands on. Priya,
+the director, had asked in narration, with
+
+00:00:34.192 --> 00:00:38.850
+no message of her own, for the Helios
+network on Azure to be drawn so that the
+
+00:00:38.850 --> 00:00:43.389
+architecture review board could read it in
+one sitting and so that an AZ-305
+
+00:00:43.389 --> 00:00:45.300
+candidate could defend each box.
+
+00:00:46.100 --> 00:00:50.940
+Walk through this diagram: process flow:
+one customer request to a Helios workload,
+
+00:00:50.940 --> 00:00:55.196
+from the internet edge to the data and
+back. Trace how each step connects
+
+00:00:55.196 --> 00:00:57.820
+directly to the chapter's design
+constraints.
+
+00:01:08.667 --> 00:01:12.666
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:12.666 --> 00:01:13.877
+modes before moving on.
+
+00:01:15.033 --> 00:01:19.213
+Walk through this diagram: decision tree:
+choosing how a spoke reaches another
+
+00:01:19.213 --> 00:01:23.232
+spoke, the data centre and a platform
+service. Trace how each step connects
+
+00:01:23.232 --> 00:01:25.643
+directly to the chapter's design
+constraints.
+
+00:01:36.133 --> 00:01:40.507
+Walk through this diagram: decision tree:
+which of the four traffic-distribution
+
+00:01:40.507 --> 00:01:44.935
+services fits the request. Trace how each
+step connects directly to the chapter's
+
+00:01:44.935 --> 00:01:45.973
+design constraints.
+
+00:01:56.467 --> 00:02:00.478
+Walk through this diagram: hub and spoke
+for Helios: what lives in the hub, what
+
+00:02:00.478 --> 00:02:04.540
+lives in the spokes and which way traffic
+is forced. Trace how each step connects
+
+00:02:04.540 --> 00:02:06.797
+directly to the chapter's design
+constraints.
+
+00:02:17.633 --> 00:02:22.385
+Avoid overlapping ranges, because overlap
+prevents peering, VPN and ExpressRoute
+
+00:02:22.385 --> 00:02:26.543
+from joining the networks, and keep a
+central registry of allocations.
+
+00:02:27.700 --> 00:02:32.057
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:32.057 --> 00:02:33.160
+Plain-English first?
+
+00:02:40.567 --> 00:02:44.695
+On the Tuesday evening of her fourth week,
+after the container platforms had been
+
+00:02:44.695 --> 00:02:48.926
+placed (the previous section), Maya Chen
+was left with the part of the Azure design
+
+00:02:48.926 --> 00:02:50.557
+that every other part stands on.
+
+00:02:51.767 --> 00:02:56.735
+The kit's figure F6 is the arithmetic of
+the address plan, and it is the program to
+
+00:02:56.735 --> 00:03:01.644
+run before any peering is requested. It
+runs offline with the standard library, it
+
+00:03:01.644 --> 00:03:06.313
+prints three tables that the section has
+already read, and every constant is a
+
+00:03:06.313 --> 00:03:08.887
+Declared input named with the kit's
+suffix.
+
+00:03:10.033 --> 00:03:14.312
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:14.312 --> 00:03:15.233
+before moving on.
+
+00:03:16.400 --> 00:03:20.888
+Use the hub and spoke design with a
+firewall in the hub whenever there is more
+
+00:03:20.888 --> 00:03:25.606
+than one workload or environment, any on-
+premises connection, or a rule that says
+
+00:03:25.606 --> 00:03:27.850
+traffic between workloads is inspected.
+
+00:03:29.000 --> 00:03:33.506
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:33.506 --> 00:03:35.230
+failure modes before moving on.
+
+00:03:36.400 --> 00:03:40.994
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:40.994 --> 00:03:42.430
+focus on / what to avoid?
+
+00:03:49.833 --> 00:03:54.278
+Use the hub and spoke design with a
+firewall in the hub whenever there is more
+
+00:03:54.278 --> 00:03:58.951
+than one workload or environment, any on-
+premises connection, or a rule that says
+
+00:03:58.951 --> 00:04:01.173
+traffic between workloads is inspected.
+
+00:04:02.367 --> 00:04:07.850
+Close the page and answer from memory. How
+many addresses does Azure hold back in
+
+00:04:07.850 --> 00:04:13.401
+every subnet, which ones are they, and how
+many usable addresses are left in a /28
+
+00:04:13.401 --> 00:04:17.327
+and a /24 (five; the first four and the
+last; 11 and 251)?
+
+00:04:18.467 --> 00:04:22.273
+Why does peering not give transitive
+reach, and what two things make a spoke
+
+00:04:22.273 --> 00:04:24.527
+use the hub's gateway and the hub's
+firewall?
+
+00:04:25.700 --> 00:04:31.350
+Lock 3.10 Networking on Azure: Virtual
+Networks, Subnets, Routing, Gateways and
+
+00:04:31.350 --> 00:04:36.929
+Private Endpoints in with the memory hook
+N, A, V, N. N stands for Networking:
+
+00:04:36.929 --> 00:04:42.794
+clarify the core workload requirements and
+boundaries. A stands for Azure: compare
+
+00:04:42.794 --> 00:04:48.444
+the architectural trade-offs and failure
+modes. V stands for Virtual: trace the
+
+00:04:48.444 --> 00:04:54.023
+end-to-end request and data flow. N stands
+for Networks: validate reliability,
+
+00:04:54.023 --> 00:04:56.240
+security, and cost assumptions.
+
+00:04:56.833 --> 00:05:00.566
+Close your eyes and say N, A, V, N back to
+yourself before moving to the next
+
+00:05:00.566 --> 00:05:00.953
+chapter.

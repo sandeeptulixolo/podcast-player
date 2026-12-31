@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.788
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.24
+
+00:00:05.788 --> 00:00:11.209
+AI and ML Architecture on Google Cloud:
+the Agent Platform, Gemini Models and the
+
+00:00:11.209 --> 00:00:16.363
+AI Services Spectrum. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.363 --> 00:00:19.910
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:20.400 --> 00:00:24.747
+Late on the Wednesday of the fifth week,
+with the data platform of section 4.23
+
+00:00:24.747 --> 00:00:29.094
+settled and its owners named, Maya Chen
+turned to the part of the Helios design
+
+00:00:29.094 --> 00:00:32.780
+that every stakeholder asks about first
+and that she trusted least.
+
+00:00:33.567 --> 00:00:37.905
+Walk through this diagram: process flow:
+from a business need to the cheapest rung
+
+00:00:37.905 --> 00:00:42.032
+of the AI spectrum that meets it. Trace
+how each step connects directly to the
+
+00:00:42.032 --> 00:00:43.567
+chapter's design constraints.
+
+00:00:54.400 --> 00:00:58.039
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.039 --> 00:00:59.140
+modes before moving on.
+
+00:01:00.300 --> 00:01:04.958
+Walk through this diagram: memory aid: the
+ML lifecycle as a loop, with the one step
+
+00:01:04.958 --> 00:01:09.062
+that is most often forgotten. Trace how
+each step connects directly to the
+
+00:01:09.062 --> 00:01:10.670
+chapter's design constraints.
+
+00:01:21.167 --> 00:01:25.521
+Walk through this diagram: decision aid:
+how a team keeps a leased model from
+
+00:01:25.521 --> 00:01:30.102
+expiring under production. Trace how each
+step connects directly to the chapter's
+
+00:01:30.102 --> 00:01:31.177
+design constraints.
+
+00:01:41.667 --> 00:01:45.717
+Walk through this diagram: process flow:
+one weekly retraining pipeline with two
+
+00:01:45.717 --> 00:01:49.768
+gates before a model reaches users. Trace
+how each step connects directly to the
+
+00:01:49.768 --> 00:01:51.237
+chapter's design constraints.
+
+00:02:01.733 --> 00:02:06.150
+Walk through this diagram: decision aid:
+the responsible AI gates a model passes
+
+00:02:06.150 --> 00:02:10.512
+before and after it reaches users. Trace
+how each step connects directly to the
+
+00:02:10.512 --> 00:02:12.113
+chapter's design constraints.
+
+00:02:22.600 --> 00:02:26.623
+Walk through this diagram: memory aid: the
+fifty-millisecond budget of the fraud
+
+00:02:26.623 --> 00:02:30.545
+screen, spent in order. Trace how each
+step connects directly to the chapter's
+
+00:02:30.545 --> 00:02:31.500
+design constraints.
+
+00:02:42.333 --> 00:02:46.133
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:46.133 --> 00:02:47.643
+failure modes before moving on.
+
+00:02:48.800 --> 00:02:53.045
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:53.045 --> 00:02:54.120
+Plain-English first?
+
+00:03:01.533 --> 00:03:05.856
+Late on the Wednesday of the fifth week,
+with the data platform of section 4.23
+
+00:03:05.856 --> 00:03:07.443
+settled and its owners named.
+
+00:03:08.633 --> 00:03:12.719
+The code of this section does three jobs.
+The first block pastes the kit's figure
+
+00:03:12.719 --> 00:03:16.603
+F13 unchanged, so that the three tables of
+Depth 5 can be reproduced offline.
+
+00:03:17.733 --> 00:03:22.035
+The second is a small original program,
+the model lease register, that turns the
+
+00:03:22.035 --> 00:03:24.293
+habit of Depth 5 into something that runs.
+
+00:03:25.467 --> 00:03:30.047
+Choose the rung of the spectrum before the
+product, and write down what would make
+
+00:03:30.047 --> 00:03:34.516
+you move one rung up. Write the unit cost
+of a request from its inputs, with the
+
+00:03:34.516 --> 00:03:39.041
+number of retrieved chunks and the length
+of the answer as named knobs, and write
+
+00:03:39.041 --> 00:03:41.667
+the quota and the peak next to it, as F13
+does.
+
+00:03:42.800 --> 00:03:47.257
+Treat every generally available model as a
+lease with a release date, a retirement
+
+00:03:47.257 --> 00:03:51.280
+date and an owner, and ask your code for a
+capability tier and not a name.
+
+00:03:52.433 --> 00:03:56.982
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:56.982 --> 00:03:58.403
+focus on / what to avoid?
+
+00:04:05.800 --> 00:04:10.067
+Choose the rung of the spectrum before the
+product, and write down what would make
+
+00:04:10.067 --> 00:04:11.160
+you move one rung up.
+
+00:04:12.367 --> 00:04:16.423
+Close the page and answer from memory.
+Which four rungs make the spectrum from
+
+00:04:16.423 --> 00:04:20.636
+cheap to dear, and what single question
+decides between the first two (is there a
+
+00:04:20.636 --> 00:04:24.017
+ready-made API, and is the data tabular
+and already in BigQuery)?
+
+00:04:25.167 --> 00:04:28.900
+What are the three maturity levels of
+MLOps, and why does a third-level platform
+
+00:04:28.900 --> 00:04:30.487
+handed to a first-level team fail?
+
+00:04:31.667 --> 00:04:36.825
+Lock 4.24 AI and ML Architecture on Google
+Cloud: the Agent Platform, Gemini Models
+
+00:04:36.825 --> 00:04:41.610
+and the AI Services Spectrum in with the
+memory hook G, A, P, G. G stands for
+
+00:04:41.610 --> 00:04:46.271
+Google: clarify the core workload
+requirements and boundaries. A stands for
+
+00:04:46.271 --> 00:04:50.994
+Agent: compare the architectural trade-
+offs and failure modes. P stands for
+
+00:04:50.994 --> 00:04:56.152
+Platform: trace the end-to-end request and
+data flow. G stands for Gemini: validate
+
+00:04:56.152 --> 00:04:58.887
+reliability, security, and cost
+assumptions.
+
+00:04:59.500 --> 00:05:03.178
+Close your eyes and say G, A, P, G back to
+yourself before moving to the next
+
+00:05:03.178 --> 00:05:03.560
+chapter.

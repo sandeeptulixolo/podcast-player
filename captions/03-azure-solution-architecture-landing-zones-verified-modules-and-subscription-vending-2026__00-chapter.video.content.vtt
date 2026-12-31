@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.594
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.33
+
+00:00:06.594 --> 00:00:12.913
+Azure Landing Zones, Verified Modules and
+Subscription Vending in 2026. We cover all
+
+00:00:12.913 --> 00:00:19.157
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:19.157 --> 00:00:20.060
+memory hook.
+
+00:00:20.567 --> 00:00:25.640
+Maya Chen's Thursday night was the quiet
+end of a long day of rules. She had the
+
+00:00:25.640 --> 00:00:30.587
+tree and the policy engine from section
+3.31 and the mistakes and the question
+
+00:00:30.587 --> 00:00:35.660
+ladder from section 3.32, and she had
+noticed that every answer of the day ended
+
+00:00:35.660 --> 00:00:37.817
+with the same unfinished sentence.
+
+00:00:38.633 --> 00:00:42.776
+Walk through this diagram: process flow:
+from a team's request to a workload
+
+00:00:42.776 --> 00:00:47.083
+landing zone that is ready to use. Trace
+how each step connects directly to the
+
+00:00:47.083 --> 00:00:48.663
+chapter's design constraints.
+
+00:00:59.500 --> 00:01:03.338
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.338 --> 00:01:04.500
+modes before moving on.
+
+00:01:05.667 --> 00:01:09.983
+Walk through this diagram: memory aid: the
+two components of an Azure landing zone
+
+00:01:09.983 --> 00:01:14.195
+and who owns what. Trace how each step
+connects directly to the chapter's design
+
+00:01:14.195 --> 00:01:14.827
+constraints.
+
+00:01:25.333 --> 00:01:29.090
+Walk through this diagram: decision aid:
+choosing a platform landing zone
+
+00:01:29.090 --> 00:01:33.206
+deployment option. Trace how each step
+connects directly to the chapter's design
+
+00:01:33.206 --> 00:01:33.823
+constraints.
+
+00:01:44.333 --> 00:01:48.080
+Walk through this diagram: decision aid:
+who owns each stage of subscription
+
+00:01:48.080 --> 00:01:51.532
+vending. Trace how each step connects
+directly to the chapter's design
+
+00:01:51.532 --> 00:01:52.123
+constraints.
+
+00:02:02.967 --> 00:02:07.303
+The workload landing zones are the parts
+that application teams do own, within the
+
+00:02:07.303 --> 00:02:08.467
+platform's guardrails.
+
+00:02:09.633 --> 00:02:13.831
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:13.831 --> 00:02:14.893
+Plain-English first?
+
+00:02:22.300 --> 00:02:26.430
+Maya Chen's Thursday night was the quiet
+end of a long day of rules.
+
+00:02:27.633 --> 00:02:30.935
+The scenarios below are original and
+fictional: they are written for this
+
+00:02:30.935 --> 00:02:34.508
+chapter and reproduce no published or
+leaked exam question. Each is answered in
+
+00:02:34.508 --> 00:02:37.990
+the three parts that an interviewer
+listens for, what she is looking for, the
+
+00:02:37.990 --> 00:02:41.653
+correct reasoning and the trap, and none
+carries a currency amount or an outcome.
+
+00:02:42.800 --> 00:02:47.661
+A bank's platform team has used Terraform
+for several years for its AWS accounts and
+
+00:02:47.661 --> 00:02:49.050
+has no Bicep experience.
+
+00:02:50.200 --> 00:02:53.888
+This section owns no kit figure. Its code
+is three illustrations that are shown as
+
+00:02:53.888 --> 00:02:57.351
+text and one sketch that is skipped,
+because nothing was run against Azure in
+
+00:02:57.351 --> 00:02:59.510
+this edition and each block needs a real
+tenant.
+
+00:03:00.633 --> 00:03:04.878
+The vending request is a file, the stack
+is a command, the module call is
+
+00:03:04.878 --> 00:03:09.471
+configuration and the check is a small
+program; between them they show the four
+
+00:03:09.471 --> 00:03:11.913
+artefacts that a vending pipeline touches.
+
+00:03:13.067 --> 00:03:17.409
+Use the accelerator, built on verified
+modules and deployed through code, for any
+
+00:03:17.409 --> 00:03:20.947
+platform landing zone that will be
+operated for more than a pilot.
+
+00:03:22.067 --> 00:03:26.464
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:26.464 --> 00:03:28.147
+failure modes before moving on.
+
+00:03:29.300 --> 00:03:33.747
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:03:33.747 --> 00:03:34.440
+walkthrough?
+
+00:03:41.833 --> 00:03:45.878
+This section owns no kit figure. Its code
+is three illustrations that are shown as
+
+00:03:45.878 --> 00:03:49.676
+text and one sketch that is skipped,
+because nothing was run against Azure in
+
+00:03:49.676 --> 00:03:52.043
+this edition and each block needs a real
+tenant.
+
+00:03:53.233 --> 00:03:57.311
+Close the page and answer from memory.
+What are the two components of an Azure
+
+00:03:57.311 --> 00:04:01.650
+landing zone, and how are workload landing
+zones grouped (platform landing zone and
+
+00:04:01.650 --> 00:04:05.833
+workload landing zones; Internal, Online
+and Local, each workload with a landing
+
+00:04:05.833 --> 00:04:07.453
+zone holding its environments)?
+
+00:04:08.600 --> 00:04:13.248
+What are the three platform deployment
+options, which two use Azure Verified
+
+00:04:13.248 --> 00:04:17.775
+Modules and which deploys through
+deployment stacks (the portal, Bicep and
+
+00:04:17.775 --> 00:04:20.160
+Terraform; Bicep and Terraform; Bicep)?
+
+00:04:21.333 --> 00:04:26.705
+Lock 3.33 Azure Landing Zones, Verified
+Modules and Subscription Vending in 2026
+
+00:04:26.705 --> 00:04:31.539
+in with the memory hook A, L, Z, V. A
+stands for Azure: clarify the core
+
+00:04:31.539 --> 00:04:36.306
+workload requirements and boundaries. L
+stands for Landing: compare the
+
+00:04:36.306 --> 00:04:41.543
+architectural trade-offs and failure
+modes. Z stands for Zones: trace the end-
+
+00:04:41.543 --> 00:04:47.183
+to-end request and data flow. V stands for
+Verified: validate reliability, security,
+
+00:04:47.183 --> 00:04:48.593
+and cost assumptions.
+
+00:04:49.200 --> 00:04:53.177
+Close your eyes and say A, L, Z, V back to
+yourself before moving to the next
+
+00:04:53.177 --> 00:04:53.590
+chapter.

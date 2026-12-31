@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.911
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.12
+
+00:00:05.911 --> 00:00:10.721
+Hybrid and Multi-Cloud with Azure:
+Connectivity, Residency and Operating
+
+00:00:10.721 --> 00:00:16.199
+Models. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.199 --> 00:00:18.470
+checks, and a closing memory hook.
+
+00:00:18.967 --> 00:00:23.503
+The late hours of Tuesday were spent on
+the part of the design that was not Azure
+
+00:00:23.503 --> 00:00:27.591
+at all. Maya Chen had put the Helios
+network on Azure in the previous two
+
+00:00:27.591 --> 00:00:32.015
+sections, and now she had to join it to
+the enterprise's own data centre, which
+
+00:00:32.015 --> 00:00:36.607
+would be there for years, and to the other
+clouds that came with the acquisitions.
+
+00:00:37.400 --> 00:00:41.754
+Walk through this diagram: process flow:
+how a workload that cannot simply move is
+
+00:00:41.754 --> 00:00:46.162
+joined to Azure, from the rule that binds
+it to the link that carries it. Trace how
+
+00:00:46.162 --> 00:00:49.560
+each step connects directly to the
+chapter's design constraints.
+
+00:01:00.400 --> 00:01:04.952
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:04.952 --> 00:01:06.330
+modes before moving on.
+
+00:01:07.500 --> 00:01:11.359
+Walk through this diagram: decision tree:
+choosing the link between a data centre
+
+00:01:11.359 --> 00:01:14.788
+and Azure. Trace how each step connects
+directly to the chapter's design
+
+00:01:14.788 --> 00:01:15.360
+constraints.
+
+00:01:25.867 --> 00:01:30.351
+Walk through this diagram: memory aid: the
+layers of a resilient hybrid link, from
+
+00:01:30.351 --> 00:01:34.781
+one circuit up to a tested failover. Trace
+how each step connects directly to the
+
+00:01:34.781 --> 00:01:36.367
+chapter's design constraints.
+
+00:01:47.200 --> 00:01:51.446
+The drivers differ: for hybrid they are
+legacy investment, data gravity, latency
+
+00:01:51.446 --> 00:01:55.745
+and regulation; for multi-cloud they are
+avoiding lock-in, best-of-breed services
+
+00:01:55.745 --> 00:01:57.550
+and inheritance from acquisitions.
+
+00:01:58.733 --> 00:02:03.386
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:03.386 --> 00:02:04.563
+Plain-English first?
+
+00:02:11.967 --> 00:02:15.437
+The late hours of Tuesday were spent on
+the part of the design that was not Azure
+
+00:02:15.437 --> 00:02:15.737
+at all.
+
+00:02:16.933 --> 00:02:21.764
+The kit of this chapter has one figure for
+this section, F7, and it is the arithmetic
+
+00:02:21.764 --> 00:02:26.197
+of the connectivity part written as a
+program that anyone can run offline with
+
+00:02:26.197 --> 00:02:30.743
+the standard library alone. Nothing here
+touches Azure: the sizes and speeds are
+
+00:02:30.743 --> 00:02:34.608
+Declared, the prices are PLACEHOLDER
+units, and the program proves a
+
+00:02:34.608 --> 00:02:37.733
+calculation and not any provider's
+throughput or price.
+
+00:02:38.867 --> 00:02:40.187
+Read it top to bottom.
+
+00:02:41.367 --> 00:02:45.792
+Use Arc to bring governance to servers and
+clusters that must stay where they are or
+
+00:02:45.792 --> 00:02:49.954
+that came with an acquisition; use a
+private circuit with a VPN beneath it when
+
+00:02:49.954 --> 00:02:53.853
+the data volume, the latency or the
+regulator's wording requires a private
+
+00:02:53.853 --> 00:02:54.117
+path.
+
+00:02:55.233 --> 00:02:59.978
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:59.978 --> 00:03:01.793
+failure modes before moving on.
+
+00:03:02.967 --> 00:03:07.180
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:07.180 --> 00:03:08.497
+focus on / what to avoid?
+
+00:03:15.900 --> 00:03:19.908
+Use Arc to bring governance to servers and
+clusters that must stay where they are or
+
+00:03:19.908 --> 00:03:21.340
+that came with an acquisition.
+
+00:03:22.533 --> 00:03:26.325
+Close the page and answer from memory.
+What are the three reasons a workload is
+
+00:03:26.325 --> 00:03:29.253
+not already in the cloud, and which
+pattern does each select?
+
+00:03:30.400 --> 00:03:35.298
+What does Azure Arc project, what does it
+not do, and which agent and which port
+
+00:03:35.298 --> 00:03:38.910
+does an Arc-enabled server use (the
+control plane; migrate.
+
+00:03:40.067 --> 00:03:44.275
+Lock 3.12 Hybrid and Multi-Cloud with
+Azure: Connectivity, Residency and
+
+00:03:44.275 --> 00:03:49.009
+Operating Models in with the memory hook
+H, M, A, C. H stands for Hybrid: clarify
+
+00:03:49.009 --> 00:03:53.334
+the core workload requirements and
+boundaries. M stands for Multi: compare
+
+00:03:53.334 --> 00:03:58.126
+the architectural trade-offs and failure
+modes. A stands for Azure: trace the end-
+
+00:03:58.126 --> 00:04:02.685
+to-end request and data flow. C stands for
+Connectivity: validate reliability,
+
+00:04:02.685 --> 00:04:04.497
+security, and cost assumptions.
+
+00:04:05.100 --> 00:04:08.859
+Close your eyes and say H, M, A, C back to
+yourself before moving to the next
+
+00:04:08.859 --> 00:04:09.250
+chapter.

@@ -1,0 +1,246 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.950
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.48
+
+00:00:05.950 --> 00:00:11.198
+Migration to Azure: Strategies, Azure
+Migrate, Waves and Tooling. We cover all
+
+00:00:11.198 --> 00:00:16.783
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:16.783 --> 00:00:17.590
+memory hook.
+
+00:00:18.100 --> 00:00:22.593
+Maya Chen finished the cost page of the
+review pack on the Friday evening of the
+
+00:00:22.593 --> 00:00:26.973
+fourth week and found that it had left a
+gap she could not close with a table.
+
+00:00:26.973 --> 00:00:31.353
+Every design in the Azure pack so far
+described a system that already lived on
+
+00:00:31.353 --> 00:00:31.690
+Azure.
+
+00:00:32.500 --> 00:00:37.122
+Walk through this diagram: process flow:
+from a data centre nobody has mapped to a
+
+00:00:37.122 --> 00:00:41.405
+wave plan that can be defended. Trace how
+each step connects directly to the
+
+00:00:41.405 --> 00:00:43.040
+chapter's design constraints.
+
+00:00:53.867 --> 00:00:57.889
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.889 --> 00:00:59.107
+modes before moving on.
+
+00:01:00.267 --> 00:01:04.706
+Walk through this diagram: architecture:
+the Azure Migrate loop and what leaves the
+
+00:01:04.706 --> 00:01:08.665
+data centre. Trace how each step connects
+directly to the chapter's design
+
+00:01:08.665 --> 00:01:09.307
+constraints.
+
+00:01:19.800 --> 00:01:24.177
+Walk through this diagram: decision tree:
+how an application is placed into a wave.
+
+00:01:24.177 --> 00:01:28.080
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:38.567 --> 00:01:42.558
+Walk through this diagram: pattern: the
+strangler fig as a routing layer that
+
+00:01:42.558 --> 00:01:46.394
+moves traffic route by route. Trace how
+each step connects directly to the
+
+00:01:46.394 --> 00:01:47.897
+chapter's design constraints.
+
+00:01:58.400 --> 00:02:02.839
+Walk through this diagram: worked example:
+the three-tier application, replatformed
+
+00:02:02.839 --> 00:02:06.849
+with one online database move. Trace how
+each step connects directly to the
+
+00:02:06.849 --> 00:02:08.400
+chapter's design constraints.
+
+00:02:18.900 --> 00:02:23.037
+Walk through this diagram: timeline: the
+ten waves of the two-hundred-server plan,
+
+00:02:23.037 --> 00:02:26.820
+in the order that dependencies and risk
+allow. Trace how each step connects
+
+00:02:26.820 --> 00:02:29.090
+directly to the chapter's design
+constraints.
+
+00:02:39.600 --> 00:02:43.687
+Walk through this diagram: comparison: the
+four habits behind the twelve mistakes,
+
+00:02:43.687 --> 00:02:47.575
+and the discipline that answers each.
+Trace how each step connects directly to
+
+00:02:47.575 --> 00:02:49.220
+the chapter's design constraints.
+
+00:03:00.067 --> 00:03:03.625
+The team skipped the formal assessment and
+built its list of servers from a
+
+00:03:03.625 --> 00:03:06.187
+spreadsheet that the server team compiled
+from memory.
+
+00:03:07.367 --> 00:03:11.787
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:11.787 --> 00:03:12.907
+Plain-English first?
+
+00:03:20.300 --> 00:03:25.262
+Maya Chen finished the cost page of the
+review pack on the Friday evening of the
+
+00:03:25.262 --> 00:03:30.100
+fourth week and found that it had left a
+gap she could not close with a table.
+
+00:03:31.300 --> 00:03:36.375
+The section owns one kit figure, F22, and
+the code of the walkthrough is that
+
+00:03:36.375 --> 00:03:41.977
+figure, pasted from the kit unchanged with
+its comments. Nothing in it touches Azure:
+
+00:03:41.977 --> 00:03:45.470
+it is arithmetic on declared dependencies
+and effort.
+
+00:03:46.600 --> 00:03:50.352
+The output is the three tables just
+described, and it equals the kit's
+
+00:03:50.352 --> 00:03:51.210
+expected figure.
+
+00:03:52.367 --> 00:03:57.293
+Use the habits of this section whenever a
+design question starts from an estate that
+
+00:03:57.293 --> 00:04:01.927
+already exists: a data centre exit, a
+merger, a hardware refresh that is due, a
+
+00:04:01.927 --> 00:04:06.384
+vendor end-of-support date. Begin with
+discovery, choose a strategy for each
+
+00:04:06.384 --> 00:04:10.724
+application, order by dependency into
+waves, build the landing zone first,
+
+00:04:10.724 --> 00:04:14.537
+rehearse the cutover and the way back, and
+size from measurement.
+
+00:04:15.667 --> 00:04:19.926
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:19.926 --> 00:04:21.557
+failure modes before moving on.
+
+00:04:22.733 --> 00:04:27.846
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:27.846 --> 00:04:29.443
+focus on / what to avoid?
+
+00:04:36.833 --> 00:04:41.750
+Use the habits of this section whenever a
+design question starts from an estate that
+
+00:04:41.750 --> 00:04:46.373
+already exists: a data centre exit, a
+merger, a hardware refresh that is due, a
+
+00:04:46.373 --> 00:04:47.953
+vendor end-of-support date.
+
+00:04:49.167 --> 00:04:52.752
+Close the page and answer from memory.
+Which three blockers did the skipped
+
+00:04:52.752 --> 00:04:56.767
+assessment hide in the opening composite,
+and which two tools would have found them?
+
+00:04:57.900 --> 00:05:02.990
+Name the Rs, say which of them costs the
+least effort per application and which
+
+00:05:02.990 --> 00:05:07.500
+costs the most in F22 (retire and retain;
+refactor at 90 person-days).
+
+00:05:08.667 --> 00:05:14.374
+Lock 3.48 Migration to Azure: Strategies,
+Azure Migrate, Waves and Tooling in with
+
+00:05:14.374 --> 00:05:19.734
+the memory hook M, A, S, M. M stands for
+Migration: clarify the core workload
+
+00:05:19.734 --> 00:05:25.372
+requirements and boundaries. A stands for
+Azure: compare the architectural trade-
+
+00:05:25.372 --> 00:05:30.732
+offs and failure modes. S stands for
+Strategies: trace the end-to-end request
+
+00:05:30.732 --> 00:05:36.091
+and data flow. M stands for Migrate:
+validate reliability, security, and cost
+
+00:05:36.091 --> 00:05:36.927
+assumptions.
+
+00:05:37.533 --> 00:05:41.157
+Close your eyes and say M, A, S, M back to
+yourself before moving to the next
+
+00:05:41.157 --> 00:05:41.533
+chapter.

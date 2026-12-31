@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.961
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.42
+
+00:00:05.961 --> 00:00:11.355
+Monitoring: Comparison, Troubleshooting
+Scenarios and SRE Practice. We cover all
+
+00:00:11.355 --> 00:00:16.951
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:16.951 --> 00:00:17.760
+memory hook.
+
+00:00:18.267 --> 00:00:22.562
+Late on the Friday of the fourth week,
+Maya Chen had the foundations of Azure
+
+00:00:22.562 --> 00:00:27.081
+Monitor from section 3.41 in front of her:
+the workspace that holds the logs, the
+
+00:00:27.081 --> 00:00:31.655
+agents that fill it, the telemetry of an
+application and the alert rules that wake
+
+00:00:31.655 --> 00:00:36.397
+somebody up. What she did not yet have was
+the part of monitoring that a review board
+
+00:00:36.397 --> 00:00:40.804
+and an interviewer both probe, which is
+what it looks like when the foundations
+
+00:00:40.804 --> 00:00:42.757
+meet a bad afternoon in production.
+
+00:00:43.567 --> 00:00:48.414
+Walk through this diagram: process flow:
+from a user's complaint to a fix, a guard
+
+00:00:48.414 --> 00:00:52.847
+and a lesson. Trace how each step connects
+directly to the chapter's design
+
+00:00:52.847 --> 00:00:53.557
+constraints.
+
+00:01:04.400 --> 00:01:08.338
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.338 --> 00:01:09.530
+modes before moving on.
+
+00:01:10.700 --> 00:01:15.233
+Walk through this diagram: decision flow:
+choosing the first Azure Monitor view for
+
+00:01:15.233 --> 00:01:19.165
+a symptom. Trace how each step connects
+directly to the chapter's design
+
+00:01:19.165 --> 00:01:19.820
+constraints.
+
+00:01:30.333 --> 00:01:34.853
+Walk through this diagram: comparison:
+what the eleven scenarios share and where
+
+00:01:34.853 --> 00:01:39.315
+each cause hides. Trace how each step
+connects directly to the chapter's design
+
+00:01:39.315 --> 00:01:39.993
+constraints.
+
+00:01:50.500 --> 00:01:54.746
+Walk through this diagram: comparison:
+monitoring answers what you foresaw,
+
+00:01:54.746 --> 00:01:59.048
+observability what you did not. Trace how
+each step connects directly to the
+
+00:01:59.048 --> 00:02:00.690
+chapter's design constraints.
+
+00:02:11.200 --> 00:02:15.498
+Walk through this diagram: decision flow:
+what the team does as the error budget is
+
+00:02:15.498 --> 00:02:19.019
+spent. Trace how each step connects
+directly to the chapter's design
+
+00:02:19.019 --> 00:02:19.640
+constraints.
+
+00:02:30.133 --> 00:02:34.604
+Walk through this diagram: process flow: a
+chaos programme earns production in four
+
+00:02:34.604 --> 00:02:38.267
+moves. Trace how each step connects
+directly to the chapter's design
+
+00:02:38.267 --> 00:02:38.913
+constraints.
+
+00:02:49.400 --> 00:02:53.760
+Walk through this diagram: process flow:
+from an incident to a closed action, the
+
+00:02:53.760 --> 00:02:57.904
+blameless loop. Trace how each step
+connects directly to the chapter's design
+
+00:02:57.904 --> 00:02:58.550
+constraints.
+
+00:03:09.067 --> 00:03:12.852
+Walk through this diagram: layered view:
+the four pillars of an enterprise
+
+00:03:12.852 --> 00:03:16.893
+monitoring stack. Trace how each step
+connects directly to the chapter's design
+
+00:03:16.893 --> 00:03:17.507
+constraints.
+
+00:03:28.333 --> 00:03:32.391
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:32.391 --> 00:03:34.003
+failure modes before moving on.
+
+00:03:35.167 --> 00:03:40.026
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:40.026 --> 00:03:41.257
+Plain-English first?
+
+00:03:48.667 --> 00:03:53.410
+Late on the Friday of the fourth week,
+Maya Chen had the foundations of Azure
+
+00:03:53.410 --> 00:03:55.997
+Monitor from section 3.41 in front of her.
+
+00:03:57.200 --> 00:04:01.290
+This section has no figure of its own,
+since the kit's figure F19 belongs to
+
+00:04:01.290 --> 00:04:05.595
+section 3.41 and already holds the burn-
+rate table. What the section needs from
+
+00:04:05.595 --> 00:04:10.008
+code is a way to recompute the budgets and
+the thresholds that an interviewer will
+
+00:04:10.008 --> 00:04:14.421
+ask for, so the sketch below is a small
+program outside the kit, marked as skipped
+
+00:04:14.421 --> 00:04:16.520
+from the automatic run for that reason.
+
+00:04:17.667 --> 00:04:21.543
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:21.543 --> 00:04:22.377
+before moving on.
+
+00:04:23.533 --> 00:04:27.291
+Use the five moves of the routine,
+quantify, find the first thing that went
+
+00:04:27.291 --> 00:04:31.048
+wrong in time, separate change from
+strain, state the cause as a mechanism,
+
+00:04:31.048 --> 00:04:35.056
+and fix twice, as the frame of any answer
+to a troubleshooting question. Use the
+
+00:04:35.056 --> 00:04:38.964
+cross-cloud table as a memory aid for
+which product plays which role, and then
+
+00:04:38.964 --> 00:04:43.122
+use the neutral idea, that three signals
+must be tied together by an identifier, as
+
+00:04:43.122 --> 00:04:43.923
+the real answer.
+
+00:04:45.067 --> 00:04:49.912
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:49.912 --> 00:04:51.767
+failure modes before moving on.
+
+00:04:52.933 --> 00:04:57.383
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:57.383 --> 00:04:58.773
+focus on / what to avoid?
+
+00:05:06.167 --> 00:05:10.305
+Use the five moves of the routine,
+quantify, find the first thing that went
+
+00:05:10.305 --> 00:05:14.444
+wrong in time, separate change from
+strain, state the cause as a mechanism,
+
+00:05:14.444 --> 00:05:15.217
+and fix twice.
+
+00:05:16.433 --> 00:05:22.184
+Close the page and answer from memory.
+What are the three plain questions that
+
+00:05:22.184 --> 00:05:28.009
+all monitoring answers, and which two
+products carry the traces and the logs in
+
+00:05:28.009 --> 00:05:34.202
+Azure (is it working, where is it broken,
+what changed; Application Insights and Log
+
+00:05:34.202 --> 00:05:35.013
+Analytics)?
+
+00:05:36.133 --> 00:05:41.679
+What are the five moves of the routine
+behind every scenario (quantify, find the
+
+00:05:41.679 --> 00:05:46.948
+first failure in time, separate change
+from strain, state the mechanism in a
+
+00:05:46.948 --> 00:05:48.403
+sentence, fix twice)?
+
+00:05:49.567 --> 00:05:55.106
+Lock 3.42 Monitoring: Comparison,
+Troubleshooting Scenarios and SRE Practice
+
+00:05:55.106 --> 00:06:00.717
+in with the memory hook M, C, T, S. M
+stands for Monitoring: clarify the core
+
+00:06:00.717 --> 00:06:06.111
+workload requirements and boundaries. C
+stands for Comparison: compare the
+
+00:06:06.111 --> 00:06:11.868
+architectural trade-offs and failure
+modes. T stands for Troubleshooting: trace
+
+00:06:11.868 --> 00:06:16.970
+the end-to-end request and data flow. S
+stands for Scenarios: validate
+
+00:06:16.970 --> 00:06:20.177
+reliability, security, and cost
+assumptions.
+
+00:06:20.767 --> 00:06:25.196
+Close your eyes and say M, C, T, S back to
+yourself before moving to the next
+
+00:06:25.196 --> 00:06:25.657
+chapter.

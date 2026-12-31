@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.854
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.43
+
+00:00:06.854 --> 00:00:13.364
+Monitoring: L5 Level, Questions by Level,
+What's New and Principal Review. We cover
+
+00:00:13.364 --> 00:00:19.561
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:19.561 --> 00:00:21.130
+closing memory hook.
+
+00:00:21.633 --> 00:00:26.204
+The same Friday evening, after the
+troubleshooting scenarios of section 3.42
+
+00:00:26.204 --> 00:00:31.255
+were filed, Maya Chen opened the question
+bank of the earlier edition and found that
+
+00:00:31.255 --> 00:00:34.743
+it was a different kind of text from
+everything before it.
+
+00:00:35.533 --> 00:00:40.178
+Walk through this diagram: process flow:
+from a monitoring question to an answer a
+
+00:00:40.178 --> 00:00:44.824
+reviewer can accept. Trace how each step
+connects directly to the chapter's design
+
+00:00:44.824 --> 00:00:45.503
+constraints.
+
+00:00:56.333 --> 00:01:00.640
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.640 --> 00:01:01.943
+modes before moving on.
+
+00:01:03.100 --> 00:01:07.395
+Walk through this diagram: layered view:
+from raw signals to a board sentence.
+
+00:01:07.395 --> 00:01:11.470
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:21.967 --> 00:01:26.642
+Walk through this diagram: layered view: a
+federated estate of unit workspaces with a
+
+00:01:26.642 --> 00:01:30.767
+central view. Trace how each step connects
+directly to the chapter's design
+
+00:01:30.767 --> 00:01:31.427
+constraints.
+
+00:01:41.933 --> 00:01:46.203
+Walk through this diagram: process flow:
+from a 2 percent error rate to a verified
+
+00:01:46.203 --> 00:01:50.369
+fix in nine moves. Trace how each step
+connects directly to the chapter's design
+
+00:01:50.369 --> 00:01:50.993
+constraints.
+
+00:02:01.500 --> 00:02:06.003
+Walk through this diagram: process flow:
+five phases of an 18-month standardisation
+
+00:02:06.003 --> 00:02:09.909
+programme. Trace how each step connects
+directly to the chapter's design
+
+00:02:09.909 --> 00:02:10.560
+constraints.
+
+00:02:21.400 --> 00:02:24.890
+They are worked first, with the earlier
+edition's amounts removed.
+
+00:02:26.067 --> 00:02:31.086
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:31.086 --> 00:02:32.357
+Plain-English first?
+
+00:02:39.767 --> 00:02:43.661
+The same Friday evening, after the
+troubleshooting scenarios of section 3.42
+
+00:02:43.661 --> 00:02:47.965
+were filed, Maya Chen opened the question
+bank of the earlier edition and found that
+
+00:02:47.965 --> 00:02:50.937
+it was a different kind of text from
+everything before it.
+
+00:02:52.133 --> 00:02:56.999
+This section has no figure of its own; the
+kit's figure F19 belongs to section 3.41.
+
+00:02:56.999 --> 00:03:01.690
+The numbers that the questions above rely
+on, the shares of a cost programme, the
+
+00:03:01.690 --> 00:03:06.150
+payback, the composite availability of
+three tiers and the failing probe, are
+
+00:03:06.150 --> 00:03:08.293
+recomputed in the small sketch below.
+
+00:03:09.433 --> 00:03:13.341
+It is outside the kit and marked as
+skipped from the automatic run, uses only
+
+00:03:13.341 --> 00:03:17.199
+the standard library, and prints ten
+lines, each of which is repeated in the
+
+00:03:17.199 --> 00:03:17.503
+prose.
+
+00:03:18.667 --> 00:03:23.338
+Use the three highest-depth questions as
+templates for any prompt that gives an
+
+00:03:23.338 --> 00:03:28.069
+estate and a target: say the diagnosis,
+the target design, the migration and the
+
+00:03:28.069 --> 00:03:32.563
+numbers, then the trap. Use the criterion
+of a boundary that is justified by
+
+00:03:32.563 --> 00:03:37.353
+residency, security, retention or cost
+allocation whenever a prompt asks how many
+
+00:03:37.353 --> 00:03:39.187
+workspaces or accounts to have.
+
+00:03:40.333 --> 00:03:44.557
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:44.557 --> 00:03:46.173
+failure modes before moving on.
+
+00:03:47.333 --> 00:03:52.095
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:52.095 --> 00:03:53.583
+focus on / what to avoid?
+
+00:04:01.000 --> 00:04:05.072
+Use the three highest-depth questions as
+templates for any prompt that gives an
+
+00:04:05.072 --> 00:04:09.195
+estate and a target: say the diagnosis,
+the target design, the migration and the
+
+00:04:09.195 --> 00:04:10.380
+numbers, then the trap.
+
+00:04:11.567 --> 00:04:16.459
+Close the page and answer from memory. Why
+is a workspace boundary justified only by
+
+00:04:16.459 --> 00:04:20.536
+residency, security separation, a
+different retention or plan, or cost
+
+00:04:20.536 --> 00:04:21.177
+allocation.
+
+00:04:22.300 --> 00:04:25.846
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:25.846 --> 00:04:26.650
+before moving on.
+
+00:04:27.833 --> 00:04:32.594
+Lock 3.43 Monitoring: L5 Level, Questions
+by Level, What's New and Principal Review
+
+00:04:32.594 --> 00:04:37.010
+in with the memory hook M, L, Q, P. M
+stands for Monitoring: clarify the core
+
+00:04:37.010 --> 00:04:40.968
+workload requirements and boundaries. L
+stands for Level: compare the
+
+00:04:40.968 --> 00:04:45.384
+architectural trade-offs and failure
+modes. Q stands for Questions: trace the
+
+00:04:45.384 --> 00:04:49.915
+end-to-end request and data flow. P stands
+for Principal: validate reliability,
+
+00:04:49.915 --> 00:04:51.693
+security, and cost assumptions.
+
+00:04:52.300 --> 00:04:56.250
+Close your eyes and say M, L, Q, P back to
+yourself before moving to the next
+
+00:04:56.250 --> 00:04:56.660
+chapter.

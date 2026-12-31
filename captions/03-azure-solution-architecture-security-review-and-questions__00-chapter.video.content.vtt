@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.832
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.27
+
+00:00:05.832 --> 00:00:11.163
+Security: Questions by Level, What's New,
+Glossary and Principal Review. We cover
+
+00:00:11.163 --> 00:00:16.364
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:16.364 --> 00:00:17.680
+closing memory hook.
+
+00:00:18.167 --> 00:00:23.160
+By the afternoon of the Thursday of the
+fourth week, Maya Chen had a security
+
+00:00:23.160 --> 00:00:28.349
+design for the platform called Helios (a
+fictional teaching composite, and every
+
+00:00:28.349 --> 00:00:33.343
+Helios number is invented), and the
+morning's section, 3.26, had given it its
+
+00:00:33.343 --> 00:00:33.797
+layers.
+
+00:00:34.600 --> 00:00:39.507
+Walk through this diagram: process flow:
+from a first question to the review that a
+
+00:00:39.507 --> 00:00:44.297
+Principal Architect signs. Trace how each
+step connects directly to the chapter's
+
+00:00:44.297 --> 00:00:45.420
+design constraints.
+
+00:00:56.267 --> 00:01:00.627
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.627 --> 00:01:01.947
+modes before moving on.
+
+00:01:03.100 --> 00:01:07.823
+Walk through this diagram: process flow:
+the terms of this part as the life of one
+
+00:01:07.823 --> 00:01:11.739
+alert. Trace how each step connects
+directly to the chapter's design
+
+00:01:11.739 --> 00:01:12.430
+constraints.
+
+00:01:22.933 --> 00:01:27.574
+Walk through this diagram: process flow:
+one subject, four depths, and what each
+
+00:01:27.574 --> 00:01:31.867
+answer adds. Trace how each step connects
+directly to the chapter's design
+
+00:01:31.867 --> 00:01:32.563
+constraints.
+
+00:01:43.400 --> 00:01:47.600
+The first question is what Microsoft
+Defender for Cloud is and does.
+
+00:01:48.767 --> 00:01:53.602
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:53.602 --> 00:01:54.827
+Plain-English first?
+
+00:02:02.233 --> 00:02:06.701
+By the afternoon of the Thursday of the
+fourth week, Maya Chen had a security
+
+00:02:06.701 --> 00:02:11.342
+design for the platform called Helios (a
+fictional teaching composite, and every
+
+00:02:11.342 --> 00:02:14.823
+Helios number is invented), and the
+morning's section, 3.26.
+
+00:02:16.033 --> 00:02:20.644
+Nothing here was run against Azure. The
+two programs below are offline, use only
+
+00:02:20.644 --> 00:02:23.353
+the standard library and print their own
+proof.
+
+00:02:24.500 --> 00:02:28.000
+The first shows what a deny policy does
+and does not do.
+
+00:02:29.167 --> 00:02:34.496
+Focus on the reason before the product at
+every rung of the ladder, and on the fixed
+
+00:02:34.496 --> 00:02:38.937
+order of an answer: boundary, layer,
+control, failure, operating cost.
+
+00:02:40.067 --> 00:02:44.493
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:44.493 --> 00:02:46.187
+failure modes before moving on.
+
+00:02:47.367 --> 00:02:52.258
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:52.258 --> 00:02:53.787
+focus on / what to avoid?
+
+00:03:01.200 --> 00:03:06.447
+Focus on the reason before the product at
+every rung of the ladder, and on the fixed
+
+00:03:06.447 --> 00:03:10.820
+order of an answer: boundary, layer,
+control, failure, operating cost.
+
+00:03:12.033 --> 00:03:16.484
+Close the page and answer from memory.
+Name the four rungs of the ladder and say
+
+00:03:16.484 --> 00:03:17.763
+what each is graded on.
+
+00:03:18.900 --> 00:03:23.397
+What does a deny policy do to resources
+that already exist, what finds them, what
+
+00:03:23.397 --> 00:03:27.728
+closes them, and what does the program in
+this section print for the number of
+
+00:03:27.728 --> 00:03:29.560
+public accounts after deny alone?
+
+00:03:30.733 --> 00:03:36.099
+Lock 3.27 Security: Questions by Level,
+What's New, Glossary and Principal Review
+
+00:03:36.099 --> 00:03:41.066
+in with the memory hook S, Q, L, G. S
+stands for Security: clarify the core
+
+00:03:41.066 --> 00:03:45.902
+workload requirements and boundaries. Q
+stands for Questions: compare the
+
+00:03:45.902 --> 00:03:51.068
+architectural trade-offs and failure
+modes. L stands for Level: trace the end-
+
+00:03:51.068 --> 00:03:56.632
+to-end request and data flow. G stands for
+Glossary: validate reliability, security,
+
+00:03:56.632 --> 00:03:58.023
+and cost assumptions.
+
+00:03:58.633 --> 00:04:02.764
+Close your eyes and say S, Q, L, G back to
+yourself before moving to the next
+
+00:04:02.764 --> 00:04:03.193
+chapter.

@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.020
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.26
+
+00:00:06.020 --> 00:00:11.472
+Security on Azure: Shared Responsibility,
+Defender for Cloud, Key Vault and Zero
+
+00:00:11.472 --> 00:00:16.993
+Trust. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.993 --> 00:00:19.310
+checks, and a closing memory hook.
+
+00:00:19.800 --> 00:00:24.364
+It was the Thursday of the fourth week,
+and Maya Chen had spent three days placing
+
+00:00:24.364 --> 00:00:28.593
+the platform called Helios (a fictional
+teaching composite, and every Helios
+
+00:00:28.593 --> 00:00:31.710
+number is invented) on Azure. She had a
+design that ran.
+
+00:00:32.500 --> 00:00:36.944
+Walk through this diagram: process flow:
+from the first question of the day to a
+
+00:00:36.944 --> 00:00:41.387
+security design that survives a breach.
+Trace how each step connects directly to
+
+00:00:41.387 --> 00:00:43.220
+the chapter's design constraints.
+
+00:00:54.067 --> 00:00:58.235
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.235 --> 00:00:59.497
+modes before moving on.
+
+00:01:00.667 --> 00:01:05.240
+Walk through this diagram: process flow: a
+request meets seven layers, and any one
+
+00:01:05.240 --> 00:01:09.367
+can stop it. Trace how each step connects
+directly to the chapter's design
+
+00:01:09.367 --> 00:01:10.037
+constraints.
+
+00:01:20.533 --> 00:01:24.813
+Walk through this diagram: process flow: a
+noisy rule is tuned and the analysts get
+
+00:01:24.813 --> 00:01:28.835
+their time back. Trace how each step
+connects directly to the chapter's design
+
+00:01:28.835 --> 00:01:29.453
+constraints.
+
+00:01:39.967 --> 00:01:44.530
+Walk through this diagram: process flow: a
+secret is rotated and the application
+
+00:01:44.530 --> 00:01:48.922
+never restarts. Trace how each step
+connects directly to the chapter's design
+
+00:01:48.922 --> 00:01:49.607
+constraints.
+
+00:02:00.433 --> 00:02:05.042
+The first is that the word responsibility
+is used in a governance sense, meaning who
+
+00:02:05.042 --> 00:02:09.322
+is expected to configure, operate and
+monitor each control, and not in a legal
+
+00:02:09.322 --> 00:02:10.693
+sense of who is to blame.
+
+00:02:11.867 --> 00:02:16.160
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:16.160 --> 00:02:17.247
+Plain-English first?
+
+00:02:24.633 --> 00:02:28.917
+It was the Thursday of the fourth week,
+and Maya Chen had spent three days placing
+
+00:02:28.917 --> 00:02:32.888
+the platform called Helios (a fictional
+teaching composite, and every Helios
+
+00:02:32.888 --> 00:02:35.813
+number is invented) on Azure. She had a
+design that ran.
+
+00:02:37.000 --> 00:02:41.203
+Nothing in this section was run against
+Azure. The two programs below are offline
+
+00:02:41.203 --> 00:02:45.405
+and use only the standard library, and a
+text fence at the end shows the commands
+
+00:02:45.405 --> 00:02:48.570
+of the incident question as an
+illustration that was not run.
+
+00:02:49.700 --> 00:02:53.915
+The first program is the kit's own figure
+F13, pasted with its comments exactly as
+
+00:02:53.915 --> 00:02:58.182
+the kit holds it, and it prints the three
+tables that the Sentinel part of the text
+
+00:02:58.182 --> 00:02:58.490
+reads.
+
+00:02:59.667 --> 00:03:04.571
+Focus on the boundary before the product:
+which rows of the shared responsibility
+
+00:03:04.571 --> 00:03:09.112
+table belong to you for the service in
+question, and on the independence of
+
+00:03:09.112 --> 00:03:13.652
+layers, saying for each control what
+catches the failure of the one before.
+
+00:03:13.652 --> 00:03:18.133
+Focus on making the safe setting the
+default for the organisation, through
+
+00:03:18.133 --> 00:03:23.037
+policy at the management group, because
+every finding of the opening story was an
+
+00:03:23.037 --> 00:03:24.127
+unchanged default.
+
+00:03:25.267 --> 00:03:29.960
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:29.960 --> 00:03:31.757
+failure modes before moving on.
+
+00:03:32.933 --> 00:03:37.436
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:37.436 --> 00:03:38.843
+focus on / what to avoid?
+
+00:03:46.233 --> 00:03:50.626
+Focus on the boundary before the product:
+which rows of the shared responsibility
+
+00:03:50.626 --> 00:03:54.694
+table belong to you for the service in
+question, and on the independence of
+
+00:03:54.694 --> 00:03:55.073
+layers.
+
+00:03:56.267 --> 00:04:00.642
+Close the page and answer from memory.
+State where the boundary falls for a
+
+00:04:00.642 --> 00:04:05.425
+virtual machine, a managed database and a
+software service, and which two rows are
+
+00:04:05.425 --> 00:04:07.117
+the customer's in every case.
+
+00:04:08.267 --> 00:04:12.064
+Why is the secure score a way of ranking
+work and not a certificate, and what
+
+00:04:12.064 --> 00:04:13.297
+should be paired with it?
+
+00:04:14.467 --> 00:04:19.500
+Lock 3.26 Security on Azure: Shared
+Responsibility, Defender for Cloud, Key
+
+00:04:19.500 --> 00:04:24.803
+Vault and Zero Trust in with the memory
+hook S, A, S, R. S stands for Security:
+
+00:04:24.803 --> 00:04:30.306
+clarify the core workload requirements and
+boundaries. A stands for Azure: compare
+
+00:04:30.306 --> 00:04:35.877
+the architectural trade-offs and failure
+modes. S stands for Shared: trace the end-
+
+00:04:35.877 --> 00:04:41.246
+to-end request and data flow. R stands for
+Responsibility: validate reliability,
+
+00:04:41.246 --> 00:04:43.327
+security, and cost assumptions.
+
+00:04:43.933 --> 00:04:48.608
+Close your eyes and say S, A, S, R back to
+yourself before moving to the next
+
+00:04:48.608 --> 00:04:49.093
+chapter.

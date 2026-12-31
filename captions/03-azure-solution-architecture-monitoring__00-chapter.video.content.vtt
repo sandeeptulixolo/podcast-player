@@ -1,0 +1,261 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.285
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.41
+
+00:00:06.285 --> 00:00:12.071
+Monitoring and Observability on Azure:
+Azure Monitor, Logs, Traces and Alerts. We
+
+00:00:12.071 --> 00:00:17.713
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.713 --> 00:00:19.570
+and a closing memory hook.
+
+00:00:20.067 --> 00:00:24.629
+Maya Chen closed the recovery review on
+the Friday of the fourth week with a
+
+00:00:24.629 --> 00:00:29.432
+question she could not answer from her
+notes. The review had told her how a plan
+
+00:00:29.432 --> 00:00:34.414
+fails and how a tier is earned, and every
+part of it assumed something that she had
+
+00:00:34.414 --> 00:00:38.796
+not yet examined: that somebody notices
+when a region or a database stops
+
+00:00:38.796 --> 00:00:39.337
+behaving.
+
+00:00:40.133 --> 00:00:44.611
+Walk through this diagram: process flow:
+from a signal in a running system to a
+
+00:00:44.611 --> 00:00:49.146
+person who can act on it. Trace how each
+step connects directly to the chapter's
+
+00:00:49.146 --> 00:00:50.223
+design constraints.
+
+00:01:01.067 --> 00:01:04.951
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:04.951 --> 00:01:06.127
+modes before moving on.
+
+00:01:07.300 --> 00:01:11.974
+Walk through this diagram: memory aid: the
+three pillars, the fourth that MELT adds,
+
+00:01:11.974 --> 00:01:16.146
+and where each lives in Azure. Trace how
+each step connects directly to the
+
+00:01:16.146 --> 00:01:17.760
+chapter's design constraints.
+
+00:01:28.267 --> 00:01:32.561
+Walk through this diagram: decision flow:
+choosing the workspace topology from three
+
+00:01:32.561 --> 00:01:36.343
+constraints. Trace how each step connects
+directly to the chapter's design
+
+00:01:36.343 --> 00:01:36.957
+constraints.
+
+00:01:47.467 --> 00:01:51.536
+Walk through this diagram: memory aid: the
+six layers of a monitoring strategy,
+
+00:01:51.536 --> 00:01:55.399
+alerting from the top and diagnosing
+downward. Trace how each step connects
+
+00:01:55.399 --> 00:01:57.717
+directly to the chapter's design
+constraints.
+
+00:02:08.200 --> 00:02:12.173
+Walk through this diagram: flow: from an
+objective to a burn-rate alert and a
+
+00:02:12.173 --> 00:02:16.250
+decision about shipping. Trace how each
+step connects directly to the chapter's
+
+00:02:16.250 --> 00:02:17.230
+design constraints.
+
+00:02:27.733 --> 00:02:31.791
+Walk through this diagram: flow: the
+telemetry path of the Kubernetes scenario,
+
+00:02:31.791 --> 00:02:35.694
+from a service to three stores. Trace how
+each step connects directly to the
+
+00:02:35.694 --> 00:02:37.183
+chapter's design constraints.
+
+00:02:47.667 --> 00:02:51.814
+Walk through this diagram: decision flow:
+how the four alert tiers route to a
+
+00:02:51.814 --> 00:02:55.855
+person, a channel or a script. Trace how
+each step connects directly to the
+
+00:02:55.855 --> 00:02:57.417
+chapter's design constraints.
+
+00:03:07.933 --> 00:03:12.004
+Walk through this diagram: memory aid: the
+thirteen mistakes in four habits, and the
+
+00:03:12.004 --> 00:03:15.638
+one control that answers each. Trace how
+each step connects directly to the
+
+00:03:15.638 --> 00:03:17.043
+chapter's design constraints.
+
+00:03:27.867 --> 00:03:32.031
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:32.031 --> 00:03:33.687
+failure modes before moving on.
+
+00:03:34.867 --> 00:03:39.327
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:39.327 --> 00:03:40.457
+Plain-English first?
+
+00:03:47.867 --> 00:03:52.094
+Maya Chen closed the recovery review on
+the Friday of the fourth week with a
+
+00:03:52.094 --> 00:03:54.597
+question she could not answer from her
+notes.
+
+00:03:55.800 --> 00:04:00.501
+Figure F19 is the one kit figure of this
+section. It turns two ideas of the text
+
+00:04:00.501 --> 00:04:05.261
+into arithmetic that can be run offline
+with the standard library alone: how poor
+
+00:04:05.261 --> 00:04:09.140
+a month of alerts was, and how fast an
+error rate spends a budget.
+
+00:04:10.267 --> 00:04:12.177
+Nothing here touches Azure.
+
+00:04:13.333 --> 00:04:17.640
+Use the six-layer stack and the RED and
+USE methods as the opening of any
+
+00:04:17.640 --> 00:04:22.419
+monitoring design, and the alert fatigue
+ratio as the opening of any review of an
+
+00:04:22.419 --> 00:04:26.490
+inherited estate. Use the workspace
+topology, the table plans and the
+
+00:04:26.490 --> 00:04:30.443
+transformation as the answer to a question
+about cost or residency.
+
+00:04:31.567 --> 00:04:35.244
+Use the burn rate as the answer to any
+question about objectives, with the
+
+00:04:35.244 --> 00:04:36.337
+arithmetic done aloud.
+
+00:04:37.500 --> 00:04:42.231
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:42.231 --> 00:04:43.710
+focus on / what to avoid?
+
+00:04:51.100 --> 00:04:55.062
+Use the six-layer stack and the RED and
+USE methods as the opening of any
+
+00:04:55.062 --> 00:04:59.457
+monitoring design, and the alert fatigue
+ratio as the opening of any review of an
+
+00:04:59.457 --> 00:05:00.380
+inherited estate.
+
+00:05:01.567 --> 00:05:07.351
+Close the page and answer from memory.
+Name the three pillars and the fourth that
+
+00:05:07.351 --> 00:05:12.707
+MELT adds, and the Azure home of each
+(metrics, logs, traces; events in the
+
+00:05:12.707 --> 00:05:13.707
+Activity Log).
+
+00:05:14.833 --> 00:05:19.685
+Which agent was retired on 31 Aug 2024,
+which replaces it, and what is the
+
+00:05:19.685 --> 00:05:24.930
+exception (the Log Analytics agent; the
+Azure Monitor Agent; a machine connected
+
+00:05:24.930 --> 00:05:27.683
+only to System Center Operations Manager).
+
+00:05:28.833 --> 00:05:34.059
+Lock 3.41 Monitoring and Observability on
+Azure: Azure Monitor, Logs, Traces and
+
+00:05:34.059 --> 00:05:39.546
+Alerts in with the memory hook M, O, A, M.
+M stands for Monitoring: clarify the core
+
+00:05:39.546 --> 00:05:44.575
+workload requirements and boundaries. O
+stands for Observability: compare the
+
+00:05:44.575 --> 00:05:49.670
+architectural trade-offs and failure
+modes. A stands for Azure: trace the end-
+
+00:05:49.670 --> 00:05:55.092
+to-end request and data flow. M stands for
+Monitor: validate reliability, security,
+
+00:05:55.092 --> 00:05:56.463
+and cost assumptions.
+
+00:05:57.067 --> 00:06:02.257
+Close your eyes and say M, O, A, M back to
+yourself before moving to the next
+
+00:06:02.257 --> 00:06:02.797
+chapter.

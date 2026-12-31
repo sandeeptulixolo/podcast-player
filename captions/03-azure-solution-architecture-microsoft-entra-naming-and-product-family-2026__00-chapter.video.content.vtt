@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.605
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.30
+
+00:00:06.605 --> 00:00:12.860
+Microsoft Entra in 2026: the Rename, the
+Product Family and What Replaced Azure AD.
+
+00:00:12.860 --> 00:00:19.040
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:19.040 --> 00:00:21.000
+and a closing memory hook.
+
+00:00:21.500 --> 00:00:26.096
+Maya Chen's Thursday evening started with
+a small embarrassment that every architect
+
+00:00:26.096 --> 00:00:30.309
+who works across years meets sooner or
+later. She had put the Helios identity
+
+00:00:30.309 --> 00:00:34.795
+design, the fictional teaching composite
+that this book carries from Chapter 1, on
+
+00:00:34.795 --> 00:00:39.118
+one page for the review board, and a
+colleague who had joined the platform team
+
+00:00:39.118 --> 00:00:41.580
+from another group read it and asked,
+kindly.
+
+00:00:42.367 --> 00:00:47.507
+Walk through this diagram: timeline: the
+rename, as the page of 13 Nov 2026 dates
+
+00:00:47.507 --> 00:00:52.457
+it. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:01:03.300 --> 00:01:07.461
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.461 --> 00:01:08.720
+modes before moving on.
+
+00:01:09.900 --> 00:01:14.170
+Walk through this diagram: decision flow:
+what to do when you meet an old name in a
+
+00:01:14.170 --> 00:01:17.823
+document. Trace how each step connects
+directly to the chapter's design
+
+00:01:17.823 --> 00:01:18.440
+constraints.
+
+00:01:28.933 --> 00:01:33.430
+Walk through this diagram: memory aid: the
+seven members of the Microsoft Entra
+
+00:01:33.430 --> 00:01:38.040
+family, by heading. Trace how each step
+connects directly to the chapter's design
+
+00:01:38.040 --> 00:01:38.723
+constraints.
+
+00:01:49.233 --> 00:01:53.623
+Walk through this diagram: decision flow:
+which External ID configuration, from the
+
+00:01:53.623 --> 00:01:57.590
+question of who the users are. Trace how
+each step connects directly to the
+
+00:01:57.590 --> 00:01:59.123
+chapter's design constraints.
+
+00:02:09.633 --> 00:02:14.654
+Walk through this diagram: process flow: a
+rename audit in five steps, from inventory
+
+00:02:14.654 --> 00:02:19.025
+to register. Trace how each step connects
+directly to the chapter's design
+
+00:02:19.025 --> 00:02:19.733
+constraints.
+
+00:02:30.567 --> 00:02:34.581
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:34.581 --> 00:02:36.177
+failure modes before moving on.
+
+00:02:37.333 --> 00:02:41.986
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:41.986 --> 00:02:43.163
+Plain-English first?
+
+00:02:50.567 --> 00:02:55.008
+Maya Chen's Thursday evening started with
+a small embarrassment that every architect
+
+00:02:55.008 --> 00:02:57.387
+who works across years meets sooner or
+later.
+
+00:02:58.600 --> 00:03:02.955
+This section has no kit figure, and no
+code in it was run against Azure. The
+
+00:03:02.955 --> 00:03:07.424
+first block is a sketch of the scanner of
+the audit's inventory step: it finds
+
+00:03:07.424 --> 00:03:12.122
+retired names in text, classifies each by
+the three classes of the diagram, brand,
+
+00:03:12.122 --> 00:03:15.560
+deprecated tool or identifier, and reports
+a count for each.
+
+00:03:16.700 --> 00:03:20.543
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:20.543 --> 00:03:21.370
+before moving on.
+
+00:03:22.533 --> 00:03:26.404
+Use the current names in every new
+document, with the retired name labelled
+
+00:03:26.404 --> 00:03:30.584
+once where a reader might need the bridge.
+Use the translation table as the first
+
+00:03:30.584 --> 00:03:34.971
+reference whenever an older document, exam
+item or vendor material uses a name you do
+
+00:03:34.971 --> 00:03:35.693
+not recognise.
+
+00:03:36.833 --> 00:03:41.650
+Use the three-way classification of brand,
+identifier and deprecated tool before
+
+00:03:41.650 --> 00:03:42.673
+editing anything.
+
+00:03:43.833 --> 00:03:49.190
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:49.190 --> 00:03:50.863
+focus on / what to avoid?
+
+00:03:58.267 --> 00:04:01.715
+Use the current names in every new
+document, with the retired name labelled
+
+00:04:01.715 --> 00:04:03.647
+once where a reader might need the bridge.
+
+00:04:04.833 --> 00:04:10.498
+Close the page and answer from memory.
+What were the three dates of the rename
+
+00:04:10.498 --> 00:04:16.380
+and what did each change (15 Aug 2023, the
+rename began across experiences; 1 Oct
+
+00:04:16.380 --> 00:04:21.463
+2023, plan and SKU display names; the end
+of 2023, most text strings)?
+
+00:04:22.600 --> 00:04:28.349
+Which seven products make up the Microsoft
+Entra family, and which three did this
+
+00:04:28.349 --> 00:04:34.099
+edition not read (Entra ID, ID Governance,
+External ID, Verified ID, Workload ID,
+
+00:04:34.099 --> 00:04:36.370
+Internet Access, Private Access.
+
+00:04:37.533 --> 00:04:42.257
+Lock 3.30 Microsoft Entra in 2026: the
+Rename, the Product Family and What
+
+00:04:42.257 --> 00:04:47.172
+Replaced Azure AD in with the memory hook
+M, E, R, P. M stands for Microsoft:
+
+00:04:47.172 --> 00:04:52.406
+clarify the core workload requirements and
+boundaries. E stands for Entra: compare
+
+00:04:52.406 --> 00:04:57.705
+the architectural trade-offs and failure
+modes. R stands for Rename: trace the end-
+
+00:04:57.705 --> 00:05:03.003
+to-end request and data flow. P stands for
+Product: validate reliability, security,
+
+00:05:03.003 --> 00:05:04.343
+and cost assumptions.
+
+00:05:04.933 --> 00:05:08.684
+Close your eyes and say M, E, R, P back to
+yourself before moving to the next
+
+00:05:08.684 --> 00:05:09.073
+chapter.

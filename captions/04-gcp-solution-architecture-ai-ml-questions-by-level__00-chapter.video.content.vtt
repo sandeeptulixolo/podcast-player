@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.023
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.26
+
+00:00:07.023 --> 00:00:13.794
+AI and ML: Questions by Level. We cover
+all sections and diagrams in this chapter,
+
+00:00:13.794 --> 00:00:18.500
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:19.000 --> 00:00:24.215
+Late on the Wednesday evening of the fifth
+week Maya Chen took the bank of section
+
+00:00:24.215 --> 00:00:29.430
+4.25 and arranged it the way the interview
+loop of the first week was arranged, by
+
+00:00:29.430 --> 00:00:34.327
+rung . Priya, the director, had asked in
+narration that the loop be fair to a
+
+00:00:34.327 --> 00:00:39.351
+person who had never run a model as well
+as to one who had run two hundred, and
+
+00:00:39.351 --> 00:00:44.058
+that nobody be asked a principal's
+question before an associate's had been
+
+00:00:44.058 --> 00:00:44.630
+answered.
+
+00:00:45.433 --> 00:00:49.551
+Walk through this diagram: process flow:
+the ladder of this section, from the
+
+00:00:49.551 --> 00:00:53.777
+associate's definition to the principal's
+program. Trace how each step connects
+
+00:00:53.777 --> 00:00:56.183
+directly to the chapter's design
+constraints.
+
+00:01:07.033 --> 00:01:11.501
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:11.501 --> 00:01:12.853
+modes before moving on.
+
+00:01:14.033 --> 00:01:17.972
+Walk through this diagram: memory aid: the
+six stages of the machine learning
+
+00:01:17.972 --> 00:01:22.115
+lifecycle and the loop that closes them.
+Trace how each step connects directly to
+
+00:01:22.115 --> 00:01:23.803
+the chapter's design constraints.
+
+00:01:34.300 --> 00:01:39.636
+Walk through this diagram: memory aid: the
+four hypotheses for an offline-online gap,
+
+00:01:39.636 --> 00:01:44.470
+tested from cheapest to dearest. Trace how
+each step connects directly to the
+
+00:01:44.470 --> 00:01:46.290
+chapter's design constraints.
+
+00:01:57.133 --> 00:02:01.060
+First, data ingestion and feature
+engineering, from the warehouse, object
+
+00:02:01.060 --> 00:02:02.673
+storage and the feature store.
+
+00:02:03.833 --> 00:02:09.196
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:09.196 --> 00:02:10.553
+Plain-English first?
+
+00:02:17.967 --> 00:02:22.240
+Late on the Wednesday evening of the fifth
+week Maya Chen took the bank of section
+
+00:02:22.240 --> 00:02:26.514
+4.25 and arranged it the way the interview
+loop of the first week was arranged, by
+
+00:02:26.514 --> 00:02:26.827
+rung .
+
+00:02:28.033 --> 00:02:32.809
+The block below is this section's own
+offline program, not a kit figure. It does
+
+00:02:32.809 --> 00:02:37.345
+four jobs, each of which replaces an
+adjective of the questions above with a
+
+00:02:37.345 --> 00:02:37.763
+number.
+
+00:02:38.900 --> 00:02:43.012
+The first turns a Declared daily volume
+into transactions a second and adds up the
+
+00:02:43.012 --> 00:02:46.020
+six stages of the fraud pipeline against
+its 20-hour window.
+
+00:02:47.200 --> 00:02:51.632
+Use the rungs as a rehearsal ladder:
+answer each question at the rung it was
+
+00:02:51.632 --> 00:02:56.238
+asked, then answer it again one rung up,
+adding the regulator, the owner or the
+
+00:02:56.238 --> 00:03:00.729
+program. Use the first memory aid to place
+any new question in a stage of the
+
+00:03:00.729 --> 00:03:05.569
+lifecycle, and the numbers of the program
+to turn a few and roughly into an hour or
+
+00:03:05.569 --> 00:03:06.210
+a gigabyte.
+
+00:03:07.333 --> 00:03:11.897
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:11.897 --> 00:03:13.643
+failure modes before moving on.
+
+00:03:14.800 --> 00:03:19.189
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:19.189 --> 00:03:20.560
+focus on / what to avoid?
+
+00:03:27.967 --> 00:03:31.827
+Use the rungs as a rehearsal ladder:
+answer each question at the rung it was
+
+00:03:31.827 --> 00:03:35.840
+asked, then answer it again one rung up,
+adding the regulator, the owner or the
+
+00:03:35.840 --> 00:03:36.247
+program.
+
+00:03:37.433 --> 00:03:41.643
+Close the page and answer from memory.
+What are the six stages of the lifecycle
+
+00:03:41.643 --> 00:03:45.692
+that the earlier edition's diagram
+described, and what closes the loop (data
+
+00:03:45.692 --> 00:03:49.848
+and features, experiments, training,
+evaluation, deployment, governance; drift
+
+00:03:49.848 --> 00:03:51.553
+detection feeding the pipeline)?
+
+00:03:52.700 --> 00:03:59.745
+In the fraud pipeline of the program, what
+are the average load, the pipeline hours,
+
+00:03:59.745 --> 00:04:05.700
+the window and the spare hours (1157.4 a
+second, 4.50, 20.0 and 15.50)?
+
+00:04:06.867 --> 00:04:11.873
+Lock 4.26 AI and ML: Questions by Level in
+with the memory hook Q, L, C, T. Q stands
+
+00:04:11.873 --> 00:04:16.760
+for Questions: clarify the core workload
+requirements and boundaries. L stands for
+
+00:04:16.760 --> 00:04:21.289
+Level: compare the architectural trade-
+offs and failure modes. C stands for
+
+00:04:21.289 --> 00:04:25.818
+Context: trace the end-to-end request and
+data flow. T stands for Tradeoffs:
+
+00:04:25.818 --> 00:04:28.977
+validate reliability, security, and cost
+assumptions.
+
+00:04:29.567 --> 00:04:33.263
+Close your eyes and say Q, L, C, T back to
+yourself before moving to the next
+
+00:04:33.263 --> 00:04:33.647
+chapter.

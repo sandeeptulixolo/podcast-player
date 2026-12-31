@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.081
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.28
+
+00:00:06.081 --> 00:00:11.111
+Identity on Azure: Microsoft Entra ID,
+Azure RBAC, Managed Identities and
+
+00:00:11.111 --> 00:00:16.761
+Conditional Access. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.761 --> 00:00:20.000
+offs, recall checks, and a closing memory
+hook.
+
+00:00:20.500 --> 00:00:25.080
+Maya Chen's Thursday began with a question
+that Priya, the director, had put to the
+
+00:00:25.080 --> 00:00:29.604
+whole platform team in a meeting the day
+before, and which Maya wrote on the first
+
+00:00:29.604 --> 00:00:31.480
+line of her page in her own words.
+
+00:00:32.267 --> 00:00:36.871
+Walk through this diagram: process flow:
+one request, from a caller to a resource,
+
+00:00:36.871 --> 00:00:41.364
+and the two questions asked on the way.
+Trace how each step connects directly to
+
+00:00:41.364 --> 00:00:43.217
+the chapter's design constraints.
+
+00:00:53.733 --> 00:00:58.636
+Walk through this diagram: memory aid: the
+identity ladder, from the best credential
+
+00:00:58.636 --> 00:01:03.013
+to the worst. Trace how each step connects
+directly to the chapter's design
+
+00:01:03.013 --> 00:01:03.713
+constraints.
+
+00:01:14.533 --> 00:01:18.287
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:18.287 --> 00:01:19.423
+modes before moving on.
+
+00:01:20.600 --> 00:01:24.952
+Walk through this diagram: process flow:
+how a managed identity obtains a token
+
+00:01:24.952 --> 00:01:29.303
+without a stored secret. Trace how each
+step connects directly to the chapter's
+
+00:01:29.303 --> 00:01:30.350
+design constraints.
+
+00:01:40.867 --> 00:01:45.420
+Walk through this diagram: decision flow:
+how Azure RBAC decides one request, as the
+
+00:01:45.420 --> 00:01:49.756
+page describes it. Trace how each step
+connects directly to the chapter's design
+
+00:01:49.756 --> 00:01:50.407
+constraints.
+
+00:02:00.900 --> 00:02:05.314
+Walk through this diagram: state flow: a
+PIM role from eligible to active and back.
+
+00:02:05.314 --> 00:02:09.250
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:19.767 --> 00:02:23.997
+Walk through this diagram: process flow:
+workload identity federation, three steps
+
+00:02:23.997 --> 00:02:27.918
+and no secret. Trace how each step
+connects directly to the chapter's design
+
+00:02:27.918 --> 00:02:28.537
+constraints.
+
+00:02:39.367 --> 00:02:43.726
+Workloads now span several clouds,
+software-as-a-service applications, data
+
+00:02:43.726 --> 00:02:47.097
+centres and personal phones, so there is
+no single inside.
+
+00:02:48.267 --> 00:02:52.951
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:52.951 --> 00:02:54.137
+Plain-English first?
+
+00:03:01.533 --> 00:03:05.162
+Maya Chen's Thursday began with a question
+that Priya, the director, had put to the
+
+00:03:05.162 --> 00:03:08.747
+whole platform team in a meeting the day
+before, and which Maya wrote on the first
+
+00:03:08.747 --> 00:03:10.233
+line of her page in her own words.
+
+00:03:11.433 --> 00:03:15.609
+Walk through this diagram: decision flow:
+the four scenarios and the identity choice
+
+00:03:15.609 --> 00:03:19.487
+each one forces. Trace how each step
+connects directly to the chapter's design
+
+00:03:19.487 --> 00:03:20.083
+constraints.
+
+00:03:30.900 --> 00:03:36.174
+Least privilege access: PIM for just-in-
+time elevation, RBAC at minimal scope, and
+
+00:03:36.174 --> 00:03:38.080
+no standing privileged access.
+
+00:03:39.233 --> 00:03:43.923
+The earlier edition's interview section
+held thirty-seven questions in this part
+
+00:03:43.923 --> 00:03:48.554
+of its guide: a first ladder of twelve
+across four levels (five basic, three on
+
+00:03:48.554 --> 00:03:53.420
+implementation. Their answers were useful,
+and they are rewritten here as connected
+
+00:03:53.420 --> 00:03:55.823
+reasoning, grouped by the idea they test.
+
+00:03:56.967 --> 00:04:00.669
+Anchor Worked reasoning for the earlier
+edition's questions directly to your
+
+00:04:00.669 --> 00:04:03.397
+workload constraints and failure modes
+before moving on.
+
+00:04:04.567 --> 00:04:09.403
+Figure F14 is the one kit figure of this
+section. It turns the evaluation order of
+
+00:04:09.403 --> 00:04:13.886
+the RBAC subsection into a program that
+can be run offline with the standard
+
+00:04:13.886 --> 00:04:18.545
+library alone, and it answers the question
+of the third and fourth lines of the
+
+00:04:18.545 --> 00:04:22.497
+figure: which of eight cases is allowed,
+denied or given no access.
+
+00:04:23.633 --> 00:04:25.083
+Nothing here touches Azure.
+
+00:04:26.233 --> 00:04:31.063
+Use the managed identity first for any
+Azure-hosted workload that calls another
+
+00:04:31.063 --> 00:04:36.076
+Azure service, and federation first for
+any workload outside Azure. Use Azure RBAC
+
+00:04:36.076 --> 00:04:40.844
+with groups at the narrowest sensible
+scope for every human and every program,
+
+00:04:40.844 --> 00:04:44.023
+with custom roles only when a documented
+gap exists.
+
+00:04:45.167 --> 00:04:49.232
+Use Conditional Access as the single
+policy engine for human sign-in, PIM for
+
+00:04:49.232 --> 00:04:52.717
+every role above Reader, and break-glass
+accounts in every tenant.
+
+00:04:53.900 --> 00:04:58.109
+Recall check: what high-value habit or
+design rule should you apply from Worked
+
+00:04:58.109 --> 00:05:00.560
+reasoning for the earlier edition's
+questions?
+
+00:05:07.967 --> 00:05:12.445
+The earlier edition's interview section
+held thirty-seven questions in this part
+
+00:05:12.445 --> 00:05:16.867
+of its guide: a first ladder of twelve
+across four levels (five basic, three on
+
+00:05:16.867 --> 00:05:17.707
+implementation.
+
+00:05:18.900 --> 00:05:23.830
+Close the page and answer from memory.
+What are the three elements of an Azure
+
+00:05:23.830 --> 00:05:28.887
+RBAC role assignment, and which of them
+makes a role at a management group apply
+
+00:05:28.887 --> 00:05:33.880
+to a virtual machine two levels down
+(principal, role definition and scope; the
+
+00:05:33.880 --> 00:05:35.650
+scope path and inheritance)?
+
+00:05:36.767 --> 00:05:41.788
+In what order does RBAC evaluate a
+request, and which object wins over every
+
+00:05:41.788 --> 00:05:47.207
+role (a deny assignment is checked first
+and blocks; then roles; then conditions)?
+
+00:05:48.367 --> 00:05:54.044
+Lock 3.28 Identity on Azure: Microsoft
+Entra ID, Azure RBAC, Managed Identities
+
+00:05:54.044 --> 00:05:59.865
+and Conditional Access in with the memory
+hook I, A, M, E. I stands for Identity:
+
+00:05:59.865 --> 00:06:05.758
+clarify the core workload requirements and
+boundaries. A stands for Azure: compare
+
+00:06:05.758 --> 00:06:11.579
+the architectural trade-offs and failure
+modes. M stands for Microsoft: trace the
+
+00:06:11.579 --> 00:06:17.688
+end-to-end request and data flow. E stands
+for Entra: validate reliability, security,
+
+00:06:17.688 --> 00:06:19.197
+and cost assumptions.
+
+00:06:19.800 --> 00:06:23.704
+Close your eyes and say I, A, M, E back to
+yourself before moving to the next
+
+00:06:23.704 --> 00:06:24.110
+chapter.

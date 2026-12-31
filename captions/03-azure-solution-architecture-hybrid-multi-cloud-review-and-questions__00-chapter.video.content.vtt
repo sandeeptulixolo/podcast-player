@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.334
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.13
+
+00:00:06.334 --> 00:00:11.809
+Hybrid and Multi-Cloud: Mistakes,
+Comparison, L5 Level, Principal Review and
+
+00:00:11.809 --> 00:00:17.427
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.427 --> 00:00:20.380
+recall checks, and a closing memory hook.
+
+00:00:20.867 --> 00:00:25.387
+On Tuesday afternoon of the fourth week,
+Maya Chen finished the connectivity and
+
+00:00:25.387 --> 00:00:30.021
+Azure Arc design of section 3.12 and found
+that the design looked right and proved
+
+00:00:30.021 --> 00:00:34.654
+nothing. Helios, the fictional teaching
+composite that has carried this book since
+
+00:00:34.654 --> 00:00:39.457
+Chapter 1, still ran part of its estate in
+its own data centre, had inherited a small
+
+00:00:39.457 --> 00:00:43.865
+AWS account from an acquisition, and now
+had on paper a private circuit, a hub
+
+00:00:43.865 --> 00:00:44.317
+network.
+
+00:00:45.133 --> 00:00:49.705
+Walk through this diagram: process flow:
+from a hybrid design that works to one the
+
+00:00:49.705 --> 00:00:54.332
+review board can sign. Trace how each step
+connects directly to the chapter's design
+
+00:00:54.332 --> 00:00:54.993
+constraints.
+
+00:01:05.833 --> 00:01:09.503
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.503 --> 00:01:10.613
+modes before moving on.
+
+00:01:11.767 --> 00:01:16.072
+Walk through this diagram: memory aid:
+each of the ten mistakes is a join, and
+
+00:01:16.072 --> 00:01:20.598
+each join has one question. Trace how each
+step connects directly to the chapter's
+
+00:01:20.598 --> 00:01:21.647
+design constraints.
+
+00:01:32.133 --> 00:01:36.441
+Walk through this diagram: memory aid: how
+one outside machine becomes a governed
+
+00:01:36.441 --> 00:01:40.535
+Azure resource. Trace how each step
+connects directly to the chapter's design
+
+00:01:40.535 --> 00:01:41.173
+constraints.
+
+00:01:51.667 --> 00:01:55.865
+Walk through this diagram: decision flow:
+how much portability is worth buying for
+
+00:01:55.865 --> 00:01:59.602
+each layer. Trace how each step connects
+directly to the chapter's design
+
+00:01:59.602 --> 00:02:00.217
+constraints.
+
+00:02:10.733 --> 00:02:14.663
+Walk through this diagram: memory aid:
+what each rung of the ladder is testing.
+
+00:02:14.663 --> 00:02:18.343
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:29.167 --> 00:02:32.871
+A reader preparing for an interview should
+learn the questions, because an
+
+00:02:32.871 --> 00:02:37.027
+interviewer who asks about hybrid design
+is nearly always probing one of these ten.
+
+00:02:38.200 --> 00:02:42.326
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:42.326 --> 00:02:43.370
+Plain-English first?
+
+00:02:50.767 --> 00:02:56.230
+On Tuesday afternoon of the fourth week,
+Maya Chen finished the connectivity and
+
+00:02:56.230 --> 00:03:01.830
+Azure Arc design of section 3.12 and found
+that the design looked right and proved
+
+00:03:01.830 --> 00:03:02.377
+nothing.
+
+00:03:03.567 --> 00:03:08.302
+The earlier edition's code in this part of
+the file was one fragment: a shell command
+
+00:03:08.302 --> 00:03:12.870
+that connects a server to Azure Arc by a
+service principal, shown inside the first
+
+00:03:12.870 --> 00:03:17.493
+L5 answer. Two further sketches are added
+here because they encode the two measures
+
+00:03:17.493 --> 00:03:21.838
+that this section keeps returning to, the
+weekly rollout plan and the count of
+
+00:03:21.838 --> 00:03:24.067
+private endpoints that have a forwarder.
+
+00:03:25.200 --> 00:03:29.018
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:29.018 --> 00:03:29.840
+before moving on.
+
+00:03:31.000 --> 00:03:35.298
+Focus on the habits that make a hybrid
+answer score. Name the join before the
+
+00:03:35.298 --> 00:03:39.763
+product, and name the single thing that
+would take both of a redundant pair down
+
+00:03:39.763 --> 00:03:40.210
+at once.
+
+00:03:41.333 --> 00:03:45.062
+Ask of every private endpoint what a
+server in the data centre gets back for
+
+00:03:45.062 --> 00:03:45.503
+its name.
+
+00:03:46.667 --> 00:03:51.931
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:51.931 --> 00:03:53.577
+focus on / what to avoid?
+
+00:04:00.967 --> 00:04:04.896
+Focus on the habits that make a hybrid
+answer score. Name the join before the
+
+00:04:04.896 --> 00:04:08.978
+product, and name the single thing that
+would take both of a redundant pair down
+
+00:04:08.978 --> 00:04:09.387
+at once.
+
+00:04:10.600 --> 00:04:15.258
+Close the page and answer from memory.
+Which question exposes each of the ten
+
+00:04:15.258 --> 00:04:19.735
+mistakes, and which of the five joins
+(names, paths, recovery, governance,
+
+00:04:19.735 --> 00:04:21.550
+strategy) does each belong to?
+
+00:04:22.667 --> 00:04:26.426
+What are the two endpoints of Azure DNS
+Private Resolver and which one does the
+
+00:04:26.426 --> 00:04:28.567
+data centre's conditional forwarder point
+at?
+
+00:04:29.733 --> 00:04:34.173
+Lock 3.13 Hybrid and Multi-Cloud:
+Mistakes, Comparison, L5 Level, Principal
+
+00:04:34.173 --> 00:04:38.732
+Review and Questions in with the memory
+hook H, M, M, C. H stands for Hybrid:
+
+00:04:38.732 --> 00:04:43.586
+clarify the core workload requirements and
+boundaries. M stands for Multi: compare
+
+00:04:43.586 --> 00:04:48.322
+the architectural trade-offs and failure
+modes. M stands for Mistakes: trace the
+
+00:04:48.322 --> 00:04:53.058
+end-to-end request and data flow. C stands
+for Comparison: validate reliability,
+
+00:04:53.058 --> 00:04:54.893
+security, and cost assumptions.
+
+00:04:55.500 --> 00:04:59.422
+Close your eyes and say H, M, M, C back to
+yourself before moving to the next
+
+00:04:59.422 --> 00:04:59.830
+chapter.

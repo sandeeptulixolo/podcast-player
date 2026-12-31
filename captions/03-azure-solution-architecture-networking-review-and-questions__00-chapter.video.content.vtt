@@ -1,0 +1,198 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.048
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.11
+
+00:00:06.048 --> 00:00:10.569
+Networking: Mistakes, Comparison,
+Enterprise Network, L5 Level and
+
+00:00:10.569 --> 00:00:15.912
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.912 --> 00:00:18.720
+recall checks, and a closing memory hook.
+
+00:00:19.233 --> 00:00:23.436
+The drawing was finished late on Tuesday
+and Maya Chen did what she had learned to
+
+00:00:23.436 --> 00:00:27.690
+do with a drawing in her first week, which
+was to stop admiring it and try to break
+
+00:00:27.690 --> 00:00:27.843
+it.
+
+00:00:28.633 --> 00:00:33.037
+Walk through this diagram: process flow:
+how Maya reviews a network design from the
+
+00:00:33.037 --> 00:00:37.175
+mistakes upward to the questions. Trace
+how each step connects directly to the
+
+00:00:37.175 --> 00:00:38.713
+chapter's design constraints.
+
+00:00:49.533 --> 00:00:53.387
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.387 --> 00:00:54.553
+modes before moving on.
+
+00:00:55.733 --> 00:01:00.036
+Walk through this diagram: the enterprise
+network: Virtual WAN hubs with secured
+
+00:01:00.036 --> 00:01:04.393
+firewalls, branches, remote workers and
+many spokes. Trace how each step connects
+
+00:01:04.393 --> 00:01:06.813
+directly to the chapter's design
+constraints.
+
+00:01:17.300 --> 00:01:21.547
+Walk through this diagram: memory aid: the
+five depths of a networking interview and
+
+00:01:21.547 --> 00:01:25.693
+what each one tests. Trace how each step
+connects directly to the chapter's design
+
+00:01:25.693 --> 00:01:26.300
+constraints.
+
+00:01:37.133 --> 00:01:41.212
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:41.212 --> 00:01:42.833
+failure modes before moving on.
+
+00:01:44.000 --> 00:01:48.325
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:48.325 --> 00:01:49.420
+Plain-English first?
+
+00:01:56.833 --> 00:02:00.772
+The drawing was finished late on Tuesday
+and Maya Chen did what she had learned to
+
+00:02:00.772 --> 00:02:04.759
+do with a drawing in her first week, which
+was to stop admiring it and try to break
+
+00:02:04.759 --> 00:02:04.909
+it.
+
+00:02:06.100 --> 00:02:10.158
+The kit has no figure of its own for this
+section, so the code is a sketch: a small
+
+00:02:10.158 --> 00:02:14.168
+function that reads a declared inventory
+and reports the five faults of the common
+
+00:02:14.168 --> 00:02:18.226
+mistakes list. It is not kit code and not
+run, and it carries a skip line so that a
+
+00:02:18.226 --> 00:02:19.400
+reader knows the reason.
+
+00:02:20.533 --> 00:02:24.121
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:24.121 --> 00:02:24.893
+before moving on.
+
+00:02:26.067 --> 00:02:30.027
+Use the five-mistake review and the eight-
+question checklist at the design review of
+
+00:02:30.027 --> 00:02:33.847
+every network, before deployment and again
+each quarter; use the cross-cloud table
+
+00:02:33.847 --> 00:02:37.527
+when a question names another cloud, and
+answer with the cloud-neutral question
+
+00:02:37.527 --> 00:02:37.807
+first.
+
+00:02:38.933 --> 00:02:43.135
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:43.135 --> 00:02:44.743
+failure modes before moving on.
+
+00:02:45.900 --> 00:02:50.700
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:50.700 --> 00:02:52.200
+focus on / what to avoid?
+
+00:02:59.600 --> 00:03:04.634
+Use the five-mistake review and the eight-
+question checklist at the design review of
+
+00:03:04.634 --> 00:03:07.950
+every network, before deployment and again
+each quarter.
+
+00:03:09.133 --> 00:03:13.311
+Close the page and answer from memory.
+Name the five common mistakes of the
+
+00:03:13.311 --> 00:03:16.263
+earlier edition's list and the debt that
+each leaves.
+
+00:03:17.400 --> 00:03:23.550
+Which three components of the network
+drawing carry a retirement date, what are
+
+00:03:23.550 --> 00:03:29.310
+the dates (30 Sep 2025; 28 Apr 2026; 30
+Sep 2027), and what replaces each?
+
+00:03:30.467 --> 00:03:35.055
+Lock 3.11 Networking: Mistakes,
+Comparison, Enterprise Network, L5 Level
+
+00:03:35.055 --> 00:03:40.281
+and Questions in with the memory hook N,
+M, C, E. N stands for Networking: clarify
+
+00:03:40.281 --> 00:03:45.187
+the core workload requirements and
+boundaries. M stands for Mistakes: compare
+
+00:03:45.187 --> 00:03:50.413
+the architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:03:50.413 --> 00:03:55.511
+end-to-end request and data flow. E stands
+for Enterprise: validate reliability,
+
+00:03:55.511 --> 00:03:57.487
+security, and cost assumptions.
+
+00:03:58.100 --> 00:04:02.611
+Close your eyes and say N, M, C, E back to
+yourself before moving to the next
+
+00:04:02.611 --> 00:04:03.080
+chapter.

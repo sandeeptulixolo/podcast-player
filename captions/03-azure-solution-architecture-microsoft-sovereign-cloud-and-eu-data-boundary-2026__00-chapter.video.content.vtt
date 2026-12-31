@@ -1,0 +1,219 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.632
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.36
+
+00:00:05.632 --> 00:00:10.447
+Microsoft Sovereign Cloud, the EU Data
+Boundary and Sovereignty on Azure. We
+
+00:00:10.447 --> 00:00:15.453
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:15.453 --> 00:00:17.100
+and a closing memory hook.
+
+00:00:17.600 --> 00:00:21.765
+On the Friday morning that closed the
+fourth week Maya Chen opened the last
+
+00:00:21.765 --> 00:00:25.708
+section of the security, identity,
+governance and compliance run with a
+
+00:00:25.708 --> 00:00:28.540
+request that had been in Priya's inbox for
+a month.
+
+00:00:29.333 --> 00:00:33.756
+Walk through this diagram: decision flow:
+from a sovereignty requirement to the
+
+00:00:33.756 --> 00:00:38.290
+Azure model that meets it. Trace how each
+step connects directly to the chapter's
+
+00:00:38.290 --> 00:00:39.353
+design constraints.
+
+00:00:50.200 --> 00:00:53.823
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.823 --> 00:00:54.920
+modes before moving on.
+
+00:00:56.100 --> 00:01:01.090
+Walk through this diagram: memory aid: the
+four walls and the Azure capability that
+
+00:01:01.090 --> 00:01:05.599
+answers each. Trace how each step connects
+directly to the chapter's design
+
+00:01:05.599 --> 00:01:06.320
+constraints.
+
+00:01:16.833 --> 00:01:21.463
+Walk through this diagram: process flow:
+Data Guardian, from a request for access
+
+00:01:21.463 --> 00:01:25.636
+to a record nobody can edit. Trace how
+each step connects directly to the
+
+00:01:25.636 --> 00:01:27.293
+chapter's design constraints.
+
+00:01:37.800 --> 00:01:42.608
+Walk through this diagram: memory aid: the
+key custody ladder, from convenient to
+
+00:01:42.608 --> 00:01:47.298
+physically yours. Trace how each step
+connects directly to the chapter's design
+
+00:01:47.298 --> 00:01:48.010
+constraints.
+
+00:01:58.833 --> 00:02:03.687
+Data localisation is the stronger, legally
+imposed form, in which a law says certain
+
+00:02:03.687 --> 00:02:05.593
+data must stay inside the border.
+
+00:02:06.767 --> 00:02:11.770
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:11.770 --> 00:02:13.037
+Plain-English first?
+
+00:02:20.433 --> 00:02:23.985
+On the Friday morning that closed the
+fourth week Maya Chen opened the last
+
+00:02:23.985 --> 00:02:27.348
+section of the security, identity,
+governance and compliance run with a
+
+00:02:27.348 --> 00:02:29.763
+request that had been in Priya's inbox for
+a month.
+
+00:02:30.967 --> 00:02:35.586
+This section has no figure of its own in
+the kit, so the code is one small program
+
+00:02:35.586 --> 00:02:40.150
+written for it and run offline with the
+standard library alone. It does not touch
+
+00:02:40.150 --> 00:02:42.347
+Azure and does not use the kit's names.
+
+00:02:43.467 --> 00:02:47.999
+It has two halves, and every input is
+Declared: the first half encodes the
+
+00:02:47.999 --> 00:02:52.347
+controls table of the Controls and
+principles page read on 13 Nov 2026.
+
+00:02:53.500 --> 00:02:57.322
+Use the four walls to ask the customer
+what they mean by sovereign, and match
+
+00:02:57.322 --> 00:03:00.945
+each wall to a capability and a dated
+page. Use regional services with an
+
+00:03:00.945 --> 00:03:05.065
+allowed-locations policy when the rule is
+residency, and read each global service's
+
+00:03:05.065 --> 00:03:05.760
+data handling.
+
+00:03:06.900 --> 00:03:11.168
+Use Data Guardian and the Sovereign Public
+Cloud for the operator wall in Europe,
+
+00:03:11.168 --> 00:03:15.014
+Managed HSM for the key wall, and
+confidential computing with attestation
+
+00:03:15.014 --> 00:03:17.280
+and Secure Key Release for the in-use
+wall.
+
+00:03:18.433 --> 00:03:23.508
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:23.508 --> 00:03:25.093
+focus on / what to avoid?
+
+00:03:32.500 --> 00:03:36.440
+Use the four walls to ask the customer
+what they mean by sovereign, and match
+
+00:03:36.440 --> 00:03:38.640
+each wall to a capability and a dated
+page.
+
+00:03:39.833 --> 00:03:44.194
+Close the page and answer from memory.
+Name the four walls and the Azure
+
+00:03:44.194 --> 00:03:48.918
+capability for each (location: regional
+services, allowed-locations policy, EU
+
+00:03:48.918 --> 00:03:53.461
+Data Boundary; operator: Data Guardian,
+private cloud, partner cloud; keys:
+
+00:03:53.461 --> 00:03:56.973
+Managed HSM, and external key management
+as a last resort.
+
+00:03:58.100 --> 00:04:01.679
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:01.679 --> 00:04:02.490
+before moving on.
+
+00:04:03.667 --> 00:04:08.261
+Lock 3.36 Microsoft Sovereign Cloud, the
+EU Data Boundary and Sovereignty on Azure
+
+00:04:08.261 --> 00:04:12.519
+in with the memory hook M, S, D, B. M
+stands for Microsoft: clarify the core
+
+00:04:12.519 --> 00:04:16.609
+workload requirements and boundaries. S
+stands for Sovereign: compare the
+
+00:04:16.609 --> 00:04:20.924
+architectural trade-offs and failure
+modes. D stands for Data: trace the end-
+
+00:04:20.924 --> 00:04:25.630
+to-end request and data flow. B stands for
+Boundary: validate reliability, security,
+
+00:04:25.630 --> 00:04:26.807
+and cost assumptions.
+
+00:04:27.400 --> 00:04:31.794
+Close your eyes and say M, S, D, B back to
+yourself before moving to the next
+
+00:04:31.794 --> 00:04:32.250
+chapter.

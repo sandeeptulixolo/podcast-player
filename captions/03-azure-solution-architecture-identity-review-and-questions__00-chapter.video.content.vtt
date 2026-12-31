@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.325
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.29
+
+00:00:06.325 --> 00:00:12.223
+Identity: Mistakes, Comparison, L5 Level,
+Questions by Level and Principal Review.
+
+00:00:12.223 --> 00:00:18.120
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:18.120 --> 00:00:19.990
+and a closing memory hook.
+
+00:00:20.500 --> 00:00:24.977
+Maya Chen's Thursday afternoon was given
+to the second half of identity. Priya, the
+
+00:00:24.977 --> 00:00:29.400
+director, had asked in narration that the
+platform team bring the review board its
+
+00:00:29.400 --> 00:00:33.769
+failures and not only its designs, on the
+reasoning that a board learns more from
+
+00:00:33.769 --> 00:00:37.760
+the ways a design usually goes wrong than
+from the way it was meant to go.
+
+00:00:38.567 --> 00:00:43.157
+Walk through this diagram: memory aid: the
+seventeen identity mistakes, grouped by
+
+00:00:43.157 --> 00:00:47.243
+the control each one breaks. Trace how
+each step connects directly to the
+
+00:00:47.243 --> 00:00:48.867
+chapter's design constraints.
+
+00:00:59.700 --> 00:01:03.316
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.316 --> 00:01:04.410
+modes before moving on.
+
+00:01:05.567 --> 00:01:09.805
+Walk through this diagram: decision flow:
+choosing the identity answer by cloud,
+
+00:01:09.805 --> 00:01:13.938
+starting from the cloud-neutral idea.
+Trace how each step connects directly to
+
+00:01:13.938 --> 00:01:15.687
+the chapter's design constraints.
+
+00:01:26.200 --> 00:01:30.205
+Walk through this diagram: timeline: the
+twelve-month passwordless programme, by
+
+00:01:30.205 --> 00:01:34.309
+phase and by cohort. Trace how each step
+connects directly to the chapter's design
+
+00:01:34.309 --> 00:01:34.910
+constraints.
+
+00:01:45.400 --> 00:01:48.946
+Walk through this diagram: decision flow:
+sorting ten thousand privileged
+
+00:01:48.946 --> 00:01:52.977
+assignments before converting any of them.
+Trace how each step connects directly to
+
+00:01:52.977 --> 00:01:54.580
+the chapter's design constraints.
+
+00:02:05.400 --> 00:02:10.000
+Section 3.28 taught the services; this
+subsection is about how they are misused.
+
+00:02:11.167 --> 00:02:15.460
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:15.460 --> 00:02:16.547
+Plain-English first?
+
+00:02:23.933 --> 00:02:27.443
+Maya Chen's Thursday afternoon was given
+to the second half of identity.
+
+00:02:28.633 --> 00:02:32.800
+This section has no kit figure; F14 is
+owned by section 3.28, and the three
+
+00:02:32.800 --> 00:02:37.133
+blocks here are illustrations, none of
+them run. The first is the query of the
+
+00:02:37.133 --> 00:02:41.410
+second L5 question, the inventory of
+privileged assignments in Azure Resource
+
+00:02:41.410 --> 00:02:41.743
+Graph.
+
+00:02:42.867 --> 00:02:46.299
+It was written in the Kusto query
+language, so it sits in a text fence,
+
+00:02:46.299 --> 00:02:50.263
+labelled as an illustration, with the role
+definition identifiers that the earlier
+
+00:02:50.263 --> 00:02:51.037
+edition printed.
+
+00:02:52.200 --> 00:02:56.721
+Use the seventeen mistakes as a review
+script: for each design ask which family
+
+00:02:56.721 --> 00:03:01.243
+it risks, and ask for the artefact that
+shows the control is on. Use the cross-
+
+00:03:01.243 --> 00:03:05.764
+cloud table as a translation guide when a
+design spans clouds, after naming the
+
+00:03:05.764 --> 00:03:06.050
+idea.
+
+00:03:07.200 --> 00:03:11.778
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:11.778 --> 00:03:13.530
+failure modes before moving on.
+
+00:03:14.700 --> 00:03:18.959
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:18.959 --> 00:03:20.290
+focus on / what to avoid?
+
+00:03:27.700 --> 00:03:31.479
+Use the seventeen mistakes as a review
+script: for each design ask which family
+
+00:03:31.479 --> 00:03:34.540
+it risks, and ask for the artefact that
+shows the control is on.
+
+00:03:35.733 --> 00:03:39.762
+Close the page and answer from memory.
+Name the five families of identity
+
+00:03:39.762 --> 00:03:43.625
+mistakes and the root of each (over-
+privileged principals, no managed
+
+00:03:43.625 --> 00:03:47.763
+identity, secrets in code, no PIM, and
+five others; convenience and habit).
+
+00:03:48.900 --> 00:03:55.011
+How do the three L5 programmes sort their
+work, and what are the cohort sizes of the
+
+00:03:55.011 --> 00:04:00.831
+passwordless rollout and the subscription
+counts of the PIM rollout (500, 4,000,
+
+00:04:00.831 --> 00:04:04.250
+3,000, 10,000 and 7,500; 50, 100, 200 and
+150)?
+
+00:04:05.433 --> 00:04:10.515
+Lock 3.29 Identity: Mistakes, Comparison,
+L5 Level, Questions by Level and Principal
+
+00:04:10.515 --> 00:04:15.476
+Review in with the memory hook I, M, C, L.
+I stands for Identity: clarify the core
+
+00:04:15.476 --> 00:04:19.832
+workload requirements and boundaries. M
+stands for Mistakes: compare the
+
+00:04:19.832 --> 00:04:24.551
+architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:04:24.551 --> 00:04:29.693
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:04:29.693 --> 00:04:30.963
+and cost assumptions.
+
+00:04:31.567 --> 00:04:34.955
+Close your eyes and say I, M, C, L back to
+yourself before moving to the next
+
+00:04:34.955 --> 00:04:35.307
+chapter.
