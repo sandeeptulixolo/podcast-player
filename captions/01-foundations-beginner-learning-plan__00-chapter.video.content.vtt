@@ -1,0 +1,355 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.961
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point two: Study
+
+00:00:04.961 --> 00:00:09.850
+Planning with Spaced Retrieval — A Twenty-
+Two-Week Path Across Three Clouds. We
+
+00:00:09.850 --> 00:00:14.372
+cover all five sections, all five
+diagrams, the nine-phase roadmap, spaced
+
+00:00:14.372 --> 00:00:19.200
+review math, the two Python schedule
+scripts, recall checks, and a memory hook.
+
+00:00:19.700 --> 00:00:24.273
+On Tuesday morning, Maya Chen looks at
+more than eighty files across three clouds
+
+00:00:24.273 --> 00:00:28.395
+and twenty-two chapters of Principal
+Architect material. Reading straight
+
+00:00:28.395 --> 00:00:33.025
+through twenty-two weeks at two to three
+hours every day means three hundred eight
+
+00:00:33.025 --> 00:00:37.485
+to four hundred sixty-two hours — and
+without retrieval, most of week one fades
+
+00:00:37.485 --> 00:00:42.228
+by week ten. Maya's fix has three layers:
+keep the nine-phase sequence, add a spaced
+
+00:00:42.228 --> 00:00:45.390
+review schedule, and close the loop with
+domain quizzes.
+
+00:00:46.200 --> 00:00:50.856
+Follow this opening flow from the chapter.
+Take eighty files across three clouds,
+
+00:00:50.856 --> 00:00:55.397
+master one cloud deeply first, learn the
+other two as differences, cut the path
+
+00:00:55.397 --> 00:00:59.650
+into nine phases, and schedule spaced
+reviews so earlier weeks stay alive.
+
+00:01:10.467 --> 00:01:15.413
+Never rely on raw reading hours alone:
+stack phases first, spaced reviews second,
+
+00:01:15.413 --> 00:01:17.307
+and a quiz feedback loop third.
+
+00:01:18.467 --> 00:01:22.577
+Depth before breadth works because
+compute, networking, storage, databases,
+
+00:01:22.577 --> 00:01:26.796
+identity, and monitoring share the same
+mental shape across providers. Notice
+
+00:01:26.796 --> 00:01:31.071
+Maya's honesty: the earlier edition's
+claim that clouds are eighty percent the
+
+00:01:31.071 --> 00:01:35.455
+same is tagged as a field heuristic, not a
+measured fact. You still get the full
+
+00:01:35.455 --> 00:01:39.729
+payoff: master AWS deeply first, then
+learn Azure and Google Cloud strictly as
+
+00:01:39.729 --> 00:01:40.387
+differences.
+
+00:01:41.200 --> 00:01:45.782
+Look at this comparison from Figure F two.
+Study a topic once with no review and
+
+00:01:45.782 --> 00:01:50.250
+retention plunges to nine point seven
+percent by day seven and zero point zero
+
+00:01:50.250 --> 00:01:54.603
+percent by day thirty. Run five spaced
+reviews at gaps of one, three, seven,
+
+00:01:54.603 --> 00:01:59.357
+fourteen, and thirty days, and retention
+stays at ninety seven point six percent at
+
+00:01:59.357 --> 00:01:59.930
+day seven.
+
+00:02:10.433 --> 00:02:15.098
+Look at the exact F two numbers. At day
+one, a single study sits at seventy one
+
+00:02:15.098 --> 00:02:19.763
+point seven percent versus ninety nine
+point seven percent with spaced reviews;
+
+00:02:19.763 --> 00:02:24.487
+by day fourteen, one study drops to zero
+point nine percent while spaced reviews
+
+00:02:24.487 --> 00:02:29.388
+hold ninety five point three percent. Best
+of all, forty topics produce two hundred
+
+00:02:29.388 --> 00:02:34.348
+total reviews over one hundred seventy two
+days, peaking at just four reviews on the
+
+00:02:34.348 --> 00:02:37.123
+busiest day with a mean of two point zero
+four.
+
+00:02:37.933 --> 00:02:42.420
+Here is the complete nine-phase map across
+twenty-two weeks. Phase one sets
+
+00:02:42.420 --> 00:02:46.846
+methodology in week one; phases two
+through five build AWS core, security,
+
+00:02:46.846 --> 00:02:51.572
+operations, and capstone across weeks two
+to ten; phase six maps Azure in weeks
+
+00:02:51.572 --> 00:02:56.298
+eleven to thirteen; phase seven maps
+Google Cloud in weeks fourteen to fifteen;
+
+00:02:56.298 --> 00:03:00.844
+phase eight runs interview simulation in
+week sixteen; and phase nine builds
+
+00:03:00.844 --> 00:03:04.493
+Principal Architect mastery in weeks
+seventeen to twenty-two.
+
+00:03:15.000 --> 00:03:19.894
+This worked weekly template shows what the
+rhythm feels like day to day. On Monday
+
+00:03:19.894 --> 00:03:24.728
+you study topic A and write four cards;
+Tuesday retrieves day-one cards for topic
+
+00:03:24.728 --> 00:03:28.787
+A; Wednesday adds topic B while
+interleaving cards from A and B; and
+
+00:03:28.787 --> 00:03:31.890
+Thursday forces you to draw two designs
+from memory.
+
+00:03:42.400 --> 00:03:46.547
+Notice how reliability concepts plug
+directly into the plan. With a ninety nine
+
+00:03:46.547 --> 00:03:50.746
+point nine percent monthly objective, your
+error budget is forty three point two
+
+00:03:50.746 --> 00:03:55.103
+minutes a month. If budget remains, ship
+the change; if the budget is spent, freeze
+
+00:03:55.103 --> 00:03:57.360
+feature releases and fix reliability
+first.
+
+00:04:08.200 --> 00:04:13.016
+Master one cloud deeply first, then lock
+every concept in with five closed-book
+
+00:04:13.016 --> 00:04:16.430
+reviews at days one, three, seven,
+fourteen, and thirty.
+
+00:04:17.600 --> 00:04:21.515
+Quick recall check from topic one: what
+are the three layers of Maya's twenty-two
+
+00:04:21.515 --> 00:04:23.980
+week plan, and why aren't raw reading
+hours enough?
+
+00:04:31.367 --> 00:04:35.311
+The three layers are the nine-phase
+sequence, the spaced review schedule, and
+
+00:04:35.311 --> 00:04:39.307
+the domain quiz feedback loop. Without
+retrieval, early weeks fade long before
+
+00:04:39.307 --> 00:04:40.127
+week twenty-two.
+
+00:04:41.333 --> 00:04:46.219
+In the code walkthrough, two tiny offline
+Python programs turn the schedule into
+
+00:04:46.219 --> 00:04:51.044
+concrete numbers. Program one reproduces
+Figure F two's two hundred reviews and
+
+00:04:51.044 --> 00:04:56.113
+forgetting-curve comparison from declared
+constants. Program two prints exactly how
+
+00:04:56.113 --> 00:05:00.999
+many reviews fall due on each of the first
+fourteen days so you see what Tuesday
+
+00:05:00.999 --> 00:05:05.946
+actually looks like. Remember: a hurried
+glance does not strengthen memory — only
+
+00:05:05.946 --> 00:05:10.343
+closed-book recall does, and any failed
+card resets to the shortest gap.
+
+00:05:11.467 --> 00:05:15.603
+The script proves the load is light, but
+closed-book retrieval is what builds
+
+00:05:15.603 --> 00:05:19.257
+memory — and any missed card goes straight
+back to the shortest gap.
+
+00:05:20.433 --> 00:05:24.300
+Section four sharpens the daily
+discipline. Write three to five concise
+
+00:05:24.300 --> 00:05:28.657
+cards after every session, interleave
+cards across phases, tie domain ratings to
+
+00:05:28.657 --> 00:05:33.069
+quiz scores instead of feelings, and speak
+at least one architecture design aloud
+
+00:05:33.069 --> 00:05:37.371
+every week — because the gap between
+knowing and saying is where interviews are
+
+00:05:37.371 --> 00:05:41.511
+lost. Avoid passive rereading, and skip
+the full twenty-two week path if you
+
+00:05:41.511 --> 00:05:45.650
+already hold one professional cloud
+certification and only need Phase six or
+
+00:05:45.650 --> 00:05:46.303
+Phase seven.
+
+00:05:47.433 --> 00:05:51.522
+Plan the review before you plan the
+reading, because a fact you will not
+
+00:05:51.522 --> 00:05:53.793
+retrieve is a fact you have not learned.
+
+00:05:54.967 --> 00:05:59.676
+Recall check from topic two: what are the
+five spaced review gaps in Figure F two,
+
+00:05:59.676 --> 00:06:03.927
+how many reviews do forty topics create,
+and what is the busiest day load?
+
+00:06:11.333 --> 00:06:16.052
+The five gaps are one, three, seven,
+fourteen, and thirty days. Forty topics
+
+00:06:16.052 --> 00:06:21.267
+produce two hundred total reviews over one
+hundred seventy two days, peaking at just
+
+00:06:21.267 --> 00:06:23.253
+four reviews on the busiest day.
+
+00:06:24.467 --> 00:06:29.484
+Pause on the recall drill before moving to
+section one point three. Without peeking,
+
+00:06:29.484 --> 00:06:34.082
+name the nine phases and their week
+ranges, the five review gaps, the busiest
+
+00:06:34.082 --> 00:06:38.741
+day load for forty topics, the three
+layers of the plan, and the weekly review
+
+00:06:38.741 --> 00:06:41.847
+block that makes the entire system self-
+correcting.
+
+00:06:42.967 --> 00:06:47.895
+Close the page, test your recall aloud,
+and reread only the exact pieces that
+
+00:06:47.895 --> 00:06:48.407
+slipped.
+
+00:06:49.567 --> 00:06:54.904
+Lock Chapter one point two in with one
+memory hook: P, A, C, E, D. Picture a
+
+00:06:54.904 --> 00:07:00.803
+marathon runner checking five spaced mile-
+markers while calling their splits aloud.
+
+00:07:00.803 --> 00:07:06.772
+P is Phases: nine phases across twenty-two
+weeks, mastering one cloud deeply first. A
+
+00:07:06.772 --> 00:07:12.109
+is Active cards: write three to five one-
+sentence cards at the end of every
+
+00:07:12.109 --> 00:07:17.306
+session. C is Cadence: retrieve closed-
+book at gaps of one, three, seven,
+
+00:07:17.306 --> 00:07:23.065
+fourteen, and thirty days. E is Explain
+aloud: speak one architecture design aloud
+
+00:07:23.065 --> 00:07:28.893
+every week. And D is Data loop: tie every
+domain rating to quiz results during your
+
+00:07:28.893 --> 00:07:29.877
+weekly review.
+
+00:07:30.467 --> 00:07:36.526
+Close your eyes and say P, A, C, E, D back
+to yourself: Phases, Active cards,
+
+00:07:36.526 --> 00:07:39.517
+Cadence, Explain aloud, and Data loop.

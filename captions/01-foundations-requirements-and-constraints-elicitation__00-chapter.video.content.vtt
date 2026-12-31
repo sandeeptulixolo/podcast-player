@@ -1,0 +1,319 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.379
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point four: Requirements
+
+00:00:05.379 --> 00:00:10.198
+and Constraints Elicitation — The First
+Five Minutes of Any Design. We cover all
+
+00:00:10.198 --> 00:00:14.896
+five sections, all five diagrams, the
+twelve categories, Arjun versus Beatriz,
+
+00:00:14.896 --> 00:00:18.570
+the F four checker scripts, recall checks,
+and a memory hook.
+
+00:00:19.067 --> 00:00:23.777
+Most architecture interviews are won or
+lost in the first five minutes — before a
+
+00:00:23.777 --> 00:00:28.196
+single box hits the whiteboard. When you
+receive a vague one-sentence brief,
+
+00:00:28.196 --> 00:00:32.499
+jumping straight into services means
+designing on hidden guesses. Instead,
+
+00:00:32.499 --> 00:00:36.394
+spend five crisp minutes separating
+testable requirements, external
+
+00:00:36.394 --> 00:00:38.837
+constraints, and assumptions stated aloud.
+
+00:00:39.633 --> 00:00:44.507
+Follow this opening workflow. Take a vague
+one-sentence brief, ask what the system
+
+00:00:44.507 --> 00:00:49.262
+must do and for whom, walk the quality
+questions across twelve categories, state
+
+00:00:49.262 --> 00:00:54.136
+assumptions aloud for any gaps, and lock
+in a written requirement set everyone can
+
+00:00:54.136 --> 00:00:54.373
+see.
+
+00:01:04.867 --> 00:01:09.301
+Keep these three concepts sharp. A
+requirement states what the system must do
+
+00:01:09.301 --> 00:01:14.138
+or be and can be checked. A constraint is
+an outside limit that shapes the solution.
+
+00:01:14.138 --> 00:01:18.688
+And an assumption is treated as true
+unless corrected — which only works if you
+
+00:01:18.688 --> 00:01:19.437
+say it aloud.
+
+00:01:30.267 --> 00:01:33.498
+Never draw on a vague brief: spend the
+first five minutes separating
+
+00:01:33.498 --> 00:01:35.827
+requirements, constraints, and assumptions
+aloud.
+
+00:01:37.000 --> 00:01:41.802
+This map organizes all twelve elicitation
+categories by the architecture decisions
+
+00:01:41.802 --> 00:01:45.961
+they change: users and roles; scale,
+growth, and latency; availability,
+
+00:01:45.961 --> 00:01:50.646
+consistency, data retention, and recovery
+targets; plus compliance, budget, team
+
+00:01:50.646 --> 00:01:52.930
+skills, existing systems, and deadline.
+
+00:02:03.433 --> 00:02:07.173
+Once answers come back, sort them
+immediately into three tiers: walls,
+
+00:02:07.173 --> 00:02:11.662
+targets, and preferences. Design from the
+walls down — compliance, hard budgets, and
+
+00:02:11.662 --> 00:02:15.616
+fixed deadlines come first, measurable
+targets with units come second, and
+
+00:02:15.616 --> 00:02:18.073
+preferences bend whenever constraints
+collide.
+
+00:02:18.867 --> 00:02:23.600
+Look at how sharply elicitation separates
+two candidates given the exact same brief
+
+00:02:23.600 --> 00:02:28.104
+to reconcile five hundred thousand records
+a day. Arjun asks just one of twelve
+
+00:02:28.104 --> 00:02:32.666
+categories — eight point three percent
+coverage — leaving eleven blind spots and
+
+00:02:32.666 --> 00:02:37.228
+a design built on guesses. Beatriz asks
+nine of twelve — seventy five point zero
+
+00:02:37.228 --> 00:02:41.277
+percent — and explicitly names the
+remaining three gaps before drawing.
+
+00:02:51.767 --> 00:02:56.219
+Put the numbers side by side: Arjun covers
+one of twelve categories, eight point
+
+00:02:56.219 --> 00:03:00.672
+three percent, missing eleven; Beatriz
+covers nine of twelve, seventy five point
+
+00:03:00.672 --> 00:03:05.347
+zero percent, missing only three — and she
+states those three openly as assumptions.
+
+00:03:06.133 --> 00:03:10.601
+Knowing when to stop asking is just as
+important as knowing what to ask. Use this
+
+00:03:10.601 --> 00:03:14.959
+decision gate: if the answer would not
+change your architecture, skip it. If it
+
+00:03:14.959 --> 00:03:19.372
+changes the design and someone can answer
+now, ask and write the number with its
+
+00:03:19.372 --> 00:03:23.233
+unit; otherwise state a numbered
+assumption aloud and start designing.
+
+00:03:34.067 --> 00:03:38.589
+Cover the twelve categories, attach a unit
+to every number, and always design from
+
+00:03:38.589 --> 00:03:39.417
+the walls down.
+
+00:03:40.600 --> 00:03:44.679
+Quick recall check from topic one: how do
+a requirement, a constraint, and an
+
+00:03:44.679 --> 00:03:47.010
+assumption differ in the first five
+minutes?
+
+00:03:54.400 --> 00:03:58.939
+A requirement states what the system must
+do or be and can be tested. A constraint
+
+00:03:58.939 --> 00:04:03.090
+is an outside limit that shapes the
+design. And an assumption is treated as
+
+00:04:03.090 --> 00:04:06.300
+true unless corrected, which only works
+when stated aloud.
+
+00:04:07.500 --> 00:04:11.483
+In the code walkthrough, two offline
+scripts turn elicitation into a
+
+00:04:11.483 --> 00:04:15.935
+deterministic gate. The first reproduces
+Figure F four's coverage and rework
+
+00:04:15.935 --> 00:04:20.035
+figures. The second checks a written
+requirement set — here the Helios
+
+00:04:20.035 --> 00:04:25.014
+notification composite — and allows design
+to start only when every one of the twelve
+
+00:04:25.014 --> 00:04:29.759
+categories is either answered, assumed
+aloud, or recorded as an open risk with an
+
+00:04:29.759 --> 00:04:30.110
+owner.
+
+00:04:31.233 --> 00:04:35.866
+Never start designing with silent gaps:
+every one of the twelve categories must be
+
+00:04:35.866 --> 00:04:38.803
+answered, assumed aloud, or logged as an
+owned risk.
+
+00:04:39.967 --> 00:04:44.786
+Focus on four habits: spend the first five
+minutes asking before drawing, walk the
+
+00:04:44.786 --> 00:04:49.311
+twelve categories, sort into walls,
+targets, and preferences, and write every
+
+00:04:49.311 --> 00:04:53.425
+number with its unit while asking why
+behind surprising figures. Avoid
+
+00:04:53.425 --> 00:04:58.362
+interrogating the room with questions that
+do not change the design, and never carry
+
+00:04:58.362 --> 00:05:00.537
+silent assumptions into your diagram.
+
+00:05:01.667 --> 00:05:06.230
+Write every number with its unit, ask why
+behind surprising targets, and state every
+
+00:05:06.230 --> 00:05:07.697
+remaining assumption aloud.
+
+00:05:08.867 --> 00:05:13.044
+Recall check from topic two: on the five
+hundred thousand daily reconciliation
+
+00:05:13.044 --> 00:05:17.381
+brief, how did Beatriz beat Arjun, and
+what are the three tiers of the constraint
+
+00:05:17.381 --> 00:05:17.917
+hierarchy?
+
+00:05:25.333 --> 00:05:29.796
+Beatriz covered nine of twelve categories,
+seventy five percent, versus Arjun's one
+
+00:05:29.796 --> 00:05:34.150
+of twelve, eight point three percent. And
+the three tiers are walls, targets with
+
+00:05:34.150 --> 00:05:37.483
+units, and preferences — always designing
+from the walls down.
+
+00:05:38.667 --> 00:05:42.236
+Close the page and test yourself on
+chapter one point four: how do
+
+00:05:42.236 --> 00:05:46.670
+requirements, constraints, and assumptions
+differ, what are the twelve categories,
+
+00:05:46.670 --> 00:05:50.889
+how did Beatriz's seventy five percent
+coverage beat Arjun's eight point three
+
+00:05:50.889 --> 00:05:55.107
+percent, and when should you skip a
+question versus state an assumption aloud?
+
+00:05:56.233 --> 00:06:01.213
+Five crisp minutes up front across twelve
+categories saves the entire design.
+
+00:06:02.367 --> 00:06:07.281
+Lock Chapter one point four in with one
+memory hook: W, A, T, C, H. Picture a
+
+00:06:07.281 --> 00:06:12.195
+five-minute stopwatch ticking beside
+twelve boxes sorted into walls, targets,
+
+00:06:12.195 --> 00:06:17.110
+and preferences. W is Walls first: lock
+hard compliance, budget, and deadline
+
+00:06:17.110 --> 00:06:22.152
+limits before drawing. A is Ask twelve:
+sweep all twelve categories so you look
+
+00:06:22.152 --> 00:06:27.449
+like Beatriz, not Arjun. T is Targets with
+units: never write a bare number without
+
+00:06:27.449 --> 00:06:32.555
+its unit. C is Call assumptions: state
+numbered assumptions aloud for every open
+
+00:06:32.555 --> 00:06:37.661
+gap. And H is Halt at five minutes: skip
+questions that do not change the design
+
+00:06:37.661 --> 00:06:39.257
+and draw with confidence.
+
+00:06:39.867 --> 00:06:45.450
+Close your eyes and say W, A, T, C, H back
+to yourself: Walls first, Ask twelve,
+
+00:06:45.450 --> 00:06:49.847
+Targets with units, Call assumptions, and
+Halt at five minutes.

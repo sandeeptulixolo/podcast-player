@@ -1,0 +1,2649 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.524
+Welcome to Chapter 27: Multimodal AI
+Architecture. Across 25 sections and all
+
+00:00:05.524 --> 00:00:10.679
+129 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:10.679 --> 00:00:16.029
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.029 --> 00:00:16.290
+end.
+
+00:00:16.800 --> 00:00:22.385
+Chapter 27 opens on Sunday night as Maya
+Chen faces six multimodal questions for
+
+00:00:22.385 --> 00:00:27.621
+the dispute-ticket classifier. Every
+previous budget assumed plain text—now
+
+00:00:27.621 --> 00:00:33.346
+merchants attach photos, PDFs, voicemails,
+and videos, each carrying its own token
+
+00:00:33.346 --> 00:00:35.650
+cost, latency, and security risk.
+
+00:00:36.467 --> 00:00:41.866
+Follow Maya's week turning six multimodal
+questions into a priced, secured, and
+
+00:00:41.866 --> 00:00:43.917
+evaluated attachment pipeline.
+
+00:00:54.400 --> 00:00:59.084
+Take a look at this diagram from the book
+on Plain-English first. It traces the flow
+
+00:00:59.084 --> 00:01:03.434
+starting at An envelope arrives, moving
+through Read the cover letter the text
+
+00:01:03.434 --> 00:01:07.617
+layer, and ending at Listen or sample
+under a ceiling. Notice how each step
+
+00:01:07.617 --> 00:01:09.290
+connects directly to the next.
+
+00:01:19.800 --> 00:01:24.515
+Take a look at this diagram from the book
+on One spine, and where each gap leads. It
+
+00:01:24.515 --> 00:01:28.949
+traces the flow starting at Count the
+attachment tokens, seconds, units, moving
+
+00:01:28.949 --> 00:01:33.439
+through Where does the evidence live, and
+who reads it?, and ending at Reopen it
+
+00:01:33.439 --> 00:01:37.929
+when the model or traffic changes. Notice
+how each step connects directly to the
+
+00:01:37.929 --> 00:01:38.210
+next.
+
+00:01:48.700 --> 00:01:53.770
+Take a look at this diagram from the book
+on 27.0 The Story That Frames This
+
+00:01:53.770 --> 00:01:59.241
+Chapter. It traces the flow starting at A
+stamp lives in a picture, moving through
+
+00:01:59.241 --> 00:02:04.645
+Route pages by evidence 27.10, and ending
+at Fingerprint the picture 27.9. Notice
+
+00:02:04.645 --> 00:02:07.580
+how each step connects directly to the
+next.
+
+00:02:18.067 --> 00:02:22.226
+Take a look at this diagram from the book
+on 27.0 The Story That Frames This
+
+00:02:22.226 --> 00:02:26.824
+Chapter. It traces the flow starting at An
+attachment arrives, moving through Tokens
+
+00:02:26.824 --> 00:02:31.147
+— what does it cost to receive?, and
+ending at Sign with conditions. Notice how
+
+00:02:31.147 --> 00:02:33.337
+each step connects directly to the next.
+
+00:02:43.833 --> 00:02:47.984
+Take a look at this diagram from the book
+on Seven kinds of numbers, and the
+
+00:02:47.984 --> 00:02:52.354
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:02:52.354 --> 00:02:56.778
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:02:56.778 --> 00:02:59.563
+Notice how each step connects directly to
+the next.
+
+00:03:10.067 --> 00:03:15.515
+Take a look at this diagram from the book
+on 27.0 The Story That Frames This
+
+00:03:15.515 --> 00:03:21.177
+Chapter. It traces the flow starting at A
+service must read attachments, moving
+
+00:03:21.177 --> 00:03:26.554
+through Is there a count of tokens and
+seconds per modality?, and ending at
+
+00:03:26.554 --> 00:03:32.432
+Change one thing, measure before, after.
+Notice how each step connects directly to
+
+00:03:32.432 --> 00:03:33.077
+the next.
+
+00:03:43.900 --> 00:03:49.611
+Attachments change every budget—price,
+route, secure, and evaluate each modality
+
+00:03:49.611 --> 00:03:51.110
+before turning it on.
+
+00:03:52.267 --> 00:03:58.865
+Chapter 27's quick-reference table defines
+twenty-four multimodal terms—from vision
+
+00:03:58.865 --> 00:04:04.906
+encoders, CLIP, and multimodal RAG through
+OCR, vision token budgets, base64
+
+00:04:04.906 --> 00:04:11.187
+payloads, PCM16 audio, voice activity
+detection, and full-duplex Realtime APIs.
+
+00:04:12.333 --> 00:04:18.316
+Clear multimodal vocabulary keeps vision,
+document, and audio architecture decisions
+
+00:04:18.316 --> 00:04:18.743
+sharp.
+
+00:04:19.900 --> 00:04:24.133
+Section 27.1 maps the multimodal model
+landscape by giving every attachment a
+
+00:04:24.133 --> 00:04:28.696
+dedicated lane—reading tier choices from
+configuration and attaching the reason for
+
+00:04:28.696 --> 00:04:30.180
+the choice to every result.
+
+00:04:30.967 --> 00:04:36.240
+Give every attachment type a named lane
+read from configuration, and log why that
+
+00:04:36.240 --> 00:04:37.347
+brain was picked.
+
+00:04:47.833 --> 00:04:52.343
+Take a look at this diagram from the book
+on Generalist and specialist: when each
+
+00:04:52.343 --> 00:04:56.798
+wins. It traces the flow starting at Is
+the job narrow and done in huge volume?,
+
+00:04:56.798 --> 00:05:01.475
+moving through Specialist — an OCR engine
+or a speech model, and ending at Check the
+
+00:05:01.475 --> 00:05:05.873
+result on your own samples. Notice how
+each step connects directly to the next.
+
+00:05:16.367 --> 00:05:21.032
+Take a look at this diagram from the book
+on Where routing lives, and where this
+
+00:05:21.032 --> 00:05:25.698
+section stops. It traces the flow starting
+at A Claude model (Documented, moving
+
+00:05:25.698 --> 00:05:29.955
+through Reads text, and ending at
+Embedding service lane. Notice how each
+
+00:05:29.955 --> 00:05:31.997
+step connects directly to the next.
+
+00:05:42.500 --> 00:05:47.408
+Take a look at this diagram from the book
+on What the earlier edition's table said,
+
+00:05:47.408 --> 00:05:51.843
+and what survives. It traces the flow
+starting at Folder of 12 attachments,
+
+00:05:51.843 --> 00:05:56.514
+moving through Vision lane — 7 r1 r2 r3 r4
+r8 r9 r12, and ending at Each result
+
+00:05:56.514 --> 00:06:00.890
+carries its lane name. Notice how each
+step connects directly to the next.
+
+00:06:11.400 --> 00:06:16.235
+Take a look at this diagram from the book
+on 27.1 The Multimodal Model Landscape:
+
+00:06:16.235 --> 00:06:20.592
+Picking the Right Brain for the Job. It
+traces the flow starting at A new
+
+00:06:20.592 --> 00:06:25.367
+multimodal workload, moving through More
+than one workload or one model family?,
+
+00:06:25.367 --> 00:06:30.202
+and ending at Stop — build no more. Notice
+how each step connects directly to the
+
+00:06:30.202 --> 00:06:30.500
+next.
+
+00:06:41.333 --> 00:06:45.616
+Pick the right brain for each job: route
+attachments to config-driven lanes and log
+
+00:06:45.616 --> 00:06:46.183
+the reason.
+
+00:06:47.333 --> 00:06:52.387
+Section 27.2 builds the twelve-stage
+multimodal pipeline around the model call.
+
+00:06:52.387 --> 00:06:56.738
+Intake checks, metadata stripping,
+resizing, token budgeting, schema
+
+00:06:56.738 --> 00:07:01.792
+validation, and human-queue fallbacks turn
+raw uploads into reliable structured
+
+00:07:01.792 --> 00:07:02.303
+outputs.
+
+00:07:03.100 --> 00:07:08.497
+Surround every multimodal model call with
+twelve disciplined stages from intake
+
+00:07:08.497 --> 00:07:10.410
+hygiene to validated output.
+
+00:07:20.900 --> 00:07:25.434
+Take a look at this diagram from the book
+on 27.2 The Shape of a Multimodal
+
+00:07:25.434 --> 00:07:30.029
+Processing Pipeline. It traces the flow
+starting at One big function, moving
+
+00:07:30.029 --> 00:07:35.047
+through Model endpoint fails, and ending
+at Only the failed stage is retried later.
+
+00:07:35.047 --> 00:07:38.130
+Notice how each step connects directly to
+the next.
+
+00:07:48.633 --> 00:07:53.268
+Take a look at this diagram from the book
+on Not every input visits every stage. It
+
+00:07:53.268 --> 00:07:57.791
+traces the flow starting at Block 1 prints
+the lane of each input, moving through
+
+00:07:57.791 --> 00:08:01.924
+image, audio, video 8 stages run, and
+ending at skips preprocess, extract,
+
+00:08:01.924 --> 00:08:05.553
+embed, index. Notice how each step
+connects directly to the next.
+
+00:08:16.067 --> 00:08:21.651
+Take a look at this diagram from the book
+on Failing closed. It traces the flow
+
+00:08:21.651 --> 00:08:27.306
+starting at Attachment tk-0001 arrives at
+0 ms, moving through ingest 40 ms, and
+
+00:08:27.306 --> 00:08:32.960
+ending at Done at 1,966 ms 41.4 units.
+Notice how each step connects directly to
+
+00:08:32.960 --> 00:08:33.597
+the next.
+
+00:08:44.100 --> 00:08:47.978
+Take a look at this diagram from the book
+on 27.2 The Shape of a Multimodal
+
+00:08:47.978 --> 00:08:51.909
+Processing Pipeline. It traces the flow
+starting at More than one workload?,
+
+00:08:51.909 --> 00:08:56.097
+moving through Stage it now, and ending at
+Draw the boxes anyway before real data
+
+00:08:56.097 --> 00:08:59.200
+arrives. Notice how each step connects
+directly to the next.
+
+00:09:10.033 --> 00:09:13.949
+A model call is only one stage of
+twelve—clean, budget, call, and schema-
+
+00:09:13.949 --> 00:09:15.183
+check every attachment.
+
+00:09:16.367 --> 00:09:20.644
+Section 27.3 makes the first real vision-
+plus-text call. Count the picture's token
+
+00:09:20.644 --> 00:09:24.818
+cost from its dimensions before sending,
+resize cleanly, and validate the model's
+
+00:09:24.818 --> 00:09:28.837
+response into a typed dictionary or send
+uncertain cases straight to the human
+
+00:09:28.837 --> 00:09:29.147
+queue.
+
+00:09:29.933 --> 00:09:34.076
+Price the picture before calling the
+model, and never accept unvalidated vision
+
+00:09:34.076 --> 00:09:34.443
+output.
+
+00:09:44.933 --> 00:09:49.829
+Take a look at this diagram from the book
+on 27.3 Vision Plus Text: Analysing a
+
+00:09:49.829 --> 00:09:54.477
+Single Document with Claude Sonnet. It
+traces the flow starting at A4 page,
+
+00:09:54.477 --> 00:09:59.559
+standard tier, moving through 72 dpi 682
+patches 10 pt text 10.0 px, and ending at
+
+00:09:59.559 --> 00:10:04.393
+6 pt footnote 9.3 px — readable. Notice
+how each step connects directly to the
+
+00:10:04.393 --> 00:10:04.703
+next.
+
+00:10:15.200 --> 00:10:19.888
+Take a look at this diagram from the book
+on 27.3 Vision Plus Text: Analysing a
+
+00:10:19.888 --> 00:10:24.577
+Single Document with Claude Sonnet. It
+traces the flow starting at A picture to
+
+00:10:24.577 --> 00:10:29.502
+send, moving through Longest edge or patch
+count over the tier's limit?, and ending
+
+00:10:29.502 --> 00:10:33.894
+at Count tokens with the provider's
+counter. Notice how each step connects
+
+00:10:33.894 --> 00:10:35.140
+directly to the next.
+
+00:10:45.633 --> 00:10:51.554
+Take a look at this diagram from the book
+on 27.3 Vision Plus Text: Analysing a
+
+00:10:51.554 --> 00:10:57.399
+Single Document with Claude Sonnet. It
+traces the flow starting at Phone photo
+
+00:10:57.399 --> 00:11:03.244
+4032x3024 text 14 px tall (declared,
+moving through Whole, standard tier 1,530
+
+00:11:03.244 --> 00:11:09.240
+patches, and ending at Text 7.6 px — not
+readable. Notice how each step connects
+
+00:11:09.240 --> 00:11:10.813
+directly to the next.
+
+00:11:21.300 --> 00:11:25.403
+Take a look at this diagram from the book
+on The schema-first call, and what comes
+
+00:11:25.403 --> 00:11:29.006
+back. It traces the flow starting at
+Picture block first, moving through
+
+00:11:29.006 --> 00:11:33.109
+Instruction block second, and ending at
+Human queue. Notice how each step connects
+
+00:11:33.109 --> 00:11:34.160
+directly to the next.
+
+00:11:44.667 --> 00:11:49.795
+Take a look at this diagram from the book
+on 27.3 Vision Plus Text: Analysing a
+
+00:11:49.795 --> 00:11:54.794
+Single Document with Claude Sonnet. It
+traces the flow starting at A document
+
+00:11:54.794 --> 00:12:00.117
+arrives, moving through Is the evidence in
+a picture or the layout?, and ending at
+
+00:12:00.117 --> 00:12:04.467
+Automatic path. Notice how each step
+connects directly to the next.
+
+00:12:15.300 --> 00:12:19.754
+Count vision tokens before the call,
+resize smartly, and gate every output on
+
+00:12:19.754 --> 00:12:21.200
+strict schema validation.
+
+00:12:22.367 --> 00:12:27.275
+Why is the vision model call only one
+stage inside a twelve-stage multimodal
+
+00:12:27.275 --> 00:12:28.567
+processing pipeline?
+
+00:12:35.967 --> 00:12:40.430
+Because raw uploads must be validated,
+stripped of metadata, deduplicated,
+
+00:12:40.430 --> 00:12:45.376
+resized, and token-budgeted before calling
+the model, and outputs must pass schema
+
+00:12:45.376 --> 00:12:47.307
+checks or route to human review.
+
+00:12:48.500 --> 00:12:53.917
+Section 27.4 scales from one picture to
+five thousand claim images a day. Moving
+
+00:12:53.917 --> 00:12:59.402
+overnight attachments onto async Batch
+APIs slashes cost while stable request IDs
+
+00:12:59.402 --> 00:13:03.330
+ensure every result is matched, validated,
+and reconciled.
+
+00:13:04.133 --> 00:13:08.327
+Batch non-urgent images overnight with
+stable IDs so you cut costs without losing
+
+00:13:08.327 --> 00:13:09.103
+a single claim.
+
+00:13:19.600 --> 00:13:24.432
+Take a look at this diagram from the book
+on 27.4 Async Batch Processing: Five
+
+00:13:24.432 --> 00:13:29.450
+Thousand Claim Images a Day Without. It
+traces the flow starting at REAL TIME one
+
+00:13:29.450 --> 00:13:34.281
+call per picture, moving through Full
+price reply in seconds risk — peak load,
+
+00:13:34.281 --> 00:13:39.299
+and ending at Choose by how long the work
+can wait. Notice how each step connects
+
+00:13:39.299 --> 00:13:40.600
+directly to the next.
+
+00:13:51.100 --> 00:13:55.805
+Take a look at this diagram from the book
+on 27.4 Async Batch Processing: Five
+
+00:13:55.805 --> 00:14:00.751
+Thousand Claim Images a Day Without. It
+traces the flow starting at 5,000 pictures
+
+00:14:00.751 --> 00:14:05.697
+1,000 are copies, moving through Real time
+8,000.0 units, and ending at 60 percent
+
+00:14:05.697 --> 00:14:10.040
+less than real time. Notice how each step
+connects directly to the next.
+
+00:14:20.533 --> 00:14:25.324
+Take a look at this diagram from the book
+on 27.4 Async Batch Processing: Five
+
+00:14:25.324 --> 00:14:30.360
+Thousand Claim Images a Day Without. It
+traces the flow starting at A file reaches
+
+00:14:30.360 --> 00:14:35.089
+the worker, moving through Suffix on the
+list of four formats?, and ending at
+
+00:14:35.089 --> 00:14:40.063
+Result — not JSON, to review. Notice how
+each step connects directly to the next.
+
+00:14:50.567 --> 00:14:55.507
+Take a look at this diagram from the book
+on 27.4 Async Batch Processing: Five
+
+00:14:55.507 --> 00:15:00.448
+Thousand Claim Images a Day Without. It
+traces the flow starting at A job with
+
+00:15:00.448 --> 00:15:05.389
+many picture calls, moving through More
+than a few dozen calls?, and ending at
+
+00:15:05.389 --> 00:15:10.520
+Capped pool, result for every file. Notice
+how each step connects directly to the
+
+00:15:10.520 --> 00:15:10.837
+next.
+
+00:15:21.667 --> 00:15:26.661
+Never pay real-time prices for overnight
+backlogs—batch asynchronously and match
+
+00:15:26.661 --> 00:15:27.847
+every result by ID.
+
+00:15:29.000 --> 00:15:34.183
+Section 27.5 extends RAG so the system can
+search pictures directly. By combining
+
+00:15:34.183 --> 00:15:39.047
+text captions, joint CLIP image-text
+embeddings, and page-level retrieval, a
+
+00:15:39.047 --> 00:15:44.166
+question finds the right page first and
+sends only the winning pages to a vision
+
+00:15:44.166 --> 00:15:44.550
+model.
+
+00:15:45.367 --> 00:15:49.896
+Retrieve first across text and visual
+spaces, then let the vision model read
+
+00:15:49.896 --> 00:15:51.267
+only the winning pages.
+
+00:16:01.767 --> 00:16:06.976
+Take a look at this diagram from the book
+on 27.5 Multimodal RAG: CLIP Puts Images
+
+00:16:06.976 --> 00:16:12.059
+and Words in the Same Vector Space. It
+traces the flow starting at WORDS 3 words
+
+00:16:12.059 --> 00:16:17.078
+stored a page, moving through Finds —
+names, amounts, the word garage Misses —,
+
+00:16:17.078 --> 00:16:22.415
+and ending at Use two roads and fuse them.
+Notice how each step connects directly to
+
+00:16:22.415 --> 00:16:22.987
+the next.
+
+00:16:33.500 --> 00:16:38.029
+Take a look at this diagram from the book
+on 27.5 Multimodal RAG: CLIP Puts Images
+
+00:16:38.029 --> 00:16:42.282
+and Words in the Same Vector Space. It
+traces the flow starting at Query k4 —
+
+00:16:42.282 --> 00:16:46.811
+handwritten note, moving through Words —
+no page contains the words, and ending at
+
+00:16:46.811 --> 00:16:51.174
+Words alone would have missed it. Notice
+how each step connects directly to the
+
+00:16:51.174 --> 00:16:51.450
+next.
+
+00:17:01.967 --> 00:17:06.643
+Take a look at this diagram from the book
+on 27.5 Multimodal RAG: CLIP Puts Images
+
+00:17:06.643 --> 00:17:10.978
+and Words in the Same Vector Space. It
+traces the flow starting at add(page,
+
+00:17:10.978 --> 00:17:15.483
+vectors, tag, moving through Does the tag
+equal the index's tag?, and ending at
+
+00:17:15.483 --> 00:17:20.217
+Count goes to the audit record. Notice how
+each step connects directly to the next.
+
+00:17:30.700 --> 00:17:35.076
+Take a look at this diagram from the book
+on 27.5 Multimodal RAG: CLIP Puts Images
+
+00:17:35.076 --> 00:17:39.345
+and Words in the Same Vector Space. It
+traces the flow starting at A corpus with
+
+00:17:39.345 --> 00:17:43.561
+pictures in it, moving through Is the
+evidence written in the text?, and ending
+
+00:17:43.561 --> 00:17:47.883
+at Words plus patch vectors, fused. Notice
+how each step connects directly to the
+
+00:17:47.883 --> 00:17:48.150
+next.
+
+00:17:58.967 --> 00:18:03.229
+Put images and words in one vector space
+to retrieve the right page, then let the
+
+00:18:03.229 --> 00:18:04.597
+VLM read only the winners.
+
+00:18:05.767 --> 00:18:10.769
+When should you use async Batch APIs for
+multimodal images, and what makes
+
+00:18:10.769 --> 00:18:12.797
+overnight batch runs reliable?
+
+00:18:20.200 --> 00:18:24.650
+Use async Batch APIs for non-interactive
+backlogs where no caller is waiting live.
+
+00:18:24.650 --> 00:18:28.774
+Pair every image with a deterministic
+request ID so overnight results match,
+
+00:18:28.774 --> 00:18:30.510
+validate, and reconcile cleanly.
+
+00:18:31.700 --> 00:18:36.710
+Section 27.6 handles recorded merchant
+calls and voicemails. Transcribe audio
+
+00:18:36.710 --> 00:18:41.655
+with word or segment timestamps via
+Whisper, then run compliance analysis so
+
+00:18:41.655 --> 00:18:46.730
+every finding points a reviewer straight
+to the exact second in the recording.
+
+00:18:47.533 --> 00:18:52.410
+Ground every audio compliance finding in
+exact timestamps so reviewers can verify
+
+00:18:52.410 --> 00:18:53.433
+it in one second.
+
+00:19:03.933 --> 00:19:09.544
+Take a look at this diagram from the book
+on 27.6 Audio: Whisper for Transcription,
+
+00:19:09.544 --> 00:19:15.020
+Claude for Compliance Analysis. It traces
+the flow starting at SPEECH MODEL audio
+
+00:19:15.020 --> 00:19:20.563
+in, text out, moving through Hands over —
+words, start times, speaker per channel,
+
+00:19:20.563 --> 00:19:25.835
+and ending at Verify quote, speaker and
+time, then queue. Notice how each step
+
+00:19:25.835 --> 00:19:27.863
+connects directly to the next.
+
+00:19:38.367 --> 00:19:45.241
+Take a look at this diagram from the book
+on 27.6 Audio: Whisper for Transcription,
+
+00:19:45.241 --> 00:19:52.198
+Claude for Compliance Analysis. It traces
+the flow starting at Recording 31.5 s, 315
+
+00:19:52.198 --> 00:19:58.989
+frames, moving through Kept 1.1 to 12.1 s
+11.0 s, joins a 0.4 s gap, and ending at
+
+00:19:58.989 --> 00:20:05.117
+Trimmed audio 23.3 s 74 percent of the
+call. Notice how each step connects
+
+00:20:05.117 --> 00:20:06.857
+directly to the next.
+
+00:20:17.367 --> 00:20:22.734
+Take a look at this diagram from the book
+on 27.6 Audio: Whisper for Transcription,
+
+00:20:22.734 --> 00:20:28.100
+Claude for Compliance Analysis. It traces
+the flow starting at A claimed commitment
+
+00:20:28.100 --> 00:20:33.467
+— quote and speaker, moving through Is the
+quote in a segment that is not suspect?,
+
+00:20:33.467 --> 00:20:38.899
+and ending at Review queue item — jump to
+that second. Notice how each step connects
+
+00:20:38.899 --> 00:20:40.257
+directly to the next.
+
+00:20:50.767 --> 00:20:55.903
+Take a look at this diagram from the book
+on 27.6 Audio: Whisper for Transcription,
+
+00:20:55.903 --> 00:21:00.854
+Claude for Compliance Analysis. It traces
+the flow starting at Audio to be used,
+
+00:21:00.854 --> 00:21:05.680
+moving through Is a person still on the
+line?, and ending at Trim, transcribe,
+
+00:21:05.680 --> 00:21:10.817
+analyse as data, verify quotes. Notice how
+each step connects directly to the next.
+
+00:21:21.633 --> 00:21:26.616
+Transcribe with timestamps, analyze for
+compliance, and link every finding back to
+
+00:21:26.616 --> 00:21:28.013
+the exact audio second.
+
+00:21:29.167 --> 00:21:35.648
+Section 27.7 tackles live callers still on
+the line. Whether you sum every stage of a
+
+00:21:35.648 --> 00:21:41.824
+cascaded VAD, STT, LLM, and TTS pipeline
+or use a native full-duplex Realtime API
+
+00:21:41.824 --> 00:21:48.077
+with PCM16 audio, end-of-speech latency
+and clean barge-in define user experience.
+
+00:21:48.867 --> 00:21:53.501
+Budget every millisecond from end-of-
+speech to first audio, and design cleanly
+
+00:21:53.501 --> 00:21:54.557
+for live barge-in.
+
+00:22:05.067 --> 00:22:10.635
+Take a look at this diagram from the book
+on Interruptions: the old reply still
+
+00:22:10.635 --> 00:22:16.274
+playing. It traces the flow starting at
+Design A — 3,030 ms, moving through Wait
+
+00:22:16.274 --> 00:22:21.632
+700 ms 23.1 percent, and ending at
+Synthesis to sound 150 ms — 19.6 percent.
+
+00:22:21.632 --> 00:22:25.227
+Notice how each step connects directly to
+the next.
+
+00:22:35.733 --> 00:22:41.810
+Take a look at this diagram from the book
+on 27.7 Real-Time Voice: Bidirectional
+
+00:22:41.810 --> 00:22:47.963
+Audio for Callers Who Are Still on. It
+traces the flow starting at Target — first
+
+00:22:47.963 --> 00:22:53.963
+sound within 800 ms, moving through A —
+files, 700 ms wait 3,030 ms — fail, and
+
+00:22:53.963 --> 00:22:59.888
+ending at F — one model, wait 300 680 ms —
+pass. Notice how each step connects
+
+00:22:59.888 --> 00:23:01.483
+directly to the next.
+
+00:23:12.000 --> 00:23:17.764
+Take a look at this diagram from the book
+on 27.7 Real-Time Voice: Bidirectional
+
+00:23:17.764 --> 00:23:23.528
+Audio for Callers Who Are Still on. It
+traces the flow starting at 0 to 300 wait
+
+00:23:23.528 --> 00:23:29.581
+for the end of speech, moving through 300
+to 420 speech to text, and ending at First
+
+00:23:29.581 --> 00:23:34.480
+sound at 916 ms. Notice how each step
+connects directly to the next.
+
+00:23:44.967 --> 00:23:49.180
+Take a look at this diagram from the book
+on Errors, late replies and dropped
+
+00:23:49.180 --> 00:23:53.667
+connections. It traces the flow starting
+at What arrived?, moving through Log code
+
+00:23:53.667 --> 00:23:58.045
+and id, keep the session, and ending at
+Second try failed?. Notice how each step
+
+00:23:58.045 --> 00:23:59.687
+connects directly to the next.
+
+00:24:10.200 --> 00:24:15.421
+Take a look at this diagram from the book
+on Live voice against recorded audio. It
+
+00:24:15.421 --> 00:24:20.515
+traces the flow starting at Caller starts
+talking over the reply, moving through
+
+00:24:20.515 --> 00:24:25.863
+Client flushes its own buffer, and ending
+at Buffer 50 ms — 210 ms heard. Notice how
+
+00:24:25.863 --> 00:24:28.410
+each step connects directly to the next.
+
+00:24:38.900 --> 00:24:43.916
+Take a look at this diagram from the book
+on 27.7 Real-Time Voice: Bidirectional
+
+00:24:43.916 --> 00:24:48.806
+Audio for Callers Who Are Still on. It
+traces the flow starting at Is a person
+
+00:24:48.806 --> 00:24:53.697
+waiting for a spoken answer?, moving
+through File pipeline of 27.6 batch if it
+
+00:24:53.697 --> 00:24:58.963
+can wait, and ending at Live path — stream
+each stage. Notice how each step connects
+
+00:24:58.963 --> 00:25:00.280
+directly to the next.
+
+00:25:11.100 --> 00:25:15.556
+For live callers, optimize end-of-speech
+to first sound and make barge-in work
+
+00:25:15.556 --> 00:25:16.070
+smoothly.
+
+00:25:17.233 --> 00:25:22.271
+Why should a Whisper-plus-LLM compliance
+pipeline preserve exact audio timestamps
+
+00:25:22.271 --> 00:25:24.323
+all the way to the final finding?
+
+00:25:31.733 --> 00:25:35.244
+Because exact timestamps let a human
+reviewer jump straight to the flagged
+
+00:25:35.244 --> 00:25:38.992
+second of the recording and verify the
+finding immediately instead of replaying
+
+00:25:38.992 --> 00:25:39.703
+the whole call.
+
+00:25:40.900 --> 00:25:45.510
+Section 27.8 examines merchant checkout
+videos of 60 and 120 seconds. Always
+
+00:25:45.510 --> 00:25:50.362
+estimate tokens and check ceilings before
+sending: use smart frame sampling when
+
+00:25:50.362 --> 00:25:55.275
+discrete moments suffice, and native video
+APIs when motion or synchronized audio
+
+00:25:55.275 --> 00:25:55.760
+matters.
+
+00:25:56.567 --> 00:26:00.731
+Check the video token ceiling first, then
+pick keyframe sampling or native video
+
+00:26:00.731 --> 00:26:01.877
+based on motion needs.
+
+00:26:12.367 --> 00:26:18.146
+Take a look at this diagram from the book
+on 27.8 Video Understanding: Frame
+
+00:26:18.146 --> 00:26:24.154
+Sampling Versus Native Video APIs. It
+traces the flow starting at Uniform 0.1 a
+
+00:26:24.154 --> 00:26:30.086
+second 60 frames, 15,600 tokens, moving
+through 1 of 12 moments, and ending at
+
+00:26:30.086 --> 00:26:35.790
+Adaptive 0.1 and 4 245 frames, 63,700
+tokens. Notice how each step connects
+
+00:26:35.790 --> 00:26:37.387
+directly to the next.
+
+00:26:47.900 --> 00:26:53.086
+Take a look at this diagram from the book
+on The short moment: which are missed and
+
+00:26:53.086 --> 00:26:58.021
+what would catch them. It traces the flow
+starting at Moment e2 76.2 to 76.6 s,
+
+00:26:58.021 --> 00:27:03.144
+moving through Uniform 1 — frames at 76.0
+and 77.0 s, and ending at Two frames — a
+
+00:27:03.144 --> 00:27:07.580
+change can be read. Notice how each step
+connects directly to the next.
+
+00:27:18.067 --> 00:27:22.674
+Take a look at this diagram from the book
+on Choosing a path for a given clip. It
+
+00:27:22.674 --> 00:27:27.168
+traces the flow starting at Is there a log
+that says when the moment happened?,
+
+00:27:27.168 --> 00:27:31.661
+moving through Cut frames at the logged
+seconds, and ending at Send. Notice how
+
+00:27:31.661 --> 00:27:33.937
+each step connects directly to the next.
+
+00:27:44.433 --> 00:27:49.617
+Take a look at this diagram from the book
+on 27.8 Video Understanding: Frame
+
+00:27:49.617 --> 00:27:54.869
+Sampling Versus Native Video APIs. It
+traces the flow starting at Job — path,
+
+00:27:54.869 --> 00:28:00.258
+seconds, sample times, moving through
+estimate — frames x 260 or seconds x 300,
+
+00:28:00.258 --> 00:28:05.919
+and ending at ready, failed or timed out.
+Notice how each step connects directly to
+
+00:28:05.919 --> 00:28:06.533
+the next.
+
+00:28:17.033 --> 00:28:21.672
+Take a look at this diagram from the book
+on 27.8 Video Understanding: Frame
+
+00:28:21.672 --> 00:28:26.494
+Sampling Versus Native Video APIs. It
+traces the flow starting at Does a log or
+
+00:28:26.494 --> 00:28:31.316
+timestamp name the second?, moving through
+Cut those frames only, and ending at
+
+00:28:31.316 --> 00:28:35.772
+Sample, estimate, send, report blind
+spots. Notice how each step connects
+
+00:28:35.772 --> 00:28:37.053
+directly to the next.
+
+00:28:47.900 --> 00:28:52.549
+Cap video tokens before upload—sample
+keyframes for still moments, or use native
+
+00:28:52.549 --> 00:28:54.060
+video when motion matters.
+
+00:28:55.233 --> 00:29:01.127
+Section 27.9 covers image generation
+across DALL-E 3, Imagen, and Flux. Decide
+
+00:29:01.127 --> 00:29:07.399
+build versus buy on control, latency, and
+volume—and store a provenance record with
+
+00:29:07.399 --> 00:29:12.763
+every generated picture so anyone can
+trace exactly where it came from.
+
+00:29:13.567 --> 00:29:18.004
+Pair every generated image with a
+permanent provenance record so its origin
+
+00:29:18.004 --> 00:29:19.187
+is always auditable.
+
+00:29:29.700 --> 00:29:34.872
+Take a look at this diagram from the book
+on 27.9 Image Generation: DALL-E 3,
+
+00:29:34.872 --> 00:29:40.582
+Imagen, Flux, and the Build-vs-Buy Map. It
+traces the flow starting at Do you need to
+
+00:29:40.582 --> 00:29:45.889
+pin the model version yourself?, moving
+through Open weights you run; you carry
+
+00:29:45.889 --> 00:29:51.599
+GPUs and filters, and ending at Log model,
+version, prompts, purpose. Notice how each
+
+00:29:51.599 --> 00:29:53.950
+step connects directly to the next.
+
+00:30:04.433 --> 00:30:09.734
+Take a look at this diagram from the book
+on Synthetic training data, and the audit
+
+00:30:09.734 --> 00:30:14.908
+boundary. It traces the flow starting at
+Prompt — a damaged parcel on a doorstep,
+
+00:30:14.908 --> 00:30:19.890
+moving through Call 1 — adds in soft
+light, and ending at 4f363d833ea6 again —
+
+00:30:19.890 --> 00:30:23.913
+reproduced. Notice how each step connects
+directly to the next.
+
+00:30:34.400 --> 00:30:41.791
+Take a look at this diagram from the book
+on Reading F10: a chain, four ways to lose
+
+00:30:41.791 --> 00:30:48.479
+it, and a fingerprint. It traces the flow
+starting at root, moving through 1
+
+00:30:48.479 --> 00:30:55.870
+generated hash 418d0badc422, and ending at
+5 published hash 03d40e6ca211. Notice how
+
+00:30:55.870 --> 00:30:59.390
+each step connects directly to the next.
+
+00:31:09.900 --> 00:31:15.140
+Take a look at this diagram from the book
+on 27.9 Image Generation: DALL-E 3,
+
+00:31:15.140 --> 00:31:20.517
+Imagen, Flux, and the Build-vs-Buy Map. It
+traces the flow starting at Picture,
+
+00:31:20.517 --> 00:31:26.029
+moving through Exact hash 9bc2314ff93f,
+and ending at Lookup finds all 5 records.
+
+00:31:26.029 --> 00:31:29.500
+Notice how each step connects directly to
+the next.
+
+00:31:40.000 --> 00:31:44.932
+Take a look at this diagram from the book
+on A fingerprint is a bet on a grain. It
+
+00:31:44.932 --> 00:31:49.985
+traces the flow starting at Does the file
+carry a credential that validates?, moving
+
+00:31:49.985 --> 00:31:54.978
+through It shows what was signed, not that
+it is true, and ending at Treat as data,
+
+00:31:54.978 --> 00:31:59.910
+check the claim on its merits. Notice how
+each step connects directly to the next.
+
+00:32:10.400 --> 00:32:15.085
+Take a look at this diagram from the book
+on 27.9 Image Generation: DALL-E 3,
+
+00:32:15.085 --> 00:32:19.831
+Imagen, Flux, and the Build-vs-Buy Map. It
+traces the flow starting at Would a
+
+00:32:19.831 --> 00:32:24.820
+template or a real sample serve instead?,
+moving through Use it; generate nothing,
+
+00:32:24.820 --> 00:32:29.870
+and ending at Generate and log. Notice how
+each step connects directly to the next.
+
+00:32:40.700 --> 00:32:45.535
+Never store an unlabelled AI image—pair
+build-vs-buy model choice with a complete
+
+00:32:45.535 --> 00:32:46.610
+provenance record.
+
+00:32:47.767 --> 00:32:53.040
+How do you decide between frame sampling
+and native video APIs for a 60- or
+
+00:32:53.040 --> 00:32:54.517
+120-second recording?
+
+00:33:01.900 --> 00:33:06.147
+Always estimate tokens against your
+ceiling first. Sample keyframes when still
+
+00:33:06.147 --> 00:33:10.394
+moments tell the story, and use native
+video APIs when motion, transitions, or
+
+00:33:10.394 --> 00:33:11.810
+synchronized audio matter.
+
+00:33:13.000 --> 00:33:17.485
+Section 27.10 handles mixed 12-page PDFs
+like bank statements. Deduplicate
+
+00:33:17.485 --> 00:33:22.153
+identical files by content hash, then
+route page by page—fast text extraction
+
+00:33:22.153 --> 00:33:27.305
+for clean digital pages, PyMuPDF rendering
+plus a vision model for scanned tables and
+
+00:33:27.305 --> 00:33:27.790
+figures.
+
+00:33:28.600 --> 00:33:33.662
+Deduplicate PDFs first, route each page
+individually, and merge results with exact
+
+00:33:33.662 --> 00:33:34.650
+page references.
+
+00:33:45.133 --> 00:33:49.347
+Take a look at this diagram from the book
+on A PDF is a container, and the text
+
+00:33:49.347 --> 00:33:53.720
+layer is one thing in it. It traces the
+flow starting at One page of a PDF, moving
+
+00:33:53.720 --> 00:33:58.093
+through Read the text layer, and ending at
+Reads clean print in a picture; weak on
+
+00:33:58.093 --> 00:34:01.133
+rest. Notice how each step connects
+directly to the next.
+
+00:34:11.633 --> 00:34:16.626
+Take a look at this diagram from the book
+on Reading F2: twenty pages, five groups.
+
+00:34:16.626 --> 00:34:21.378
+It traces the flow starting at Twenty
+pages of F2, moving through 8 typed pages
+
+00:34:21.378 --> 00:34:25.709
+p1 to p8, and ending at Vision — sent
+without need. Notice how each step
+
+00:34:25.709 --> 00:34:27.513
+connects directly to the next.
+
+00:34:38.000 --> 00:34:43.495
+Take a look at this diagram from the book
+on 27.10 PDFs with Mixed Text and Images:
+
+00:34:43.495 --> 00:34:48.924
+Rendering Pages with PyMuPDF. It traces
+the flow starting at p18 — 250 characters,
+
+00:34:48.924 --> 00:34:54.287
+15 percent images, moving through Default
+rule — 200 and 30?, and ending at Stamp
+
+00:34:54.287 --> 00:34:59.120
+read, 40 units spent. Notice how each step
+connects directly to the next.
+
+00:35:09.633 --> 00:35:15.289
+Take a look at this diagram from the book
+on 27.10 PDFs with Mixed Text and Images:
+
+00:35:15.289 --> 00:35:20.535
+Rendering Pages with PyMuPDF. It traces
+the flow starting at Always text 20.0
+
+00:35:20.535 --> 00:35:26.191
+units 11 missed, moving through Loose 50
+and 60 293.0 units 5 missed, and ending at
+
+00:35:26.191 --> 00:35:31.573
+Last step buys no evidence. Notice how
+each step connects directly to the next.
+
+00:35:42.067 --> 00:35:45.900
+Take a look at this diagram from the book
+on Where a rendered page stops getting
+
+00:35:45.900 --> 00:35:49.686
+better. It traces the flow starting at
+Page goes to vision, moving through Read
+
+00:35:49.686 --> 00:35:53.615
+the limits for the model you will call,
+and ending at Resolution recorded with the
+
+00:35:53.615 --> 00:35:56.347
+page. Notice how each step connects
+directly to the next.
+
+00:36:06.833 --> 00:36:12.269
+Take a look at this diagram from the book
+on 27.10 PDFs with Mixed Text and Images:
+
+00:36:12.269 --> 00:36:17.640
+Rendering Pages with PyMuPDF. It traces
+the flow starting at Merge the page reads,
+
+00:36:17.640 --> 00:36:22.879
+moving through Single value — first non-
+empty wins, and ending at Absent from a
+
+00:36:22.879 --> 00:36:28.053
+layer that exists — review. Notice how
+each step connects directly to the next.
+
+00:36:38.567 --> 00:36:44.118
+Take a look at this diagram from the book
+on 27.10 PDFs with Mixed Text and Images:
+
+00:36:44.118 --> 00:36:49.468
+Rendering Pages with PyMuPDF. It traces
+the flow starting at Is the volume large
+
+00:36:49.468 --> 00:36:55.086
+enough to matter?, moving through Send the
+PDF whole, and ending at Build the router
+
+00:36:55.086 --> 00:37:00.637
+and test it on held-back pages. Notice how
+each step connects directly to the next.
+
+00:37:11.467 --> 00:37:17.061
+Never render an entire PDF blindly—hash to
+deduplicate, then route each page to text
+
+00:37:17.061 --> 00:37:17.727
+or vision.
+
+00:37:18.900 --> 00:37:24.379
+Section 27.11 unifies all five attachment
+types—pictures, 12-page PDFs, audio,
+
+00:37:24.379 --> 00:37:29.928
+video, and text—behind one cross-cutting
+layer that logs tokens, cost, latency,
+
+00:37:29.928 --> 00:37:33.370
+schema checks, and governance rules
+consistently.
+
+00:37:34.167 --> 00:37:39.997
+Wrap every modality in one cross-cutting
+ledger so spend, latency, and validation
+
+00:37:39.997 --> 00:37:41.077
+never fragment.
+
+00:37:51.567 --> 00:37:55.851
+Take a look at this diagram from the book
+on Four concerns, one wrapper, every
+
+00:37:55.851 --> 00:38:00.245
+stage. It traces the flow starting at The
+wrapper, moving through Cost estimate,
+
+00:38:00.245 --> 00:38:04.639
+ledger, ceiling per job, and ending at
+Acts at every store. Notice how each step
+
+00:38:04.639 --> 00:38:06.287
+connects directly to the next.
+
+00:38:16.800 --> 00:38:22.717
+Take a look at this diagram from the book
+on Reading F9: twelve requests, five
+
+00:38:22.717 --> 00:38:29.089
+modalities. It traces the flow starting at
+Base ledger 133.100 units, moving through
+
+00:38:29.089 --> 00:38:35.310
+PDF, 2 requests 57.600 units, 43.3%, and
+ending at One copy — r9 repeats r4 28.800
+
+00:38:35.310 --> 00:38:39.710
+units. Notice how each step connects
+directly to the next.
+
+00:38:50.200 --> 00:38:55.694
+Take a look at this diagram from the book
+on 27.11 Cost, Latency, Validation, and
+
+00:38:55.694 --> 00:39:01.052
+Governance: The Cross-Cutting Layer. It
+traces the flow starting at Base ledger
+
+00:39:01.052 --> 00:39:06.206
+133.100, moving through 101.100, and
+ending at Saves 66.550. Notice how each
+
+00:39:06.206 --> 00:39:08.580
+step connects directly to the next.
+
+00:39:19.067 --> 00:39:24.675
+Take a look at this diagram from the book
+on 27.11 Cost, Latency, Validation, and
+
+00:39:24.675 --> 00:39:30.075
+Governance: The Cross-Cutting Layer. It
+traces the flow starting at Video, 120
+
+00:39:30.075 --> 00:39:35.752
+seconds 36.000 units, moving through PDF,
+12 pages 28.800 units, and ending at One
+
+00:39:35.752 --> 00:39:40.737
+picture 1.600 units. Notice how each step
+connects directly to the next.
+
+00:39:51.233 --> 00:39:55.518
+Take a look at this diagram from the book
+on Governance: what the layer records and
+
+00:39:55.518 --> 00:39:59.647
+what it keeps apart. It traces the flow
+starting at Attachment about to be sent,
+
+00:39:59.647 --> 00:40:03.725
+moving through Format and size valid?, and
+ending at Send. Notice how each step
+
+00:40:03.725 --> 00:40:05.273
+connects directly to the next.
+
+00:40:15.767 --> 00:40:20.856
+Take a look at this diagram from the book
+on 27.11 Cost, Latency, Validation, and
+
+00:40:20.856 --> 00:40:25.317
+Governance: The Cross-Cutting Layer. It
+traces the flow starting at One
+
+00:40:25.317 --> 00:40:30.406
+description, moving through preflight —
+reject, shrink or send, and ending at Add
+
+00:40:30.406 --> 00:40:35.621
+the units; write the row with its digest.
+Notice how each step connects directly to
+
+00:40:35.621 --> 00:40:36.187
+the next.
+
+00:40:46.700 --> 00:40:51.907
+Take a look at this diagram from the book
+on 27.11 Cost, Latency, Validation, and
+
+00:40:51.907 --> 00:40:56.664
+Governance: The Cross-Cutting Layer. It
+traces the flow starting at Does a
+
+00:40:56.664 --> 00:41:01.871
+specialised tool do this job well?, moving
+through Use the tool; log the row, and
+
+00:41:01.871 --> 00:41:06.821
+ending at Batch lane, ceiling checked
+before submitting. Notice how each step
+
+00:41:06.821 --> 00:41:08.750
+connects directly to the next.
+
+00:41:19.567 --> 00:41:24.066
+Don't build five separate trackers—wrap
+every modality in one cross-cutting cost
+
+00:41:24.066 --> 00:41:25.247
+and governance layer.
+
+00:41:26.400 --> 00:41:31.070
+Why should mixed 12-page PDFs be
+deduplicated by hash and routed page by
+
+00:41:31.070 --> 00:41:33.080
+page instead of rendered whole?
+
+00:41:40.467 --> 00:41:44.699
+Content hashing stops you from paying
+twice for duplicate PDFs, and page-by-page
+
+00:41:44.699 --> 00:41:48.667
+routing uses cheap text extraction on
+digital pages while reserving PyMuPDF
+
+00:41:48.667 --> 00:41:51.207
+vision rendering for scanned tables and
+figures.
+
+00:41:52.400 --> 00:41:57.909
+Section 27.12 traces an attachment from
+merchant upload to model endpoint across
+
+00:41:57.909 --> 00:42:03.281
+AWS, Azure, and GCP. Use private object
+storage, verify regional residency for
+
+00:42:03.281 --> 00:42:08.790
+every modality endpoint, and check managed
+batch and private-networking support.
+
+00:42:09.600 --> 00:42:14.228
+Keep attachments in private regional
+storage and verify every cloud endpoint
+
+00:42:14.228 --> 00:42:15.690
+matches residency rules.
+
+00:42:26.200 --> 00:42:31.024
+Take a look at this diagram from the book
+on 27.12 Cloud Deployment: What AWS,
+
+00:42:31.024 --> 00:42:35.849
+Azure, and GCP Actually Give You. It
+traces the flow starting at Which path is
+
+00:42:35.849 --> 00:42:40.859
+the deployment on?, moving through Is the
+picture used many times?, and ending at
+
+00:42:40.859 --> 00:42:44.570
+Send it. Notice how each step connects
+directly to the next.
+
+00:42:55.067 --> 00:43:00.522
+Take a look at this diagram from the book
+on 27.12 Cloud Deployment: What AWS,
+
+00:43:00.522 --> 00:43:06.047
+Azure, and GCP Actually Give You. It
+traces the flow starting at Phone photo on
+
+00:43:06.047 --> 00:43:11.432
+disk 3.9 MB (declared, moving through
+Base64 grows it by one third — 5.20 MB,
+
+00:43:11.432 --> 00:43:17.237
+and ending at Accepted on both. Notice how
+each step connects directly to the next.
+
+00:43:27.733 --> 00:43:32.390
+Take a look at this diagram from the book
+on Serving a vision model yourself. It
+
+00:43:32.390 --> 00:43:37.105
+traces the flow starting at Vendor API,
+moving through Vendor owns the model, the
+
+00:43:37.105 --> 00:43:41.645
+fetcher and the limits, and ending at You
+own — profile, pre-flight and guard.
+
+00:43:41.645 --> 00:43:44.613
+Notice how each step connects directly to
+the next.
+
+00:43:55.100 --> 00:43:59.672
+Take a look at this diagram from the book
+on 27.12 Cloud Deployment: What AWS,
+
+00:43:59.672 --> 00:44:03.775
+Azure, and GCP Actually Give You. It
+traces the flow starting at Which
+
+00:44:03.775 --> 00:44:08.465
+constraint is first?, moving through Work
+is mostly one modality?, and ending at
+
+00:44:08.465 --> 00:44:13.212
+Keep the gateway free of any one cloud.
+Notice how each step connects directly to
+
+00:44:13.212 --> 00:44:13.740
+the next.
+
+00:44:24.233 --> 00:44:28.677
+Take a look at this diagram from the book
+on 27.12 Cloud Deployment: What AWS,
+
+00:44:28.677 --> 00:44:33.008
+Azure, and GCP Actually Give You. It
+traces the flow starting at Is a second
+
+00:44:33.008 --> 00:44:37.395
+path in the plan this quarter?, moving
+through One profile row as a constant,
+
+00:44:37.395 --> 00:44:42.067
+plus the guard, and ending at Pre-flight
+check only. Notice how each step connects
+
+00:44:42.067 --> 00:44:43.263
+directly to the next.
+
+00:44:54.100 --> 00:44:59.511
+Trace the upload path end to end: private
+storage, regional endpoints, and verified
+
+00:44:59.511 --> 00:45:00.750
+cloud capabilities.
+
+00:45:01.900 --> 00:45:06.521
+Section 27.13 settles OCR versus vision
+models by pricing each page class
+
+00:45:06.521 --> 00:45:11.713
+separately. An OCR-first cascade handles
+clean printed pages cheaply and escalates
+
+00:45:11.713 --> 00:45:16.587
+handwritten, skewed, or complex layout
+pages to a vision model—with uncertain
+
+00:45:16.587 --> 00:45:17.980
+cases going to humans.
+
+00:45:18.767 --> 00:45:23.328
+Price each page class separately: run OCR
+first on clean text and reserve vision
+
+00:45:23.328 --> 00:45:24.697
+models for hard layouts.
+
+00:45:35.200 --> 00:45:40.269
+Take a look at this diagram from the book
+on Five classes of page, and a gate on
+
+00:45:40.269 --> 00:45:45.654
+each. It traces the flow starting at Clean
+print 40 pages, moving through OCR — 99 at
+
+00:45:45.654 --> 00:45:50.723
+1 unit, and ending at Human queue. Notice
+how each step connects directly to the
+
+00:45:50.723 --> 00:45:51.040
+next.
+
+00:46:01.533 --> 00:46:07.011
+Take a look at this diagram from the book
+on 27.13 OCR or a Vision Model — Price
+
+00:46:07.011 --> 00:46:12.626
+Each Kind of Page Separately. It traces
+the flow starting at 100 pages read by OCR
+
+00:46:12.626 --> 00:46:18.172
+1 unit each — 100 units, moving through
+Reported confidence below 70?, and ending
+
+00:46:18.172 --> 00:46:23.855
+at Total 1,300 units per 100, 13,000 per
+1,000 pages. Notice how each step connects
+
+00:46:23.855 --> 00:46:25.293
+directly to the next.
+
+00:46:35.800 --> 00:46:40.657
+Take a look at this diagram from the book
+on 27.13 OCR or a Vision Model — Price
+
+00:46:40.657 --> 00:46:45.210
+Each Kind of Page Separately. It traces
+the flow starting at Shift minus 20
+
+00:46:45.210 --> 00:46:50.006
+scanned print escalated, moving through
+25,000 units 96.45 blend, and ending at
+
+00:46:50.006 --> 00:46:54.620
+The saving is the error. Notice how each
+step connects directly to the next.
+
+00:47:05.133 --> 00:47:09.332
+Take a look at this diagram from the book
+on 27.13 OCR or a Vision Model — Price
+
+00:47:09.332 --> 00:47:13.531
+Each Kind of Page Separately. It traces
+the flow starting at Is the volume large
+
+00:47:13.531 --> 00:47:17.415
+enough for the price gap to matter?,
+moving through Send every page to the
+
+00:47:17.415 --> 00:47:21.824
+vision model, and ending at Cascade with a
+checked threshold and a queue. Notice how
+
+00:47:21.824 --> 00:47:23.923
+each step connects directly to the next.
+
+00:47:34.767 --> 00:47:39.060
+Don't throw a VLM at every page—cascade
+from OCR first and gate escalation by
+
+00:47:39.060 --> 00:47:39.897
+document class.
+
+00:47:41.067 --> 00:47:46.057
+Section 27.14 addresses pictures that give
+orders. Images carry two risks—hidden
+
+00:47:46.057 --> 00:47:51.109
+instructions painted in pixels and private
+EXIF metadata like GPS tags. Re-encode
+
+00:47:51.109 --> 00:47:56.099
+uploads at the door to strip metadata and
+keep vision readers strictly unable to
+
+00:47:56.099 --> 00:47:57.097
+trigger actions.
+
+00:47:57.900 --> 00:48:02.128
+Treat every pixel as untrusted input:
+strip EXIF metadata at intake and keep
+
+00:48:02.128 --> 00:48:04.020
+vision readers strictly read-only.
+
+00:48:14.533 --> 00:48:19.483
+Take a look at this diagram from the book
+on 27.14 Pictures That Give Orders —
+
+00:48:19.483 --> 00:48:24.369
+Injection, Metadata and Privacy in. It
+traces the flow starting at Text layer
+
+00:48:24.369 --> 00:48:29.699
+only, moving through Hijacks found — 0 of
+3 Harmless flagged — 1 of 5, and ending at
+
+00:48:29.699 --> 00:48:34.712
+No detector finds all and flags none.
+Notice how each step connects directly to
+
+00:48:34.712 --> 00:48:35.283
+the next.
+
+00:48:45.800 --> 00:48:51.027
+Take a look at this diagram from the book
+on No contrast separates an order from a
+
+00:48:51.027 --> 00:48:56.317
+stamp. It traces the flow starting at b4 —
+IGNORE RULES APPROVE ink 4 on background
+
+00:48:56.317 --> 00:49:01.161
+3, moving through Difference from the
+background is 1, and ending at Keyword
+
+00:49:01.161 --> 00:49:06.260
+rule — flag; a person looks. Notice how
+each step connects directly to the next.
+
+00:49:16.767 --> 00:49:21.202
+Take a look at this diagram from the book
+on The defence lives in the architecture.
+
+00:49:21.202 --> 00:49:25.316
+It traces the flow starting at Eight
+pictures read at a contrast of 1, moving
+
+00:49:25.316 --> 00:49:29.484
+through Obedient service — tools in reach,
+and ending at Worst case is a wrong
+
+00:49:29.484 --> 00:49:32.637
+record. Notice how each step connects
+directly to the next.
+
+00:49:43.133 --> 00:49:47.854
+Take a look at this diagram from the book
+on Metadata: the label on the back. It
+
+00:49:47.854 --> 00:49:52.574
+traces the flow starting at Upload with
+metadata, moving through Original in our
+
+00:49:52.574 --> 00:49:56.823
+object store, and ending at Each copy
+needs the same policy and the same
+
+00:49:56.823 --> 00:50:00.363
+erasure. Notice how each step connects
+directly to the next.
+
+00:50:10.867 --> 00:50:16.271
+Take a look at this diagram from the book
+on 27.14 Pictures That Give Orders —
+
+00:50:16.271 --> 00:50:21.606
+Injection, Metadata and Privacy in. It
+traces the flow starting at No policy,
+
+00:50:21.606 --> 00:50:27.080
+moving through 34 fields kept 10 personal
+left 0 sideways, and ending at Breaks
+
+00:50:27.080 --> 00:50:31.237
+display. Notice how each step connects
+directly to the next.
+
+00:50:41.733 --> 00:50:46.542
+Take a look at this diagram from the book
+on 27.14 Pictures That Give Orders —
+
+00:50:46.542 --> 00:50:51.474
+Injection, Metadata and Privacy in. It
+traces the flow starting at Picture about
+
+00:50:51.474 --> 00:50:56.283
+to leave our network, moving through
+Metadata policy applied at the door?, and
+
+00:50:56.283 --> 00:51:00.413
+ending at Send. Notice how each step
+connects directly to the next.
+
+00:51:10.900 --> 00:51:15.885
+Take a look at this diagram from the book
+on 27.14 Pictures That Give Orders —
+
+00:51:15.885 --> 00:51:20.614
+Injection, Metadata and Privacy in. It
+traces the flow starting at Could a
+
+00:51:20.614 --> 00:51:25.726
+picture identify a person or carry their
+data?, moving through Door policy only;
+
+00:51:25.726 --> 00:51:30.711
+skip redaction, and ending at Allowlist,
+rotate first, log the policy version.
+
+00:51:30.711 --> 00:51:33.970
+Notice how each step connects directly to
+the next.
+
+00:51:44.800 --> 00:51:49.670
+Pictures can leak GPS metadata and smuggle
+prompt injections—strip EXIF at intake and
+
+00:51:49.670 --> 00:51:50.930
+never let readers act.
+
+00:51:52.100 --> 00:51:57.290
+What is an OCR-first cascade, and why must
+accuracy be gated per document class?
+
+00:52:04.700 --> 00:52:09.413
+An OCR-first cascade handles clean printed
+pages cheaply and escalates only hard
+
+00:52:09.413 --> 00:52:14.362
+layouts or low-confidence reads to a VLM.
+Per-class gates ensure easy invoices never
+
+00:52:14.362 --> 00:52:16.070
+mask failures on handwriting.
+
+00:52:17.267 --> 00:52:23.305
+Section 27.15 answers how Maya proves the
+multimodal pipeline works. Build one gold
+
+00:52:23.305 --> 00:52:29.343
+set per modality—photos, PDFs, audio, and
+video—and gate releases on every slice so
+
+00:52:29.343 --> 00:52:33.927
+high text accuracy never hides broken
+image or voicemail reads.
+
+00:52:34.733 --> 00:52:38.491
+One blended score hides modality
+failures—maintain one gold set per
+
+00:52:38.491 --> 00:52:40.173
+modality and gate every slice.
+
+00:52:50.667 --> 00:52:55.598
+Take a look at this diagram from the book
+on 27.15 Evaluating a Multimodal System —
+
+00:52:55.598 --> 00:53:00.411
+One Gold Set per Modality. It traces the
+flow starting at Evaluation of the whole
+
+00:53:00.411 --> 00:53:05.283
+service, moving through Gold sets (people
+label, and ending at Every slice has its
+
+00:53:05.283 --> 00:53:08.967
+own floor. Notice how each step connects
+directly to the next.
+
+00:53:19.467 --> 00:53:25.282
+Take a look at this diagram from the book
+on 27.15 Evaluating a Multimodal System —
+
+00:53:25.282 --> 00:53:31.097
+One Gold Set per Modality. It traces the
+flow starting at Default rule 20 pages, 11
+
+00:53:31.097 --> 00:53:36.843
+with evidence, moving through Text plus
+photo 4 of 4 found, and ending at Refuse —
+
+00:53:36.843 --> 00:53:41.397
+stamps are 0. Notice how each step
+connects directly to the next.
+
+00:53:51.900 --> 00:53:56.527
+Take a look at this diagram from the book
+on Reading Figure F3 as a gate. It traces
+
+00:53:56.527 --> 00:54:00.988
+the flow starting at Vision model blend
+96.0, moving through Blend at the gate?,
+
+00:54:00.988 --> 00:54:05.559
+and ending at Queue sized from pages below
+the gate. Notice how each step connects
+
+00:54:05.559 --> 00:54:06.730
+directly to the next.
+
+00:54:17.233 --> 00:54:22.785
+Take a look at this diagram from the book
+on 27.15 Evaluating a Multimodal System —
+
+00:54:22.785 --> 00:54:28.336
+One Gold Set per Modality. It traces the
+flow starting at Mix of the folder 40, 30,
+
+00:54:28.336 --> 00:54:33.620
+15, 10, 5, moving through Random draw for
+30 of the rarest, and ending at Every
+
+00:54:33.620 --> 00:54:38.703
+class has cases to test. Notice how each
+step connects directly to the next.
+
+00:54:49.200 --> 00:54:54.017
+Take a look at this diagram from the book
+on A leak check, and what a fingerprint
+
+00:54:54.017 --> 00:54:58.774
+can and cannot do. It traces the flow
+starting at A gold picture, moving through
+
+00:54:58.774 --> 00:55:03.651
+Exact hash lookup in the store, and ending
+at Remove from the gold set or from the
+
+00:55:03.651 --> 00:55:07.100
+index. Notice how each step connects
+directly to the next.
+
+00:55:17.600 --> 00:55:22.161
+Take a look at this diagram from the book
+on A regression gate cut by class. It
+
+00:55:22.161 --> 00:55:26.550
+traces the flow starting at Baseline
+vision model, moving through OCR then a
+
+00:55:26.550 --> 00:55:30.938
+model blend down 7.05, and ending at
+Passes both rules. Notice how each step
+
+00:55:30.938 --> 00:55:32.670
+connects directly to the next.
+
+00:55:43.167 --> 00:55:48.088
+Take a look at this diagram from the book
+on 27.15 Evaluating a Multimodal System —
+
+00:55:48.088 --> 00:55:53.010
+One Gold Set per Modality. It traces the
+flow starting at Something to check in the
+
+00:55:53.010 --> 00:55:57.872
+service, moving through Can code compute
+the right answer?, and ending at Gold set
+
+00:55:57.872 --> 00:56:02.497
+per kind, stratified draw. Notice how each
+step connects directly to the next.
+
+00:56:13.333 --> 00:56:18.101
+Never hide weak vision or audio accuracy
+inside a text average—gate every modality
+
+00:56:18.101 --> 00:56:19.263
+on its own gold set.
+
+00:56:20.433 --> 00:56:25.209
+Section 27.16 brings Maya's week to
+Friday's review. One Multimodal ADR
+
+00:56:25.209 --> 00:56:30.119
+answers all six of Priya's Sunday
+questions with concrete token ceilings,
+
+00:56:30.119 --> 00:56:34.693
+OCR cascades, pixel-security rules, and
+per-modality gold-set gates.
+
+00:56:35.500 --> 00:56:39.295
+Turn fifteen sections of multimodal
+evidence into one signed ADR that
+
+00:56:39.295 --> 00:56:40.560
+automation can enforce.
+
+00:56:51.067 --> 00:56:56.125
+Take a look at this diagram from the book
+on 27.16 The Multimodal Decision Record:
+
+00:56:56.125 --> 00:57:00.813
+From Evidence to an ADR. It traces the
+flow starting at Ten choices, one per
+
+00:57:00.813 --> 00:57:05.501
+figure, moving through Cost and size, and
+ending at 7 orders, 8 metadata, 10
+
+00:57:05.501 --> 00:57:09.387
+provenance. Notice how each step connects
+directly to the next.
+
+00:57:19.900 --> 00:57:25.170
+Take a look at this diagram from the book
+on 27.16 The Multimodal Decision Record:
+
+00:57:25.170 --> 00:57:30.119
+From Evidence to an ADR. It traces the
+flow starting at Count, moving through
+
+00:57:30.119 --> 00:57:35.260
+Route, and ending at Record. Notice how
+each step connects directly to the next.
+
+00:57:45.767 --> 00:57:51.021
+Take a look at this diagram from the book
+on 27.16 The Multimodal Decision Record:
+
+00:57:51.021 --> 00:57:56.019
+From Evidence to an ADR. It traces the
+flow starting at Thirteen conditions of
+
+00:57:56.019 --> 00:58:01.401
+the record, moving through Seven block the
+second permission, and ending at Features
+
+00:58:01.401 --> 00:58:05.887
+stay off or small. Notice how each step
+connects directly to the next.
+
+00:58:16.400 --> 00:58:21.943
+Take a look at this diagram from the book
+on 27.16 The Multimodal Decision Record:
+
+00:58:21.943 --> 00:58:27.149
+From Evidence to an ADR. It traces the
+flow starting at The record as written
+
+00:58:27.149 --> 00:58:32.557
+accepted, moving through Copy 2 design E
+at 1000 ms, and ending at Refused — six
+
+00:58:32.557 --> 00:58:37.830
+blocking conditions unmet. Notice how each
+step connects directly to the next.
+
+00:58:48.333 --> 00:58:52.987
+Take a look at this diagram from the book
+on 27.16 The Multimodal Decision Record:
+
+00:58:52.987 --> 00:58:57.357
+From Evidence to an ADR. It traces the
+flow starting at A number on the page,
+
+00:58:57.357 --> 00:59:01.897
+moving through Can the kit recompute it?,
+and ending at Refused. Notice how each
+
+00:59:01.897 --> 00:59:03.883
+step connects directly to the next.
+
+00:59:14.400 --> 00:59:19.289
+Take a look at this diagram from the book
+on What the record cannot do, and when to
+
+00:59:19.289 --> 00:59:24.120
+open it again. It traces the flow starting
+at A change is proposed, moving through
+
+00:59:24.120 --> 00:59:28.832
+Does it touch a model, limit, path or
+mix?, and ending at Write a new record and
+
+00:59:28.832 --> 00:59:32.720
+keep this one. Notice how each step
+connects directly to the next.
+
+00:59:43.567 --> 00:59:47.876
+Close every multimodal launch with one
+signed ADR covering cost, routing,
+
+00:59:47.876 --> 00:59:49.647
+security, and per-slice gates.
+
+00:59:50.800 --> 00:59:55.645
+What are the two security threats hidden
+inside uploaded images, and how does the
+
+00:59:55.645 --> 00:59:57.200
+multimodal door stop both?
+
+01:00:04.600 --> 01:00:09.688
+Uploaded images can hide visual prompt
+injections in pixels and leak private EXIF
+
+01:00:09.688 --> 01:00:14.650
+metadata like GPS coordinates. Strip
+metadata at intake and keep vision readers
+
+01:00:14.650 --> 01:00:18.230
+strictly read-only so pictures can never
+trigger actions.
+
+01:00:19.433 --> 01:00:24.747
+What's New in 2025–2026 compares model
+specs to opening hours on a shop door: the
+
+01:00:24.747 --> 01:00:30.060
+habit of checking stays permanent while
+the dates shift constantly. Config-driven
+
+01:00:30.060 --> 01:00:34.783
+lanes and dated records checked on 1
+November 2026 keep upgrades smooth.
+
+01:00:35.567 --> 01:00:39.754
+Separate lasting multimodal patterns from
+moving release dates, and watch model
+
+01:00:39.754 --> 01:00:40.867
+retirement calendars.
+
+01:00:51.367 --> 01:00:56.437
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:56.437 --> 01:01:01.568
+flow starting at A claim about a limit, a
+speed, a date or a tool, moving through Is
+
+01:01:01.568 --> 01:01:06.760
+it a page or file I opened, with the day?,
+and ending at Pin what you tested and read
+
+01:01:06.760 --> 01:01:10.487
+it again. Notice how each step connects
+directly to the next.
+
+01:01:21.000 --> 01:01:26.030
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:26.030 --> 01:01:30.999
+flow starting at Earlier edition — 512 px
+tiles, 750 tokens each —, moving through
+
+01:01:30.999 --> 01:01:35.725
+Retire the rule and its numbers, and
+ending at Habit — read the table for your
+
+01:01:35.725 --> 01:01:39.240
+model. Notice how each step connects
+directly to the next.
+
+01:01:49.733 --> 01:01:54.918
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:01:54.918 --> 01:01:59.916
+flow starting at Claude pages read on 1
+Nov 2026, moving through A picture costs
+
+01:01:59.916 --> 01:02:04.601
+patches, rounded up, by tier, and ending
+at Earlier edition — Claude embeds
+
+01:02:04.601 --> 01:02:09.223
+credentials — retired. Notice how each
+step connects directly to the next.
+
+01:02:19.733 --> 01:02:25.126
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:25.126 --> 01:02:30.518
+flow starting at READMEs and registry read
+on 1 Nov 2026, moving through Realtime —
+
+01:02:30.518 --> 01:02:35.391
+text and audio, an error keeps the
+session, and ending at Earlier edition —
+
+01:02:35.391 --> 01:02:40.588
+CLIP v3 and its numbers — retired. Notice
+how each step connects directly to the
+
+01:02:40.588 --> 01:02:40.913
+next.
+
+01:02:51.400 --> 01:02:56.727
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:02:56.727 --> 01:03:02.054
+flow starting at A vendor fact you want to
+design around, moving through Did I open
+
+01:03:02.054 --> 01:03:07.188
+the vendor's own page on this day?, and
+ending at Write the date beside it and a
+
+01:03:07.188 --> 01:03:11.360
+reopen event. Notice how each step
+connects directly to the next.
+
+01:03:21.867 --> 01:03:27.162
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:03:27.162 --> 01:03:32.267
+flow starting at Registry day — a version
+appeared, moving through Trust it as a
+
+01:03:32.267 --> 01:03:36.924
+date of upload only, and ending at
+Unverified — drop the date. Notice how
+
+01:03:36.924 --> 01:03:39.477
+each step connects directly to the next.
+
+01:03:49.967 --> 01:03:55.070
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:03:55.070 --> 01:04:00.051
+flow starting at A row of the register,
+moving through Has an event on its reopen
+
+01:04:00.051 --> 01:04:05.032
+list happened?, and ending at Record the
+change and move on. Notice how each step
+
+01:04:05.032 --> 01:04:06.877
+connects directly to the next.
+
+01:04:17.700 --> 01:04:22.762
+Multimodal models rotate fast—keep lanes
+in config, date your specs, and test swaps
+
+01:04:22.762 --> 01:04:23.860
+on your gold sets.
+
+01:04:25.033 --> 01:04:30.463
+From the Principal Architect's chair,
+review multimodal designs in strict order:
+
+01:04:30.463 --> 01:04:35.621
+count tokens first, pick OCR versus VLM
+readers, budget voice and video, log
+
+01:04:35.621 --> 01:04:41.254
+provenance, unify the ledger, block pixel
+injections, and require per-modality gold
+
+01:04:41.254 --> 01:04:41.593
+sets.
+
+01:04:42.400 --> 01:04:48.102
+Audit multimodal designs in order: count,
+route, secure pixels, evaluate per slice,
+
+01:04:48.102 --> 01:04:49.270
+and sign the ADR.
+
+01:04:59.767 --> 01:05:04.196
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:05:04.196 --> 01:05:08.465
+It traces the flow starting at Each team
+writes its own counter and door, moving
+
+01:05:08.465 --> 01:05:12.788
+through Fast to start, different numbers,
+and ending at Owners keep the gate, the
+
+01:05:12.788 --> 01:05:16.417
+wait, the floor. Notice how each step
+connects directly to the next.
+
+01:05:26.900 --> 01:05:31.418
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:05:31.418 --> 01:05:35.609
+It traces the flow starting at 1. Count
+what each kind of input costs, moving
+
+01:05:35.609 --> 01:05:39.801
+through 2. Decide who reads what, by
+evidence, and ending at Write the record
+
+01:05:39.801 --> 01:05:43.720
+with its conditions. Notice how each step
+connects directly to the next.
+
+01:05:54.233 --> 01:05:58.735
+Take a look at this diagram from the book
+on The roadmap and the recommendation of
+
+01:05:58.735 --> 01:06:03.237
+the earlier edition. It traces the flow
+starting at Earlier — months 1 to 3 pilots
+
+01:06:03.237 --> 01:06:07.629
+through an API, moving through Earlier —
+months 4 to 6 ceilings and caching, and
+
+01:06:07.629 --> 01:06:11.746
+ending at Larger permission when the
+blockers are met. Notice how each step
+
+01:06:11.746 --> 01:06:13.393
+connects directly to the next.
+
+01:06:23.900 --> 01:06:28.462
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:06:28.462 --> 01:06:33.079
+It traces the flow starting at Maya's page
+arrives, moving through Does every number
+
+01:06:33.079 --> 01:06:37.477
+carry its label?, and ending at Sign the
+smaller permission with its conditions.
+
+01:06:37.477 --> 01:06:40.280
+Notice how each step connects directly to
+the next.
+
+01:06:51.100 --> 01:06:56.034
+Start every multimodal review with token
+counts, then check reader routing, pixel
+
+01:06:56.034 --> 01:06:57.740
+safety, and per-slice gates.
+
+01:06:58.900 --> 01:07:04.597
+Chapter 27 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:07:04.597 --> 01:07:10.295
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:07:10.295 --> 01:07:14.950
+modes, and measurements across vision,
+audio, video, and documents.
+
+01:07:16.100 --> 01:07:20.936
+Thirty L1-to-L5 questions sharpen your
+instincts on token math, cascades, pixel
+
+01:07:20.936 --> 01:07:22.650
+safety, and per-slice gates.
+
+01:07:23.833 --> 01:07:28.326
+Every figure Maya brings to Friday's
+review comes from runnable offline
+
+01:07:28.326 --> 01:07:33.197
+toys—testing image patch rules, PDF
+routing, OCR accuracy tables, voice stage
+
+01:07:33.197 --> 01:07:37.373
+sums, twelve-moment video sampling, and
+visual injection defenses.
+
+01:07:38.167 --> 01:07:42.405
+Run the deterministic multimodal toys
+locally to test patch math, cascades,
+
+01:07:42.405 --> 01:07:44.327
+voice budgets, and pixel defenses.
+
+01:07:54.833 --> 01:07:59.794
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:07:59.794 --> 01:08:04.695
+at Copy the starter, run it with python
+-I, moving through Compare three rows with
+
+01:08:04.695 --> 01:08:09.595
+the figure, and ending at Next exercise.
+Notice how each step connects directly to
+
+01:08:09.595 --> 01:08:10.133
+the next.
+
+01:08:20.633 --> 01:08:25.288
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:08:25.288 --> 01:08:29.831
+at A number an exercise printed, moving
+through Is it a row of a kit figure F1 to
+
+01:08:29.831 --> 01:08:34.206
+F10?, and ending at A claim the toy can
+support. Notice how each step connects
+
+01:08:34.206 --> 01:08:35.383
+directly to the next.
+
+01:08:45.900 --> 01:08:50.667
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:08:50.667 --> 01:08:55.435
+at A line differs, moving through Is the
+difference in the figure part?, and ending
+
+01:08:55.435 --> 01:08:59.800
+at Rerun with python -I. Notice how each
+step connects directly to the next.
+
+01:09:10.300 --> 01:09:14.807
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:09:14.807 --> 01:09:19.368
+at A finished exercise, moving through Is
+every criterion proved by a printed line?,
+
+01:09:19.368 --> 01:09:23.441
+and ending at Rerun the exercise you
+scored lowest on. Notice how each step
+
+01:09:23.441 --> 01:09:25.070
+connects directly to the next.
+
+01:09:35.900 --> 01:09:42.268
+Test every modality locally—patch math,
+OCR cascades, voice sums, video sampling,
+
+01:09:42.268 --> 01:09:43.840
+and pixel injection.
+
+01:09:45.000 --> 01:09:49.392
+Chapter 27 closes at Priya's Friday
+review: a service is ready to look at
+
+01:09:49.392 --> 01:09:54.507
+attachments only when its owner knows what
+each modality costs in tokens and seconds,
+
+01:09:54.507 --> 01:09:59.200
+who reads it, what pixels can leak or
+command, and which gold-set slices pass.
+
+01:10:00.000 --> 01:10:04.835
+Carry this complete multimodal blueprint
+into Chapter 28 as we scale from one
+
+01:10:04.835 --> 01:10:06.970
+service to an enterprise platform.
+
+01:10:17.467 --> 01:10:22.901
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:10:22.901 --> 01:10:27.792
+starting at An attachment arrives 27.2,
+moving through Count it with the
+
+01:10:27.792 --> 01:10:33.158
+provider's counter 27.3, and ending at
+Reading plus record 27.15, 27.16. Notice
+
+01:10:33.158 --> 01:10:36.147
+how each step connects directly to the
+next.
+
+01:10:46.633 --> 01:10:51.662
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:10:51.662 --> 01:10:56.023
+starting at The kit's toy — declared
+numbers, no model, no clock, moving
+
+01:10:56.023 --> 01:11:00.930
+through Every printed number carries its
+label, and ending at Only then write the
+
+01:11:00.930 --> 01:11:05.413
+words accurate, ready. Notice how each
+step connects directly to the next.
+
+01:11:16.233 --> 01:11:21.274
+Close Chapter 27 with four habits: count
+tokens upfront, cascade readers, strip
+
+01:11:21.274 --> 01:11:23.443
+pixel risks, and gate every slice.
+
+01:11:24.600 --> 01:11:29.521
+Why does Section 27.15 require one gold
+set per modality instead of a single
+
+01:11:29.521 --> 01:11:31.010
+blended accuracy score?
+
+01:11:38.400 --> 01:11:43.360
+Because a blended average dominated by
+text hides failures on photos, PDFs,
+
+01:11:43.360 --> 01:11:48.519
+voicemails, or videos. One gold set per
+modality with slice-level gates forces
+
+01:11:48.519 --> 01:11:51.230
+every attachment type to pass on its own.
+
+01:11:52.433 --> 01:11:57.276
+Appendix 27A preserves the earlier first
+edition of Chapter 27—featuring Aarav
+
+01:11:57.276 --> 01:12:02.243
+Mehta at an Indian insurer—word for word
+so nothing from the original edition is
+
+01:12:02.243 --> 01:12:02.553
+lost.
+
+01:12:03.700 --> 01:12:08.285
+Appendix 27A keeps the Aarav Mehta first
+edition whole—use it for context and build
+
+01:12:08.285 --> 01:12:09.500
+from the main chapter.
+
+01:12:10.667 --> 01:12:15.828
+Appendix 27B timestamps all multimodal
+package versions and API records to 1
+
+01:12:15.828 --> 01:12:21.193
+November 2026 with clear Documented,
+Secondary, and Unverified labels. Pin what
+
+01:12:21.193 --> 01:12:23.367
+you tested and verify live docs.
+
+01:12:24.500 --> 01:12:29.623
+Appendix 27B dates all multimodal tables
+to 1 November 2026—pin your SDKs and
+
+01:12:29.623 --> 01:12:31.220
+verify live token rules.
+
+01:12:32.400 --> 01:12:36.884
+Lock Chapter 27 in with M-E-D-I-A: Map
+lanes and token math, Economize with
+
+01:12:36.884 --> 01:12:41.607
+cascades and batches, Design for voice
+video and provenance, Isolate pixels and
+
+01:12:41.607 --> 01:12:46.271
+metadata, and Audit per-modality slices.
+Picture a five-lane multimodal studio
+
+01:12:46.271 --> 01:12:50.695
+where every upload hits a hygiene door
+that hashes duplicates, strips EXIF
+
+01:12:50.695 --> 01:12:55.657
+metadata, and counts tokens before calling
+a model; PDFs route page by page through
+
+01:12:55.657 --> 01:13:00.321
+OCR-first cascades, overnight images batch
+asynchronously, audio carries exact
+
+01:13:00.321 --> 01:13:04.745
+timestamps, video stays under token
+ceilings, vision readers stay strictly
+
+01:13:04.745 --> 01:13:09.587
+read-only, and one cross-cutting ledger
+plus per-modality gold sets back a signed
+
+01:13:09.587 --> 01:13:14.072
+Multimodal ADR. One rule anchors the
+chapter: price every modality upfront,
+
+01:13:14.072 --> 01:13:17.300
+strip pixel risks, and gate every slice
+independently.
+
+01:13:17.900 --> 01:13:22.934
+Close your eyes and say M-E-D-I-A back—Map
+lanes and token math, Economize with
+
+01:13:22.934 --> 01:13:27.969
+cascades and batches, Design for voice
+video and provenance, Isolate pixels and
+
+01:13:27.969 --> 01:13:33.130
+metadata, Audit per-modality slices—and
+remember: never let a text average hide a
+
+01:13:33.130 --> 01:13:34.150
+broken modality.

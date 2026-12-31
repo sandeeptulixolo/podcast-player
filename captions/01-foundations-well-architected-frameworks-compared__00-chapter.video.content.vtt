@@ -1,0 +1,337 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.536
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point three: The Well-
+
+00:00:05.536 --> 00:00:10.764
+Architected Frameworks of AWS, Azure, and
+Google Cloud Compared. We cover all five
+
+00:00:10.764 --> 00:00:16.055
+sections, all seven diagrams, the shared
+five-pillar core, pillar trade-offs, the F
+
+00:00:16.055 --> 00:00:19.880
+three verification script, recall checks,
+and a memory hook.
+
+00:00:20.367 --> 00:00:25.021
+On Wednesday morning, Priya asks Maya a
+sharp question before the team studies
+
+00:00:25.021 --> 00:00:29.734
+three cloud frameworks: are AWS, Azure,
+and Google Cloud asking three different
+
+00:00:29.734 --> 00:00:34.627
+sets of questions, or one set spoken in
+three accents? Maya's answer is clear: all
+
+00:00:34.627 --> 00:00:39.221
+three share five core pillars, only
+sustainability is placed differently, and
+
+00:00:39.221 --> 00:00:43.517
+a real framework review is a candid
+conversation with one named workload
+
+00:00:43.517 --> 00:00:45.427
+owner, never a compliance audit.
+
+00:00:46.233 --> 00:00:50.803
+Follow this workflow from section one.
+Start with one workload and one named
+
+00:00:50.803 --> 00:00:55.733
+owner, walk the pillars using real design
+answers instead of slide decks, and turn
+
+00:00:55.733 --> 00:01:00.303
+every gap into either an explicitly
+accepted risk or a written action with a
+
+00:01:00.303 --> 00:01:00.603
+date.
+
+00:01:11.100 --> 00:01:15.296
+This memory aid captures the whole
+comparison at a glance. Reliability,
+
+00:01:15.296 --> 00:01:19.551
+Security, Cost, Operations, and
+Performance sit in all three frameworks.
+
+00:01:19.551 --> 00:01:24.278
+Sustainability is a named pillar on AWS
+and Google Cloud, while Azure carries it
+
+00:01:24.278 --> 00:01:25.460
+as a workload guide.
+
+00:01:36.300 --> 00:01:40.531
+Remember the shape: five pillars are
+shared across all three clouds, while
+
+00:01:40.531 --> 00:01:44.820
+sustainability is a pillar in AWS and
+Google and a workload guide in Azure.
+
+00:01:46.000 --> 00:01:50.619
+Read on thirteen November twenty twenty
+six, the counts are six for AWS, five for
+
+00:01:50.619 --> 00:01:55.238
+Azure, and six for Google Cloud. All three
+name operational excellence, security,
+
+00:01:55.238 --> 00:01:59.344
+reliability, cost optimization, and
+performance — with Google wording it
+
+00:01:59.344 --> 00:02:03.792
+performance optimization instead of
+performance efficiency. And sustainability
+
+00:02:03.792 --> 00:02:07.270
+is a pillar in AWS and Google, but a
+workload guide in Azure.
+
+00:02:08.067 --> 00:02:12.910
+Look at how Figure F three turns raw page
+reads into a crisp interview answer. Count
+
+00:02:12.910 --> 00:02:17.522
+pillars per cloud — six, five, and six —
+then count frameworks per concern: five
+
+00:02:17.522 --> 00:02:21.327
+concerns hit three, and one hits two,
+pointing straight to Azure's
+
+00:02:21.327 --> 00:02:23.057
+sustainability workload guide.
+
+00:02:33.567 --> 00:02:38.649
+In real architecture, pillars are never
+maximized together — they pull against one
+
+00:02:38.649 --> 00:02:43.483
+another. Higher reliability adds copies
+and raises cost; tighter security adds
+
+00:02:43.483 --> 00:02:48.070
+controls that slow operations; extra
+performance capacity costs money; and
+
+00:02:48.070 --> 00:02:52.037
+managed services ease operations while
+trading away portability.
+
+00:03:02.533 --> 00:03:07.523
+Keep these six plain questions in your
+back pocket for any review. Reliability
+
+00:03:07.523 --> 00:03:12.320
+asks what happens if a part fails;
+Security asks who can do what; Cost asks
+
+00:03:12.320 --> 00:03:17.757
+what you pay per unit of value; Operations
+asks how you change it safely; Performance
+
+00:03:17.757 --> 00:03:22.874
+asks how it meets latency under load; and
+Sustainability asks how efficiently it
+
+00:03:22.874 --> 00:03:23.833
+uses resources.
+
+00:03:34.333 --> 00:03:38.806
+Here is a real Helios review with five
+concrete findings sorted by pillar:
+
+00:03:38.806 --> 00:03:43.642
+untested failover under reliability, a
+shared production account under security,
+
+00:03:43.642 --> 00:03:48.477
+no unit cost per order under cost, plus
+operational and performance follow-ups —
+
+00:03:48.477 --> 00:03:50.713
+each paired with a clear next action.
+
+00:04:01.200 --> 00:04:05.676
+Not every workload deserves a full multi-
+hour review. Use this decision tree: if
+
+00:04:05.676 --> 00:04:10.318
+failure does not hurt the business, hold a
+ten-minute chat and move on. Reserve full
+
+00:04:10.318 --> 00:04:14.574
+reviews for business-critical workloads
+facing a major change or overdue by a
+
+00:04:14.574 --> 00:04:14.850
+year.
+
+00:04:25.667 --> 00:04:30.612
+Never describe a pillar choice in
+isolation: state that it improves A, costs
+
+00:04:30.612 --> 00:04:34.777
+B, is accepted because of C, and will be
+revisited if C changes.
+
+00:04:35.933 --> 00:04:40.207
+Recall check from topic one: on thirteen
+November twenty twenty six, how many
+
+00:04:40.207 --> 00:04:44.813
+pillars did AWS, Azure, and Google Cloud
+each name, and what is the one difference?
+
+00:04:52.200 --> 00:04:57.875
+AWS names six, Azure names five, and
+Google Cloud names six. All three share
+
+00:04:57.875 --> 00:05:04.073
+reliability, security, cost, operations,
+and performance, while sustainability is a
+
+00:05:04.073 --> 00:05:08.180
+pillar in AWS and Google but a workload
+guide in Azure.
+
+00:05:09.367 --> 00:05:14.004
+The code walkthrough runs two local
+scripts with zero cloud calls. The first
+
+00:05:14.004 --> 00:05:19.068
+reproduces Figure F three so pillar counts
+and page ages are verified, not taken on
+
+00:05:19.068 --> 00:05:23.888
+trust. The second tallies the chapter's
+twelve-row decision table and reveals a
+
+00:05:23.888 --> 00:05:28.587
+practical insight: cost is paid most
+often, followed by operations — which is
+
+00:05:28.587 --> 00:05:32.187
+why every review must ask who explicitly
+accepted the cost.
+
+00:05:33.333 --> 00:05:37.635
+Across twelve decisions, cost and
+operations pay the price most often — so
+
+00:05:37.635 --> 00:05:39.553
+always ask who accepted the bill.
+
+00:05:40.733 --> 00:05:46.151
+Focus on four habits in order: know the
+five-plus-one pillar shape dated thirteen
+
+00:05:46.151 --> 00:05:51.302
+November twenty twenty six, use crisp
+vocabulary across all three clouds, run
+
+00:05:51.302 --> 00:05:56.920
+reviews as owner-led conversations rather
+than audits, and write every architectural
+
+00:05:56.920 --> 00:06:02.204
+decision using the trade-off sentence:
+improves A, costs B, accepted because of
+
+00:06:02.204 --> 00:06:03.943
+C, revisited if C changes.
+
+00:06:05.067 --> 00:06:09.346
+Run every Well-Architected review as a
+conversation with one owner, a short
+
+00:06:09.346 --> 00:06:13.797
+action list, and explicit trade-off
+sentences — never as a rubber-stamp audit.
+
+00:06:14.967 --> 00:06:19.270
+Recall check from topic three: in the
+twelve-decision tally, which two pillars
+
+00:06:19.270 --> 00:06:23.187
+pay the price most often, and what is the
+four-part trade-off sentence?
+
+00:06:30.600 --> 00:06:36.494
+Cost pays most often, followed by
+operations. And the trade-off sentence is:
+
+00:06:36.494 --> 00:06:41.690
+improves A, costs B, accepted because of
+C, revisited if C changes.
+
+00:06:42.900 --> 00:06:47.638
+Close the page and run the recall drill:
+how many pillars did each cloud name on
+
+00:06:47.638 --> 00:06:52.197
+thirteen November twenty twenty six, which
+five are shared by all three, what
+
+00:06:52.197 --> 00:06:56.816
+separates a review conversation from an
+audit, what is the four-part trade-off
+
+00:06:56.816 --> 00:07:01.495
+sentence, and which two pillars pay the
+price most often in the twelve-decision
+
+00:07:01.495 --> 00:07:01.850
+tally?
+
+00:07:02.967 --> 00:07:07.925
+Hold six, five, six in memory, name the
+five shared pillars, and always know which
+
+00:07:07.925 --> 00:07:09.497
+pillar pays the trade-off.
+
+00:07:10.667 --> 00:07:16.526
+Lock Chapter one point three in with one
+memory hook: S, C, O, R, P, S. Picture a
+
+00:07:16.526 --> 00:07:22.385
+six-spoke wheel where tightening any spoke
+pulls on cost or operations across the
+
+00:07:22.385 --> 00:07:27.954
+hub. S is Security: who can do what. C is
+Cost: price per unit of value. O is
+
+00:07:27.954 --> 00:07:33.741
+Operations: how safely you change it. R is
+Reliability: what happens when a part
+
+00:07:33.741 --> 00:07:39.238
+fails. P is Performance: speed and
+efficiency under load. And the final S is
+
+00:07:39.238 --> 00:07:44.953
+Sustainability: a named pillar in AWS and
+Google Cloud, and a workload guide in
+
+00:07:44.953 --> 00:07:45.387
+Azure.
+
+00:07:46.000 --> 00:07:50.965
+Close your eyes and say S, C, O, R, P, S
+back to yourself: Security, Cost,
+
+00:07:50.965 --> 00:07:54.790
+Operations, Reliability, Performance, and
+Sustainability.
