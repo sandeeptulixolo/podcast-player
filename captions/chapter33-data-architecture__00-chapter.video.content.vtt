@@ -1,0 +1,2518 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.106
+Welcome to Chapter 33: Data Architecture
+for AI Systems. Across 29 sections and all
+
+00:00:06.106 --> 00:00:11.442
+121 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.442 --> 00:00:16.980
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.980 --> 00:00:17.250
+end.
+
+00:00:17.733 --> 00:00:22.731
+Chapter 33 opens on Monday morning with a
+merchant complaint that left no stack
+
+00:00:22.731 --> 00:00:27.476
+trace. The gateway, event log, and nine
+microservices all succeeded—yet the
+
+00:00:27.476 --> 00:00:32.664
+classifier cited an outdated fee schedule
+because the data platform underneath was
+
+00:00:32.664 --> 00:00:33.043
+stale.
+
+00:00:33.833 --> 00:00:39.797
+Follow Maya's week turning a silent stale-
+policy failure into a governed five-layer
+
+00:00:39.797 --> 00:00:41.003
+AI data platform.
+
+00:00:51.500 --> 00:00:56.156
+Take a look at this diagram from the book
+on 33.0 The Story That Frames This
+
+00:00:56.156 --> 00:01:00.750
+Chapter. It traces the flow starting at
+Boxes arrive from suppliers, moving
+
+00:01:00.750 --> 00:01:05.896
+through Shelf — how old is the stock?, and
+ending at A plate the kitchen can defend.
+
+00:01:05.896 --> 00:01:09.020
+Notice how each step connects directly to
+the next.
+
+00:01:19.533 --> 00:01:23.602
+Take a look at this diagram from the book
+on 33.0 The Story That Frames This
+
+00:01:23.602 --> 00:01:27.831
+Chapter. It traces the flow starting at
+Reply cites an old fee schedule, moving
+
+00:01:27.831 --> 00:01:32.221
+through Chunk table — the text it read,
+and ending at Find every answer that cites
+
+00:01:32.221 --> 00:01:35.593
+the change. Notice how each step connects
+directly to the next.
+
+00:01:46.100 --> 00:01:51.142
+Take a look at this diagram from the book
+on 33.0 The Story That Frames This
+
+00:01:51.142 --> 00:01:56.449
+Chapter. It traces the flow starting at
+Reads older than the 90 s target, moving
+
+00:01:56.449 --> 00:02:01.888
+through Change capture and micro-batch,
+33.4, and ending at Contracts and consumer
+
+00:02:01.888 --> 00:02:06.200
+checks, 33.8. Notice how each step
+connects directly to the next.
+
+00:02:16.700 --> 00:02:20.575
+Take a look at this diagram from the book
+on 33.0 The Story That Frames This
+
+00:02:20.575 --> 00:02:24.552
+Chapter. It traces the flow starting at
+Plan as data titles, questions, homes,
+
+00:02:24.552 --> 00:02:28.732
+moving through Check — no gap, no repeat,
+homes real, and ending at A reviewer, an
+
+00:02:28.732 --> 00:02:32.760
+incident and a bill decide. Notice how
+each step connects directly to the next.
+
+00:02:43.267 --> 00:02:47.827
+Take a look at this diagram from the book
+on 33.0 The Story That Frames This
+
+00:02:47.827 --> 00:02:52.687
+Chapter. It traces the flow starting at A
+platform of model calls, moving through
+
+00:02:52.687 --> 00:02:57.187
+Many stores, many owners, or many
+readers?, and ending at Change one thing,
+
+00:02:57.187 --> 00:03:01.627
+measure before, after. Notice how each
+step connects directly to the next.
+
+00:03:12.467 --> 00:03:16.743
+When every service is green and the answer
+is still wrong, look straight at your data
+
+00:03:16.743 --> 00:03:17.397
+architecture.
+
+00:03:18.567 --> 00:03:23.059
+Chapter 33's quick-reference table defines
+seventeen data architecture terms—from
+
+00:03:23.059 --> 00:03:27.275
+Feature Store, Data Freshness, Feature
+Skew, and Lakehouse through Medallion
+
+00:03:27.275 --> 00:03:31.712
+Architecture, Point-in-Time Correctness,
+Change Data Capture, Data Lineage, Data
+
+00:03:31.712 --> 00:03:34.097
+Contracts, Data Mesh, and Data
+Sovereignty.
+
+00:03:35.233 --> 00:03:39.911
+Master these seventeen data architecture
+terms from lakehouses and CDC to feature
+
+00:03:39.911 --> 00:03:41.123
+skew and sovereignty.
+
+00:03:42.300 --> 00:03:46.886
+Chapter 33's four overview diagrams show
+the whole data platform on one page:
+
+00:03:46.886 --> 00:03:51.650
+nineteen sections across five questions,
+where every guard sits on one read, the
+
+00:03:51.650 --> 00:03:54.330
+measured failure proofs, and Friday's
+review.
+
+00:03:55.133 --> 00:04:00.205
+Keep this five-question data map in view
+as every layer connects into one governed
+
+00:04:00.205 --> 00:04:00.823
+read path.
+
+00:04:11.333 --> 00:04:16.389
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:16.389 --> 00:04:21.507
+starting at Source change, moving through
+Ingestion age, 33.1 and 33.4, and ending
+
+00:04:21.507 --> 00:04:25.813
+at Catalog 33.11. Notice how each step
+connects directly to the next.
+
+00:04:36.300 --> 00:04:41.359
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:41.359 --> 00:04:46.043
+starting at How fresh is it?, moving
+through 192 of 192 reads over the 90 s
+
+00:04:46.043 --> 00:04:50.603
+target on the nightly, and ending at Each
+number is declared, not a field
+
+00:04:50.603 --> 00:04:54.600
+measurement. Notice how each step connects
+directly to the next.
+
+00:05:05.100 --> 00:05:09.496
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:05:09.496 --> 00:05:13.783
+starting at A candidate design, moving
+through Ten review checks — does it pass
+
+00:05:13.783 --> 00:05:18.070
+all?, and ending at Fix the design, review
+again. Notice how each step connects
+
+00:05:18.070 --> 00:05:19.210
+directly to the next.
+
+00:05:30.033 --> 00:05:34.382
+Trace all five data questions across every
+layer before letting a model read from
+
+00:05:34.382 --> 00:05:35.133
+your platform.
+
+00:05:36.300 --> 00:05:41.564
+Section 33.1 shows why data architecture
+is foundational to AI. Because tickets,
+
+00:05:41.564 --> 00:05:47.026
+policies, embeddings, features, and agent
+memory all age, set an explicit freshness
+
+00:05:47.026 --> 00:05:51.830
+SLA—like 90 seconds—and measure the age of
+what the model actually reads.
+
+00:05:52.633 --> 00:05:57.348
+Measure end-to-end data age from source
+edit to model read and enforce an explicit
+
+00:05:57.348 --> 00:05:58.153
+freshness SLA.
+
+00:06:08.667 --> 00:06:13.373
+Take a look at this diagram from the book
+on 33.1 Why Data Architecture Is
+
+00:06:13.373 --> 00:06:18.460
+Foundational to AI. It traces the flow
+starting at Five questions asked of every
+
+00:06:18.460 --> 00:06:23.548
+dataset, moving through How fresh is what
+the model reads? 33.1, 33.4, 33.5, and
+
+00:06:23.548 --> 00:06:28.381
+ending at Can I undo the choice? 33.10,
+33.19. Notice how each step connects
+
+00:06:28.381 --> 00:06:29.717
+directly to the next.
+
+00:06:40.200 --> 00:06:45.725
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:06:45.725 --> 00:06:50.967
+traces the flow starting at Poor data
+architecture fails without an error,
+
+00:06:50.967 --> 00:06:56.705
+moving through Stale knowledge the index
+is behind the source 33.4, and ending at
+
+00:06:56.705 --> 00:07:02.372
+Unstructured chaos three versions of one
+document. Notice how each step connects
+
+00:07:02.372 --> 00:07:03.860
+directly to the next.
+
+00:07:14.367 --> 00:07:18.919
+Take a look at this diagram from the book
+on Three ways of moving a change. It
+
+00:07:18.919 --> 00:07:23.529
+traces the flow starting at What age may
+the data have when it is read?, moving
+
+00:07:23.529 --> 00:07:28.023
+through Change capture 190.0 units a day,
+and ending at The price follows the
+
+00:07:28.023 --> 00:07:31.467
+target. Notice how each step connects
+directly to the next.
+
+00:07:41.967 --> 00:07:46.928
+Take a look at this diagram from the book
+on 33.1 Why Data Architecture Is
+
+00:07:46.928 --> 00:07:52.157
+Foundational to AI. It traces the flow
+starting at 02 — 00 the load starts and
+
+00:07:52.157 --> 00:07:57.588
+reads the source, moving through 03 — 00
+the load ends age of data is 3600 s, and
+
+00:07:57.588 --> 00:08:03.019
+ending at 03 — 00 the next load ends and
+age drops. Notice how each step connects
+
+00:08:03.019 --> 00:08:04.427
+directly to the next.
+
+00:08:14.933 --> 00:08:19.285
+Take a look at this diagram from the book
+on 33.1 Why Data Architecture Is
+
+00:08:19.285 --> 00:08:23.813
+Foundational to AI. It traces the flow
+starting at More than one AI system or
+
+00:08:23.813 --> 00:08:27.988
+more than one team?, moving through
+Constants and one script are honest
+
+00:08:27.988 --> 00:08:32.575
+enough, and ending at The five-layer
+platform of section 33.2. Notice how each
+
+00:08:32.575 --> 00:08:34.633
+step connects directly to the next.
+
+00:08:45.467 --> 00:08:50.838
+Set a concrete freshness SLA so your model
+never answers fluently from yesterday's
+
+00:08:50.838 --> 00:08:51.297
+policy.
+
+00:08:52.467 --> 00:08:57.148
+Section 33.2 organizes the AI data
+platform into five layers, each with one
+
+00:08:57.148 --> 00:09:02.266
+job. Placing checks at each layer boundary
+cuts incident debugging in half—finding
+
+00:09:02.266 --> 00:09:05.637
+misplaced storage files in 4 inspections
+instead of 8.
+
+00:09:06.433 --> 00:09:10.371
+Separate your data platform into five
+layers and put health checks at every
+
+00:09:10.371 --> 00:09:10.843
+boundary.
+
+00:09:21.333 --> 00:09:26.454
+Take a look at this diagram from the book
+on 33.2 The Five-Layer AI Data Platform.
+
+00:09:26.454 --> 00:09:31.699
+It traces the flow starting at Sources JOB
+own the truth FAIL a column changes unit,
+
+00:09:31.699 --> 00:09:36.507
+moving through Ingestion JOB move it
+reliably FAIL a silent stall, and ending
+
+00:09:36.507 --> 00:09:41.502
+at Serving JOB hand it over FAIL the wrong
+tenant. Notice how each step connects
+
+00:09:41.502 --> 00:09:42.813
+directly to the next.
+
+00:09:53.300 --> 00:09:57.732
+Take a look at this diagram from the book
+on 33.2 The Five-Layer AI Data Platform.
+
+00:09:57.732 --> 00:10:02.271
+It traces the flow starting at A ruling is
+wrong, moving through Do you already know
+
+00:10:02.271 --> 00:10:06.649
+which layer failed?, and ending at The
+step where it starts. Notice how each step
+
+00:10:06.649 --> 00:10:08.270
+connects directly to the next.
+
+00:10:18.767 --> 00:10:23.694
+Take a look at this diagram from the book
+on 33.2 The Five-Layer AI Data Platform.
+
+00:10:23.694 --> 00:10:28.622
+It traces the flow starting at Incident —
+tables are split in half, step 9, moving
+
+00:10:28.622 --> 00:10:33.489
+through Check 1 — serving layer, input
+already wrong, and ending at 5 inspections
+
+00:10:33.489 --> 00:10:38.177
+instead of 6 walking back. Notice how each
+step connects directly to the next.
+
+00:10:48.667 --> 00:10:53.905
+Take a look at this diagram from the book
+on 33.2 The Five-Layer AI Data Platform.
+
+00:10:53.905 --> 00:10:58.824
+It traces the flow starting at Will it
+live past one quarter?, moving through
+
+00:10:58.824 --> 00:11:03.551
+Prototype — one process is fine, and
+ending at Strict five layers, one job
+
+00:11:03.551 --> 00:11:07.767
+each, no blur. Notice how each step
+connects directly to the next.
+
+00:11:18.600 --> 00:11:23.418
+Five clean layers with boundary checks
+turn silent AI data bugs into fast,
+
+00:11:23.418 --> 00:11:24.460
+localized fixes.
+
+00:11:25.633 --> 00:11:30.910
+Why can an AI system with zero HTTP errors
+and healthy microservices still give
+
+00:11:30.910 --> 00:11:32.513
+merchants wrong answers?
+
+00:11:39.900 --> 00:11:44.187
+Because stale embeddings, lagging
+ingestion pipelines, or outdated policy
+
+00:11:44.187 --> 00:11:49.120
+tables feed the model old facts, producing
+fluent wrong answers with no stack trace.
+
+00:11:50.333 --> 00:11:54.867
+Section 33.3 compares data lakes,
+warehouses, and lakehouses. Match each
+
+00:11:54.867 --> 00:11:59.779
+workload to its home—an open lakehouse
+gives AI teams object-storage economics
+
+00:11:59.779 --> 00:12:03.683
+plus ACID tables, schema checks, and time
+travel in one place.
+
+00:12:04.467 --> 00:12:08.786
+Pick your storage home by workload—open
+lakehouses unify raw AI files and governed
+
+00:12:08.786 --> 00:12:09.577
+tables cleanly.
+
+00:12:20.067 --> 00:12:24.853
+Take a look at this diagram from the book
+on 33.3 Data Lake vs Warehouse vs
+
+00:12:24.853 --> 00:12:30.086
+Lakehouse. It traces the flow starting at
+28200 GB in five datasets of the dispute
+
+00:12:30.086 --> 00:12:35.383
+platform, moving through Lake 564.0 units
+a month holds all 28200 GB, and ending at
+
+00:12:35.383 --> 00:12:40.552
+Cheapest per gigabyte slowest to query.
+Notice how each step connects directly to
+
+00:12:40.552 --> 00:12:41.127
+the next.
+
+00:12:51.633 --> 00:12:55.908
+Take a look at this diagram from the book
+on 33.3 Data Lake vs Warehouse vs
+
+00:12:55.908 --> 00:13:00.524
+Lakehouse. It traces the flow starting at
+Scanned dispute bundles, moving through
+
+00:13:00.524 --> 00:13:05.026
+Data lake, and ending at No batch tier
+meets a lookup a person waits on. Notice
+
+00:13:05.026 --> 00:13:07.533
+how each step connects directly to the
+next.
+
+00:13:18.033 --> 00:13:22.742
+Take a look at this diagram from the book
+on 33.3 Data Lake vs Warehouse vs
+
+00:13:22.742 --> 00:13:27.827
+Lakehouse. It traces the flow starting at
+One query asks for 2 percent of the key
+
+00:13:27.827 --> 00:13:32.849
+range, 500 a, moving through JSON, no
+layout 400 files, 8000.0 GB, and ending at
+
+00:13:32.849 --> 00:13:37.243
+112.5 units a day. Notice how each step
+connects directly to the next.
+
+00:13:47.733 --> 00:13:52.005
+Take a look at this diagram from the book
+on 33.3 Data Lake vs Warehouse vs
+
+00:13:52.005 --> 00:13:56.789
+Lakehouse. It traces the flow starting at
+merge one call, one commit, moving through
+
+00:13:56.789 --> 00:14:01.403
+Incoming copy newer than the stored one?,
+and ending at KeyError — the promise of
+
+00:14:01.403 --> 00:14:05.503
+time travel is over. Notice how each step
+connects directly to the next.
+
+00:14:16.000 --> 00:14:19.552
+Take a look at this diagram from the book
+on 33.3 Data Lake vs Warehouse vs
+
+00:14:19.552 --> 00:14:23.484
+Lakehouse. It traces the flow starting at
+Need a lookup in about ten milliseconds?,
+
+00:14:23.484 --> 00:14:27.462
+moving through Cache or vector store, and
+ending at Plain data lake. Notice how each
+
+00:14:27.462 --> 00:14:29.120
+step connects directly to the next.
+
+00:14:39.967 --> 00:14:45.201
+Choose lakehouse storage when your AI
+platform needs raw media economics plus
+
+00:14:45.201 --> 00:14:46.697
+ACID table governance.
+
+00:14:47.867 --> 00:14:53.022
+Section 33.4 designs ingestion across
+batch, streaming, and Change Data Capture.
+
+00:14:53.022 --> 00:14:58.178
+Use batch for bulk backfills, streaming
+for continuous event feeds, and CDC with
+
+00:14:58.178 --> 00:15:02.947
+version-ordered writes when policy edits
+must reach your index in seconds.
+
+00:15:03.733 --> 00:15:09.066
+Pick batch, streaming, or CDC based on
+your freshness SLA, and always keep the
+
+00:15:09.066 --> 00:15:10.843
+highest version on replay.
+
+00:15:21.333 --> 00:15:27.700
+Take a look at this diagram from the book
+on 33.4 Ingestion Pipeline Design: Batch,
+
+00:15:27.700 --> 00:15:33.913
+Streaming, and CDC. It traces the flow
+starting at Target — no read older than 90
+
+00:15:33.913 --> 00:15:40.357
+seconds, moving through Nightly batch p95
+age 85500.0 s 40.0 units a day, and ending
+
+00:15:40.357 --> 00:15:46.570
+at Inside the target on every read. Notice
+how each step connects directly to the
+
+00:15:46.570 --> 00:15:46.953
+next.
+
+00:15:57.467 --> 00:16:03.027
+Take a look at this diagram from the book
+on 33.4 Ingestion Pipeline Design: Batch,
+
+00:16:03.027 --> 00:16:08.252
+Streaming, and CDC. It traces the flow
+starting at Burst — 400 events a second
+
+00:16:08.252 --> 00:16:13.343
+for 30 seconds, moving through One
+consumer reads 150 a second, short by 250
+
+00:16:13.343 --> 00:16:18.970
+a second, and ending at Peak lag 0 longest
+wait 0.0 s. Notice how each step connects
+
+00:16:18.970 --> 00:16:20.377
+directly to the next.
+
+00:16:30.867 --> 00:16:36.808
+Take a look at this diagram from the book
+on 33.4 Ingestion Pipeline Design: Batch,
+
+00:16:36.808 --> 00:16:42.177
+Streaming, and CDC. It traces the flow
+starting at Message arrives batch or
+
+00:16:42.177 --> 00:16:47.976
+stream, moving through Version at or below
+the highest seen?, and ending at Dead-
+
+00:16:47.976 --> 00:16:53.417
+letter list retry later. Notice how each
+step connects directly to the next.
+
+00:17:03.900 --> 00:17:08.471
+Take a look at this diagram from the book
+on 33.4 Ingestion Pipeline Design: Batch,
+
+00:17:08.471 --> 00:17:12.821
+Streaming, and CDC. It traces the flow
+starting at Does staleness cost money or
+
+00:17:12.821 --> 00:17:17.226
+harm?, moving through Batch is correct
+cheaper and simpler, and ending at Micro-
+
+00:17:17.226 --> 00:17:20.420
+batch. Notice how each step connects
+directly to the next.
+
+00:17:31.267 --> 00:17:35.894
+Use batch for backfills, streaming for
+events, and CDC for sub-minute database-
+
+00:17:35.894 --> 00:17:37.007
+to-index freshness.
+
+00:17:38.167 --> 00:17:42.768
+Section 33.5 introduces the feature store.
+Computing a feature in two separate
+
+00:17:42.768 --> 00:17:47.488
+codebases creates silent training-serving
+skew—register one canonical definition
+
+00:17:47.488 --> 00:17:51.677
+that feeds both offline point-in-time
+tables and online serving stores.
+
+00:17:52.467 --> 00:17:56.573
+Use one registered feature definition
+across offline and online stores to
+
+00:17:56.573 --> 00:17:57.867
+eliminate feature skew.
+
+00:18:08.367 --> 00:18:13.715
+Take a look at this diagram from the book
+on 33.5 The Feature Store. It traces the
+
+00:18:13.715 --> 00:18:19.194
+flow starting at Two code paths 30 days to
+train 28 days to serve, moving through 19
+
+00:18:19.194 --> 00:18:24.608
+of 20 merchants get a different value, and
+ending at Train equals serve. Notice how
+
+00:18:24.608 --> 00:18:27.217
+each step connects directly to the next.
+
+00:18:37.700 --> 00:18:43.698
+Take a look at this diagram from the book
+on 33.5 The Feature Store. It traces the
+
+00:18:43.698 --> 00:18:49.696
+flow starting at How often does the online
+store refresh?, moving through Mean age
+
+00:18:49.696 --> 00:18:55.474
+0.00 days 0 of 560 reads differ 0 flags
+flip, and ending at Cheap to run, stale
+
+00:18:55.474 --> 00:18:59.790
+served. Notice how each step connects
+directly to the next.
+
+00:19:10.300 --> 00:19:15.160
+Take a look at this diagram from the book
+on The point-in-time join, in words and
+
+00:19:15.160 --> 00:19:19.480
+with real values. It traces the flow
+starting at Training row merchant 0
+
+00:19:19.480 --> 00:19:24.280
+labelled on day 10, moving through Which
+join?, and ending at The model sees the
+
+00:19:24.280 --> 00:19:28.540
+future in training. Notice how each step
+connects directly to the next.
+
+00:19:39.033 --> 00:19:44.293
+Take a look at this diagram from the book
+on 33.5 The Feature Store. It traces the
+
+00:19:44.293 --> 00:19:49.616
+flow starting at Do two or more models or
+services read it?, moving through Compute
+
+00:19:49.616 --> 00:19:54.875
+it inline one path, no skew, and ending at
+Register it once with a fingerprint and
+
+00:19:54.875 --> 00:19:58.723
+history. Notice how each step connects
+directly to the next.
+
+00:20:09.567 --> 00:20:14.166
+Stop feature skew with one registered
+definition feeding both offline training
+
+00:20:14.166 --> 00:20:15.287
+and online serving.
+
+00:20:16.467 --> 00:20:21.327
+Section 33.6 puts five data quality gates
+in front of the index. Checking
+
+00:20:21.327 --> 00:20:26.387
+completeness, timestamps, schemas, chunk
+sizes, and unmasked PII catches bad
+
+00:20:26.387 --> 00:20:31.847
+documents—like unmasked emails or phone
+numbers—before they ever poison retrieval.
+
+00:20:32.633 --> 00:20:37.367
+Gate every batch on five quality checks so
+corrupt chunks and unmasked PII never
+
+00:20:37.367 --> 00:20:38.373
+reach your index.
+
+00:20:48.867 --> 00:20:54.370
+Take a look at this diagram from the book
+on 33.6 Data Quality Gates. It traces the
+
+00:20:54.370 --> 00:20:59.674
+flow starting at 7 bad documents of 40,
+moving through Block the batch 0 indexed
+
+00:20:59.674 --> 00:21:04.978
+33 good kept out, and ending at Bad data
+reaches the index. Notice how each step
+
+00:21:04.978 --> 00:21:06.967
+connects directly to the next.
+
+00:21:17.467 --> 00:21:22.273
+Take a look at this diagram from the book
+on Four questions the figure leaves open.
+
+00:21:22.273 --> 00:21:26.849
+It traces the flow starting at How many
+spreads of 100 may a chunk length drift
+
+00:21:26.849 --> 00:21:31.308
+from, moving through Flags 13 documents
+both drifted ones caught 11 good, and
+
+00:21:31.308 --> 00:21:35.709
+ending at Also quiet, but catches less on
+a real shift. Notice how each step
+
+00:21:35.709 --> 00:21:37.447
+connects directly to the next.
+
+00:21:47.933 --> 00:21:53.508
+Take a look at this diagram from the book
+on A quarantine with a way out. It traces
+
+00:21:53.508 --> 00:21:58.613
+the flow starting at Quarantine 7
+documents, moving through Owner repairs 22
+
+00:21:58.613 --> 00:22:03.785
+mask, 31 re-chunk 17 re-chunk, 38 mask,
+and ending at 17 still stale 38 still
+
+00:22:03.785 --> 00:22:07.613
+thin. Notice how each step connects
+directly to the next.
+
+00:22:18.100 --> 00:22:23.070
+Take a look at this diagram from the book
+on 33.6 Data Quality Gates. It traces the
+
+00:22:23.070 --> 00:22:27.920
+flow starting at Is it a hard structural
+check — schema or empty?, moving through
+
+00:22:27.920 --> 00:22:32.829
+Fail on a violation and always stop it,
+and ending at Quarantine the bad ones tune
+
+00:22:32.829 --> 00:22:37.260
+the spread per source. Notice how each
+step connects directly to the next.
+
+00:22:48.100 --> 00:22:52.114
+Run every incoming batch through five
+quality gates and quarantine failures
+
+00:22:52.114 --> 00:22:52.970
+before indexing.
+
+00:22:54.133 --> 00:22:58.030
+How does a feature store eliminate
+training-serving skew and future data
+
+00:22:58.030 --> 00:22:58.463
+leakage?
+
+00:23:05.867 --> 00:23:09.972
+By compiling one canonical registered
+feature definition into both offline
+
+00:23:09.972 --> 00:23:14.189
+training tables and low-latency online
+stores, using point-in-time joins for
+
+00:23:14.189 --> 00:23:15.077
+historical data.
+
+00:23:16.267 --> 00:23:21.289
+Section 33.7 pairs data lineage with PII
+protection and the right to erasure.
+
+00:23:21.289 --> 00:23:26.311
+Answer deletion requests by walking the
+lineage graph to every derived table,
+
+00:23:26.311 --> 00:23:30.877
+chunk, vector, and cache—never by guessing
+where a user ID might hide.
+
+00:23:31.667 --> 00:23:37.121
+Walk the lineage graph to fulfill right-
+to-erasure requests across every derived
+
+00:23:37.121 --> 00:23:37.727
+AI store.
+
+00:23:48.233 --> 00:23:52.728
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:23:52.728 --> 00:23:57.050
+traces the flow starting at Data
+governance for the ticket platform, moving
+
+00:23:57.050 --> 00:24:01.717
+through Trace lineage from the raw record
+to the answer, and ending at Receipt an
+
+00:24:01.717 --> 00:24:05.693
+auditor can read. Notice how each step
+connects directly to the next.
+
+00:24:16.200 --> 00:24:21.281
+Take a look at this diagram from the book
+on 33.7 Data Lineage, PII Protection, and
+
+00:24:21.281 --> 00:24:26.179
+the Right to Erasure. It traces the flow
+starting at bronze events keyed by user
+
+00:24:26.179 --> 00:24:31.138
+id, moving through silver tickets keyed,
+and ending at table snapshots not keyed.
+
+00:24:31.138 --> 00:24:34.260
+Notice how each step connects directly to
+the next.
+
+00:24:44.767 --> 00:24:49.878
+Take a look at this diagram from the book
+on 33.7 Data Lineage, PII Protection, and
+
+00:24:49.878 --> 00:24:54.557
+the Right to Erasure. It traces the flow
+starting at Erasure request, moving
+
+00:24:54.557 --> 00:24:59.484
+through Registry — person to documents to
+chunks, and ending at Receipt with the
+
+00:24:59.484 --> 00:25:04.287
+hour each store was clean. Notice how each
+step connects directly to the next.
+
+00:25:14.800 --> 00:25:19.803
+Take a look at this diagram from the book
+on 33.7 Data Lineage, PII Protection, and
+
+00:25:19.803 --> 00:25:24.264
+the Right to Erasure. It traces the flow
+starting at Does the data concern
+
+00:25:24.264 --> 00:25:29.207
+identifiable people?, moving through Keep
+lineage for debugging; skip erasure, and
+
+00:25:29.207 --> 00:25:33.909
+ending at Stores already listed. Notice
+how each step connects directly to the
+
+00:25:33.909 --> 00:25:34.210
+next.
+
+00:25:45.033 --> 00:25:49.525
+Track every derivation edge so right-to-
+erasure requests purge tables, chunks, and
+
+00:25:49.525 --> 00:25:50.553
+vectors completely.
+
+00:25:51.733 --> 00:25:56.956
+Section 33.8 applies data contracts and
+Data Mesh ownership. When five downstream
+
+00:25:56.956 --> 00:26:02.050
+teams depend on silver tickets, every
+dataset needs one accountable owner and a
+
+00:26:02.050 --> 00:26:05.273
+formal data contract checked before
+changes merge.
+
+00:26:06.067 --> 00:26:10.363
+Give every dataset a domain owner and
+enforce data contracts in CI before
+
+00:26:10.363 --> 00:26:11.187
+changes merge.
+
+00:26:21.700 --> 00:26:27.346
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:26:27.346 --> 00:26:33.137
+traces the flow starting at Eight changes
+to one dataset, five consumers, moving
+
+00:26:33.137 --> 00:26:39.001
+through Schema check rename, type change,
+and ending at 0 broken and 1 broken the
+
+00:26:39.001 --> 00:26:44.140
+second is the risk. Notice how each step
+connects directly to the next.
+
+00:26:54.633 --> 00:26:59.692
+Take a look at this diagram from the book
+on The change of meaning. It traces the
+
+00:26:59.692 --> 00:27:04.439
+flow starting at Without a contract bad
+data merges and lands in the, moving
+
+00:27:04.439 --> 00:27:09.685
+through A consumer notices days later, and
+ending at No consumer ever saw it. Notice
+
+00:27:09.685 --> 00:27:12.433
+how each step connects directly to the
+next.
+
+00:27:22.933 --> 00:27:27.504
+Take a look at this diagram from the book
+on 33.8 Data Contracts and the Data Mesh.
+
+00:27:27.504 --> 00:27:31.909
+It traces the flow starting at Does the
+dataset have a reader outside its team?,
+
+00:27:31.909 --> 00:27:36.590
+moving through No contract yet, and ending
+at Move ownership to the domains, keep the
+
+00:27:36.590 --> 00:27:39.783
+rails. Notice how each step connects
+directly to the next.
+
+00:27:50.267 --> 00:27:55.408
+Take a look at this diagram from the book
+on 33.8 Data Contracts and the Data Mesh.
+
+00:27:55.408 --> 00:27:59.992
+It traces the flow starting at 12.0
+requests a week in both organisations,
+
+00:27:59.992 --> 00:28:04.762
+moving through One central team finishes
+10.0 a week, and ending at Waits 0.0
+
+00:28:04.762 --> 00:28:09.779
+weeks, unless one domain is overloaded.
+Notice how each step connects directly to
+
+00:28:09.779 --> 00:28:10.337
+the next.
+
+00:28:21.167 --> 00:28:25.447
+Prevent silent upstream breaks with domain
+ownership and CI-enforced data contracts.
+
+00:28:26.600 --> 00:28:30.463
+Why should right-to-erasure requests be
+fulfilled by walking the data lineage
+
+00:28:30.463 --> 00:28:32.520
+graph instead of searching for a user ID?
+
+00:28:39.933 --> 00:28:44.565
+Because user data propagates into derived
+bronze/silver tables, chunks, vector
+
+00:28:44.565 --> 00:28:49.553
+indexes, caches, and agent memory—walking
+the lineage graph guarantees every derived
+
+00:28:49.553 --> 00:28:50.443
+copy is purged.
+
+00:28:51.633 --> 00:28:56.554
+Section 33.9 solves data sovereignty with
+federated vector stores. Route each query
+
+00:28:56.554 --> 00:29:01.296
+to the user's home regional index plus
+shared global docs, merge scores cleanly,
+
+00:29:01.296 --> 00:29:04.853
+and mark responses partial whenever a
+shard fails to answer.
+
+00:29:05.667 --> 00:29:09.584
+Keep resident vectors in regional shards,
+merge federated results, and flag any
+
+00:29:09.584 --> 00:29:10.477
+partial responses.
+
+00:29:20.967 --> 00:29:25.763
+Take a look at this diagram from the book
+on Three designs, one figure. It traces
+
+00:29:25.763 --> 00:29:30.619
+the flow starting at 24 queries from users
+in 3 regions, moving through One global
+
+00:29:30.619 --> 00:29:35.474
+index in the US, and ending at 2 calls a
+query 0.8 units per 1000. Notice how each
+
+00:29:35.474 --> 00:29:37.547
+step connects directly to the next.
+
+00:29:48.033 --> 00:29:53.484
+Take a look at this diagram from the book
+on 33.9 Federated Vector Stores and Data
+
+00:29:53.484 --> 00:29:59.002
+Sovereignty. It traces the flow starting
+at Query from user eu-1041, moving through
+
+00:29:59.002 --> 00:30:04.387
+EU index 0.020 s, and ending at Answer
+after 0.160 s 3 documents. Notice how each
+
+00:30:04.387 --> 00:30:06.713
+step connects directly to the next.
+
+00:30:17.200 --> 00:30:22.010
+Take a look at this diagram from the book
+on Where the rule is enforced. It traces
+
+00:30:22.010 --> 00:30:26.644
+the flow starting at Document with a
+personal-data tag, moving through Producer
+
+00:30:26.644 --> 00:30:31.160
+sets the region tag once, and ending at
+Refuse the read. Notice how each step
+
+00:30:31.160 --> 00:30:32.920
+connects directly to the next.
+
+00:30:43.433 --> 00:30:48.440
+Take a look at this diagram from the book
+on 33.9 Federated Vector Stores and Data
+
+00:30:48.440 --> 00:30:53.448
+Sovereignty. It traces the flow starting
+at A residency rule on any of your data?,
+
+00:30:53.448 --> 00:30:58.149
+moving through Any content with no
+personal data?, and ending at Copy it, and
+
+00:30:58.149 --> 00:31:02.973
+decide how stale it may be. Notice how
+each step connects directly to the next.
+
+00:31:13.800 --> 00:31:18.506
+Honor data sovereignty with federated
+regional vector stores and explicit
+
+00:31:18.506 --> 00:31:19.860
+partial-result flags.
+
+00:31:21.033 --> 00:31:26.242
+Section 33.10 examines open table formats
+after convergence—Iceberg v3, Delta
+
+00:31:26.242 --> 00:31:31.518
+UniForm, and Hudi 1.2. Before turning on
+new table features, verify that every
+
+00:31:31.518 --> 00:31:36.253
+reading engine in your AI stack actually
+supports that format version.
+
+00:31:37.067 --> 00:31:41.697
+Check every downstream engine against your
+table format version before enabling new
+
+00:31:41.697 --> 00:31:42.757
+lakehouse features.
+
+00:31:53.267 --> 00:31:58.501
+Take a look at this diagram from the book
+on Six tables, four engines. It traces the
+
+00:31:58.501 --> 00:32:03.797
+flow starting at Six tables, versions 1 to
+3, moving through Engine A reads 6, cannot
+
+00:32:03.797 --> 00:32:08.408
+read 0, and ending at Only the bronze
+table. Notice how each step connects
+
+00:32:08.408 --> 00:32:09.717
+directly to the next.
+
+00:32:20.200 --> 00:32:25.510
+Take a look at this diagram from the book
+on What a converted layer is, and what its
+
+00:32:25.510 --> 00:32:30.757
+lag does. It traces the flow starting at
+Commit at 300 s, moving through Conversion
+
+00:32:30.757 --> 00:32:35.561
+runs for 180 s, and ending at Oldest
+missing commit waited 168 s. Notice how
+
+00:32:35.561 --> 00:32:38.090
+each step connects directly to the next.
+
+00:32:48.600 --> 00:32:52.555
+Take a look at this diagram from the book
+on The adoption gate, and the cost of
+
+00:32:52.555 --> 00:32:56.760
+going back. It traces the flow starting at
+Does every engine that must read it cover
+
+00:32:56.760 --> 00:33:00.765
+the feature?, moving through Does a reader
+use a converted layer?, and ending at
+
+00:33:00.765 --> 00:33:04.869
+Adopt and record the cost to reverse it.
+Notice how each step connects directly to
+
+00:33:04.869 --> 00:33:05.320
+the next.
+
+00:33:15.833 --> 00:33:20.973
+Take a look at this diagram from the book
+on 33.10 Table Formats After Convergence:
+
+00:33:20.973 --> 00:33:25.803
+Iceberg v3, Delta UniForm and. It traces
+the flow starting at A team changes a
+
+00:33:25.803 --> 00:33:30.756
+table format, moving through Table format
+8.0 engineer-weeks hard, and ending at
+
+00:33:30.756 --> 00:33:35.586
+Adopt only when every engine passes.
+Notice how each step connects directly to
+
+00:33:35.586 --> 00:33:36.143
+the next.
+
+00:33:46.967 --> 00:33:51.355
+Across Iceberg, Delta UniForm, and Hudi,
+verify every reading engine before
+
+00:33:51.355 --> 00:33:52.877
+upgrading format versions.
+
+00:33:54.033 --> 00:33:59.212
+In a federated regional vector store for
+data sovereignty, what must happen if one
+
+00:33:59.212 --> 00:34:01.233
+regional shard fails to respond?
+
+00:34:08.633 --> 00:34:12.989
+The merged search result must explicitly
+mark itself as partial rather than
+
+00:34:12.989 --> 00:34:17.053
+silently returning incomplete context as
+if the full search succeeded.
+
+00:34:18.267 --> 00:34:23.119
+Section 33.11 makes the lakehouse catalog
+your control plane—whether REST Catalog,
+
+00:34:23.119 --> 00:34:27.853
+Apache Polaris, or Unity Catalog. Engines
+ask the catalog for tables and receive
+
+00:34:27.853 --> 00:34:31.937
+scoped access, while remembering to govern
+derived vector copies too.
+
+00:34:32.733 --> 00:34:37.390
+Put a lakehouse catalog in front of your
+tables to unify access control across
+
+00:34:37.390 --> 00:34:38.643
+every compute engine.
+
+00:34:49.133 --> 00:34:54.055
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:34:54.055 --> 00:34:58.976
+traces the flow starting at Grant —
+feature job on features and labels, moving
+
+00:34:58.976 --> 00:35:03.835
+through Storage key for bucket-2, and
+ending at Extra — none. Notice how each
+
+00:35:03.835 --> 00:35:06.043
+step connects directly to the next.
+
+00:35:16.533 --> 00:35:21.504
+Take a look at this diagram from the book
+on 33.11 Lakehouse Catalogs as the Control
+
+00:35:21.504 --> 00:35:26.120
+Plane: REST Catalog, Polaris. It traces
+the flow starting at 28 pairs can read
+
+00:35:26.120 --> 00:35:31.091
+under storage keys, moving through 13 were
+granted, and ending at analyst notebook —
+
+00:35:31.091 --> 00:35:34.523
+1 geo. Notice how each step connects
+directly to the next.
+
+00:35:45.033 --> 00:35:49.720
+Take a look at this diagram from the book
+on 33.11 Lakehouse Catalogs as the Control
+
+00:35:49.720 --> 00:35:54.239
+Plane: REST Catalog, Polaris. It traces
+the flow starting at A rule must hold for
+
+00:35:54.239 --> 00:35:58.758
+many tables, moving through Is the rule
+true for the whole namespace?, and ending
+
+00:35:58.758 --> 00:36:03.222
+at Review the override list when a table
+is added. Notice how each step connects
+
+00:36:03.222 --> 00:36:04.393
+directly to the next.
+
+00:36:14.900 --> 00:36:19.413
+Take a look at this diagram from the book
+on 33.11 Lakehouse Catalogs as the Control
+
+00:36:19.413 --> 00:36:23.818
+Plane: REST Catalog, Polaris. It traces
+the flow starting at Second 60 — the grant
+
+00:36:23.818 --> 00:36:28.063
+on reports is revoked, moving through
+Storage key held by the analyst notebook,
+
+00:36:28.063 --> 00:36:32.038
+and ending at Refused at once — no
+credential issued. Notice how each step
+
+00:36:32.038 --> 00:36:33.650
+connects directly to the next.
+
+00:36:44.167 --> 00:36:49.023
+Take a look at this diagram from the book
+on What a catalog cannot protect. It
+
+00:36:49.023 --> 00:36:54.128
+traces the flow starting at Is the data a
+table the catalog already holds?, moving
+
+00:36:54.128 --> 00:36:58.922
+through A copy — protect it where it
+lives, see 33.13, and ending at Register
+
+00:36:58.922 --> 00:37:03.965
+the copy and its source, see 33.17. Notice
+how each step connects directly to the
+
+00:37:03.965 --> 00:37:04.277
+next.
+
+00:37:15.100 --> 00:37:20.208
+Use a REST, Polaris, or Unity catalog as
+your table control plane—and don't forget
+
+00:37:20.208 --> 00:37:21.080
+vector copies.
+
+00:37:22.233 --> 00:37:26.731
+Section 33.12 prices vector index
+economics across 50 million
+
+00:37:26.731 --> 00:37:31.524
+768-dimensional chunks. Keeping full
+float32 vectors in RAM burns
+
+00:37:31.524 --> 00:37:37.719
+budget—benchmark float16, int8, and binary
+quantization with rescoring to slash cost
+
+00:37:37.719 --> 00:37:39.193
+per million queries.
+
+00:37:40.000 --> 00:37:44.972
+Size your vector index from memory math
+and benchmark quantization with rescoring
+
+00:37:44.972 --> 00:37:46.200
+before provisioning.
+
+00:37:56.700 --> 00:38:02.076
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:38:02.076 --> 00:38:07.590
+traces the flow starting at 1-bit index in
+memory 11.2 gigabytes, 1 node, moving
+
+00:38:07.590 --> 00:38:13.103
+through Full vectors on object storage,
+and ending at Dearer at low volume, flat
+
+00:38:13.103 --> 00:38:17.790
+as volume grows. Notice how each step
+connects directly to the next.
+
+00:38:28.300 --> 00:38:34.644
+Take a look at this diagram from the book
+on 33.12 Vector Index Economics:
+
+00:38:34.644 --> 00:38:41.759
+Precision, Memory and the Cost per Query.
+It traces the flow starting at 50 million
+
+00:38:41.759 --> 00:38:48.617
+vectors 768 dimensions, moving through
+float32 — 160.0 GB 5 nodes, 1500.0 units,
+
+00:38:48.617 --> 00:38:55.561
+and ending at Declared recall 0.90. Notice
+how each step connects directly to the
+
+00:38:55.561 --> 00:38:55.990
+next.
+
+00:39:06.500 --> 00:39:11.784
+Take a look at this diagram from the book
+on 33.12 Vector Index Economics:
+
+00:39:11.784 --> 00:39:17.640
+Precision, Memory and the Cost per Query.
+It traces the flow starting at Queries a
+
+00:39:17.640 --> 00:39:23.353
+month?, moving through Object storage —
+343.1 Second node — 600.0, and ending at
+
+00:39:23.353 --> 00:39:28.923
+Move full vectors to local disk. Notice
+how each step connects directly to the
+
+00:39:28.923 --> 00:39:29.280
+next.
+
+00:39:39.767 --> 00:39:43.861
+Take a look at this diagram from the book
+on What is cheap to reverse and what is
+
+00:39:43.861 --> 00:39:47.753
+not. It traces the flow starting at What
+recall floor does the product need?,
+
+00:39:47.753 --> 00:39:51.645
+moving through Measure it on your own
+evaluation set, and ending at Write the
+
+00:39:51.645 --> 00:39:55.385
+choice, its review trigger and its
+reversal. Notice how each step connects
+
+00:39:55.385 --> 00:39:56.447
+directly to the next.
+
+00:40:07.267 --> 00:40:11.802
+Don't overpay for float32 RAM—quantize
+vectors and rescore top candidates to
+
+00:40:11.802 --> 00:40:12.757
+preserve recall.
+
+00:40:13.933 --> 00:40:18.494
+Section 33.13 enforces access control at
+retrieval time. Apply row-level security
+
+00:40:18.494 --> 00:40:22.774
+and tenant filters inside the vector
+search—and run a dedicated fast path to
+
+00:40:22.774 --> 00:40:25.983
+keep ACL metadata fresh whenever
+permissions are revoked.
+
+00:40:26.800 --> 00:40:31.336
+Enforce security filters inside retrieval
+and keep ACL metadata synced on a fast
+
+00:40:31.336 --> 00:40:31.620
+path.
+
+00:40:42.133 --> 00:40:46.783
+Take a look at this diagram from the book
+on 33.13 Access Control at Retrieval Time:
+
+00:40:46.783 --> 00:40:50.989
+Row-Level Security, Security. It traces
+the flow starting at Six users, four
+
+00:40:50.989 --> 00:40:55.528
+groups five results wanted, moving through
+17 forbidden documents reach the model,
+
+00:40:55.528 --> 00:41:00.011
+and ending at 5.00 of 5 returned nothing
+forbidden. Notice how each step connects
+
+00:41:00.011 --> 00:41:01.173
+directly to the next.
+
+00:41:11.667 --> 00:41:16.519
+Take a look at this diagram from the book
+on 33.13 Access Control at Retrieval Time:
+
+00:41:16.519 --> 00:41:21.024
+Row-Level Security, Security. It traces
+the flow starting at Who may read this
+
+00:41:21.024 --> 00:41:25.703
+passage?, moving through No access filter
+needed, and ending at Row policy at the
+
+00:41:25.703 --> 00:41:30.497
+source plus synced access list. Notice how
+each step connects directly to the next.
+
+00:41:41.000 --> 00:41:48.001
+Take a look at this diagram from the book
+on The access list is data. It traces the
+
+00:41:48.001 --> 00:41:55.001
+flow starting at Cap 5 2.17 of 5 returned
+5 users short, moving through Cap 10 3.33
+
+00:41:55.001 --> 00:42:01.748
+of 5 returned 4 users short, and ending at
+Mean candidates 5.0, 9.0, 14.3, 15.8.
+
+00:42:01.748 --> 00:42:06.050
+Notice how each step connects directly to
+the next.
+
+00:42:16.867 --> 00:42:22.394
+Pre-filter every retrieval by caller ACLs
+and keep permission revocations synced in
+
+00:42:22.394 --> 00:42:22.927
+seconds.
+
+00:42:24.100 --> 00:42:28.568
+How can you cut RAM and query costs on a
+50-million-vector index without
+
+00:42:28.568 --> 00:42:30.430
+sacrificing retrieval quality?
+
+00:42:37.833 --> 00:42:43.693
+Quantize vectors to float16, int8, or
+binary to shrink RAM 4x to 32x, then
+
+00:42:43.693 --> 00:42:48.603
+rescore top candidates at higher precision
+to preserve recall.
+
+00:42:49.800 --> 00:42:55.213
+Section 33.14 builds the last mile of
+freshness via CDC into vector indexes.
+
+00:42:55.213 --> 00:43:01.195
+Route deletes along a shorter express lane
+that skips embedding, and hash chunk text
+
+00:43:01.195 --> 00:43:04.970
+so metadata-only updates never waste
+embedding calls.
+
+00:43:05.767 --> 00:43:10.916
+Give deletes a short express path in your
+CDC index pipeline and skip redundant re-
+
+00:43:10.916 --> 00:43:11.537
+embedding.
+
+00:43:22.033 --> 00:43:28.863
+Take a look at this diagram from the book
+on 33.14 Freshness and Change Data Capture
+
+00:43:28.863 --> 00:43:35.449
+into Indexes. It traces the flow starting
+at Burst of 200 changes and one delete,
+
+00:43:35.449 --> 00:43:41.709
+moving through Searchable in 40.9 s delete
+in 79.3 s 200 calls, and ending at
+
+00:43:41.709 --> 00:43:48.376
+Searchable in 61190.0 s delete in 1.3 s
+62500 calls. Notice how each step connects
+
+00:43:48.376 --> 00:43:50.083
+directly to the next.
+
+00:44:00.567 --> 00:44:06.670
+Take a look at this diagram from the book
+on Why a queue forms, and what a worker is
+
+00:44:06.670 --> 00:44:12.628
+worth. It traces the flow starting at 1
+worker median 40.9 s delete 79.3 s, moving
+
+00:44:12.628 --> 00:44:18.513
+through 2 workers median 16.6 s delete
+30.1 s, and ending at Load is 4.90 workers
+
+00:44:18.513 --> 00:44:23.817
+so the queue is gone. Notice how each step
+connects directly to the next.
+
+00:44:34.300 --> 00:44:38.750
+Take a look at this diagram from the book
+on The delete road and the flag. It traces
+
+00:44:38.750 --> 00:44:42.936
+the flow starting at Event arrives for a
+document, moving through Remove it and
+
+00:44:42.936 --> 00:44:47.281
+keep a tombstone with version, and ending
+at Embed and write. Notice how each step
+
+00:44:47.281 --> 00:44:48.870
+connects directly to the next.
+
+00:44:59.367 --> 00:45:03.854
+Take a look at this diagram from the book
+on A target, and the edge of a design. It
+
+00:45:03.854 --> 00:45:08.449
+traces the flow starting at How often does
+the source change?, moving through Nightly
+
+00:45:08.449 --> 00:45:12.774
+batch 40.0 units a day, and ending at
+Batch the edits, drop the flag. Notice how
+
+00:45:12.774 --> 00:45:14.937
+each step connects directly to the next.
+
+00:45:25.767 --> 00:45:30.654
+Route CDC deletes straight to the index
+and hash chunk text so metadata edits
+
+00:45:30.654 --> 00:45:31.607
+don't re-embed.
+
+00:45:32.767 --> 00:45:37.843
+Section 33.15 governs agent memory as a
+first-class data store. Put every agent
+
+00:45:37.843 --> 00:45:42.149
+memory write through four
+rules—deduplication, superseding updates,
+
+00:45:42.149 --> 00:45:47.097
+strict tenant scope tags, and expiry—and
+include memory in erasure workflows.
+
+00:45:47.900 --> 00:45:53.263
+Govern every agent memory write with
+dedupe, superseding rules, scope tags, and
+
+00:45:53.263 --> 00:45:54.010
+TTL expiry.
+
+00:46:04.500 --> 00:46:10.018
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:46:10.018 --> 00:46:15.465
+traces the flow starting at Add only
+54,000,000 items 5 nodes, moving through
+
+00:46:15.465 --> 00:46:21.266
+Dedup on write 35,100,000 items 3 nodes,
+and ending at Same 900.0 units as the row
+
+00:46:21.266 --> 00:46:25.440
+before. Notice how each step connects
+directly to the next.
+
+00:46:35.933 --> 00:46:41.016
+Take a look at this diagram from the book
+on Why the cheapest policy for quality is
+
+00:46:41.016 --> 00:46:46.161
+not the cheapest for money. It traces the
+flow starting at Dedup and hide 35,100,000
+
+00:46:46.161 --> 00:46:50.938
+items 112.3 gigabytes, moving through
+Nodes at 38.4 gigabytes each, and ending
+
+00:46:50.938 --> 00:46:56.082
+at Cost does not slide it steps by a node.
+Notice how each step connects directly to
+
+00:46:56.082 --> 00:46:56.633
+the next.
+
+00:47:07.133 --> 00:47:12.266
+Take a look at this diagram from the book
+on 33.15 Agent Memory as a Data Store:
+
+00:47:12.266 --> 00:47:17.205
+Writes, Scope and Erasure. It traces the
+flow starting at Memory item, moving
+
+00:47:17.205 --> 00:47:22.274
+through User scope one merchant lives for
+months, and ending at Read — any user
+
+00:47:22.274 --> 00:47:27.213
+lineage kept for erasure. Notice how each
+step connects directly to the next.
+
+00:47:37.700 --> 00:47:42.279
+Take a look at this diagram from the book
+on 33.15 Agent Memory as a Data Store:
+
+00:47:42.279 --> 00:47:46.916
+Writes, Scope and Erasure. It traces the
+flow starting at Erasure request for one
+
+00:47:46.916 --> 00:47:51.609
+person, moving through Find items by user
+id hidden ones too, and ending at Record
+
+00:47:51.609 --> 00:47:56.360
+hours until gone and the owner. Notice how
+each step connects directly to the next.
+
+00:48:07.200 --> 00:48:12.109
+Treat agent memory like a production
+store: dedupe, supersede, scope-tag,
+
+00:48:12.109 --> 00:48:13.320
+expire, and erase.
+
+00:48:14.500 --> 00:48:19.290
+Why should deletions take a shorter
+express path in a CDC-to-vector-index
+
+00:48:19.290 --> 00:48:19.880
+pipeline?
+
+00:48:27.267 --> 00:48:31.943
+Because deletes and revocations never need
+chunking or embedding calls—applying
+
+00:48:31.943 --> 00:48:36.147
+tombstones directly removes stale or
+unauthorized documents in seconds.
+
+00:48:37.333 --> 00:48:42.212
+Section 33.16 puts data contracts into
+practice on Maya's silver ticket table
+
+00:48:42.212 --> 00:48:47.028
+using ODCS specifications, dbt model
+contracts, and four automated CI checks
+
+00:48:47.028 --> 00:48:50.513
+plus consumer sign-off before any breaking
+edit merges.
+
+00:48:51.300 --> 00:48:56.700
+Enforce data contracts in CI with ODCS,
+dbt contracts, and consumer sign-offs.
+
+00:49:07.200 --> 00:49:11.404
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:49:11.404 --> 00:49:15.770
+traces the flow starting at Eight changes
+to one silver table, moving through Add
+
+00:49:15.770 --> 00:49:19.974
+optional column no check fires 0 of 5
+broken, and ending at Resolved redefined
+
+00:49:19.974 --> 00:49:24.340
+no check fires 1 of 5 broken. Notice how
+each step connects directly to the next.
+
+00:49:34.833 --> 00:49:39.869
+Take a look at this diagram from the book
+on 33.16 Data Contracts in Practice: ODCS,
+
+00:49:39.869 --> 00:49:44.844
+dbt Contracts and Consumer. It traces the
+flow starting at Resolved means closed by
+
+00:49:44.844 --> 00:49:49.640
+a person after review, moving through
+Producer redefines it — auto-closed counts
+
+00:49:49.640 --> 00:49:54.316
+too, and ending at Risk model reads the
+new meaning, 1 of 5 broken. Notice how
+
+00:49:54.316 --> 00:49:56.713
+each step connects directly to the next.
+
+00:50:07.200 --> 00:50:12.759
+Take a look at this diagram from the book
+on 33.16 Data Contracts in Practice: ODCS,
+
+00:50:12.759 --> 00:50:18.317
+dbt Contracts and Consumer. It traces the
+flow starting at 32 values of four effects
+
+00:50:18.317 --> 00:50:23.479
+one change at a time, moving through Kit
+check and kit consumers compared, and
+
+00:50:23.479 --> 00:50:28.640
+ending at Engineers learn to override the
+check. Notice how each step connects
+
+00:50:28.640 --> 00:50:30.030
+directly to the next.
+
+00:50:40.533 --> 00:50:45.973
+Take a look at this diagram from the book
+on 33.16 Data Contracts in Practice: ODCS,
+
+00:50:45.973 --> 00:50:51.219
+dbt Contracts and Consumer. It traces the
+flow starting at A change to a dataset,
+
+00:50:51.219 --> 00:50:56.724
+moving through Schema check, and ending at
+A definition that changed in place. Notice
+
+00:50:56.724 --> 00:50:59.573
+how each step connects directly to the
+next.
+
+00:51:10.400 --> 00:51:16.074
+Make data contracts executable with ODCS,
+dbt model contracts, and CI consumer
+
+00:51:16.074 --> 00:51:16.510
+gates.
+
+00:51:17.667 --> 00:51:23.812
+Section 33.17 extends lineage all the way
+to LLM answers. OpenLineage tracks table-
+
+00:51:23.812 --> 00:51:29.884
+to-table jobs, while logging exact chunk
+version IDs on every answer lets you walk
+
+00:51:29.884 --> 00:51:34.327
+backward and find every reply touched by a
+corrected policy.
+
+00:51:35.133 --> 00:51:39.859
+Combine OpenLineage events with chunk-
+version citations on every answer for
+
+00:51:39.859 --> 00:51:41.413
+complete reverse lineage.
+
+00:51:51.900 --> 00:51:57.096
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:51:57.096 --> 00:52:02.360
+OpenLineage Events, Facets and Row. It
+traces the flow starting at Run event —
+
+00:52:02.360 --> 00:52:07.557
+START, then an end, moving through Run —
+one execution, its id is a UUID, and
+
+00:52:07.557 --> 00:52:13.023
+ending at Illustration only — chunk links
+recorded. Notice how each step connects
+
+00:52:13.023 --> 00:52:14.440
+directly to the next.
+
+00:52:24.933 --> 00:52:29.707
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:52:29.707 --> 00:52:34.667
+OpenLineage Events, Facets and Row. It
+traces the flow starting at What does the
+
+00:52:34.667 --> 00:52:39.689
+question name?, moving through Job-level
+events — START and an end, and ending at
+
+00:52:39.689 --> 00:52:44.773
+Carry your own key in the row. Notice how
+each step connects directly to the next.
+
+00:52:55.267 --> 00:53:00.820
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:53:00.820 --> 00:53:06.662
+OpenLineage Events, Facets and Row. It
+traces the flow starting at bronze events,
+
+00:53:06.662 --> 00:53:12.432
+moving through silver tickets, and ending
+at Walk finds 8 of 10. Notice how each
+
+00:53:12.432 --> 00:53:14.957
+step connects directly to the next.
+
+00:53:25.467 --> 00:53:30.702
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:53:30.702 --> 00:53:36.005
+OpenLineage Events, Facets and Row. It
+traces the flow starting at 200 answers
+
+00:53:36.005 --> 00:53:41.580
+sent 88 cite a changed document, moving
+through 100 percent of links — 88 found, 0
+
+00:53:41.580 --> 00:53:47.155
+missed, and ending at Lineage is silent.
+Notice how each step connects directly to
+
+00:53:47.155 --> 00:53:47.767
+the next.
+
+00:53:58.267 --> 00:54:03.157
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:54:03.157 --> 00:54:08.238
+OpenLineage Events, Facets and Row. It
+traces the flow starting at 100 rows with
+
+00:54:08.238 --> 00:54:13.192
+ids, 100 chunk links, moving through 20
+rows updated, engine reads the id, and
+
+00:54:13.192 --> 00:54:18.209
+ending at Gate refuses the build. Notice
+how each step connects directly to the
+
+00:54:18.209 --> 00:54:18.527
+next.
+
+00:54:29.033 --> 00:54:34.332
+Take a look at this diagram from the book
+on 33.17 Lineage for LLM Pipelines:
+
+00:54:34.332 --> 00:54:39.630
+OpenLineage Events, Facets and Row. It
+traces the flow starting at Do answers
+
+00:54:39.630 --> 00:54:44.860
+feed an action someone takes?, moving
+through Index build number and a dated
+
+00:54:44.860 --> 00:54:50.365
+source copy, and ending at Answer log and
+links, gated at build. Notice how each
+
+00:54:50.365 --> 00:54:52.773
+step connects directly to the next.
+
+00:55:03.600 --> 00:55:07.738
+Pair OpenLineage job events with chunk-
+version citations so you can trace any
+
+00:55:07.738 --> 00:55:09.170
+sent answer back to source.
+
+00:55:10.333 --> 00:55:15.573
+What four governance rules must every
+agent memory write pass before persisting?
+
+00:55:22.967 --> 00:55:28.296
+A deduplication repeat check, a
+superseding rule for updated facts, a
+
+00:55:28.296 --> 00:55:34.244
+strict tenant/user scope tag, and a TTL
+expiry rule—plus inclusion in erasure
+
+00:55:34.244 --> 00:55:35.017
+workflows.
+
+00:55:36.233 --> 00:55:41.884
+Section 33.18 governs evaluation data.
+When Maya's 500-ticket golden set shifted
+
+00:55:41.884 --> 00:55:47.464
+3 points with zero code changes, live
+edits were to blame—pin every eval run to
+
+00:55:47.464 --> 00:55:51.913
+an immutable lakehouse snapshot tag so
+comparisons stay honest.
+
+00:55:52.700 --> 00:55:57.085
+Pin every golden evaluation set to an
+immutable snapshot tag so label edits
+
+00:55:57.085 --> 00:55:58.430
+never fake regressions.
+
+00:56:08.933 --> 00:56:13.754
+Take a look at this diagram from the book
+on 33.18 Evaluation Data Governance:
+
+00:56:13.754 --> 00:56:18.637
+Golden Sets, Snapshots and Tags. It traces
+the flow starting at Floating table,
+
+00:56:18.637 --> 00:56:23.520
+nothing recorded, moving through 67 items
+differ at run 5, and ending at Repeat
+
+00:56:23.520 --> 00:56:28.093
+while the tag is kept. Notice how each
+step connects directly to the next.
+
+00:56:38.600 --> 00:56:43.297
+Take a look at this diagram from the book
+on 33.18 Evaluation Data Governance:
+
+00:56:43.297 --> 00:56:48.296
+Golden Sets, Snapshots and Tags. It traces
+the flow starting at S1, day 0 holds the
+
+00:56:48.296 --> 00:56:53.414
+person's row, moving through S2, day 7 row
+dropped, and ending at Row readable 4 days
+
+00:56:53.414 --> 00:56:57.630
+after the request. Notice how each step
+connects directly to the next.
+
+00:57:08.133 --> 00:57:12.546
+Take a look at this diagram from the book
+on 33.18 Evaluation Data Governance:
+
+00:57:12.546 --> 00:57:17.297
+Golden Sets, Snapshots and Tags. It traces
+the flow starting at Edit request, moving
+
+00:57:17.297 --> 00:57:21.992
+through Reviewed by an owner of the set?,
+and ending at New tag, rerun the baseline
+
+00:57:21.992 --> 00:57:25.273
+on it. Notice how each step connects
+directly to the next.
+
+00:57:35.767 --> 00:57:40.278
+Take a look at this diagram from the book
+on 33.18 Evaluation Data Governance:
+
+00:57:40.278 --> 00:57:45.079
+Golden Sets, Snapshots and Tags. It traces
+the flow starting at Does the set gate a
+
+00:57:45.079 --> 00:57:49.706
+release or a permission?, moving through A
+dated copy of the file, and ending at
+
+00:57:49.706 --> 00:57:54.102
+Named versions, a pinned tag and an edit
+gate. Notice how each step connects
+
+00:57:54.102 --> 00:57:55.317
+directly to the next.
+
+00:58:06.167 --> 00:58:10.589
+Pin golden evaluation sets to immutable
+snapshot tags so every score delta is
+
+00:58:10.589 --> 00:58:10.877
+real.
+
+00:58:12.033 --> 00:58:16.216
+Section 33.19 delivers Friday's Data
+Architecture Decision Record—turning
+
+00:58:16.216 --> 00:58:20.398
+Maya's week of freshness, lineage,
+sovereignty, vector-cost, and contract
+
+00:58:20.398 --> 00:58:23.033
+proofs into one signed, script-checkable
+page.
+
+00:58:23.833 --> 00:58:27.933
+Seal your AI data guarantees into one
+signed ADR that automation can check
+
+00:58:27.933 --> 00:58:28.653
+continuously.
+
+00:58:39.167 --> 00:58:44.401
+Take a look at this diagram from the book
+on 33.19 The Data Architecture Decision
+
+00:58:44.401 --> 00:58:49.700
+Record: From Evidence to an ADR. It traces
+the flow starting at Ten review checks,
+
+00:58:49.700 --> 00:58:54.870
+five designs, moving through Check 9,
+owners — all 5 designs pass, and ending at
+
+00:58:54.870 --> 00:58:59.717
+Do not stop at one box. Notice how each
+step connects directly to the next.
+
+00:59:10.233 --> 00:59:15.315
+Take a look at this diagram from the book
+on 33.19 The Data Architecture Decision
+
+00:59:15.315 --> 00:59:20.648
+Record: From Evidence to an ADR. It traces
+the flow starting at A choice is proposed,
+
+00:59:20.648 --> 00:59:25.731
+moving through Is the option that lost
+written down?, and ending at Choice enters
+
+00:59:25.731 --> 00:59:29.683
+the record. Notice how each step connects
+directly to the next.
+
+00:59:40.167 --> 00:59:46.122
+Take a look at this diagram from the book
+on 33.19 The Data Architecture Decision
+
+00:59:46.122 --> 00:59:52.225
+Record: From Evidence to an ADR. It traces
+the flow starting at 33.6 engineer-weeks
+
+00:59:52.225 --> 00:59:58.401
+to reverse all six, moving through Hard —
+22.0 65.5 percent, and ending at A line in
+
+00:59:58.401 --> 01:00:03.327
+the repository. Notice how each step
+connects directly to the next.
+
+01:00:13.833 --> 01:00:18.633
+Take a look at this diagram from the book
+on 33.19 The Data Architecture Decision
+
+01:00:18.633 --> 01:00:23.670
+Record: From Evidence to an ADR. It traces
+the flow starting at Can the owner undo it
+
+01:00:23.670 --> 01:00:28.529
+in a day?, moving through A line in the
+repository with the flip value, and ending
+
+01:00:28.529 --> 01:00:33.269
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+01:00:33.269 --> 01:00:34.513
+directly to the next.
+
+01:00:45.333 --> 01:00:50.213
+Lock all five AI data guarantees into one
+signed, script-checkable Data ADR.
+
+01:00:51.367 --> 01:00:56.201
+How did Maya's golden set score drop 3
+points with zero model changes, and how do
+
+01:00:56.201 --> 01:00:57.097
+you prevent it?
+
+01:01:04.500 --> 01:01:08.750
+Live edits to the mutable golden table
+shifted the ground truth; pinning every
+
+01:01:08.750 --> 01:01:12.892
+evaluation run to an immutable lakehouse
+snapshot tag keeps regression gates
+
+01:01:12.892 --> 01:01:13.600
+reproducible.
+
+01:01:14.800 --> 01:01:20.536
+What's New in 2025–2026 compares your data
+stack to a kitchen pantry: permanent laws
+
+01:01:20.536 --> 01:01:25.863
+like feature parity and lineage never
+spoil, while Iceberg, Polaris, ODCS, and
+
+01:01:25.863 --> 01:01:29.960
+OpenLineage releases checked on 4 November
+2026 carry dates.
+
+01:01:30.767 --> 01:01:34.947
+Keep permanent data laws steady and date-
+stamp every open-table and catalog
+
+01:01:34.947 --> 01:01:35.387
+release.
+
+01:01:45.900 --> 01:01:50.472
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:01:50.472 --> 01:01:55.099
+flow starting at A claim about a format, a
+catalog or an index, moving through Did I
+
+01:01:55.099 --> 01:01:59.285
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+01:01:59.285 --> 01:02:02.370
+day. Notice how each step connects
+directly to the next.
+
+01:02:12.867 --> 01:02:18.265
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:02:18.265 --> 01:02:23.663
+flow starting at Table formats — Iceberg,
+Delta, Hudi, moving through Sections 33.3
+
+01:02:23.663 --> 01:02:28.931
+and 33.10, and ending at Section 33.15.
+Notice how each step connects directly to
+
+01:02:28.931 --> 01:02:29.517
+the next.
+
+01:02:40.333 --> 01:02:44.893
+Separate timeless data invariants from
+dated table-format and catalog releases.
+
+01:02:46.067 --> 01:02:50.295
+From the Principal Architect's
+perspective, audit every AI data platform
+
+01:02:50.295 --> 01:02:54.759
+in five ordered checks: the age of what
+the model reads, its origin, who has
+
+01:02:54.759 --> 01:02:59.047
+access, what the index costs, and the way
+back via erasure and snapshots.
+
+01:02:59.833 --> 01:03:06.844
+Audit AI data platforms in five checks:
+age, origin, access, cost, and the way
+
+01:03:06.844 --> 01:03:07.293
+back.
+
+01:03:17.800 --> 01:03:23.166
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+01:03:23.166 --> 01:03:28.208
+traces the flow starting at Earlier
+perspective — twelve tools, moving through
+
+01:03:28.208 --> 01:03:33.574
+Reworked here — 33.19 and F14, and ending
+at A page that can be refused. Notice how
+
+01:03:33.574 --> 01:03:36.160
+each step connects directly to the next.
+
+01:03:46.667 --> 01:03:50.816
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+01:03:50.816 --> 01:03:55.017
+and what the page grants. It traces the
+flow starting at A data platform decision,
+
+01:03:55.017 --> 01:03:59.269
+moving through Is it a number you change
+in a minute?, and ending at Approve with a
+
+01:03:59.269 --> 01:04:02.497
+dated redo. Notice how each step connects
+directly to the next.
+
+01:04:13.333 --> 01:04:18.928
+Audit every AI data platform in five
+steps: age, origin, access, cost, and the
+
+01:04:18.928 --> 01:04:19.573
+way back.
+
+01:04:20.733 --> 01:04:25.626
+Chapter 33 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:04:25.626 --> 01:04:30.519
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:04:30.519 --> 01:04:33.443
+modes, and measurements for AI data
+architecture.
+
+01:04:34.567 --> 01:04:39.689
+Thirty L1-to-L5 questions sharpen your
+instincts on CDC, feature stores, lineage,
+
+01:04:39.689 --> 01:04:41.017
+and vector economics.
+
+01:04:42.167 --> 01:04:47.134
+Every figure Maya takes to Friday's review
+comes from runnable offline toys—testing
+
+01:04:47.134 --> 01:04:51.981
+48 source changes across three ingestion
+modes, feature skew, 40 documents behind
+
+01:04:51.981 --> 01:04:56.828
+five gates, 200 cited answers, 50 million
+vectors across four precisions, and ACL
+
+01:04:56.828 --> 01:04:57.307
+filters.
+
+01:04:58.100 --> 01:05:03.418
+Run the deterministic data kit locally to
+verify CDC freshness, quality gates,
+
+01:05:03.418 --> 01:05:04.850
+vector RAM, and ACLs.
+
+01:05:15.367 --> 01:05:23.832
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:05:23.832 --> 01:05:31.788
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:05:31.788 --> 01:05:39.947
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:05:39.947 --> 01:05:43.517
+step connects directly to the next.
+
+01:05:54.033 --> 01:05:57.917
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:05:57.917 --> 01:06:01.613
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:06:01.613 --> 01:06:05.170
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:06:05.170 --> 01:06:06.573
+connects directly to the next.
+
+01:06:17.400 --> 01:06:22.707
+Run the local data kit to prove freshness,
+quality gates, vector sizing, and ACL
+
+01:06:22.707 --> 01:06:23.370
+filtering.
+
+01:06:24.533 --> 01:06:29.656
+Chapter 33 closes at Priya's Friday
+review: a production AI data platform
+
+01:06:29.656 --> 01:06:34.990
+proves how fresh every read is, traces
+every answer back to source, enforces
+
+01:06:34.990 --> 01:06:40.183
+retrieval ACLs, sizes its vector index,
+and pins immutable eval snapshots.
+
+01:06:41.000 --> 01:06:46.170
+Carry this governed data architecture into
+Chapter 34 to operate and monitor AI
+
+01:06:46.170 --> 01:06:47.610
+quality in production.
+
+01:06:58.100 --> 01:07:03.671
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:07:03.671 --> 01:07:09.452
+starting at Five questions asked of every
+store, moving through Fresh 33.1, 33.4 to
+
+01:07:09.452 --> 01:07:15.162
+33.6, 33.14, and ending at One permission
+granted, three withheld. Notice how each
+
+01:07:15.162 --> 01:07:17.600
+step connects directly to the next.
+
+01:07:28.100 --> 01:07:33.025
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:07:33.025 --> 01:07:38.195
+starting at Age on every read — a target,
+a probe, moving through Link on every copy
+
+01:07:38.195 --> 01:07:43.181
+— recorded and counted, and ending at The
+first bad Monday is no longer the first
+
+01:07:43.181 --> 01:07:46.690
+test. Notice how each step connects
+directly to the next.
+
+01:07:57.533 --> 01:08:03.760
+Close Chapter 33 with five habits: enforce
+freshness, gate intake, trace lineage,
+
+01:08:03.760 --> 01:08:06.143
+filter ACLs, and pin snapshots.
+
+01:08:07.300 --> 01:08:12.667
+Appendix 33A preserves the earlier first
+edition of Chapter 33—featuring Amara at
+
+01:08:12.667 --> 01:08:17.172
+HealthPredict in Nairobi, whose
+readmission model read a 24-hour-old
+
+01:08:17.172 --> 01:08:20.750
+potassium value—word for word as
+historical reference.
+
+01:08:21.900 --> 01:08:25.956
+Appendix 33A keeps the Amara and
+HealthPredict edition whole—build new
+
+01:08:25.956 --> 01:08:27.810
+platforms from the main chapter.
+
+01:08:28.967 --> 01:08:34.863
+Appendix 33B timestamps all AI data
+architecture references to 4 November 2026
+
+01:08:34.863 --> 01:08:41.062
+with Documented, Secondary, Observed, and
+Unverified labels. Pin your versions and
+
+01:08:41.062 --> 01:08:42.347
+verify live docs.
+
+01:08:43.467 --> 01:08:48.872
+Appendix 33B dates all data-platform
+references to 4 November 2026—pin builds
+
+01:08:48.872 --> 01:08:50.417
+and verify live specs.
+
+01:08:51.567 --> 01:08:56.557
+Lock Chapter 33 in with F-R-E-S-H:
+Freshness SLAs and CDC express deletes,
+
+01:08:56.557 --> 01:09:01.547
+Registry for features and ODCS data
+contracts, Erasure via OpenLineage and
+
+01:09:01.547 --> 01:09:06.672
+chunk citations, Security filters with
+regional sovereignty and agent-memory
+
+01:09:06.672 --> 01:09:12.067
+rules, and Honest economics plus pinned
+golden snapshots. Picture one five-layer
+
+01:09:12.067 --> 01:09:17.395
+lakehouse where every read is bounded in
+age, every document passes five gates,
+
+01:09:17.395 --> 01:09:22.722
+every vector is sized by memory math and
+pre-filtered by caller ACLs, and every
+
+01:09:22.722 --> 01:09:25.757
+guarantee is locked into one signed Data
+ADR.
+
+01:09:26.367 --> 01:09:31.436
+Close your eyes and say F-R-E-S-H
+back—Freshness SLAs and CDC, Registry for
+
+01:09:31.436 --> 01:09:36.505
+features and contracts, Erasure via
+lineage and citations, Security filters
+
+01:09:36.505 --> 01:09:41.507
+and sovereignty, Honest economics and
+pinned snapshots—and remember: green
+
+01:09:41.507 --> 01:09:45.157
+services still fail when the data
+underneath is stale.
