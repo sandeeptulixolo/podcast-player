@@ -370,12 +370,21 @@ V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); close
 $("vclose").onclick = closeVideo;
 // ---- zoom a paused video: pinch or double-tap, mouse wheel, or the Zoom button; drag to move; play resets ----
 function zoomable(video, btn, playBtn) {
-  let s = 1, x = 0, y = 0, down = null, lastTap = 0;
+  let s = 1, x = 0, y = 0, down = null, lastTap = 0, W = 0, H = 0;
   const pts = new Map();
+  const box = video.parentElement, centred = () => getComputedStyle(box).display === "flex";
+  // Zoom by making the video larger, not with a CSS transform: a scaled <video> painted black in the desktop browser.
   const apply = () => {
-    const mx = (s - 1) * video.offsetWidth / 2, my = (s - 1) * video.offsetHeight / 2;
-    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
-    video.style.transform = s > 1 ? `translate(${x}px,${y}px) scale(${s})` : "";
+    if (s > 1) {
+      if (!W) { W = video.offsetWidth; H = video.offsetHeight; if (!centred()) box.style.height = H + "px"; }
+      const mx = (s - 1) * W / 2, my = (s - 1) * H / 2;
+      x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+      Object.assign(video.style, { position: "relative", flex: "none", maxWidth: "none", maxHeight: "none",
+        width: W * s + "px", height: H * s + "px", left: x - (centred() ? 0 : mx) + "px", top: y - (centred() ? 0 : my) + "px" });
+    } else {
+      x = y = W = H = 0; box.style.height = "";
+      Object.assign(video.style, { position: "", flex: "", maxWidth: "", maxHeight: "", width: "", height: "", left: "", top: "" });
+    }
     video.controls = s === 1;                        // the built-in controls would be enlarged with the picture
     btn.textContent = s > 1 ? `\u{1F50D} ${Math.round(s * 10) / 10}×` : "\u{1F50D} Zoom";
     playBtn.classList.toggle("hidden", s === 1);
@@ -417,6 +426,7 @@ function zoomable(video, btn, playBtn) {
   video.addEventListener("pause", () => { video.style.touchAction = "none"; });
   video.addEventListener("play", () => { video.style.touchAction = ""; reset(); });
   video.addEventListener("loadstart", reset);
+  window.addEventListener("resize", () => { if (s > 1) reset(); });
   btn.onclick = () => { video.pause(); video.style.touchAction = "none"; zoomTo(s >= 3.9 ? 1 : Math.floor(s) + 1); };
   playBtn.onclick = () => video.play();
   apply();
