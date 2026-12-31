@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.489
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.16
+
+00:00:05.489 --> 00:00:10.730
+Data Architecture in the Interview Room:
+Question Bank, the Selection Framework and
+
+00:00:10.730 --> 00:00:15.971
+the Principal Architect Review. We cover
+all sections and diagrams in this chapter,
+
+00:00:15.971 --> 00:00:19.570
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:20.067 --> 00:00:24.214
+Maya Chen spent the rest of Thursday
+afternoon on the part of the data pack
+
+00:00:24.214 --> 00:00:28.803
+that Priya, the director, had asked her to
+make usable by people who were not Maya:
+
+00:00:28.803 --> 00:00:32.287
+the questions that a panel asks, and the
+reasoning that scores.
+
+00:00:33.100 --> 00:00:37.904
+Walk through this diagram: process flow:
+how to answer a data architecture question
+
+00:00:37.904 --> 00:00:42.535
+in an interview, from the first question
+you ask to the trap you name. Trace how
+
+00:00:42.535 --> 00:00:46.240
+each step connects directly to the
+chapter's design constraints.
+
+00:00:57.067 --> 00:01:01.120
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.120 --> 00:01:02.347
+modes before moving on.
+
+00:01:03.500 --> 00:01:07.977
+Walk through this diagram: process flow:
+the four phases of a mesh rollout and the
+
+00:01:07.977 --> 00:01:12.345
+gate between them. Trace how each step
+connects directly to the chapter's design
+
+00:01:12.345 --> 00:01:13.000
+constraints.
+
+00:01:23.500 --> 00:01:27.536
+Walk through this diagram: decision flow:
+the five screens of the selection
+
+00:01:27.536 --> 00:01:31.788
+framework, each adding a constraint to the
+design. Trace how each step connects
+
+00:01:31.788 --> 00:01:34.210
+directly to the chapter's design
+constraints.
+
+00:01:44.700 --> 00:01:49.053
+Walk through this diagram: decision flow:
+the path from the review checklist to a
+
+00:01:49.053 --> 00:01:53.459
+ready or not-ready verdict. Trace how each
+step connects directly to the chapter's
+
+00:01:53.459 --> 00:01:54.480
+design constraints.
+
+00:02:05.300 --> 00:02:09.679
+Thirty services probably belong to eight
+to fifteen engineering teams, and the
+
+00:02:09.679 --> 00:02:14.451
+section 7.15 rule is that a mesh pays only
+where there are about ten or more distinct
+
+00:02:14.451 --> 00:02:17.090
+business domains and a central queue to
+remove.
+
+00:02:18.267 --> 00:02:22.544
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:22.544 --> 00:02:23.627
+Plain-English first?
+
+00:02:31.033 --> 00:02:34.779
+Maya Chen spent the rest of Thursday
+afternoon on the part of the data pack
+
+00:02:34.779 --> 00:02:38.923
+that Priya, the director, had asked her to
+make usable by people who were not Maya.
+
+00:02:40.133 --> 00:02:44.967
+The code of this section is one program,
+standard library only, with no clock, no
+
+00:02:44.967 --> 00:02:49.740
+network and no random draws, written for
+this section and not part of the shared
+
+00:02:49.740 --> 00:02:54.335
+kit, since the arithmetic of the data
+chapter belongs to figure F5 in section
+
+00:02:54.335 --> 00:02:54.633
+7.15.
+
+00:02:55.767 --> 00:02:59.355
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:59.355 --> 00:03:00.127
+before moving on.
+
+00:03:01.300 --> 00:03:06.067
+Use the structure of this section when you
+rehearse a data architecture interview or
+
+00:03:06.067 --> 00:03:08.280
+run a design review of a data platform.
+
+00:03:09.400 --> 00:03:13.718
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:13.718 --> 00:03:15.370
+failure modes before moving on.
+
+00:03:16.533 --> 00:03:20.960
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:20.960 --> 00:03:22.343
+focus on / what to avoid?
+
+00:03:29.733 --> 00:03:33.947
+Use the structure of this section when you
+rehearse a data architecture interview or
+
+00:03:33.947 --> 00:03:35.903
+run a design review of a data platform.
+
+00:03:37.100 --> 00:03:42.459
+Close the page and answer from memory.
+What are the five steps that every worked
+
+00:03:42.459 --> 00:03:47.483
+answer in this section shares, and which
+three traps recur (clarify, choose
+
+00:03:47.483 --> 00:03:52.373
+paradigm and owner, draw the flow, name
+the failure at ten times and in a
+
+00:03:52.373 --> 00:03:54.450
+reorganisation, state the cost.
+
+00:03:55.600 --> 00:03:59.065
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:03:59.065 --> 00:03:59.850
+before moving on.
+
+00:04:01.000 --> 00:04:05.200
+Lock 7.16 Data Architecture in the
+Interview Room: Question Bank, the
+
+00:04:05.200 --> 00:04:09.947
+Selection Framework and the Principal
+Architect Review in with the memory hook
+
+00:04:09.947 --> 00:04:15.121
+D, I, R, Q. D stands for Data: clarify the
+core workload requirements and boundaries.
+
+00:04:15.121 --> 00:04:19.503
+I stands for Interview: compare the
+architectural trade-offs and failure
+
+00:04:19.503 --> 00:04:24.555
+modes. R stands for Room: trace the end-
+to-end request and data flow. Q stands for
+
+00:04:24.555 --> 00:04:28.390
+Question: validate reliability, security,
+and cost assumptions.
+
+00:04:29.000 --> 00:04:32.922
+Close your eyes and say D, I, R, Q back to
+yourself before moving to the next
+
+00:04:32.922 --> 00:04:33.330
+chapter.

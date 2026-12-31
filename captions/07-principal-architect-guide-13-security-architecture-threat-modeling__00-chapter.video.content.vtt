@@ -1,0 +1,257 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.789
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.17
+
+00:00:05.789 --> 00:00:11.346
+Security Architecture and Threat Modeling:
+the Security Mindset, Zero Trust, Threat
+
+00:00:11.346 --> 00:00:16.836
+Models, Identity, Secrets and the Supply
+Chain. We cover all sections and diagrams
+
+00:00:16.836 --> 00:00:21.790
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:22.300 --> 00:00:26.709
+Thursday evening in the eighth week began
+for Maya Chen with a quiet room and a
+
+00:00:26.709 --> 00:00:31.341
+nine-box drawing. The morning had gone to
+interfaces and the afternoon to data, and
+
+00:00:31.341 --> 00:00:35.805
+Priya, the director, had asked that the
+evening turn to the subject on which, in
+
+00:00:35.805 --> 00:00:39.600
+her experience, strong architects most
+often lose a promotion panel.
+
+00:00:40.400 --> 00:00:44.634
+Walk through this diagram: process flow:
+the eight decisions of a security
+
+00:00:44.634 --> 00:00:49.211
+architecture, in the order a Principal
+Architect takes them. Trace how each step
+
+00:00:49.211 --> 00:00:52.300
+connects directly to the chapter's design
+constraints.
+
+00:01:03.133 --> 00:01:06.956
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.956 --> 00:01:08.113
+modes before moving on.
+
+00:01:09.267 --> 00:01:13.633
+Walk through this diagram: decision flow:
+what a zero-trust policy point asks of
+
+00:01:13.633 --> 00:01:17.782
+every request. Trace how each step
+connects directly to the chapter's design
+
+00:01:17.782 --> 00:01:18.437
+constraints.
+
+00:01:28.933 --> 00:01:33.075
+Walk through this diagram: process flow:
+one threat-modelling session, from a
+
+00:01:33.075 --> 00:01:37.163
+drawing to a recorded decision. Trace how
+each step connects directly to the
+
+00:01:37.163 --> 00:01:38.723
+chapter's design constraints.
+
+00:01:49.233 --> 00:01:53.544
+Walk through this diagram: memory aid: the
+seven layers around one asset, and what
+
+00:01:53.544 --> 00:01:57.592
+each one stops. Trace how each step
+connects directly to the chapter's design
+
+00:01:57.592 --> 00:01:58.223
+constraints.
+
+00:02:08.733 --> 00:02:13.003
+Walk through this diagram: structure: one
+broker between many identity providers and
+
+00:02:13.003 --> 00:02:17.273
+three kinds of access. Trace how each step
+connects directly to the chapter's design
+
+00:02:17.273 --> 00:02:17.883
+constraints.
+
+00:02:28.400 --> 00:02:32.712
+Walk through this diagram: process flow:
+rotating a secret without downtime, with
+
+00:02:32.712 --> 00:02:36.971
+an overlap window. Trace how each step
+connects directly to the chapter's design
+
+00:02:36.971 --> 00:02:37.610
+constraints.
+
+00:02:48.100 --> 00:02:52.114
+Walk through this diagram: process flow:
+the supply chain of one container image,
+
+00:02:52.114 --> 00:02:56.128
+with a proof at each step. Trace how each
+step connects directly to the chapter's
+
+00:02:56.128 --> 00:02:57.070
+design constraints.
+
+00:03:07.567 --> 00:03:11.427
+Walk through this diagram: process flow:
+five stages and the five gates between
+
+00:03:11.427 --> 00:03:14.700
+them. Trace how each step connects
+directly to the chapter's design
+
+00:03:14.700 --> 00:03:15.287
+constraints.
+
+00:03:26.133 --> 00:03:29.363
+If the foundations are wrong, inspection
+cannot repair them.
+
+00:03:30.533 --> 00:03:35.162
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:35.162 --> 00:03:36.333
+Plain-English first?
+
+00:03:43.733 --> 00:03:47.996
+Thursday evening in the eighth week began
+for Maya Chen with a quiet room and a
+
+00:03:47.996 --> 00:03:48.913
+nine-box drawing.
+
+00:03:50.100 --> 00:03:54.612
+This section carries four programs and all
+of them are offline and exit with status
+
+00:03:54.612 --> 00:03:58.690
+zero. The first is figure F6 of the kit,
+pasted verbatim with its comments.
+
+00:03:59.833 --> 00:04:03.355
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:03.355 --> 00:04:04.113
+before moving on.
+
+00:04:05.267 --> 00:04:09.499
+Use the structure of this section whenever
+a design review or an interview asks you
+
+00:04:09.499 --> 00:04:13.681
+to make a system secure by design. Begin
+with what is protected and from whom, and
+
+00:04:13.681 --> 00:04:16.027
+say which trust boundaries the design
+crosses.
+
+00:04:17.167 --> 00:04:21.394
+Choose zero trust as a set of evidence-
+based decisions and not as a product:
+
+00:04:21.394 --> 00:04:25.675
+identity on every request, segments that
+limit reach, short-lived grants and a
+
+00:04:25.675 --> 00:04:27.597
+policy engine that can say step-up.
+
+00:04:28.767 --> 00:04:33.201
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:33.201 --> 00:04:34.587
+focus on / what to avoid?
+
+00:04:42.000 --> 00:04:46.036
+Use the structure of this section whenever
+a design review or an interview asks you
+
+00:04:46.036 --> 00:04:50.023
+to make a system secure by design. Begin
+with what is protected and from whom, and
+
+00:04:50.023 --> 00:04:52.260
+say which trust boundaries the design
+crosses.
+
+00:04:53.467 --> 00:04:57.776
+Close the page and answer from memory.
+What does the standards institute's zero-
+
+00:04:57.776 --> 00:05:02.248
+trust publication say about location and
+about authentication and authorisation (no
+
+00:05:02.248 --> 00:05:06.342
+implicit trust by network location or
+ownership; discrete functions before a
+
+00:05:06.342 --> 00:05:06.827
+session)?
+
+00:05:07.967 --> 00:05:11.391
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:11.391 --> 00:05:12.167
+before moving on.
+
+00:05:13.333 --> 00:05:19.008
+Lock 7.17 Security Architecture and Threat
+Modeling: the Security Mindset, Zero
+
+00:05:19.008 --> 00:05:24.683
+Trust, Threat Models, Identity, Secrets
+and the Supply Chain in with the memory
+
+00:05:24.683 --> 00:05:30.573
+hook S, T, M, M. S stands for Security:
+clarify the core workload requirements and
+
+00:05:30.573 --> 00:05:36.392
+boundaries. T stands for Threat: compare
+the architectural trade-offs and failure
+
+00:05:36.392 --> 00:05:42.282
+modes. M stands for Modeling: trace the
+end-to-end request and data flow. M stands
+
+00:05:42.282 --> 00:05:47.023
+for Mindset: validate reliability,
+security, and cost assumptions.
+
+00:05:47.633 --> 00:05:52.525
+Close your eyes and say S, T, M, M back to
+yourself before moving to the next
+
+00:05:52.525 --> 00:05:53.033
+chapter.

@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.669
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.5
+
+00:00:05.669 --> 00:00:10.771
+Architecture Jargon Mastery: Saying the
+Right Word and Explaining It in Plain
+
+00:00:10.771 --> 00:00:15.873
+Language. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.873 --> 00:00:18.590
+recall checks, and a closing memory hook.
+
+00:00:19.100 --> 00:00:23.290
+Tuesday of the eighth week began for Maya
+Chen with a request that Priya, the
+
+00:00:23.290 --> 00:00:26.120
+director, had made in a meeting on Monday
+afternoon.
+
+00:00:26.933 --> 00:00:31.433
+Walk through this diagram: process flow:
+from a word heard in a review to a
+
+00:00:31.433 --> 00:00:35.873
+decision the room can act on. Trace how
+each step connects directly to the
+
+00:00:35.873 --> 00:00:37.613
+chapter's design constraints.
+
+00:00:48.433 --> 00:00:52.256
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:52.256 --> 00:00:53.413
+modes before moving on.
+
+00:00:54.567 --> 00:00:59.245
+Walk through this diagram: memory aid: the
+four walls of containment and the failure
+
+00:00:59.245 --> 00:01:03.589
+each one is chosen for. Trace how each
+step connects directly to the chapter's
+
+00:01:03.589 --> 00:01:04.647
+design constraints.
+
+00:01:15.133 --> 00:01:19.700
+Walk through this diagram: decision flow:
+when a consumer cannot keep up, who
+
+00:01:19.700 --> 00:01:23.792
+waits?. Trace how each step connects
+directly to the chapter's design
+
+00:01:23.792 --> 00:01:24.503
+constraints.
+
+00:01:35.333 --> 00:01:39.203
+A blast radius is not a property of a
+component in isolation.
+
+00:01:40.367 --> 00:01:44.787
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:44.787 --> 00:01:45.907
+Plain-English first?
+
+00:01:53.300 --> 00:01:57.072
+Tuesday of the eighth week began for Maya
+Chen with a request that Priya, the
+
+00:01:57.072 --> 00:01:59.620
+director, had made in a meeting on Monday
+afternoon.
+
+00:02:00.833 --> 00:02:05.817
+The two programs below are offline toys.
+They use only the standard library, have
+
+00:02:05.817 --> 00:02:10.123
+no clock, no network and no random draws,
+and every input is Declared.
+
+00:02:11.267 --> 00:02:15.311
+They are not kit programs and own no
+figure; they exist so that the habit and
+
+00:02:15.311 --> 00:02:16.887
+three of the words can be run.
+
+00:02:18.067 --> 00:02:22.005
+Use the precise word when the room shares
+its meaning or when you have given the
+
+00:02:22.005 --> 00:02:25.944
+plain sentence first and can attach a
+number to it. Use the three-sentence habit
+
+00:02:25.944 --> 00:02:28.947
+for every word that arrives in a document
+for the first time.
+
+00:02:30.067 --> 00:02:34.269
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:34.269 --> 00:02:35.877
+failure modes before moving on.
+
+00:02:37.033 --> 00:02:41.871
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:41.871 --> 00:02:43.383
+focus on / what to avoid?
+
+00:02:50.767 --> 00:02:54.663
+Use the precise word when the room shares
+its meaning or when you have given the
+
+00:02:54.663 --> 00:02:57.147
+plain sentence first and can attach a
+number to it.
+
+00:02:58.333 --> 00:03:03.209
+Close the page and answer from memory.
+What are the three sentences of the habit,
+
+00:03:03.209 --> 00:03:07.783
+and what does each do (the word, the plain
+meaning, the cost with a number)?
+
+00:03:08.933 --> 00:03:14.763
+What does a cell, a bulkhead, a feature
+flag and a canary each put a wall between,
+
+00:03:14.763 --> 00:03:20.236
+and what are the blast radius shares for
+1, 4, 10, 20 and 100 cells of 12,000
+
+00:03:20.236 --> 00:03:22.653
+tenants (customers, kinds of work.
+
+00:03:23.833 --> 00:03:29.142
+Lock 7.5 Architecture Jargon Mastery:
+Saying the Right Word and Explaining It in
+
+00:03:29.142 --> 00:03:34.650
+Plain Language in with the memory hook J,
+M, S, R. J stands for Jargon: clarify the
+
+00:03:34.650 --> 00:03:39.693
+core workload requirements and boundaries.
+M stands for Mastery: compare the
+
+00:03:39.693 --> 00:03:44.935
+architectural trade-offs and failure
+modes. S stands for Saying: trace the end-
+
+00:03:44.935 --> 00:03:50.575
+to-end request and data flow. R stands for
+Right: validate reliability, security, and
+
+00:03:50.575 --> 00:03:51.703
+cost assumptions.
+
+00:03:52.300 --> 00:03:56.177
+Close your eyes and say J, M, S, R back to
+yourself before moving to the next
+
+00:03:56.177 --> 00:03:56.580
+chapter.

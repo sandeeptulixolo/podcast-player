@@ -1,0 +1,284 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.847
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.9
+
+00:00:05.847 --> 00:00:11.126
+Stakeholder and Executive Communication:
+The Shift from Solution Architect to
+
+00:00:11.126 --> 00:00:16.062
+Principal, Audiences, Influence,
+Storytelling and Selling Investment. We
+
+00:00:16.062 --> 00:00:21.478
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:21.478 --> 00:00:23.260
+and a closing memory hook.
+
+00:00:23.767 --> 00:00:27.282
+Wednesday began with a sentence that Maya
+Chen had written at the bottom of
+
+00:00:27.282 --> 00:00:30.938
+Tuesday's page and then underlined: the
+page is only as good as her ability to
+
+00:00:30.938 --> 00:00:32.907
+explain it to people who do not read code.
+
+00:00:33.700 --> 00:00:38.472
+Walk through this diagram: process flow:
+from a technical finding to a decision
+
+00:00:38.472 --> 00:00:43.425
+that somebody funds. Trace how each step
+connects directly to the chapter's design
+
+00:00:43.425 --> 00:00:44.150
+constraints.
+
+00:00:54.967 --> 00:00:58.936
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.936 --> 00:01:00.137
+modes before moving on.
+
+00:01:01.300 --> 00:01:06.411
+Walk through this diagram: memory aid: the
+four rungs of the communication ladder,
+
+00:01:06.411 --> 00:01:11.522
+and who each is for. Trace how each step
+connects directly to the chapter's design
+
+00:01:11.522 --> 00:01:12.270
+constraints.
+
+00:01:22.767 --> 00:01:27.188
+Walk through this diagram: memory aid: one
+architecture decision, and the question
+
+00:01:27.188 --> 00:01:31.502
+each audience asks of it. Trace how each
+step connects directly to the chapter's
+
+00:01:31.502 --> 00:01:32.527
+design constraints.
+
+00:01:43.033 --> 00:01:47.092
+Walk through this diagram: decision aid:
+the five influence levers, and the order
+
+00:01:47.092 --> 00:01:51.000
+in which a new Principal builds them.
+Trace how each step connects directly to
+
+00:01:51.000 --> 00:01:52.653
+the chapter's design constraints.
+
+00:02:03.167 --> 00:02:07.285
+Walk through this diagram: process flow:
+from a champion pilot to adoption driven
+
+00:02:07.285 --> 00:02:10.946
+by demand. Trace how each step connects
+directly to the chapter's design
+
+00:02:10.946 --> 00:02:11.557
+constraints.
+
+00:02:22.067 --> 00:02:26.509
+Walk through this diagram: decision aid:
+three options on one page, four dimensions
+
+00:02:26.509 --> 00:02:30.790
+each, one marked as the recommendation.
+Trace how each step connects directly to
+
+00:02:30.790 --> 00:02:32.557
+the chapter's design constraints.
+
+00:02:43.067 --> 00:02:46.988
+Walk through this diagram: decision aid:
+escalate, compromise or test, depending on
+
+00:02:46.988 --> 00:02:50.531
+the kind of door and the kind of
+disagreement. Trace how each step connects
+
+00:02:50.531 --> 00:02:52.657
+directly to the chapter's design
+constraints.
+
+00:03:03.167 --> 00:03:07.109
+Walk through this diagram: process flow:
+the thirty-minute review slot, with the
+
+00:03:07.109 --> 00:03:11.150
+pre-read and the follow-up that frame it.
+Trace how each step connects directly to
+
+00:03:11.150 --> 00:03:12.777
+the chapter's design constraints.
+
+00:03:23.267 --> 00:03:27.311
+Walk through this diagram: process flow:
+three weeks of pre-wiring before a formal
+
+00:03:27.311 --> 00:03:30.715
+review. Trace how each step connects
+directly to the chapter's design
+
+00:03:30.715 --> 00:03:31.307
+constraints.
+
+00:03:42.133 --> 00:03:46.012
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:46.012 --> 00:03:47.553
+failure modes before moving on.
+
+00:03:48.733 --> 00:03:53.306
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:53.306 --> 00:03:54.463
+Plain-English first?
+
+00:04:01.867 --> 00:04:05.578
+Wednesday began with a sentence that Maya
+Chen had written at the bottom of
+
+00:04:05.578 --> 00:04:09.438
+Tuesday's page and then underlined: the
+page is only as good as her ability to
+
+00:04:09.438 --> 00:04:11.517
+explain it to people who do not read code.
+
+00:04:12.733 --> 00:04:17.092
+The code of this section is one block of
+original offline code that runs and exits
+
+00:04:17.092 --> 00:04:21.237
+with status 0, plus its printed output.
+The kit of Chapter 7 has no figure for
+
+00:04:21.237 --> 00:04:25.596
+communication, so nothing here is pasted
+from it; the block is written in the same
+
+00:04:25.596 --> 00:04:29.794
+style, using only the standard library,
+with no clock, no network and no random
+
+00:04:29.794 --> 00:04:30.113
+draws.
+
+00:04:31.233 --> 00:04:34.591
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:34.591 --> 00:04:35.313
+before moving on.
+
+00:04:36.467 --> 00:04:41.364
+Focus on the listener's decision: who must
+decide, what they fear and what they will
+
+00:04:41.364 --> 00:04:46.203
+do on Monday if they agree. Focus on the
+order of the sentences, consequence before
+
+00:04:46.203 --> 00:04:47.777
+mechanism and the ask last.
+
+00:04:48.900 --> 00:04:52.778
+Focus on a single unit cost for an
+engineer-year, stated once and reused in
+
+00:04:52.778 --> 00:04:56.450
+every line, and on separating the firm
+numbers from the estimated ones.
+
+00:04:57.633 --> 00:05:02.129
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:02.129 --> 00:05:03.533
+focus on / what to avoid?
+
+00:05:10.933 --> 00:05:15.506
+Focus on the listener's decision: who must
+decide, what they fear and what they will
+
+00:05:15.506 --> 00:05:20.024
+do on Monday if they agree. Focus on the
+order of the sentences, consequence before
+
+00:05:20.024 --> 00:05:21.493
+mechanism and the ask last.
+
+00:05:22.700 --> 00:05:27.065
+Close the page and answer from memory.
+What are the four things an interviewer
+
+00:05:27.065 --> 00:05:31.430
+looks for in an executive-communication
+answer, and what is the trap (audience
+
+00:05:31.430 --> 00:05:35.236
+first, consequence before mechanism,
+numbers tied to a decision with
+
+00:05:35.236 --> 00:05:38.370
+assumptions, a specific ask; the trap is
+to show depth)?
+
+00:05:39.500 --> 00:05:43.438
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:43.438 --> 00:05:44.330
+before moving on.
+
+00:05:45.500 --> 00:05:50.831
+Lock 7.9 Stakeholder and Executive
+Communication: The Shift from Solution
+
+00:05:50.831 --> 00:05:55.943
+Architect to Principal, Audiences,
+Influence, Storytelling and Selling
+
+00:05:55.943 --> 00:06:01.785
+Investment in with the memory hook S, E,
+C, S. S stands for Stakeholder: clarify
+
+00:06:01.785 --> 00:06:06.897
+the core workload requirements and
+boundaries. E stands for Executive:
+
+00:06:06.897 --> 00:06:12.959
+compare the architectural trade-offs and
+failure modes. C stands for Communication:
+
+00:06:12.959 --> 00:06:18.217
+trace the end-to-end request and data
+flow. S stands for Shift: validate
+
+00:06:18.217 --> 00:06:21.430
+reliability, security, and cost
+assumptions.
+
+00:06:22.033 --> 00:06:26.943
+Close your eyes and say S, E, C, S back to
+yourself before moving to the next
+
+00:06:26.943 --> 00:06:27.453
+chapter.

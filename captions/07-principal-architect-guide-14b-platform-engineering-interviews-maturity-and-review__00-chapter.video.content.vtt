@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.451
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.20
+
+00:00:05.451 --> 00:00:10.089
+Platform Engineering in the Interview
+Room: Question Bank, Maturity Model,
+
+00:00:10.089 --> 00:00:14.727
+Technology Radar and the Principal
+Architect Review. We cover all sections
+
+00:00:14.727 --> 00:00:19.867
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:19.867 --> 00:00:20.180
+hook.
+
+00:00:20.667 --> 00:00:25.119
+The afternoon of the same Friday was a
+different kind of work from the morning.
+
+00:00:25.119 --> 00:00:29.346
+Maya Chen had a one-page standard for the
+developer platform at Helios, the
+
+00:00:29.346 --> 00:00:34.080
+fictional enterprise of this chapter whose
+numbers are all a teaching composite, and
+
+00:00:34.080 --> 00:00:35.207
+Priya, the director.
+
+00:00:36.000 --> 00:00:40.032
+Walk through this diagram: process flow:
+how to build an answer to a platform
+
+00:00:40.032 --> 00:00:43.802
+question in the order an interviewer
+listens for it. Trace how each step
+
+00:00:43.802 --> 00:00:46.630
+connects directly to the chapter's design
+constraints.
+
+00:00:57.467 --> 00:01:01.328
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.328 --> 00:01:02.497
+modes before moving on.
+
+00:01:03.667 --> 00:01:07.837
+Walk through this diagram: decision tree:
+build it, document it, or leave it to the
+
+00:01:07.837 --> 00:01:11.254
+teams. Trace how each step connects
+directly to the chapter's design
+
+00:01:11.254 --> 00:01:11.857
+constraints.
+
+00:01:22.367 --> 00:01:26.780
+Walk through this diagram: the maturity
+ladder as a sequence of investments, and
+
+00:01:26.780 --> 00:01:31.248
+the order that goes wrong. Trace how each
+step connects directly to the chapter's
+
+00:01:31.248 --> 00:01:32.297
+design constraints.
+
+00:01:42.800 --> 00:01:47.022
+Walk through this diagram: process flow: a
+platform review that asks for evidence and
+
+00:01:47.022 --> 00:01:51.046
+ends in a signed decision. Trace how each
+step connects directly to the chapter's
+
+00:01:51.046 --> 00:01:51.990
+design constraints.
+
+00:02:02.833 --> 00:02:07.117
+The second is the number: any figure
+quoted must be declared as an assumption,
+
+00:02:07.117 --> 00:02:11.347
+shown with its arithmetic or marked as
+someone else's claim; a number with no
+
+00:02:11.347 --> 00:02:13.763
+source is the quickest way to lose the
+room.
+
+00:02:14.933 --> 00:02:19.466
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:19.466 --> 00:02:20.613
+Plain-English first?
+
+00:02:28.000 --> 00:02:31.300
+The afternoon of the same Friday was a
+different kind of work from the morning.
+
+00:02:32.500 --> 00:02:36.899
+The code of this section has three blocks.
+The first is original offline code that
+
+00:02:36.899 --> 00:02:41.137
+runs and exits with status 0: five checks
+that recompute the figures behind the
+
+00:02:41.137 --> 00:02:45.590
+answers, namely the break-even of a portal
+programme, the share of platform work an
+
+00:02:45.590 --> 00:02:46.770
+assistant could touch.
+
+00:02:47.900 --> 00:02:51.710
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:51.710 --> 00:02:52.530
+before moving on.
+
+00:02:53.700 --> 00:02:58.502
+Use the shape of this section whenever you
+are asked a platform question, in an
+
+00:02:58.502 --> 00:03:03.547
+interview or in a design review: ask who
+the users are and what they wait for, name
+
+00:03:03.547 --> 00:03:08.470
+the thinnest slice, say what is mandated,
+defaulted and free, say who runs it and
+
+00:03:08.470 --> 00:03:09.260
+how it fails.
+
+00:03:10.400 --> 00:03:14.949
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:14.949 --> 00:03:16.690
+failure modes before moving on.
+
+00:03:17.867 --> 00:03:22.461
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:22.461 --> 00:03:23.897
+focus on / what to avoid?
+
+00:03:31.300 --> 00:03:35.585
+Use the shape of this section whenever you
+are asked a platform question, in an
+
+00:03:35.585 --> 00:03:37.320
+interview or in a design review.
+
+00:03:38.533 --> 00:03:43.691
+Close the page and answer from memory.
+What are the seven steps in the order an
+
+00:03:43.691 --> 00:03:48.979
+interviewer listens for, and which one do
+weak answers skip (users and waits, the
+
+00:03:48.979 --> 00:03:54.332
+thin slice, mandated defaulted and free,
+cost and owner, failure and survival, the
+
+00:03:54.332 --> 00:03:55.833
+measure, one principle.
+
+00:03:56.967 --> 00:04:00.880
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:00.880 --> 00:04:01.767
+before moving on.
+
+00:04:02.933 --> 00:04:07.664
+Lock 7.20 Platform Engineering in the
+Interview Room: Question Bank, Maturity
+
+00:04:07.664 --> 00:04:12.701
+Model, Technology Radar and the Principal
+Architect Review in with the memory hook
+
+00:04:12.701 --> 00:04:17.432
+P, E, I, R. P stands for Platform: clarify
+the core workload requirements and
+
+00:04:17.432 --> 00:04:22.224
+boundaries. E stands for Engineering:
+compare the architectural trade-offs and
+
+00:04:22.224 --> 00:04:26.893
+failure modes. I stands for Interview:
+trace the end-to-end request and data
+
+00:04:26.893 --> 00:04:30.886
+flow. R stands for Room: validate
+reliability, security, and cost
+
+00:04:30.886 --> 00:04:31.623
+assumptions.
+
+00:04:32.233 --> 00:04:35.947
+Close your eyes and say P, E, I, R back to
+yourself before moving to the next
+
+00:04:35.947 --> 00:04:36.333
+chapter.

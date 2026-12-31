@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.621
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.14
+
+00:00:05.621 --> 00:00:10.418
+API Strategy in the Interview Room:
+Failure Cases, Question Bank, Protocol
+
+00:00:10.418 --> 00:00:15.603
+Selection and the Principal Architect
+Review. We cover all sections and diagrams
+
+00:00:15.603 --> 00:00:20.400
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:20.900 --> 00:00:25.743
+The afternoon of the same Thursday was a
+different kind of work from the morning.
+
+00:00:25.743 --> 00:00:30.526
+Maya Chen had a standard, one page long,
+that said how an interface at Helios is
+
+00:00:30.526 --> 00:00:35.130
+designed, changed, secured and finally
+switched off, and Priya, the director.
+
+00:00:35.933 --> 00:00:39.710
+Walk through this diagram: process flow:
+how to build an answer to an interface
+
+00:00:39.710 --> 00:00:43.152
+question in the order an interviewer
+listens for it. Trace how each step
+
+00:00:43.152 --> 00:00:45.733
+connects directly to the chapter's design
+constraints.
+
+00:00:56.567 --> 00:01:00.566
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.566 --> 00:01:01.777
+modes before moving on.
+
+00:01:02.933 --> 00:01:06.620
+Walk through this diagram: causes and
+repairs of the three failure cases: what
+
+00:01:06.620 --> 00:01:10.213
+was missing and what was added. Trace how
+each step connects directly to the
+
+00:01:10.213 --> 00:01:11.583
+chapter's design constraints.
+
+00:01:22.067 --> 00:01:26.131
+Walk through this diagram: decision tree:
+the order of the five questions of the
+
+00:01:26.131 --> 00:01:30.297
+selection framework. Trace how each step
+connects directly to the chapter's design
+
+00:01:30.297 --> 00:01:30.907
+constraints.
+
+00:01:41.400 --> 00:01:45.205
+Walk through this diagram: flow of a
+review: from the artifacts a team brings
+
+00:01:45.205 --> 00:01:49.159
+to a sign-off or a conditional refusal.
+Trace how each step connects directly to
+
+00:01:49.159 --> 00:01:50.790
+the chapter's design constraints.
+
+00:02:01.633 --> 00:02:05.253
+The first case is a version count that
+grew until it ruled the team.
+
+00:02:06.433 --> 00:02:10.519
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:10.519 --> 00:02:11.553
+Plain-English first?
+
+00:02:18.967 --> 00:02:22.197
+The afternoon of the same Thursday was a
+different kind of work from the morning.
+
+00:02:23.400 --> 00:02:27.866
+The code of this section has three blocks.
+The first is original offline code that
+
+00:02:27.866 --> 00:02:31.897
+runs and exits with status 0: a toy
+metering pipeline that counts repeated
+
+00:02:31.897 --> 00:02:36.090
+events once, rates the usage against a
+tiered plan in whole PLACEHOLDER minor
+
+00:02:36.090 --> 00:02:38.160
+units, checks that three counts agree.
+
+00:02:39.300 --> 00:02:42.888
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:42.888 --> 00:02:43.660
+before moving on.
+
+00:02:44.833 --> 00:02:49.966
+Use the shape of this section whenever you
+are asked an interface question, in an
+
+00:02:49.966 --> 00:02:54.719
+interview or in a design review: the
+constraint questions first, the choice
+
+00:02:54.719 --> 00:02:59.281
+with its cost, the failure mode, the
+measure and one principle. Read the
+
+00:02:59.281 --> 00:03:02.703
+failure cases for the missing policy, not
+the mistake.
+
+00:03:03.833 --> 00:03:08.634
+Use the tree for choosing a style, the
+review checklist for judging a platform,
+
+00:03:08.634 --> 00:03:13.314
+and the three phases of the scenario
+answers, discover, standardise and bring
+
+00:03:13.314 --> 00:03:15.623
+along, whenever you inherit an estate.
+
+00:03:16.800 --> 00:03:22.392
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:22.392 --> 00:03:24.140
+focus on / what to avoid?
+
+00:03:31.533 --> 00:03:35.612
+Use the shape of this section whenever you
+are asked an interface question, in an
+
+00:03:35.612 --> 00:03:37.223
+interview or in a design review.
+
+00:03:38.433 --> 00:03:42.813
+Close the page and answer from memory.
+What are the four habits that separate a
+
+00:03:42.813 --> 00:03:47.192
+strong interface answer from a weak one,
+and in what order does the tree of the
+
+00:03:47.192 --> 00:03:51.406
+selection framework ask its questions
+(constraints first, the trade-off, the
+
+00:03:51.406 --> 00:03:53.013
+failure mode and the measure.
+
+00:03:54.133 --> 00:03:57.541
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:03:57.541 --> 00:03:58.313
+before moving on.
+
+00:03:59.467 --> 00:04:04.218
+Lock 7.14 API Strategy in the Interview
+Room: Failure Cases, Question Bank,
+
+00:04:04.218 --> 00:04:09.096
+Protocol Selection and the Principal
+Architect Review in with the memory hook
+
+00:04:09.096 --> 00:04:13.973
+S, I, R, F. S stands for Strategy: clarify
+the core workload requirements and
+
+00:04:13.973 --> 00:04:18.788
+boundaries. I stands for Interview:
+compare the architectural trade-offs and
+
+00:04:18.788 --> 00:04:23.792
+failure modes. R stands for Room: trace
+the end-to-end request and data flow. F
+
+00:04:23.792 --> 00:04:28.417
+stands for Failure: validate reliability,
+security, and cost assumptions.
+
+00:04:29.000 --> 00:04:33.203
+Close your eyes and say S, I, R, F back to
+yourself before moving to the next
+
+00:04:33.203 --> 00:04:33.640
+chapter.

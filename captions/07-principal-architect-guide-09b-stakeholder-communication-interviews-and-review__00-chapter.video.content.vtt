@@ -1,0 +1,225 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.382
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.10
+
+00:00:05.382 --> 00:00:10.203
+Stakeholder Communication in the Interview
+Room: Question Bank, Junior against
+
+00:00:10.203 --> 00:00:15.147
+Principal and the Principal Architect
+Review. We cover all sections and diagrams
+
+00:00:15.147 --> 00:00:19.720
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:20.233 --> 00:00:24.723
+The afternoon belonged to the interview
+room. Maya Chen had spent the morning on
+
+00:00:24.723 --> 00:00:29.212
+how a Principal speaks to executives, and
+Priya, the director, had asked for the
+
+00:00:29.212 --> 00:00:30.783
+other half of the same work.
+
+00:00:31.600 --> 00:00:36.833
+Walk through this diagram: process flow:
+how a communication answer is built and
+
+00:00:36.833 --> 00:00:42.001
+scored, from the question to the trap.
+Trace how each step connects directly to
+
+00:00:42.001 --> 00:00:44.160
+the chapter's design constraints.
+
+00:00:55.000 --> 00:00:58.685
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.685 --> 00:00:59.800
+modes before moving on.
+
+00:01:00.967 --> 00:01:05.621
+Walk through this diagram: memory aid: the
+ten rules in three groups, and the
+
+00:01:05.621 --> 00:01:10.034
+question each group answers. Trace how
+each step connects directly to the
+
+00:01:10.034 --> 00:01:11.787
+chapter's design constraints.
+
+00:01:22.300 --> 00:01:26.652
+Walk through this diagram: process flow:
+six weeks of knowledge transfer for a
+
+00:01:26.652 --> 00:01:30.782
+departing technology officer. Trace how
+each step connects directly to the
+
+00:01:30.782 --> 00:01:32.400
+chapter's design constraints.
+
+00:01:42.900 --> 00:01:47.213
+Walk through this diagram: process flow:
+twelve months to a technical due
+
+00:01:47.213 --> 00:01:52.057
+diligence, in three phases. Trace how each
+step connects directly to the chapter's
+
+00:01:52.057 --> 00:01:53.180
+design constraints.
+
+00:02:04.000 --> 00:02:09.580
+Rule two is to lead with why and not how,
+since an enabled outcome beats a pattern
+
+00:02:09.580 --> 00:02:09.920
+name.
+
+00:02:11.100 --> 00:02:15.513
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:15.513 --> 00:02:16.630
+Plain-English first?
+
+00:02:24.033 --> 00:02:28.565
+The afternoon belonged to the interview
+room. Maya Chen had spent the morning on
+
+00:02:28.565 --> 00:02:33.097
+how a Principal speaks to executives, and
+Priya, the director, had asked for the
+
+00:02:33.097 --> 00:02:34.683
+other half of the same work.
+
+00:02:35.900 --> 00:02:40.960
+The code of this section is one block of
+original offline code that runs and exits
+
+00:02:40.960 --> 00:02:45.773
+with status 0, plus its printed output.
+The kit of Chapter 7 has no figure for
+
+00:02:45.773 --> 00:02:50.833
+communication, so nothing here is pasted
+from it; the block is written in the same
+
+00:02:50.833 --> 00:02:55.770
+style, with only the standard library, no
+clock, no network and no random draws.
+
+00:02:56.900 --> 00:03:00.578
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:00.578 --> 00:03:01.370
+before moving on.
+
+00:03:02.533 --> 00:03:07.675
+Focus on the order of an answer: the
+audience, the decision, the reasoning in
+
+00:03:07.675 --> 00:03:12.883
+their units, the options with what each
+costs, and the ask. Focus on the three
+
+00:03:12.883 --> 00:03:18.225
+signs of seniority, which are what the
+recommendation costs, the alternative you
+
+00:03:18.225 --> 00:03:21.163
+rejected and what would show you were
+wrong.
+
+00:03:22.300 --> 00:03:27.075
+Focus on recomputing every figure in your
+own answer before the interviewer does, on
+
+00:03:27.075 --> 00:03:31.623
+saying which of your numbers is soft, and
+on a principle that you can say in one
+
+00:03:31.623 --> 00:03:32.760
+sentence at the end.
+
+00:03:33.933 --> 00:03:39.480
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:39.480 --> 00:03:41.213
+focus on / what to avoid?
+
+00:03:48.600 --> 00:03:53.243
+Focus on the order of an answer: the
+audience, the decision, the reasoning in
+
+00:03:53.243 --> 00:03:56.800
+their units, the options with what each
+costs, and the ask.
+
+00:03:58.000 --> 00:04:02.743
+Close the page and answer from memory.
+What are the four things an interviewer
+
+00:04:02.743 --> 00:04:07.728
+listens for in any communication answer,
+and which three signs of seniority does a
+
+00:04:07.728 --> 00:04:12.106
+junior answer lack (audience first,
+consequence first, numbers tied to a
+
+00:04:12.106 --> 00:04:14.660
+decision with assumptions, a specific ask.
+
+00:04:15.800 --> 00:04:19.534
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:19.534 --> 00:04:20.380
+before moving on.
+
+00:04:21.533 --> 00:04:26.833
+Lock 7.10 Stakeholder Communication in the
+Interview Room: Question Bank, Junior
+
+00:04:26.833 --> 00:04:31.868
+against Principal and the Principal
+Architect Review in with the memory hook
+
+00:04:31.868 --> 00:04:37.168
+S, C, I, R. S stands for Stakeholder:
+clarify the core workload requirements and
+
+00:04:37.168 --> 00:04:42.467
+boundaries. C stands for Communication:
+compare the architectural trade-offs and
+
+00:04:42.467 --> 00:04:47.502
+failure modes. I stands for Interview:
+trace the end-to-end request and data
+
+00:04:47.502 --> 00:04:51.808
+flow. R stands for Room: validate
+reliability, security, and cost
+
+00:04:51.808 --> 00:04:52.603
+assumptions.
+
+00:04:53.200 --> 00:04:57.684
+Close your eyes and say S, C, I, R back to
+yourself before moving to the next
+
+00:04:57.684 --> 00:04:58.150
+chapter.

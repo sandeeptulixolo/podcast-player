@@ -1,0 +1,281 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.473
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.19
+
+00:00:05.473 --> 00:00:10.258
+Platform Engineering and Developer
+Experience: Internal Developer Platforms,
+
+00:00:10.258 --> 00:00:15.105
+Golden Paths, DevEx, Operating Model and
+Backstage. We cover all sections and
+
+00:00:15.105 --> 00:00:20.330
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:20.833 --> 00:00:25.439
+Friday of the eighth week began, for Maya
+Chen , with a ticket queue. Thursday had
+
+00:00:25.439 --> 00:00:29.931
+been about the interfaces, the data and
+the threats that a Principal Architect's
+
+00:00:29.931 --> 00:00:34.312
+design has to carry, and Priya, the
+director, had asked for the Friday pair to
+
+00:00:34.312 --> 00:00:38.973
+cover the thing that carries all of that
+work to production and the money it costs.
+
+00:00:39.767 --> 00:00:44.391
+Walk through this diagram: process flow:
+the road a new service travels at Helios,
+
+00:00:44.391 --> 00:00:49.016
+and where the weeks go when nobody paves
+it. Trace how each step connects directly
+
+00:00:49.016 --> 00:00:51.047
+to the chapter's design constraints.
+
+00:01:01.867 --> 00:01:05.713
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.713 --> 00:01:06.877
+modes before moving on.
+
+00:01:08.033 --> 00:01:12.202
+Walk through this diagram: decision tree:
+should this capability be built into the
+
+00:01:12.202 --> 00:01:15.863
+platform?. Trace how each step connects
+directly to the chapter's design
+
+00:01:15.863 --> 00:01:16.473
+constraints.
+
+00:01:26.967 --> 00:01:30.650
+Walk through this diagram: the three
+interaction modes and the direction a
+
+00:01:30.650 --> 00:01:34.631
+capability should travel. Trace how each
+step connects directly to the chapter's
+
+00:01:34.631 --> 00:01:35.577
+design constraints.
+
+00:01:46.067 --> 00:01:50.354
+Walk through this diagram: the adoption
+playbook: trust, evidence, expansion,
+
+00:01:50.354 --> 00:01:54.809
+sustainment, with the trap beside each.
+Trace how each step connects directly to
+
+00:01:54.809 --> 00:01:56.647
+the chapter's design constraints.
+
+00:02:07.133 --> 00:02:11.171
+Walk through this diagram: the layers of a
+platform, from the developer's front door
+
+00:02:11.171 --> 00:02:14.776
+to the cloud. Trace how each step connects
+directly to the chapter's design
+
+00:02:14.776 --> 00:02:15.353
+constraints.
+
+00:02:25.867 --> 00:02:29.995
+Walk through this diagram: a golden path
+for a new service, from the click to the
+
+00:02:29.995 --> 00:02:34.175
+first night's alert. Trace how each step
+connects directly to the chapter's design
+
+00:02:34.175 --> 00:02:34.787
+constraints.
+
+00:02:45.300 --> 00:02:49.032
+Walk through this diagram: the two loops
+of a developer's day and the budget that
+
+00:02:49.032 --> 00:02:52.857
+bounds the outer one. Trace how each step
+connects directly to the chapter's design
+
+00:02:52.857 --> 00:02:53.410
+constraints.
+
+00:03:03.900 --> 00:03:07.828
+Walk through this diagram: three depths of
+infrastructure modules, and the one
+
+00:03:07.828 --> 00:03:11.707
+parameter that decides how much of the
+lower depths is switched on. Trace how
+
+00:03:11.707 --> 00:03:14.930
+each step connects directly to the
+chapter's design constraints.
+
+00:03:25.433 --> 00:03:29.879
+Walk through this diagram: three places to
+enforce a rule, from the developer's
+
+00:03:29.879 --> 00:03:34.494
+laptop to the cluster door. Trace how each
+step connects directly to the chapter's
+
+00:03:34.494 --> 00:03:35.563
+design constraints.
+
+00:03:46.067 --> 00:03:50.571
+Walk through this diagram: a software
+template: parameters in, a registered and
+
+00:03:50.571 --> 00:03:55.132
+wired service out. Trace how each step
+connects directly to the chapter's design
+
+00:03:55.132 --> 00:03:55.817
+constraints.
+
+00:04:06.667 --> 00:04:10.581
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:04:10.581 --> 00:04:12.137
+failure modes before moving on.
+
+00:04:13.300 --> 00:04:17.617
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:17.617 --> 00:04:18.710
+Plain-English first?
+
+00:04:26.100 --> 00:04:30.180
+Friday of the eighth week began, for Maya
+Chen , with a ticket queue.
+
+00:04:31.367 --> 00:04:35.869
+The code of this section has five blocks.
+The first is original offline code that
+
+00:04:35.869 --> 00:04:40.370
+runs and exits with status 0: five small
+checks that recompute the rules of thumb
+
+00:04:40.370 --> 00:04:44.706
+of the section from Declared inputs,
+namely the size of a platform team from a
+
+00:04:44.706 --> 00:04:47.207
+developer count, a RICE ranking of a
+backlog.
+
+00:04:48.333 --> 00:04:51.724
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:51.724 --> 00:04:52.453
+before moving on.
+
+00:04:53.633 --> 00:04:57.616
+Use the shape of this section whenever you
+are asked about a platform, in an
+
+00:04:57.616 --> 00:05:01.808
+interview or in a design review: start
+with who the users are and what they wait
+
+00:05:01.808 --> 00:05:05.423
+for today, name the thinnest platform that
+removes one measured pain.
+
+00:05:06.567 --> 00:05:10.515
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:10.515 --> 00:05:12.027
+failure modes before moving on.
+
+00:05:13.200 --> 00:05:17.543
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:17.543 --> 00:05:18.900
+focus on / what to avoid?
+
+00:05:26.300 --> 00:05:29.826
+Use the shape of this section whenever you
+are asked about a platform, in an
+
+00:05:29.826 --> 00:05:31.310
+interview or in a design review.
+
+00:05:32.500 --> 00:05:37.972
+Close the page and answer from memory.
+What are the five tickets a Helios team
+
+00:05:37.972 --> 00:05:43.864
+files before its first deployment, what is
+the single change that replaced them, and
+
+00:05:43.864 --> 00:05:48.985
+which eight questions does the form ask
+(environments, network, pipeline,
+
+00:05:48.985 --> 00:05:51.300
+dashboards, scanning; a template.
+
+00:05:52.433 --> 00:05:56.917
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:56.917 --> 00:05:57.933
+before moving on.
+
+00:05:59.100 --> 00:06:04.375
+Lock 7.19 Platform Engineering and
+Developer Experience: Internal Developer
+
+00:06:04.375 --> 00:06:10.002
+Platforms, Golden Paths, DevEx, Operating
+Model and Backstage in with the memory
+
+00:06:10.002 --> 00:06:15.770
+hook P, E, D, E. P stands for Platform:
+clarify the core workload requirements and
+
+00:06:15.770 --> 00:06:21.256
+boundaries. E stands for Engineering:
+compare the architectural trade-offs and
+
+00:06:21.256 --> 00:06:26.602
+failure modes. D stands for Developer:
+trace the end-to-end request and data
+
+00:06:26.602 --> 00:06:31.596
+flow. E stands for Experience: validate
+reliability, security, and cost
+
+00:06:31.596 --> 00:06:32.440
+assumptions.
+
+00:06:33.033 --> 00:06:36.983
+Close your eyes and say P, E, D, E back to
+yourself before moving to the next
+
+00:06:36.983 --> 00:06:37.393
+chapter.

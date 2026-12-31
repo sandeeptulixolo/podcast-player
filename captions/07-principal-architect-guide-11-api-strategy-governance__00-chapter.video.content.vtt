@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.714
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.13
+
+00:00:06.714 --> 00:00:12.770
+API Strategy and Governance: API-First,
+Design, Versioning, Contract Testing,
+
+00:00:12.770 --> 00:00:19.377
+Security and Lifecycle at Scale. We cover
+all sections and diagrams in this chapter,
+
+00:00:19.377 --> 00:00:23.860
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:24.367 --> 00:00:28.460
+Maya Chen's Thursday of the eighth week
+began where Wednesday had ended, with a
+
+00:00:28.460 --> 00:00:32.656
+pile of documents that each carried one
+decision, and it turned to the thing that
+
+00:00:32.656 --> 00:00:34.677
+most of those decisions are made about.
+
+00:00:35.467 --> 00:00:40.614
+Walk through this diagram: process flow:
+from a proposed change to an interface,
+
+00:00:40.614 --> 00:00:45.762
+through classification, to a removal that
+no consumer feels. Trace how each step
+
+00:00:45.762 --> 00:00:49.237
+connects directly to the chapter's design
+constraints.
+
+00:01:00.067 --> 00:01:03.775
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.775 --> 00:01:04.897
+modes before moving on.
+
+00:01:06.067 --> 00:01:10.359
+Walk through this diagram: decision tree:
+which style of interface for which
+
+00:01:10.359 --> 00:01:14.369
+consumer. Trace how each step connects
+directly to the chapter's design
+
+00:01:14.369 --> 00:01:15.047
+constraints.
+
+00:01:25.533 --> 00:01:29.993
+Walk through this diagram: timeline of the
+earlier edition's twenty-four weeks, read
+
+00:01:29.993 --> 00:01:34.135
+against F4's burn-down. Trace how each
+step connects directly to the chapter's
+
+00:01:34.135 --> 00:01:35.143
+design constraints.
+
+00:01:45.633 --> 00:01:49.996
+Walk through this diagram: process flow:
+governing an estate without a bottleneck.
+
+00:01:49.996 --> 00:01:53.933
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:04.433 --> 00:02:08.162
+Walk through this diagram: layered
+defence: what each layer of the path
+
+00:02:08.162 --> 00:02:12.310
+checks, from the internet to the data.
+Trace how each step connects directly to
+
+00:02:12.310 --> 00:02:14.043
+the chapter's design constraints.
+
+00:02:24.867 --> 00:02:29.046
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:29.046 --> 00:02:30.707
+failure modes before moving on.
+
+00:02:31.867 --> 00:02:36.152
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:36.152 --> 00:02:37.237
+Plain-English first?
+
+00:02:44.633 --> 00:02:48.960
+Maya Chen's Thursday of the eighth week
+began where Wednesday had ended, with a
+
+00:02:48.960 --> 00:02:53.397
+pile of documents that each carried one
+decision, and it turned to the thing that
+
+00:02:53.397 --> 00:02:55.533
+most of those decisions are made about.
+
+00:02:56.733 --> 00:03:01.545
+The code of this section has three blocks.
+The first is figure F4 of the kit, pasted
+
+00:03:01.545 --> 00:03:06.184
+verbatim with its comments: it uses only
+the standard library, reads two declared
+
+00:03:06.184 --> 00:03:10.767
+versions of a payload, the fields each of
+four consumers reads, a count of forty
+
+00:03:10.767 --> 00:03:12.943
+consumers and a weekly migration rate.
+
+00:03:14.067 --> 00:03:18.050
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:18.050 --> 00:03:18.907
+before moving on.
+
+00:03:20.067 --> 00:03:24.131
+Use the whole of this section when there
+are consumers you cannot reach in an
+
+00:03:24.131 --> 00:03:28.459
+afternoon: partners under contract, public
+developers, or more teams than a single
+
+00:03:28.459 --> 00:03:32.787
+architect can keep in her head. Classify
+every change against what consumers read.
+
+00:03:33.933 --> 00:03:38.660
+Expand before you contract, announce in a
+form that tools can read, and confirm from
+
+00:03:38.660 --> 00:03:42.543
+usage records, not from a calendar, that
+the last consumer has moved.
+
+00:03:43.700 --> 00:03:48.340
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:48.340 --> 00:03:49.790
+focus on / what to avoid?
+
+00:03:57.200 --> 00:04:00.945
+Use the whole of this section when there
+are consumers you cannot reach in an
+
+00:04:00.945 --> 00:04:04.932
+afternoon: partners under contract, public
+developers, or more teams than a single
+
+00:04:04.932 --> 00:04:06.440
+architect can keep in her head.
+
+00:04:07.633 --> 00:04:11.495
+Close the page and answer from memory.
+What are the three phases of the parallel
+
+00:04:11.495 --> 00:04:15.356
+change pattern, and what does the page
+warn about skipping the last one (expand,
+
+00:04:15.356 --> 00:04:18.493
+migrate and contract; it can leave a worse
+state than the start)?
+
+00:04:19.633 --> 00:04:24.388
+In F4, how many of the four changes are
+breaking, which one looks innocent, and
+
+00:04:24.388 --> 00:04:29.204
+how many of the four consumers are broken
+(three, the tier whose type moved from
+
+00:04:29.204 --> 00:04:32.213
+integer to string, three of four or 75.0
+percent)?
+
+00:04:33.367 --> 00:04:38.042
+Lock 7.13 API Strategy and Governance:
+API-First, Design, Versioning, Contract
+
+00:04:38.042 --> 00:04:42.716
+Testing, Security and Lifecycle at Scale
+in with the memory hook S, G, F, V. S
+
+00:04:42.716 --> 00:04:47.331
+stands for Strategy: clarify the core
+workload requirements and boundaries. G
+
+00:04:47.331 --> 00:04:51.587
+stands for Governance: compare the
+architectural trade-offs and failure
+
+00:04:51.587 --> 00:04:56.621
+modes. F stands for First: trace the end-
+to-end request and data flow. V stands for
+
+00:04:56.621 --> 00:05:00.517
+Versioning: validate reliability,
+security, and cost assumptions.
+
+00:05:01.100 --> 00:05:05.213
+Close your eyes and say S, G, F, V back to
+yourself before moving to the next
+
+00:05:05.213 --> 00:05:05.640
+chapter.

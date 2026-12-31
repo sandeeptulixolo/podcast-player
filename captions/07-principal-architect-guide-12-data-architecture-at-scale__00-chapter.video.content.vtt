@@ -1,0 +1,272 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.883
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.15
+
+00:00:05.883 --> 00:00:11.129
+Data Architecture at Scale: Paradigms,
+Data Mesh, Governance, Contracts, CDC,
+
+00:00:11.129 --> 00:00:16.443
+Privacy and the Streaming Decision. We
+cover all sections and diagrams in this
+
+00:00:16.443 --> 00:00:20.940
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:21.433 --> 00:00:25.574
+Maya Chen had ended the afternoon's
+interface questions on a table, which was
+
+00:00:25.574 --> 00:00:30.145
+the data that every interface carries, and
+she spent the next hours on the paradigms,
+
+00:00:30.145 --> 00:00:34.016
+contracts and pipelines that decide
+whether that data can be trusted. An
+
+00:00:34.016 --> 00:00:38.264
+application programming interface is a
+promise about a request; the data behind
+
+00:00:38.264 --> 00:00:41.813
+it is a promise about a fact, and the two
+break in different ways.
+
+00:00:42.600 --> 00:00:46.042
+Walk through this diagram: process flow:
+the eight decisions of a data
+
+00:00:46.042 --> 00:00:49.975
+architecture, in the order a Principal
+Architect takes them. Trace how each step
+
+00:00:49.975 --> 00:00:52.630
+connects directly to the chapter's design
+constraints.
+
+00:01:03.467 --> 00:01:07.405
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.405 --> 00:01:08.597
+modes before moving on.
+
+00:01:09.767 --> 00:01:13.629
+Walk through this diagram: decision flow:
+how the number of domains and the strength
+
+00:01:13.629 --> 00:01:17.123
+of the teams choose a paradigm. Trace how
+each step connects directly to the
+
+00:01:17.123 --> 00:01:18.457
+chapter's design constraints.
+
+00:01:28.967 --> 00:01:33.133
+Walk through this diagram: memory aid: the
+layers of a data mesh and who owns each
+
+00:01:33.133 --> 00:01:37.147
+one. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:01:47.633 --> 00:01:51.587
+Walk through this diagram: process flow:
+how a record earns its way from raw to
+
+00:01:51.587 --> 00:01:55.642
+business-ready, and where bad data goes.
+Trace how each step connects directly to
+
+00:01:55.642 --> 00:01:57.293
+the chapter's design constraints.
+
+00:02:07.800 --> 00:02:11.932
+Walk through this diagram: decision flow:
+the path of a proposed schema change from
+
+00:02:11.932 --> 00:02:16.014
+pull request to production. Trace how each
+step connects directly to the chapter's
+
+00:02:16.014 --> 00:02:16.960
+design constraints.
+
+00:02:27.467 --> 00:02:30.915
+Walk through this diagram: process flow:
+from one committed change to five
+
+00:02:30.915 --> 00:02:34.690
+consumers, through the outbox and a change
+capture connector. Trace how each step
+
+00:02:34.690 --> 00:02:37.207
+connects directly to the chapter's design
+constraints.
+
+00:02:47.700 --> 00:02:51.828
+Walk through this diagram: process flow:
+one erasure request, from the request to
+
+00:02:51.828 --> 00:02:55.598
+the destroyed key and the alert for the
+silent system. Trace how each step
+
+00:02:55.598 --> 00:02:58.350
+connects directly to the chapter's design
+constraints.
+
+00:03:08.833 --> 00:03:13.422
+Walk through this diagram: memory aid:
+Lambda keeps two paths and merges them;
+
+00:03:13.422 --> 00:03:18.187
+Kappa keeps one path and replays it. Trace
+how each step connects directly to the
+
+00:03:18.187 --> 00:03:19.893
+chapter's design constraints.
+
+00:03:30.733 --> 00:03:35.070
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:35.070 --> 00:03:36.793
+failure modes before moving on.
+
+00:03:37.967 --> 00:03:42.435
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:42.435 --> 00:03:43.567
+Plain-English first?
+
+00:03:50.967 --> 00:03:54.717
+Maya Chen had ended the afternoon's
+interface questions on a table, which was
+
+00:03:54.717 --> 00:03:58.857
+the data that every interface carries, and
+she spent the next hours on the paradigms.
+
+00:04:00.067 --> 00:04:04.198
+The code of this section is three
+programs, all standard library, with no
+
+00:04:04.198 --> 00:04:08.895
+clock, no network and no random draws, and
+each exits with status zero and prints a
+
+00:04:08.895 --> 00:04:13.026
+proof. The first is figure F5 of the
+shared kit, pasted verbatim with its
+
+00:04:13.026 --> 00:04:17.723
+comments: it declares four schema versions
+and a change-event peak and prints three
+
+00:04:17.723 --> 00:04:19.817
+tables, which the section has quoted.
+
+00:04:20.933 --> 00:04:24.769
+The second and third are the section's own
+programs, with declared inputs, and the
+
+00:04:24.769 --> 00:04:26.453
+names they define are not kit names.
+
+00:04:27.633 --> 00:04:31.815
+Use the structure of this section when a
+design review, or an interview, asks you
+
+00:04:31.815 --> 00:04:35.946
+to decide where an organisation's data
+should live and who should answer for it.
+
+00:04:35.946 --> 00:04:40.179
+Start with the paradigm and say the number
+of domains, the skills of the teams and
+
+00:04:40.179 --> 00:04:44.103
+the length of the queue, because that is
+the reasoning the panel is scoring.
+
+00:04:45.233 --> 00:04:49.516
+Move to ownership and the four principles
+of the mesh only where there is a queue to
+
+00:04:49.516 --> 00:04:49.873
+remove.
+
+00:04:51.033 --> 00:04:55.399
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:55.399 --> 00:04:56.763
+focus on / what to avoid?
+
+00:05:04.167 --> 00:05:07.885
+Use the structure of this section when a
+design review, or an interview, asks you
+
+00:05:07.885 --> 00:05:11.557
+to decide where an organisation's data
+should live and who should answer for it.
+
+00:05:12.767 --> 00:05:17.910
+Close the page and answer from memory.
+Which four principles does the data mesh
+
+00:05:17.910 --> 00:05:23.249
+article state, and what does the author
+say about them together (domain ownership,
+
+00:05:23.249 --> 00:05:28.457
+data as a product, a self-serve platform
+and federated computational governance;
+
+00:05:28.457 --> 00:05:30.997
+collectively necessary and sufficient)?
+
+00:05:32.133 --> 00:05:36.404
+How do the number of domains and the
+strength of the teams choose among
+
+00:05:36.404 --> 00:05:40.433
+warehouse, lakehouse and mesh, and why can
+a mesh not be installed?
+
+00:05:41.600 --> 00:05:46.610
+Lock 7.15 Data Architecture at Scale:
+Paradigms, Data Mesh, Governance,
+
+00:05:46.610 --> 00:05:52.467
+Contracts, CDC, Privacy and the Streaming
+Decision in with the memory hook D, S, P,
+
+00:05:52.467 --> 00:05:57.971
+M. D stands for Data: clarify the core
+workload requirements and boundaries. S
+
+00:05:57.971 --> 00:06:02.628
+stands for Scale: compare the
+architectural trade-offs and failure
+
+00:06:02.628 --> 00:06:08.485
+modes. P stands for Paradigms: trace the
+end-to-end request and data flow. M stands
+
+00:06:08.485 --> 00:06:12.930
+for Mesh: validate reliability, security,
+and cost assumptions.
+
+00:06:13.533 --> 00:06:16.831
+Close your eyes and say D, S, P, M back to
+yourself before moving to the next
+
+00:06:16.831 --> 00:06:17.173
+chapter.

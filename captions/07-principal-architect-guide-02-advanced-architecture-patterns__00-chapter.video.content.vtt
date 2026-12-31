@@ -1,0 +1,332 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.220
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.2
+
+00:00:05.220 --> 00:00:10.122
+Advanced Architecture Patterns: Choosing
+Styles and Patterns for Enterprise Scale
+
+00:00:10.122 --> 00:00:14.963
+and Knowing When Not To. We cover all
+sections and diagrams in this chapter, key
+
+00:00:14.963 --> 00:00:18.170
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:18.667 --> 00:00:23.482
+On the Monday afternoon of the eighth week
+Maya Chen sat in a design review that went
+
+00:00:23.482 --> 00:00:28.298
+the way many of them go. A team at Helios,
+the fictional enterprise whose teams carry
+
+00:00:28.298 --> 00:00:32.831
+this chapter's examples and whose every
+number is a teaching composite, proposed
+
+00:00:32.831 --> 00:00:36.117
+to rebuild an order-pricing function as
+five new services.
+
+00:00:36.933 --> 00:00:41.467
+Walk through this diagram: process flow:
+pattern judgement, from a need to an
+
+00:00:41.467 --> 00:00:46.060
+adopted pattern with its price named.
+Trace how each step connects directly to
+
+00:00:46.060 --> 00:00:48.003
+the chapter's design constraints.
+
+00:00:58.500 --> 00:01:03.111
+Walk through this diagram: memory aid: the
+cart-pricing call chain, where a function
+
+00:01:03.111 --> 00:01:07.228
+call became six network calls. Trace how
+each step connects directly to the
+
+00:01:07.228 --> 00:01:08.820
+chapter's design constraints.
+
+00:01:19.667 --> 00:01:24.009
+The slides listed the patterns they would
+use, the diagrams were handsome, and
+
+00:01:24.009 --> 00:01:27.907
+nobody in the room had been asked what the
+proposal would cost to run.
+
+00:01:29.067 --> 00:01:32.981
+Walk through this diagram: structure:
+modules that own their data and meet only
+
+00:01:32.981 --> 00:01:36.797
+through public interfaces, checked by the
+build. Trace how each step connects
+
+00:01:36.797 --> 00:01:39.027
+directly to the chapter's design
+constraints.
+
+00:01:49.533 --> 00:01:53.277
+Walk through this diagram: decision flow:
+is the organisation ready for
+
+00:01:53.277 --> 00:01:57.336
+microservices, or does the next step have
+to be cheaper?. Trace how each step
+
+00:01:57.336 --> 00:02:00.183
+connects directly to the chapter's design
+constraints.
+
+00:02:10.667 --> 00:02:14.697
+Walk through this diagram: memory aid:
+three flavours of event, from a thin
+
+00:02:14.697 --> 00:02:18.728
+notice to the record of truth. Trace how
+each step connects directly to the
+
+00:02:18.728 --> 00:02:20.287
+chapter's design constraints.
+
+00:02:30.800 --> 00:02:34.615
+Walk through this diagram: structure:
+business rules at the centre, with every
+
+00:02:34.615 --> 00:02:38.626
+outside system plugged in through a port.
+Trace how each step connects directly to
+
+00:02:38.626 --> 00:02:40.240
+the chapter's design constraints.
+
+00:02:50.733 --> 00:02:54.908
+Walk through this diagram: structure: a
+router sends each tenant to one complete
+
+00:02:54.908 --> 00:02:58.925
+cell, and a shared part would defeat the
+design. Trace how each step connects
+
+00:02:58.925 --> 00:03:01.273
+directly to the chapter's design
+constraints.
+
+00:03:11.767 --> 00:03:15.879
+Walk through this diagram: structure: a
+control plane configures the sidecar
+
+00:03:15.879 --> 00:03:20.371
+proxies that carry each service's traffic.
+Trace how each step connects directly to
+
+00:03:20.371 --> 00:03:22.157
+the chapter's design constraints.
+
+00:03:32.667 --> 00:03:37.495
+Walk through this diagram: flow: commands
+change one model, a feed updates several
+
+00:03:37.495 --> 00:03:42.087
+read models, and readers see them a moment
+later. Trace how each step connects
+
+00:03:42.087 --> 00:03:44.737
+directly to the chapter's design
+constraints.
+
+00:03:55.233 --> 00:03:58.932
+Walk through this diagram: memory aid:
+state from a replay of events, and the
+
+00:03:58.932 --> 00:04:02.678
+snapshot that keeps the replay short.
+Trace how each step connects directly to
+
+00:04:02.678 --> 00:04:04.263
+the chapter's design constraints.
+
+00:04:14.767 --> 00:04:19.141
+Walk through this diagram: flow: a saga
+that fails at step four and compensates
+
+00:04:19.141 --> 00:04:23.460
+the completed steps in reverse order.
+Trace how each step connects directly to
+
+00:04:23.460 --> 00:04:25.287
+the chapter's design constraints.
+
+00:04:35.800 --> 00:04:39.416
+Walk through this diagram: flow: a
+strangler extraction, in which traffic
+
+00:04:39.416 --> 00:04:43.131
+moves in steps and every step can be
+reversed. Trace how each step connects
+
+00:04:43.131 --> 00:04:45.360
+directly to the chapter's design
+constraints.
+
+00:04:55.867 --> 00:05:00.182
+Walk through this diagram: decision flow:
+choosing patterns for a new system, from
+
+00:05:00.182 --> 00:05:04.497
+the cheapest option upward. Trace how each
+step connects directly to the chapter's
+
+00:05:04.497 --> 00:05:05.497
+design constraints.
+
+00:05:16.333 --> 00:05:20.832
+The earlier edition drew the path as an
+evolution: a plain monolith for the first
+
+00:05:20.832 --> 00:05:24.886
+engineers, a modular monolith as
+complexity grows, and microservices only
+
+00:05:24.886 --> 00:05:27.163
+when the organisation has many engineers.
+
+00:05:28.333 --> 00:05:32.834
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:05:32.834 --> 00:05:33.973
+Plain-English first?
+
+00:05:41.367 --> 00:05:45.648
+On the Monday afternoon of the eighth week
+Maya Chen sat in a design review that went
+
+00:05:45.648 --> 00:05:46.857
+the way many of them go.
+
+00:05:48.067 --> 00:05:52.438
+Two sketches follow, neither run against
+anything, since this section owns no
+
+00:05:52.438 --> 00:05:57.207
+figure of the chapter's kit. The first is
+the shape of a saga: a list of steps, each
+
+00:05:57.207 --> 00:06:00.897
+carrying its own compensation, run forward
+and undone in reverse.
+
+00:06:02.033 --> 00:06:05.981
+The second is a consumer that protects
+itself against the two things that always
+
+00:06:05.981 --> 00:06:09.633
+happen in an event-driven design,
+duplicate delivery and an event shape it
+
+00:06:09.633 --> 00:06:10.323
+does not know.
+
+00:06:11.500 --> 00:06:16.136
+Use the pattern judgement of this section
+when a team proposes a structure that will
+
+00:06:16.136 --> 00:06:20.442
+outlive the people who propose it: a split
+of a deployable into many, an event
+
+00:06:20.442 --> 00:06:25.023
+backbone, a separate read path, a mesh, a
+cell design or an agent platform. Use the
+
+00:06:25.023 --> 00:06:29.494
+question about the added failure mode at
+the beginning, the readiness list before
+
+00:06:29.494 --> 00:06:33.578
+the commitment, and the arithmetic of
+chains, volumes and sizes before the
+
+00:06:33.578 --> 00:06:34.020
+diagram.
+
+00:06:35.167 --> 00:06:39.441
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:06:39.441 --> 00:06:41.077
+failure modes before moving on.
+
+00:06:42.233 --> 00:06:46.889
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:06:46.889 --> 00:06:48.343
+focus on / what to avoid?
+
+00:06:55.733 --> 00:06:59.015
+Use the pattern judgement of this section
+when a team proposes a structure that will
+
+00:06:59.015 --> 00:07:00.343
+outlive the people who propose it.
+
+00:07:01.533 --> 00:07:05.507
+Close the page and answer from memory.
+What is the question that governs every
+
+00:07:05.507 --> 00:07:09.378
+pattern choice in this section, and what
+did the cart-pricing chain add to a
+
+00:07:09.378 --> 00:07:12.383
+function call (a failure mode and a
+latency that is a sum)?
+
+00:07:13.533 --> 00:07:17.155
+Which four conditions define a real
+microservice, and how many of the ten
+
+00:07:17.155 --> 00:07:19.933
+readiness items did the earlier edition
+ask for (seven)?
+
+00:07:21.100 --> 00:07:25.722
+Lock 7.2 Advanced Architecture Patterns:
+Choosing Styles and Patterns for
+
+00:07:25.722 --> 00:07:30.660
+Enterprise Scale and Knowing When Not To
+in with the memory hook A, P, C, S. A
+
+00:07:30.660 --> 00:07:35.535
+stands for Advanced: clarify the core
+workload requirements and boundaries. P
+
+00:07:35.535 --> 00:07:39.903
+stands for Patterns: compare the
+architectural trade-offs and failure
+
+00:07:39.903 --> 00:07:45.095
+modes. C stands for Choosing: trace the
+end-to-end request and data flow. S stands
+
+00:07:45.095 --> 00:07:49.210
+for Styles: validate reliability,
+security, and cost assumptions.
+
+00:07:49.800 --> 00:07:53.215
+Close your eyes and say A, P, C, S back to
+yourself before moving to the next
+
+00:07:53.215 --> 00:07:53.570
+chapter.

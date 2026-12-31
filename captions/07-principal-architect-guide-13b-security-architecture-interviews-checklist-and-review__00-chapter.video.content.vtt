@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.784
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.18
+
+00:00:05.784 --> 00:00:11.067
+Security Architecture in the Interview
+Room: Question Bank, Decision Checklist,
+
+00:00:11.067 --> 00:00:16.351
+Glossary and the Principal Architect
+Review. We cover all sections and diagrams
+
+00:00:16.351 --> 00:00:21.300
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:21.800 --> 00:00:26.061
+By the middle of Thursday evening Maya
+Chen had the nine-box system defended on
+
+00:00:26.061 --> 00:00:30.429
+paper, and Priya, the director, had asked
+that she test it the way a panel would.
+
+00:00:30.429 --> 00:00:34.851
+The loop that the team was building had a
+security slot of forty-five minutes, and
+
+00:00:34.851 --> 00:00:38.681
+the people who would sit in the
+interviewer's chair next month were the
+
+00:00:38.681 --> 00:00:42.240
+same people who had to be taught what a
+strong answer sounds like.
+
+00:00:43.033 --> 00:00:47.569
+Walk through this diagram: process flow:
+the seven moves of a strong security
+
+00:00:47.569 --> 00:00:52.340
+answer, in the order a panel hears them.
+Trace how each step connects directly to
+
+00:00:52.340 --> 00:00:54.283
+the chapter's design constraints.
+
+00:01:05.100 --> 00:01:08.961
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.961 --> 00:01:10.130
+modes before moving on.
+
+00:01:11.300 --> 00:01:15.627
+Walk through this diagram: decision flow:
+four questions at the start of a design,
+
+00:01:15.627 --> 00:01:19.690
+and the controls each one opens. Trace how
+each step connects directly to the
+
+00:01:19.690 --> 00:01:21.220
+chapter's design constraints.
+
+00:01:31.733 --> 00:01:36.368
+Walk through this diagram: process flow:
+the first seventy-two hours of a supply
+
+00:01:36.368 --> 00:01:41.003
+chain incident, in order. Trace how each
+step connects directly to the chapter's
+
+00:01:41.003 --> 00:01:42.103
+design constraints.
+
+00:01:52.933 --> 00:02:22.473
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:22.473 --> 00:02:34.213
+failure modes before moving on.
+
+00:02:35.367 --> 00:02:40.059
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:40.059 --> 00:02:41.247
+Plain-English first?
+
+00:02:48.633 --> 00:02:52.327
+By the middle of Thursday evening Maya
+Chen had the nine-box system defended on
+
+00:02:52.327 --> 00:02:56.113
+paper, and Priya, the director, had asked
+that she test it the way a panel would.
+
+00:02:57.300 --> 00:03:01.777
+This section carries two small programs of
+my own, neither in the kit, each offline
+
+00:03:01.777 --> 00:03:06.039
+and exiting with status zero, each with
+Declared inputs and Arithmetic on them.
+
+00:03:06.039 --> 00:03:10.462
+The first is the migration toy that the
+second worked question refers to: it steps
+
+00:03:10.462 --> 00:03:14.400
+a set of services through receiving
+identities and reports, at each step.
+
+00:03:15.533 --> 00:03:19.031
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:19.031 --> 00:03:19.783
+before moving on.
+
+00:03:20.933 --> 00:03:25.456
+Use the structure of this section when a
+panel asks a security question, in a loop
+
+00:03:25.456 --> 00:03:29.867
+or in a design review. Start by naming
+what is protected and from whom, and mark
+
+00:03:29.867 --> 00:03:32.073
+the trust boundaries the design crosses.
+
+00:03:33.200 --> 00:03:38.407
+Choose controls in pairs that do not share
+a cause, say what each costs the people
+
+00:03:38.407 --> 00:03:43.169
+who run them, and say how the design fails
+at ten times the scale and in an
+
+00:03:43.169 --> 00:03:44.630
+organisational failure.
+
+00:03:45.800 --> 00:03:50.699
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.699 --> 00:03:52.230
+focus on / what to avoid?
+
+00:03:59.633 --> 00:04:04.517
+Use the structure of this section when a
+panel asks a security question, in a loop
+
+00:04:04.517 --> 00:04:09.281
+or in a design review. Start by naming
+what is protected and from whom, and mark
+
+00:04:09.281 --> 00:04:11.663
+the trust boundaries the design crosses.
+
+00:04:12.867 --> 00:04:17.018
+Close the page and answer from memory.
+What are the seven moves of a strong
+
+00:04:17.018 --> 00:04:21.446
+security answer, and which two mistakes
+does an interviewer forgive least (asset
+
+00:04:21.446 --> 00:04:25.818
+and attacker, trust boundaries, paired
+controls, cost, failure at ten times and
+
+00:04:25.818 --> 00:04:28.697
+in people, the debt of the quick path, the
+evidence.
+
+00:04:29.833 --> 00:04:33.494
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:33.494 --> 00:04:34.323
+before moving on.
+
+00:04:35.500 --> 00:04:40.248
+Lock 7.18 Security Architecture in the
+Interview Room: Question Bank, Decision
+
+00:04:40.248 --> 00:04:44.995
+Checklist, Glossary and the Principal
+Architect Review in with the memory hook
+
+00:04:44.995 --> 00:04:49.682
+S, I, R, Q. S stands for Security: clarify
+the core workload requirements and
+
+00:04:49.682 --> 00:04:54.308
+boundaries. I stands for Interview:
+compare the architectural trade-offs and
+
+00:04:54.308 --> 00:04:59.116
+failure modes. R stands for Room: trace
+the end-to-end request and data flow. Q
+
+00:04:59.116 --> 00:05:03.620
+stands for Question: validate reliability,
+security, and cost assumptions.
+
+00:05:04.233 --> 00:05:07.395
+Close your eyes and say S, I, R, Q back to
+yourself before moving to the next
+
+00:05:07.395 --> 00:05:07.723
+chapter.

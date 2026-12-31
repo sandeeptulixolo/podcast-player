@@ -1,0 +1,266 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.691
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.4
+
+00:00:05.691 --> 00:00:11.083
+Enterprise System Design Case Studies:
+Worked Designs from Requirements to Trade-
+
+00:00:11.083 --> 00:00:16.407
+offs. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.407 --> 00:00:18.670
+checks, and a closing memory hook.
+
+00:00:19.167 --> 00:00:24.389
+Towards the end of the Monday afternoon of
+the eighth week Maya Chen had the habit
+
+00:00:24.389 --> 00:00:29.357
+from section 7.3 on paper, and she wanted
+to see it survive contact with whole
+
+00:00:29.357 --> 00:00:29.867
+systems.
+
+00:00:30.667 --> 00:00:34.964
+Walk through this diagram: process flow:
+the order in which a principal-level
+
+00:00:34.964 --> 00:00:39.205
+design is built, from requirements to a
+record. Trace how each step connects
+
+00:00:39.205 --> 00:00:41.717
+directly to the chapter's design
+constraints.
+
+00:00:52.533 --> 00:00:56.310
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:56.310 --> 00:00:57.453
+modes before moving on.
+
+00:00:58.633 --> 00:01:02.816
+Walk through this diagram: design 1: a
+regional payment cell, with the card data
+
+00:01:02.816 --> 00:01:07.156
+boundary drawn first. Trace how each step
+connects directly to the chapter's design
+
+00:01:07.156 --> 00:01:07.783
+constraints.
+
+00:01:18.300 --> 00:01:22.217
+Walk through this diagram: design 2: the
+tenant router sends each tenant to the
+
+00:01:22.217 --> 00:01:26.332
+tier that fits it, and observation moves
+tenants between tiers. Trace how each step
+
+00:01:26.332 --> 00:01:29.010
+connects directly to the chapter's design
+constraints.
+
+00:01:39.500 --> 00:01:43.457
+Walk through this diagram: design 3: edits
+are merged on the client and at the
+
+00:01:43.457 --> 00:01:47.617
+document session, and both an operation
+log and snapshots are kept. Trace how each
+
+00:01:47.617 --> 00:01:50.610
+step connects directly to the chapter's
+design constraints.
+
+00:02:01.100 --> 00:02:05.144
+Walk through this diagram: design 4:
+traffic moves a domain at a time, and a
+
+00:02:05.144 --> 00:02:09.295
+reconciliation gate decides whether to
+move more. Trace how each step connects
+
+00:02:09.295 --> 00:02:11.690
+directly to the chapter's design
+constraints.
+
+00:02:22.200 --> 00:02:26.240
+Walk through this diagram: design 5: a
+fast rule stage, a model stage, and an
+
+00:02:26.240 --> 00:02:30.069
+asynchronous pipeline that learns from
+both. Trace how each step connects
+
+00:02:30.069 --> 00:02:32.430
+directly to the chapter's design
+constraints.
+
+00:02:42.933 --> 00:02:47.187
+Walk through this diagram: design 6: a
+flash sale is absorbed at the edge and in
+
+00:02:47.187 --> 00:02:51.281
+a queue, and an order is a saga with undo
+steps. Trace how each step connects
+
+00:02:51.281 --> 00:02:53.673
+directly to the chapter's design
+constraints.
+
+00:03:04.167 --> 00:03:08.370
+Walk through this diagram: decision flow:
+which design a prompt resembles, and what
+
+00:03:08.370 --> 00:03:12.169
+to ask first. Trace how each step connects
+directly to the chapter's design
+
+00:03:12.169 --> 00:03:12.777
+constraints.
+
+00:03:23.600 --> 00:03:27.135
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:27.135 --> 00:03:28.540
+failure modes before moving on.
+
+00:03:29.700 --> 00:03:34.600
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:34.600 --> 00:03:35.840
+Plain-English first?
+
+00:03:43.233 --> 00:03:47.738
+Towards the end of the Monday afternoon of
+the eighth week Maya Chen had the habit
+
+00:03:47.738 --> 00:03:52.024
+from section 7.3 on paper, and she wanted
+to see it survive contact with whole
+
+00:03:52.024 --> 00:03:52.463
+systems.
+
+00:03:53.667 --> 00:03:58.314
+This section has no figure of the kit, so
+the code is original, offline and written
+
+00:03:58.314 --> 00:04:03.074
+for the section; both blocks run, use only
+the standard library, call no cloud and no
+
+00:04:03.074 --> 00:04:07.777
+database and exit with status 0. The first
+block is the sizing arithmetic of the six
+
+00:04:07.777 --> 00:04:12.201
+designs: each line is a Declared input
+with Arithmetic on it, and the output is
+
+00:04:12.201 --> 00:04:14.497
+the set of numbers that the prose quoted.
+
+00:04:15.633 --> 00:04:19.295
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:19.295 --> 00:04:20.083
+before moving on.
+
+00:04:21.233 --> 00:04:25.021
+Focus first on the order of the design:
+requirements and laws, numbers,
+
+00:04:25.021 --> 00:04:28.915
+boundaries, parts and data, failures,
+observation and evolution, then the
+
+00:04:28.915 --> 00:04:33.343
+record. If you follow the order, you will
+not forget a step under pressure, and the
+
+00:04:33.343 --> 00:04:34.463
+panel can follow you.
+
+00:04:35.600 --> 00:04:39.897
+Focus second on the boundary that the law
+draws before the boxes: the card data
+
+00:04:39.897 --> 00:04:42.780
+boundary, the residency cell and the
+tenant boundary.
+
+00:04:43.933 --> 00:04:48.893
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:48.893 --> 00:04:50.443
+focus on / what to avoid?
+
+00:04:57.833 --> 00:05:01.614
+Focus first on the order of the design:
+requirements and laws, numbers,
+
+00:05:01.614 --> 00:05:05.501
+boundaries, parts and data, failures,
+observation and evolution, then the
+
+00:05:05.501 --> 00:05:05.873
+record.
+
+00:05:07.067 --> 00:05:11.210
+Close the page and answer from memory.
+What are the steps of the design method,
+
+00:05:11.210 --> 00:05:13.727
+in order, and what do you draw before the
+boxes?
+
+00:05:14.867 --> 00:05:20.318
+What are the volume and the downtime
+allowed in design 1 (25.0 and 100.0
+
+00:05:20.318 --> 00:05:24.937
+megabytes a second, 2.2 terabytes a day,
+5.3 minutes a year)?
+
+00:05:26.100 --> 00:05:31.394
+Lock 7.4 Enterprise System Design Case
+Studies: Worked Designs from Requirements
+
+00:05:31.394 --> 00:05:36.820
+to Trade-offs in with the memory hook E,
+C, S, W. E stands for Enterprise: clarify
+
+00:05:36.820 --> 00:05:41.916
+the core workload requirements and
+boundaries. C stands for Case: compare the
+
+00:05:41.916 --> 00:05:46.879
+architectural trade-offs and failure
+modes. S stands for Studies: trace the
+
+00:05:46.879 --> 00:05:51.909
+end-to-end request and data flow. W stands
+for Worked: validate reliability,
+
+00:05:51.909 --> 00:05:53.960
+security, and cost assumptions.
+
+00:05:54.567 --> 00:05:59.015
+Close your eyes and say E, C, S, W back to
+yourself before moving to the next
+
+00:05:59.015 --> 00:05:59.477
+chapter.

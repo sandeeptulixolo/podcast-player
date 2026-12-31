@@ -1,0 +1,213 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.864
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.7
+
+00:00:05.864 --> 00:00:11.297
+Architecture Review Framework: Boards,
+Checklists, Decision Rights and the Cost
+
+00:00:11.297 --> 00:00:16.661
+of Review. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.661 --> 00:00:19.480
+recall checks, and a closing memory hook.
+
+00:00:19.967 --> 00:00:24.217
+It was still the Tuesday of the eighth
+week, and the day's two earlier sections,
+
+00:00:24.217 --> 00:00:28.362
+the vocabulary a board hears, which Maya
+had worked on in the morning, and the
+
+00:00:28.362 --> 00:00:31.497
+failures it remembers, which had taken the
+early afternoon.
+
+00:00:32.300 --> 00:00:36.863
+Walk through this diagram: process flow:
+from a proposed change to a recorded
+
+00:00:36.863 --> 00:00:41.544
+decision, and who is asked on the way.
+Trace how each step connects directly to
+
+00:00:41.544 --> 00:00:43.500
+the chapter's design constraints.
+
+00:00:54.333 --> 00:00:58.356
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.356 --> 00:00:59.573
+modes before moving on.
+
+00:01:00.733 --> 00:01:05.327
+Walk through this diagram: memory aid: how
+the wait explodes as the board fills, and
+
+00:01:05.327 --> 00:01:09.428
+the three levers that move it. Trace how
+each step connects directly to the
+
+00:01:09.428 --> 00:01:11.013
+chapter's design constraints.
+
+00:01:21.500 --> 00:01:26.189
+Walk through this diagram: decision tree:
+which road a decision takes, and how heavy
+
+00:01:26.189 --> 00:01:30.320
+the road is. Trace how each step connects
+directly to the chapter's design
+
+00:01:30.320 --> 00:01:30.990
+constraints.
+
+00:01:41.500 --> 00:01:45.927
+Walk through this diagram: process flow:
+where a fitness function can run, from the
+
+00:01:45.927 --> 00:01:50.140
+earliest and cheapest to the latest and
+strongest. Trace how each step connects
+
+00:01:50.140 --> 00:01:52.540
+directly to the chapter's design
+constraints.
+
+00:02:03.367 --> 00:02:07.756
+The second job is to spread knowledge, so
+that a decision made in one team becomes a
+
+00:02:07.756 --> 00:02:09.637
+precedent that other teams can find.
+
+00:02:10.800 --> 00:02:14.989
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:14.989 --> 00:02:16.050
+Plain-English first?
+
+00:02:23.467 --> 00:02:27.481
+It was still the Tuesday of the eighth
+week, and the day's two earlier sections,
+
+00:02:27.481 --> 00:02:31.396
+the vocabulary a board hears, which Maya
+had worked on in the morning, and the
+
+00:02:31.396 --> 00:02:34.357
+failures it remembers, which had taken the
+early afternoon.
+
+00:02:35.567 --> 00:02:40.275
+The code of this section has four blocks,
+and what each is matters. The first is
+
+00:02:40.275 --> 00:02:45.102
+figure F2 of the kit, pasted verbatim with
+its comments: it uses only the standard
+
+00:02:45.102 --> 00:02:49.987
+library, calls no cloud and no system, and
+prints the three tables that the section
+
+00:02:49.987 --> 00:02:54.637
+quotes, followed by one proof line that
+restates the four-requests-a-week case.
+
+00:02:55.767 --> 00:02:59.511
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:59.511 --> 00:03:00.317
+before moving on.
+
+00:03:01.500 --> 00:03:05.711
+Focus on the order of the questions a
+review asks, which is data and rules
+
+00:03:05.711 --> 00:03:08.670
+first, the qualities second and the
+technology last.
+
+00:03:09.800 --> 00:03:15.072
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:15.072 --> 00:03:17.090
+failure modes before moving on.
+
+00:03:18.267 --> 00:03:23.150
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:23.150 --> 00:03:24.677
+focus on / what to avoid?
+
+00:03:32.067 --> 00:03:36.266
+Focus on the order of the questions a
+review asks, which is data and rules
+
+00:03:36.266 --> 00:03:39.217
+first, the qualities second and the
+technology last.
+
+00:03:40.400 --> 00:03:44.932
+Close the page and answer from memory.
+What are the three jobs of a review, and
+
+00:03:44.932 --> 00:03:49.406
+which one alone makes a rubber stamp (find
+what the authors cannot see; spread
+
+00:03:49.406 --> 00:03:52.790
+knowledge; give a decision a name and an
+owner; the third)?
+
+00:03:53.933 --> 00:04:01.683
+What are the mean waits at 50, 70, 80, 90
+and 95 percent utilisation in F2, and what
+
+00:04:01.683 --> 00:04:09.248
+does the fast lane do to the wait at four
+requests a week (2.0, 4.7, 8.0, 18.0 and
+
+00:04:09.248 --> 00:04:10.263
+38.0 hours.
+
+00:04:11.433 --> 00:04:16.494
+Lock 7.7 Architecture Review Framework:
+Boards, Checklists, Decision Rights and
+
+00:04:16.494 --> 00:04:21.810
+the Cost of Review in with the memory hook
+R, F, B, C. R stands for Review: clarify
+
+00:04:21.810 --> 00:04:26.294
+the core workload requirements and
+boundaries. F stands for Framework:
+
+00:04:26.294 --> 00:04:31.547
+compare the architectural trade-offs and
+failure modes. B stands for Boards: trace
+
+00:04:31.547 --> 00:04:36.095
+the end-to-end request and data flow. C
+stands for Checklists: validate
+
+00:04:36.095 --> 00:04:38.913
+reliability, security, and cost
+assumptions.
+
+00:04:39.500 --> 00:04:44.020
+Close your eyes and say R, F, B, C back to
+yourself before moving to the next
+
+00:04:44.020 --> 00:04:44.490
+chapter.

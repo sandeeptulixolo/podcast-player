@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.420
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.8
+
+00:00:06.420 --> 00:00:12.188
+Architecture Metrics and KPIs: Delivery,
+Reliability, Cost and Architectural
+
+00:00:12.188 --> 00:00:18.564
+Health, and What Not to Measure. We cover
+all sections and diagrams in this chapter,
+
+00:00:18.564 --> 00:00:22.890
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:23.400 --> 00:00:27.837
+The board had settled how it would spend
+its hours, and Maya Chen closed the
+
+00:00:27.837 --> 00:00:32.567
+afternoon with the question that every
+review leaves behind and few organisations
+
+00:00:32.567 --> 00:00:37.179
+answer: a quarter after a design was
+approved, how would anyone know whether it
+
+00:00:37.179 --> 00:00:37.880
+was working?
+
+00:00:38.667 --> 00:00:43.173
+Walk through this diagram: process flow:
+from raw records of work to the five
+
+00:00:43.173 --> 00:00:47.973
+delivery metrics, and from the numbers to
+a decision. Trace how each step connects
+
+00:00:47.973 --> 00:00:50.607
+directly to the chapter's design
+constraints.
+
+00:01:01.433 --> 00:01:05.633
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.633 --> 00:01:06.903
+modes before moving on.
+
+00:01:08.067 --> 00:01:12.476
+Walk through this diagram: memory aid: the
+five layers of measurement, the audience
+
+00:01:12.476 --> 00:01:16.726
+of each and the direction of cause. Trace
+how each step connects directly to the
+
+00:01:16.726 --> 00:01:18.267
+chapter's design constraints.
+
+00:01:28.767 --> 00:01:35.855
+Walk through this diagram: decision flow:
+how the share of the error budget used
+
+00:01:35.855 --> 00:01:42.767
+turns into a rule about releases. Trace
+how each step connects directly to the
+
+00:01:42.767 --> 00:01:45.337
+chapter's design constraints.
+
+00:01:55.833 --> 00:01:57.239
+Walk through this diagram: decision flow:
+how a measure earns a place on a
+
+00:01:57.239 --> 00:01:58.682
+dashboard, and how it loses it. Trace how
+each step connects directly to the
+
+00:01:58.682 --> 00:01:59.233
+chapter's design constraints.
+
+00:02:10.067 --> 00:02:14.153
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:14.153 --> 00:02:15.777
+failure modes before moving on.
+
+00:02:16.933 --> 00:02:21.753
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:21.753 --> 00:02:22.973
+Plain-English first?
+
+00:02:30.367 --> 00:02:34.449
+The board had settled how it would spend
+its hours, and Maya Chen closed the
+
+00:02:34.449 --> 00:02:38.801
+afternoon with the question that every
+review leaves behind and few organisations
+
+00:02:38.801 --> 00:02:39.177
+answer.
+
+00:02:40.367 --> 00:02:45.088
+The code of this section has three blocks.
+The first is figure F3 of the kit, pasted
+
+00:02:45.088 --> 00:02:49.753
+verbatim with its comments: it uses only
+the standard library, reads a Declared log
+
+00:02:49.753 --> 00:02:54.194
+of ten deployments, and prints the two
+tables that the section quotes, the five
+
+00:02:54.194 --> 00:02:57.117
+delivery metrics for all ten rows and for
+each team.
+
+00:02:58.233 --> 00:03:01.904
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:01.904 --> 00:03:02.693
+before moving on.
+
+00:03:03.867 --> 00:03:08.660
+Focus on the causal order of the layers,
+with developer experience and structure
+
+00:03:08.660 --> 00:03:13.633
+leading and business outcomes lagging; on
+reading the delivery metrics per team and
+
+00:03:13.633 --> 00:03:17.947
+per service, because the aggregate
+describes a team that does not exist.
+
+00:03:19.067 --> 00:03:24.288
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:24.288 --> 00:03:26.287
+failure modes before moving on.
+
+00:03:27.467 --> 00:03:32.922
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:32.922 --> 00:03:34.627
+focus on / what to avoid?
+
+00:03:42.033 --> 00:03:46.399
+Focus on the causal order of the layers,
+with developer experience and structure
+
+00:03:46.399 --> 00:03:48.473
+leading and business outcomes lagging.
+
+00:03:49.667 --> 00:03:54.244
+Close the page and answer from memory.
+What are the five delivery metrics of the
+
+00:03:54.244 --> 00:03:58.707
+DORA research programme, in which two
+groups, and what did the earlier edition
+
+00:03:58.707 --> 00:04:03.171
+say instead (lead time for changes,
+deployment frequency and failed deployment
+
+00:04:03.171 --> 00:04:06.547
+recovery time; change fail rate and
+deployment rework rate.
+
+00:04:07.667 --> 00:04:11.517
+Which two things does the word DORA mean,
+and which does this section use?
+
+00:04:12.667 --> 00:04:17.368
+Lock 7.8 Architecture Metrics and KPIs:
+Delivery, Reliability, Cost and
+
+00:04:17.368 --> 00:04:22.533
+Architectural Health, and What Not to
+Measure in with the memory hook M, K, D,
+
+00:04:22.533 --> 00:04:27.897
+R. M stands for Metrics: clarify the core
+workload requirements and boundaries. K
+
+00:04:27.897 --> 00:04:33.526
+stands for Kpis: compare the architectural
+trade-offs and failure modes. D stands for
+
+00:04:33.526 --> 00:04:38.757
+Delivery: trace the end-to-end request and
+data flow. R stands for Reliability:
+
+00:04:38.757 --> 00:04:42.267
+validate reliability, security, and cost
+assumptions.
+
+00:04:42.867 --> 00:04:46.472
+Close your eyes and say M, K, D, R back to
+yourself before moving to the next
+
+00:04:46.472 --> 00:04:46.847
+chapter.

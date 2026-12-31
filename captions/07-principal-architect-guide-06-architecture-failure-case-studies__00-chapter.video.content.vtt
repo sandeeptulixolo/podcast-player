@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.629
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.6
+
+00:00:05.629 --> 00:00:10.693
+Architecture Failure Case Studies: Anatomy
+of Outages, Redesigns and What the
+
+00:00:10.693 --> 00:00:16.019
+Postmortem Missed. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.019 --> 00:00:19.110
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.600 --> 00:00:24.053
+By Tuesday afternoon of the eighth week,
+Maya Chen had the morning's vocabulary on
+
+00:00:24.053 --> 00:00:28.398
+a card and a question that the card did
+not answer: what does the board remember
+
+00:00:28.398 --> 00:00:32.308
+when the words fail? Priya, the director,
+wanted the review pack for the
+
+00:00:32.308 --> 00:00:36.489
+architecture board anchored to the
+failures that the board already carried in
+
+00:00:36.489 --> 00:00:40.562
+its head, since the board had a long
+memory for outages and a short one for
+
+00:00:40.562 --> 00:00:41.540
+design principles.
+
+00:00:42.333 --> 00:00:46.844
+Walk through this diagram: process flow:
+the anatomy of one failure, from a quiet
+
+00:00:46.844 --> 00:00:51.466
+flaw to what the review should have found.
+Trace how each step connects directly to
+
+00:00:51.466 --> 00:00:53.303
+the chapter's design constraints.
+
+00:01:04.133 --> 00:01:07.811
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.811 --> 00:01:08.923
+modes before moving on.
+
+00:01:10.100 --> 00:01:14.881
+Walk through this diagram: causal loop:
+how a read that publishes an event becomes
+
+00:01:14.881 --> 00:01:19.429
+a storm, and where the brakes go. Trace
+how each step connects directly to the
+
+00:01:19.429 --> 00:01:21.120
+chapter's design constraints.
+
+00:01:31.633 --> 00:01:35.775
+Walk through this diagram: before and
+after: a chain of eleven calls becomes
+
+00:01:35.775 --> 00:01:40.025
+three parallel branches and an event.
+Trace how each step connects directly to
+
+00:01:40.025 --> 00:01:41.823
+the chapter's design constraints.
+
+00:01:52.333 --> 00:01:56.509
+Walk through this diagram: causal chain:
+how a platform is built for imagined
+
+00:01:56.509 --> 00:02:01.011
+users, and the loop that would have saved
+it. Trace how each step connects directly
+
+00:02:01.011 --> 00:02:02.963
+to the chapter's design constraints.
+
+00:02:13.467 --> 00:02:17.870
+Walk through this diagram: accumulation:
+how many reasonable local choices add up
+
+00:02:17.870 --> 00:02:22.273
+to an exit that costs more than staying.
+Trace how each step connects directly to
+
+00:02:22.273 --> 00:02:24.067
+the chapter's design constraints.
+
+00:02:34.567 --> 00:02:38.634
+Walk through this diagram: the learning
+loop: a postmortem is only as good as the
+
+00:02:38.634 --> 00:02:42.400
+rehearsal that checks its fix. Trace how
+each step connects directly to the
+
+00:02:42.400 --> 00:02:43.857
+chapter's design constraints.
+
+00:02:54.700 --> 00:02:58.450
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:58.450 --> 00:02:59.940
+failure modes before moving on.
+
+00:03:01.100 --> 00:03:05.808
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:05.808 --> 00:03:07.000
+Plain-English first?
+
+00:03:14.400 --> 00:03:19.325
+By Tuesday afternoon of the eighth week,
+Maya Chen had the morning's vocabulary on
+
+00:03:19.325 --> 00:03:24.129
+a card and a question that the card did
+not answer: what does the board remember
+
+00:03:24.129 --> 00:03:25.330
+when the words fail?
+
+00:03:26.533 --> 00:03:31.259
+The two programs below are offline toys.
+They use only the standard library, have
+
+00:03:31.259 --> 00:03:35.343
+no clock, no network and no random draws,
+and every input is Declared.
+
+00:03:36.467 --> 00:03:37.917
+They own no figure of the kit.
+
+00:03:39.067 --> 00:03:43.527
+Use the cases as a vocabulary of patterns
+in a design review: name the pattern in
+
+00:03:43.527 --> 00:03:48.098
+plain words, ask the question that finds
+it and propose the smallest fix that moves
+
+00:03:48.098 --> 00:03:52.283
+the blast radius. Use the seven-part
+anatomy when you read a postmortem, and
+
+00:03:52.283 --> 00:03:55.257
+the six missed questions when you write or
+review one.
+
+00:03:56.400 --> 00:04:00.874
+Use the arithmetic, the chain table and
+the loop replay, when a sceptical engineer
+
+00:04:00.874 --> 00:04:04.530
+says that the design will be fine because
+each service is reliable.
+
+00:04:05.700 --> 00:04:10.287
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:10.287 --> 00:04:11.720
+focus on / what to avoid?
+
+00:04:19.133 --> 00:04:23.327
+Use the cases as a vocabulary of patterns
+in a design review: name the pattern in
+
+00:04:23.327 --> 00:04:27.623
+plain words, ask the question that finds
+it and propose the smallest fix that moves
+
+00:04:27.623 --> 00:04:28.503
+the blast radius.
+
+00:04:29.700 --> 00:04:34.735
+Close the page and answer from memory.
+What are the seven parts of the anatomy of
+
+00:04:34.735 --> 00:04:39.459
+a failure, and which is usually missing
+from a postmortem (latent condition,
+
+00:04:39.459 --> 00:04:43.872
+trigger, propagation path, amplifier,
+detection gap, response friction,
+
+00:04:43.872 --> 00:04:46.110
+organisational condition; the last)?
+
+00:04:47.233 --> 00:04:50.233
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:50.233 --> 00:04:50.913
+before moving on.
+
+00:04:52.067 --> 00:04:57.624
+Lock 7.6 Architecture Failure Case
+Studies: Anatomy of Outages, Redesigns and
+
+00:04:57.624 --> 00:05:03.036
+What the Postmortem Missed in with the
+memory hook F, C, S, A. F stands for
+
+00:05:03.036 --> 00:05:08.521
+Failure: clarify the core workload
+requirements and boundaries. C stands for
+
+00:05:08.521 --> 00:05:14.511
+Case: compare the architectural trade-offs
+and failure modes. S stands for Studies:
+
+00:05:14.511 --> 00:05:19.851
+trace the end-to-end request and data
+flow. A stands for Anatomy: validate
+
+00:05:19.851 --> 00:05:23.027
+reliability, security, and cost
+assumptions.
+
+00:05:23.633 --> 00:05:28.081
+Close your eyes and say F, C, S, A back to
+yourself before moving to the next
+
+00:05:28.081 --> 00:05:28.543
+chapter.

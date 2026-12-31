@@ -1,0 +1,264 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.017
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.12
+
+00:00:06.017 --> 00:00:11.324
+Architecture Communication Artifacts:
+Diagrams, Decision Records, Briefs and
+
+00:00:11.324 --> 00:00:17.190
+Documents that Carry a Decision. We cover
+all sections and diagrams in this chapter,
+
+00:00:17.190 --> 00:00:21.170
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:21.667 --> 00:00:25.950
+The last hours of that Wednesday began
+with a question that Priya, the director,
+
+00:00:25.950 --> 00:00:30.395
+had put to her: after the conversations of
+the day, what stays in the building when
+
+00:00:30.395 --> 00:00:34.197
+the people who had them move on? Maya Chen
+took the question literally.
+
+00:00:35.000 --> 00:00:39.652
+Walk through this diagram: process flow:
+from a decision in someone's head to an
+
+00:00:39.652 --> 00:00:44.013
+artifact that a stranger can act on next
+year. Trace how each step connects
+
+00:00:44.013 --> 00:00:46.630
+directly to the chapter's design
+constraints.
+
+00:00:57.467 --> 00:01:01.497
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.497 --> 00:01:02.717
+modes before moving on.
+
+00:01:03.867 --> 00:01:08.044
+Walk through this diagram: memory aid: the
+seven sections of a vision document and
+
+00:01:08.044 --> 00:01:12.119
+what each one stops from happening. Trace
+how each step connects directly to the
+
+00:01:12.119 --> 00:01:13.597
+chapter's design constraints.
+
+00:01:24.100 --> 00:01:28.072
+Walk through this diagram: process flow:
+the quarterly radar cycle and the four
+
+00:01:28.072 --> 00:01:32.145
+rules that keep it honest. Trace how each
+step connects directly to the chapter's
+
+00:01:32.145 --> 00:01:33.100
+design constraints.
+
+00:01:43.600 --> 00:01:47.521
+Walk through this diagram: memory aid: a
+system context picture of a payment
+
+00:01:47.521 --> 00:01:51.338
+platform, with every arrow saying what
+flows. Trace how each step connects
+
+00:01:51.338 --> 00:01:53.660
+directly to the chapter's design
+constraints.
+
+00:02:04.167 --> 00:02:08.375
+Walk through this diagram: memory aid: the
+evolution axis and what a team should do
+
+00:02:08.375 --> 00:02:12.228
+at each stage. Trace how each step
+connects directly to the chapter's design
+
+00:02:12.228 --> 00:02:12.837
+constraints.
+
+00:02:23.333 --> 00:02:27.224
+Walk through this diagram: process flow:
+the life of a decision record from draft
+
+00:02:27.224 --> 00:02:30.730
+to supersession, with the check that
+closes the loop. Trace how each step
+
+00:02:30.730 --> 00:02:33.323
+connects directly to the chapter's design
+constraints.
+
+00:02:43.833 --> 00:02:47.988
+Walk through this diagram: memory aid:
+from a capability map to an investment
+
+00:02:47.988 --> 00:02:52.035
+list, by importance, maturity and
+duplication. Trace how each step connects
+
+00:02:52.035 --> 00:02:54.463
+directly to the chapter's design
+constraints.
+
+00:03:04.967 --> 00:03:08.829
+Walk through this diagram: process flow:
+from a baseline score to a roadmap in
+
+00:03:08.829 --> 00:03:12.841
+three phases and a quarterly report. Trace
+how each step connects directly to the
+
+00:03:12.841 --> 00:03:14.277
+chapter's design constraints.
+
+00:03:25.100 --> 00:03:28.825
+The page counts and horizons are the
+earlier edition's teaching sizes
+
+00:03:28.825 --> 00:03:31.740
+(Secondary; Judgement), and a team should
+set its own.
+
+00:03:32.900 --> 00:03:37.433
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:37.433 --> 00:03:38.580
+Plain-English first?
+
+00:03:45.967 --> 00:03:50.648
+The last hours of that Wednesday began
+with a question that Priya, the director,
+
+00:03:50.648 --> 00:03:55.504
+had put to her: after the conversations of
+the day, what stays in the building when
+
+00:03:55.504 --> 00:03:57.377
+the people who had them move on?
+
+00:03:58.567 --> 00:04:03.418
+The code of this section is one program
+and several layouts. The program is
+
+00:04:03.418 --> 00:04:08.787
+original offline code that runs and exits
+with status 0: it holds four artifacts as
+
+00:04:08.787 --> 00:04:14.027
+Declared data, a decision log with its
+relationship map, a radar, a list of risks
+
+00:04:14.027 --> 00:04:18.297
+on a grid and a maturity scorecard, and
+applies one check to each.
+
+00:04:19.433 --> 00:04:22.931
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:22.931 --> 00:04:23.683
+before moving on.
+
+00:04:24.833 --> 00:04:29.104
+Focus on the reader and the decision for
+each artifact, and on keeping the set
+
+00:04:29.104 --> 00:04:33.266
+small. Give every artifact an owner that
+is a role, a review date inside the
+
+00:04:33.266 --> 00:04:37.153
+document and a place where it is found by
+someone who did not write it.
+
+00:04:38.300 --> 00:04:42.742
+Keep diagrams with the code, records
+immutable apart from their status, the
+
+00:04:42.742 --> 00:04:47.420
+radar descriptive before prescriptive and
+the heat map honest about its labels.
+
+00:04:48.600 --> 00:04:53.590
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:53.590 --> 00:04:55.150
+focus on / what to avoid?
+
+00:05:02.533 --> 00:05:06.508
+Focus on the reader and the decision for
+each artifact, and on keeping the set
+
+00:05:06.508 --> 00:05:06.813
+small.
+
+00:05:08.000 --> 00:05:12.256
+Close the page and answer from memory.
+Which artifact answers which question, and
+
+00:05:12.256 --> 00:05:16.670
+which of the five documents of the opening
+table is the shortest-lived and which the
+
+00:05:16.670 --> 00:05:17.090
+longest?
+
+00:05:18.233 --> 00:05:23.272
+What are the seven sections of a vision
+document, what does the migration path add
+
+00:05:23.272 --> 00:05:28.065
+that most documents omit, and what did the
+earlier edition's four-key habit of
+
+00:05:28.065 --> 00:05:30.523
+delivery measures become on 15 Nov 2026?
+
+00:05:31.700 --> 00:05:36.391
+Lock 7.12 Architecture Communication
+Artifacts: Diagrams, Decision Records,
+
+00:05:36.391 --> 00:05:41.394
+Briefs and Documents that Carry a Decision
+in with the memory hook C, A, D, D. C
+
+00:05:41.394 --> 00:05:46.523
+stands for Communication: clarify the core
+workload requirements and boundaries. A
+
+00:05:46.523 --> 00:05:50.901
+stands for Artifacts: compare the
+architectural trade-offs and failure
+
+00:05:50.901 --> 00:05:56.030
+modes. D stands for Diagrams: trace the
+end-to-end request and data flow. D stands
+
+00:05:56.030 --> 00:06:00.220
+for Decision: validate reliability,
+security, and cost assumptions.
+
+00:06:00.833 --> 00:06:05.163
+Close your eyes and say C, A, D, D back to
+yourself before moving to the next
+
+00:06:05.163 --> 00:06:05.613
+chapter.
