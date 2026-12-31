@@ -1,0 +1,2539 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.167
+Welcome to Chapter 23: Deploying LLM
+Applications. Across 25 sections and all
+
+00:00:06.167 --> 00:00:11.981
+125 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.981 --> 00:00:18.016
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:18.016 --> 00:00:18.310
+end.
+
+00:00:18.800 --> 00:00:24.071
+Chapter 23 opens on Sunday night with Maya
+Chen reading Friday's tuning record for
+
+00:00:24.071 --> 00:00:29.213
+her 2.4 million ticket-per-month dispute
+classifier. Priya sends one overarching
+
+00:00:29.213 --> 00:00:34.355
+question with six sub-questions: what
+happens when the new version is worse, and
+
+00:00:34.355 --> 00:00:36.990
+how safely can you ship and roll it back?
+
+00:00:37.800 --> 00:00:41.932
+Trace Maya's week turning a working
+classifier into a safe, rollback-ready
+
+00:00:41.932 --> 00:00:43.160
+production deployment.
+
+00:00:53.667 --> 00:00:57.940
+Take a look at this diagram from the book
+on 23.0 The Story That Frames This
+
+00:00:57.940 --> 00:01:02.270
+Chapter. It traces the flow starting at
+Model swap Tuesday in October, moving
+
+00:01:02.270 --> 00:01:06.656
+through 100 percent of traffic at once,
+and ending at A quarter to rebuild the
+
+00:01:06.656 --> 00:01:10.087
+pipeline. Notice how each step connects
+directly to the next.
+
+00:01:20.600 --> 00:01:25.415
+Take a look at this diagram from the book
+on One spine, and where each fact leads.
+
+00:01:25.415 --> 00:01:29.996
+It traces the flow starting at Non-
+deterministic same input, new text, moving
+
+00:01:29.996 --> 00:01:34.870
+through Tests are weaker so watch a real
+slice, and ending at A slice, a signal and
+
+00:01:34.870 --> 00:01:38.570
+a way back. Notice how each step connects
+directly to the next.
+
+00:01:49.067 --> 00:01:53.334
+Take a look at this diagram from the book
+on 23.0 The Story That Frames This
+
+00:01:53.334 --> 00:01:57.827
+Chapter. It traces the flow starting at A
+change code, prompt, model pin, moving
+
+00:01:57.827 --> 00:02:01.982
+through Send a small slice of real
+traffic, and ending at All traffic, old
+
+00:02:01.982 --> 00:02:06.587
+version kept for the way back. Notice how
+each step connects directly to the next.
+
+00:02:17.100 --> 00:02:22.266
+Take a look at this diagram from the book
+on 23.0 The Story That Frames This
+
+00:02:22.266 --> 00:02:27.635
+Chapter. It traces the flow starting at
+The tale 23.0, moving through Shape and
+
+00:02:27.635 --> 00:02:32.461
+pack 23.1 to 23.2, and ending at The
+record 23.16. Notice how each step
+
+00:02:32.461 --> 00:02:34.500
+connects directly to the next.
+
+00:02:45.000 --> 00:02:49.732
+Take a look at this diagram from the book
+on 23.0 The Story That Frames This
+
+00:02:49.732 --> 00:02:54.589
+Chapter. It traces the flow starting at A
+full cutover hits every user, moving
+
+00:02:54.589 --> 00:02:59.383
+through Slice, gate, way back 23.8 and
+23.9, and ending at One unit for every
+
+00:02:59.383 --> 00:03:03.430
+option 23.11. Notice how each step
+connects directly to the next.
+
+00:03:13.933 --> 00:03:17.915
+Take a look at this diagram from the book
+on Six kinds of numbers, and the
+
+00:03:17.915 --> 00:03:22.220
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:22.220 --> 00:03:26.579
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:26.579 --> 00:03:29.323
+Notice how each step connects directly to
+the next.
+
+00:03:40.167 --> 00:03:44.544
+Every deployment decision hangs off one
+question: what happens when the new
+
+00:03:44.544 --> 00:03:45.537
+version is worse?
+
+00:03:46.700 --> 00:03:51.662
+Chapter 23's quick-reference table packs
+54 deployment terms, labelling every
+
+00:03:51.662 --> 00:03:56.817
+figure by source—distinguishing documented
+platform facts from deterministic kit
+
+00:03:56.817 --> 00:03:57.590
+simulations.
+
+00:03:58.733 --> 00:04:02.950
+Fifty-four deployment terms map the full
+production stack with clear source labels
+
+00:04:02.950 --> 00:04:03.773
+on every figure.
+
+00:04:04.933 --> 00:04:09.572
+Before picking cloud services, ask where
+the slow work lives. Section 23.1 maps
+
+00:04:09.572 --> 00:04:14.153
+three deployment shapes—synchronous,
+streaming, and asynchronous queue—showing
+
+00:04:14.153 --> 00:04:17.793
+that your route table is the true
+architecture of the service.
+
+00:04:18.600 --> 00:04:22.799
+Design your route table first so slow
+model work never blocks fast interactive
+
+00:04:22.799 --> 00:04:23.230
+traffic.
+
+00:04:33.733 --> 00:04:38.684
+Take a look at this diagram from the book
+on 23.1 Deployment Architectures for AI
+
+00:04:38.684 --> 00:04:43.452
+Applications. It traces the flow starting
+at Monolith one process, one deploy,
+
+00:04:43.452 --> 00:04:48.158
+moving through Scales as one unit, and
+ending at Fails by silence. Notice how
+
+00:04:48.158 --> 00:04:50.603
+each step connects directly to the next.
+
+00:05:01.100 --> 00:05:05.633
+Take a look at this diagram from the book
+on 23.1 Deployment Architectures for AI
+
+00:05:05.633 --> 00:05:10.277
+Applications. It traces the flow starting
+at Router table (a lookup, not a network,
+
+00:05:10.277 --> 00:05:14.978
+moving through /classify kind — sync, and
+ending at 404 — the door is closed. Notice
+
+00:05:14.978 --> 00:05:17.440
+how each step connects directly to the
+next.
+
+00:05:27.933 --> 00:05:32.695
+Take a look at this diagram from the book
+on 23.1 Deployment Architectures for AI
+
+00:05:32.695 --> 00:05:37.163
+Applications. It traces the flow starting
+at Burst — 30 requests in the same
+
+00:05:37.163 --> 00:05:41.926
+instant, moving through Which front door?,
+and ending at 3 workers drain it, last
+
+00:05:41.926 --> 00:05:45.923
+result at 100 s. Notice how each step
+connects directly to the next.
+
+00:05:56.433 --> 00:06:00.287
+Take a look at this diagram from the book
+on Start with the monolith and keep a
+
+00:06:00.287 --> 00:06:04.091
+seam. It traces the flow starting at A
+route needs a shape, moving through Can
+
+00:06:04.091 --> 00:06:07.749
+you name a part that needs its own
+scaling?, and ending at Stay a monolith,
+
+00:06:07.749 --> 00:06:11.163
+add tracing first. Notice how each step
+connects directly to the next.
+
+00:06:22.000 --> 00:06:26.447
+Where the slow work lives defines your
+architecture—make sync, streaming, and
+
+00:06:26.447 --> 00:06:28.410
+async explicit in the route table.
+
+00:06:29.567 --> 00:06:33.721
+Containers eliminate laptop-versus-server
+drift only when built cleanly. Order
+
+00:06:33.721 --> 00:06:38.249
+layers from stable to volatile, use a two-
+stage build to leave compilers behind, pin
+
+00:06:38.249 --> 00:06:42.404
+every production image by immutable
+digest, and keep secrets completely out of
+
+00:06:42.404 --> 00:06:42.937
+the image.
+
+00:06:43.733 --> 00:06:48.883
+Build two-stage containers ordered for
+caching, pinned by digest, and completely
+
+00:06:48.883 --> 00:06:49.913
+free of secrets.
+
+00:07:00.400 --> 00:07:05.615
+Take a look at this diagram from the book
+on An image is a stack of layers, and
+
+00:07:05.615 --> 00:07:11.027
+order is cost. It traces the flow starting
+at One line of Python is edited, moving
+
+00:07:11.027 --> 00:07:16.374
+through Order of the layers?, and ending
+at Rebuild 306.0 s — 4 layers run again.
+
+00:07:16.374 --> 00:07:19.740
+Notice how each step connects directly to
+the next.
+
+00:07:30.233 --> 00:07:34.818
+Take a look at this diagram from the book
+on Two stages leave the compilers behind.
+
+00:07:34.818 --> 00:07:38.905
+It traces the flow starting at A
+production Dockerfile, moving through Two
+
+00:07:38.905 --> 00:07:43.490
+stages, and ending at Clean stop, and the
+cluster does the copying. Notice how each
+
+00:07:43.490 --> 00:07:45.423
+step connects directly to the next.
+
+00:07:55.933 --> 00:08:00.625
+Take a look at this diagram from the book
+on 23.2 Containerization with Docker. It
+
+00:08:00.625 --> 00:08:05.259
+traces the flow starting at Where will
+this container run?, moving through Does a
+
+00:08:05.259 --> 00:08:09.951
+cluster replicate containers?, and ending
+at Restart policy lives in the container
+
+00:08:09.951 --> 00:08:13.383
+runtime. Notice how each step connects
+directly to the next.
+
+00:08:23.867 --> 00:08:28.272
+Take a look at this diagram from the book
+on Who can read the image. It traces the
+
+00:08:28.272 --> 00:08:32.462
+flow starting at A provider key, moving
+through Pasted into a config file, and
+
+00:08:32.462 --> 00:08:36.437
+ending at In no layer. Notice how each
+step connects directly to the next.
+
+00:08:46.933 --> 00:08:51.886
+Take a look at this diagram from the book
+on 23.2 Containerization with Docker. It
+
+00:08:51.886 --> 00:08:56.174
+traces the flow starting at A change
+reaches the gate, moving through A
+
+00:08:56.174 --> 00:09:01.126
+credential-shaped line in the config?, and
+ending at proceed (section 23.9. Notice
+
+00:09:01.126 --> 00:09:03.783
+how each step connects directly to the
+next.
+
+00:09:14.600 --> 00:09:19.437
+Leave compilers behind in stage one, pin
+images by digest, and never bake a secret
+
+00:09:19.437 --> 00:09:20.440
+into a container.
+
+00:09:21.600 --> 00:09:27.021
+An image does nothing until a web service
+listens inside it. Section 23.3 builds LLM
+
+00:09:27.021 --> 00:09:32.119
+services in FastAPI around one core rule—a
+wait should be an await—pairing non-
+
+00:09:32.119 --> 00:09:36.830
+blocking async clients with strict schema
+validation and clean streaming.
+
+00:09:37.633 --> 00:09:42.710
+Make every upstream LLM wait a true async
+await so one slow call never stalls your
+
+00:09:42.710 --> 00:09:43.143
+worker.
+
+00:09:53.633 --> 00:09:58.688
+Take a look at this diagram from the book
+on A wait should be an await. It traces
+
+00:09:58.688 --> 00:10:03.431
+the flow starting at Synchronous worker
+holds the thread for the whole call,
+
+00:10:03.431 --> 00:10:08.611
+moving through 4 workers, 4 calls of 20 s
+in flight, and ending at One worker holds
+
+00:10:08.611 --> 00:10:13.353
+many calls open at once. Notice how each
+step connects directly to the next.
+
+00:10:23.867 --> 00:10:28.057
+Take a look at this diagram from the book
+on 23.3 FastAPI for Serving LLM
+
+00:10:28.057 --> 00:10:32.878
+Applications. It traces the flow starting
+at Handler must wait for something, moving
+
+00:10:32.878 --> 00:10:37.298
+through What is it waiting for?, and
+ending at Fix the client, not the server
+
+00:10:37.298 --> 00:10:40.627
+count. Notice how each step connects
+directly to the next.
+
+00:10:51.133 --> 00:10:56.890
+Take a look at this diagram from the book
+on What the user sees first. It traces the
+
+00:10:56.890 --> 00:11:02.509
+flow starting at One answer of 120 tokens
+0.8 s to the first token, moving through
+
+00:11:02.509 --> 00:11:08.128
+Stream passed on at once, and ending at
+Last text at 3.800 s on every path. Notice
+
+00:11:08.128 --> 00:11:11.143
+how each step connects directly to the
+next.
+
+00:11:21.633 --> 00:11:26.598
+Take a look at this diagram from the book
+on 23.3 FastAPI for Serving LLM
+
+00:11:26.598 --> 00:11:32.107
+Applications. It traces the flow starting
+at User closes the tab at 3.0 s, moving
+
+00:11:32.107 --> 00:11:37.685
+through 88 of 600 tokens exist by then,
+and ending at Cost stops within one token.
+
+00:11:37.685 --> 00:11:41.153
+Notice how each step connects directly to
+the next.
+
+00:11:51.667 --> 00:11:56.834
+Take a look at this diagram from the book
+on Alive, ready and draining. It traces
+
+00:11:56.834 --> 00:12:02.256
+the flow starting at Loading — healthz 200
+readyz 503, moving through Ready — healthz
+
+00:12:02.256 --> 00:12:07.295
+200 readyz 200, and ending at Exit — the
+platform restarts the copy. Notice how
+
+00:12:07.295 --> 00:12:09.847
+each step connects directly to the next.
+
+00:12:20.333 --> 00:12:24.830
+Take a look at this diagram from the book
+on The process model and the reverse
+
+00:12:24.830 --> 00:12:29.500
+proxy. It traces the flow starting at User
+or ticket tool, moving through Reverse
+
+00:12:29.500 --> 00:12:34.342
+proxy TLS, limits, logs, spreads load, and
+ending at Readiness route tells the proxy
+
+00:12:34.342 --> 00:12:38.723
+and the cluster to wait. Notice how each
+step connects directly to the next.
+
+00:12:49.567 --> 00:12:54.641
+In FastAPI for LLMs, every network wait
+must be an await—never block the event
+
+00:12:54.641 --> 00:12:54.967
+loop.
+
+00:12:56.133 --> 00:13:00.590
+Why should production LLM containers use
+two-stage Docker builds pinned by
+
+00:13:00.590 --> 00:13:01.613
+immutable digest?
+
+00:13:09.000 --> 00:13:13.702
+Two-stage builds strip out compilers and
+build tools to shrink runtime images and
+
+00:13:13.702 --> 00:13:18.521
+attack surface, while pinning by immutable
+digest guarantees every replica runs the
+
+00:13:18.521 --> 00:13:19.740
+exact verified build.
+
+00:13:20.933 --> 00:13:25.938
+Every load-balancing rule is a bet about
+request duration. Because LLM calls vary
+
+00:13:25.938 --> 00:13:30.077
+wildly in length, plain round-robin traps
+fast requests behind slow
+
+00:13:30.077 --> 00:13:35.143
+generations—making least-connections a far
+safer default across multiple replicas.
+
+00:13:35.933 --> 00:13:40.356
+Switch from round-robin to least-
+connections so variable LLM durations stop
+
+00:13:40.356 --> 00:13:42.043
+creating head-of-line queues.
+
+00:13:52.533 --> 00:13:57.392
+Take a look at this diagram from the book
+on The rule is a bet about how long
+
+00:13:57.392 --> 00:14:02.565
+requests take. It traces the flow starting
+at Request 3 arrives at 18 s, 35.1 s of
+
+00:14:02.565 --> 00:14:07.865
+work, moving through Round-robin — next in
+turn is app-1, and ending at Waits 0.0 s.
+
+00:14:07.865 --> 00:14:11.083
+Notice how each step connects directly to
+the next.
+
+00:14:21.600 --> 00:14:26.815
+Take a look at this diagram from the book
+on 23.4 Load Balancing Strategies. It
+
+00:14:26.815 --> 00:14:31.898
+traces the flow starting at LLM load
+balancer, moving through leastconn count
+
+00:14:31.898 --> 00:14:37.179
+open connections, and ending at A 43.6 s
+request is not cut (F1. Notice how each
+
+00:14:37.179 --> 00:14:39.490
+step connects directly to the next.
+
+00:14:50.000 --> 00:14:54.880
+Take a look at this diagram from the book
+on The trap in preferring idle backends.
+
+00:14:54.880 --> 00:14:59.343
+It traces the flow starting at app-2
+starts failing every request in 0.1 s,
+
+00:14:59.343 --> 00:15:04.282
+moving through Its open connections fall
+to 0, and ending at 8 errors, then traffic
+
+00:15:04.282 --> 00:15:08.090
+flows again. Notice how each step connects
+directly to the next.
+
+00:15:18.600 --> 00:15:23.033
+Take a look at this diagram from the book
+on Which layer owns the balancer. It
+
+00:15:23.033 --> 00:15:27.239
+traces the flow starting at Where do the
+copies run?, moving through Which
+
+00:15:27.239 --> 00:15:31.957
+platform?, and ending at Keep the rule —
+fewest open connections and an. Notice how
+
+00:15:31.957 --> 00:15:34.230
+each step connects directly to the next.
+
+00:15:45.067 --> 00:15:50.919
+Round-robin assumes equal work; LLM calls
+vary wildly, so route by least-connections
+
+00:15:50.919 --> 00:15:51.477
+instead.
+
+00:15:52.633 --> 00:15:57.553
+When hosting a model yourself, hourly
+instance price misleads: per hour is not
+
+00:15:57.553 --> 00:16:02.851
+per answer. Because machines come in whole
+numbers, measure throughput, p95 latency,
+
+00:16:02.851 --> 00:16:08.023
+and night-time idle utilisation to compare
+real cost per answer on GPU versus CPU.
+
+00:16:08.833 --> 00:16:13.823
+Compare GPU and CPU on real cost per
+answer at your actual traffic curve, not
+
+00:16:13.823 --> 00:16:15.183
+hourly sticker rates.
+
+00:16:25.700 --> 00:16:31.616
+Take a look at this diagram from the book
+on Per hour is not per answer. It traces
+
+00:16:31.616 --> 00:16:37.388
+the flow starting at GPU instance — 1.0
+unit an hour, moving through 60 tokens a
+
+00:16:37.388 --> 00:16:43.016
+second = 60.0 per unit, and ending at
+326.40 units a day. Notice how each step
+
+00:16:43.016 --> 00:16:45.180
+connects directly to the next.
+
+00:16:55.667 --> 00:17:00.015
+Take a look at this diagram from the book
+on Machines come in whole numbers. It
+
+00:17:00.015 --> 00:17:04.308
+traces the flow starting at Demand in
+tokens per second, moving through Divide
+
+00:17:04.308 --> 00:17:08.656
+by one instance's speed, and ending at The
+GPU is cheaper. Notice how each step
+
+00:17:08.656 --> 00:17:10.307
+connects directly to the next.
+
+00:17:20.800 --> 00:17:26.760
+Take a look at this diagram from the book
+on Memory first: does it fit. It traces
+
+00:17:26.760 --> 00:17:32.352
+the flow starting at 24 GB card, 90
+percent usable = 21.6 GB, moving through
+
+00:17:32.352 --> 00:17:38.385
+16-bit weights — 16.0 GB, and ending at
+17.6 GB left — 65 answers. Notice how each
+
+00:17:38.385 --> 00:17:40.960
+step connects directly to the next.
+
+00:17:51.467 --> 00:17:56.018
+Take a look at this diagram from the book
+on 23.5 GPU vs CPU Inference. It traces
+
+00:17:56.018 --> 00:18:00.344
+the flow starting at Fleet table — tokens
+per second per unit, moving through
+
+00:18:00.344 --> 00:18:04.277
+Reading the ticket is not counted, and
+ending at No managed API in the
+
+00:18:04.277 --> 00:18:07.817
+comparison. Notice how each step connects
+directly to the next.
+
+00:18:18.333 --> 00:18:23.470
+Take a look at this diagram from the book
+on When a CPU is the right machine. It
+
+00:18:23.470 --> 00:18:28.606
+traces the flow starting at One case —
+tokens, demand, who waits, moving through
+
+00:18:28.606 --> 00:18:33.807
+Does a person wait?, and ending at GPU —
+allowed but dearer. Notice how each step
+
+00:18:33.807 --> 00:18:35.733
+connects directly to the next.
+
+00:18:46.567 --> 00:18:51.585
+Per hour is not per answer—account for
+whole machines and idle hours before
+
+00:18:51.585 --> 00:18:52.857
+picking GPU or CPU.
+
+00:18:54.033 --> 00:18:58.338
+Why does least-connections outperform
+round-robin for load balancing LLM
+
+00:18:58.338 --> 00:18:59.473
+inference replicas?
+
+00:19:06.867 --> 00:19:11.347
+Because LLM response lengths vary wildly.
+Round-robin traps fast calls behind a
+
+00:19:11.347 --> 00:19:15.828
+replica busy with a huge generation, while
+least-connections steers new work to
+
+00:19:15.828 --> 00:19:18.437
+whichever replica has the fewest active
+calls.
+
+00:19:19.633 --> 00:19:24.839
+Serverless promises to erase idle 3 a.m.
+compute bills, but it swaps idle cost for
+
+00:19:24.839 --> 00:19:29.917
+cold-start delays and higher active rates.
+Crucially, cold starts depend on your
+
+00:19:29.917 --> 00:19:34.995
+traffic's arrival pattern rather than raw
+volume, so test burst behaviour before
+
+00:19:34.995 --> 00:19:35.693
+committing.
+
+00:19:36.500 --> 00:19:41.589
+Evaluate serverless on your exact traffic
+arrival pattern—not just average monthly
+
+00:19:41.589 --> 00:19:42.520
+request volume.
+
+00:19:53.033 --> 00:19:58.409
+Take a look at this diagram from the book
+on Cold starts depend on the arrival
+
+00:19:58.409 --> 00:20:03.785
+pattern, not on the volume. It traces the
+flow starting at Same function — 8 s
+
+00:20:03.785 --> 00:20:08.886
+start, 2 s work, kept 300 s, moving
+through Sporadic, every 600 s — 6 of 6
+
+00:20:08.886 --> 00:20:13.986
+cold, and ending at p95 2.0 s at 0.42
+units. Notice how each step connects
+
+00:20:13.986 --> 00:20:15.433
+directly to the next.
+
+00:20:25.933 --> 00:20:31.654
+Take a look at this diagram from the book
+on 23.6 Serverless Deployment. It traces
+
+00:20:31.654 --> 00:20:37.374
+the flow starting at 20 requests, instance
+kept 300 s, moving through Gap of 60 to
+
+00:20:37.374 --> 00:20:43.025
+302 s, and ending at 20 of 20 cold. Notice
+how each step connects directly to the
+
+00:20:43.025 --> 00:20:43.373
+next.
+
+00:20:53.867 --> 00:20:58.662
+Take a look at this diagram from the book
+on Keeping an instance warm. It traces the
+
+00:20:58.662 --> 00:21:03.286
+flow starting at Instance starts (a cold
+start, moving through Client built once,
+
+00:21:03.286 --> 00:21:08.138
+outside the handler, and ending at 200, or
+429, or 500. Notice how each step connects
+
+00:21:08.138 --> 00:21:09.337
+directly to the next.
+
+00:21:19.833 --> 00:21:25.307
+Take a look at this diagram from the book
+on 23.6 Serverless Deployment. It traces
+
+00:21:25.307 --> 00:21:30.515
+the flow starting at Expected answer
+length in tokens, moving through Needed =
+
+00:21:30.515 --> 00:21:35.989
+8 s start + tokens x 25 ms, and ending at
+Return a job id; a worker answers later.
+
+00:21:35.989 --> 00:21:39.393
+Notice how each step connects directly to
+the next.
+
+00:21:49.900 --> 00:21:55.211
+Take a look at this diagram from the book
+on The break-even. It traces the flow
+
+00:21:55.211 --> 00:22:00.791
+starting at Always-on instance — 0.5 x 720
+= 360 units, moving through Compare with
+
+00:22:00.791 --> 00:22:06.438
+requests x 0.0004, and ending at Always-on
+is cheaper. Notice how each step connects
+
+00:22:06.438 --> 00:22:07.850
+directly to the next.
+
+00:22:18.367 --> 00:22:23.673
+Take a look at this diagram from the book
+on 23.6 Serverless Deployment. It traces
+
+00:22:23.673 --> 00:22:28.720
+the flow starting at A path to deploy,
+moving through Can one request run past
+
+00:22:28.720 --> 00:22:33.897
+the time limit?, and ending at Containers,
+or kept instances at a standing cost.
+
+00:22:33.897 --> 00:22:37.197
+Notice how each step connects directly to
+the next.
+
+00:22:48.033 --> 00:22:52.224
+Serverless trades idle night bills for
+cold starts—and your arrival pattern
+
+00:22:52.224 --> 00:22:54.123
+decides how often users feel them.
+
+00:22:55.300 --> 00:22:59.519
+Running one container is easy; keeping a
+fleet healthy without cutting active
+
+00:22:59.519 --> 00:23:03.738
+streams takes Kubernetes. Wire all three
+probes—startup for slow model loads,
+
+00:23:03.738 --> 00:23:07.957
+readiness before traffic, liveness for
+stuck pods—and drain in-flight streams
+
+00:23:07.957 --> 00:23:09.820
+gracefully during rolling updates.
+
+00:23:10.633 --> 00:23:15.298
+Give each of the three Kubernetes probes
+its exact job so model loads and live
+
+00:23:15.298 --> 00:23:16.913
+streams stay uninterrupted.
+
+00:23:27.400 --> 00:23:32.208
+Take a look at this diagram from the book
+on Three probes, three jobs. It traces the
+
+00:23:32.208 --> 00:23:36.673
+flow starting at One container in a pod,
+moving through Startup probe — has it
+
+00:23:36.673 --> 00:23:41.480
+finished starting?, and ending at Fails —
+leaves the Service, no restart. Notice how
+
+00:23:41.480 --> 00:23:43.770
+each step connects directly to the next.
+
+00:23:54.267 --> 00:23:59.728
+Take a look at this diagram from the book
+on 23.7 Kubernetes for AI Workloads. It
+
+00:23:59.728 --> 00:24:05.323
+traces the flow starting at Second 0 — the
+model starts to load, needs 90 s, moving
+
+00:24:05.323 --> 00:24:10.919
+through Second 30 — first liveness check
+fails, still loading, and ending at Second
+
+00:24:10.919 --> 00:24:15.841
+90 — first ready, 510 s served, 0
+restarts. Notice how each step connects
+
+00:24:15.841 --> 00:24:17.257
+directly to the next.
+
+00:24:27.767 --> 00:24:32.448
+Take a look at this diagram from the book
+on 23.7 Kubernetes for AI Workloads. It
+
+00:24:32.448 --> 00:24:36.840
+traces the flow starting at A check
+someone wants in a probe, moving through
+
+00:24:36.840 --> 00:24:41.464
+Can a restart of this pod fix what it
+finds?, and ending at Leave it out. Notice
+
+00:24:41.464 --> 00:24:44.007
+how each step connects directly to the
+next.
+
+00:24:54.500 --> 00:24:59.284
+Take a look at this diagram from the book
+on 23.7 Kubernetes for AI Workloads. It
+
+00:24:59.284 --> 00:25:04.010
+traces the flow starting at Pod is told to
+stop — the grace clock starts, moving
+
+00:25:04.010 --> 00:25:08.558
+through Pre-stop hook runs, if there is
+one, and ending at SIGKILL cuts them.
+
+00:25:08.558 --> 00:25:11.570
+Notice how each step connects directly to
+the next.
+
+00:25:22.067 --> 00:25:27.576
+Take a look at this diagram from the book
+on 23.7 Kubernetes for AI Workloads. It
+
+00:25:27.576 --> 00:25:33.154
+traces the flow starting at 4 pods, 90 s
+load, 30 s drain, moving through Surge 1,
+
+00:25:33.154 --> 00:25:38.528
+unavailable 0 — 5 pods most, 4 ready, and
+ending at 240 s — needs 2 spare GPUs.
+
+00:25:38.528 --> 00:25:41.997
+Notice how each step connects directly to
+the next.
+
+00:25:52.500 --> 00:25:57.053
+Take a look at this diagram from the book
+on Autoscaling, briefly, and why the
+
+00:25:57.053 --> 00:26:01.781
+number matters more than the controller.
+It traces the flow starting at Bursts of
+
+00:26:01.781 --> 00:26:06.218
+10 requests a second on a base of 2,
+moving through CPU target, blind to the
+
+00:26:06.218 --> 00:26:11.004
+queue, and ending at 11 scale events, 209
+s over 60. Notice how each step connects
+
+00:26:11.004 --> 00:26:12.230
+directly to the next.
+
+00:26:22.733 --> 00:26:27.386
+Take a look at this diagram from the book
+on Where Maya's classifier lands. It
+
+00:26:27.386 --> 00:26:32.039
+traces the flow starting at Where should
+the container run?, moving through Do
+
+00:26:32.039 --> 00:26:36.990
+several copies have to scale and survive?,
+and ending at Kubernetes — probes, grace
+
+00:26:36.990 --> 00:26:41.463
+period, rolling update. Notice how each
+step connects directly to the next.
+
+00:26:52.300 --> 00:26:57.014
+Three probes do three distinct jobs—and
+graceful shutdown protects every active
+
+00:26:57.014 --> 00:26:57.790
+token stream.
+
+00:26:58.967 --> 00:27:02.297
+What determines how painful serverless
+cold starts will be in production?
+
+00:27:09.700 --> 00:27:13.579
+Your traffic arrival pattern, not total
+monthly volume. Quiet gaps followed by
+
+00:27:13.579 --> 00:27:17.060
+sudden bursts trigger repeated cold
+starts, which is why arrival shape
+
+00:27:17.060 --> 00:27:18.800
+determines whether serverless fits.
+
+00:27:20.000 --> 00:27:24.528
+Kubernetes will happily roll a broken
+prompt out to every pod if you let it.
+
+00:27:24.528 --> 00:27:28.997
+Section 23.8 compares four rollout
+strategies—showing how blue-green offers
+
+00:27:28.997 --> 00:27:33.882
+instant rollback via a router switch while
+canary releases stop bad changes on the
+
+00:27:33.882 --> 00:27:35.610
+first small slice of traffic.
+
+00:27:36.400 --> 00:27:42.148
+Roll out LLM changes via canary slices or
+blue-green switches so rollback takes
+
+00:27:42.148 --> 00:27:43.530
+seconds, not hours.
+
+00:27:54.033 --> 00:27:59.772
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:27:59.772 --> 00:28:05.237
+It traces the flow starting at One change
+to ship, moving through Rolling — swap
+
+00:28:05.237 --> 00:28:10.429
+pods in batches (23.7, and ending at
+Smallest exposure — weight to 0 in 5 s.
+
+00:28:10.429 --> 00:28:13.913
+Notice how each step connects directly to
+the next.
+
+00:28:24.400 --> 00:28:29.590
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:28:29.590 --> 00:28:34.657
+It traces the flow starting at Blue serves
+every user, moving through Deploy green
+
+00:28:34.657 --> 00:28:39.661
+beside it; no user traffic, and ending at
+Scale blue down after the delay. Notice
+
+00:28:39.661 --> 00:28:42.380
+how each step connects directly to the
+next.
+
+00:28:52.867 --> 00:28:58.053
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:28:58.053 --> 00:29:02.870
+It traces the flow starting at A bad class
+— 4 percent of tickets fail, moving
+
+00:29:02.870 --> 00:29:07.562
+through Full cutover — 1000 requests, 40
+bad, and ending at Rolled back at 1
+
+00:29:07.562 --> 00:29:12.317
+percent after 4 failures. Notice how each
+step connects directly to the next.
+
+00:29:22.800 --> 00:29:27.578
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:29:27.578 --> 00:29:32.242
+It traces the flow starting at A rare bad
+class has to be seen by the gate, moving
+
+00:29:32.242 --> 00:29:36.679
+through Collect a bigger sample before
+deciding, and ending at Needs the class
+
+00:29:36.679 --> 00:29:41.116
+named in the metrics (Judgement. Notice
+how each step connects directly to the
+
+00:29:41.116 --> 00:29:41.400
+next.
+
+00:29:51.900 --> 00:29:56.792
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:29:56.792 --> 00:30:01.451
+It traces the flow starting at Release 3
+of 3 is wrong, moving through Roll back
+
+00:30:01.451 --> 00:30:05.470
+the image only, and ending at A
+combination that ran together before.
+
+00:30:05.470 --> 00:30:08.440
+Notice how each step connects directly to
+the next.
+
+00:30:18.933 --> 00:30:24.351
+Take a look at this diagram from the book
+on 23.8 Blue-Green and Canary Deployments.
+
+00:30:24.351 --> 00:30:29.768
+It traces the flow starting at A class of
+4 percent fails on the new version, moving
+
+00:30:29.768 --> 00:30:35.186
+through Full cutover, rebuild — 40 + 66.7
+failed, and ending at 4.0 failed requests,
+
+00:30:35.186 --> 00:30:39.313
+5 s restore. Notice how each step connects
+directly to the next.
+
+00:30:49.800 --> 00:30:54.926
+Take a look at this diagram from the book
+on Where Maya's classifier lands. It
+
+00:30:54.926 --> 00:31:00.183
+traces the flow starting at About to ship
+a change, moving through Can it change
+
+00:31:00.183 --> 00:31:05.309
+what the model says?, and ending at
+Rolling update (23.7. Notice how each step
+
+00:31:05.309 --> 00:31:07.280
+connects directly to the next.
+
+00:31:18.100 --> 00:31:22.746
+A cluster rolls out bad changes
+faithfully—use blue-green or canary slices
+
+00:31:22.746 --> 00:31:24.190
+so rollback is instant.
+
+00:31:25.367 --> 00:31:30.206
+In an AI system, a prompt edit or model-
+pin change is a production release just
+
+00:31:30.206 --> 00:31:34.863
+like code. Section 23.9 runs every
+proposed change through six gate questions
+
+00:31:34.863 --> 00:31:39.884
+in a fixed order—either halting with one
+named reason or approving the first canary
+
+00:31:39.884 --> 00:31:40.247
+slice.
+
+00:31:41.033 --> 00:31:45.587
+Gate every code, prompt, and model change
+through six ordered checks before it
+
+00:31:45.587 --> 00:31:46.813
+touches live traffic.
+
+00:31:57.300 --> 00:32:02.065
+Take a look at this diagram from the book
+on The stages, and why the gate is the one
+
+00:32:02.065 --> 00:32:06.489
+that is left out. It traces the flow
+starting at A prompt or model-pin change,
+
+00:32:06.489 --> 00:32:10.970
+moving through Unit tests — does the code
+run?, and ending at Safe to start the
+
+00:32:10.970 --> 00:32:14.600
+first slice. Notice how each step connects
+directly to the next.
+
+00:32:25.100 --> 00:32:29.525
+Take a look at this diagram from the book
+on The kit's gate: six questions in a
+
+00:32:29.525 --> 00:32:34.173
+fixed order. It traces the flow starting
+at A release is proposed, moving through A
+
+00:32:34.173 --> 00:32:38.654
+credential in the config?, and ending at
+Go on to the checks that need evidence.
+
+00:32:38.654 --> 00:32:41.510
+Notice how each step connects directly to
+the next.
+
+00:32:52.000 --> 00:32:56.339
+Take a look at this diagram from the book
+on 23.9 CI/CD Pipeline for AI
+
+00:32:56.339 --> 00:33:01.472
+Applications. It traces the flow starting
+at The cheap checks passed, moving through
+
+00:33:01.472 --> 00:33:06.421
+Can the eval set see twice the tolerance?,
+and ending at proceed. Notice how each
+
+00:33:06.421 --> 00:33:08.560
+step connects directly to the next.
+
+00:33:19.067 --> 00:33:24.061
+Take a look at this diagram from the book
+on The question before the quality
+
+00:33:24.061 --> 00:33:29.252
+question. It traces the flow starting at
+100 cases smallest shift 0.078, moving
+
+00:33:29.252 --> 00:33:34.377
+through 385 cases smallest shift 0.040,
+and ending at a fall of 0.03 is caught
+
+00:33:34.377 --> 00:33:38.517
+every time. Notice how each step connects
+directly to the next.
+
+00:33:49.000 --> 00:33:53.637
+Take a look at this diagram from the book
+on Required means required: the merge
+
+00:33:53.637 --> 00:33:58.274
+button. It traces the flow starting at A
+stage exits with 0 or non-zero, moving
+
+00:33:58.274 --> 00:34:02.970
+through The product records success or
+failure, and ending at Skipped or missing
+
+00:34:02.970 --> 00:34:07.020
+can slip through. Notice how each step
+connects directly to the next.
+
+00:34:17.533 --> 00:34:22.699
+Take a look at this diagram from the book
+on The release record: three pins, one
+
+00:34:22.699 --> 00:34:27.929
+rollback. It traces the flow starting at
+Release r42 image 0042, prompt 13, model
+
+00:34:27.929 --> 00:34:33.095
+v8 (wrong, moving through How do we go
+back?, and ending at A combination nobody
+
+00:34:33.095 --> 00:34:37.033
+ever ran. Notice how each step connects
+directly to the next.
+
+00:34:47.533 --> 00:34:52.570
+Take a look at this diagram from the book
+on A tuned model at the queue: Chapter
+
+00:34:52.570 --> 00:34:57.354
+22's conditions. It traces the flow
+starting at A tuned-model job asks to be
+
+00:34:57.354 --> 00:35:02.453
+queued, moving through Re-baseline of the
+best untuned setting, recent, with, and
+
+00:35:02.453 --> 00:35:07.175
+ending at Queued; the gate of section
+21.10 judges it. Notice how each step
+
+00:35:07.175 --> 00:35:09.063
+connects directly to the next.
+
+00:35:19.567 --> 00:35:24.941
+Take a look at this diagram from the book
+on GitOps: a claim of the earlier edition,
+
+00:35:24.941 --> 00:35:30.252
+and what is left of it. It traces the flow
+starting at Git — the desired state, all
+
+00:35:30.252 --> 00:35:35.434
+three pins, moving through Reconcile loop
+— compare field by field, and ending at
+
+00:35:35.434 --> 00:35:40.233
+Rollback = revert the commit, then
+reconcile. Notice how each step connects
+
+00:35:40.233 --> 00:35:41.577
+directly to the next.
+
+00:35:52.067 --> 00:35:56.175
+Take a look at this diagram from the book
+on What the evaluation costs, and how
+
+00:35:56.175 --> 00:36:00.492
+heavy a pipeline should be. It traces the
+flow starting at More than one person, or
+
+00:36:00.492 --> 00:36:04.600
+more than one release a month?, moving
+through A script and a checklist, run by
+
+00:36:04.600 --> 00:36:08.604
+hand and written down, and ending at A
+deploy step in the pipeline is enough.
+
+00:36:08.604 --> 00:36:11.257
+Notice how each step connects directly to
+the next.
+
+00:36:22.100 --> 00:36:26.852
+Prompts and model pins are production
+code—run all six ordered CI/CD gate
+
+00:36:26.852 --> 00:36:29.000
+questions before opening traffic.
+
+00:36:30.167 --> 00:36:35.670
+Why does Kubernetes require three separate
+probes, startup, readiness, and liveness,
+
+00:36:35.670 --> 00:36:36.457
+for AI pods?
+
+00:36:43.867 --> 00:36:48.665
+Startup gives slow model loads time
+without triggering restarts, readiness
+
+00:36:48.665 --> 00:36:53.723
+holds traffic back until the model is
+loaded, and liveness restarts only truly
+
+00:36:53.723 --> 00:36:54.437
+stuck pods.
+
+00:36:55.633 --> 00:37:00.345
+Running Maya's classifier locally takes
+more than one script: it needs the API,
+
+00:37:00.345 --> 00:37:04.938
+batch worker, and queue store talking
+cleanly. Docker Compose wires the whole
+
+00:37:04.938 --> 00:37:09.232
+stack with one rule—started is not
+ready—using healthcheck conditions to
+
+00:37:09.232 --> 00:37:10.663
+eliminate startup races.
+
+00:37:11.467 --> 00:37:15.491
+Wire Docker Compose healthchecks
+everywhere because a started container is
+
+00:37:15.491 --> 00:37:16.797
+not yet a ready service.
+
+00:37:27.300 --> 00:37:31.923
+Take a look at this diagram from the book
+on What Compose does for you. It traces
+
+00:37:31.923 --> 00:37:36.317
+the flow starting at One Compose file,
+moving through Order by health the app
+
+00:37:36.317 --> 00:37:40.597
+waits for its dependencies to, and ending
+at Not done — self-healing across
+
+00:37:40.597 --> 00:37:44.820
+machines, autoscaling. Notice how each
+step connects directly to the next.
+
+00:37:55.333 --> 00:38:00.311
+Take a look at this diagram from the book
+on Started is not ready. It traces the
+
+00:38:00.311 --> 00:38:05.413
+flow starting at A stack with a model that
+loads in 90 s, moving through No order,
+
+00:38:05.413 --> 00:38:10.267
+retry after 5 s, and ending at Usable at
+93 s, 0 crashes. Notice how each step
+
+00:38:10.267 --> 00:38:12.133
+connects directly to the next.
+
+00:38:22.633 --> 00:38:27.282
+Take a look at this diagram from the book
+on A Compose file is a file that gets
+
+00:38:27.282 --> 00:38:31.754
+committed. It traces the flow starting at
+compose.yml in Git, moving through
+
+00:38:31.754 --> 00:38:36.520
+PROVIDERKEY=${PROVIDERKEY} a name only,
+and ending at Nothing to leak. Notice how
+
+00:38:36.520 --> 00:38:38.873
+each step connects directly to the next.
+
+00:38:49.367 --> 00:38:53.529
+Take a look at this diagram from the book
+on Fidelity: the same pins, the same
+
+00:38:53.529 --> 00:38:57.639
+shapes. It traces the flow starting at
+Compare local and production, field by
+
+00:38:57.639 --> 00:39:01.801
+field, moving through Does the field
+differ?, and ending at 2 bug nurseries to
+
+00:39:01.801 --> 00:39:04.897
+close. Notice how each step connects
+directly to the next.
+
+00:39:15.400 --> 00:39:19.648
+Take a look at this diagram from the book
+on Workers on one machine. It traces the
+
+00:39:19.648 --> 00:39:23.844
+flow starting at Is there a cluster that
+manages replication?, moving through One
+
+00:39:23.844 --> 00:39:27.678
+process per container; the cluster
+replicates, and ending at One container
+
+00:39:27.678 --> 00:39:31.460
+with several workers. Notice how each step
+connects directly to the next.
+
+00:39:41.967 --> 00:39:46.981
+Take a look at this diagram from the book
+on Compose is for the laptop and for CI,
+
+00:39:46.981 --> 00:39:52.057
+and not for production. It traces the flow
+starting at COMPOSE one machine, fast to
+
+00:39:52.057 --> 00:39:57.011
+start and stop, moving through Use for —
+the laptop and the CI job, and ending at
+
+00:39:57.011 --> 00:40:01.842
+The CI job — bring the stack up, test,
+tear down. Notice how each step connects
+
+00:40:01.842 --> 00:40:03.127
+directly to the next.
+
+00:40:13.967 --> 00:40:18.803
+Started is not ready—wire healthchecks
+into Docker Compose so your local multi-
+
+00:40:18.803 --> 00:40:20.517
+service stack boots cleanly.
+
+00:40:21.700 --> 00:40:26.525
+Best-practice lists are useless without
+priorities. Almost every deployment choice
+
+00:40:26.525 --> 00:40:31.350
+balances three forces—cost, latency, and
+reliability—so climb the cost ladder from
+
+00:40:31.350 --> 00:40:34.940
+the cheapest lever first and re-sum the
+bill after each step.
+
+00:40:35.733 --> 00:40:39.673
+Pull the cheapest cost lever first and re-
+sum the bill after every step.
+
+00:40:50.167 --> 00:40:55.278
+Take a look at this diagram from the book
+on Cost: the crossing point, and why it
+
+00:40:55.278 --> 00:41:00.390
+moves. It traces the flow starting at Base
+crossing — 2.20 billion tokens, moving
+
+00:41:00.390 --> 00:41:05.628
+through API price per thousand tokens, and
+ending at none — 1.45 four times — 5.89.
+
+00:41:05.628 --> 00:41:08.847
+Notice how each step connects directly to
+the next.
+
+00:41:19.333 --> 00:41:25.798
+Take a look at this diagram from the book
+on 23.11 Best Practices and Trade-offs. It
+
+00:41:25.798 --> 00:41:32.031
+traces the flow starting at 0.5 billion
+tokens 1 GPU, 0.00876, moving through 2.0
+
+00:41:32.031 --> 00:41:38.265
+billion 1 GPU, 0.00219, and ending at The
+API — 0.002 at every volume. Notice how
+
+00:41:38.265 --> 00:41:41.343
+each step connects directly to the next.
+
+00:41:51.833 --> 00:41:57.593
+Take a look at this diagram from the book
+on The cost ladder: cheapest lever first,
+
+00:41:57.593 --> 00:42:02.936
+and the sum again after each. It traces
+the flow starting at No lever — 2.728
+
+00:42:02.936 --> 00:42:08.209
+billion tokens, API 5456 vs own 4380,
+moving through Ceiling of 200 tokens —
+
+00:42:08.209 --> 00:42:13.622
+2.572 billion, API 5144, and ending at
+Cheaper — the API. Notice how each step
+
+00:42:13.622 --> 00:42:15.703
+connects directly to the next.
+
+00:42:26.200 --> 00:42:30.234
+Take a look at this diagram from the book
+on Security: universal, because the
+
+00:42:30.234 --> 00:42:34.111
+downside has no ceiling. It traces the
+flow starting at Considering a best
+
+00:42:34.111 --> 00:42:38.565
+practice, moving through Is it a cost or a
+security practice?, and ending at Defer it
+
+00:42:38.565 --> 00:42:42.861
+and write down the load that would earn
+it. Notice how each step connects directly
+
+00:42:42.861 --> 00:42:43.490
+to the next.
+
+00:42:54.000 --> 00:42:58.995
+Take a look at this diagram from the book
+on Scaling: earned by load, and a table
+
+00:42:58.995 --> 00:43:03.866
+that can be argued with. It traces the
+flow starting at Classifier — peak 3.7 a
+
+00:43:03.866 --> 00:43:08.429
+second, target 99.9, 4 services, moving
+through Earned — pooling, breaker,
+
+00:43:08.429 --> 00:43:13.485
+autoscaling, zones, and ending at Earned —
+all five. Notice how each step connects
+
+00:43:13.485 --> 00:43:14.780
+directly to the next.
+
+00:43:25.600 --> 00:43:30.279
+Climb the cost ladder cheapest lever first
+and re-sum the bill before adding
+
+00:43:30.279 --> 00:43:31.880
+infrastructure complexity.
+
+00:43:33.033 --> 00:43:38.247
+Why must prompt edits and model-pin bumps
+pass through the exact same six-question
+
+00:43:38.247 --> 00:43:39.963
+CI/CD gate as code changes?
+
+00:43:47.367 --> 00:43:52.001
+Because a prompt tweak or model-pin bump
+can break quality or latency just like
+
+00:43:52.001 --> 00:43:56.870
+broken code. Gating all three through the
+same six ordered checks stops bad changes
+
+00:43:56.870 --> 00:43:58.337
+before any canary starts.
+
+00:43:59.533 --> 00:44:04.557
+If your primary model stops answering for
+a minute, every live dispute ticket fails.
+
+00:44:04.557 --> 00:44:09.282
+Section 23.12 separates three failure
+domains and compares in-process switching
+
+00:44:09.282 --> 00:44:12.810
+against external gateway
+steering—reminding you to evaluate
+
+00:44:12.810 --> 00:44:15.023
+fallback models before trusting them.
+
+00:44:15.833 --> 00:44:19.946
+Pick your failure domain deliberately and
+test your fallback provider on the same
+
+00:44:19.946 --> 00:44:20.453
+scorecard.
+
+00:44:30.967 --> 00:44:35.643
+Take a look at this diagram from the book
+on Switch inside the process, or steer
+
+00:44:35.643 --> 00:44:40.145
+from outside. It traces the flow starting
+at Two switches, two speeds, moving
+
+00:44:40.145 --> 00:44:44.763
+through OUTSIDE — DNS steers users to a
+healthy deployment, and ending at Moves
+
+00:44:44.763 --> 00:44:49.557
+calls between model providers. Notice how
+each step connects directly to the next.
+
+00:45:00.067 --> 00:45:04.173
+Take a look at this diagram from the book
+on 23.12 Multi-Cloud Deployment
+
+00:45:04.173 --> 00:45:08.729
+Strategies. It traces the flow starting at
+SHARED STATE — one global store behind
+
+00:45:08.729 --> 00:45:12.722
+every cloud, moving through Always
+consistent, and ending at Choose for
+
+00:45:12.722 --> 00:45:17.165
+caches and counters that can lag. Notice
+how each step connects directly to the
+
+00:45:17.165 --> 00:45:17.447
+next.
+
+00:45:27.933 --> 00:45:33.398
+Take a look at this diagram from the book
+on What a breaker does in the first
+
+00:45:33.398 --> 00:45:38.649
+seconds of an outage. It traces the flow
+starting at 0 to 18 s — closed 10
+
+00:45:38.649 --> 00:45:44.539
+requests, 1 s each, moving through 20 to
+28 s — closed 5 failures, 5 wait 31 s, and
+
+00:45:44.539 --> 00:45:50.003
+ending at 6 users waited 31 s in the whole
+run. Notice how each step connects
+
+00:45:50.003 --> 00:45:51.493
+directly to the next.
+
+00:46:02.000 --> 00:46:06.311
+Take a look at this diagram from the book
+on What a second provider may be sent. It
+
+00:46:06.311 --> 00:46:10.571
+traces the flow starting at A ticket needs
+a model provider, moving through Is the
+
+00:46:10.571 --> 00:46:14.571
+first provider in the list healthy?, and
+ending at Queue the ticket and wait.
+
+00:46:14.571 --> 00:46:17.220
+Notice how each step connects directly to
+the next.
+
+00:46:27.733 --> 00:46:31.942
+Take a look at this diagram from the book
+on 23.12 Multi-Cloud Deployment
+
+00:46:31.942 --> 00:46:36.497
+Strategies. It traces the flow starting at
+YOU GAIN a way past a provider- wide
+
+00:46:36.497 --> 00:46:41.282
+outage, moving through Does the sum come
+out your way?, and ending at Breaker and a
+
+00:46:41.282 --> 00:46:45.433
+retry, nothing more. Notice how each step
+connects directly to the next.
+
+00:46:56.267 --> 00:46:59.863
+Know which failure domain you are
+surviving—and never failover to an
+
+00:46:59.863 --> 00:47:01.027
+untested backup model.
+
+00:47:02.200 --> 00:47:06.770
+Before asking if self-hosting is cheaper,
+check whether the model even fits on the
+
+00:47:06.770 --> 00:47:11.396
+card: weights plus KV cache plus overhead.
+Then use a real serving engine like vLLM
+
+00:47:11.396 --> 00:47:15.520
+for continuous batching and PagedAttention
+instead of a naive Python loop.
+
+00:47:16.333 --> 00:47:21.212
+Run the VRAM fit sum first, then let
+vLLM's continuous batching and
+
+00:47:21.212 --> 00:47:23.833
+PagedAttention fill the GPU cleanly.
+
+00:47:34.333 --> 00:47:40.356
+Take a look at this diagram from the book
+on Does it fit: the sum. It traces the
+
+00:47:40.356 --> 00:47:46.304
+flow starting at One 80 GB card, moving
+through 8.0 GB left unused — 10 percent
+
+00:47:46.304 --> 00:47:51.725
+headroom, and ending at 13 answers of
+32768 tokens. Notice how each step
+
+00:47:51.725 --> 00:47:53.983
+connects directly to the next.
+
+00:48:04.467 --> 00:48:11.159
+Take a look at this diagram from the book
+on 23.13 Model Serving Architectures with
+
+00:48:11.159 --> 00:48:17.528
+vLLM. It traces the flow starting at Cache
+budget 56.0 GB 131072 bytes a token,
+
+00:48:17.528 --> 00:48:24.139
+moving through Answers of 2048 tokens —
+0.27 GB each, and ending at 13 fit. Notice
+
+00:48:24.139 --> 00:48:27.687
+how each step connects directly to the
+next.
+
+00:48:38.200 --> 00:48:43.972
+Take a look at this diagram from the book
+on 23.13 Model Serving Architectures with
+
+00:48:43.972 --> 00:48:49.118
+vLLM. It traces the flow starting at
+8B-shaped model — 16.0 GB of weights,
+
+00:48:49.118 --> 00:48:54.403
+moving through One card — 56.0 GB for
+cache, and ending at A usable service.
+
+00:48:54.403 --> 00:48:57.950
+Notice how each step connects directly to
+the next.
+
+00:49:08.467 --> 00:49:13.141
+Take a look at this diagram from the book
+on 23.13 Model Serving Architectures with
+
+00:49:13.141 --> 00:49:17.534
+vLLM. It traces the flow starting at A
+model you host, moving through Does the
+
+00:49:17.534 --> 00:49:22.096
+engine's page say maintenance mode?, and
+ending at Candidate — write the manifest
+
+00:49:22.096 --> 00:49:25.757
+from numbers. Notice how each step
+connects directly to the next.
+
+00:49:36.267 --> 00:49:40.771
+Take a look at this diagram from the book
+on Managed API or self-hosted. It traces
+
+00:49:40.771 --> 00:49:45.276
+the flow starting at Choosing how to run
+the model, moving through A custom model,
+
+00:49:45.276 --> 00:49:49.781
+or a rule against third-party APIs?, and
+ending at Can you carry the pager and the
+
+00:49:49.781 --> 00:49:53.187
+upgrades?. Notice how each step connects
+directly to the next.
+
+00:50:04.033 --> 00:50:09.339
+Always check does-it-fit VRAM math first,
+then let vLLM handle continuous batching
+
+00:50:09.339 --> 00:50:10.633
+and KV cache memory.
+
+00:50:11.800 --> 00:50:16.233
+Treat the API gateway like a building's
+front desk: verify badges, centralise
+
+00:50:16.233 --> 00:50:20.378
+provider secrets, and run two
+meters—requests and tokens—because a plain
+
+00:50:20.378 --> 00:50:25.042
+request counter cannot see whether one
+call carries a hundred tokens or a hundred
+
+00:50:25.042 --> 00:50:25.560
+thousand.
+
+00:50:26.367 --> 00:50:30.698
+Guard every model behind one gateway door
+equipped with both request and token
+
+00:50:30.698 --> 00:50:31.087
+meters.
+
+00:50:41.600 --> 00:50:46.254
+Take a look at this diagram from the book
+on 23.14 API Gateways, Rate Limits and
+
+00:50:46.254 --> 00:50:50.908
+Secrets: The Doors in Front of the. It
+traces the flow starting at App A, moving
+
+00:50:50.908 --> 00:50:55.504
+through The door, and ending at Provider
+keys — kept here only. Notice how each
+
+00:50:55.504 --> 00:50:57.540
+step connects directly to the next.
+
+00:51:08.033 --> 00:51:12.561
+Take a look at this diagram from the book
+on Two meters, because a request limit
+
+00:51:12.561 --> 00:51:16.918
+cannot see weight. It traces the flow
+starting at Steady — 60 requests of 300
+
+00:51:16.918 --> 00:51:21.559
+tokens, moving through Request limiter —
+60 Token limiter — 60, and ending at Only
+
+00:51:21.559 --> 00:51:25.973
+the token limiter notices. Notice how each
+step connects directly to the next.
+
+00:51:36.467 --> 00:51:41.167
+Take a look at this diagram from the book
+on The order of the questions, and who
+
+00:51:41.167 --> 00:51:45.868
+pays for a stranger. It traces the flow
+starting at Flood — 20 requests a second
+
+00:51:45.868 --> 00:51:50.569
+of 300 tokens, moving through How are the
+buckets kept?, and ending at The quiet
+
+00:51:50.569 --> 00:51:55.387
+tenant pays for the noisy one. Notice how
+each step connects directly to the next.
+
+00:52:05.900 --> 00:52:11.050
+Take a look at this diagram from the book
+on The door and the stream. It traces the
+
+00:52:11.050 --> 00:52:16.015
+flow starting at An answer of 120 tokens,
+moving through Door passes tokens on —
+
+00:52:16.015 --> 00:52:20.917
+first text at 0.825 s, and ending at 1
+part seen. Notice how each step connects
+
+00:52:20.917 --> 00:52:22.220
+directly to the next.
+
+00:52:32.733 --> 00:52:36.794
+Take a look at this diagram from the book
+on Secrets: where a key may live. It
+
+00:52:36.794 --> 00:52:40.803
+traces the flow starting at A key the
+service needs to call the model, moving
+
+00:52:40.803 --> 00:52:44.760
+through Can it be a token that expires
+with the job?, and ending at Restrict
+
+00:52:44.760 --> 00:52:48.873
+access and encrypt at rest. Notice how
+each step connects directly to the next.
+
+00:52:59.367 --> 00:53:03.976
+Take a look at this diagram from the book
+on What the door cannot do. It traces the
+
+00:53:03.976 --> 00:53:08.529
+flow starting at A service that calls a
+model provider, moving through One caller,
+
+00:53:08.529 --> 00:53:12.805
+one provider, one team?, and ending at
+Keep it small and exercise the revoke.
+
+00:53:12.805 --> 00:53:15.637
+Notice how each step connects directly to
+the next.
+
+00:53:26.467 --> 00:53:30.888
+A request counter cannot see prompt
+weight—guard your models with one gateway
+
+00:53:30.888 --> 00:53:32.037
+door and two meters.
+
+00:53:33.200 --> 00:53:38.241
+What is the very first calculation you
+must run before self-hosting an LLM with
+
+00:53:38.241 --> 00:53:38.560
+vLLM?
+
+00:53:45.967 --> 00:53:51.006
+First verify whether it fits in GPU memory
+by summing model weights, KV cache at your
+
+00:53:51.006 --> 00:53:55.868
+target concurrency, and runtime overhead.
+Once fit is confirmed, vLLM's continuous
+
+00:53:55.868 --> 00:53:57.647
+batching maximises throughput.
+
+00:53:58.833 --> 00:54:03.761
+CPU utilisation is a terrible autoscaling
+signal for LLM services whose workers
+
+00:54:03.761 --> 00:54:08.938
+spend most of their time waiting. Section
+23.15 and Figure F4's three rows show why
+
+00:54:08.938 --> 00:54:13.741
+you should scale on queue depth and token
+backlog with patient cooldowns that
+
+00:54:13.741 --> 00:54:14.863
+prevent thrashing.
+
+00:54:15.667 --> 00:54:19.260
+Autoscale on queue depth and token
+backlog, and set patient cooldowns so
+
+00:54:19.260 --> 00:54:20.957
+slow-starting replicas never flap.
+
+00:54:31.467 --> 00:54:36.888
+Take a look at this diagram from the book
+on The three rows of Figure F4. It traces
+
+00:54:36.888 --> 00:54:42.112
+the flow starting at Queue with three
+bursts 3 replicas, 2 to 12 allowed, moving
+
+00:54:42.112 --> 00:54:47.403
+through CPU target, declared blind, and
+ending at Peak 480, 11 events, 209 s over
+
+00:54:47.403 --> 00:54:51.387
+60, 4411. Notice how each step connects
+directly to the next.
+
+00:55:01.900 --> 00:55:06.937
+Take a look at this diagram from the book
+on Why the peak did not move: the first
+
+00:55:06.937 --> 00:55:11.913
+burst, look by look. It traces the flow
+starting at Second 60 burst begins queue
+
+00:55:11.913 --> 00:55:17.074
+8, 2 ready, moving through Second 75 queue
+128 asks for 7, and ending at Second 150
+
+00:55:17.074 --> 00:55:21.490
+12 ready queue 395. Notice how each step
+connects directly to the next.
+
+00:55:32.000 --> 00:55:37.601
+Take a look at this diagram from the book
+on What a cooldown is for: the second
+
+00:55:37.601 --> 00:55:43.272
+burst. It traces the flow starting at
+Cooldown window in seconds, moving through
+
+00:55:43.272 --> 00:55:48.944
+15 — no cooldown 287 s over 60, 3466, and
+ending at The knee — past it, the bill
+
+00:55:48.944 --> 00:55:54.190
+rises and the service. Notice how each
+step connects directly to the next.
+
+00:56:04.700 --> 00:56:09.096
+Take a look at this diagram from the book
+on A queue of requests, and a queue of
+
+00:56:09.096 --> 00:56:13.437
+work. It traces the flow starting at A
+service whose requests differ in length,
+
+00:56:13.437 --> 00:56:17.559
+moving through Does the signal see the
+queue?, and ending at Pair it with a
+
+00:56:17.559 --> 00:56:21.680
+ceiling and a cooldown. Notice how each
+step connects directly to the next.
+
+00:56:32.167 --> 00:56:36.897
+Take a look at this diagram from the book
+on 23.15 Autoscaling on Queue Depth,
+
+00:56:36.897 --> 00:56:41.689
+Tokens and Cooldowns. It traces the flow
+starting at First request arrives with
+
+00:56:41.689 --> 00:56:46.541
+nothing running, moving through Minimum
+replicas?, and ending at Waits 0 s more,
+
+00:56:46.541 --> 00:56:50.847
+2880 units a month. Notice how each step
+connects directly to the next.
+
+00:57:01.667 --> 00:57:07.547
+CPU lies when workers wait—autoscale on
+queue depth and tokens, and cool down
+
+00:57:07.547 --> 00:57:09.457
+slowly to stop thrashing.
+
+00:57:10.633 --> 00:57:15.307
+Priya cannot stitch six Sunday answers
+together from sixteen chapters on Friday
+
+00:57:15.307 --> 00:57:20.039
+afternoon. Section 23.16 gathers Maya's
+week into one Deployment Decision Record
+
+00:57:20.039 --> 00:57:24.653
+uniting service shape, sizing, gates, and
+rollback triggers in a single table.
+
+00:57:25.467 --> 00:57:30.244
+Unite all six deployment answers in one
+signed ADR before opening production
+
+00:57:30.244 --> 00:57:30.747
+traffic.
+
+00:57:41.233 --> 00:57:46.795
+Take a look at this diagram from the book
+on 23.16 The Deployment Decision Record:
+
+00:57:46.795 --> 00:57:52.085
+From Evidence to an ADR. It traces the
+flow starting at No lever 2.728 billion
+
+00:57:52.085 --> 00:57:57.782
+tokens API 5456, own 4380, moving through
+Ceiling of 200 2.572 billion API 5144, and
+
+00:57:57.782 --> 00:58:02.869
+ending at Flip at a hit rate of 14.9
+percent. Notice how each step connects
+
+00:58:02.869 --> 00:58:04.293
+directly to the next.
+
+00:58:14.800 --> 00:58:19.883
+Take a look at this diagram from the book
+on 23.16 The Deployment Decision Record:
+
+00:58:19.883 --> 00:58:24.718
+From Evidence to an ADR. It traces the
+flow starting at The decision — managed
+
+00:58:24.718 --> 00:58:29.553
+API behind the gateway, with, moving
+through Blocks shipping, and ending at C7
+
+00:58:29.553 --> 00:58:34.450
+floor, target and cooldown. Notice how
+each step connects directly to the next.
+
+00:58:44.933 --> 00:58:49.070
+Take a look at this diagram from the book
+on 23.16 The Deployment Decision Record:
+
+00:58:49.070 --> 00:58:52.854
+From Evidence to an ADR. It traces the
+flow starting at The guard reads the
+
+00:58:52.854 --> 00:58:56.991
+record as data, moving through Can the kit
+recompute it?, and ending at Accept the
+
+00:58:56.991 --> 00:59:00.623
+form, not the truth. Notice how each step
+connects directly to the next.
+
+00:59:11.467 --> 00:59:16.291
+Bring all six Sunday deployment answers
+together in one signed ADR with explicit
+
+00:59:16.291 --> 00:59:17.377
+rollback triggers.
+
+00:59:18.533 --> 00:59:23.758
+Why is CPU utilisation a poor autoscaling
+trigger for LLM applications, and what
+
+00:59:23.758 --> 00:59:24.933
+should replace it?
+
+00:59:32.333 --> 00:59:37.728
+Because workers waiting on LLM responses
+sit at low CPU even while requests pile
+
+00:59:37.728 --> 00:59:43.325
+up. Scale on queue depth and token backlog
+instead, with patient cooldowns so slow-
+
+00:59:43.325 --> 00:59:45.483
+starting replicas do not thrash.
+
+00:59:46.667 --> 00:59:50.521
+Like a restaurant fridge where food-safety
+rules last forever while ingredients need
+
+00:59:50.521 --> 00:59:53.825
+date labels, this section audits the
+earlier edition's deployment claims
+
+00:59:53.825 --> 00:59:57.037
+against current primary pages so you know
+what held up and what moved.
+
+00:59:57.833 --> 01:00:01.829
+Date every perishable platform claim while
+building on timeless deployment
+
+01:00:01.829 --> 01:00:02.423
+principles.
+
+01:00:12.933 --> 01:00:18.327
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:18.327 --> 01:00:23.655
+flow starting at A claim of the earlier
+edition, moving through What stands behind
+
+01:00:23.655 --> 01:00:28.984
+it today?, and ending at A dated, labelled
+row with a status. Notice how each step
+
+01:00:28.984 --> 01:00:30.933
+connects directly to the next.
+
+01:00:41.433 --> 01:00:46.184
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:00:46.184 --> 01:00:50.934
+flow starting at A release note, an upload
+or a vendor announcement, moving through
+
+01:00:50.934 --> 01:00:55.456
+Does it change a mechanism the kit shows?,
+and ending at Update the row and the
+
+01:00:55.456 --> 01:00:59.977
+section named in its last column. Notice
+how each step connects directly to the
+
+01:00:59.977 --> 01:01:00.263
+next.
+
+01:01:11.100 --> 01:01:15.864
+Principles last; vendor specs expire like
+ingredients in a fridge—always check the
+
+01:01:15.864 --> 01:01:16.910
+verification date.
+
+01:01:18.067 --> 01:01:21.931
+From the principal architect's
+perspective, central platforms should own
+
+01:01:21.931 --> 01:01:26.279
+the front doors and the way back—gateways,
+secrets, and rollback paths—while each
+
+01:01:26.279 --> 01:01:30.520
+service team owns its latency classes and
+canary samples across eight recurring
+
+01:01:30.520 --> 01:01:31.057
+scenarios.
+
+01:01:31.867 --> 01:01:35.978
+Centralise the doors and the rollback path
+while keeping service classes owned by the
+
+01:01:35.978 --> 01:01:36.607
+product team.
+
+01:01:47.100 --> 01:01:51.476
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:01:51.476 --> 01:01:55.693
+It traces the flow starting at Each team
+alone, moving through A gateway, a gate
+
+01:01:55.693 --> 01:01:59.594
+and a rollback per team, and ending at A
+new stop reason is one change for
+
+01:01:59.594 --> 01:02:02.810
+everyone. Notice how each step connects
+directly to the next.
+
+01:02:13.300 --> 01:02:17.389
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:17.389 --> 01:02:21.477
+It traces the flow starting at A piece of
+the deployment work, moving through Would
+
+01:02:21.477 --> 01:02:24.975
+a missing control go unnoticed?, and
+ending at Is it the same for every
+
+01:02:24.975 --> 01:02:27.980
+service?. Notice how each step connects
+directly to the next.
+
+01:02:38.467 --> 01:02:42.518
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:02:42.518 --> 01:02:46.570
+It traces the flow starting at One layer
+of the deployment platform, moving through
+
+01:02:46.570 --> 01:02:50.085
+Does it carry the service's own
+judgement?, and ending at Price a range,
+
+01:02:50.085 --> 01:02:53.893
+not a number, and read the page. Notice
+how each step connects directly to the
+
+01:02:53.893 --> 01:02:54.137
+next.
+
+01:03:04.633 --> 01:03:09.660
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+01:03:09.660 --> 01:03:14.203
+It traces the flow starting at A
+deployment plan for the classifier, moving
+
+01:03:14.203 --> 01:03:18.806
+through First slice, stop signal,
+exercised way back?, and ending at Signed,
+
+01:03:18.806 --> 01:03:23.530
+with the open conditions listed. Notice
+how each step connects directly to the
+
+01:03:23.530 --> 01:03:23.833
+next.
+
+01:03:34.667 --> 01:03:39.231
+Platform owns the doors and the way back;
+service teams own the classes and canary
+
+01:03:39.231 --> 01:03:39.677
+samples.
+
+01:03:40.833 --> 01:03:45.692
+Chapter 23's interview bank delivers 30
+questions across five levels, six
+
+01:03:45.692 --> 01:03:51.082
+each—scaling from Docker layers and async
+FastAPI at L1 up to multi-cloud failure
+
+01:03:51.082 --> 01:03:54.343
+domains and org-wide deployment governance
+at L5.
+
+01:03:55.467 --> 01:04:01.339
+Thirty questions across five levels move
+from one clean container at L1 to global
+
+01:04:01.339 --> 01:04:03.007
+fleet governance at L5.
+
+01:04:04.167 --> 01:04:08.921
+Every figure Maya carries to Priya's
+Friday review comes from a deterministic
+
+01:04:08.921 --> 01:04:13.861
+toy. Start with Exercise 1 by rebuilding
+Figure F1—simulating 60 variable-length
+
+01:04:13.861 --> 01:04:18.863
+requests across 3 backends to see round-
+robin lose to least-connections in exact
+
+01:04:18.863 --> 01:04:19.357
+numbers.
+
+01:04:20.167 --> 01:04:24.904
+Run the deterministic deployment toys
+offline to verify balancing, gating, and
+
+01:04:24.904 --> 01:04:25.937
+autoscaling math.
+
+01:04:36.433 --> 01:04:40.952
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:04:40.952 --> 01:04:45.197
+at Run the starter it prints a figure,
+moving through Read one row and predict
+
+01:04:45.197 --> 01:04:49.280
+the next change, and ending at Next
+exercise. Notice how each step connects
+
+01:04:49.280 --> 01:04:50.423
+directly to the next.
+
+01:05:00.933 --> 01:05:06.142
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:05:06.142 --> 01:05:11.162
+at A line the toy prints, moving through
+Is it a row of a fixed kit figure?, and
+
+01:05:11.162 --> 01:05:15.931
+ending at Label it Documented, Secondary
+or Unverified. Notice how each step
+
+01:05:15.931 --> 01:05:17.813
+connects directly to the next.
+
+01:05:28.633 --> 01:05:33.641
+Rebuild Figure F1 on 60 requests across 3
+backends and prove every deployment number
+
+01:05:33.641 --> 01:05:34.893
+with repeatable code.
+
+01:05:36.067 --> 01:05:41.280
+Chapter 23 wraps up at Priya's Friday
+review with ten deployment ideas hanging
+
+01:05:41.280 --> 01:05:46.626
+off one question: what happens when the
+new version is worse? With safe rollouts
+
+01:05:46.626 --> 01:05:52.039
+and rollbacks wired in, Chapter 24 turns
+to observability—seeing inside the black
+
+01:05:52.039 --> 01:05:52.307
+box.
+
+01:05:53.100 --> 01:05:57.520
+Carry these ten deployment disciplines
+into Chapter 24 so you can see clearly
+
+01:05:57.520 --> 01:05:59.070
+inside your running system.
+
+01:06:09.567 --> 01:06:16.946
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:06:16.946 --> 01:06:23.614
+starting at A new version of a model
+service, moving through Shape and pack
+
+01:06:23.614 --> 01:06:30.905
+23.1 router 23.2 pinned image, and ending
+at Fix the record first. Notice how each
+
+01:06:30.905 --> 01:06:34.017
+step connects directly to the next.
+
+01:06:44.500 --> 01:06:49.641
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:06:49.641 --> 01:06:54.460
+starting at What the toy proves, moving
+through A mechanism fires — a probe
+
+01:06:54.460 --> 01:06:59.409
+restarts, a bucket refuses, and ending at
+Your prices, your hit rate and your
+
+01:06:59.409 --> 01:07:03.200
+volume. Notice how each step connects
+directly to the next.
+
+01:07:14.033 --> 01:07:19.338
+Close Chapter 23 with one habit: prove
+what happens when the new version is worse
+
+01:07:19.338 --> 01:07:20.713
+before you ever ship.
+
+01:07:21.867 --> 01:07:26.847
+Why does an AI API gateway need both a
+request-rate meter and a token-rate meter?
+
+01:07:34.233 --> 01:07:38.938
+Because a request limit cannot see prompt
+weight—one massive prompt can cost as much
+
+01:07:38.938 --> 01:07:43.643
+as a hundred small ones. Two meters bound
+both request rate and token spend cleanly.
+
+01:07:44.833 --> 01:07:49.488
+Appendix 23A preserves the entire 2025
+edition of the deployment chapter intact
+
+01:07:49.488 --> 01:07:53.907
+so nothing is lost between editions.
+Consult it as historical reference and
+
+01:07:53.907 --> 01:07:57.383
+build production deployments from the
+updated main chapter.
+
+01:07:58.533 --> 01:08:03.366
+Appendix 23A keeps the 2025 edition
+whole—treat it as history and deploy from
+
+01:08:03.366 --> 01:08:04.433
+the main chapter.
+
+01:08:05.600 --> 01:08:10.620
+Appendix 23B timestamps all package
+versions, cloud pages, and toy-kit figures
+
+01:08:10.620 --> 01:08:16.026
+to 1 November 2026 with clear Documented,
+Secondary, and Unverified labels. Pin what
+
+01:08:16.026 --> 01:08:19.630
+you tested and always verify live docs
+before deploying.
+
+01:08:20.767 --> 01:08:25.868
+Appendix 23B dates all deployment tables
+to 1 November 2026—pin your versions and
+
+01:08:25.868 --> 01:08:27.317
+verify live registries.
+
+01:08:28.500 --> 01:08:33.683
+Lock Chapter 23 in with S-H-I-P-S: Shape
+and slim containers, Hardware and vLLM
+
+01:08:33.683 --> 01:08:38.801
+fit, Intelligent routing and scaling,
+Probes canaries and CI gates, and Signed
+
+01:08:38.801 --> 01:08:44.116
+ADR and failover. Picture a harbour launch
+dock where every release sails through
+
+01:08:44.116 --> 01:08:49.431
+two-stage digest-pinned containers and
+async FastAPI, clears a dual-meter gateway
+
+01:08:49.431 --> 01:08:54.811
+and least-connections router, scales on
+queue depth with patient cooldowns, lights
+
+01:08:54.811 --> 01:08:59.994
+up all three Kubernetes probes, passes six
+ordered CI gates into a small canary
+
+01:08:59.994 --> 01:09:05.178
+slice, and keeps an instant rollback lever
+documented in a signed ADR. One rule
+
+01:09:05.178 --> 01:09:10.230
+anchors the chapter: always prove what
+happens when the new version is worse.
+
+01:09:10.833 --> 01:09:16.194
+Close your eyes and say S-H-I-P-S
+back—Shape and slim containers, Hardware
+
+01:09:16.194 --> 01:09:21.700
+and vLLM fit, Intelligent routing and
+scaling, Probes canaries and CI gates,
+
+01:09:21.700 --> 01:09:27.713
+Signed ADR and failover—and remember: plan
+for when the new version is worse first.
