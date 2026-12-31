@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.409
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.13
+
+00:00:06.409 --> 00:00:11.644
+Hybrid and Multi-Cloud with AWS:
+Connectivity, Residency and Operating
+
+00:00:11.644 --> 00:00:17.777
+Models. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:17.777 --> 00:00:20.320
+checks, and a closing memory hook.
+
+00:00:20.833 --> 00:00:25.203
+Tuesday evening of the third week had a
+different light from the afternoon, and
+
+00:00:25.203 --> 00:00:29.517
+Maya Chen noticed it before she noticed
+the problem . The compute question was
+
+00:00:29.517 --> 00:00:33.831
+answered, the containers had an owner and
+the network had a map, and the whole
+
+00:00:33.831 --> 00:00:37.813
+design lived on the whiteboard in one tidy
+rectangle labelled the cloud.
+
+00:00:38.600 --> 00:00:43.106
+Walk through this diagram: process flow:
+from a workload that cannot move yet to a
+
+00:00:43.106 --> 00:00:47.447
+hybrid design the team can defend. Trace
+how each step connects directly to the
+
+00:00:47.447 --> 00:00:49.040
+chapter's design constraints.
+
+00:00:59.867 --> 00:01:04.646
+Then she asked the question that she had
+learned in Chapter 1 to ask before drawing
+
+00:01:04.646 --> 00:01:08.907
+anything, which was what is not in the
+rectangle, and the room went quiet.
+
+00:01:10.067 --> 00:01:14.554
+Walk through this diagram: memory aid: the
+seven hybrid drivers and the extension
+
+00:01:14.554 --> 00:01:19.042
+each one points to. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.042 --> 00:01:19.707
+constraints.
+
+00:01:30.200 --> 00:01:34.245
+Walk through this diagram: decision aid:
+what an Outposts site keeps doing when its
+
+00:01:34.245 --> 00:01:38.192
+service link is up, and when it is down.
+Trace how each step connects directly to
+
+00:01:38.192 --> 00:01:39.800
+the chapter's design constraints.
+
+00:01:50.300 --> 00:01:54.654
+Walk through this diagram: comparison: the
+three resiliency models of Direct Connect,
+
+00:01:54.654 --> 00:01:58.650
+from the one that protects against a
+building to the one that protects against
+
+00:01:58.650 --> 00:02:02.235
+nothing. Trace how each step connects
+directly to the chapter's design
+
+00:02:02.235 --> 00:02:02.850
+constraints.
+
+00:02:13.367 --> 00:02:16.785
+Walk through this diagram: decision:
+choosing the link from the stem's
+
+00:02:16.785 --> 00:02:20.351
+adjectives. Trace how each step connects
+directly to the chapter's design
+
+00:02:20.351 --> 00:02:20.937
+constraints.
+
+00:02:31.433 --> 00:02:35.823
+Walk through this diagram: process flow:
+one name resolved in each direction across
+
+00:02:35.823 --> 00:02:39.579
+the link. Trace how each step connects
+directly to the chapter's design
+
+00:02:39.579 --> 00:02:40.213
+constraints.
+
+00:02:50.700 --> 00:02:54.995
+Walk through this diagram: comparison: the
+four recovery strategies, with premises as
+
+00:02:54.995 --> 00:02:58.684
+the source. Trace how each step connects
+directly to the chapter's design
+
+00:02:58.684 --> 00:02:59.290
+constraints.
+
+00:03:09.800 --> 00:03:13.912
+Walk through this diagram: memory aid:
+what Kubernetes makes portable and what it
+
+00:03:13.912 --> 00:03:17.771
+leaves behind. Trace how each step
+connects directly to the chapter's design
+
+00:03:17.771 --> 00:03:18.380
+constraints.
+
+00:03:29.200 --> 00:03:31.420
+The doors in that decision are of two
+kinds.
+
+00:03:32.600 --> 00:03:37.915
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:37.915 --> 00:03:39.260
+Plain-English first?
+
+00:03:46.667 --> 00:03:51.024
+Tuesday evening of the third week had a
+different light from the afternoon, and
+
+00:03:51.024 --> 00:03:53.947
+Maya Chen noticed it before she noticed
+the problem .
+
+00:03:55.133 --> 00:04:00.192
+Nothing in this section was run against
+AWS, and no link, rack or cloud account
+
+00:04:00.192 --> 00:04:04.930
+was touched. The code is of two kinds:
+offline kit code that runs with the
+
+00:04:04.930 --> 00:04:10.244
+standard library alone, exits with status
+0 and prints a proof, and an illustration
+
+00:04:10.244 --> 00:04:15.495
+in a text fence, labelled as not run, of
+the read-only commands that a real review
+
+00:04:15.495 --> 00:04:16.583
+would start with.
+
+00:04:17.733 --> 00:04:21.513
+The four kit blocks answer four questions
+a hybrid review asks.
+
+00:04:22.667 --> 00:04:27.416
+Focus on the question that comes before
+the product: what pins this workload where
+
+00:04:27.416 --> 00:04:32.166
+it is. Focus on the link as a system with
+a failure behaviour, a detection time, a
+
+00:04:32.166 --> 00:04:37.032
+test and a person who is paged, and on the
+difference between private and encrypted,
+
+00:04:37.032 --> 00:04:39.407
+since the exam and the audit both ask it.
+
+00:04:40.533 --> 00:04:44.053
+Focus on names and identity, which are
+built last and fail first.
+
+00:04:45.233 --> 00:04:50.315
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:50.315 --> 00:04:51.903
+focus on / what to avoid?
+
+00:04:59.300 --> 00:05:03.316
+Focus on the question that comes before
+the product: what pins this workload where
+
+00:05:03.316 --> 00:05:03.610
+it is.
+
+00:05:04.800 --> 00:05:09.798
+Close the page and answer from memory.
+What are the five parts of any hybrid
+
+00:05:09.798 --> 00:05:15.192
+design, in the cloud-neutral frame (the
+premises extension, the link, the hub, the
+
+00:05:15.192 --> 00:05:16.770
+names and the identity)?
+
+00:05:17.900 --> 00:05:22.255
+Which part of an Outposts site keeps
+working if its service link fails, and why
+
+00:05:22.255 --> 00:05:24.130
+is Outposts not a recovery target?
+
+00:05:25.300 --> 00:05:30.633
+Lock 2.13 Hybrid and Multi-Cloud with AWS:
+Connectivity, Residency and Operating
+
+00:05:30.633 --> 00:05:35.965
+Models in with the memory hook H, M, C, R.
+H stands for Hybrid: clarify the core
+
+00:05:35.965 --> 00:05:40.565
+workload requirements and boundaries. M
+stands for Multi: compare the
+
+00:05:40.565 --> 00:05:45.631
+architectural trade-offs and failure
+modes. C stands for Connectivity: trace
+
+00:05:45.631 --> 00:05:50.297
+the end-to-end request and data flow. R
+stands for Residency: validate
+
+00:05:50.297 --> 00:05:53.230
+reliability, security, and cost
+assumptions.
+
+00:05:53.833 --> 00:05:58.453
+Close your eyes and say H, M, C, R back to
+yourself before moving to the next
+
+00:05:58.453 --> 00:05:58.933
+chapter.

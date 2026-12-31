@@ -1,0 +1,251 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.996
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.41
+
+00:00:05.996 --> 00:00:11.910
+Monitoring: Troubleshooting Scenarios, SRE
+Practice and Level Questions. We cover all
+
+00:00:11.910 --> 00:00:17.685
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:17.685 --> 00:00:18.520
+memory hook.
+
+00:00:19.033 --> 00:00:23.705
+Maya Chen closed section 2.40 on the
+sentence that a quiet dashboard is good
+
+00:00:23.705 --> 00:00:28.685
+news only when something checks that it
+can still speak. As the narration has it,
+
+00:00:28.685 --> 00:00:33.664
+Priya, the director, had asked that the
+afternoon turn from services to practice:
+
+00:00:33.664 --> 00:00:38.214
+what an exam stem and an on-call night
+have in common is a symptom with no
+
+00:00:38.214 --> 00:00:41.533
+obvious cause, and the skill being tested
+is a method.
+
+00:00:42.333 --> 00:00:46.644
+Walk through this diagram: process flow:
+from a vague complaint to a fixed system
+
+00:00:46.644 --> 00:00:50.955
+and a better alarm. Trace how each step
+connects directly to the chapter's design
+
+00:00:50.955 --> 00:00:51.593
+constraints.
+
+00:01:02.433 --> 00:01:04.713
+Maya set herself a rule for the rest of
+Friday.
+
+00:01:05.867 --> 00:01:09.970
+Walk through this diagram: memory aid:
+which signal to read first for each family
+
+00:01:09.970 --> 00:01:13.669
+of symptom. Trace how each step connects
+directly to the chapter's design
+
+00:01:13.669 --> 00:01:14.277
+constraints.
+
+00:01:24.767 --> 00:01:28.712
+Walk through this diagram: worked example:
+the cascade of Scenario 5, with the
+
+00:01:28.712 --> 00:01:32.657
+timeout and the breaker that stop it.
+Trace how each step connects directly to
+
+00:01:32.657 --> 00:01:34.327
+the chapter's design constraints.
+
+00:01:44.833 --> 00:01:49.198
+Walk through this diagram: memory aid: the
+error budget policy as a ladder from
+
+00:01:49.198 --> 00:01:53.451
+deploy at will to a full freeze. Trace how
+each step connects directly to the
+
+00:01:53.451 --> 00:01:55.053
+chapter's design constraints.
+
+00:02:05.567 --> 00:02:09.372
+Walk through this diagram: memory aid: the
+chaos loop, with the stop condition that
+
+00:02:09.372 --> 00:02:12.856
+makes it safe. Trace how each step
+connects directly to the chapter's design
+
+00:02:12.856 --> 00:02:13.407
+constraints.
+
+00:02:24.233 --> 00:02:25.823
+The twelve are not independent.
+
+00:02:27.000 --> 00:02:31.429
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:31.429 --> 00:02:32.550
+Plain-English first?
+
+00:02:39.933 --> 00:02:44.246
+Maya Chen closed section 2.40 on the
+sentence that a quiet dashboard is good
+
+00:02:44.246 --> 00:02:47.423
+news only when something checks that it
+can still speak.
+
+00:02:48.633 --> 00:02:52.853
+The earlier edition closed the SRE part
+with three short questions and the whole
+
+00:02:52.853 --> 00:02:57.283
+file with three principal-level questions.
+They are retold as reasoning, in the same
+
+00:02:57.283 --> 00:03:01.239
+pattern as section 2.40: what the
+interviewer looks for, the reasoning that
+
+00:03:01.239 --> 00:03:02.293
+scores and the trap.
+
+00:03:03.433 --> 00:03:07.002
+Anchor How the earlier edition's six
+remaining questions are answered here
+
+00:03:07.002 --> 00:03:10.523
+directly to your workload constraints and
+failure modes before moving on.
+
+00:03:11.700 --> 00:03:15.781
+Two blocks of original code run offline
+and print what the section argued. The
+
+00:03:15.781 --> 00:03:19.966
+first reproduces the earlier edition's
+error budget table from a single formula,
+
+00:03:19.966 --> 00:03:23.000
+applies the policy ladder and repairs the
+burn-rate table.
+
+00:03:24.133 --> 00:03:29.033
+The second applies Little's law to the
+cascade of Scenario 5 and the connection
+
+00:03:29.033 --> 00:03:30.583
+arithmetic of Scenario 3.
+
+00:03:31.733 --> 00:03:35.858
+Focus on a repeatable diagnosis order:
+user view first, then the signal that
+
+00:03:35.858 --> 00:03:40.362
+moved, then the layer, then what changed,
+then the limit that was reached, and then
+
+00:03:40.362 --> 00:03:44.704
+the alarm that would have fired earlier.
+Focus on limits expressed as counts and
+
+00:03:44.704 --> 00:03:49.154
+queues, such as connections, threads and
+volume queue length, because the resource
+
+00:03:49.154 --> 00:03:51.813
+metrics alone hid every incident of this
+section.
+
+00:03:52.933 --> 00:03:58.377
+Focus on timeouts, retries with backoff,
+circuit breakers and bulkheads as capacity
+
+00:03:58.377 --> 00:03:59.033
+decisions.
+
+00:04:00.200 --> 00:04:04.578
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:04:04.578 --> 00:04:05.260
+walkthrough?
+
+00:04:12.667 --> 00:04:16.689
+Two blocks of original code run offline
+and print what the section argued. The
+
+00:04:16.689 --> 00:04:20.815
+first reproduces the earlier edition's
+error budget table from a single formula,
+
+00:04:20.815 --> 00:04:23.807
+applies the policy ladder and repairs the
+burn-rate table.
+
+00:04:25.000 --> 00:04:29.298
+Close the page and answer from memory.
+What are the three families into which the
+
+00:04:29.298 --> 00:04:31.580
+twelve common monitoring mistakes
+compress?
+
+00:04:32.700 --> 00:04:36.808
+For each of the six scenarios, which
+signal did you read first and what was the
+
+00:04:36.808 --> 00:04:40.812
+limit that was reached (the integration
+latency and the cold-start share; the
+
+00:04:40.812 --> 00:04:43.100
+memory sawtooth; connections at the
+maximum.
+
+00:04:44.267 --> 00:04:48.950
+Lock 2.41 Monitoring: Troubleshooting
+Scenarios, SRE Practice and Level
+
+00:04:48.950 --> 00:04:54.358
+Questions in with the memory hook M, T, S,
+P. M stands for Monitoring: clarify the
+
+00:04:54.358 --> 00:04:59.899
+core workload requirements and boundaries.
+T stands for Troubleshooting: compare the
+
+00:04:59.899 --> 00:05:04.977
+architectural trade-offs and failure
+modes. S stands for Scenarios: trace the
+
+00:05:04.977 --> 00:05:10.122
+end-to-end request and data flow. P stands
+for Practice: validate reliability,
+
+00:05:10.122 --> 00:05:12.167
+security, and cost assumptions.
+
+00:05:12.767 --> 00:05:16.734
+Close your eyes and say M, T, S, P back to
+yourself before moving to the next
+
+00:05:16.734 --> 00:05:17.147
+chapter.

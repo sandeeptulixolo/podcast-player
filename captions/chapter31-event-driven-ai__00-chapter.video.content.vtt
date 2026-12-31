@@ -1,0 +1,2787 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.966
+Welcome to Chapter 31: Event-Driven AI
+Architectures. Across 31 sections and all
+
+00:00:05.966 --> 00:00:11.364
+136 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.364 --> 00:00:16.967
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:16.967 --> 00:00:17.240
+end.
+
+00:00:17.733 --> 00:00:22.324
+Chapter 31 opens on Tuesday afternoon when
+Maya Chen's dashboard freezes. Her
+
+00:00:22.324 --> 00:00:26.795
+dispute-ticket classifier handles 2.4
+million merchant tickets a month as a
+
+00:00:26.795 --> 00:00:31.624
+single synchronous chain, so a burst of
+hard tickets slows the classify stage and
+
+00:00:31.624 --> 00:00:33.293
+stalls every stage above it.
+
+00:00:34.100 --> 00:00:39.119
+Follow Maya's week turning a stalled call
+chain into a durable, idempotent event-
+
+00:00:39.119 --> 00:00:40.110
+driven pipeline.
+
+00:00:50.600 --> 00:00:55.105
+Take a look at this diagram from the book
+on 31.0 The Story That Frames This
+
+00:00:55.105 --> 00:00:59.788
+Chapter. It traces the flow starting at
+Cooks hand plates to each other, moving
+
+00:00:59.788 --> 00:01:04.649
+through One slow dish and every cook holds
+a plate, and ending at Loop. Notice how
+
+00:01:04.649 --> 00:01:07.020
+each step connects directly to the next.
+
+00:01:17.533 --> 00:01:22.115
+Take a look at this diagram from the book
+on 31.0 The Story That Frames This
+
+00:01:22.115 --> 00:01:27.058
+Chapter. It traces the flow starting at
+Chain — portal calls intake calls classify
+
+00:01:27.058 --> 00:01:31.700
+calls rules, moving through Classify is
+slow every caller above it waits, and
+
+00:01:31.700 --> 00:01:36.703
+ending at 6 ledger row written. Notice how
+each step connects directly to the next.
+
+00:01:47.200 --> 00:01:51.886
+Take a look at this diagram from the book
+on 31.0 The Story That Frames This
+
+00:01:51.886 --> 00:01:56.942
+Chapter. It traces the flow starting at
+Plan as data titles, groups, homes, moving
+
+00:01:56.942 --> 00:02:01.997
+through Check — no gap, no repeat, homes
+real, and ending at A reviewer and a real
+
+00:02:01.997 --> 00:02:06.190
+incident decide. Notice how each step
+connects directly to the next.
+
+00:02:16.700 --> 00:02:21.158
+Take a look at this diagram from the book
+on 31.0 The Story That Frames This
+
+00:02:21.158 --> 00:02:26.086
+Chapter. It traces the flow starting at A
+pipeline of model calls, moving through Is
+
+00:02:26.086 --> 00:02:30.778
+one user waiting for one answer, alone?,
+and ending at Change one thing, measure
+
+00:02:30.778 --> 00:02:34.650
+before, after. Notice how each step
+connects directly to the next.
+
+00:02:45.500 --> 00:02:49.047
+When one slow LLM stage can freeze the
+whole pipeline, break the chain with
+
+00:02:49.047 --> 00:02:50.040
+durable event queues.
+
+00:02:51.200 --> 00:02:57.004
+Chapter 31's quick-reference table defines
+fourteen event-driven terms—from event,
+
+00:02:57.004 --> 00:03:02.596
+topic, consumer group, partition, and
+dead-letter queue through event sourcing,
+
+00:03:02.596 --> 00:03:08.330
+CQRS, saga, backpressure, offset, schema
+registry, consumer lag, and idempotency.
+
+00:03:09.467 --> 00:03:13.811
+Master these fourteen event-driven terms
+so broker mechanics and delivery
+
+00:03:13.811 --> 00:03:15.597
+guarantees stay crystal clear.
+
+00:03:16.767 --> 00:03:22.408
+Section 31.1 explains why AI systems need
+event-driven architecture. Even behind a
+
+00:03:22.408 --> 00:03:27.980
+model gateway, a synchronous chain lets
+slow classification freeze intake—putting
+
+00:03:27.980 --> 00:03:31.007
+queues between stages keeps slow work
+local.
+
+00:03:31.800 --> 00:03:36.395
+Separate fast intake from slow
+classification with durable queues and
+
+00:03:36.395 --> 00:03:37.460
+dedicated lanes.
+
+00:03:47.967 --> 00:03:53.840
+Take a look at this diagram from the book
+on 31.1 Why Event-Driven for AI?. It
+
+00:03:53.840 --> 00:03:59.788
+traces the flow starting at Forty tickets
+in 20 s, every eighth is slow, moving
+
+00:03:59.788 --> 00:04:05.811
+through Synchronous chain 3 workers, 3
+stages each, and ending at Normal p95 1.2
+
+00:04:05.811 --> 00:04:11.007
+s slowest 34.8 s. Notice how each step
+connects directly to the next.
+
+00:04:21.500 --> 00:04:26.727
+Take a look at this diagram from the book
+on 31.1 Why Event-Driven for AI?. It
+
+00:04:26.727 --> 00:04:31.886
+traces the flow starting at 35 normal
+tickets p95 1.2 s, flat, moving through
+
+00:04:31.886 --> 00:04:37.582
+The lane keeps them out of the slow queue,
+and ending at The slow ticket pays — queue
+
+00:04:37.582 --> 00:04:42.340
+wait grows to 24 s. Notice how each step
+connects directly to the next.
+
+00:04:52.833 --> 00:04:57.473
+Take a look at this diagram from the book
+on 31.1 Why Event-Driven for AI?. It
+
+00:04:57.473 --> 00:05:02.112
+traces the flow starting at Is the stage
+slow or variable in duration?, moving
+
+00:05:02.112 --> 00:05:06.989
+through Put a queue before it, and ending
+at One shared pool. Notice how each step
+
+00:05:06.989 --> 00:05:08.773
+connects directly to the next.
+
+00:05:19.600 --> 00:05:24.450
+Insert queues between stages so slow LLM
+bursts never freeze your front door.
+
+00:05:25.600 --> 00:05:30.881
+Section 31.2 opens the queue box into four
+moving parts: producers that emit events,
+
+00:05:30.881 --> 00:05:35.344
+a durable broker log, independent
+consumers, and a dead-letter queue so
+
+00:05:35.344 --> 00:05:37.670
+poison messages never block the line.
+
+00:05:38.467 --> 00:05:42.899
+Pair every event broker with a dead-letter
+queue so poison messages never wedge your
+
+00:05:42.899 --> 00:05:43.427
+consumers.
+
+00:05:53.933 --> 00:05:58.923
+Take a look at this diagram from the book
+on 31.2 Overview Architecture — The Four
+
+00:05:58.923 --> 00:06:03.729
+Moving Parts. It traces the flow starting
+at PUBLISHER owns — the announcement,
+
+00:06:03.729 --> 00:06:08.415
+moving through Mistake — write the
+database, then publish, as two, and ending
+
+00:06:08.415 --> 00:06:12.978
+at Mistake — leave it out, so one poison
+event blocks. Notice how each step
+
+00:06:12.978 --> 00:06:14.803
+connects directly to the next.
+
+00:06:25.300 --> 00:06:30.489
+Take a look at this diagram from the book
+on 31.2 Overview Architecture — The Four
+
+00:06:30.489 --> 00:06:35.677
+Moving Parts. It traces the flow starting
+at AI event one fact, past tense, moving
+
+00:06:35.677 --> 00:06:40.866
+through eventid unique; the idempotency
+key, and ending at envelope — time. Notice
+
+00:06:40.866 --> 00:06:43.650
+how each step connects directly to the
+next.
+
+00:06:54.167 --> 00:06:59.732
+Take a look at this diagram from the book
+on 31.2 Overview Architecture — The Four
+
+00:06:59.732 --> 00:07:05.365
+Moving Parts. It traces the flow starting
+at Does anyone need replay, per-key order
+
+00:07:05.365 --> 00:07:10.930
+or many readers, moving through Broker — a
+log, such as a Kafka topic Consumers —,
+
+00:07:10.930 --> 00:07:16.631
+and ending at Never skip a part — three is
+incomplete. Notice how each step connects
+
+00:07:16.631 --> 00:07:18.057
+directly to the next.
+
+00:07:28.900 --> 00:07:33.577
+Name producers, broker, consumers, and the
+dead-letter queue so no poison event can
+
+00:07:33.577 --> 00:07:34.310
+halt traffic.
+
+00:07:35.467 --> 00:07:39.778
+Why does inserting queues between AI
+pipeline stages prevent a burst of hard
+
+00:07:39.778 --> 00:07:41.877
+tickets from freezing the front door?
+
+00:07:49.267 --> 00:07:54.276
+Because queues decouple fast intake from
+slow LLM classification, buffering bursts
+
+00:07:54.276 --> 00:07:58.247
+durably onto separate lanes instead of
+blocking upstream callers.
+
+00:07:59.433 --> 00:08:04.173
+Section 31.3 applies event sourcing to AI.
+Overwriting a ticket's current label
+
+00:08:04.173 --> 00:08:09.033
+destroys audit history, whereas an append-
+only event log with periodic snapshots
+
+00:08:09.033 --> 00:08:13.113
+lets you reconstruct what the classifier
+knew on any past afternoon.
+
+00:08:13.900 --> 00:08:18.495
+Store immutable decision events and use
+snapshots so point-in-time audits stay
+
+00:08:18.495 --> 00:08:18.790
+fast.
+
+00:08:29.300 --> 00:08:34.289
+Take a look at this diagram from the book
+on 31.3 Event Sourcing for AI. It traces
+
+00:08:34.289 --> 00:08:39.035
+the flow starting at STATE-BASED store the
+current value, overwrite on, moving
+
+00:08:39.035 --> 00:08:43.355
+through Reading is instant, history is
+erased, and ending at Snapshots,
+
+00:08:43.355 --> 00:08:48.040
+retention, a schema rule. Notice how each
+step connects directly to the next.
+
+00:08:58.533 --> 00:09:03.207
+Take a look at this diagram from the book
+on 31.3 Event Sourcing for AI. It traces
+
+00:09:03.207 --> 00:09:07.823
+the flow starting at Snapshot state at
+event 900000, moving through Fold function
+
+00:09:07.823 --> 00:09:12.269
+state plus event gives new state, and
+ending at Current state, rebuilt without
+
+00:09:12.269 --> 00:09:16.543
+replaying from event 1. Notice how each
+step connects directly to the next.
+
+00:09:27.033 --> 00:09:32.182
+Take a look at this diagram from the book
+on 31.3 Event Sourcing for AI. It traces
+
+00:09:32.182 --> 00:09:37.080
+the flow starting at Log of 30 events,
+inputs only, moving through Replay from
+
+00:09:37.080 --> 00:09:42.166
+recorded outputs — 0 calls, and ending at
+11 changed, new hash — noise plus a new
+
+00:09:42.166 --> 00:09:45.933
+version. Notice how each step connects
+directly to the next.
+
+00:09:56.433 --> 00:10:01.097
+Take a look at this diagram from the book
+on 31.3 Event Sourcing for AI. It traces
+
+00:10:01.097 --> 00:10:05.760
+the flow starting at One recorded classify
+event, moving through Input digest what
+
+00:10:05.760 --> 00:10:10.423
+was asked, and ending at Replay folds OUT,
+checks IN, never calls. Notice how each
+
+00:10:10.423 --> 00:10:12.413
+step connects directly to the next.
+
+00:10:22.900 --> 00:10:27.605
+Take a look at this diagram from the book
+on 31.3 Event Sourcing for AI. It traces
+
+00:10:27.605 --> 00:10:32.080
+the flow starting at Is a full trail
+required by law or by operations?, moving
+
+00:10:32.080 --> 00:10:36.670
+through Use event sourcing, and ending at
+Replay re-asks the model — say so, and
+
+00:10:36.670 --> 00:10:40.170
+label it. Notice how each step connects
+directly to the next.
+
+00:10:51.000 --> 00:10:56.381
+Keep an append-only log with snapshots so
+you can prove any past AI decision in
+
+00:10:56.381 --> 00:10:56.790
+order.
+
+00:10:57.967 --> 00:11:04.152
+Section 31.4 introduces CQRS. Folding an
+event log on every live status query is
+
+00:11:04.152 --> 00:11:10.415
+too slow, so projectors maintain fast read
+models asynchronously—trading a known,
+
+00:11:10.415 --> 00:11:13.817
+measurable projection lag for instant
+reads.
+
+00:11:14.600 --> 00:11:18.739
+Separate write logs from projected read
+views, and always measure how fresh the
+
+00:11:18.739 --> 00:11:19.420
+read side is.
+
+00:11:29.933 --> 00:11:35.025
+Take a look at this diagram from the book
+on 31.4 CQRS — Separating the Write Side
+
+00:11:35.025 --> 00:11:39.806
+from the Read Side. It traces the flow
+starting at WRITE SIDE commands change
+
+00:11:39.806 --> 00:11:44.835
+state, moving through Built for throughput
+— batches of 100 chunks, and ending at
+
+00:11:44.835 --> 00:11:49.865
+Slow is not fine — a person is waiting.
+Notice how each step connects directly to
+
+00:11:49.865 --> 00:11:50.423
+the next.
+
+00:12:00.933 --> 00:12:06.466
+Take a look at this diagram from the book
+on 31.4 CQRS — Separating the Write Side
+
+00:12:06.466 --> 00:12:11.661
+from the Read Side. It traces the flow
+starting at Second 0 — projector runs,
+
+00:12:11.661 --> 00:12:17.395
+moving through Second 3.0 — write, version
+1, and ending at Write store says fraud at
+
+00:12:17.395 --> 00:12:21.173
+3.5. Notice how each step connects
+directly to the next.
+
+00:12:31.667 --> 00:12:36.292
+Take a look at this diagram from the book
+on A version token moves the read, it does
+
+00:12:36.292 --> 00:12:40.807
+not remove the wait. It traces the flow
+starting at Did this reader just cause the
+
+00:12:40.807 --> 00:12:45.432
+change?, moving through Carry the version
+token, and ending at Write store answers —
+
+00:12:45.432 --> 00:12:49.507
+correct, costs a read. Notice how each
+step connects directly to the next.
+
+00:13:00.000 --> 00:13:04.830
+Take a look at this diagram from the book
+on The earlier edition's two classes, and
+
+00:13:04.830 --> 00:13:09.369
+what the event was for. It traces the flow
+starting at Upload policy-7, moving
+
+00:13:09.369 --> 00:13:13.849
+through Write side — chunk, embed in
+batches, and ending at Search the index,
+
+00:13:13.849 --> 00:13:17.690
+ask the model. Notice how each step
+connects directly to the next.
+
+00:13:28.200 --> 00:13:32.777
+Take a look at this diagram from the book
+on 31.4 CQRS — Separating the Write Side
+
+00:13:32.777 --> 00:13:37.299
+from the Read Side. It traces the flow
+starting at Do the write path and the read
+
+00:13:37.299 --> 00:13:41.876
+path conflict in a way, moving through One
+model is enough, and ending at No token
+
+00:13:41.876 --> 00:13:45.170
+needed. Notice how each step connects
+directly to the next.
+
+00:13:56.000 --> 00:14:00.152
+Write to the log, project to the read
+store, and always know your read-model
+
+00:14:00.152 --> 00:14:00.370
+lag.
+
+00:14:01.533 --> 00:14:06.853
+Section 31.5 grounds durable messaging in
+Kafka topics, partitions, and consumer
+
+00:14:06.853 --> 00:14:12.173
+groups. Keying by ticket ID preserves per-
+ticket ordering, while each partition
+
+00:14:12.173 --> 00:14:17.825
+belongs to one consumer in a group—meaning
+extra consumers beyond the partition count
+
+00:14:17.825 --> 00:14:18.423
+sit idle.
+
+00:14:19.233 --> 00:14:23.308
+Pick partition keys for ordering and
+remember that partition count caps active
+
+00:14:23.308 --> 00:14:24.353
+consumers per group.
+
+00:14:34.867 --> 00:14:40.143
+Take a look at this diagram from the book
+on Consumers against partitions. It traces
+
+00:14:40.143 --> 00:14:44.917
+the flow starting at 12 partitions 6
+consumers, moving through Each consumer
+
+00:14:44.917 --> 00:14:50.068
+takes 2 partitions, and ending at Finish
+48.0 s, 3 consumers idle. Notice how each
+
+00:14:50.068 --> 00:14:52.267
+step connects directly to the next.
+
+00:15:02.767 --> 00:15:08.776
+Take a look at this diagram from the book
+on The hot partition. It traces the flow
+
+00:15:08.776 --> 00:15:14.712
+starting at 24 events, 66.0 s of work,
+moving through Partition 0 — 3 events, 6.0
+
+00:15:14.712 --> 00:15:20.428
+s, and ending at 48.0 s, whatever the
+consumers. Notice how each step connects
+
+00:15:20.428 --> 00:15:21.967
+directly to the next.
+
+00:15:32.467 --> 00:15:37.121
+Take a look at this diagram from the book
+on Share groups: consumers beyond the
+
+00:15:37.121 --> 00:15:41.835
+lanes. It traces the flow starting at
+CONSUMER GROUP one consumer per partition,
+
+00:15:41.835 --> 00:15:46.725
+moving through Order inside a key — kept,
+and ending at Consumers can outnumber the
+
+00:15:46.725 --> 00:15:50.437
+partitions. Notice how each step connects
+directly to the next.
+
+00:16:00.933 --> 00:16:05.345
+Take a look at this diagram from the book
+on 31.5 Kafka Pipelines — Topics,
+
+00:16:05.345 --> 00:16:10.111
+Partitions, and Consumer Groups. It traces
+the flow starting at Is one key so hot
+
+00:16:10.111 --> 00:16:14.640
+that its lane sets the finish?, moving
+through Consumer group — simple and in
+
+00:16:14.640 --> 00:16:19.170
+order, and ending at Read the page and
+test before you rely on it. Notice how
+
+00:16:19.170 --> 00:16:21.523
+each step connects directly to the next.
+
+00:16:32.033 --> 00:16:36.575
+Take a look at this diagram from the book
+on The earlier edition's producer and
+
+00:16:36.575 --> 00:16:41.346
+consumer. It traces the flow starting at
+poll — one message, wait up to 1 s, moving
+
+00:16:41.346 --> 00:16:46.232
+through Is it an error and not a message?,
+and ending at Dead-letter hand-off, commit
+
+00:16:46.232 --> 00:16:49.623
+anyway. Notice how each step connects
+directly to the next.
+
+00:17:00.133 --> 00:17:04.535
+Take a look at this diagram from the book
+on 31.5 Kafka Pipelines — Topics,
+
+00:17:04.535 --> 00:17:09.407
+Partitions, and Consumer Groups. It traces
+the flow starting at Do you need replay,
+
+00:17:09.407 --> 00:17:13.750
+or several groups, one stream?, moving
+through Kafka — a log with consumer
+
+00:17:13.750 --> 00:17:18.563
+groups, and ending at Consumer group sized
+to the lane count. Notice how each step
+
+00:17:18.563 --> 00:17:20.323
+connects directly to the next.
+
+00:17:31.167 --> 00:17:35.998
+Keys guarantee per-ticket order; partition
+count sets the ceiling on consumer-group
+
+00:17:35.998 --> 00:17:36.697
+parallelism.
+
+00:17:37.867 --> 00:17:43.376
+In a CQRS architecture over an event log,
+what trade-off do you accept to get fast
+
+00:17:43.376 --> 00:17:44.787
+current-status reads?
+
+00:17:52.200 --> 00:17:56.800
+You accept bounded eventual consistency:
+read models lag behind write-side events
+
+00:17:56.800 --> 00:18:01.343
+until the asynchronous projector catches
+up, so you must measure and expose that
+
+00:18:01.343 --> 00:18:01.570
+lag.
+
+00:18:02.767 --> 00:18:07.846
+Section 31.6 covers saga orchestration.
+Because chunking, embedding, indexing, and
+
+00:18:07.846 --> 00:18:12.678
+notifying span separate systems, a broker
+alone cannot make them atomic—a saga
+
+00:18:12.678 --> 00:18:17.324
+tracks each step and runs compensating
+undo actions newest first whenever a
+
+00:18:17.324 --> 00:18:18.687
+downstream step fails.
+
+00:18:19.500 --> 00:18:24.724
+Use saga orchestration with reverse-order
+compensations so partial AI workflows
+
+00:18:24.724 --> 00:18:26.510
+never leave orphaned state.
+
+00:18:37.000 --> 00:18:41.679
+Take a look at this diagram from the book
+on Orchestration and choreography. It
+
+00:18:41.679 --> 00:18:46.298
+traces the flow starting at ORCHESTRATION
+one coordinator holds the step list,
+
+00:18:46.298 --> 00:18:51.214
+moving through Easy — one place knows the
+whole state, and ending at Use for short,
+
+00:18:51.214 --> 00:18:55.300
+linear pipelines. Notice how each step
+connects directly to the next.
+
+00:19:05.800 --> 00:19:11.300
+Take a look at this diagram from the book
+on 31.6 Saga Orchestration — Multi-Step
+
+00:19:11.300 --> 00:19:16.936
+Workflows with Compensation. It traces the
+flow starting at Index fails — 8.5 units
+
+00:19:16.936 --> 00:19:22.369
+spent, moving through Chunk — 1.0, and
+ending at Total for a workflow that ended
+
+00:19:22.369 --> 00:19:27.190
+with nothing — 9.1. Notice how each step
+connects directly to the next.
+
+00:19:37.700 --> 00:19:42.780
+Take a look at this diagram from the book
+on When an undo fails: stop, or keep
+
+00:19:42.780 --> 00:19:48.121
+going. It traces the flow starting at A
+compensation fails, moving through Could a
+
+00:19:48.121 --> 00:19:53.462
+later undo depend on this one?, and ending
+at A person or a retry job finishes the
+
+00:19:53.462 --> 00:19:57.500
+owed undo. Notice how each step connects
+directly to the next.
+
+00:20:08.000 --> 00:20:13.245
+Take a look at this diagram from the book
+on Make the saga's progress durable. It
+
+00:20:13.245 --> 00:20:18.555
+traces the flow starting at Forward step
+runs, moving through Append — done, step,
+
+00:20:18.555 --> 00:20:23.670
+and ending at Owed is empty — the world is
+clean. Notice how each step connects
+
+00:20:23.670 --> 00:20:25.030
+directly to the next.
+
+00:20:35.533 --> 00:20:40.492
+Take a look at this diagram from the book
+on 31.6 Saga Orchestration — Multi-Step
+
+00:20:40.492 --> 00:20:45.511
+Workflows with Compensation. It traces the
+flow starting at Does the workflow span
+
+00:20:45.511 --> 00:20:50.225
+several services or stores?, moving
+through A database transaction is enough,
+
+00:20:50.225 --> 00:20:55.061
+and ending at Write the test first — the
+undo is untested code. Notice how each
+
+00:20:55.061 --> 00:20:57.203
+step connects directly to the next.
+
+00:21:08.033 --> 00:21:12.880
+When step three fails in a four-step
+pipeline, unwind finished steps newest
+
+00:21:12.880 --> 00:21:14.043
+first with a saga.
+
+00:21:15.200 --> 00:21:19.947
+Section 31.7 tackles production delivery
+guarantees. Because brokers deliver at
+
+00:21:19.947 --> 00:21:24.994
+least once, store each event's idempotency
+key atomically alongside its side effect,
+
+00:21:24.994 --> 00:21:29.080
+cap retry counts, and send poison messages
+to the dead-letter queue.
+
+00:21:29.867 --> 00:21:34.216
+Write the effect and idempotency key
+together, bound retries, and quarantine
+
+00:21:34.216 --> 00:21:35.017
+poison events.
+
+00:21:45.533 --> 00:21:50.582
+Take a look at this diagram from the book
+on 31.7 Production Considerations —
+
+00:21:50.582 --> 00:21:56.090
+Delivery Guarantees, Idempotency, and. It
+traces the flow starting at At most once —
+
+00:21:56.090 --> 00:22:01.139
+commit, then act, moving through 18
+applied, 2 lost, 0 duplicated, and ending
+
+00:22:01.139 --> 00:22:06.253
+at 20 applied, 0 lost, 0 duplicated.
+Notice how each step connects directly to
+
+00:22:06.253 --> 00:22:06.843
+the next.
+
+00:22:17.333 --> 00:22:22.403
+Take a look at this diagram from the book
+on 31.7 Production Considerations —
+
+00:22:22.403 --> 00:22:27.933
+Delivery Guarantees, Idempotency, and. It
+traces the flow starting at Event arrives,
+
+00:22:27.933 --> 00:22:33.135
+moving through Step 1 — the effect, a
+model call, and ending at Key found — the
+
+00:22:33.135 --> 00:22:37.743
+repeat is skipped. Notice how each step
+connects directly to the next.
+
+00:22:48.233 --> 00:22:53.228
+Take a look at this diagram from the book
+on What exactly-once covers. It traces the
+
+00:22:53.228 --> 00:22:57.926
+flow starting at Can the effect and the
+key share one write?, moving through At
+
+00:22:57.926 --> 00:23:02.029
+least once plus a key saved with the
+effect, and ending at Accept the
+
+00:23:02.029 --> 00:23:06.726
+duplicate, count it, alert on it. Notice
+how each step connects directly to the
+
+00:23:06.726 --> 00:23:07.023
+next.
+
+00:23:17.533 --> 00:23:23.092
+Take a look at this diagram from the book
+on 31.7 Production Considerations —
+
+00:23:23.092 --> 00:23:29.013
+Delivery Guarantees, Idempotency, and. It
+traces the flow starting at 30 events, 3
+
+00:23:29.013 --> 00:23:34.861
+poison, on one partition, moving through
+No retry limit, and ending at 27 done, 3
+
+00:23:34.861 --> 00:23:39.553
+kept, 45.0 s. Notice how each step
+connects directly to the next.
+
+00:23:50.067 --> 00:23:54.568
+Take a look at this diagram from the book
+on 31.7 Production Considerations —
+
+00:23:54.568 --> 00:23:59.186
+Delivery Guarantees, Idempotency, and. It
+traces the flow starting at Third try
+
+00:23:59.186 --> 00:24:03.687
+fails, moving through Dead-letter queue —
+event, reason, tries, and ending at
+
+00:24:03.687 --> 00:24:07.487
+Handled once. Notice how each step
+connects directly to the next.
+
+00:24:18.000 --> 00:24:22.389
+Take a look at this diagram from the book
+on 31.7 Production Considerations —
+
+00:24:22.389 --> 00:24:27.121
+Delivery Guarantees, Idempotency, and. It
+traces the flow starting at Is the effect
+
+00:24:27.121 --> 00:24:31.795
+a write to a Kafka topic?, moving through
+Transactions and the idempotent producer
+
+00:24:31.795 --> 00:24:36.470
+fit, and ending at Store the key, and add
+a dead-letter path. Notice how each step
+
+00:24:36.470 --> 00:24:38.180
+connects directly to the next.
+
+00:24:49.000 --> 00:24:53.924
+Assume duplicates will arrive: commit key
+and effect together, cap retries, and
+
+00:24:53.924 --> 00:24:55.420
+isolate poison in a DLQ.
+
+00:24:56.600 --> 00:25:01.555
+Section 31.8 maps cloud deployment across
+AWS, Azure, and GCP. Keep your pipeline
+
+00:25:01.555 --> 00:25:06.449
+handlers, idempotency checks, and DLQ
+logic behind one narrow port so each cloud
+
+00:25:06.449 --> 00:25:08.040
+only needs a thin adapter.
+
+00:25:08.833 --> 00:25:13.003
+Put a thin broker adapter between your AI
+handlers and cloud messaging services.
+
+00:25:23.500 --> 00:25:28.455
+Take a look at this diagram from the book
+on 31.8 Cloud Deployment — AWS, Azure, and
+
+00:25:28.455 --> 00:25:32.998
+GCP. It traces the flow starting at Five
+jobs — hold, order, redeliver, park,
+
+00:25:32.998 --> 00:25:37.776
+replay, moving through Sold by the cloud —
+hold, order, redeliver, and often, and
+
+00:25:37.776 --> 00:25:42.495
+ending at The same on every cloud. Notice
+how each step connects directly to the
+
+00:25:42.495 --> 00:25:42.790
+next.
+
+00:25:53.300 --> 00:25:58.278
+Take a look at this diagram from the book
+on 31.8 Cloud Deployment — AWS, Azure, and
+
+00:25:58.278 --> 00:26:02.723
+GCP. It traces the flow starting at
+Producer retries a send, moving through
+
+00:26:02.723 --> 00:26:07.582
+Send-side window — SQS five minutes, and
+ending at Done once. Notice how each step
+
+00:26:07.582 --> 00:26:09.360
+connects directly to the next.
+
+00:26:19.867 --> 00:26:23.814
+Take a look at this diagram from the book
+on A queue or a log. It traces the flow
+
+00:26:23.814 --> 00:26:27.518
+starting at Will anything read an old
+event again?, moving through A managed
+
+00:26:27.518 --> 00:26:31.661
+queue — hold, order, redeliver, and ending
+at Either way — park failing events with a
+
+00:26:31.661 --> 00:26:34.537
+reason. Notice how each step connects
+directly to the next.
+
+00:26:45.033 --> 00:26:51.035
+Take a look at this diagram from the book
+on 31.8 Cloud Deployment — AWS, Azure, and
+
+00:26:51.035 --> 00:26:56.821
+GCP. It traces the flow starting at One
+month — 14,400,000 events, moving through
+
+00:26:56.821 --> 00:27:02.680
+Broker, per-message — 2,160.0, and ending
+at 0.4 percent of the model line. Notice
+
+00:27:02.680 --> 00:27:05.823
+how each step connects directly to the
+next.
+
+00:27:16.333 --> 00:27:21.443
+Take a look at this diagram from the book
+on 31.8 Cloud Deployment — AWS, Azure, and
+
+00:27:21.443 --> 00:27:26.431
+GCP. It traces the flow starting at Start
+from the cloud the team already operates
+
+00:27:26.431 --> 00:27:31.419
+in, moving through Is multi-cloud a hard
+requirement?, and ending at Stay with the
+
+00:27:31.419 --> 00:27:36.163
+first choice; do not shop. Notice how each
+step connects directly to the next.
+
+00:27:46.667 --> 00:27:51.575
+Take a look at this diagram from the book
+on 31.8 Cloud Deployment — AWS, Azure, and
+
+00:27:51.575 --> 00:27:56.367
+GCP. It traces the flow starting at Must
+the pipeline run on more than one cloud?,
+
+00:27:56.367 --> 00:28:01.158
+moving through Port and adapters — write
+the handler once, and ending at Test each
+
+00:28:01.158 --> 00:28:05.774
+adapter against the real service. Notice
+how each step connects directly to the
+
+00:28:05.774 --> 00:28:06.067
+next.
+
+00:28:16.900 --> 00:28:22.010
+Keep your event handlers portable behind
+one broker port and thin cloud adapters.
+
+00:28:23.167 --> 00:28:27.484
+Why must an idempotent event consumer
+write the event's deduplication key in the
+
+00:28:27.484 --> 00:28:29.427
+same transaction as its side effect?
+
+00:28:36.833 --> 00:28:40.937
+Because writing them separately creates a
+crash gap where a retry can execute the
+
+00:28:40.937 --> 00:28:44.483
+side effect a second time if the process
+fails between the two writes.
+
+00:28:45.700 --> 00:28:50.477
+Section 31.9 secures event-driven AI.
+Because an event has no live caller, every
+
+00:28:50.477 --> 00:28:54.777
+consumer must run five checks before
+touching data—and keep raw merchant
+
+00:28:54.777 --> 00:28:58.360
+evidence out of broker topics by passing
+references instead.
+
+00:28:59.167 --> 00:29:04.071
+Run all five security checks on every
+consumed event and never stuff raw PII
+
+00:29:04.071 --> 00:29:05.297
+into broker topics.
+
+00:29:15.800 --> 00:29:20.435
+Take a look at this diagram from the book
+on 31.9 Security Considerations for Event-
+
+00:29:20.435 --> 00:29:25.069
+Driven AI. It traces the flow starting at
+An event is published once, then fans out,
+
+00:29:25.069 --> 00:29:29.428
+moving through Risk — a consumer handles
+the wrong tenant's data, and ending at
+
+00:29:29.428 --> 00:29:33.731
+Control — evidence in a store, key in the
+event. Notice how each step connects
+
+00:29:33.731 --> 00:29:34.890
+directly to the next.
+
+00:29:45.400 --> 00:29:50.217
+Take a look at this diagram from the book
+on The payload reference. It traces the
+
+00:29:50.217 --> 00:29:55.152
+flow starting at Fat event evidence text
+inside, moving through Personal data rests
+
+00:29:55.152 --> 00:30:00.147
+in broker logs and replicas, and ending at
+Bytes stored, copied and read many times.
+
+00:30:00.147 --> 00:30:03.180
+Notice how each step connects directly to
+the next.
+
+00:30:13.667 --> 00:30:17.708
+Take a look at this diagram from the book
+on Least privilege for consumers. It
+
+00:30:17.708 --> 00:30:21.904
+traces the flow starting at Is the payload
+personal, regulated, or large?, moving
+
+00:30:21.904 --> 00:30:25.893
+through Store it, put only the key in the
+event, and ending at A small inline
+
+00:30:25.893 --> 00:30:29.727
+payload is acceptable. Notice how each
+step connects directly to the next.
+
+00:30:40.233 --> 00:30:45.356
+Take a look at this diagram from the book
+on A captured event, published again. It
+
+00:30:45.356 --> 00:30:50.165
+traces the flow starting at 5 captured
+events, each sent 3 more times, moving
+
+00:30:50.165 --> 00:30:54.975
+through What does the consumer remember?,
+and ending at Content key — 0 extra
+
+00:30:54.975 --> 00:30:58.723
+effects. Notice how each step connects
+directly to the next.
+
+00:31:09.567 --> 00:31:13.449
+Run five checks at every consumer and
+leave sensitive bytes out of the event
+
+00:31:13.449 --> 00:31:13.807
+broker.
+
+00:31:14.967 --> 00:31:20.043
+Section 31.10 prices the event pipeline
+for finance across 2.4 million monthly
+
+00:31:20.043 --> 00:31:24.795
+tickets. Keep event payloads lean to curb
+storage and egress, and protect
+
+00:31:24.795 --> 00:31:29.546
+replays—because replaying raw events
+through live models multiplies token
+
+00:31:29.546 --> 00:31:29.937
+spend.
+
+00:31:30.733 --> 00:31:35.325
+Model calls dominate the bill, and an
+unguarded replay can multiply your monthly
+
+00:31:35.325 --> 00:31:36.243
+spend instantly.
+
+00:31:46.733 --> 00:31:53.172
+Take a look at this diagram from the book
+on 31.10 Cost Considerations. It traces
+
+00:31:53.172 --> 00:31:59.451
+the flow starting at 2 million events —
+per-message 300.0 fixed 1,800.0, moving
+
+00:31:59.451 --> 00:32:06.207
+through Per-message is cheaper, and ending
+at 24 million events — per-message 3,600.0
+
+00:32:06.207 --> 00:32:11.453
+fixed 1,800.0. Notice how each step
+connects directly to the next.
+
+00:32:21.967 --> 00:32:25.941
+Take a look at this diagram from the book
+on Duplicate calls and replay are the
+
+00:32:25.941 --> 00:32:29.763
+avoidable lines. It traces the flow
+starting at Below the crossover for your
+
+00:32:29.763 --> 00:32:33.586
+own rates?, moving through Per-message
+pricing — no idle cost, and ending at
+
+00:32:33.586 --> 00:32:37.560
+Choose the cheaper line and write the
+rates down. Notice how each step connects
+
+00:32:37.560 --> 00:32:38.617
+directly to the next.
+
+00:32:49.100 --> 00:32:53.644
+Take a look at this diagram from the book
+on 31.10 Cost Considerations. It traces
+
+00:32:53.644 --> 00:32:57.963
+the flow starting at Event-pipeline cost,
+moving through Batch small events —
+
+00:32:57.963 --> 00:33:02.283
+spreads request overhead, and ending at
+Price — billing for a wait is easy to
+
+00:33:02.283 --> 00:33:05.480
+miss. Notice how each step connects
+directly to the next.
+
+00:33:15.967 --> 00:33:21.928
+Take a look at this diagram from the book
+on Retention is the term teams forget. It
+
+00:33:21.928 --> 00:33:27.674
+traces the flow starting at 14.4 million
+events a month, 3 copies, 90 days kept,
+
+00:33:27.674 --> 00:33:33.564
+moving through Fat event, 40,000 bytes —
+5,184.0 GB held, and ending at Kept for 3
+
+00:33:33.564 --> 00:33:39.310
+years instead — 3,153.6 units a month.
+Notice how each step connects directly to
+
+00:33:39.310 --> 00:33:39.957
+the next.
+
+00:33:50.800 --> 00:33:55.619
+Keep event payloads small and never let a
+log replay accidentally re-bill your LLM
+
+00:33:55.619 --> 00:33:56.030
+budget.
+
+00:33:57.200 --> 00:34:01.831
+Section 31.11 adopts CloudEvents as one
+standard envelope across teams. Wrapping
+
+00:34:01.831 --> 00:34:06.404
+every event once lets edge validators
+enforce structure and lets every consumer
+
+00:34:06.404 --> 00:34:09.530
+spot duplicates using the standard source
+and id pair.
+
+00:34:10.333 --> 00:34:14.250
+Standardize on CloudEvents so every team
+validates and deduplicates events the
+
+00:34:14.250 --> 00:34:15.003
+exact same way.
+
+00:34:25.500 --> 00:34:30.687
+Take a look at this diagram from the book
+on 31.11 CloudEvents — One Standard
+
+00:34:30.687 --> 00:34:35.874
+Envelope for Every Event. It traces the
+flow starting at A CloudEvent, moving
+
+00:34:35.874 --> 00:34:40.994
+through Envelope — what every tool reads,
+and ending at payloadref, size, no
+
+00:34:40.994 --> 00:34:45.440
+evidence text. Notice how each step
+connects directly to the next.
+
+00:34:55.933 --> 00:35:00.791
+Take a look at this diagram from the book
+on The duplicate rule, and the words it
+
+00:35:00.791 --> 00:35:05.768
+uses. It traces the flow starting at Run 1
+sends ids 1 to 5 from one source, moving
+
+00:35:05.768 --> 00:35:10.685
+through Consumer — source and id already
+seen?, and ending at 8 events accepted, 0
+
+00:35:10.685 --> 00:35:14.283
+dropped. Notice how each step connects
+directly to the next.
+
+00:35:24.800 --> 00:35:29.771
+Take a look at this diagram from the book
+on Bindings and where the version lives.
+
+00:35:29.771 --> 00:35:34.621
+It traces the flow starting at Five teams,
+five event formats, moving through An
+
+00:35:34.621 --> 00:35:39.229
+adapter for each producer and consumer
+pair, and ending at Still yours — key
+
+00:35:39.229 --> 00:35:44.200
+life, schema rule, name owner. Notice how
+each step connects directly to the next.
+
+00:35:54.700 --> 00:35:59.469
+Take a look at this diagram from the book
+on 31.11 CloudEvents — One Standard
+
+00:35:59.469 --> 00:36:04.362
+Envelope for Every Event. It traces the
+flow starting at Could this system grow
+
+00:36:04.362 --> 00:36:08.946
+past one team or one producer?, moving
+through Adopt the envelope now — an
+
+00:36:08.946 --> 00:36:13.591
+afternoon of work, and ending at A
+standard label on the same old problems.
+
+00:36:13.591 --> 00:36:16.750
+Notice how each step connects directly to
+the next.
+
+00:36:27.567 --> 00:36:32.660
+Wrap every event in CloudEvents so edge
+checks and source-plus-id deduplication
+
+00:36:32.660 --> 00:36:33.627
+work uniformly.
+
+00:36:34.800 --> 00:36:40.149
+Section 31.12 demystifies exactly-once
+semantics. Because external LLM calls and
+
+00:36:40.149 --> 00:36:45.566
+merchant notices sit outside the broker,
+end-to-end safety requires two barriers:
+
+00:36:45.566 --> 00:36:50.447
+idempotent publishing and sink-side
+deduplication keys retained past your
+
+00:36:50.447 --> 00:36:51.450
+replay horizon.
+
+00:36:52.267 --> 00:36:56.497
+Broker exactly-once stops at the
+broker—protect external effects with
+
+00:36:56.497 --> 00:36:57.907
+durable sink-side keys.
+
+00:37:08.400 --> 00:37:13.245
+Take a look at this diagram from the book
+on (Documented (extract), checked 4 Nov
+
+00:37:13.245 --> 00:37:17.492
+2026).. It traces the flow starting at
+Producer half — idempotent send,
+
+00:37:17.492 --> 00:37:21.978
+transaction, moving through Log —
+committed and aborted entries, and ending
+
+00:37:21.978 --> 00:37:26.644
+at A repeat is possible — look the key up
+first. Notice how each step connects
+
+00:37:26.644 --> 00:37:27.900
+directly to the next.
+
+00:37:38.400 --> 00:37:42.443
+Take a look at this diagram from the book
+on The crash gap again, in a real
+
+00:37:42.443 --> 00:37:46.972
+database. It traces the flow starting at 1
+Effect runs and is stored, moving through
+
+00:37:46.972 --> 00:37:51.393
+Crash before the key is saved?, and ending
+at Event finished. Notice how each step
+
+00:37:51.393 --> 00:37:53.010
+connects directly to the next.
+
+00:38:03.500 --> 00:38:13.950
+Take a look at this diagram from the book
+on The memory that costs least: the result
+
+00:38:13.950 --> 00:38:23.157
+you keep anyway. It traces the flow
+starting at A copy of an event arrives
+
+00:38:23.157 --> 00:38:32.985
+late, moving through Inside the key's
+lifetime?, and ending at Cost — more keys
+
+00:38:32.985 --> 00:38:42.440
+held, 300 up to 432,000. Notice how each
+step connects directly to the next.
+
+00:38:52.933 --> 00:38:57.710
+Take a look at this diagram from the book
+on 31.12 Exactly-Once Semantics in
+
+00:38:57.710 --> 00:39:02.927
+Practice. It traces the flow starting at
+Is a second run of this step an incident?,
+
+00:39:02.927 --> 00:39:08.207
+moving through At least once plus a key is
+enough, and ending at Result table first,
+
+00:39:08.207 --> 00:39:13.423
+then the call; accept a repeat. Notice how
+each step connects directly to the next.
+
+00:39:24.267 --> 00:39:29.645
+Real exactly-once means at-least-once
+delivery plus durable idempotency at every
+
+00:39:29.645 --> 00:39:30.587
+external sink.
+
+00:39:31.767 --> 00:39:37.102
+Why is a broker's exactly-once flag
+insufficient for end-to-end exactly-once
+
+00:39:37.102 --> 00:39:38.927
+effects in an AI pipeline?
+
+00:39:46.333 --> 00:39:51.973
+Because broker transactions stop at the
+broker and cannot span external LLM calls
+
+00:39:51.973 --> 00:39:57.125
+or merchant notices; end-to-end safety
+requires sink-side idempotency keys
+
+00:39:57.125 --> 00:39:59.353
+retained past the replay window.
+
+00:40:00.567 --> 00:40:05.068
+Section 31.13 applies event-driven
+indexing to RAG. When policy documents
+
+00:40:05.068 --> 00:40:10.001
+change, an ordered assembler collects and
+checks all chunks for the new version,
+
+00:40:10.001 --> 00:40:15.057
+then swaps index versions atomically so
+retrieval never reads a half-updated rule.
+
+00:40:15.867 --> 00:40:21.200
+Assemble all chunks for a document version
+first, then swap the index cleanly without
+
+00:40:21.200 --> 00:40:21.577
+a gap.
+
+00:40:32.067 --> 00:40:36.754
+Take a look at this diagram from the book
+on 31.13 Event-Driven RAG Indexing and
+
+00:40:36.754 --> 00:40:41.676
+Ordered Chunk Assembly. It traces the flow
+starting at Chunk arrives, moving through
+
+00:40:41.676 --> 00:40:46.598
+Sequence inside the document?, and ending
+at Dead letter after the deadline, missing
+
+00:40:46.598 --> 00:40:49.997
+parts. Notice how each step connects
+directly to the next.
+
+00:41:00.500 --> 00:41:05.579
+Take a look at this diagram from the book
+on 31.13 Event-Driven RAG Indexing and
+
+00:41:05.579 --> 00:41:10.785
+Ordered Chunk Assembly. It traces the flow
+starting at Update at second 10, moving
+
+00:41:10.785 --> 00:41:16.118
+through Delete first — delete, embed 3 s,
+add, and ending at A crash before the flip
+
+00:41:16.118 --> 00:41:20.880
+leaves the old version. Notice how each
+step connects directly to the next.
+
+00:41:31.367 --> 00:41:36.187
+Take a look at this diagram from the book
+on 31.13 Event-Driven RAG Indexing and
+
+00:41:36.187 --> 00:41:41.128
+Ordered Chunk Assembly. It traces the flow
+starting at 30 documents, 3 unreadable,
+
+00:41:41.128 --> 00:41:46.069
+moving through No retry limit — 5 done, 25
+stuck, and ending at A person reads the
+
+00:41:46.069 --> 00:41:50.347
+reason and resends. Notice how each step
+connects directly to the next.
+
+00:42:00.833 --> 00:42:05.225
+Take a look at this diagram from the book
+on 31.13 Event-Driven RAG Indexing and
+
+00:42:05.225 --> 00:42:09.891
+Ordered Chunk Assembly. It traces the flow
+starting at Does the knowledge base change
+
+00:42:09.891 --> 00:42:14.448
+during normal use?, moving through A one-
+time batch index is enough, and ending at
+
+00:42:14.448 --> 00:42:18.949
+Release on the total, keep the deadline.
+Notice how each step connects directly to
+
+00:42:18.949 --> 00:42:19.443
+the next.
+
+00:42:30.267 --> 00:42:34.454
+Assemble every chunk of a changed document
+first, then swap index versions
+
+00:42:34.454 --> 00:42:35.077
+atomically.
+
+00:42:36.233 --> 00:42:41.255
+Section 31.14 puts autonomous agents on a
+broker. Because a ring of agents can talk
+
+00:42:41.255 --> 00:42:46.094
+forever and burn through budgets, every
+agent message must pass three guards—hop
+
+00:42:46.094 --> 00:42:50.511
+limits, cost budgets, and loop
+detection—before paying for the next model
+
+00:42:50.511 --> 00:42:50.813
+call.
+
+00:42:51.600 --> 00:42:55.942
+Put hop limits, budgets, and loop checks
+in front of every broker-driven agent
+
+00:42:55.942 --> 00:42:56.220
+call.
+
+00:43:06.733 --> 00:43:12.616
+Take a look at this diagram from the book
+on 31.14 Agents on a Broker: Messages, Hop
+
+00:43:12.616 --> 00:43:17.658
+Limits and A2A. It traces the flow
+starting at No guard 60 messages 90.0
+
+00:43:17.658 --> 00:43:23.401
+units, moving through Hop limit of 12 12
+messages 18.0 units, and ending at Parked
+
+00:43:23.401 --> 00:43:28.723
+— same text three times. Notice how each
+step connects directly to the next.
+
+00:43:39.233 --> 00:43:44.275
+Take a look at this diagram from the book
+on The parked message is a dead-letter
+
+00:43:44.275 --> 00:43:49.379
+queue with a reason. It traces the flow
+starting at Planner agent, moving through
+
+00:43:49.379 --> 00:43:54.673
+Topic — to-retriever, and ending at Parked
+topic with a reason. Notice how each step
+
+00:43:54.673 --> 00:43:56.563
+connects directly to the next.
+
+00:44:07.067 --> 00:44:12.543
+Take a look at this diagram from the book
+on What the Agent2Agent page says about
+
+00:44:12.543 --> 00:44:17.681
+brokers. It traces the flow starting at
+Agent A, moving through Agent B, and
+
+00:44:17.681 --> 00:44:22.887
+ending at Event id, retries, order,
+duplicates. Notice how each step connects
+
+00:44:22.887 --> 00:44:24.307
+directly to the next.
+
+00:44:34.800 --> 00:44:39.574
+Take a look at this diagram from the book
+on Where the key, the order and the hot
+
+00:44:39.574 --> 00:44:44.113
+partition come in. It traces the flow
+starting at Is a person waiting for one
+
+00:44:44.113 --> 00:44:48.769
+answer?, moving through Call one agent
+directly, and ending at One agent with a
+
+00:44:48.769 --> 00:44:53.190
+loop ceiling from 20.5. Notice how each
+step connects directly to the next.
+
+00:45:04.033 --> 00:45:09.426
+Guard every agent-to-agent broker message
+with hop limits, cost caps, and cycle
+
+00:45:09.426 --> 00:45:09.903
+checks.
+
+00:45:11.067 --> 00:45:16.673
+Section 31.15 handles long-running tool
+calls that take from 23 seconds up to 601
+
+00:45:16.673 --> 00:45:22.348
+seconds on large merchant accounts. Return
+an MCP task handle immediately, persist
+
+00:45:22.348 --> 00:45:27.747
+it, and track completion via polling or
+notifications until a terminal status.
+
+00:45:28.533 --> 00:45:33.851
+Convert slow tools into async MCP tasks
+with durable handles and terminal-state
+
+00:45:33.851 --> 00:45:34.793
+notifications.
+
+00:45:45.300 --> 00:45:49.774
+Take a look at this diagram from the book
+on Two meanings of poll. It traces the
+
+00:45:49.774 --> 00:45:54.417
+flow starting at Consumer reads an event
+from the topic, moving through Block until
+
+00:45:54.417 --> 00:45:58.779
+the tool finishes?, and ending at Task
+status arrives as a later event. Notice
+
+00:45:58.779 --> 00:46:01.240
+how each step connects directly to the
+next.
+
+00:46:11.733 --> 00:46:16.869
+Take a look at this diagram from the book
+on A lost stream loses the request. It
+
+00:46:16.869 --> 00:46:22.070
+traces the flow starting at Long tool call
+in flight, moving through Started as a
+
+00:46:22.070 --> 00:46:27.077
+task?, and ending at Needs an idempotency
+key from 31.12. Notice how each step
+
+00:46:27.077 --> 00:46:29.003
+connects directly to the next.
+
+00:46:39.500 --> 00:46:45.324
+Take a look at this diagram from the book
+on 31.15 Long-Running Tool Calls: MCP
+
+00:46:45.324 --> 00:46:50.853
+Tasks, Polling and Notifications. It
+traces the flow starting at Job of 601
+
+00:46:50.853 --> 00:46:56.899
+seconds, moving through Poll every 1 s 601
+polls, 0.0 s late, and ending at Plus a
+
+00:46:56.899 --> 00:47:02.796
+fallback poll, because it can be lost.
+Notice how each step connects directly to
+
+00:47:02.796 --> 00:47:03.460
+the next.
+
+00:47:13.967 --> 00:47:18.607
+Take a look at this diagram from the book
+on A third way: the broker event as the
+
+00:47:18.607 --> 00:47:23.419
+notification. It traces the flow starting
+at Does the tool finish in a few seconds?,
+
+00:47:23.419 --> 00:47:28.116
+moving through Plain blocking call with a
+timeout, and ending at Poll only. Notice
+
+00:47:28.116 --> 00:47:30.637
+how each step connects directly to the
+next.
+
+00:47:41.467 --> 00:47:45.977
+For multi-minute tools, persist a task
+handle immediately and wait via polling or
+
+00:47:45.977 --> 00:47:46.757
+notifications.
+
+00:47:47.933 --> 00:47:52.110
+What three guards must every agent-to-
+agent message pass on a broker before
+
+00:47:52.110 --> 00:47:53.703
+triggering the next LLM call?
+
+00:48:01.100 --> 00:48:06.928
+A decrementing hop limit, a per-task cost
+or token budget ceiling, and correlation-
+
+00:48:06.928 --> 00:48:10.720
+based cycle detection to prevent infinite
+agent rings.
+
+00:48:11.933 --> 00:48:16.723
+Section 31.16 solves the dual-write trap.
+Instead of updating a database and
+
+00:48:16.723 --> 00:48:21.954
+publishing to a broker separately, write
+the ticket row and its outbox event in one
+
+00:48:21.954 --> 00:48:26.113
+atomic transaction, then let a CDC relay
+publish it to the broker.
+
+00:48:26.900 --> 00:48:31.414
+Eliminate dual writes by committing state
+and outbox events together, then relaying
+
+00:48:31.414 --> 00:48:32.230
+asynchronously.
+
+00:48:42.733 --> 00:48:47.500
+Take a look at this diagram from the book
+on What the outbox does not give. It
+
+00:48:47.500 --> 00:48:52.449
+traces the flow starting at Commit the row
+first, moving through Crash before the
+
+00:48:52.449 --> 00:48:56.910
+publish?, and ending at Row follows —
+fine. Notice how each step connects
+
+00:48:56.910 --> 00:48:58.193
+directly to the next.
+
+00:49:08.700 --> 00:49:13.791
+Take a look at this diagram from the book
+on 31.16 The Outbox, Change Data Capture
+
+00:49:13.791 --> 00:49:18.695
+and the Dual-Write Trap. It traces the
+flow starting at 20 transactions, moving
+
+00:49:18.695 --> 00:49:23.599
+through Dual write, database first, and
+ending at 22 events delivered 0 applied
+
+00:49:23.599 --> 00:49:27.200
+twice. Notice how each step connects
+directly to the next.
+
+00:49:37.700 --> 00:49:42.531
+Take a look at this diagram from the book
+on 31.16 The Outbox, Change Data Capture
+
+00:49:42.531 --> 00:49:47.244
+and the Dual-Write Trap. It traces the
+flow starting at Delivery arrives with an
+
+00:49:47.244 --> 00:49:51.486
+event id, moving through Open one
+transaction, and ending at Both commit
+
+00:49:51.486 --> 00:49:55.080
+together. Notice how each step connects
+directly to the next.
+
+00:50:05.567 --> 00:50:10.306
+Take a look at this diagram from the book
+on 31.16 The Outbox, Change Data Capture
+
+00:50:10.306 --> 00:50:14.929
+and the Dual-Write Trap. It traces the
+flow starting at Does the step save state
+
+00:50:14.929 --> 00:50:19.725
+AND announce an event?, moving through No
+dual write — no outbox needed, and ending
+
+00:50:19.725 --> 00:50:24.233
+at Outbox in the same transaction, plus a
+relay. Notice how each step connects
+
+00:50:24.233 --> 00:50:25.447
+directly to the next.
+
+00:50:36.267 --> 00:50:40.936
+Avoid the dual-write trap: write state and
+outbox event in one transaction, then
+
+00:50:40.936 --> 00:50:41.287
+relay.
+
+00:50:42.467 --> 00:50:46.684
+Section 31.17 protects long-lived event
+logs with schema contracts. Because
+
+00:50:46.684 --> 00:50:50.959
+replays read years-old events alongside
+today's, gate every schema edit in a
+
+00:50:50.959 --> 00:50:53.827
+registry against every version the log
+still holds.
+
+00:50:54.633 --> 00:50:59.562
+Enforce schema registry compatibility
+gates so old and new events always replay
+
+00:50:59.562 --> 00:51:00.373
+side by side.
+
+00:51:10.867 --> 00:51:14.882
+Take a look at this diagram from the book
+on When a break cannot be avoided. It
+
+00:51:14.882 --> 00:51:19.049
+traces the flow starting at Old writer,
+moving through New reader, and ending at A
+
+00:51:19.049 --> 00:51:22.759
+rolling deploy of producers needs this
+one. Notice how each step connects
+
+00:51:22.759 --> 00:51:23.827
+directly to the next.
+
+00:51:34.333 --> 00:51:39.334
+Take a look at this diagram from the book
+on 31.17 Schema Contracts for Events That
+
+00:51:39.334 --> 00:51:44.214
+Outlive Their Writers. It traces the flow
+starting at Five changes to one schema,
+
+00:51:44.214 --> 00:51:49.275
+moving through Add an optional field — ok,
+ok, ok, and ending at Old readers fail at
+
+00:51:49.275 --> 00:51:53.613
+the first new event. Notice how each step
+connects directly to the next.
+
+00:52:04.100 --> 00:52:09.108
+Take a look at this diagram from the book
+on 31.17 Schema Contracts for Events That
+
+00:52:09.108 --> 00:52:13.995
+Outlive Their Writers. It traces the flow
+starting at v1 — 700,000 events, moving
+
+00:52:13.995 --> 00:52:18.641
+through Proposed reader — priority
+required, and ending at Stopped before the
+
+00:52:18.641 --> 00:52:22.140
+merge. Notice how each step connects
+directly to the next.
+
+00:52:32.633 --> 00:52:37.653
+Take a look at this diagram from the book
+on 31.17 Schema Contracts for Events That
+
+00:52:37.653 --> 00:52:42.734
+Outlive Their Writers. It traces the flow
+starting at Does anyone you do not control
+
+00:52:42.734 --> 00:52:47.754
+read the event?, moving through A registry
+and a gate in CI, and ending at The gate
+
+00:52:47.754 --> 00:52:51.383
+decides. Notice how each step connects
+directly to the next.
+
+00:53:01.900 --> 00:53:06.547
+Take a look at this diagram from the book
+on 31.17 Schema Contracts for Events That
+
+00:53:06.547 --> 00:53:11.083
+Outlive Their Writers. It traces the flow
+starting at Who upgrades first?, moving
+
+00:53:11.083 --> 00:53:15.450
+through Enforce backward, and ending at
+The last version is enough. Notice how
+
+00:53:15.450 --> 00:53:17.690
+each step connects directly to the next.
+
+00:53:28.533 --> 00:53:33.137
+Events outlive their writers—enforce
+backward-compatible schemas in a registry
+
+00:53:33.137 --> 00:53:33.963
+before deploy.
+
+00:53:35.133 --> 00:53:39.096
+How does the transactional outbox pattern
+eliminate the dual-write trap between a
+
+00:53:39.096 --> 00:53:40.563
+database and a message broker?
+
+00:53:47.967 --> 00:53:52.500
+It writes the domain state row and the
+outbox event row in a single atomic
+
+00:53:52.500 --> 00:53:57.584
+database transaction, then relays outbox
+rows to the broker via CDC with idempotent
+
+00:53:57.584 --> 00:53:58.197
+consumers.
+
+00:53:59.400 --> 00:54:03.938
+Section 31.18 solves the replay
+nondeterminism problem. Never re-call a
+
+00:54:03.938 --> 00:54:08.923
+live LLM during a state replay; record
+what the model returned on the original
+
+00:54:08.923 --> 00:54:12.950
+run so durable replays read the recorded
+output back or refuse.
+
+00:54:13.767 --> 00:54:18.097
+Record model outputs on the first run so
+replays stay deterministic and never
+
+00:54:18.097 --> 00:54:18.997
+rewrite history.
+
+00:54:29.500 --> 00:54:35.345
+Take a look at this diagram from the book
+on Reading figure F4 a second way. It
+
+00:54:35.345 --> 00:54:41.413
+traces the flow starting at Same 30-event
+log, moving through Replay from recorded
+
+00:54:41.413 --> 00:54:47.110
+outputs, and ending at 30 calls, 11
+changed hash c886fc. Notice how each step
+
+00:54:47.110 --> 00:54:49.330
+connects directly to the next.
+
+00:54:59.833 --> 00:55:05.227
+Take a look at this diagram from the book
+on 31.18 Replaying a Model: Recorded
+
+00:55:05.227 --> 00:55:10.552
+Outputs, Nondeterminism and Durable. It
+traces the flow starting at 11 labels
+
+00:55:10.552 --> 00:55:15.877
+moved in the v2 live replay, moving
+through Version moves 5 2 5 11 22 26, and
+
+00:55:15.877 --> 00:55:21.479
+ending at Measure a version with a shadow
+run, not a replay. Notice how each step
+
+00:55:21.479 --> 00:55:23.553
+connects directly to the next.
+
+00:55:34.067 --> 00:55:38.455
+Take a look at this diagram from the book
+on 31.18 Replaying a Model: Recorded
+
+00:55:38.455 --> 00:55:42.619
+Outputs, Nondeterminism and Durable. It
+traces the flow starting at Worker
+
+00:55:42.619 --> 00:55:47.120
+restarts, moving through Run the code from
+the top, and ending at Go to the next
+
+00:55:47.120 --> 00:55:50.327
+step. Notice how each step connects
+directly to the next.
+
+00:56:00.833 --> 00:56:05.292
+Take a look at this diagram from the book
+on 31.18 Replaying a Model: Recorded
+
+00:56:05.292 --> 00:56:09.923
+Outputs, Nondeterminism and Durable. It
+traces the flow starting at Must a replay
+
+00:56:09.923 --> 00:56:14.325
+reproduce what the model said?, moving
+through Replays are experiments — call
+
+00:56:14.325 --> 00:56:18.898
+live, write nothing, and ending at Keep
+for the retention you wrote down. Notice
+
+00:56:18.898 --> 00:56:21.413
+how each step connects directly to the
+next.
+
+00:56:32.233 --> 00:56:36.789
+Record LLM outputs when they happen so
+replays reproduce the exact past
+
+00:56:36.789 --> 00:56:37.943
+deterministically.
+
+00:56:39.100 --> 00:56:43.512
+Section 31.19 designs backpressure around
+provider limits. When a replay or burst
+
+00:56:43.512 --> 00:56:47.869
+hits, pace consumers to the provider's
+token quota using small batches and clean
+
+00:56:47.869 --> 00:56:51.790
+pause-and-resume loops so commits stay on
+time without rebalance storms.
+
+00:56:52.600 --> 00:56:56.443
+Let provider token limits set your
+consumption pace with small batches and
+
+00:56:56.443 --> 00:56:57.430
+clean backpressure.
+
+00:57:07.933 --> 00:57:12.587
+Take a look at this diagram from the book
+on Figure F11, first table: three
+
+00:57:12.587 --> 00:57:17.676
+consumers, one limit. It traces the flow
+starting at 40 events, limit of 6 calls a
+
+00:57:17.676 --> 00:57:22.950
+minute, moving through Retry at once, five
+tries, and ending at 40 done, 0 rejections
+
+00:57:22.950 --> 00:57:26.673
+393.0 s. Notice how each step connects
+directly to the next.
+
+00:57:37.167 --> 00:57:42.187
+Take a look at this diagram from the book
+on 31.19 Backpressure: Provider Limits as
+
+00:57:42.187 --> 00:57:46.542
+the Event Rate. It traces the flow
+starting at 40 events arrive at once,
+
+00:57:46.542 --> 00:57:51.017
+moving through Minute 0 — 6 done 42
+rejections events 7 to 14 dropped, and
+
+00:57:51.017 --> 00:57:55.917
+ending at A retry hint or a pace would
+have waited. Notice how each step connects
+
+00:57:55.917 --> 00:57:57.187
+directly to the next.
+
+00:58:07.700 --> 00:58:14.109
+Take a look at this diagram from the book
+on The poll deadline: figure F11, second
+
+00:58:14.109 --> 00:58:20.674
+table. It traces the flow starting at 500
+records at 2.4 s is 1200 s of work, moving
+
+00:58:20.674 --> 00:58:27.318
+through Over the 300 s poll interval?, and
+ending at Largest safe batch is 125 with a
+
+00:58:27.318 --> 00:58:32.320
+margin, 100. Notice how each step connects
+directly to the next.
+
+00:58:42.833 --> 00:58:47.729
+Take a look at this diagram from the book
+on 31.19 Backpressure: Provider Limits as
+
+00:58:47.729 --> 00:58:51.976
+the Event Rate. It traces the flow
+starting at Is the provider limit the
+
+00:58:51.976 --> 00:58:56.755
+slowest part?, moving through Scale the
+consumers, as figure F2 shows, and ending
+
+00:58:56.755 --> 00:59:01.415
+at Pace under the limit with headroom and
+jitter. Notice how each step connects
+
+00:59:01.415 --> 00:59:02.653
+directly to the next.
+
+00:59:13.500 --> 00:59:18.218
+Apply backpressure paced to your LLM
+provider's quota so bursts don't trigger
+
+00:59:18.218 --> 00:59:19.750
+429 and rebalance storms.
+
+00:59:20.900 --> 00:59:26.655
+Section 31.20 evaluates managed brokers as
+of November 2026. Rather than picking from
+
+00:59:26.655 --> 00:59:31.665
+habit, map your ordering, retention,
+replay, and cost requirements against
+
+00:59:31.665 --> 00:59:34.170
+dated, labelled vendor documentation.
+
+00:59:34.967 --> 00:59:39.357
+Base your managed broker choice on dated,
+documented capabilities rather than
+
+00:59:39.357 --> 00:59:39.927
+guesswork.
+
+00:59:50.433 --> 00:59:55.322
+Take a look at this diagram from the book
+on Kafka, version by version. It traces
+
+00:59:55.322 --> 01:00:00.030
+the flow starting at 24 keyed events, 4
+partitions, moving through Partition 1
+
+01:00:00.030 --> 01:00:04.858
+holds 15 of the 24 events, and ending at
+Order inside a key is the price. Notice
+
+01:00:04.858 --> 01:00:07.513
+how each step connects directly to the
+next.
+
+01:00:18.000 --> 01:00:22.522
+Take a look at this diagram from the book
+on Package versions on the day. It traces
+
+01:00:22.522 --> 01:00:26.826
+the flow starting at A problem the broker
+is meant to fix, moving through Which
+
+01:00:26.826 --> 01:00:31.076
+problem?, and ending at Each page leaves a
+test for Maya. Notice how each step
+
+01:00:31.076 --> 01:00:32.710
+connects directly to the next.
+
+01:00:43.200 --> 01:00:47.899
+Take a look at this diagram from the book
+on 31.20 Managed Brokers in November 2026:
+
+01:00:47.899 --> 01:00:52.430
+What the Documentation Says. It traces the
+flow starting at Is the broker already
+
+01:00:52.430 --> 01:00:56.960
+chosen and running?, moving through Read
+its own page at each upgrade, and ending
+
+01:00:56.960 --> 01:01:01.435
+at Run a test on the real service, with
+real data. Notice how each step connects
+
+01:01:01.435 --> 01:01:02.610
+directly to the next.
+
+01:01:13.433 --> 01:01:17.852
+Match your ordering, replay, and budget
+needs to a dated, verified managed-broker
+
+01:01:17.852 --> 01:01:18.343
+register.
+
+01:01:19.500 --> 01:01:24.248
+Why must an event-sourced AI pipeline
+record LLM outputs on the original run
+
+01:01:24.248 --> 01:01:27.310
+rather than re-calling the model during a
+replay?
+
+01:01:34.700 --> 01:01:39.910
+Because live LLMs are nondeterministic and
+billed per call; re-calling the model
+
+01:01:39.910 --> 01:01:45.120
+during replay silently rewrites historical
+decisions and multiplies token spend.
+
+01:01:46.333 --> 01:01:51.038
+Section 31.21 makes the asynchronous
+pipeline observable. Once one ticket
+
+01:01:51.038 --> 01:01:56.387
+becomes six events, propagate trace IDs in
+every envelope and monitor consumer lag,
+
+01:01:56.387 --> 01:01:59.673
+duplicate catches, DLQ depth, and per-
+ticket cost.
+
+01:02:00.467 --> 01:02:05.048
+Propagate trace headers across every event
+and watch consumer lag, DLQ depth, and
+
+01:02:05.048 --> 01:02:05.727
+ticket cost.
+
+01:02:16.233 --> 01:02:22.050
+Take a look at this diagram from the book
+on 31.21 Observing the Event Flow and What
+
+01:02:22.050 --> 01:02:27.313
+One Event Costs. It traces the flow
+starting at Burst starts — 10 in, 4 out,
+
+01:02:27.313 --> 01:02:33.199
+backlog +6 a second, moving through 83.3 s
+— lag reaches 500, alert fires, and ending
+
+01:02:33.199 --> 01:02:38.323
+at 7,933.3 s too late. Notice how each
+step connects directly to the next.
+
+01:02:48.833 --> 01:02:54.348
+Take a look at this diagram from the book
+on 31.21 Observing the Event Flow and What
+
+01:02:54.348 --> 01:02:59.010
+One Event Costs. It traces the flow
+starting at A field is proposed for
+
+01:02:59.010 --> 01:03:04.525
+observability, moving through Does a chart
+or alert group by it?, and ending at Cost
+
+01:03:04.525 --> 01:03:08.923
+row or nothing. Notice how each step
+connects directly to the next.
+
+01:03:19.433 --> 01:03:25.191
+Take a look at this diagram from the book
+on 31.21 Observing the Event Flow and What
+
+01:03:25.191 --> 01:03:30.126
+One Event Costs. It traces the flow
+starting at One ticket — six events,
+
+01:03:30.126 --> 01:03:35.198
+moving through received, read, ruling,
+notified, ledger row, and ending at
+
+01:03:35.198 --> 01:03:40.886
+Duplicate waste — 0.00078 units a ticket.
+Notice how each step connects directly to
+
+01:03:40.886 --> 01:03:41.503
+the next.
+
+01:03:52.000 --> 01:03:57.165
+Take a look at this diagram from the book
+on 31.21 Observing the Event Flow and What
+
+01:03:57.165 --> 01:04:01.838
+One Event Costs. It traces the flow
+starting at Is a promise made in seconds
+
+01:04:01.838 --> 01:04:06.757
+to someone else?, moving through Read the
+broker's lag when asked, and ending at
+
+01:04:06.757 --> 01:04:11.677
+Alert, trace id, links and a cost row.
+Notice how each step connects directly to
+
+01:04:11.677 --> 01:04:12.230
+the next.
+
+01:04:23.067 --> 01:04:27.140
+Thread trace headers through every event
+envelope and monitor lag, duplicates, and
+
+01:04:27.140 --> 01:04:27.637
+DLQ depth.
+
+01:04:28.800 --> 01:04:33.391
+Section 31.22 delivers Friday's Event-
+Driven Decision Record—condensing the
+
+01:04:33.391 --> 01:04:37.800
+week's proofs on queue isolation,
+idempotency, deterministic replays, and
+
+01:04:37.800 --> 01:04:42.210
+agent loop caps into one page a script can
+check and a director can sign.
+
+01:04:43.000 --> 01:04:46.992
+Seal your event-driven design in one
+signed ADR that automated checks can
+
+01:04:46.992 --> 01:04:47.430
+enforce.
+
+01:04:57.933 --> 01:05:02.992
+Take a look at this diagram from the book
+on 31.22 The Event-Driven Decision Record:
+
+01:05:02.992 --> 01:05:07.870
+From Evidence to an ADR. It traces the
+flow starting at Ten review checks, moving
+
+01:05:07.870 --> 01:05:12.567
+through Seven are read by a sign-off
+criterion, and ending at d6 ships at 7 of
+
+01:05:12.567 --> 01:05:16.903
+7 and fails 3 of 10. Notice how each step
+connects directly to the next.
+
+01:05:27.400 --> 01:05:32.504
+Take a look at this diagram from the book
+on 31.22 The Event-Driven Decision Record:
+
+01:05:32.504 --> 01:05:37.364
+From Evidence to an ADR. It traces the
+flow starting at d6 passes 7 of 10 checks
+
+01:05:37.364 --> 01:05:42.407
+and fails the three that, moving through
+Seven criteria, and ending at Removal test
+
+01:05:42.407 --> 01:05:47.450
+— 0 of 10 single failures ship. Notice how
+each step connects directly to the next.
+
+01:05:57.933 --> 01:06:03.641
+Take a look at this diagram from the book
+on 31.22 The Event-Driven Decision Record:
+
+01:06:03.641 --> 01:06:08.873
+From Evidence to an ADR. It traces the
+flow starting at A choice is proposed,
+
+01:06:08.873 --> 01:06:14.513
+moving through Is there a rejected option
+with a number?, and ending at Write it as
+
+01:06:14.513 --> 01:06:19.813
+a rule — no flip, say why. Notice how each
+step connects directly to the next.
+
+01:06:30.300 --> 01:06:35.311
+Take a look at this diagram from the book
+on 31.22 The Event-Driven Decision Record:
+
+01:06:35.311 --> 01:06:39.963
+From Evidence to an ADR. It traces the
+flow starting at Choices in the record,
+
+01:06:39.963 --> 01:06:44.914
+moving through Numbers in configuration,
+and ending at These get a page. Notice how
+
+01:06:44.914 --> 01:06:47.300
+each step connects directly to the next.
+
+01:06:57.800 --> 01:07:03.043
+Take a look at this diagram from the book
+on 31.22 The Event-Driven Decision Record:
+
+01:07:03.043 --> 01:07:08.037
+From Evidence to an ADR. It traces the
+flow starting at Can the owner undo it in
+
+01:07:08.037 --> 01:07:13.156
+a minute?, moving through A line in the
+repository with the flip value, and ending
+
+01:07:13.156 --> 01:07:18.149
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+01:07:18.149 --> 01:07:19.460
+directly to the next.
+
+01:07:30.300 --> 01:07:34.894
+Lock your event-driven guarantees into one
+signed ADR that scripts can verify
+
+01:07:34.894 --> 01:07:35.670
+continuously.
+
+01:07:36.833 --> 01:07:42.176
+What's New in 2025–2026 compares event-
+driven AI to a station timetable:
+
+01:07:42.176 --> 01:07:47.959
+permanent rules like outbox commits and
+idempotency stay fixed, while specs and
+
+01:07:47.959 --> 01:07:52.423
+SDK releases checked on 4 November 2026
+carry explicit dates.
+
+01:07:53.233 --> 01:07:57.632
+Separate permanent messaging laws from
+dated specs and always verify current
+
+01:07:57.632 --> 01:07:58.153
+releases.
+
+01:08:08.667 --> 01:08:13.599
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:08:13.599 --> 01:08:18.532
+flow starting at A claim about a broker, a
+protocol or a date, moving through Did I
+
+01:08:18.532 --> 01:08:23.049
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+01:08:23.049 --> 01:08:26.377
+day. Notice how each step connects
+directly to the next.
+
+01:08:36.867 --> 01:08:42.875
+Take a look at this diagram from the book
+on Package versions on the day. It traces
+
+01:08:42.875 --> 01:08:48.884
+the flow starting at Kafka Upgrading and
+Design pages, moving through 31.5 and 31.7
+
+01:08:48.884 --> 01:08:54.169
+— 4.0, share groups, DLQ, and ending at
+31.11, 31.16, 31.17 — id, outbox,
+
+01:08:54.169 --> 01:08:58.947
+compatibility. Notice how each step
+connects directly to the next.
+
+01:09:09.433 --> 01:09:14.149
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:09:14.149 --> 01:09:18.922
+flow starting at Earlier What's New — six
+items, five kinds of claim, moving through
+
+01:09:18.922 --> 01:09:23.637
+Release and version claims — replaced or
+Unverified, and ending at Kept as habits —
+
+01:09:23.637 --> 01:09:28.239
+name the day, name the page, label. Notice
+how each step connects directly to the
+
+01:09:28.239 --> 01:09:28.523
+next.
+
+01:09:39.367 --> 01:09:43.746
+Trust timeless messaging invariants and
+always check the date on specs and broker
+
+01:09:43.746 --> 01:09:44.017
+SDKs.
+
+01:09:45.167 --> 01:09:49.149
+How should an event consumer apply
+backpressure when the real bottleneck is
+
+01:09:49.149 --> 01:09:51.167
+an external LLM provider's rate limit?
+
+01:09:58.567 --> 01:10:03.235
+Fetch small batches and pace consumption
+to the provider's token quota using clean
+
+01:10:03.235 --> 01:10:07.277
+pause/resume loops while keeping
+heartbeats and offset commits on time.
+
+01:10:08.467 --> 01:10:12.981
+From the Principal Architect's
+perspective, review every event-driven AI
+
+01:10:12.981 --> 01:10:17.871
+pipeline in seven ordered checks: the
+lane, the once, the shape, the past, the
+
+01:10:17.871 --> 01:10:20.567
+limits, the running, and the signed
+record.
+
+01:10:21.367 --> 01:10:26.739
+Audit event-driven AI in seven ordered
+checks—lane, once, shape, past, limits,
+
+01:10:26.739 --> 01:10:28.117
+running, and record.
+
+01:10:38.633 --> 01:10:44.225
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+01:10:44.225 --> 01:10:49.277
+traces the flow starting at Earlier
+perspective — the tools, moving through
+
+01:10:49.277 --> 01:10:54.869
+Reworked here — 31.22 and F14, and ending
+at A page that can be refused. Notice how
+
+01:10:54.869 --> 01:10:57.563
+each step connects directly to the next.
+
+01:11:08.067 --> 01:11:12.596
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+01:11:12.596 --> 01:11:17.182
+and what the page grants. It traces the
+flow starting at An event-driven decision,
+
+01:11:17.182 --> 01:11:21.824
+moving through Is it a number you change
+in a minute?, and ending at Approve with a
+
+01:11:21.824 --> 01:11:25.347
+dated redo. Notice how each step connects
+directly to the next.
+
+01:11:36.167 --> 01:11:41.451
+Audit event-driven AI systematically:
+lanes, idempotency, schemas, recorded
+
+01:11:41.451 --> 01:11:43.917
+replays, limits, and observability.
+
+01:11:45.100 --> 01:11:50.142
+Chapter 31 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:11:50.142 --> 01:11:55.184
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:11:55.184 --> 01:11:57.890
+modes, and measurements for event-driven
+AI.
+
+01:11:59.033 --> 01:12:04.271
+Thirty L1-to-L5 questions sharpen your
+instincts on queues, sagas, outboxes,
+
+01:12:04.271 --> 01:12:06.063
+replays, and backpressure.
+
+01:12:07.233 --> 01:12:11.358
+Every figure Maya brings to Friday's
+review comes from runnable offline
+
+01:12:11.358 --> 01:12:16.064
+toys—testing crashes, keyed partitions,
+slow tickets, projection lag, duplicates,
+
+01:12:16.064 --> 01:12:19.143
+poison events, token limits, and a three-
+agent ring.
+
+01:12:19.933 --> 01:12:24.531
+Run the deterministic event-driven toys
+locally to prove crashes, duplicates,
+
+01:12:24.531 --> 01:12:26.023
+replays, and agent rings.
+
+01:12:36.533 --> 01:12:40.930
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:12:40.930 --> 01:12:45.062
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:12:45.062 --> 01:12:49.299
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:12:49.299 --> 01:12:51.153
+step connects directly to the next.
+
+01:13:01.667 --> 01:13:05.742
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:13:05.742 --> 01:13:09.622
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:13:09.622 --> 01:13:13.354
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:13:13.354 --> 01:13:14.827
+connects directly to the next.
+
+01:13:25.667 --> 01:13:30.041
+Run the local event-driven kit to test
+crashes, duplicates, poison messages, and
+
+01:13:30.041 --> 01:13:30.697
+agent rings.
+
+01:13:31.867 --> 01:13:36.388
+Chapter 31 closes at Priya's Friday
+review: queues stop slow stages from
+
+01:13:36.388 --> 01:13:41.286
+freezing the chain, atomic keys stop
+duplicates, recorded outputs keep replays
+
+01:13:41.286 --> 01:13:44.677
+deterministic, and hop limits end runaway
+agent loops.
+
+01:13:45.467 --> 01:13:50.469
+Carry this event-driven foundation into
+Chapter 32 as we decide where microservice
+
+01:13:50.469 --> 01:13:51.567
+boundaries belong.
+
+01:14:02.067 --> 01:14:08.577
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:14:08.577 --> 01:14:15.169
+starting at Four problems of a pipeline of
+model calls, moving through Slow stage
+
+01:14:15.169 --> 01:14:21.272
+31.1, 31.2, 31.4, 31.5, 31.19, 31.21, and
+ending at Permission granted, two
+
+01:14:21.272 --> 01:14:26.237
+withheld. Notice how each step connects
+directly to the next.
+
+01:14:36.733 --> 01:14:41.629
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:14:41.629 --> 01:14:46.524
+starting at Label the number — measured,
+declared, documented, moving through Count
+
+01:14:46.524 --> 01:14:51.301
+effects, not deliveries, and ending at The
+first bad night is no longer the first
+
+01:14:51.301 --> 01:14:54.663
+test. Notice how each step connects
+directly to the next.
+
+01:15:05.500 --> 01:15:11.537
+Close Chapter 31 with four habits: queue
+slow stages, dedupe at sinks, record
+
+01:15:11.537 --> 01:15:13.810
+outputs, and cap agent loops.
+
+01:15:14.967 --> 01:15:20.567
+Appendix 31A preserves the earlier first
+edition of Chapter 31—featuring Olga at
+
+01:15:20.567 --> 01:15:25.957
+InsuraTech in Kyiv, whose seven REST AI
+services froze for 28 minutes under a
+
+01:15:25.957 --> 01:15:29.457
+fraud spike—word for word as historical
+reference.
+
+01:15:30.600 --> 01:15:35.544
+Appendix 31A keeps the Olga and InsuraTech
+edition whole—build new pipelines from the
+
+01:15:35.544 --> 01:15:36.300
+main chapter.
+
+01:15:37.467 --> 01:15:42.952
+Appendix 31B timestamps all event-driven
+reference pages and specifications to 4
+
+01:15:42.952 --> 01:15:48.643
+November 2026 with Documented, Secondary,
+Observed, and Unverified labels. Pin what
+
+01:15:48.643 --> 01:15:50.837
+you tested and verify live docs.
+
+01:15:51.967 --> 01:15:57.365
+Appendix 31B dates all event-driven
+references to 4 November 2026—pin builds
+
+01:15:57.365 --> 01:15:58.857
+and verify live docs.
+
+01:16:00.033 --> 01:16:05.686
+Lock Chapter 31 in with Q-U-E-U-E: Queue
+slow stages and poison to DLQs, Unwind
+
+01:16:05.686 --> 01:16:11.482
+failures with sagas and outboxes, Enforce
+atomic sink idempotency and CloudEvents
+
+01:16:11.482 --> 01:16:16.992
+schemas, Use recorded outputs so replays
+never rewrite history, and Establish
+
+01:16:16.992 --> 01:16:22.359
+backpressure plus agent hop limits.
+Picture one dispute ticket becoming six
+
+01:16:22.359 --> 01:16:27.654
+traced events across keyed partitions:
+outbox commits prevent dual writes,
+
+01:16:27.654 --> 01:16:33.378
+ordered assemblers swap RAG index versions
+atomically, MCP tasks turn 601-second
+
+01:16:33.378 --> 01:16:38.959
+tools into durable handles, consumers pace
+to provider token limits, and every
+
+01:16:38.959 --> 01:16:42.823
+invariant is locked into one signed Event-
+Driven ADR.
+
+01:16:43.433 --> 01:16:48.533
+Close your eyes and say Q-U-E-U-E
+back—Queue slow stages, Unwind with sagas
+
+01:16:48.533 --> 01:16:53.836
+and outboxes, Enforce atomic idempotency
+and schemas, Use recorded outputs for
+
+01:16:53.836 --> 01:16:59.208
+replays, Establish backpressure and hop
+limits—and remember: never let one slow
+
+01:16:59.208 --> 01:17:03.083
+stage freeze the front door or a replay
+rewrite the past.

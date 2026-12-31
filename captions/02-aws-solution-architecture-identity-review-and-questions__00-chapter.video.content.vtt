@@ -1,0 +1,189 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.899
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.30
+
+00:00:05.899 --> 00:00:11.298
+Identity: What's New, Principal Review and
+Questions. We cover all sections and
+
+00:00:11.298 --> 00:00:16.970
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:17.467 --> 00:00:21.858
+It was still Thursday of the third week,
+late in the afternoon, and Maya Chen had
+
+00:00:21.858 --> 00:00:25.437
+finished the two long identity sections
+that came before this one.
+
+00:00:26.233 --> 00:00:31.316
+Walk through this diagram: process flow:
+how a what's-new claim becomes a labelled
+
+00:00:31.316 --> 00:00:36.026
+fact and then a review verdict. Trace how
+each step connects directly to the
+
+00:00:36.026 --> 00:00:37.823
+chapter's design constraints.
+
+00:00:48.667 --> 00:00:52.643
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:52.643 --> 00:00:53.847
+modes before moving on.
+
+00:00:55.000 --> 00:00:59.649
+Walk through this diagram: memory aid: the
+three sides of a data perimeter and what
+
+00:00:59.649 --> 00:01:04.018
+each side stops. Trace how each step
+connects directly to the chapter's design
+
+00:01:04.018 --> 00:01:04.690
+constraints.
+
+00:01:15.200 --> 00:01:19.374
+Walk through this diagram: decision aid:
+the order in which a reviewer takes the
+
+00:01:19.374 --> 00:01:23.497
+checks, from blockers to sign-off. Trace
+how each step connects directly to the
+
+00:01:23.497 --> 00:01:25.010
+chapter's design constraints.
+
+00:01:35.833 --> 00:01:39.891
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:39.891 --> 00:01:41.503
+failure modes before moving on.
+
+00:01:42.667 --> 00:01:47.303
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:47.303 --> 00:01:48.477
+Plain-English first?
+
+00:01:55.867 --> 00:02:00.005
+It was still Thursday of the third week,
+late in the afternoon, and Maya Chen had
+
+00:02:00.005 --> 00:02:03.377
+finished the two long identity sections
+that came before this one.
+
+00:02:04.567 --> 00:02:09.424
+The section owns no kit figure, so the two
+programs below are small offline additions
+
+00:02:09.424 --> 00:02:13.882
+in the same style as the kit: standard
+library only, declared inputs, a result
+
+00:02:13.882 --> 00:02:16.797
+that proves one point, and a comment on
+every line.
+
+00:02:17.933 --> 00:02:21.834
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:21.834 --> 00:02:22.673
+before moving on.
+
+00:02:23.833 --> 00:02:28.076
+Focus on the dates and the labels of the
+what's-new items, and be able to say for
+
+00:02:28.076 --> 00:02:32.424
+each whether a page confirmed it. Focus on
+the resource control policy and the data
+
+00:02:32.424 --> 00:02:36.510
+perimeter, because they are the most
+examinable change and the one most likely
+
+00:02:36.510 --> 00:02:39.233
+to be asked with a trap about service-
+linked roles.
+
+00:02:40.367 --> 00:02:45.012
+Focus on the identity form of the review:
+eight lines, five findings, five red
+
+00:02:45.012 --> 00:02:49.717
+flags, five sign-off criteria and four
+trade-offs, each with an example answer.
+
+00:02:50.900 --> 00:02:55.791
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:55.791 --> 00:02:57.320
+focus on / what to avoid?
+
+00:03:04.733 --> 00:03:08.989
+Focus on the dates and the labels of the
+what's-new items, and be able to say for
+
+00:03:08.989 --> 00:03:10.723
+each whether a page confirmed it.
+
+00:03:11.933 --> 00:03:16.488
+Close the page and answer from memory.
+Which six items did the earlier edition's
+
+00:03:16.488 --> 00:03:21.042
+identity what's-new block list, and which
+of them did a page read on 13 Nov 2026
+
+00:03:21.042 --> 00:03:21.953
+confirm by name?
+
+00:03:23.100 --> 00:03:27.593
+What does a resource control policy limit
+that a service control policy cannot, and
+
+00:03:27.593 --> 00:03:30.950
+which three kinds of principal or resource
+does it not affect?
+
+00:03:32.100 --> 00:03:37.122
+Lock 2.30 Identity: What's New, Principal
+Review and Questions in with the memory
+
+00:03:37.122 --> 00:03:42.207
+hook I, P, R, Q. I stands for Identity:
+clarify the core workload requirements and
+
+00:03:42.207 --> 00:03:46.919
+boundaries. P stands for Principal:
+compare the architectural trade-offs and
+
+00:03:46.919 --> 00:03:51.942
+failure modes. R stands for Review: trace
+the end-to-end request and data flow. Q
+
+00:03:51.942 --> 00:03:55.786
+stands for Questions: validate
+reliability, security, and cost
+
+00:03:55.786 --> 00:03:56.530
+assumptions.
+
+00:03:57.133 --> 00:04:00.884
+Close your eyes and say I, P, R, Q back to
+yourself before moving to the next
+
+00:04:00.884 --> 00:04:01.273
+chapter.

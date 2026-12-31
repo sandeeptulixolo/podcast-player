@@ -1,0 +1,249 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.589
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.40
+
+00:00:06.589 --> 00:00:12.679
+Monitoring and Observability on AWS:
+Metrics, Logs, Traces and Alarms. We cover
+
+00:00:12.679 --> 00:00:18.768
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:18.768 --> 00:00:20.310
+closing memory hook.
+
+00:00:20.800 --> 00:00:25.435
+It was still Friday of the third week, and
+Maya Chen had spent the morning on
+
+00:00:25.435 --> 00:00:30.430
+recovery: how fast Helios, the fictional
+order platform of the owner's books, could
+
+00:00:30.430 --> 00:00:35.246
+come back after the loss of a zone or a
+whole Region (sections 2.36 to 2.39). In
+
+00:00:35.246 --> 00:00:40.001
+the narration Priya, the director, had
+asked that the afternoon be spent on the
+
+00:00:40.001 --> 00:00:44.876
+question that sits under every recovery
+plan, which is how anyone would know that
+
+00:00:44.876 --> 00:00:46.140
+something had broken.
+
+00:00:46.933 --> 00:00:51.814
+Walk through this diagram: process flow:
+from a user action to an alarm a human can
+
+00:00:51.814 --> 00:00:56.518
+act on, and back to a better alarm. Trace
+how each step connects directly to the
+
+00:00:56.518 --> 00:00:58.223
+chapter's design constraints.
+
+00:01:09.067 --> 00:01:12.844
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:12.844 --> 00:01:13.987
+modes before moving on.
+
+00:01:15.167 --> 00:01:19.514
+Walk through this diagram: memory aid: the
+maturity ladder, each rung a new kind of
+
+00:01:19.514 --> 00:01:23.652
+question you can answer. Trace how each
+step connects directly to the chapter's
+
+00:01:23.652 --> 00:01:24.647
+design constraints.
+
+00:01:35.133 --> 00:01:39.393
+Walk through this diagram: memory aid: the
+alarm states, the missing-data setting,
+
+00:01:39.393 --> 00:01:43.496
+and what each one hides. Trace how each
+step connects directly to the chapter's
+
+00:01:43.496 --> 00:01:44.483
+design constraints.
+
+00:01:55.000 --> 00:01:58.908
+Walk through this diagram: memory aid: the
+telemetry pipeline from workload to
+
+00:01:58.908 --> 00:02:02.917
+person, with a collector in the middle.
+Trace how each step connects directly to
+
+00:02:02.917 --> 00:02:04.570
+the chapter's design constraints.
+
+00:02:15.067 --> 00:02:19.696
+Walk through this diagram: decision: what
+happens to a signal, from a raw alarm to a
+
+00:02:19.696 --> 00:02:24.160
+page, a ticket or silence. Trace how each
+step connects directly to the chapter's
+
+00:02:24.160 --> 00:02:25.207
+design constraints.
+
+00:02:36.033 --> 00:02:39.690
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:39.690 --> 00:02:41.143
+failure modes before moving on.
+
+00:02:42.300 --> 00:02:46.785
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:46.785 --> 00:02:47.920
+Plain-English first?
+
+00:02:55.333 --> 00:02:59.343
+It was still Friday of the third week, and
+Maya Chen had spent the morning on
+
+00:02:59.343 --> 00:03:03.353
+recovery: how fast Helios, the fictional
+order platform of the owner's books.
+
+00:03:04.567 --> 00:03:08.697
+The earlier edition ended this part of the
+file with thirty-eight questions in four
+
+00:03:08.697 --> 00:03:11.633
+groups, foundational, design and
+architecture, advanced and
+
+00:03:11.633 --> 00:03:15.315
+troubleshooting, and business and
+operational. Retelling them as a list of
+
+00:03:15.315 --> 00:03:17.007
+answers would not teach reasoning.
+
+00:03:18.133 --> 00:03:22.087
+Each is retold below as what the
+interviewer is looking for, the reasoning
+
+00:03:22.087 --> 00:03:25.613
+that scores, and the trap, in the voice of
+an architect answering.
+
+00:03:26.767 --> 00:03:30.694
+Three kinds of code appear in this
+section. The first is kit code that runs
+
+00:03:30.694 --> 00:03:33.417
+offline and prints figure F20, the alarm
+arithmetic.
+
+00:03:34.567 --> 00:03:38.851
+The second is a small original block that
+models the one behaviour the opening story
+
+00:03:38.851 --> 00:03:42.727
+turned on, an alarm whose data stopped
+arriving, and that also runs offline.
+
+00:03:43.900 --> 00:03:47.971
+Focus on the habit of asking what a person
+would see on the screen when the thing
+
+00:03:47.971 --> 00:03:52.042
+goes wrong. Focus on alarms that describe
+a symptom a user feels, derived from an
+
+00:03:52.042 --> 00:03:55.560
+objective, and on a way to notice when an
+alarm has stopped reporting.
+
+00:03:56.700 --> 00:04:00.975
+Focus on the three signals together with a
+correlation identifier that joins them,
+
+00:04:00.975 --> 00:04:04.780
+and on one outside-in check, a canary, for
+every customer-facing journey.
+
+00:04:05.933 --> 00:04:09.956
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:04:09.956 --> 00:04:10.583
+walkthrough?
+
+00:04:18.000 --> 00:04:21.720
+Three kinds of code appear in this
+section. The first is kit code that runs
+
+00:04:21.720 --> 00:04:24.300
+offline and prints figure F20, the alarm
+arithmetic.
+
+00:04:25.500 --> 00:04:29.472
+Close the page and answer from memory.
+What are the three states of a CloudWatch
+
+00:04:29.472 --> 00:04:33.642
+alarm, and which of the four missing-data
+settings makes an idle metric look healthy
+
+00:04:33.642 --> 00:04:35.330
+and which makes silence a failure?
+
+00:04:36.467 --> 00:04:40.514
+In the opening composite, why had the
+dead-letter alarm been in INSUFFICIENT
+
+00:04:40.514 --> 00:04:44.828
+DATA for 47 days, and what two controls
+repaired it (a deliberate treatment and a
+
+00:04:44.828 --> 00:04:45.947
+watcher of watchers)?
+
+00:04:47.100 --> 00:04:53.158
+Lock 2.40 Monitoring and Observability on
+AWS: Metrics, Logs, Traces and Alarms in
+
+00:04:53.158 --> 00:04:59.289
+with the memory hook M, O, M, L. M stands
+for Monitoring: clarify the core workload
+
+00:04:59.289 --> 00:05:05.347
+requirements and boundaries. O stands for
+Observability: compare the architectural
+
+00:05:05.347 --> 00:05:11.552
+trade-offs and failure modes. M stands for
+Metrics: trace the end-to-end request and
+
+00:05:11.552 --> 00:05:16.724
+data flow. L stands for Logs: validate
+reliability, security, and cost
+
+00:05:16.724 --> 00:05:17.610
+assumptions.
+
+00:05:18.200 --> 00:05:22.394
+Close your eyes and say M, O, M, L back to
+yourself before moving to the next
+
+00:05:22.394 --> 00:05:22.830
+chapter.

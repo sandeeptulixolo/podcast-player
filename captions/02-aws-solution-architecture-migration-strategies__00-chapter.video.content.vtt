@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.585
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.47
+
+00:00:06.585 --> 00:00:13.132
+Migration to AWS: The 7 Rs, Waves, Tooling
+and the Three-Year Programme. We cover all
+
+00:00:13.132 --> 00:00:19.526
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:19.526 --> 00:00:20.450
+memory hook.
+
+00:00:20.933 --> 00:00:25.647
+It was the late afternoon of the Friday of
+the third week, and Maya Chen had one
+
+00:00:25.647 --> 00:00:30.242
+request left on her list. Priya, the
+director, had asked in narration, the way
+
+00:00:30.242 --> 00:00:35.014
+she asked for everything, for the question
+that every design in the week had been
+
+00:00:35.014 --> 00:00:36.133
+quietly leading to.
+
+00:00:36.933 --> 00:00:41.838
+Walk through this diagram: process flow:
+from an unknown estate to a closed data
+
+00:00:41.838 --> 00:00:46.314
+centre, in the order the work has to
+happen. Trace how each step connects
+
+00:00:46.314 --> 00:00:49.073
+directly to the chapter's design
+constraints.
+
+00:00:59.900 --> 00:01:04.314
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:04.314 --> 00:01:05.650
+modes before moving on.
+
+00:01:06.833 --> 00:01:11.483
+Walk through this diagram: memory aid: the
+order of questions that picks one of the
+
+00:01:11.483 --> 00:01:15.461
+seven Rs. Trace how each step connects
+directly to the chapter's design
+
+00:01:15.461 --> 00:01:16.133
+constraints.
+
+00:01:26.633 --> 00:01:31.460
+Walk through this diagram: worked example:
+the F23 estate, with each application
+
+00:01:31.460 --> 00:01:36.226
+placed in the first wave in which its
+dependencies are met. Trace how each step
+
+00:01:36.226 --> 00:01:39.483
+connects directly to the chapter's design
+constraints.
+
+00:01:49.967 --> 00:01:54.686
+Walk through this diagram: code flow: a
+database cutover with change capture, from
+
+00:01:54.686 --> 00:01:59.118
+first copy to the rollback hold. Trace how
+each step connects directly to the
+
+00:01:59.118 --> 00:02:00.787
+chapter's design constraints.
+
+00:02:11.300 --> 00:02:15.565
+Walk through this diagram: when-not
+decision: which way the bulk data should
+
+00:02:15.565 --> 00:02:19.437
+travel. Trace how each step connects
+directly to the chapter's design
+
+00:02:19.437 --> 00:02:20.110
+constraints.
+
+00:02:30.933 --> 00:02:35.473
+The 7 Rs are seven answers to the question
+of what to do with one application.
+
+00:02:36.633 --> 00:02:41.621
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:41.621 --> 00:02:42.883
+Plain-English first?
+
+00:02:50.300 --> 00:02:54.986
+It was the late afternoon of the Friday of
+the third week, and Maya Chen had one
+
+00:02:54.986 --> 00:02:56.450
+request left on her list.
+
+00:02:57.667 --> 00:03:02.507
+Three kinds of code appear in this
+section. The first is kit code that runs
+
+00:03:02.507 --> 00:03:07.476
+offline and prints figure F23, the wave
+ordering, the cycle and the effort by
+
+00:03:07.476 --> 00:03:08.057
+strategy.
+
+00:03:09.200 --> 00:03:14.138
+The second is a small original block that
+reconciles the earlier edition's Scenario
+
+00:03:14.138 --> 00:03:16.340
+4 wave table against its own premise.
+
+00:03:17.500 --> 00:03:22.494
+Focus on: classifying every application
+before moving any, and giving each its own
+
+00:03:22.494 --> 00:03:27.244
+R with a business reason. Focus on the
+dependency map and the order it forces,
+
+00:03:27.244 --> 00:03:32.116
+and on running the discovery agents long
+enough to see the monthly and quarterly
+
+00:03:32.116 --> 00:03:32.420
+jobs.
+
+00:03:33.567 --> 00:03:37.787
+Focus on the landing zone and the hybrid
+link as the first work items.
+
+00:03:38.967 --> 00:03:44.117
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:44.117 --> 00:03:45.727
+focus on / what to avoid?
+
+00:03:53.133 --> 00:03:58.245
+Focus on: classifying every application
+before moving any, and giving each its own
+
+00:03:58.245 --> 00:03:59.803
+R with a business reason.
+
+00:04:01.000 --> 00:04:05.822
+Close the page and answer from memory.
+What are the seven Rs, and which two of
+
+00:04:05.822 --> 00:04:10.953
+them cost the least effort because nothing
+or almost nothing moves (retire, retain,
+
+00:04:10.953 --> 00:04:15.775
+rehost, relocate, repurchase, replatform,
+refactor or re-architect; retire and
+
+00:04:15.775 --> 00:04:16.270
+retain)?
+
+00:04:17.400 --> 00:04:21.386
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:21.386 --> 00:04:22.290
+before moving on.
+
+00:04:23.467 --> 00:04:28.423
+Lock 2.47 Migration to AWS: The 7 Rs,
+Waves, Tooling and the Three-Year
+
+00:04:28.423 --> 00:04:34.077
+Programme in with the memory hook M, W, T,
+T. M stands for Migration: clarify the
+
+00:04:34.077 --> 00:04:39.242
+core workload requirements and boundaries.
+W stands for Waves: compare the
+
+00:04:39.242 --> 00:04:44.478
+architectural trade-offs and failure
+modes. T stands for Tooling: trace the
+
+00:04:44.478 --> 00:04:50.411
+end-to-end request and data flow. T stands
+for Three: validate reliability, security,
+
+00:04:50.411 --> 00:04:51.877
+and cost assumptions.
+
+00:04:52.467 --> 00:04:56.607
+Close your eyes and say M, W, T, T back to
+yourself before moving to the next
+
+00:04:56.607 --> 00:04:57.037
+chapter.

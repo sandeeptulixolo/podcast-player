@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.539
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.36
+
+00:00:06.539 --> 00:00:12.960
+High Availability on AWS: Multi-AZ Design
+and Failure Domains. We cover all sections
+
+00:00:12.960 --> 00:00:19.228
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:19.228 --> 00:00:19.610
+hook.
+
+00:00:20.100 --> 00:00:24.551
+It was Friday of the third week, and Maya
+Chen arrived to an agenda that had one
+
+00:00:24.551 --> 00:00:28.836
+line on it. Priya, the director, had
+asked, as the narration reports it, that
+
+00:00:28.836 --> 00:00:33.287
+Helios, the fictional order platform of
+the owner's books, should be able to say
+
+00:00:33.287 --> 00:00:37.460
+how often it would be down and what would
+happen when a data centre failed.
+
+00:00:38.267 --> 00:00:42.897
+Walk through this diagram: process flow:
+from a promise of nines to a design that
+
+00:00:42.897 --> 00:00:47.069
+survives the loss of a zone. Trace how
+each step connects directly to the
+
+00:00:47.069 --> 00:00:48.727
+chapter's design constraints.
+
+00:00:59.567 --> 00:01:03.390
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.390 --> 00:01:04.547
+modes before moving on.
+
+00:01:05.700 --> 00:01:09.781
+Walk through this diagram: memory aid: the
+ladder of failure domains and the design
+
+00:01:09.781 --> 00:01:13.616
+that answers each rung. Trace how each
+step connects directly to the chapter's
+
+00:01:13.616 --> 00:01:14.550
+design constraints.
+
+00:01:25.033 --> 00:01:29.846
+Walk through this diagram: worked example:
+the same 10 units of load with two zones
+
+00:01:29.846 --> 00:01:34.312
+and with three, losing one zone. Trace how
+each step connects directly to the
+
+00:01:34.312 --> 00:01:35.993
+chapter's design constraints.
+
+00:01:46.833 --> 00:01:51.622
+The Well-Architected reliability pillar
+defines it that way, and the page lists a
+
+00:01:51.622 --> 00:01:56.115
+table from 99 percent, which is about
+three days and fifteen hours a year of
+
+00:01:56.115 --> 00:01:58.243
+allowed downtime, to 99.999 percent.
+
+00:01:59.400 --> 00:02:03.717
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:03.717 --> 00:02:04.810
+Plain-English first?
+
+00:02:12.200 --> 00:02:16.525
+It was Friday of the third week, and Maya
+Chen arrived to an agenda that had one
+
+00:02:16.525 --> 00:02:17.120
+line on it.
+
+00:02:18.333 --> 00:02:22.580
+Chapter 1 section 1.7 teaches this
+arithmetic cloud-neutrally and states the
+
+00:02:22.580 --> 00:02:26.938
+correction to the earlier edition's
+composite examples, so this section reuses
+
+00:02:26.938 --> 00:02:31.296
+its language and adds the AWS service
+names. The rule for hard dependencies is
+
+00:02:31.296 --> 00:02:35.542
+that the availability of a chain is the
+product of the availabilities of its
+
+00:02:35.542 --> 00:02:37.553
+links, because every link must work.
+
+00:02:38.700 --> 00:02:42.487
+Anchor The arithmetic of availability,
+with zones directly to your workload
+
+00:02:42.487 --> 00:02:44.860
+constraints and failure modes before
+moving on.
+
+00:02:46.033 --> 00:02:50.623
+Walk through this diagram: the stack
+across three zones: what is duplicated and
+
+00:02:50.623 --> 00:02:55.096
+what is shared. Trace how each step
+connects directly to the chapter's design
+
+00:02:55.096 --> 00:02:55.793
+constraints.
+
+00:03:06.300 --> 00:03:11.086
+Walk through this diagram: decision: which
+health check goes where, and what each one
+
+00:03:11.086 --> 00:03:15.534
+is allowed to do. Trace how each step
+connects directly to the chapter's design
+
+00:03:15.534 --> 00:03:16.210
+constraints.
+
+00:03:27.033 --> 00:03:31.607
+Behind it an Auto Scaling group places
+application servers in private subnets,
+
+00:03:31.607 --> 00:03:32.603
+one set per zone.
+
+00:03:33.767 --> 00:03:38.095
+The requirement is a public e-commerce
+application with a four-nines target,
+
+00:03:38.095 --> 00:03:42.537
+which is 52.56 minutes a year or 4.38
+minutes a month, with about ten thousand
+
+00:03:42.537 --> 00:03:46.865
+concurrent users and a peak of fifty
+thousand, a transactional database with
+
+00:03:46.865 --> 00:03:47.947
+strong consistency.
+
+00:03:49.067 --> 00:03:52.781
+Anchor Four worked scenarios directly to
+your workload constraints and failure
+
+00:03:52.781 --> 00:03:53.877
+modes before moving on.
+
+00:03:55.033 --> 00:03:59.191
+The earlier edition ended its first part
+with a list of thirty-nine questions and
+
+00:03:59.191 --> 00:04:02.835
+short answers, in three bands:
+foundational, intermediate and advanced.
+
+00:04:02.835 --> 00:04:05.863
+They are kept here, in the same order, as
+worked reasoning.
+
+00:04:07.000 --> 00:04:11.282
+Each one says what the interviewer or the
+exam is looking for, then the reasoning
+
+00:04:11.282 --> 00:04:12.710
+that scores, then the trap.
+
+00:04:13.867 --> 00:04:17.590
+The earlier edition's table of twelve
+mistakes is kept, each with the reason it
+
+00:04:17.590 --> 00:04:21.314
+matters and the correction, because the
+exam stem usually describes one of them
+
+00:04:21.314 --> 00:04:24.990
+without naming it. The rows share a
+pattern a Principal should say aloud: most
+
+00:04:24.990 --> 00:04:26.687
+of them are defaults, not decisions.
+
+00:04:27.833 --> 00:04:32.282
+A default instance check, a default time
+to live, a default single gateway, a
+
+00:04:32.282 --> 00:04:34.593
+default of one zone in a console wizard.
+
+00:04:35.767 --> 00:04:40.780
+The cloud-neutral idea is the same on all
+three: independent failure domains inside
+
+00:04:40.780 --> 00:04:45.491
+a Region, a balancer that routes around
+failed targets, replicated data with a
+
+00:04:45.491 --> 00:04:50.202
+stated recovery point, and a tested
+failover. The earlier edition's comparison
+
+00:04:50.202 --> 00:04:55.214
+table is kept in a shorter form, and every
+row is Secondary or Unverified: read the
+
+00:04:55.214 --> 00:04:58.597
+three providers' own pages before using a
+row as a fact.
+
+00:04:59.733 --> 00:05:03.973
+Anchor The same ideas on Azure and Google
+Cloud directly to your workload
+
+00:05:03.973 --> 00:05:06.703
+constraints and failure modes before
+moving on.
+
+00:05:07.867 --> 00:05:12.358
+The earlier edition closed this part with
+a picture and five points, which prose can
+
+00:05:12.358 --> 00:05:16.689
+carry. Compute spans three zones behind a
+balancer with cross-zone balancing, and
+
+00:05:16.689 --> 00:05:21.020
+the group replaces a lost zone's instances
+in about ninety seconds in the earlier
+
+00:05:21.020 --> 00:05:23.427
+edition's account (Secondary and
+Unverified).
+
+00:05:24.567 --> 00:05:29.667
+The database is an RDS standby in another
+zone or Aurora's three-zone storage.
+
+00:05:30.833 --> 00:05:35.276
+The code of this section has three jobs,
+and nothing in it calls AWS. The first
+
+00:05:35.276 --> 00:05:39.662
+block is the kit's figure F18, pasted
+unchanged with its comments, so that the
+
+00:05:39.662 --> 00:05:43.373
+k-of-n table, the chain and the zone table
+are not taken on trust.
+
+00:05:44.500 --> 00:05:48.869
+The second is original: it repeats the
+zone-spare sum at a load of 100 units,
+
+00:05:48.869 --> 00:05:53.352
+where whole nodes no longer hide the
+saving of a third zone, and reproduces the
+
+00:05:53.352 --> 00:05:56.700
+documented cross-zone example of two
+targets against eight.
+
+00:05:57.867 --> 00:06:01.803
+State the target in minutes before
+choosing a design. List the hard
+
+00:06:01.803 --> 00:06:04.917
+dependencies and multiply them before you
+add a copy.
+
+00:06:06.067 --> 00:06:11.197
+Spread every tier over three zones and
+check the groups that need a setting
+
+00:06:11.197 --> 00:06:13.797
+turned on: RDS, Redshift, ElastiCache.
+
+00:06:14.967 --> 00:06:18.910
+Recall check: what high-value habit or
+design rule should you apply from Design
+
+00:06:18.910 --> 00:06:20.907
+patterns that keep a zone failure small?
+
+00:06:28.300 --> 00:06:32.241
+The earlier edition drew its multi-zone
+design pattern as a picture, and the
+
+00:06:32.241 --> 00:06:36.338
+picture is easy to redraw from words.
+Traffic enters through a name service and
+
+00:06:36.338 --> 00:06:38.360
+a load balancer that spans three zones.
+
+00:06:39.567 --> 00:06:44.180
+Close the page and answer from memory.
+What are the three groups of services in
+
+00:06:44.180 --> 00:06:48.327
+the pillar page's location guidance, and
+which services does each name?
+
+00:06:49.467 --> 00:06:58.553
+What are the four rows of F18 table 1
+(99.0000, 99.9900, 99.9702, 99.9408) and
+
+00:06:58.553 --> 00:07:05.427
+what does the fourth row teach about
+needing three of four?
+
+00:07:06.600 --> 00:07:12.059
+Lock 2.36 High Availability on AWS: Multi-
+AZ Design and Failure Domains in with the
+
+00:07:12.059 --> 00:07:17.583
+memory hook H, A, M, F. H stands for High:
+clarify the core workload requirements and
+
+00:07:17.583 --> 00:07:22.717
+boundaries. A stands for Availability:
+compare the architectural trade-offs and
+
+00:07:22.717 --> 00:07:27.916
+failure modes. M stands for Multi: trace
+the end-to-end request and data flow. F
+
+00:07:27.916 --> 00:07:32.660
+stands for Failure: validate reliability,
+security, and cost assumptions.
+
+00:07:33.267 --> 00:07:37.207
+Close your eyes and say H, A, M, F back to
+yourself before moving to the next
+
+00:07:37.207 --> 00:07:37.617
+chapter.

@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.146
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.28
+
+00:00:06.146 --> 00:00:11.935
+Identity on AWS: IAM, Policy Evaluation,
+Federation and Identity Center. We cover
+
+00:00:11.935 --> 00:00:17.581
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:17.581 --> 00:00:19.010
+closing memory hook.
+
+00:00:19.500 --> 00:00:24.351
+It was Thursday of the third week, and
+Maya Chen had spent the earlier days of it
+
+00:00:24.351 --> 00:00:29.083
+on where Helios runs, where its data lives
+and what its detection tools watch .
+
+00:00:29.083 --> 00:00:33.754
+Priya, the director, had asked, as the
+narration reports it, that the platform
+
+00:00:33.754 --> 00:00:38.546
+team be able to tell the architecture
+review board, in one sentence, who or what
+
+00:00:38.546 --> 00:00:41.720
+can reach each part of the platform and
+for how long.
+
+00:00:42.533 --> 00:00:46.900
+Walk through this diagram: process flow:
+how one request becomes an allow or a
+
+00:00:46.900 --> 00:00:50.651
+deny. Trace how each step connects
+directly to the chapter's design
+
+00:00:50.651 --> 00:00:51.323
+constraints.
+
+00:01:02.167 --> 00:01:06.381
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.381 --> 00:01:07.657
+modes before moving on.
+
+00:01:08.833 --> 00:01:12.820
+Walk through this diagram: memory aid:
+effective permissions are what every
+
+00:01:12.820 --> 00:01:16.912
+ceiling and the grant all allow. Trace how
+each step connects directly to the
+
+00:01:16.912 --> 00:01:18.453
+chapter's design constraints.
+
+00:01:28.967 --> 00:01:33.857
+Walk through this diagram: worked example:
+a vendor role assumed across accounts with
+
+00:01:33.857 --> 00:01:38.344
+an external identifier. Trace how each
+step connects directly to the chapter's
+
+00:01:38.344 --> 00:01:39.437
+design constraints.
+
+00:01:49.933 --> 00:01:53.674
+Walk through this diagram: memory aid:
+which identity service answers which
+
+00:01:53.674 --> 00:01:57.215
+question. Trace how each step connects
+directly to the chapter's design
+
+00:01:57.215 --> 00:01:57.813
+constraints.
+
+00:02:08.300 --> 00:02:12.775
+Walk through this diagram: comparison: two
+ways to reach a resource in another
+
+00:02:12.775 --> 00:02:16.792
+account. Trace how each step connects
+directly to the chapter's design
+
+00:02:16.792 --> 00:02:17.480
+constraints.
+
+00:02:27.967 --> 00:02:31.830
+Walk through this diagram: worked example:
+offboarding a leaver, and where the
+
+00:02:31.830 --> 00:02:35.842
+exposure window is. Trace how each step
+connects directly to the chapter's design
+
+00:02:35.842 --> 00:02:36.437
+constraints.
+
+00:02:47.267 --> 00:02:51.482
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:51.482 --> 00:02:53.157
+failure modes before moving on.
+
+00:02:54.333 --> 00:02:58.571
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:58.571 --> 00:02:59.643
+Plain-English first?
+
+00:03:07.033 --> 00:03:11.124
+It was Thursday of the third week, and
+Maya Chen had spent the earlier days of it
+
+00:03:11.124 --> 00:03:15.113
+on where Helios runs, where its data lives
+and what its detection tools watch .
+
+00:03:16.300 --> 00:03:20.346
+The code of this section is offline and
+small. The first program is the kit's
+
+00:03:20.346 --> 00:03:24.393
+figure F15, pasted exactly as the kit
+defines it, so that the three tables of
+
+00:03:24.393 --> 00:03:27.020
+the earlier reading can be reproduced and
+changed.
+
+00:03:28.167 --> 00:03:32.536
+The second and third are standalone models
+on Declared data: a key audit and an
+
+00:03:32.536 --> 00:03:33.587
+offboarding window.
+
+00:03:34.767 --> 00:03:38.807
+Focus on the order of evaluation: explicit
+deny first, then the ceilings of the
+
+00:03:38.807 --> 00:03:42.592
+organisation, the boundary and the
+session, then a grant; and say what the
+
+00:03:42.592 --> 00:03:46.531
+resource policy names before you say
+whether a boundary applies. Focus on the
+
+00:03:46.531 --> 00:03:50.469
+three ceilings and their owners: the
+organisation administrator owns the SCP,
+
+00:03:50.469 --> 00:03:54.305
+the identity administrator owns the
+boundary, and the caller's tooling owns
+
+00:03:54.305 --> 00:03:55.277
+the session policy.
+
+00:03:56.400 --> 00:04:00.826
+Focus on the order of evaluation: explicit
+deny first, then the ceilings of the
+
+00:04:00.826 --> 00:04:04.020
+organisation, the boundary and the
+session, then a grant.
+
+00:04:05.200 --> 00:04:09.634
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:09.634 --> 00:04:11.020
+focus on / what to avoid?
+
+00:04:18.433 --> 00:04:22.552
+Focus on the order of evaluation: explicit
+deny first, then the ceilings of the
+
+00:04:22.552 --> 00:04:25.523
+organisation, the boundary and the
+session, then a grant.
+
+00:04:26.733 --> 00:04:30.969
+Close the page and answer from memory.
+State the order in which AWS evaluates a
+
+00:04:30.969 --> 00:04:33.543
+request, and say which layers can only
+subtract.
+
+00:04:34.667 --> 00:04:38.357
+Why does an explicit deny in any policy
+end the evaluation?
+
+00:04:39.533 --> 00:04:44.384
+Lock 2.28 Identity on AWS: IAM, Policy
+Evaluation, Federation and Identity Center
+
+00:04:44.384 --> 00:04:48.875
+in with the memory hook I, P, E, F. I
+stands for Identity: clarify the core
+
+00:04:48.875 --> 00:04:53.066
+workload requirements and boundaries. P
+stands for Policy: compare the
+
+00:04:53.066 --> 00:04:57.737
+architectural trade-offs and failure
+modes. E stands for Evaluation: trace the
+
+00:04:57.737 --> 00:05:02.527
+end-to-end request and data flow. F stands
+for Federation: validate reliability,
+
+00:05:02.527 --> 00:05:04.383
+security, and cost assumptions.
+
+00:05:05.000 --> 00:05:08.922
+Close your eyes and say I, P, E, F back to
+yourself before moving to the next
+
+00:05:08.922 --> 00:05:09.330
+chapter.
