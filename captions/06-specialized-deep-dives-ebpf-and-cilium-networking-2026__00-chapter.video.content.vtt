@@ -1,0 +1,242 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.193
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.11 eBPF
+
+00:00:06.193 --> 00:00:11.394
+and Cilium in 2026: Kernel-Level
+Networking, Identity-Based Policy, Hubble
+
+00:00:11.394 --> 00:00:16.805
+and Runtime Security. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.805 --> 00:00:20.530
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:21.033 --> 00:00:25.688
+By Thursday afternoon of the seventh week
+the morning's mesh discussion had left
+
+00:00:25.688 --> 00:00:30.518
+Maya Chen with a question that the meshes
+of sections 6.8 to 6.10 had not answered.
+
+00:00:30.518 --> 00:00:34.417
+Priya, the director, had asked in
+narration for a position that the
+
+00:00:34.417 --> 00:00:39.130
+architecture board could defend on how the
+enterprise's clusters would secure and
+
+00:00:39.130 --> 00:00:42.563
+observe traffic between services over the
+next three years.
+
+00:00:43.367 --> 00:00:47.799
+Walk through this diagram: process flow:
+from a packet at the network card to a
+
+00:00:47.799 --> 00:00:52.176
+verdict, with the decision made in the
+kernel (a teaching shape, not the exact
+
+00:00:52.176 --> 00:00:56.833
+path of any product). Trace how each step
+connects directly to the chapter's design
+
+00:00:56.833 --> 00:00:57.507
+constraints.
+
+00:01:08.333 --> 00:01:12.486
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:12.486 --> 00:01:13.743
+modes before moving on.
+
+00:01:14.900 --> 00:01:19.202
+Walk through this diagram: comparison:
+three places to enforce a rule about who
+
+00:01:19.202 --> 00:01:23.503
+may talk to whom, and what each costs.
+Trace how each step connects directly to
+
+00:01:23.503 --> 00:01:25.300
+the chapter's design constraints.
+
+00:01:35.800 --> 00:01:40.403
+Walk through this diagram: memory aid: the
+three tables of F9 as three costs that
+
+00:01:40.403 --> 00:01:44.552
+grow differently with scale. Trace how
+each step connects directly to the
+
+00:01:44.552 --> 00:01:46.200
+chapter's design constraints.
+
+00:01:56.700 --> 00:02:01.050
+Walk through this diagram: decision flow:
+how the datapath turns an address into an
+
+00:02:01.050 --> 00:02:05.191
+identity and a verdict, and where it can
+go wrong. Trace how each step connects
+
+00:02:05.191 --> 00:02:07.550
+directly to the chapter's design
+constraints.
+
+00:02:18.033 --> 00:02:22.047
+Walk through this diagram: decision flow:
+choosing the layer that gives each
+
+00:02:22.047 --> 00:02:26.007
+security property, in the order a review
+asks. Trace how each step connects
+
+00:02:26.007 --> 00:02:28.383
+directly to the chapter's design
+constraints.
+
+00:02:38.900 --> 00:02:42.593
+Walk through this diagram: comparison:
+what the kernel layer can do about a
+
+00:02:42.593 --> 00:02:46.532
+process, from watching to stopping. Trace
+how each step connects directly to the
+
+00:02:46.532 --> 00:02:47.960
+chapter's design constraints.
+
+00:02:58.800 --> 00:03:03.108
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:03.108 --> 00:03:04.820
+failure modes before moving on.
+
+00:03:06.000 --> 00:03:10.477
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:10.477 --> 00:03:11.610
+Plain-English first?
+
+00:03:19.000 --> 00:03:23.329
+By Thursday afternoon of the seventh week
+the morning's mesh discussion had left
+
+00:03:23.329 --> 00:03:27.820
+Maya Chen with a question that the meshes
+of sections 6.8 to 6.10 had not answered.
+
+00:03:29.033 --> 00:03:33.456
+The code of this section has two kinds of
+block, and the difference matters. Four
+
+00:03:33.456 --> 00:03:37.987
+blocks are offline kit code: they use the
+standard library alone, call no cloud, no
+
+00:03:37.987 --> 00:03:41.263
+cluster and no kernel, print a proof and
+exit with status 0.
+
+00:03:42.400 --> 00:03:46.309
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:46.309 --> 00:03:47.150
+before moving on.
+
+00:03:48.333 --> 00:03:52.759
+Use an eBPF data plane on large, growing,
+multi-team clusters where the number of
+
+00:03:52.759 --> 00:03:56.912
+services makes address-based rules a
+burden, where policy by identity has an
+
+00:03:56.912 --> 00:04:01.283
+owner who will write and maintain it, and
+where a flow record by name has a use.
+
+00:04:02.400 --> 00:04:06.522
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:06.522 --> 00:04:08.100
+failure modes before moving on.
+
+00:04:09.267 --> 00:04:13.800
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:13.800 --> 00:04:15.217
+focus on / what to avoid?
+
+00:04:22.633 --> 00:04:26.842
+Use an eBPF data plane on large, growing,
+multi-team clusters where the number of
+
+00:04:26.842 --> 00:04:30.791
+services makes address-based rules a
+burden, where policy by identity has an
+
+00:04:30.791 --> 00:04:32.713
+owner who will write and maintain it.
+
+00:04:33.900 --> 00:04:38.075
+Close the page and answer from memory.
+What do the five words packet, hook,
+
+00:04:38.075 --> 00:04:42.195
+program, map and verifier mean in this
+section, and which of them checks a
+
+00:04:42.195 --> 00:04:44.310
+program before it runs (the verifier)?
+
+00:04:45.433 --> 00:04:49.232
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:49.232 --> 00:04:50.093
+before moving on.
+
+00:04:51.267 --> 00:04:57.282
+Lock 6.11 eBPF and Cilium in 2026: Kernel-
+Level Networking, Identity-Based Policy,
+
+00:04:57.282 --> 00:05:03.224
+Hubble and Runtime Security in with the
+memory hook E, C, K, L. E stands for Ebpf:
+
+00:05:03.224 --> 00:05:09.240
+clarify the core workload requirements and
+boundaries. C stands for Cilium: compare
+
+00:05:09.240 --> 00:05:15.255
+the architectural trade-offs and failure
+modes. K stands for Kernel: trace the end-
+
+00:05:15.255 --> 00:05:21.415
+to-end request and data flow. L stands for
+Level: validate reliability, security, and
+
+00:05:21.415 --> 00:05:22.647
+cost assumptions.
+
+00:05:23.233 --> 00:05:27.147
+Close your eyes and say E, C, K, L back to
+yourself before moving to the next
+
+00:05:27.147 --> 00:05:27.553
+chapter.

@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.925
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.7
+
+00:00:05.925 --> 00:00:11.278
+Event-Driven Architecture and Durable
+Execution in 2026: Brokers, Delivery
+
+00:00:11.278 --> 00:00:16.486
+Semantics, Sagas, Outbox and Workflow
+Engines. We cover all sections and
+
+00:00:16.486 --> 00:00:22.490
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:23.000 --> 00:00:27.268
+On the Wednesday afternoon of the seventh
+week, after the two serverless sections
+
+00:00:27.268 --> 00:00:31.431
+that opened the day, Maya Chen found a
+ticket in the Helios platform queue that
+
+00:00:31.431 --> 00:00:35.594
+had been open for a month and had been
+moved between three teams. Helios is the
+
+00:00:35.594 --> 00:00:39.546
+fictional enterprise platform that the
+book uses to teach; it is a teaching
+
+00:00:39.546 --> 00:00:43.762
+composite, and every Helios number in this
+section is a Declared input and not a
+
+00:00:43.762 --> 00:00:45.290
+measurement of anything real.
+
+00:00:46.100 --> 00:00:51.118
+Walk through this diagram: process flow:
+from a business fact to an effect that
+
+00:00:51.118 --> 00:00:56.010
+happens once, across a database, a broker
+and a consumer. Trace how each step
+
+00:00:56.010 --> 00:00:59.440
+connects directly to the chapter's design
+constraints.
+
+00:01:10.267 --> 00:01:14.228
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:14.228 --> 00:01:15.427
+modes before moving on.
+
+00:01:16.600 --> 00:01:20.950
+Walk through this diagram: decision: which
+broker shape fits the interaction, and
+
+00:01:20.950 --> 00:01:25.140
+what ordering it needs. Trace how each
+step connects directly to the chapter's
+
+00:01:25.140 --> 00:01:26.160
+design constraints.
+
+00:01:36.667 --> 00:01:40.418
+Walk through this diagram: saga: the
+forward steps of an order and the
+
+00:01:40.418 --> 00:01:44.705
+compensations that run backwards when a
+step fails. Trace how each step connects
+
+00:01:44.705 --> 00:01:47.117
+directly to the chapter's design
+constraints.
+
+00:01:57.600 --> 00:02:01.972
+Walk through this diagram: process flow:
+what an engine does when a worker dies in
+
+00:02:01.972 --> 00:02:06.237
+the middle of a workflow. Trace how each
+step connects directly to the chapter's
+
+00:02:06.237 --> 00:02:07.250
+design constraints.
+
+00:02:17.733 --> 00:02:21.923
+Walk through this diagram: decision:
+queue, declarative workflow or code-first
+
+00:02:21.923 --> 00:02:26.059
+durable engine. Trace how each step
+connects directly to the chapter's design
+
+00:02:26.059 --> 00:02:26.703
+constraints.
+
+00:02:37.533 --> 00:02:42.007
+At-least-once means the sender, or the
+broker on its behalf, keeps trying until
+
+00:02:42.007 --> 00:02:46.594
+it is told that the message was handled,
+so a failure never loses the message but
+
+00:02:46.594 --> 00:02:48.293
+can deliver it more than once.
+
+00:02:49.467 --> 00:02:53.680
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:53.680 --> 00:02:54.747
+Plain-English first?
+
+00:03:02.133 --> 00:03:05.718
+On the Wednesday afternoon of the seventh
+week, after the two serverless sections
+
+00:03:05.718 --> 00:03:06.603
+that opened the day.
+
+00:03:07.800 --> 00:03:12.348
+The code of this section has four parts,
+and the difference between them matters.
+
+00:03:12.348 --> 00:03:16.560
+The first block is figure F6 of the kit,
+pasted verbatim with its comments.
+
+00:03:17.700 --> 00:03:22.676
+It uses only the standard library, calls
+no broker and no cloud, and prints the
+
+00:03:22.676 --> 00:03:26.770
+three tables that the section quotes,
+followed by one proof line.
+
+00:03:27.933 --> 00:03:33.074
+Use an outbox, or change data capture from
+the log, whenever a fact must be saved and
+
+00:03:33.074 --> 00:03:38.215
+announced. Use an idempotent receiver with
+a key chosen from the business and a store
+
+00:03:38.215 --> 00:03:42.932
+sized by the first table of F6 for every
+consumer of an at-least-once channel,
+
+00:03:42.932 --> 00:03:44.383
+which is every consumer.
+
+00:03:45.533 --> 00:03:50.046
+Use ordering only per key and only where a
+business rule needs it, and carry a
+
+00:03:50.046 --> 00:03:52.533
+version so that a late event is
+recognised.
+
+00:03:53.700 --> 00:03:58.675
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:58.675 --> 00:04:00.230
+focus on / what to avoid?
+
+00:04:07.633 --> 00:04:12.295
+Use an outbox, or change data capture from
+the log, whenever a fact must be saved and
+
+00:04:12.295 --> 00:04:12.843
+announced.
+
+00:04:14.033 --> 00:04:18.721
+Close the page and answer from memory.
+What are the three delivery promises, why
+
+00:04:18.721 --> 00:04:23.642
+is exactly-once a claim about a boundary,
+and what is the boundary of the SQS first-
+
+00:04:23.642 --> 00:04:27.333
+in-first-out deduplication (five minutes,
+intake of one queue)?
+
+00:04:28.467 --> 00:04:32.355
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:32.355 --> 00:04:33.237
+before moving on.
+
+00:04:34.400 --> 00:04:39.466
+Lock 6.7 Event-Driven Architecture and
+Durable Execution in 2026: Brokers,
+
+00:04:39.466 --> 00:04:44.807
+Delivery Semantics, Sagas, Outbox and
+Workflow Engines in with the memory hook
+
+00:04:44.807 --> 00:04:49.873
+E, D, D, E. E stands for Event: clarify
+the core workload requirements and
+
+00:04:49.873 --> 00:04:55.419
+boundaries. D stands for Driven: compare
+the architectural trade-offs and failure
+
+00:04:55.419 --> 00:05:00.964
+modes. D stands for Durable: trace the
+end-to-end request and data flow. E stands
+
+00:05:00.964 --> 00:05:05.620
+for Execution: validate reliability,
+security, and cost assumptions.
+
+00:05:06.233 --> 00:05:10.536
+Close your eyes and say E, D, D, E back to
+yourself before moving to the next
+
+00:05:10.536 --> 00:05:10.983
+chapter.

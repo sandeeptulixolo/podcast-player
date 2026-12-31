@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.010
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.1 Multi-Cloud
+
+00:00:06.010 --> 00:00:11.738
+Strategy in 2026: Why, When and When Not,
+Concentration Risk and Exit Plans. We
+
+00:00:11.738 --> 00:00:17.465
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.465 --> 00:00:19.350
+and a closing memory hook.
+
+00:00:19.867 --> 00:00:24.151
+It was the Monday of the sixth week, and
+Maya Chen had spent five weeks learning
+
+00:00:24.151 --> 00:00:28.008
+what each of three clouds does well, in
+the same order and with the same
+
+00:00:28.008 --> 00:00:32.453
+discipline, one cloud per chapter. Priya,
+the director, had asked her in a meeting,
+
+00:00:32.453 --> 00:00:36.363
+and not in writing, a question that
+sounded smaller than it was: now that
+
+00:00:36.363 --> 00:00:40.808
+Helios runs credibly on each of the three
+clouds, should it run on more than one of
+
+00:00:40.808 --> 00:00:41.987
+them at the same time.
+
+00:00:42.800 --> 00:00:46.890
+Walk through this diagram: process flow:
+from one question about more than one
+
+00:00:46.890 --> 00:00:51.242
+cloud to a decision with a rehearsed way
+out. Trace how each step connects directly
+
+00:00:51.242 --> 00:00:53.130
+to the chapter's design constraints.
+
+00:01:03.967 --> 00:01:07.797
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.797 --> 00:01:08.957
+modes before moving on.
+
+00:01:10.133 --> 00:01:14.374
+Walk through this diagram: decision: the
+reason test, applied before any second
+
+00:01:14.374 --> 00:01:18.669
+cloud is approved. Trace how each step
+connects directly to the chapter's design
+
+00:01:18.669 --> 00:01:19.313
+constraints.
+
+00:01:29.800 --> 00:01:34.247
+Walk through this diagram: comparison: the
+ladder of designs, from cheapest to most
+
+00:01:34.247 --> 00:01:38.159
+expensive, and the failure each rung
+covers. Trace how each step connects
+
+00:01:38.159 --> 00:01:40.570
+directly to the chapter's design
+constraints.
+
+00:01:51.067 --> 00:01:55.106
+Walk through this diagram: memory aid: the
+register of a critical function, from the
+
+00:01:55.106 --> 00:01:58.953
+business word to the number that goes to
+the board. Trace how each step connects
+
+00:01:58.953 --> 00:02:01.117
+directly to the chapter's design
+constraints.
+
+00:02:11.600 --> 00:02:15.769
+Walk through this diagram: process flow:
+an exit rehearsal, from inventory to a
+
+00:02:15.769 --> 00:02:19.937
+measured number in days. Trace how each
+step connects directly to the chapter's
+
+00:02:19.937 --> 00:02:20.940
+design constraints.
+
+00:02:31.767 --> 00:02:33.327
+The first is regulation.
+
+00:02:34.500 --> 00:02:38.945
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:38.945 --> 00:02:40.070
+Plain-English first?
+
+00:02:47.467 --> 00:02:51.639
+It was the Monday of the sixth week, and
+Maya Chen had spent five weeks learning
+
+00:02:51.639 --> 00:02:55.394
+what each of three clouds does well, in
+the same order and with the same
+
+00:02:55.394 --> 00:02:57.167
+discipline, one cloud per chapter.
+
+00:02:58.367 --> 00:03:03.089
+The code of this section has three jobs,
+and nothing in it calls AWS, Azure or
+
+00:03:03.089 --> 00:03:08.115
+Google Cloud. The first block reproduces
+the kit's platform-tax arithmetic and adds
+
+00:03:08.115 --> 00:03:12.898
+the extra cloud as a percentage of the
+one-cloud bill, together with the single
+
+00:03:12.898 --> 00:03:16.107
+number that a second cloud must return to
+break even.
+
+00:03:17.233 --> 00:03:21.429
+The second block reproduces the days-to-
+copy table, tests each row against a
+
+00:03:21.429 --> 00:03:25.133
+Declared window and works out the link
+that the window would demand.
+
+00:03:26.300 --> 00:03:31.047
+Use the reason test and the ladder every
+time someone proposes a second cloud, a
+
+00:03:31.047 --> 00:03:35.437
+cross-cloud tool or a portability layer,
+and use the register and the exit
+
+00:03:35.437 --> 00:03:39.768
+rehearsal for every function that the
+business would call critical. In an
+
+00:03:39.768 --> 00:03:44.574
+interview, use them to turn a slogan into
+an architecture: name the function, the
+
+00:03:44.574 --> 00:03:47.600
+failure, the number and the way out, in
+that order.
+
+00:03:48.733 --> 00:03:52.899
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:52.899 --> 00:03:54.493
+failure modes before moving on.
+
+00:03:55.667 --> 00:04:00.688
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:00.688 --> 00:04:02.257
+focus on / what to avoid?
+
+00:04:09.667 --> 00:04:14.227
+Use the reason test and the ladder every
+time someone proposes a second cloud, a
+
+00:04:14.227 --> 00:04:16.507
+cross-cloud tool or a portability layer.
+
+00:04:17.700 --> 00:04:22.794
+Close the page and answer from memory.
+What are the five honest reasons to use
+
+00:04:22.794 --> 00:04:27.758
+more than one cloud, and which reason is
+not honest (regulation, resilience,
+
+00:04:27.758 --> 00:04:32.330
+acquisition, best of breed and negotiating
+leverage; fashion or fear)?
+
+00:04:33.467 --> 00:04:36.979
+What are the six rungs of the ladder of
+designs, and which failure does each
+
+00:04:36.979 --> 00:04:37.257
+cover?
+
+00:04:38.433 --> 00:04:44.138
+Lock 5.1 Multi-Cloud Strategy in 2026:
+Why, When and When Not, Concentration Risk
+
+00:04:44.138 --> 00:04:49.912
+and Exit Plans in with the memory hook M,
+S, C, R. M stands for Multi: clarify the
+
+00:04:49.912 --> 00:04:55.335
+core workload requirements and boundaries.
+S stands for Strategy: compare the
+
+00:04:55.335 --> 00:05:00.757
+architectural trade-offs and failure
+modes. C stands for Concentration: trace
+
+00:05:00.757 --> 00:05:06.250
+the end-to-end request and data flow. R
+stands for Risk: validate reliability,
+
+00:05:06.250 --> 00:05:08.433
+security, and cost assumptions.
+
+00:05:09.033 --> 00:05:13.463
+Close your eyes and say M, S, C, R back to
+yourself before moving to the next
+
+00:05:13.463 --> 00:05:13.923
+chapter.

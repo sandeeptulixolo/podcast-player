@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.265
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.14 Platform
+
+00:00:06.265 --> 00:00:12.653
+Engineering Across Clouds in 2026: Landing
+Zones, Golden Paths, GitOps and Control
+
+00:00:12.653 --> 00:00:19.041
+Planes. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:19.041 --> 00:00:21.690
+checks, and a closing memory hook.
+
+00:00:22.200 --> 00:00:26.859
+By Friday afternoon of the sixth week Maya
+Chen had the rules of the morning in a
+
+00:00:26.859 --> 00:00:29.850
+table and a problem that the table could
+not solve .
+
+00:00:30.667 --> 00:00:35.395
+Walk through this diagram: process flow: a
+team's request becoming a running, checked
+
+00:00:35.395 --> 00:00:39.623
+service on any of three clouds. Trace how
+each step connects directly to the
+
+00:00:39.623 --> 00:00:41.237
+chapter's design constraints.
+
+00:00:52.067 --> 00:00:56.028
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:56.028 --> 00:00:57.227
+modes before moving on.
+
+00:00:58.400 --> 00:01:02.638
+Walk through this diagram: layers: what
+the platform hides, and what each cloud
+
+00:01:02.638 --> 00:01:06.286
+keeps. Trace how each step connects
+directly to the chapter's design
+
+00:01:06.286 --> 00:01:06.930
+constraints.
+
+00:01:17.433 --> 00:01:21.838
+Walk through this diagram: loop: observe,
+compare, correct, and the two rates that
+
+00:01:21.838 --> 00:01:26.243
+decide whether it keeps up. Trace how each
+step connects directly to the chapter's
+
+00:01:26.243 --> 00:01:27.263
+design constraints.
+
+00:01:37.767 --> 00:01:41.916
+Walk through this diagram: decision:
+should this organisation build a cross-
+
+00:01:41.916 --> 00:01:46.120
+cloud platform now, and how thick should
+it be?. Trace how each step connects
+
+00:01:46.120 --> 00:01:48.577
+directly to the chapter's design
+constraints.
+
+00:01:59.400 --> 00:02:03.436
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:03.436 --> 00:02:05.040
+failure modes before moving on.
+
+00:02:06.200 --> 00:02:10.828
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:10.828 --> 00:02:12.000
+Plain-English first?
+
+00:02:19.400 --> 00:02:24.132
+By Friday afternoon of the sixth week Maya
+Chen had the rules of the morning in a
+
+00:02:24.132 --> 00:02:27.170
+table and a problem that the table could
+not solve .
+
+00:02:28.367 --> 00:02:32.589
+The code of this section is figure F10 of
+the kit, pasted verbatim with its
+
+00:02:32.589 --> 00:02:36.811
+comments. It uses only the standard
+library, calls no cloud and no network,
+
+00:02:36.811 --> 00:02:41.597
+reads no clock and draws no random number,
+and it prints the three tables read above,
+
+00:02:41.597 --> 00:02:43.117
+followed by one proof line.
+
+00:02:44.233 --> 00:02:48.103
+The three helpers at the top format tables
+and numbers identically on every run.
+
+00:02:49.267 --> 00:02:53.546
+Use a cross-cloud platform when many teams
+repeat the same tasks across two or more
+
+00:02:53.546 --> 00:02:57.825
+clouds, when one rule set must hold on all
+of them, and when a team is ready to run
+
+00:02:57.825 --> 00:03:02.053
+the platform as a product with customers.
+Use landing zones with guardrails as the
+
+00:03:02.053 --> 00:03:06.126
+first layer on every cloud, and test the
+three implementations against the same
+
+00:03:06.126 --> 00:03:06.487
+checks.
+
+00:03:07.633 --> 00:03:13.078
+Use plan-and-apply infrastructure as code
+for foundations and a reconcile loop or a
+
+00:03:13.078 --> 00:03:15.833
+control plane for what teams create often.
+
+00:03:17.000 --> 00:03:22.402
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:22.402 --> 00:03:24.090
+focus on / what to avoid?
+
+00:03:31.500 --> 00:03:36.215
+Use a cross-cloud platform when many teams
+repeat the same tasks across two or more
+
+00:03:36.215 --> 00:03:40.931
+clouds, when one rule set must hold on all
+of them, and when a team is ready to run
+
+00:03:40.931 --> 00:03:43.260
+the platform as a product with customers.
+
+00:03:44.467 --> 00:03:49.074
+Close the page and answer from memory.
+What is a golden path, and why is it a
+
+00:03:49.074 --> 00:03:51.527
+product with customers and not a mandate?
+
+00:03:52.667 --> 00:03:58.250
+What does conformance of a Kubernetes
+distribution guarantee, and name four
+
+00:03:58.250 --> 00:04:03.832
+things around the core that it does not
+(the required APIs; load balancers,
+
+00:04:03.832 --> 00:04:07.257
+storage classes, identity, add-ons,
+upgrades)?
+
+00:04:08.433 --> 00:04:13.716
+Lock 5.14 Platform Engineering Across
+Clouds in 2026: Landing Zones, Golden
+
+00:04:13.716 --> 00:04:19.421
+Paths, GitOps and Control Planes in with
+the memory hook P, E, A, C. P stands for
+
+00:04:19.421 --> 00:04:24.844
+Platform: clarify the core workload
+requirements and boundaries. E stands for
+
+00:04:24.844 --> 00:04:30.549
+Engineering: compare the architectural
+trade-offs and failure modes. A stands for
+
+00:04:30.549 --> 00:04:36.254
+Across: trace the end-to-end request and
+data flow. C stands for Clouds: validate
+
+00:04:36.254 --> 00:04:39.353
+reliability, security, and cost
+assumptions.
+
+00:04:39.967 --> 00:04:43.953
+Close your eyes and say P, E, A, C back to
+yourself before moving to the next
+
+00:04:43.953 --> 00:04:44.367
+chapter.

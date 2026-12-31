@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.602
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.6
+
+00:00:05.602 --> 00:00:11.112
+Serverless Patterns at Enterprise Scale:
+Fargate Spot, Event-Driven Patterns, the
+
+00:00:11.112 --> 00:00:16.622
+Decision Tree, Breakpoints, Questions and
+Principal Review. We cover all sections
+
+00:00:16.622 --> 00:00:22.200
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:22.200 --> 00:00:22.540
+hook.
+
+00:00:23.033 --> 00:00:28.039
+By Wednesday afternoon of the seventh week
+Maya Chen had a fence for the product team
+
+00:00:28.039 --> 00:00:32.928
+that had come to her in the morning, and
+she knew that a fence for one team was the
+
+00:00:32.928 --> 00:00:34.223
+easy half of the job .
+
+00:00:35.033 --> 00:00:39.563
+Walk through this diagram: process flow:
+from a serverless estate that works to one
+
+00:00:39.563 --> 00:00:43.983
+that an architecture board can sign off.
+Trace how each step connects directly to
+
+00:00:43.983 --> 00:00:45.783
+the chapter's design constraints.
+
+00:00:56.633 --> 00:01:00.725
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.725 --> 00:01:01.963
+modes before moving on.
+
+00:01:03.133 --> 00:01:07.534
+Walk through this diagram: process flow:
+what happens in the two minutes between an
+
+00:01:07.534 --> 00:01:11.934
+interruption notice and the end of a task.
+Trace how each step connects directly to
+
+00:01:11.934 --> 00:01:13.683
+the chapter's design constraints.
+
+00:01:24.200 --> 00:01:28.428
+Walk through this diagram: process flow:
+an event from source to target with a
+
+00:01:28.428 --> 00:01:32.981
+filter, an enrichment and a parking place
+for failures. Trace how each step connects
+
+00:01:32.981 --> 00:01:35.420
+directly to the chapter's design
+constraints.
+
+00:01:45.933 --> 00:01:49.866
+Walk through this diagram: decision: the
+enterprise serverless tree, from the
+
+00:01:49.866 --> 00:01:54.055
+nature of the work to the unit that runs
+it. Trace how each step connects directly
+
+00:01:54.055 --> 00:01:55.893
+to the chapter's design constraints.
+
+00:02:06.400 --> 00:02:10.854
+Walk through this diagram: memory aid: one
+account pool divided into reservations, a
+
+00:02:10.854 --> 00:02:15.256
+shared remainder, and a separate account
+for the tenant that must never be touched.
+
+00:02:15.256 --> 00:02:19.180
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:30.000 --> 00:02:32.490
+The discount is the reason to use it.
+
+00:02:33.667 --> 00:02:37.848
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:37.848 --> 00:02:38.907
+Plain-English first?
+
+00:02:46.300 --> 00:02:50.742
+By Wednesday afternoon of the seventh week
+Maya Chen had a fence for the product team
+
+00:02:50.742 --> 00:02:55.080
+that had come to her in the morning, and
+she knew that a fence for one team was the
+
+00:02:55.080 --> 00:02:56.230
+easy half of the job .
+
+00:02:57.433 --> 00:03:02.360
+This section has no figure of its own, so
+its code is four small offline programs,
+
+00:03:02.360 --> 00:03:07.346
+one sketch of a Python handler and three
+illustrations in text fences. The programs
+
+00:03:07.346 --> 00:03:11.792
+use only the standard library, call no
+cloud and print the tables that the
+
+00:03:11.792 --> 00:03:12.693
+section quotes.
+
+00:03:13.833 --> 00:03:18.506
+The first plans the reserved concurrency
+of a fleet of functions against an account
+
+00:03:18.506 --> 00:03:18.843
+limit.
+
+00:03:20.000 --> 00:03:24.826
+Use spare capacity for restartable batch
+work, with a base on reliable capacity, a
+
+00:03:24.826 --> 00:03:29.358
+checkpoint interval much shorter than the
+notice and a staggered start. Use a
+
+00:03:29.358 --> 00:03:34.125
+managed pipe or router for point-to-point
+copies and filters, and a function when
+
+00:03:34.125 --> 00:03:37.480
+the processing is complex, and count what
+a filter drops.
+
+00:03:38.600 --> 00:03:43.178
+Use the decision tree as a gate at design
+review, with the trap of each leaf
+
+00:03:43.178 --> 00:03:43.660
+checked.
+
+00:03:44.833 --> 00:03:50.129
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.129 --> 00:03:51.783
+focus on / what to avoid?
+
+00:03:59.200 --> 00:04:03.670
+Use spare capacity for restartable batch
+work, with a base on reliable capacity, a
+
+00:04:03.670 --> 00:04:07.540
+checkpoint interval much shorter than the
+notice and a staggered start.
+
+00:04:08.733 --> 00:04:13.736
+Close the page and answer from memory.
+What are the discount, the notice and the
+
+00:04:13.736 --> 00:04:18.364
+obligation of spare capacity, and what
+does the Fargate page say about the
+
+00:04:18.364 --> 00:04:23.555
+warning and the events (a discount, a two-
+minute warning, an application that must
+
+00:04:23.555 --> 00:04:25.243
+survive loss at any moment.
+
+00:04:26.367 --> 00:04:29.937
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:29.937 --> 00:04:30.747
+before moving on.
+
+00:04:31.900 --> 00:04:36.744
+Lock 6.6 Serverless Patterns at Enterprise
+Scale: Fargate Spot, Event-Driven
+
+00:04:36.744 --> 00:04:42.098
+Patterns, the Decision Tree, Breakpoints,
+Questions and Principal Review in with the
+
+00:04:42.098 --> 00:04:46.814
+memory hook S, P, E, S. S stands for
+Serverless: clarify the core workload
+
+00:04:46.814 --> 00:04:52.168
+requirements and boundaries. P stands for
+Patterns: compare the architectural trade-
+
+00:04:52.168 --> 00:04:57.075
+offs and failure modes. E stands for
+Enterprise: trace the end-to-end request
+
+00:04:57.075 --> 00:05:01.855
+and data flow. S stands for Scale:
+validate reliability, security, and cost
+
+00:05:01.855 --> 00:05:02.620
+assumptions.
+
+00:05:03.233 --> 00:05:08.007
+Close your eyes and say S, P, E, S back to
+yourself before moving to the next
+
+00:05:08.007 --> 00:05:08.503
+chapter.

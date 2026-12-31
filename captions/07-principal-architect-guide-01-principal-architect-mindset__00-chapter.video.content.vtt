@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.532
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.1
+
+00:00:05.532 --> 00:00:10.242
+Principal Architect Mindset: Scope,
+Influence, the Decision Habit and the
+
+00:00:10.242 --> 00:00:15.533
+Shift from Solution Architect. We cover
+all sections and diagrams in this chapter,
+
+00:00:15.533 --> 00:00:19.210
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:19.700 --> 00:00:24.051
+It was the Monday of the eighth week, and
+for the first time since she had started
+
+00:00:24.051 --> 00:00:28.085
+the work Maya Chen had no technique to
+study. The first seven weeks had been
+
+00:00:28.085 --> 00:00:32.436
+about services, patterns, frameworks and
+the careful reading of pages that change;
+
+00:00:32.436 --> 00:00:35.620
+this week was about the person who has to
+choose among them.
+
+00:00:36.433 --> 00:00:40.975
+Walk through this diagram: process flow:
+the decision habit of a Principal
+
+00:00:40.975 --> 00:00:45.639
+Architect, from a request to a decision
+that stays true. Trace how each step
+
+00:00:45.639 --> 00:00:48.953
+connects directly to the chapter's design
+constraints.
+
+00:00:59.800 --> 00:01:04.322
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:04.322 --> 00:01:05.690
+modes before moving on.
+
+00:01:06.867 --> 00:01:11.436
+Walk through this diagram: memory aid: the
+three lenses and what each one tests
+
+00:01:11.436 --> 00:01:15.659
+before a design is accepted. Trace how
+each step connects directly to the
+
+00:01:15.659 --> 00:01:17.337
+chapter's design constraints.
+
+00:01:27.833 --> 00:01:32.172
+Walk through this diagram: before and
+after: how the team structure shapes the
+
+00:01:32.172 --> 00:01:36.510
+system, and the maneuver that reverses the
+order. Trace how each step connects
+
+00:01:36.510 --> 00:01:39.013
+directly to the chapter's design
+constraints.
+
+00:01:49.500 --> 00:01:53.591
+Walk through this diagram: decision flow:
+should this monolith be split into
+
+00:01:53.591 --> 00:01:57.629
+separately deployed services?. Trace how
+each step connects directly to the
+
+00:01:57.629 --> 00:01:59.190
+chapter's design constraints.
+
+00:02:09.700 --> 00:02:14.528
+Walk through this diagram: decision flow:
+which governance tier does an architecture
+
+00:02:14.528 --> 00:02:19.240
+decision belong to?. Trace how each step
+connects directly to the chapter's design
+
+00:02:19.240 --> 00:02:19.930
+constraints.
+
+00:02:30.767 --> 00:02:33.527
+The material read for this chapter says
+something different.
+
+00:02:34.700 --> 00:02:39.113
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:39.113 --> 00:02:40.230
+Plain-English first?
+
+00:02:47.633 --> 00:02:51.798
+It was the Monday of the eighth week, and
+for the first time since she had started
+
+00:02:51.798 --> 00:02:54.083
+the work Maya Chen had no technique to
+study.
+
+00:02:55.300 --> 00:02:59.539
+The two sketches below are not run against
+anything. The first turns two rules of
+
+00:02:59.539 --> 00:03:03.464
+this section into an automated check, the
+services-per-team ceiling and the
+
+00:03:03.464 --> 00:03:06.970
+governance tier of a decision, which is
+what a fitness function is.
+
+00:03:08.100 --> 00:03:13.094
+The second is a decision record as a small
+data structure, with an owner, a tier and
+
+00:03:13.094 --> 00:03:17.434
+a review date, together with the check
+that finds records whose review is
+
+00:03:17.434 --> 00:03:17.910
+overdue.
+
+00:03:19.067 --> 00:03:23.331
+Use the habits of this section when the
+question on the table is larger than one
+
+00:03:23.331 --> 00:03:27.809
+system: when a team brings a design whose
+real cost lies in the teams that must live
+
+00:03:27.809 --> 00:03:32.127
+with it, when an organisation is about to
+grow by several times, when a platform.
+
+00:03:33.267 --> 00:03:37.331
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:37.331 --> 00:03:38.887
+failure modes before moving on.
+
+00:03:40.067 --> 00:03:44.676
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:44.676 --> 00:03:46.117
+focus on / what to avoid?
+
+00:03:53.533 --> 00:03:57.757
+Use the habits of this section when the
+question on the table is larger than one
+
+00:03:57.757 --> 00:04:02.191
+system: when a team brings a design whose
+real cost lies in the teams that must live
+
+00:04:02.191 --> 00:04:02.613
+with it.
+
+00:04:03.800 --> 00:04:07.907
+Close the page and answer from memory.
+What are the three parts of the shift from
+
+00:04:07.907 --> 00:04:12.165
+solution architect to Principal, and what
+does the phrase fewer decisions mean for a
+
+00:04:12.165 --> 00:04:13.230
+Principal's calendar?
+
+00:04:14.367 --> 00:04:18.816
+What is the difference between an
+architecture vision and an implementation
+
+00:04:18.816 --> 00:04:21.367
+blueprint in horizon, audience and
+purpose?
+
+00:04:22.533 --> 00:04:27.427
+Lock 7.1 Principal Architect Mindset:
+Scope, Influence, the Decision Habit and
+
+00:04:27.427 --> 00:04:32.571
+the Shift from Solution Architect in with
+the memory hook P, A, M, S. P stands for
+
+00:04:32.571 --> 00:04:37.465
+Principal: clarify the core workload
+requirements and boundaries. A stands for
+
+00:04:37.465 --> 00:04:42.421
+Architect: compare the architectural
+trade-offs and failure modes. M stands for
+
+00:04:42.421 --> 00:04:47.503
+Mindset: trace the end-to-end request and
+data flow. S stands for Scope: validate
+
+00:04:47.503 --> 00:04:50.263
+reliability, security, and cost
+assumptions.
+
+00:04:50.867 --> 00:04:54.753
+Close your eyes and say P, A, M, S back to
+yourself before moving to the next
+
+00:04:54.753 --> 00:04:55.157
+chapter.

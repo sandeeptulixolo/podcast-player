@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.645
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.1 Edge
+
+00:00:05.645 --> 00:00:10.727
+Computing Architecture: Tiers, the Edge
+Services of AWS, Azure and Google Cloud
+
+00:00:10.727 --> 00:00:16.065
+and the Failure of Cloud-Dependent Edge.
+We cover all sections and diagrams in this
+
+00:00:16.065 --> 00:00:20.310
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:20.800 --> 00:00:25.224
+It was the seventh week, a Monday, and
+Maya Chen had a new kind of request from
+
+00:00:25.224 --> 00:00:29.816
+Priya . Priya, the director, had asked in
+narration, not in any message Maya could
+
+00:00:29.816 --> 00:00:34.408
+forward, for a short list of the places
+where the enterprise's next three years of
+
+00:00:34.408 --> 00:00:38.776
+design decisions would be made and where
+the architecture board had no settled
+
+00:00:38.776 --> 00:00:39.280
+position.
+
+00:00:40.067 --> 00:00:44.226
+Walk through this diagram: process flow:
+where a decision is made, from the sensor
+
+00:00:44.226 --> 00:00:48.384
+to the region, and what happens when the
+link breaks. Trace how each step connects
+
+00:00:48.384 --> 00:00:50.667
+directly to the chapter's design
+constraints.
+
+00:01:01.500 --> 00:01:05.100
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.100 --> 00:01:06.190
+modes before moving on.
+
+00:01:07.367 --> 00:01:11.458
+Walk through this diagram: decision: which
+tier a workload belongs on, from the loop
+
+00:01:11.458 --> 00:01:15.451
+budget and the outage rule. Trace how each
+step connects directly to the chapter's
+
+00:01:15.451 --> 00:01:16.377
+design constraints.
+
+00:01:26.867 --> 00:01:30.924
+Walk through this diagram: decision: the
+degradation ladder of a repaired store,
+
+00:01:30.924 --> 00:01:35.083
+from full service to the manual fallback.
+Trace how each step connects directly to
+
+00:01:35.083 --> 00:01:36.757
+the chapter's design constraints.
+
+00:01:47.267 --> 00:01:50.930
+Walk through this diagram: comparison:
+what each of the three clouds puts on the
+
+00:01:50.930 --> 00:01:54.226
+premises, by where the control plane
+lives. Trace how each step connects
+
+00:01:54.226 --> 00:01:56.287
+directly to the chapter's design
+constraints.
+
+00:02:07.133 --> 00:02:11.954
+A round trip to a tier at distance d
+kilometres is then twice d divided by 200,
+
+00:02:11.954 --> 00:02:14.943
+plus the 2.0 (Arithmetic on the Declared
+inputs).
+
+00:02:16.100 --> 00:02:20.329
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.329 --> 00:02:21.400
+Plain-English first?
+
+00:02:28.800 --> 00:02:32.704
+It was the seventh week, a Monday, and
+Maya Chen had a new kind of request from
+
+00:02:32.704 --> 00:02:33.050
+Priya .
+
+00:02:34.267 --> 00:02:38.282
+The kit's figure F1 is three short tables,
+and the code below is the kit's own
+
+00:02:38.282 --> 00:02:42.555
+definitions pasted without change, with a
+line at the end that prints them. It uses
+
+00:02:42.555 --> 00:02:46.725
+no clock, no network and no random draw,
+and it prints the tables of this section
+
+00:02:46.725 --> 00:02:47.137
+exactly.
+
+00:02:48.267 --> 00:02:52.672
+The first function, rtt1 , is the whole
+latency model of the section in two lines:
+
+00:02:52.672 --> 00:02:55.197
+the device needs no network and spends
+nothing.
+
+00:02:56.367 --> 00:03:01.469
+Use an edge tier when one of the four
+reasons applies in numbers: a control loop
+
+00:03:01.469 --> 00:03:06.635
+whose budget is below the round trip to
+the nearest region, a site whose raw data
+
+00:03:06.635 --> 00:03:07.847
+exceeds its uplink.
+
+00:03:08.967 --> 00:03:13.639
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:13.639 --> 00:03:15.427
+failure modes before moving on.
+
+00:03:16.600 --> 00:03:21.072
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:21.072 --> 00:03:22.470
+focus on / what to avoid?
+
+00:03:29.867 --> 00:03:34.511
+Use an edge tier when one of the four
+reasons applies in numbers: a control loop
+
+00:03:34.511 --> 00:03:39.214
+whose budget is below the round trip to
+the nearest region, a site whose raw data
+
+00:03:39.214 --> 00:03:40.317
+exceeds its uplink.
+
+00:03:41.500 --> 00:03:46.511
+Close the page and answer from memory.
+What are the four reasons computation
+
+00:03:46.511 --> 00:03:51.589
+moves to the edge, and what is the
+Declared number each one gets in figure F1
+
+00:03:51.589 --> 00:03:56.600
+(latency against a 5-millisecond loop,
+uplink of 160.0 against 4.8 megabits.
+
+00:03:57.733 --> 00:04:01.426
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:01.426 --> 00:04:02.263
+before moving on.
+
+00:04:03.433 --> 00:04:08.719
+Lock 6.1 Edge Computing Architecture:
+Tiers, the Edge Services of AWS, Azure and
+
+00:04:08.719 --> 00:04:14.005
+Google Cloud and the Failure of Cloud-
+Dependent Edge in with the memory hook E,
+
+00:04:14.005 --> 00:04:19.423
+C, T, S. E stands for Edge: clarify the
+core workload requirements and boundaries.
+
+00:04:19.423 --> 00:04:24.180
+C stands for Computing: compare the
+architectural trade-offs and failure
+
+00:04:24.180 --> 00:04:29.731
+modes. T stands for Tiers: trace the end-
+to-end request and data flow. S stands for
+
+00:04:29.731 --> 00:04:33.893
+Services: validate reliability, security,
+and cost assumptions.
+
+00:04:34.500 --> 00:04:38.948
+Close your eyes and say E, C, T, S back to
+yourself before moving to the next
+
+00:04:38.948 --> 00:04:39.410
+chapter.

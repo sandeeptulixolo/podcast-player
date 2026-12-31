@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.052
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.3 AI
+
+00:00:06.052 --> 00:00:11.390
+Inference and GPU Scheduling in 2026:
+Kubernetes Device Allocation, Queues,
+
+00:00:11.390 --> 00:00:16.942
+Inference Gateways and Placement from
+Cloud to Edge. We cover all sections and
+
+00:00:16.942 --> 00:00:22.850
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:23.333 --> 00:00:27.982
+Tuesday of the seventh week began with a
+request that Maya Chen had been expecting
+
+00:00:27.982 --> 00:00:32.460
+since the previous Friday . The platform
+team of Helios, the enterprise's order
+
+00:00:32.460 --> 00:00:36.882
+platform, which is a fictional teaching
+composite as is every Helios number in
+
+00:00:36.882 --> 00:00:39.263
+this section, had asked for a GPU cluster.
+
+00:00:40.067 --> 00:00:44.684
+Walk through this diagram: process flow:
+from a model and a promise to users, to
+
+00:00:44.684 --> 00:00:49.359
+memory, sharing, queues, routing and a
+place to run. Trace how each step connects
+
+00:00:49.359 --> 00:00:51.957
+directly to the chapter's design
+constraints.
+
+00:01:02.800 --> 00:01:07.007
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.007 --> 00:01:08.280
+modes before moving on.
+
+00:01:09.433 --> 00:01:13.864
+Walk through this diagram: memory aid: one
+80 GB device, the weights, and how many
+
+00:01:13.864 --> 00:01:18.186
+requests the cache leaves room for. Trace
+how each step connects directly to the
+
+00:01:18.186 --> 00:01:19.753
+chapter's design constraints.
+
+00:01:30.267 --> 00:01:34.885
+Walk through this diagram: decision: how
+to share one accelerator, from no sharing
+
+00:01:34.885 --> 00:01:39.053
+to a whole device per tenant. Trace how
+each step connects directly to the
+
+00:01:39.053 --> 00:01:40.687
+chapter's design constraints.
+
+00:01:51.200 --> 00:01:55.122
+Walk through this diagram: memory aid: the
+queue cliff, from a calm device to a
+
+00:01:55.122 --> 00:01:59.144
+collapsing service. Trace how each step
+connects directly to the chapter's design
+
+00:01:59.144 --> 00:01:59.740
+constraints.
+
+00:02:10.233 --> 00:02:14.210
+Walk through this diagram: process flow:
+one request through an inference gateway
+
+00:02:14.210 --> 00:02:17.990
+that reads the replicas' queues. Trace how
+each step connects directly to the
+
+00:02:17.990 --> 00:02:19.413
+chapter's design constraints.
+
+00:02:29.900 --> 00:02:33.485
+Walk through this diagram: memory aid: the
+placement ladder, from the device to a far
+
+00:02:33.485 --> 00:02:36.522
+region, and what each rung costs and
+gives. Trace how each step connects
+
+00:02:36.522 --> 00:02:38.420
+directly to the chapter's design
+constraints.
+
+00:02:49.267 --> 00:02:54.687
+A model of 8 billion parameters at two
+bytes each, fp16, is 16 gigabytes.
+
+00:02:55.867 --> 00:03:00.511
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:00.511 --> 00:03:01.687
+Plain-English first?
+
+00:03:09.100 --> 00:03:13.433
+Tuesday of the seventh week began with a
+request that Maya Chen had been expecting
+
+00:03:13.433 --> 00:03:14.860
+since the previous Friday .
+
+00:03:16.067 --> 00:03:20.663
+The code of this section has two kinds of
+block, and the difference matters. Six
+
+00:03:20.663 --> 00:03:25.431
+blocks are offline kit code: they use the
+standard library alone, call no cloud and
+
+00:03:25.431 --> 00:03:28.247
+no cluster, print a proof and exit with
+status 0.
+
+00:03:29.367 --> 00:03:33.399
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:33.399 --> 00:03:34.267
+before moving on.
+
+00:03:35.433 --> 00:03:39.861
+Use the memory sum before any product is
+named, in every design review of a model
+
+00:03:39.861 --> 00:03:44.015
+service and every interview that mentions
+a GPU. Use the queue rule to set a
+
+00:03:44.015 --> 00:03:48.224
+utilisation ceiling and a spare, the
+sharing ladder to choose between slices,
+
+00:03:48.224 --> 00:03:52.379
+partitions and whole devices, and the
+placement filter to decide between the
+
+00:03:52.379 --> 00:03:54.073
+device, the edge and the cloud.
+
+00:03:55.200 --> 00:03:59.662
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:59.662 --> 00:04:01.370
+failure modes before moving on.
+
+00:04:02.533 --> 00:04:06.602
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:06.602 --> 00:04:07.873
+focus on / what to avoid?
+
+00:04:15.267 --> 00:04:19.392
+Use the memory sum before any product is
+named, in every design review of a model
+
+00:04:19.392 --> 00:04:21.837
+service and every interview that mentions
+a GPU.
+
+00:04:23.033 --> 00:04:29.078
+Close the page and answer from memory. How
+many concurrent requests fit beside the
+
+00:04:29.078 --> 00:04:35.197
+weights of the 8 billion parameter model
+on an 80 GB device at fp16, int8 and int4,
+
+00:04:35.197 --> 00:04:39.693
+and why does the gain from int4 look small
+(128, 144 and 152.
+
+00:04:40.833 --> 00:04:45.963
+How many devices does the larger model
+need at each precision (2, 1 and 1)?
+
+00:04:47.133 --> 00:04:52.121
+Lock 6.3 AI Inference and GPU Scheduling
+in 2026: Kubernetes Device Allocation,
+
+00:04:52.121 --> 00:04:57.360
+Queues, Inference Gateways and Placement
+from Cloud to Edge in with the memory hook
+
+00:04:57.360 --> 00:05:02.284
+I, S, K, D. I stands for Inference:
+clarify the core workload requirements and
+
+00:05:02.284 --> 00:05:07.145
+boundaries. S stands for Scheduling:
+compare the architectural trade-offs and
+
+00:05:07.145 --> 00:05:12.006
+failure modes. K stands for Kubernetes:
+trace the end-to-end request and data
+
+00:05:12.006 --> 00:05:16.236
+flow. D stands for Device: validate
+reliability, security, and cost
+
+00:05:16.236 --> 00:05:16.993
+assumptions.
+
+00:05:17.600 --> 00:05:21.405
+Close your eyes and say I, S, K, D back to
+yourself before moving to the next
+
+00:05:21.405 --> 00:05:21.800
+chapter.

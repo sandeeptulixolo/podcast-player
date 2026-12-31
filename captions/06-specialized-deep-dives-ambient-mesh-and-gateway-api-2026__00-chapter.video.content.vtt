@@ -1,0 +1,210 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.565
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.10
+
+00:00:05.565 --> 00:00:11.030
+Ambient Mesh and the Gateway API in 2026:
+ztunnel, Waypoints, GAMMA and the End of
+
+00:00:11.030 --> 00:00:16.628
+the Ingress Era. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.628 --> 00:00:19.360
+recall checks, and a closing memory hook.
+
+00:00:19.867 --> 00:00:24.567
+Late on Thursday, in the hour after the
+Helios mesh review of section 6.9, Maya
+
+00:00:24.567 --> 00:00:29.446
+Chen did what she did at the end of every
+long design day, which was to follow one
+
+00:00:29.446 --> 00:00:34.324
+request from the outside to the inside and
+see where it had been . The request she
+
+00:00:34.324 --> 00:00:37.597
+picked was a customer opening the Helios
+ordering page.
+
+00:00:38.400 --> 00:00:42.833
+Walk through this diagram: process flow:
+one request through an ambient mesh, with
+
+00:00:42.833 --> 00:00:47.213
+the optional Layer 7 stop. Trace how each
+step connects directly to the chapter's
+
+00:00:47.213 --> 00:00:48.240
+design constraints.
+
+00:00:59.067 --> 00:01:02.997
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:02.997 --> 00:01:04.187
+modes before moving on.
+
+00:01:05.367 --> 00:01:09.195
+Walk through this diagram: decision flow:
+what to do about a retired ingress
+
+00:01:09.195 --> 00:01:13.225
+controller, by how much of the estate
+depends on its annotations. Trace how each
+
+00:01:13.225 --> 00:01:16.197
+step connects directly to the chapter's
+design constraints.
+
+00:01:26.700 --> 00:01:30.833
+Walk through this diagram: memory aid:
+what each ambient component does, and what
+
+00:01:30.833 --> 00:01:35.018
+stops when it fails. Trace how each step
+connects directly to the chapter's design
+
+00:01:35.018 --> 00:01:35.630
+constraints.
+
+00:01:46.133 --> 00:01:50.463
+Walk through this diagram: ownership map:
+who writes which Gateway API object, and
+
+00:01:50.463 --> 00:01:54.582
+who is refused by access control. Trace
+how each step connects directly to the
+
+00:01:54.582 --> 00:01:56.113
+chapter's design constraints.
+
+00:02:06.933 --> 00:02:11.813
+The wording says may, and that is the root
+of the problem the Gateway API solves.
+
+00:02:12.967 --> 00:02:17.340
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:17.340 --> 00:02:18.447
+Plain-English first?
+
+00:02:25.833 --> 00:02:30.648
+Late on Thursday, in the hour after the
+Helios mesh review of section 6.9, Maya
+
+00:02:30.648 --> 00:02:34.183
+Chen did what she did at the end of every
+long design day.
+
+00:02:35.367 --> 00:02:39.919
+The kit's figure F8 is three short tables,
+and the code below is the kit's own
+
+00:02:39.919 --> 00:02:44.763
+definitions pasted without change, with a
+line at the end that prints them. It uses
+
+00:02:44.763 --> 00:02:49.490
+no clock, no network and no random draw,
+and it prints the tables of this section
+
+00:02:49.490 --> 00:02:49.957
+exactly.
+
+00:02:51.100 --> 00:02:53.550
+The function fig f8 does all the work.
+
+00:02:54.700 --> 00:02:58.937
+Use the Gateway API for every new front
+door and for the routes of a mesh wherever
+
+00:02:58.937 --> 00:03:02.295
+the standard covers the rule, so that
+routing intent outlives the
+
+00:03:02.295 --> 00:03:03.070
+implementation.
+
+00:03:04.200 --> 00:03:08.612
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:08.612 --> 00:03:10.300
+failure modes before moving on.
+
+00:03:11.467 --> 00:03:16.251
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:16.251 --> 00:03:17.747
+focus on / what to avoid?
+
+00:03:25.133 --> 00:03:29.502
+Use the Gateway API for every new front
+door and for the routes of a mesh wherever
+
+00:03:29.502 --> 00:03:32.964
+the standard covers the rule, so that
+routing intent outlives the
+
+00:03:32.964 --> 00:03:33.763
+implementation.
+
+00:03:34.967 --> 00:03:40.235
+Close the page and answer from memory.
+What did the Kubernetes project announce
+
+00:03:40.235 --> 00:03:45.770
+on 11 Nov 2025 about the retired Ingress
+NGINX controller, what keeps working, what
+
+00:03:45.770 --> 00:03:51.439
+stops, and has the date it named passed on
+15 Nov 2026 (best-effort maintenance until
+
+00:03:51.439 --> 00:03:54.507
+March 2026; existing deployments keep
+working.
+
+00:03:55.633 --> 00:03:59.612
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:03:59.612 --> 00:04:00.513
+before moving on.
+
+00:04:01.667 --> 00:04:07.016
+Lock 6.10 Ambient Mesh and the Gateway API
+in 2026: ztunnel, Waypoints, GAMMA and the
+
+00:04:07.016 --> 00:04:12.051
+End of the Ingress Era in with the memory
+hook A, M, G, Z. A stands for Ambient:
+
+00:04:12.051 --> 00:04:17.400
+clarify the core workload requirements and
+boundaries. M stands for Mesh: compare the
+
+00:04:17.400 --> 00:04:22.120
+architectural trade-offs and failure
+modes. G stands for Gateway: trace the
+
+00:04:22.120 --> 00:04:26.966
+end-to-end request and data flow. Z stands
+for Ztunnel: validate reliability,
+
+00:04:26.966 --> 00:04:28.917
+security, and cost assumptions.
+
+00:04:29.533 --> 00:04:32.976
+Close your eyes and say A, M, G, Z back to
+yourself before moving to the next
+
+00:04:32.976 --> 00:04:33.333
+chapter.

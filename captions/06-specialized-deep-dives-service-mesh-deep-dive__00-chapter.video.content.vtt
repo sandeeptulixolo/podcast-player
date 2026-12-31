@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.994
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.8
+
+00:00:05.994 --> 00:00:11.488
+Service Mesh Deep Dive: Why a Mesh at
+Scale and the Key Technologies Istio,
+
+00:00:11.488 --> 00:00:17.495
+Linkerd, Envoy and the Cloud Offerings. We
+cover all sections and diagrams in this
+
+00:00:17.495 --> 00:00:22.330
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:22.833 --> 00:00:27.060
+On Thursday morning of the seventh week
+Maya Chen sat in on the weekly meeting of
+
+00:00:27.060 --> 00:00:31.235
+the Helios platform team, the group that
+runs the shared Kubernetes clusters for
+
+00:00:31.235 --> 00:00:35.097
+the whole enterprise. Helios is the
+fictional enterprise platform that the
+
+00:00:35.097 --> 00:00:39.481
+book uses to teach, a teaching composite,
+and every Helios number in this section is
+
+00:00:39.481 --> 00:00:42.403
+a Declared input and not a measurement of
+anything real.
+
+00:00:43.200 --> 00:00:47.730
+Walk through this diagram: process flow:
+one request through a sidecar mesh, with
+
+00:00:47.730 --> 00:00:51.924
+the control plane that configures every
+proxy. Trace how each step connects
+
+00:00:51.924 --> 00:00:54.440
+directly to the chapter's design
+constraints.
+
+00:01:05.267 --> 00:01:09.389
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.389 --> 00:01:10.637
+modes before moving on.
+
+00:01:11.800 --> 00:01:16.339
+Walk through this diagram: decision: do
+you need a mesh, and which kind, by scale
+
+00:01:16.339 --> 00:01:20.318
+and need. Trace how each step connects
+directly to the chapter's design
+
+00:01:20.318 --> 00:01:20.990
+constraints.
+
+00:01:31.500 --> 00:01:35.574
+Walk through this diagram: comparison: the
+path of a packet through a sidecar mesh
+
+00:01:35.574 --> 00:01:39.399
+and through a kernel-level mesh. Trace how
+each step connects directly to the
+
+00:01:39.399 --> 00:01:40.840
+chapter's design constraints.
+
+00:01:51.333 --> 00:01:56.013
+Walk through this diagram: process flow: a
+safe rollout, namespace by namespace, with
+
+00:01:56.013 --> 00:02:00.033
+a way back. Trace how each step connects
+directly to the chapter's design
+
+00:02:00.033 --> 00:02:00.693
+constraints.
+
+00:02:11.533 --> 00:02:15.173
+Three problems follow from that, and they
+are the justification of a mesh.
+
+00:02:16.333 --> 00:02:20.259
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.259 --> 00:02:21.253
+Plain-English first?
+
+00:02:28.667 --> 00:02:32.775
+On Thursday morning of the seventh week
+Maya Chen sat in on the weekly meeting of
+
+00:02:32.775 --> 00:02:36.832
+the Helios platform team, the group that
+runs the shared Kubernetes clusters for
+
+00:02:36.832 --> 00:02:37.897
+the whole enterprise.
+
+00:02:39.100 --> 00:02:43.283
+The code of this section has four kinds of
+block, and the difference between them
+
+00:02:43.283 --> 00:02:47.105
+matters. The first block is figure F7 of
+the kit, pasted verbatim with its
+
+00:02:47.105 --> 00:02:47.570
+comments.
+
+00:02:48.700 --> 00:02:52.837
+It uses only the standard library, calls
+no cluster and no cloud, and prints the
+
+00:02:52.837 --> 00:02:55.940
+three tables the section quotes, followed
+by one proof line.
+
+00:02:57.100 --> 00:03:02.100
+Use a mesh when the number of services and
+the need for encryption of every internal
+
+00:03:02.100 --> 00:03:06.802
+call, uniform traffic rules or uniform
+telemetry make hand-managed certificates
+
+00:03:06.802 --> 00:03:09.600
+and per-team libraries the more expensive
+path.
+
+00:03:10.733 --> 00:03:15.102
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:15.102 --> 00:03:16.773
+failure modes before moving on.
+
+00:03:17.933 --> 00:03:22.261
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:22.261 --> 00:03:23.613
+focus on / what to avoid?
+
+00:03:31.000 --> 00:03:35.892
+Use a mesh when the number of services and
+the need for encryption of every internal
+
+00:03:35.892 --> 00:03:40.493
+call, uniform traffic rules or uniform
+telemetry make hand-managed certificates
+
+00:03:40.493 --> 00:03:43.230
+and per-team libraries the more expensive
+path.
+
+00:03:44.433 --> 00:03:49.128
+Close the page and answer from memory.
+What are the three capabilities of a mesh,
+
+00:03:49.128 --> 00:03:53.822
+what are the data plane and the control
+plane, and what does xDS do (identity and
+
+00:03:53.822 --> 00:03:57.647
+encryption, traffic management,
+observability; the proxies and the
+
+00:03:57.647 --> 00:03:59.443
+component that configures them.
+
+00:04:00.567 --> 00:04:04.203
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:04.203 --> 00:04:05.027
+before moving on.
+
+00:04:06.200 --> 00:04:11.048
+Lock 6.8 Service Mesh Deep Dive: Why a
+Mesh at Scale and the Key Technologies
+
+00:04:11.048 --> 00:04:15.959
+Istio, Linkerd, Envoy and the Cloud
+Offerings in with the memory hook S, M, D,
+
+00:04:15.959 --> 00:04:21.059
+D. S stands for Service: clarify the core
+workload requirements and boundaries. M
+
+00:04:21.059 --> 00:04:26.411
+stands for Mesh: compare the architectural
+trade-offs and failure modes. D stands for
+
+00:04:26.411 --> 00:04:31.260
+Deep: trace the end-to-end request and
+data flow. D stands for Dive: validate
+
+00:04:31.260 --> 00:04:34.030
+reliability, security, and cost
+assumptions.
+
+00:04:34.633 --> 00:04:38.411
+Close your eyes and say S, M, D, D back to
+yourself before moving to the next
+
+00:04:38.411 --> 00:04:38.803
+chapter.

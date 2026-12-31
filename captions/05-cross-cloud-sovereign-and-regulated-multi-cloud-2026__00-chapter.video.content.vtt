@@ -1,0 +1,237 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.019
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.13 Sovereign and
+
+00:00:06.019 --> 00:00:11.677
+Regulated Multi-Cloud in 2026: Residency,
+Key Custody, Operational Resilience and
+
+00:00:11.677 --> 00:00:17.196
+Exit Rules. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.196 --> 00:00:20.060
+recall checks, and a closing memory hook.
+
+00:00:20.567 --> 00:00:25.411
+Friday of the sixth week began with a
+question that Maya Chen had been expecting
+
+00:00:25.411 --> 00:00:30.317
+since Monday . Priya, the director, had
+asked in narration, between two meetings,
+
+00:00:30.317 --> 00:00:35.101
+whether the regulated parts of Helios
+could ever be allowed to run on more than
+
+00:00:35.101 --> 00:00:35.707
+one cloud.
+
+00:00:36.500 --> 00:00:40.783
+Walk through this diagram: process flow:
+from a regulated workload to a verdict
+
+00:00:40.783 --> 00:00:44.958
+that can be shown to an auditor. Trace how
+each step connects directly to the
+
+00:00:44.958 --> 00:00:46.530
+chapter's design constraints.
+
+00:00:57.367 --> 00:01:01.274
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.274 --> 00:01:02.457
+modes before moving on.
+
+00:01:03.633 --> 00:01:07.900
+Walk through this diagram: decision tree:
+the three walls as three questions asked
+
+00:01:07.900 --> 00:01:12.166
+in order, with the cure for each failure.
+Trace how each step connects directly to
+
+00:01:12.166 --> 00:01:13.883
+the chapter's design constraints.
+
+00:01:24.367 --> 00:01:29.114
+Walk through this diagram: memory aid: the
+custody ladder, from the easiest to the
+
+00:01:29.114 --> 00:01:33.341
+strongest control, and what each rung
+costs. Trace how each step connects
+
+00:01:33.341 --> 00:01:35.947
+directly to the chapter's design
+constraints.
+
+00:01:46.433 --> 00:01:50.681
+Walk through this diagram: flow: from a
+function register to a board decision on
+
+00:01:50.681 --> 00:01:54.716
+concentration. Trace how each step
+connects directly to the chapter's design
+
+00:01:54.716 --> 00:01:55.353
+constraints.
+
+00:02:05.867 --> 00:02:10.772
+Walk through this diagram: timeline of
+effort: the exit rehearsal in sequence and
+
+00:02:10.772 --> 00:02:15.678
+overlapped, against the 150-hour window.
+Trace how each step connects directly to
+
+00:02:15.678 --> 00:02:17.677
+the chapter's design constraints.
+
+00:02:28.500 --> 00:02:32.286
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:32.286 --> 00:02:33.790
+failure modes before moving on.
+
+00:02:34.967 --> 00:02:39.603
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:39.603 --> 00:02:40.777
+Plain-English first?
+
+00:02:48.167 --> 00:02:52.465
+Friday of the sixth week began with a
+question that Maya Chen had been expecting
+
+00:02:52.465 --> 00:02:53.217
+since Monday .
+
+00:02:54.433 --> 00:02:58.456
+The code of this section is figure F9 of
+the kit, pasted verbatim with its
+
+00:02:58.456 --> 00:03:02.534
+comments. It uses only the standard
+library, calls no cloud and no network,
+
+00:03:02.534 --> 00:03:06.992
+reads no clock and draws no random number,
+and it prints the three tables that the
+
+00:03:06.992 --> 00:03:09.873
+section has been reading, followed by one
+proof line.
+
+00:03:11.000 --> 00:03:15.395
+The three small helpers at the top format
+a table and a number in the same way on
+
+00:03:15.395 --> 00:03:18.000
+every run, so that no raw float is ever
+printed.
+
+00:03:19.167 --> 00:03:23.237
+Use the three-wall test whenever a
+workload handles data that a law, a
+
+00:03:23.237 --> 00:03:27.830
+contract or a regulator restricts, and
+classify the data first so that the rule
+
+00:03:27.830 --> 00:03:32.133
+applies only where it must. Use an
+external or customer-held key where the
+
+00:03:32.133 --> 00:03:36.493
+exit and secrecy arguments justify the
+operating cost of a key service, and
+
+00:03:36.493 --> 00:03:41.087
+design that service's availability before
+the first byte is encrypted under it.
+
+00:03:42.233 --> 00:03:47.948
+Use a sovereign or partner-operated offer
+where the operator wall cannot be met by
+
+00:03:47.948 --> 00:03:48.923
+configuration.
+
+00:03:50.100 --> 00:03:53.902
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:53.902 --> 00:03:55.090
+focus on / what to avoid?
+
+00:04:02.500 --> 00:04:06.585
+Use the three-wall test whenever a
+workload handles data that a law, a
+
+00:04:06.585 --> 00:04:11.194
+contract or a regulator restricts, and
+classify the data first so that the rule
+
+00:04:11.194 --> 00:04:12.770
+applies only where it must.
+
+00:04:13.967 --> 00:04:18.134
+Close the page and answer from memory.
+What are the three walls of a sovereign
+
+00:04:18.134 --> 00:04:22.408
+design, and in what order does the toy
+test them, and why that order (residency,
+
+00:04:22.408 --> 00:04:23.637
+key custody, operator)?
+
+00:04:24.767 --> 00:04:29.820
+Which of the five F9 workloads fail and on
+what (claims on key custody, analytics on
+
+00:04:29.820 --> 00:04:34.692
+residency, archive on operator; payroll
+and the web shop pass, the second because
+
+00:04:34.692 --> 00:04:36.377
+its data is not restricted)?
+
+00:04:37.533 --> 00:04:42.490
+Lock 5.13 Sovereign and Regulated Multi-
+Cloud in 2026: Residency, Key Custody,
+
+00:04:42.490 --> 00:04:47.634
+Operational Resilience and Exit Rules in
+with the memory hook S, R, M, R. S stands
+
+00:04:47.634 --> 00:04:52.779
+for Sovereign: clarify the core workload
+requirements and boundaries. R stands for
+
+00:04:52.779 --> 00:04:57.735
+Regulated: compare the architectural
+trade-offs and failure modes. M stands for
+
+00:04:57.735 --> 00:05:02.378
+Multi: trace the end-to-end request and
+data flow. R stands for Residency:
+
+00:05:02.378 --> 00:05:05.703
+validate reliability, security, and cost
+assumptions.
+
+00:05:06.300 --> 00:05:10.213
+Close your eyes and say S, R, M, R back to
+yourself before moving to the next
+
+00:05:10.213 --> 00:05:10.620
+chapter.

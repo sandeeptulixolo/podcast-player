@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.249
+Welcome to Cloud Solution Architecture
+Prep, 06-Specialized-Deep-Dives: 6.9
+
+00:00:05.249 --> 00:00:10.062
+Service Mesh Architecture Design,
+Scenarios, Question Bank, Mistakes, Cross-
+
+00:00:10.062 --> 00:00:15.191
+Cloud Comparison and Principal Review. We
+cover all sections and diagrams in this
+
+00:00:15.191 --> 00:00:19.370
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:19.867 --> 00:00:24.323
+By Thursday afternoon of the seventh week
+Maya Chen had a settled idea of what a
+
+00:00:24.323 --> 00:00:28.891
+service mesh is and what it costs, and she
+had the uncomfortable feeling that this
+
+00:00:28.891 --> 00:00:32.457
+was exactly the moment at which an
+architect is most dangerous .
+
+00:00:33.267 --> 00:00:37.371
+Walk through this diagram: process flow:
+from a mesh proposal to evidence an
+
+00:00:37.371 --> 00:00:41.746
+auditor can read, in the order a design
+review asks. Trace how each step connects
+
+00:00:41.746 --> 00:00:44.177
+directly to the chapter's design
+constraints.
+
+00:00:55.000 --> 00:00:59.038
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.038 --> 00:01:00.260
+modes before moving on.
+
+00:01:01.433 --> 00:01:05.425
+Walk through this diagram: decision flow:
+choosing the data plane by what each
+
+00:01:05.425 --> 00:01:09.569
+workload needs, asked in this order. Trace
+how each step connects directly to the
+
+00:01:09.569 --> 00:01:11.053
+chapter's design constraints.
+
+00:01:21.567 --> 00:01:25.664
+Walk through this diagram: memory aid: the
+life of one workload certificate, and
+
+00:01:25.664 --> 00:01:29.864
+where the storm comes from. Trace how each
+step connects directly to the chapter's
+
+00:01:29.864 --> 00:01:30.837
+design constraints.
+
+00:01:41.333 --> 00:01:45.182
+Walk through this diagram: process flow:
+the migration ladder from plain text to
+
+00:01:45.182 --> 00:01:49.126
+strict, with its roll-back at every rung.
+Trace how each step connects directly to
+
+00:01:49.126 --> 00:01:50.713
+the chapter's design constraints.
+
+00:02:01.200 --> 00:02:05.268
+Walk through this diagram: topology
+comparison: multi-primary and primary-
+
+00:02:05.268 --> 00:02:09.556
+remote, and what each loses when a cluster
+fails. Trace how each step connects
+
+00:02:09.556 --> 00:02:12.030
+directly to the chapter's design
+constraints.
+
+00:02:22.533 --> 00:02:26.750
+Walk through this diagram: process flow:
+the three-cluster failover, from a failing
+
+00:02:26.750 --> 00:02:30.610
+instance to a drilled recovery. Trace how
+each step connects directly to the
+
+00:02:30.610 --> 00:02:32.083
+chapter's design constraints.
+
+00:02:42.600 --> 00:02:46.690
+Walk through this diagram: checklist map:
+the ten review checks, grouped by the
+
+00:02:46.690 --> 00:02:51.039
+question each answers. Trace how each step
+connects directly to the chapter's design
+
+00:02:51.039 --> 00:02:51.660
+constraints.
+
+00:03:02.500 --> 00:03:06.250
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:06.250 --> 00:03:07.740
+failure modes before moving on.
+
+00:03:08.900 --> 00:03:13.704
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:13.704 --> 00:03:14.920
+Plain-English first?
+
+00:03:22.333 --> 00:03:26.579
+By Thursday afternoon of the seventh week
+Maya Chen had a settled idea of what a
+
+00:03:26.579 --> 00:03:28.383
+service mesh is and what it costs.
+
+00:03:29.600 --> 00:03:35.606
+This section owns no figure, so it pastes
+no kit definitions: its numbers come from
+
+00:03:35.606 --> 00:03:40.889
+F7 of section 6.8 and F8 of section 6.10,
+and the arithmetic it adds, the
+
+00:03:40.889 --> 00:03:46.389
+certificate renewal rates, the canary
+sample sizes, the failover latency and
+
+00:03:46.389 --> 00:03:47.040
+capacity.
+
+00:03:48.167 --> 00:03:52.446
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:52.446 --> 00:03:53.367
+before moving on.
+
+00:03:54.533 --> 00:03:58.807
+Use the design considerations of this
+section when a mesh is already agreed and
+
+00:03:58.807 --> 00:04:02.973
+the question is how to put it in: choose
+the data plane by what each workload
+
+00:04:02.973 --> 00:04:06.273
+needs, make identity a short-lived name
+tied to the workload.
+
+00:04:07.400 --> 00:04:12.014
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:12.014 --> 00:04:13.780
+failure modes before moving on.
+
+00:04:14.933 --> 00:04:19.566
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:19.566 --> 00:04:21.013
+focus on / what to avoid?
+
+00:04:28.400 --> 00:04:32.565
+Use the design considerations of this
+section when a mesh is already agreed and
+
+00:04:32.565 --> 00:04:36.624
+the question is how to put it in: choose
+the data plane by what each workload
+
+00:04:36.624 --> 00:04:39.840
+needs, make identity a short-lived name
+tied to the workload.
+
+00:04:41.033 --> 00:04:45.130
+Close the page and answer from memory.
+What are the two questions inside any mesh
+
+00:04:45.130 --> 00:04:49.226
+design (where the proxy lives, and what
+the identity says and how long it lasts),
+
+00:04:49.226 --> 00:04:51.603
+and what is the test of reversibility for
+each?
+
+00:04:52.733 --> 00:04:57.150
+What are the six rungs of the migration
+ladder, what is the mode that makes it
+
+00:04:57.150 --> 00:05:00.773
+safe and what does the last rung do to a
+workload with no proxy?
+
+00:05:01.933 --> 00:05:07.301
+Lock 6.9 Service Mesh Architecture Design,
+Scenarios, Question Bank, Mistakes, Cross-
+
+00:05:07.301 --> 00:05:12.479
+Cloud Comparison and Principal Review in
+with the memory hook S, M, S, Q. S stands
+
+00:05:12.479 --> 00:05:17.531
+for Service: clarify the core workload
+requirements and boundaries. M stands for
+
+00:05:17.531 --> 00:05:22.899
+Mesh: compare the architectural trade-offs
+and failure modes. S stands for Scenarios:
+
+00:05:22.899 --> 00:05:27.635
+trace the end-to-end request and data
+flow. Q stands for Question: validate
+
+00:05:27.635 --> 00:05:30.413
+reliability, security, and cost
+assumptions.
+
+00:05:31.000 --> 00:05:35.674
+Close your eyes and say S, M, S, Q back to
+yourself before moving to the next
+
+00:05:35.674 --> 00:05:36.160
+chapter.

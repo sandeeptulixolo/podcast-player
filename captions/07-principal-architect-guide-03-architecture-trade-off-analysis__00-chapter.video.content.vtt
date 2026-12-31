@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.652
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.3
+
+00:00:05.652 --> 00:00:10.408
+Architecture Trade-off Analysis: Quality
+Attributes, Weighted Decisions,
+
+00:00:10.408 --> 00:00:15.560
+Reversibility and Decision Records. We
+cover all sections and diagrams in this
+
+00:00:15.560 --> 00:00:19.920
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:20.433 --> 00:00:24.813
+Later in the same Monday afternoon of the
+eighth week Maya Chen had the mindset of
+
+00:00:24.813 --> 00:00:29.140
+the morning and the patterns of the early
+afternoon behind her and a question she
+
+00:00:29.140 --> 00:00:31.543
+could not yet answer to her own
+satisfaction.
+
+00:00:32.333 --> 00:00:36.795
+Walk through this diagram: process flow:
+from a decision to a record that survives
+
+00:00:36.795 --> 00:00:41.039
+the people who made it. Trace how each
+step connects directly to the chapter's
+
+00:00:41.039 --> 00:00:42.073
+design constraints.
+
+00:00:52.900 --> 00:00:56.846
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:56.846 --> 00:00:58.040
+modes before moving on.
+
+00:00:59.200 --> 00:01:03.541
+Walk through this diagram: memory aid: the
+same scores, two sets of weights, and the
+
+00:01:03.541 --> 00:01:07.571
+weight at which the winner flips. Trace
+how each step connects directly to the
+
+00:01:07.571 --> 00:01:09.070
+chapter's design constraints.
+
+00:01:19.567 --> 00:01:24.017
+Walk through this diagram: decision flow:
+classify one operation before choosing a
+
+00:01:24.017 --> 00:01:28.143
+data store or a pattern for it. Trace how
+each step connects directly to the
+
+00:01:28.143 --> 00:01:29.717
+chapter's design constraints.
+
+00:01:40.233 --> 00:01:44.554
+Walk through this diagram: memory aid: the
+durability ladder, with the price of each
+
+00:01:44.554 --> 00:01:48.566
+rung in waiting. Trace how each step
+connects directly to the chapter's design
+
+00:01:48.566 --> 00:01:49.183
+constraints.
+
+00:01:59.700 --> 00:02:03.758
+Walk through this diagram: memory aid: the
+coupling ladder from the worst to the
+
+00:02:03.758 --> 00:02:07.816
+best, and the usual price of each step.
+Trace how each step connects directly to
+
+00:02:07.816 --> 00:02:09.490
+the chapter's design constraints.
+
+00:02:20.333 --> 00:02:22.223
+The practical consequence is a filter.
+
+00:02:23.400 --> 00:02:27.781
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:27.781 --> 00:02:28.890
+Plain-English first?
+
+00:02:36.300 --> 00:02:40.018
+Later in the same Monday afternoon of the
+eighth week Maya Chen had the mindset of
+
+00:02:40.018 --> 00:02:43.690
+the morning and the patterns of the early
+afternoon behind her and a question she
+
+00:02:43.690 --> 00:02:45.730
+could not yet answer to her own
+satisfaction.
+
+00:02:46.933 --> 00:02:51.144
+The code of this section has two parts and
+a text illustration, and the difference
+
+00:02:51.144 --> 00:02:55.406
+between them matters. The first block is
+figure F1 of the kit, pasted verbatim with
+
+00:02:55.406 --> 00:02:56.073
+its comments.
+
+00:02:57.200 --> 00:03:01.383
+It uses only the standard library, calls
+no cloud and no database, and prints the
+
+00:03:01.383 --> 00:03:04.740
+three tables that the section quotes,
+followed by one proof line.
+
+00:03:05.900 --> 00:03:10.925
+Focus first on the question before the
+matrix: which two or three attributes does
+
+00:03:10.925 --> 00:03:15.764
+this decision trade, and who owns each of
+them? If the room cannot answer, the
+
+00:03:15.764 --> 00:03:18.060
+matrix will only formalise confusion.
+
+00:03:19.200 --> 00:03:23.649
+Focus second on the weights, because the
+weights are where stakeholders disagree
+
+00:03:23.649 --> 00:03:28.154
+and where the decision really lives; ask
+each stakeholder to spend a fixed number
+
+00:03:28.154 --> 00:03:30.990
+of points on their own, before they see
+the scores.
+
+00:03:32.167 --> 00:03:37.370
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:37.370 --> 00:03:38.997
+focus on / what to avoid?
+
+00:03:46.400 --> 00:03:51.074
+Focus first on the question before the
+matrix: which two or three attributes does
+
+00:03:51.074 --> 00:03:55.575
+this decision trade, and who owns each of
+them? If the room cannot answer, the
+
+00:03:55.575 --> 00:03:57.710
+matrix will only formalise confusion.
+
+00:03:58.900 --> 00:04:03.196
+Close the page and answer from memory.
+What does an architecturally significant
+
+00:04:03.196 --> 00:04:07.438
+requirement have, and how many pillars do
+the AWS and Azure frameworks list (a
+
+00:04:07.438 --> 00:04:10.320
+measurable effect on the architecture; six
+and five)?
+
+00:04:11.467 --> 00:04:16.018
+Why is the choice in CAP made per
+operation and not per system, and what
+
+00:04:16.018 --> 00:04:18.357
+does PACELC add for normal operation?
+
+00:04:19.533 --> 00:04:24.680
+Lock 7.3 Architecture Trade-off Analysis:
+Quality Attributes, Weighted Decisions,
+
+00:04:24.680 --> 00:04:29.953
+Reversibility and Decision Records in with
+the memory hook T, A, Q, A. T stands for
+
+00:04:29.953 --> 00:04:34.655
+Trade: clarify the core workload
+requirements and boundaries. A stands for
+
+00:04:34.655 --> 00:04:39.674
+Analysis: compare the architectural trade-
+offs and failure modes. Q stands for
+
+00:04:39.674 --> 00:04:44.566
+Quality: trace the end-to-end request and
+data flow. A stands for Attributes:
+
+00:04:44.566 --> 00:04:47.933
+validate reliability, security, and cost
+assumptions.
+
+00:04:48.533 --> 00:04:51.758
+Close your eyes and say T, A, Q, A back to
+yourself before moving to the next
+
+00:04:51.758 --> 00:04:52.093
+chapter.
