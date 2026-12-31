@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.389
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.36
+
+00:00:06.389 --> 00:00:11.979
+Compliance: Questions by Level, Glossary
+and Principal Review. We cover all
+
+00:00:11.979 --> 00:00:18.166
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:18.166 --> 00:00:19.060
+memory hook.
+
+00:00:19.567 --> 00:00:24.180
+When the first bank was finished, on the
+Thursday evening of the fifth week, Maya
+
+00:00:24.180 --> 00:00:25.377
+Chen did not go home.
+
+00:00:26.167 --> 00:00:30.554
+Walk through this diagram: memory aid: the
+twelve questions of the second bank,
+
+00:00:30.554 --> 00:00:34.997
+grouped by the seniority of the person
+being asked. Trace how each step connects
+
+00:00:34.997 --> 00:00:37.497
+directly to the chapter's design
+constraints.
+
+00:00:48.333 --> 00:00:52.164
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:52.164 --> 00:00:53.323
+modes before moving on.
+
+00:00:54.500 --> 00:00:58.925
+Walk through this diagram: memory aid: the
+key hierarchy as the earlier edition drew
+
+00:00:58.925 --> 00:01:03.192
+it, with the question each step answers.
+Trace how each step connects directly to
+
+00:01:03.192 --> 00:01:04.930
+the chapter's design constraints.
+
+00:01:15.433 --> 00:01:19.612
+Walk through this diagram: process flow:
+the build order of a regulated health
+
+00:01:19.612 --> 00:01:23.683
+system, each step cheap before the next
+begins. Trace how each step connects
+
+00:01:23.683 --> 00:01:26.093
+directly to the chapter's design
+constraints.
+
+00:01:36.600 --> 00:01:40.350
+Walk through this diagram: process flow:
+audit logs from the moment they are
+
+00:01:40.350 --> 00:01:44.050
+written to the moment an auditor queries
+them. Trace how each step connects
+
+00:01:44.050 --> 00:01:46.270
+directly to the chapter's design
+constraints.
+
+00:01:56.767 --> 00:02:00.586
+Walk through this diagram: process flow:
+the four phases of a discovery and
+
+00:02:00.586 --> 00:02:04.405
+remediation programme, with the owner of
+each. Trace how each step connects
+
+00:02:04.405 --> 00:02:06.697
+directly to the chapter's design
+constraints.
+
+00:02:17.200 --> 00:02:21.173
+Walk through this diagram: process flow:
+the twelve-month calendar of a federal
+
+00:02:21.173 --> 00:02:25.045
+authorisation, with the dependency that
+decides the date. Trace how each step
+
+00:02:25.045 --> 00:02:27.760
+connects directly to the chapter's design
+constraints.
+
+00:02:38.267 --> 00:02:42.462
+Walk through this diagram: memory aid: the
+glossary as seven groups, and the single
+
+00:02:42.462 --> 00:02:46.151
+question each group answers. Trace how
+each step connects directly to the
+
+00:02:46.151 --> 00:02:47.617
+chapter's design constraints.
+
+00:02:58.133 --> 00:03:02.043
+Walk through this diagram: decision flow:
+a production sign-off for a regulated
+
+00:03:02.043 --> 00:03:06.101
+workload, with the compliance gate added
+to the generic seven. Trace how each step
+
+00:03:06.101 --> 00:03:08.773
+connects directly to the chapter's design
+constraints.
+
+00:03:19.600 --> 00:03:23.650
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:23.650 --> 00:03:25.260
+failure modes before moving on.
+
+00:03:26.433 --> 00:03:30.830
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:30.830 --> 00:03:31.943
+Plain-English first?
+
+00:03:39.333 --> 00:03:43.550
+When the first bank was finished, on the
+Thursday evening of the fifth week, Maya
+
+00:03:43.550 --> 00:03:44.643
+Chen did not go home.
+
+00:03:45.833 --> 00:03:50.027
+The code of this section is two small
+programs of my own that run offline and
+
+00:03:50.027 --> 00:03:54.329
+exit with status 0, one for each of the
+two numerical arguments of Depth 4. The
+
+00:03:54.329 --> 00:03:58.795
+first checks that building the controls
+shared by three frameworks once costs less
+
+00:03:58.795 --> 00:04:00.483
+than building them three times.
+
+00:04:01.633 --> 00:04:05.651
+The second checks the calendar of the
+twelve-month federal authorisation, which
+
+00:04:05.651 --> 00:04:09.313
+turns out to have less slack than the
+earlier edition's advice suggests.
+
+00:04:10.467 --> 00:04:14.728
+Use the order of the twelve questions as
+the order of your own answer to any
+
+00:04:14.728 --> 00:04:18.765
+compliance question: say what the
+certificate covers, name the folder or
+
+00:04:18.765 --> 00:04:23.138
+boundary, find and classify the data,
+decide who holds the key and who may see
+
+00:04:23.138 --> 00:04:23.307
+it.
+
+00:04:24.433 --> 00:04:28.686
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:28.686 --> 00:04:30.313
+failure modes before moving on.
+
+00:04:31.467 --> 00:04:35.832
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:35.832 --> 00:04:37.197
+focus on / what to avoid?
+
+00:04:44.600 --> 00:04:48.688
+Use the order of the twelve questions as
+the order of your own answer to any
+
+00:04:48.688 --> 00:04:52.560
+compliance question: say what the
+certificate covers, name the folder or
+
+00:04:52.560 --> 00:04:54.550
+boundary, find and classify the data.
+
+00:04:55.733 --> 00:04:59.690
+Close the page and answer from memory.
+What is the inheritance model, and which
+
+00:04:59.690 --> 00:05:01.543
+three traps does a certificate carry?
+
+00:05:02.667 --> 00:05:06.537
+Which key rungs and which provider-access
+controls would you stack for a regulator
+
+00:05:06.537 --> 00:05:10.077
+who says no Google employee may ever see
+the data, and what does each cost?
+
+00:05:11.233 --> 00:05:17.325
+Lock 4.36 Compliance: Questions by Level,
+Glossary and Principal Review in with the
+
+00:05:17.325 --> 00:05:22.757
+memory hook C, Q, L, G. C stands for
+Compliance: clarify the core workload
+
+00:05:22.757 --> 00:05:28.482
+requirements and boundaries. Q stands for
+Questions: compare the architectural
+
+00:05:28.482 --> 00:05:34.501
+trade-offs and failure modes. L stands for
+Level: trace the end-to-end request and
+
+00:05:34.501 --> 00:05:39.933
+data flow. G stands for Glossary: validate
+reliability, security, and cost
+
+00:05:39.933 --> 00:05:40.813
+assumptions.
+
+00:05:41.400 --> 00:05:45.938
+Close your eyes and say C, Q, L, G back to
+yourself before moving to the next
+
+00:05:45.938 --> 00:05:46.410
+chapter.

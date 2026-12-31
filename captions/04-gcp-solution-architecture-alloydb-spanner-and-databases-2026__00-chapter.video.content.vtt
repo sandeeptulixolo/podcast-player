@@ -1,0 +1,189 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.716
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.19
+
+00:00:06.716 --> 00:00:12.932
+AlloyDB, Spanner Editions and Graph,
+Firestore and the 2026 Database Portfolio.
+
+00:00:12.932 --> 00:00:19.384
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:19.384 --> 00:00:21.430
+and a closing memory hook.
+
+00:00:21.933 --> 00:00:26.568
+On the Wednesday afternoon of the fifth
+week, with the storage of section 4.15
+
+00:00:26.568 --> 00:00:31.083
+settled and the general database ideas of
+sections 4.17 and 4.18 behind her.
+
+00:00:31.900 --> 00:00:36.154
+Walk through this diagram: process flow:
+how Maya sorts a database request on
+
+00:00:36.154 --> 00:00:40.630
+Google Cloud in 2026, from the shape of
+the data to a product and the one fact to
+
+00:00:40.630 --> 00:00:44.387
+check. Trace how each step connects
+directly to the chapter's design
+
+00:00:44.387 --> 00:00:45.050
+constraints.
+
+00:00:55.900 --> 00:00:59.485
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.485 --> 00:01:00.570
+modes before moving on.
+
+00:01:01.733 --> 00:01:05.616
+Walk through this diagram: cause and
+effect: why a replica falls behind, and
+
+00:01:05.616 --> 00:01:09.652
+the two ways a design can respond. Trace
+how each step connects directly to the
+
+00:01:09.652 --> 00:01:11.133
+chapter's design constraints.
+
+00:01:21.633 --> 00:01:25.587
+Walk through this diagram: migration path:
+how a database moves with continuous
+
+00:01:25.587 --> 00:01:29.641
+synchronisation, and where the rollback
+door closes. Trace how each step connects
+
+00:01:29.641 --> 00:01:31.893
+directly to the chapter's design
+constraints.
+
+00:01:42.733 --> 00:01:46.490
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:46.490 --> 00:01:47.983
+failure modes before moving on.
+
+00:01:49.133 --> 00:01:53.339
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:53.339 --> 00:01:54.403
+Plain-English first?
+
+00:02:01.800 --> 00:02:06.348
+On the Wednesday afternoon of the fifth
+week, with the storage of section 4.15
+
+00:02:06.348 --> 00:02:10.780
+settled and the general database ideas of
+sections 4.17 and 4.18 behind her.
+
+00:02:11.967 --> 00:02:16.327
+The first block is the kit's figure F10,
+pasted verbatim with its two helpers. It
+
+00:02:16.327 --> 00:02:20.311
+runs four production rates against one
+Declared apply rate to show where a
+
+00:02:20.311 --> 00:02:24.457
+replica starts to fall behind and how
+large the backlog is after ten minutes.
+
+00:02:25.600 --> 00:02:29.015
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:29.015 --> 00:02:29.750
+before moving on.
+
+00:02:30.933 --> 00:02:33.223
+Use the family in this order of
+simplicity.
+
+00:02:34.367 --> 00:02:38.135
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:38.135 --> 00:02:39.577
+failure modes before moving on.
+
+00:02:40.733 --> 00:02:44.863
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:44.863 --> 00:02:46.153
+focus on / what to avoid?
+
+00:02:53.567 --> 00:02:55.867
+Use the family in this order of
+simplicity.
+
+00:02:57.067 --> 00:03:02.382
+Close the page and answer from memory.
+What are the three Spanner editions, and
+
+00:03:02.382 --> 00:03:08.101
+what does the editions page of 14 Nov 2026
+say the Enterprise edition adds (Standard,
+
+00:03:08.101 --> 00:03:13.416
+Enterprise and Enterprise Plus; multi-
+model capabilities such as Spanner Graph
+
+00:03:13.416 --> 00:03:14.897
+and full-text search)?
+
+00:03:16.033 --> 00:03:21.707
+Which editions carry Spanner Graph, and
+which dialect does it support, and why is
+
+00:03:21.707 --> 00:03:26.821
+that a one-way door (Enterprise and
+Enterprise Plus; GoogleSQL only, so a
+
+00:03:26.821 --> 00:03:30.813
+database on the PostgreSQL interface
+cannot add a graph)?
+
+00:03:31.967 --> 00:03:37.592
+Lock 4.19 AlloyDB, Spanner Editions and
+Graph, Firestore and the 2026 Database
+
+00:03:37.592 --> 00:03:43.650
+Portfolio in with the memory hook A, S, E,
+G. A stands for Alloydb: clarify the core
+
+00:03:43.650 --> 00:03:48.771
+workload requirements and boundaries. S
+stands for Spanner: compare the
+
+00:03:48.771 --> 00:03:54.252
+architectural trade-offs and failure
+modes. E stands for Editions: trace the
+
+00:03:54.252 --> 00:04:00.382
+end-to-end request and data flow. G stands
+for Graph: validate reliability, security,
+
+00:04:00.382 --> 00:04:01.897
+and cost assumptions.
+
+00:04:02.500 --> 00:04:06.740
+Close your eyes and say A, S, E, G back to
+yourself before moving to the next
+
+00:04:06.740 --> 00:04:07.180
+chapter.

@@ -1,0 +1,246 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.585
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.3
+
+00:00:05.585 --> 00:00:10.540
+Architecture Patterns: Scenarios, the
+Question Bank, Mistakes and the Cross-
+
+00:00:10.540 --> 00:00:15.756
+Cloud Comparison. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:15.756 --> 00:00:18.820
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.333 --> 00:00:23.330
+On the Monday afternoon of the fifth week
+Maya Chen had the morning's two pages
+
+00:00:23.330 --> 00:00:26.973
+behind her and nothing yet that tested
+them. The morning had gone to the
+
+00:00:26.973 --> 00:00:30.920
+Professional Cloud Architect page and to
+the pillars of the Google Cloud Well-
+
+00:00:30.920 --> 00:00:33.753
+Architected Framework, which she had
+mapped onto Helios.
+
+00:00:34.567 --> 00:00:38.744
+Walk through this diagram: process flow:
+how to take a pattern scenario from the
+
+00:00:38.744 --> 00:00:42.974
+stem to a defended answer. Trace how each
+step connects directly to the chapter's
+
+00:00:42.974 --> 00:00:43.967
+design constraints.
+
+00:00:54.800 --> 00:00:58.539
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.539 --> 00:00:59.670
+modes before moving on.
+
+00:01:00.833 --> 00:01:05.031
+Walk through this diagram: the order saga:
+each step has an undo, and shipping is the
+
+00:01:05.031 --> 00:01:09.031
+point of no return. Trace how each step
+connects directly to the chapter's design
+
+00:01:09.031 --> 00:01:09.623
+constraints.
+
+00:01:20.133 --> 00:01:23.919
+Walk through this diagram: tenant tiers:
+the more a tenant pays, the less it
+
+00:01:23.919 --> 00:01:27.356
+shares. Trace how each step connects
+directly to the chapter's design
+
+00:01:27.356 --> 00:01:27.953
+constraints.
+
+00:01:38.467 --> 00:01:42.194
+Walk through this diagram: telemetry
+paths: one stream in, three readers at
+
+00:01:42.194 --> 00:01:45.920
+three speeds. Trace how each step connects
+directly to the chapter's design
+
+00:01:45.920 --> 00:01:46.517
+constraints.
+
+00:01:57.000 --> 00:02:00.476
+Walk through this diagram: the
+availability chain: parallel regions lift
+
+00:02:00.476 --> 00:02:04.338
+one tier, the weakest single tier sets the
+ceiling. Trace how each step connects
+
+00:02:04.338 --> 00:02:06.510
+directly to the chapter's design
+constraints.
+
+00:02:17.000 --> 00:02:20.417
+Walk through this diagram: choosing the
+messaging tool: the shape of the work
+
+00:02:20.417 --> 00:02:23.967
+picks the service. Trace how each step
+connects directly to the chapter's design
+
+00:02:23.967 --> 00:02:24.500
+constraints.
+
+00:02:35.333 --> 00:02:39.090
+The second is thirty-one numbered
+selection questions, from a saga across
+
+00:02:39.090 --> 00:02:43.207
+three services to a comparison of three
+ways of composing helper patterns, which
+
+00:02:43.207 --> 00:02:45.883
+the section sets out in groups of related
+questions.
+
+00:02:47.067 --> 00:02:51.216
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:51.216 --> 00:02:52.267
+Plain-English first?
+
+00:02:59.667 --> 00:03:03.597
+On the Monday afternoon of the fifth week
+Maya Chen had the morning's two pages
+
+00:03:03.597 --> 00:03:05.787
+behind her and nothing yet that tested
+them.
+
+00:03:07.000 --> 00:03:11.810
+The section owns no kit figure, so the two
+programs below are written for it and are
+
+00:03:11.810 --> 00:03:16.678
+not part of validation/ch04/corpus.py. The
+first redoes the arithmetic of the section
+
+00:03:16.678 --> 00:03:21.316
+wherever the text corrects the earlier
+edition, so that each corrected number can
+
+00:03:21.316 --> 00:03:23.950
+be reproduced with the standard library
+alone.
+
+00:03:25.067 --> 00:03:31.065
+The second plays three mechanisms of the
+bank: the outbox, the idempotent consumer,
+
+00:03:31.065 --> 00:03:34.317
+and a saga that compensates in reverse
+order.
+
+00:03:35.467 --> 00:03:39.853
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:03:39.853 --> 00:03:43.919
+from stems whose wrong options are
+patterns applied to the wrong constraint.
+
+00:03:43.919 --> 00:03:48.091
+Focus on the price that comes with each
+pattern: the saga's compensations, the
+
+00:03:48.091 --> 00:03:52.478
+queue's delay, the read model's lag, the
+outbox's relay, the cell's multiplication
+
+00:03:52.478 --> 00:03:53.227
+of operations.
+
+00:03:54.367 --> 00:03:59.342
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:59.342 --> 00:04:01.247
+failure modes before moving on.
+
+00:04:02.400 --> 00:04:07.337
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:07.337 --> 00:04:08.880
+focus on / what to avoid?
+
+00:04:16.267 --> 00:04:20.579
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:04:20.579 --> 00:04:24.577
+from stems whose wrong options are
+patterns applied to the wrong constraint.
+
+00:04:25.767 --> 00:04:30.583
+Close the page and answer aloud. What are
+the five moves of the answer order, and
+
+00:04:30.583 --> 00:04:34.507
+which comes first (constraint, pattern,
+services, price, failure)?
+
+00:04:35.633 --> 00:04:41.249
+In the shop scenario, why is the order
+rate of 2.8 a second not the reason for
+
+00:04:41.249 --> 00:04:45.353
+CQRS, and which step is the pivot of the
+saga (shipping)?
+
+00:04:46.533 --> 00:04:51.716
+Lock 4.3 Architecture Patterns: Scenarios,
+the Question Bank, Mistakes and the Cross-
+
+00:04:51.716 --> 00:04:56.777
+Cloud Comparison in with the memory hook
+P, S, Q, B. P stands for Patterns: clarify
+
+00:04:56.777 --> 00:05:01.045
+the core workload requirements and
+boundaries. S stands for Scenarios:
+
+00:05:01.045 --> 00:05:05.801
+compare the architectural trade-offs and
+failure modes. Q stands for Question:
+
+00:05:05.801 --> 00:05:10.130
+trace the end-to-end request and data
+flow. B stands for Bank: validate
+
+00:05:10.130 --> 00:05:12.813
+reliability, security, and cost
+assumptions.
+
+00:05:13.400 --> 00:05:17.386
+Close your eyes and say P, S, Q, B back to
+yourself before moving to the next
+
+00:05:17.386 --> 00:05:17.800
+chapter.

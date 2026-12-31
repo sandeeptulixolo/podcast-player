@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.257
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.18
+
+00:00:06.257 --> 00:00:12.306
+Databases: Mistakes, Comparison, L5 Level,
+Principal Review and Questions. We cover
+
+00:00:12.306 --> 00:00:18.063
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:18.063 --> 00:00:19.520
+closing memory hook.
+
+00:00:20.033 --> 00:00:24.771
+Late on the Wednesday of the fifth week,
+with the services of section 4.17 in her
+
+00:00:24.771 --> 00:00:29.451
+head, Maya Chen did what she had done at
+the end of each earlier day: she turned
+
+00:00:29.451 --> 00:00:34.013
+from the services to the people who would
+be questioned about them. Priya, the
+
+00:00:34.013 --> 00:00:38.693
+director, had asked in narration for the
+other half of the preparation, the half
+
+00:00:38.693 --> 00:00:43.606
+that tests a person who must decide for an
+organisation and not a candidate who must
+
+00:00:43.606 --> 00:00:44.483
+name a service.
+
+00:00:45.300 --> 00:00:49.754
+Walk through this diagram: process flow:
+the second half of the database day, from
+
+00:00:49.754 --> 00:00:54.155
+the mistake list to the review gate. Trace
+how each step connects directly to the
+
+00:00:54.155 --> 00:00:55.730
+chapter's design constraints.
+
+00:01:06.567 --> 00:01:10.612
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.612 --> 00:01:11.837
+modes before moving on.
+
+00:01:13.000 --> 00:01:17.424
+Walk through this diagram: memory aid: the
+four families of database mistakes, and
+
+00:01:17.424 --> 00:01:21.903
+how each is repaired. Trace how each step
+connects directly to the chapter's design
+
+00:01:21.903 --> 00:01:22.550
+constraints.
+
+00:01:33.067 --> 00:01:37.517
+Walk through this diagram: decision tree:
+the selection framework in the order an
+
+00:01:37.517 --> 00:01:41.857
+interviewer asks. Trace how each step
+connects directly to the chapter's design
+
+00:01:41.857 --> 00:01:42.517
+constraints.
+
+00:01:53.000 --> 00:01:56.757
+Walk through this diagram: the review
+gate: the database checklist feeds a
+
+00:01:56.757 --> 00:02:00.768
+priority, and the tier decides whether the
+priority blocks. Trace how each step
+
+00:02:00.768 --> 00:02:03.510
+connects directly to the chapter's design
+constraints.
+
+00:02:14.333 --> 00:02:18.255
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:18.255 --> 00:02:19.813
+failure modes before moving on.
+
+00:02:20.967 --> 00:02:25.292
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:25.292 --> 00:02:26.387
+Plain-English first?
+
+00:02:33.800 --> 00:02:38.579
+Late on the Wednesday of the fifth week,
+with the services of section 4.17 in her
+
+00:02:38.579 --> 00:02:42.650
+head, Maya Chen did what she had done at
+the end of each earlier day.
+
+00:02:43.833 --> 00:02:48.098
+This section owns no figure of the kit, so
+the first block is a section-local toy
+
+00:02:48.098 --> 00:02:52.310
+with four tables. It is written for this
+section, uses only the standard library
+
+00:02:52.310 --> 00:02:54.363
+and prints exactly what is shown below.
+
+00:02:55.500 --> 00:02:58.800
+Its names end in 18, so that none collides
+with the kit's names.
+
+00:02:59.967 --> 00:03:04.042
+Use the four families of mistakes as the
+way to review any database design:
+
+00:03:04.042 --> 00:03:08.553
+protection and recovery first, then keys
+and layout, then the fit of the engine and
+
+00:03:08.553 --> 00:03:12.955
+last the habits that waste money. Use the
+comparison with the other clouds to say
+
+00:03:12.955 --> 00:03:16.759
+what the equivalent is and where it
+differs, with a date next to every
+
+00:03:16.759 --> 00:03:17.737
+competitive claim.
+
+00:03:18.867 --> 00:03:23.440
+Use the selection framework as the order
+of questions in an interview, requirement
+
+00:03:23.440 --> 00:03:24.277
+before product.
+
+00:03:25.433 --> 00:03:30.180
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:30.180 --> 00:03:31.663
+focus on / what to avoid?
+
+00:03:39.067 --> 00:03:42.793
+Use the four families of mistakes as the
+way to review any database design:
+
+00:03:42.793 --> 00:03:46.917
+protection and recovery first, then keys
+and layout, then the fit of the engine and
+
+00:03:46.917 --> 00:03:48.557
+last the habits that waste money.
+
+00:03:49.767 --> 00:03:53.625
+Close the page and answer from memory.
+Which four families do the sixteen
+
+00:03:53.625 --> 00:03:57.536
+mistakes fall into, and which one costs
+the most to repair (protection and
+
+00:03:57.536 --> 00:04:01.764
+recovery; keys and layout; wrong engine;
+wasteful habits; the first, because the
+
+00:04:01.764 --> 00:04:03.667
+failure is invisible until the day)?
+
+00:04:04.800 --> 00:04:08.338
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:08.338 --> 00:04:09.140
+before moving on.
+
+00:04:10.300 --> 00:04:15.344
+Lock 4.18 Databases: Mistakes, Comparison,
+L5 Level, Principal Review and Questions
+
+00:04:15.344 --> 00:04:19.963
+in with the memory hook D, M, C, L. D
+stands for Databases: clarify the core
+
+00:04:19.963 --> 00:04:24.338
+workload requirements and boundaries. M
+stands for Mistakes: compare the
+
+00:04:24.338 --> 00:04:29.078
+architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:04:29.078 --> 00:04:34.244
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:04:34.244 --> 00:04:35.520
+and cost assumptions.
+
+00:04:36.133 --> 00:04:40.137
+Close your eyes and say D, M, C, L back to
+yourself before moving to the next
+
+00:04:40.137 --> 00:04:40.553
+chapter.

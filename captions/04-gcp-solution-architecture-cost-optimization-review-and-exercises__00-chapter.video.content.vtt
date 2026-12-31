@@ -1,0 +1,278 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.498
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.49
+
+00:00:05.498 --> 00:00:10.686
+Cost Optimization: Architecture Diagram,
+L5 Level and Questions by Level. We cover
+
+00:00:10.686 --> 00:00:15.685
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:15.685 --> 00:00:16.950
+closing memory hook.
+
+00:00:17.467 --> 00:00:22.607
+It was the Friday afternoon of the fifth
+week, and Maya Chen had finished the main
+
+00:00:22.607 --> 00:00:27.121
+cost section, 4.48, in which the
+commitment discounts, the interruptible
+
+00:00:27.121 --> 00:00:32.449
+machines and the kit's figure F25 had been
+put side by side. Priya, the director, had
+
+00:00:32.449 --> 00:00:37.527
+asked in narration that the Google Cloud
+version of Helios be defensible in front
+
+00:00:37.527 --> 00:00:42.417
+of the architecture review board and in
+the Professional Cloud Architect exam.
+
+00:00:43.200 --> 00:00:48.065
+Walk through this diagram: process flow:
+one cost question, from the symptom to the
+
+00:00:48.065 --> 00:00:52.402
+lever and to the habit that keeps the
+saving. Trace how each step connects
+
+00:00:52.402 --> 00:00:55.040
+directly to the chapter's design
+constraints.
+
+00:01:05.867 --> 00:01:09.866
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.866 --> 00:01:11.077
+modes before moving on.
+
+00:01:12.233 --> 00:01:17.027
+Walk through this diagram: process flow:
+the four phases of the cost cycle, and the
+
+00:01:17.027 --> 00:01:21.648
+habit each phase must leave behind. Trace
+how each step connects directly to the
+
+00:01:21.648 --> 00:01:23.323
+chapter's design constraints.
+
+00:01:33.833 --> 00:01:38.087
+Walk through this diagram: decision tree:
+choosing the rate lever for a piece of
+
+00:01:38.087 --> 00:01:41.862
+compute, by how steady and how
+interruptible it is. Trace how each step
+
+00:01:41.862 --> 00:01:44.733
+connects directly to the chapter's design
+constraints.
+
+00:01:55.233 --> 00:01:59.546
+Walk through this diagram: memory aid: how
+three habits shrink the bytes one daily
+
+00:01:59.546 --> 00:02:03.543
+query reads, on the declared table of the
+first program. Trace how each step
+
+00:02:03.543 --> 00:02:06.383
+connects directly to the chapter's design
+constraints.
+
+00:02:16.900 --> 00:02:20.889
+Walk through this diagram: process flow:
+the same estate priced layer by layer,
+
+00:02:20.889 --> 00:02:24.928
+with the declared share and discount of
+each layer. Trace how each step connects
+
+00:02:24.928 --> 00:02:27.200
+directly to the chapter's design
+constraints.
+
+00:02:37.700 --> 00:02:41.808
+Walk through this diagram: process flow:
+the twelve-month programme as four phases,
+
+00:02:41.808 --> 00:02:45.917
+each of which makes the next one possible.
+Trace how each step connects directly to
+
+00:02:45.917 --> 00:02:47.550
+the chapter's design constraints.
+
+00:02:58.033 --> 00:03:01.975
+Walk through this diagram: decision tree:
+the five steps of the warehouse cost
+
+00:03:01.975 --> 00:03:05.968
+answer, with the corrected checks. Trace
+how each step connects directly to the
+
+00:03:05.968 --> 00:03:07.433
+chapter's design constraints.
+
+00:03:17.933 --> 00:03:22.438
+Walk through this diagram: process flow:
+the arithmetic of the thousand-node
+
+00:03:22.438 --> 00:03:27.002
+cluster, from measured use to the cost
+that is reachable. Trace how each step
+
+00:03:27.002 --> 00:03:30.203
+connects directly to the chapter's design
+constraints.
+
+00:03:41.033 --> 00:03:44.812
+The second is the foundational bank, four
+questions about commitments,
+
+00:03:44.812 --> 00:03:48.213
+recommendations, interruptible machines
+and the billing export.
+
+00:03:49.367 --> 00:03:53.668
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:53.668 --> 00:03:54.757
+Plain-English first?
+
+00:04:02.167 --> 00:04:07.014
+It was the Friday afternoon of the fifth
+week, and Maya Chen had finished the main
+
+00:04:07.014 --> 00:04:11.270
+cost section, 4.48, in which the
+commitment discounts, the interruptible
+
+00:04:11.270 --> 00:04:14.817
+machines and the kit's figure F25 had been
+put side by side.
+
+00:04:16.033 --> 00:04:20.527
+The code of this section has five jobs,
+and nothing in it calls Google Cloud. Each
+
+00:04:20.527 --> 00:04:24.801
+program is original to this section,
+standard library only, with a header that
+
+00:04:24.801 --> 00:04:29.404
+says what it is, what it shows and why it
+matters, and a comment on every line; each
+
+00:04:29.404 --> 00:04:32.363
+prints a table and a one-line proof and
+exits cleanly.
+
+00:04:33.500 --> 00:04:37.928
+Every input is Declared and invented,
+every money figure is in PLACEHOLDER units
+
+00:04:37.928 --> 00:04:41.470
+and none of them is a Google Cloud price,
+a discount or a limit.
+
+00:04:42.633 --> 00:04:47.286
+Learn the four phases of the cost cycle in
+order, visibility, accountability,
+
+00:04:47.286 --> 00:04:52.240
+optimisation and operation, and say that
+the order is the point. Learn to separate
+
+00:04:52.240 --> 00:04:56.953
+a rate problem, a volume problem and an
+owner problem before naming a service.
+
+00:04:58.100 --> 00:05:02.252
+Learn the commitment as a bet on the
+floor, with the break-even usage equal to
+
+00:05:02.252 --> 00:05:06.565
+one minus the discount, and learn the four
+layers of compute pricing, commitment,
+
+00:05:06.565 --> 00:05:09.120
+automatic discount, on-demand and
+interruptible.
+
+00:05:10.300 --> 00:05:14.727
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:14.727 --> 00:05:16.110
+focus on / what to avoid?
+
+00:05:23.500 --> 00:05:28.388
+Learn the four phases of the cost cycle in
+order, visibility, accountability,
+
+00:05:28.388 --> 00:05:32.450
+optimisation and operation, and say that
+the order is the point.
+
+00:05:33.633 --> 00:05:38.865
+Close the page and answer from memory.
+What are the four phases of the cost cycle
+
+00:05:38.865 --> 00:05:43.645
+and why does their order matter
+(visibility, accountability, optimisation,
+
+00:05:43.645 --> 00:05:49.006
+operation; the first two make the savings
+of the third visible and the fourth keeps
+
+00:05:49.006 --> 00:05:49.393
+them)?
+
+00:05:50.533 --> 00:05:54.862
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:54.862 --> 00:05:55.843
+before moving on.
+
+00:05:57.000 --> 00:06:02.920
+Lock 4.49 Cost Optimization: Architecture
+Diagram, L5 Level and Questions by Level
+
+00:06:02.920 --> 00:06:08.696
+in with the memory hook C, O, D, L. C
+stands for Cost: clarify the core workload
+
+00:06:08.696 --> 00:06:14.543
+requirements and boundaries. O stands for
+Optimization: compare the architectural
+
+00:06:14.543 --> 00:06:20.608
+trade-offs and failure modes. D stands for
+Diagram: trace the end-to-end request and
+
+00:06:20.608 --> 00:06:25.734
+data flow. L stands for Level: validate
+reliability, security, and cost
+
+00:06:25.734 --> 00:06:26.600
+assumptions.
+
+00:06:27.200 --> 00:06:32.490
+Close your eyes and say C, O, D, L back to
+yourself before moving to the next
+
+00:06:32.490 --> 00:06:33.040
+chapter.

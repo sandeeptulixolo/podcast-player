@@ -1,0 +1,249 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.631
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.48
+
+00:00:05.631 --> 00:00:10.827
+Cost Optimization on Google Cloud: FinOps,
+Committed Use Discounts, Spot VMs and
+
+00:00:10.827 --> 00:00:16.217
+Architecture Levers. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.217 --> 00:00:19.270
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.767 --> 00:00:23.717
+The Friday of the fifth week was nearly
+over when Maya Chen reached the last
+
+00:00:23.717 --> 00:00:28.082
+question that a board member always asks,
+and she had left it to the end because she
+
+00:00:28.082 --> 00:00:32.344
+knew it was the one that would be asked
+first. Section 4.47 had shown how a change
+
+00:00:32.344 --> 00:00:36.294
+gets to Helios, the fictional teaching
+composite platform of this book whose
+
+00:00:36.294 --> 00:00:40.608
+every number is invented, and she now had
+to say what the whole thing would cost to
+
+00:00:40.608 --> 00:00:42.687
+run and who would answer for the number.
+
+00:00:43.500 --> 00:00:47.942
+Walk through this diagram: process flow:
+from a bill nobody can explain to a bill
+
+00:00:47.942 --> 00:00:52.000
+with an owner for every line. Trace how
+each step connects directly to the
+
+00:00:52.000 --> 00:00:53.590
+chapter's design constraints.
+
+00:01:04.433 --> 00:01:08.134
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.134 --> 00:01:09.253
+modes before moving on.
+
+00:01:10.433 --> 00:01:14.680
+Walk through this diagram: process flow:
+what a fault-tolerant job does when its
+
+00:01:14.680 --> 00:01:19.086
+Spot VM is reclaimed. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.086 --> 00:01:19.723
+constraints.
+
+00:01:30.233 --> 00:01:34.413
+Walk through this diagram: memory aid: the
+layers of a discount strategy, from the
+
+00:01:34.413 --> 00:01:38.235
+floor of demand to the spikes. Trace how
+each step connects directly to the
+
+00:01:38.235 --> 00:01:39.713
+chapter's design constraints.
+
+00:01:50.200 --> 00:01:54.454
+Walk through this diagram: process flow:
+the rightsizing loop, from a suggestion to
+
+00:01:54.454 --> 00:01:58.555
+a reviewed change. Trace how each step
+connects directly to the chapter's design
+
+00:01:58.555 --> 00:01:59.170
+constraints.
+
+00:02:09.667 --> 00:02:13.801
+Walk through this diagram: process flow:
+from a budget threshold to an automated,
+
+00:02:13.801 --> 00:02:17.834
+bounded response. Trace how each step
+connects directly to the chapter's design
+
+00:02:17.834 --> 00:02:18.447
+constraints.
+
+00:02:28.933 --> 00:02:32.600
+Walk through this diagram: reference
+architecture: a variable-traffic platform
+
+00:02:32.600 --> 00:02:36.502
+with one payment layer per kind of demand.
+Trace how each step connects directly to
+
+00:02:36.502 --> 00:02:38.053
+the chapter's design constraints.
+
+00:02:48.567 --> 00:02:52.479
+Walk through this diagram: organisation
+chart of accountability: who owns the
+
+00:02:52.479 --> 00:02:56.340
+number, who supplies the tools and who
+decides. Trace how each step connects
+
+00:02:56.340 --> 00:02:58.627
+directly to the chapter's design
+constraints.
+
+00:03:09.467 --> 00:03:13.123
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:13.123 --> 00:03:14.577
+failure modes before moving on.
+
+00:03:15.733 --> 00:03:20.625
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:20.625 --> 00:03:21.863
+Plain-English first?
+
+00:03:29.267 --> 00:03:33.366
+The Friday of the fifth week was nearly
+over when Maya Chen reached the last
+
+00:03:33.366 --> 00:03:37.896
+question that a board member always asks,
+and she had left it to the end because she
+
+00:03:37.896 --> 00:03:40.377
+knew it was the one that would be asked
+first.
+
+00:03:41.567 --> 00:03:47.129
+The code of this section is the kit's F25
+figure, pasted unchanged from the kit, and
+
+00:03:47.129 --> 00:03:52.294
+five small programs of my own that run
+offline, use only the standard library,
+
+00:03:52.294 --> 00:03:57.857
+exit with status 0 and print a proof. The
+kit figure is the commitment arithmetic of
+
+00:03:57.857 --> 00:03:58.387
+Depth 3.
+
+00:03:59.533 --> 00:04:03.232
+The first program of my own is the
+marginal reading of that figure, which
+
+00:04:03.232 --> 00:04:05.563
+finds the best commitment level and shows
+why.
+
+00:04:06.733 --> 00:04:11.700
+Use the order of the operating model,
+inform before optimise before operate,
+
+00:04:11.700 --> 00:04:15.883
+with labels, the export and the hub as the
+first quarter's work.
+
+00:04:17.033 --> 00:04:21.720
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:21.720 --> 00:04:23.513
+failure modes before moving on.
+
+00:04:24.667 --> 00:04:29.611
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:29.611 --> 00:04:31.157
+focus on / what to avoid?
+
+00:04:38.567 --> 00:04:42.785
+Use the order of the operating model,
+inform before optimise before operate,
+
+00:04:42.785 --> 00:04:46.337
+with labels, the export and the hub as the
+first quarter's work.
+
+00:04:47.533 --> 00:04:51.952
+Close the page and answer from memory.
+What are the three phases of the operating
+
+00:04:51.952 --> 00:04:54.133
+model and why is their order the lesson?
+
+00:04:55.267 --> 00:04:59.684
+What do the pages say about alerts-only
+budgets, spend cap budgets and the use of
+
+00:04:59.684 --> 00:05:00.557
+a message queue?
+
+00:05:01.733 --> 00:05:07.025
+Lock 4.48 Cost Optimization on Google
+Cloud: FinOps, Committed Use Discounts,
+
+00:05:07.025 --> 00:05:12.591
+Spot VMs and Architecture Levers in with
+the memory hook C, O, G, F. C stands for
+
+00:05:12.591 --> 00:05:17.608
+Cost: clarify the core workload
+requirements and boundaries. O stands for
+
+00:05:17.608 --> 00:05:23.243
+Optimization: compare the architectural
+trade-offs and failure modes. G stands for
+
+00:05:23.243 --> 00:05:28.810
+Google: trace the end-to-end request and
+data flow. F stands for Finops: validate
+
+00:05:28.810 --> 00:05:31.833
+reliability, security, and cost
+assumptions.
+
+00:05:32.433 --> 00:05:35.993
+Close your eyes and say C, O, G, F back to
+yourself before moving to the next
+
+00:05:35.993 --> 00:05:36.363
+chapter.

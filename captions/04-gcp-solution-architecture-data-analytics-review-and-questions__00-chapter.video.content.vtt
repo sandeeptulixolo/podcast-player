@@ -1,0 +1,215 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.482
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.21
+
+00:00:05.482 --> 00:00:10.339
+Data and Analytics: Question Bank,
+Mistakes, Comparison and Principal Review.
+
+00:00:10.339 --> 00:00:15.510
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:15.510 --> 00:00:17.150
+and a closing memory hook.
+
+00:00:17.667 --> 00:00:22.430
+By Wednesday afternoon of the fifth week
+Maya Chen had the data platform of Google
+
+00:00:22.430 --> 00:00:27.135
+Cloud laid out on one page . Section 4.20
+had walked the pipeline for Helios, the
+
+00:00:27.135 --> 00:00:31.027
+fictional order platform that this book
+uses as its running design.
+
+00:00:31.833 --> 00:00:36.419
+Walk through this diagram: process flow:
+how the question bank of this section is
+
+00:00:36.419 --> 00:00:40.664
+built, from a team's mistake to a
+rehearsed answer with a named trap. Trace
+
+00:00:40.664 --> 00:00:44.513
+how each step connects directly to the
+chapter's design constraints.
+
+00:00:55.333 --> 00:00:58.693
+What the page could not yet do was survive
+questions.
+
+00:00:59.867 --> 00:01:04.212
+Walk through this diagram: memory aid: the
+twelve mistakes in three families, with
+
+00:01:04.212 --> 00:01:08.398
+the question that catches each family.
+Trace how each step connects directly to
+
+00:01:08.398 --> 00:01:10.147
+the chapter's design constraints.
+
+00:01:20.633 --> 00:01:24.847
+Walk through this diagram: process flow:
+the five layers of the reference platform
+
+00:01:24.847 --> 00:01:29.111
+and the governance layer that sits across
+all of them. Trace how each step connects
+
+00:01:29.111 --> 00:01:31.423
+directly to the chapter's design
+constraints.
+
+00:01:41.933 --> 00:01:46.166
+Walk through this diagram: decision flow:
+choosing the engine for a data task, from
+
+00:01:46.166 --> 00:01:49.940
+what the work looks like to the first
+service to name. Trace how each step
+
+00:01:49.940 --> 00:01:52.693
+connects directly to the chapter's design
+constraints.
+
+00:02:03.533 --> 00:02:07.762
+Each mistake below is retold as the reason
+it hurts, the fix, and the cloud-neutral
+
+00:02:07.762 --> 00:02:11.073
+idea behind it, so that the same answer
+travels to AWS and Azure.
+
+00:02:12.233 --> 00:02:16.694
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:16.694 --> 00:02:17.823
+Plain-English first?
+
+00:02:25.233 --> 00:02:30.042
+By Wednesday afternoon of the fifth week
+Maya Chen had the data platform of Google
+
+00:02:30.042 --> 00:02:31.683
+Cloud laid out on one page .
+
+00:02:32.900 --> 00:02:37.278
+The block below is this section's own
+offline program, not a kit figure. It does
+
+00:02:37.278 --> 00:02:41.930
+three jobs, all of which support arguments
+made above, and every input is Declared in
+
+00:02:41.930 --> 00:02:46.090
+the first lines so that the reader can
+change one and watch the tables move.
+
+00:02:47.233 --> 00:02:51.460
+The first job turns a daily volume and an
+event size into events a second, which is
+
+00:02:51.460 --> 00:02:55.533
+the arithmetic that Question 2 and the
+second distinguished question began from.
+
+00:02:56.700 --> 00:03:01.833
+Use the twelve mistakes as the first pass
+of a design review of any data proposal,
+
+00:03:01.833 --> 00:03:06.841
+reading each as a sentence of mistake,
+reason and correction. Use the comparison
+
+00:03:06.841 --> 00:03:11.724
+tables to carry an idea across clouds,
+naming the cloud-neutral idea first and
+
+00:03:11.724 --> 00:03:16.169
+the product second, and use the
+distinguished questions to rehearse the
+
+00:03:16.169 --> 00:03:18.360
+longest answers aloud with a clock.
+
+00:03:19.500 --> 00:03:23.608
+Use the review table when a platform is
+about to be signed off, asking for the
+
+00:03:23.608 --> 00:03:25.610
+evidence column and not only the tick.
+
+00:03:26.767 --> 00:03:31.894
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:31.894 --> 00:03:33.497
+focus on / what to avoid?
+
+00:03:40.900 --> 00:03:45.378
+Use the twelve mistakes as the first pass
+of a design review of any data proposal,
+
+00:03:45.378 --> 00:03:48.710
+reading each as a sentence of mistake,
+reason and correction.
+
+00:03:49.900 --> 00:03:54.160
+Close the page and answer from memory.
+Which three families do the twelve
+
+00:03:54.160 --> 00:03:58.711
+mistakes fall into, and which question
+catches each family (what the engine is
+
+00:03:58.711 --> 00:04:01.220
+for, what a scan costs, who owns the
+data)?
+
+00:04:02.367 --> 00:04:10.646
+What do 30 and 50 terabytes a day at one
+kilobyte an event mean in events a second
+
+00:04:10.646 --> 00:04:18.117
+(347,222 and 578,704), and why is 50
+terabytes a day for three years 54.75
+
+00:04:18.117 --> 00:04:19.127
+petabytes?
+
+00:04:20.300 --> 00:04:25.132
+Lock 4.21 Data and Analytics: Question
+Bank, Mistakes, Comparison and Principal
+
+00:04:25.132 --> 00:04:29.903
+Review in with the memory hook D, A, Q, B.
+D stands for Data: clarify the core
+
+00:04:29.903 --> 00:04:34.369
+workload requirements and boundaries. A
+stands for Analytics: compare the
+
+00:04:34.369 --> 00:04:39.017
+architectural trade-offs and failure
+modes. Q stands for Question: trace the
+
+00:04:39.017 --> 00:04:44.155
+end-to-end request and data flow. B stands
+for Bank: validate reliability, security,
+
+00:04:44.155 --> 00:04:45.440
+and cost assumptions.
+
+00:04:46.033 --> 00:04:50.228
+Close your eyes and say D, A, Q, B back to
+yourself before moving to the next
+
+00:04:50.228 --> 00:04:50.663
+chapter.

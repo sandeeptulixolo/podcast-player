@@ -1,0 +1,272 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.595
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.35
+
+00:00:05.595 --> 00:00:10.497
+Compliance: Question Bank, Mistakes,
+Comparison, L5 Level and What's New. We
+
+00:00:10.497 --> 00:00:15.593
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:15.593 --> 00:00:17.270
+and a closing memory hook.
+
+00:00:17.767 --> 00:00:22.331
+It was late on the Thursday of the fifth
+week, and Maya Chen had just finished the
+
+00:00:22.331 --> 00:00:26.618
+main compliance section, 4.34, which
+explained the frameworks, the compliance
+
+00:00:26.618 --> 00:00:29.847
+folders called Assured Workloads and the
+idea of evidence.
+
+00:00:30.633 --> 00:00:35.052
+Walk through this diagram: process flow:
+one compliance question, from the
+
+00:00:35.052 --> 00:00:39.830
+regulator's words to a control, an owner
+and a piece of evidence. Trace how each
+
+00:00:39.830 --> 00:00:43.353
+step connects directly to the chapter's
+design constraints.
+
+00:00:54.200 --> 00:00:58.054
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.054 --> 00:00:59.220
+modes before moving on.
+
+00:01:00.400 --> 00:01:04.596
+Walk through this diagram: decision map:
+the three reference designs, the question
+
+00:01:04.596 --> 00:01:08.587
+each answers and the design move that
+carries it. Trace how each step connects
+
+00:01:08.587 --> 00:01:10.890
+directly to the chapter's design
+constraints.
+
+00:01:21.400 --> 00:01:25.811
+Walk through this diagram: memory aid: the
+ladder of key custody, and the price of
+
+00:01:25.811 --> 00:01:29.684
+each rung. Trace how each step connects
+directly to the chapter's design
+
+00:01:29.684 --> 00:01:30.330
+constraints.
+
+00:01:40.833 --> 00:01:44.915
+Walk through this diagram: decision flow:
+a request for sensitive data, and the
+
+00:01:44.915 --> 00:01:49.048
+layer that stops each kind of attacker.
+Trace how each step connects directly to
+
+00:01:49.048 --> 00:01:50.753
+the chapter's design constraints.
+
+00:02:01.267 --> 00:02:05.759
+Walk through this diagram: process flow:
+one erasure request fans out to every
+
+00:02:05.759 --> 00:02:10.366
+store, and ends in a signed record. Trace
+how each step connects directly to the
+
+00:02:10.366 --> 00:02:12.037
+chapter's design constraints.
+
+00:02:22.533 --> 00:02:26.816
+Walk through this diagram: process flow:
+from a control to audit evidence, with the
+
+00:02:26.816 --> 00:02:30.841
+four properties checked at each step.
+Trace how each step connects directly to
+
+00:02:30.841 --> 00:02:32.543
+the chapter's design constraints.
+
+00:02:43.033 --> 00:02:47.665
+Walk through this diagram: memory aid: the
+ten mistakes sorted by which of the three
+
+00:02:47.665 --> 00:02:52.076
+questions they get wrong. Trace how each
+step connects directly to the chapter's
+
+00:02:52.076 --> 00:02:53.123
+design constraints.
+
+00:03:03.633 --> 00:03:07.742
+Walk through this diagram: memory aid: the
+three planes of control, and the Google
+
+00:03:07.742 --> 00:03:11.600
+Cloud service that carries each. Trace how
+each step connects directly to the
+
+00:03:11.600 --> 00:03:13.053
+chapter's design constraints.
+
+00:03:23.567 --> 00:03:28.047
+Walk through this diagram: decision flow:
+a regulatory date from an old guide,
+
+00:03:28.047 --> 00:03:32.641
+checked before it is used in an answer.
+Trace how each step connects directly to
+
+00:03:32.641 --> 00:03:34.537
+the chapter's design constraints.
+
+00:03:45.367 --> 00:03:49.787
+The first design decides who may touch the
+data, the second decides how far a system
+
+00:03:49.787 --> 00:03:53.892
+must be shrunk to be audited, and the
+third decides where the data may sit and
+
+00:03:53.892 --> 00:03:54.787
+how it is erased.
+
+00:03:55.967 --> 00:04:01.297
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:01.297 --> 00:04:02.647
+Plain-English first?
+
+00:04:10.033 --> 00:04:14.564
+It was late on the Thursday of the fifth
+week, and Maya Chen had just finished the
+
+00:04:14.564 --> 00:04:18.819
+main compliance section, 4.34, which
+explained the frameworks, the compliance
+
+00:04:18.819 --> 00:04:22.023
+folders called Assured Workloads and the
+idea of evidence.
+
+00:04:23.233 --> 00:04:27.948
+The code of this section has two jobs, and
+both are small programs of my own that run
+
+00:04:27.948 --> 00:04:32.441
+offline and exit with status 0. The first
+turns the one-way door of log retention
+
+00:04:32.441 --> 00:04:36.990
+into a table, so that the reader can see
+why a locked retention period must be the
+
+00:04:36.990 --> 00:04:40.983
+longest rule that applies and how far it
+can outlast a privacy deadline.
+
+00:04:42.100 --> 00:04:46.837
+The second turns the erasure plan of Depth
+4 into arithmetic, so that the failure at
+
+00:04:46.837 --> 00:04:49.770
+ten times the load is a number and not an
+adjective.
+
+00:04:50.933 --> 00:04:55.713
+Use the three-question habit, where the
+data may be, who may touch it and what you
+
+00:04:55.713 --> 00:05:00.434
+can show, for every compliance question,
+and answer each with a control, an owner
+
+00:05:00.434 --> 00:05:01.833
+and a piece of evidence.
+
+00:05:02.967 --> 00:05:07.284
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:07.284 --> 00:05:08.937
+failure modes before moving on.
+
+00:05:10.100 --> 00:05:14.923
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:14.923 --> 00:05:16.430
+focus on / what to avoid?
+
+00:05:23.833 --> 00:05:27.916
+Use the three-question habit, where the
+data may be, who may touch it and what you
+
+00:05:27.916 --> 00:05:31.948
+can show, for every compliance question,
+and answer each with a control, an owner
+
+00:05:31.948 --> 00:05:33.143
+and a piece of evidence.
+
+00:05:34.333 --> 00:05:39.193
+Close the page and answer from memory.
+What are the three questions behind every
+
+00:05:39.193 --> 00:05:43.263
+compliance question, and which of the ten
+mistakes belongs to each?
+
+00:05:44.400 --> 00:05:48.356
+What is the difference between the
+European multi-region location and a
+
+00:05:48.356 --> 00:05:51.420
+single region, and when does a rule
+require the second?
+
+00:05:52.600 --> 00:05:57.767
+Lock 4.35 Compliance: Question Bank,
+Mistakes, Comparison, L5 Level and What's
+
+00:05:57.767 --> 00:06:03.133
+New in with the memory hook C, Q, B, M. C
+stands for Compliance: clarify the core
+
+00:06:03.133 --> 00:06:07.903
+workload requirements and boundaries. Q
+stands for Question: compare the
+
+00:06:07.903 --> 00:06:13.004
+architectural trade-offs and failure
+modes. B stands for Bank: trace the end-
+
+00:06:13.004 --> 00:06:18.569
+to-end request and data flow. M stands for
+Mistakes: validate reliability, security,
+
+00:06:18.569 --> 00:06:19.960
+and cost assumptions.
+
+00:06:20.567 --> 00:06:25.531
+Close your eyes and say C, Q, B, M back to
+yourself before moving to the next
+
+00:06:25.531 --> 00:06:26.047
+chapter.

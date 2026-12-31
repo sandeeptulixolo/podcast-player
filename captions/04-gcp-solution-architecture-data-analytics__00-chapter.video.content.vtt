@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.590
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.20
+
+00:00:05.590 --> 00:00:10.552
+Data and Analytics on Google Cloud:
+BigQuery, Dataflow, Pub/Sub and Streaming
+
+00:00:10.552 --> 00:00:15.578
+Pipelines. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.578 --> 00:00:18.220
+recall checks, and a closing memory hook.
+
+00:00:18.733 --> 00:00:23.773
+Later on the Wednesday of the fifth week,
+with the data stores of sections 4.17 to
+
+00:00:23.773 --> 00:00:28.443
+4.19 settled, Maya Chen turned to what
+sits behind them: the place where the
+
+00:00:28.443 --> 00:00:31.393
+stores' facts become reports, models and
+alerts.
+
+00:00:32.200 --> 00:00:37.072
+Walk through this diagram: process flow:
+how an event travels from a Helios order
+
+00:00:37.072 --> 00:00:41.703
+to a dashboard, and which service owns
+each hop. Trace how each step connects
+
+00:00:41.703 --> 00:00:44.410
+directly to the chapter's design
+constraints.
+
+00:00:55.233 --> 00:00:58.926
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.926 --> 00:01:00.043
+modes before moving on.
+
+00:01:01.200 --> 00:01:05.241
+Walk through this diagram: the five jobs
+of a data platform and the Google Cloud
+
+00:01:05.241 --> 00:01:09.180
+service that does each. Trace how each
+step connects directly to the chapter's
+
+00:01:09.180 --> 00:01:10.140
+design constraints.
+
+00:01:20.633 --> 00:01:24.941
+Walk through this diagram: the four layers
+that cut the bytes a query reads, from raw
+
+00:01:24.941 --> 00:01:28.844
+text to one day of four columns. Trace how
+each step connects directly to the
+
+00:01:28.844 --> 00:01:30.313
+chapter's design constraints.
+
+00:01:40.800 --> 00:01:44.611
+Walk through this diagram: the dual-path
+Lambda design against the single-path
+
+00:01:44.611 --> 00:01:48.568
+Kappa design, and the cost each carries.
+Trace how each step connects directly to
+
+00:01:48.568 --> 00:01:50.180
+the chapter's design constraints.
+
+00:02:01.000 --> 00:02:05.540
+It must store, in a lake of cheap files, a
+warehouse of analytical tables or both.
+
+00:02:06.700 --> 00:02:10.897
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:10.897 --> 00:02:11.960
+Plain-English first?
+
+00:02:19.367 --> 00:02:23.905
+Later on the Wednesday of the fifth week,
+with the data stores of sections 4.17 to
+
+00:02:23.905 --> 00:02:28.110
+4.19 settled, Maya Chen turned to what
+sits behind them: the place where the
+
+00:02:28.110 --> 00:02:30.767
+stores' facts become reports, models and
+alerts.
+
+00:02:31.967 --> 00:02:36.283
+The first block is the kit's figure F11,
+pasted verbatim with its two helpers and
+
+00:02:36.283 --> 00:02:40.599
+the helper that formats whole numbers with
+commas where the figure needs them. It
+
+00:02:40.599 --> 00:02:44.968
+takes a Declared 1,000 gigabytes of text,
+applies the columnar ratio, the share of
+
+00:02:44.968 --> 00:02:49.284
+columns a query reads and the share of
+partitions it reads, and prices each stage
+
+00:02:49.284 --> 00:02:50.457
+at a PLACEHOLDER rate.
+
+00:02:51.600 --> 00:02:55.229
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:55.229 --> 00:02:56.010
+before moving on.
+
+00:02:57.167 --> 00:03:01.978
+Use BigQuery as the warehouse with every
+large table partitioned by the filter date
+
+00:03:01.978 --> 00:03:06.325
+and clustered by the common filter
+columns, a partition filter required, an
+
+00:03:06.325 --> 00:03:11.020
+edition for the steady production load and
+on-demand with a per-project quota for
+
+00:03:11.020 --> 00:03:15.541
+exploration. Use Pub/Sub as the buffer
+between producers and consumers, with a
+
+00:03:15.541 --> 00:03:19.367
+dead-letter topic on every subscription
+and an alert on its depth.
+
+00:03:20.500 --> 00:03:24.984
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:24.984 --> 00:03:26.700
+failure modes before moving on.
+
+00:03:27.867 --> 00:03:32.286
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:32.286 --> 00:03:33.667
+focus on / what to avoid?
+
+00:03:41.067 --> 00:03:45.463
+Use BigQuery as the warehouse with every
+large table partitioned by the filter date
+
+00:03:45.463 --> 00:03:49.277
+and clustered by the common filter
+columns, a partition filter required.
+
+00:03:50.467 --> 00:03:57.814
+Close the page and answer from memory. In
+F11, how many gigabytes does one query
+
+00:03:57.814 --> 00:04:05.253
+scan under the four layouts, and what is
+the saving of the last against the first
+
+00:04:05.253 --> 00:04:09.937
+(1,000.00, 250.00, 25.00 and 0.07; 99.993
+percent)?
+
+00:04:11.067 --> 00:04:15.251
+Which four layers produce it, and which is
+not modelled (columnar storage, column
+
+00:04:15.251 --> 00:04:17.317
+pruning, partition pruning; clustering)?
+
+00:04:18.467 --> 00:04:23.317
+Lock 4.20 Data and Analytics on Google
+Cloud: BigQuery, Dataflow, Pub/Sub and
+
+00:04:23.317 --> 00:04:27.979
+Streaming Pipelines in with the memory
+hook D, A, G, B. D stands for Data:
+
+00:04:27.979 --> 00:04:32.893
+clarify the core workload requirements and
+boundaries. A stands for Analytics:
+
+00:04:32.893 --> 00:04:38.058
+compare the architectural trade-offs and
+failure modes. G stands for Google: trace
+
+00:04:38.058 --> 00:04:43.224
+the end-to-end request and data flow. B
+stands for Bigquery: validate reliability,
+
+00:04:43.224 --> 00:04:45.177
+security, and cost assumptions.
+
+00:04:45.767 --> 00:04:49.725
+Close your eyes and say D, A, G, B back to
+yourself before moving to the next
+
+00:04:49.725 --> 00:04:50.137
+chapter.

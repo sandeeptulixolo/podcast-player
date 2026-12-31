@@ -1,0 +1,350 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.994
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.2
+
+00:00:05.994 --> 00:00:11.559
+Architecture Patterns on Google Cloud:
+Sync, Async, Event-Driven and Resilience
+
+00:00:11.559 --> 00:00:17.335
+Design. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:17.335 --> 00:00:19.730
+checks, and a closing memory hook.
+
+00:00:20.233 --> 00:00:24.674
+On Monday afternoon of the fifth week,
+Maya Chen put down the exam page and the
+
+00:00:24.674 --> 00:00:29.115
+framework and opened a blank design page
+for Helios, the enterprise's fictional
+
+00:00:29.115 --> 00:00:33.444
+order platform and a teaching composite .
+Priya, the director, had asked in a
+
+00:00:33.444 --> 00:00:37.773
+meeting, and not in writing, that the
+design be argued in patterns and not in
+
+00:00:37.773 --> 00:00:42.101
+product names, because the architecture
+review board had a habit of approving
+
+00:00:42.101 --> 00:00:45.193
+diagrams and then discovering what they
+did under load.
+
+00:00:46.000 --> 00:00:50.979
+Walk through this diagram: process flow:
+from a requirement and a constraint to a
+
+00:00:50.979 --> 00:00:56.081
+named pattern, a composition and a review.
+Trace how each step connects directly to
+
+00:00:56.081 --> 00:00:58.110
+the chapter's design constraints.
+
+00:01:08.933 --> 00:01:13.202
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:13.202 --> 00:01:14.493
+modes before moving on.
+
+00:01:15.667 --> 00:01:20.132
+Walk through this diagram: process flow:
+the six-hop chain cut to a three-step
+
+00:01:20.132 --> 00:01:24.540
+critical path with the rest moved off the
+clock. Trace how each step connects
+
+00:01:24.540 --> 00:01:27.117
+directly to the chapter's design
+constraints.
+
+00:01:37.600 --> 00:01:41.958
+Walk through this diagram: decision flow:
+sync or async for one call between two
+
+00:01:41.958 --> 00:01:45.826
+services. Trace how each step connects
+directly to the chapter's design
+
+00:01:45.826 --> 00:01:46.480
+constraints.
+
+00:01:56.967 --> 00:02:01.357
+Walk through this diagram: memory aid:
+where one microservice should run, from
+
+00:02:01.357 --> 00:02:05.747
+most to least abstract. Trace how each
+step connects directly to the chapter's
+
+00:02:05.747 --> 00:02:06.817
+design constraints.
+
+00:02:17.300 --> 00:02:21.532
+Walk through this diagram: decision flow:
+which Google Cloud event service fits the
+
+00:02:21.532 --> 00:02:25.560
+job. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:02:36.067 --> 00:02:40.900
+Walk through this diagram: process flow:
+one command, one event, three projections,
+
+00:02:40.900 --> 00:02:45.558
+three query paths. Trace how each step
+connects directly to the chapter's design
+
+00:02:45.558 --> 00:02:46.257
+constraints.
+
+00:02:56.767 --> 00:03:01.295
+Walk through this diagram: process flow: a
+saga with the pivot, and the undo path
+
+00:03:01.295 --> 00:03:05.936
+that runs in reverse. Trace how each step
+connects directly to the chapter's design
+
+00:03:05.936 --> 00:03:06.607
+constraints.
+
+00:03:17.100 --> 00:03:21.467
+Walk through this diagram: decision flow:
+choosing an isolation model for a tenant.
+
+00:03:21.467 --> 00:03:25.360
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:03:35.867 --> 00:03:40.516
+Walk through this diagram: state flow: the
+three states of a circuit breaker and what
+
+00:03:40.516 --> 00:03:45.110
+moves it between them. Trace how each step
+connects directly to the chapter's design
+
+00:03:45.110 --> 00:03:45.767
+constraints.
+
+00:03:56.267 --> 00:04:00.700
+Walk through this diagram: process flow: a
+queue between a bursty producer and a
+
+00:04:00.700 --> 00:04:05.022
+steady consumer. Trace how each step
+connects directly to the chapter's design
+
+00:04:05.022 --> 00:04:05.687
+constraints.
+
+00:04:16.200 --> 00:04:20.608
+Walk through this diagram: memory aid: the
+four compositions and the warning each one
+
+00:04:20.608 --> 00:04:24.238
+carries. Trace how each step connects
+directly to the chapter's design
+
+00:04:24.238 --> 00:04:24.860
+constraints.
+
+00:04:35.367 --> 00:04:39.188
+Walk through this diagram: decision flow:
+an error budget policy from budget
+
+00:04:39.188 --> 00:04:43.009
+remaining to release behaviour. Trace how
+each step connects directly to the
+
+00:04:43.009 --> 00:04:44.467
+chapter's design constraints.
+
+00:04:54.967 --> 00:04:58.947
+Walk through this diagram: process flow:
+an idempotent consumer that is safe
+
+00:04:58.947 --> 00:05:03.242
+against duplicate delivery. Trace how each
+step connects directly to the chapter's
+
+00:05:03.242 --> 00:05:04.237
+design constraints.
+
+00:05:14.733 --> 00:05:18.855
+Walk through this diagram: process flow:
+exercise one before and after, from a
+
+00:05:18.855 --> 00:05:22.871
+fragile path to a defended one. Trace how
+each step connects directly to the
+
+00:05:22.871 --> 00:05:24.403
+chapter's design constraints.
+
+00:05:35.233 --> 00:05:39.018
+A team at a mobile-money business is
+designing a transfer service for people
+
+00:05:39.018 --> 00:05:40.163
+who use feature phones.
+
+00:05:41.333 --> 00:05:45.611
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:05:45.611 --> 00:05:46.693
+Plain-English first?
+
+00:05:54.100 --> 00:05:58.086
+On Monday afternoon of the fifth week,
+Maya Chen put down the exam page and the
+
+00:05:58.086 --> 00:06:02.071
+framework and opened a blank design page
+for Helios, the enterprise's fictional
+
+00:06:02.071 --> 00:06:04.140
+order platform and a teaching composite .
+
+00:06:05.333 --> 00:06:09.711
+The first is figure F2, copied unchanged
+from the chapter's kit, and it makes the
+
+00:06:09.711 --> 00:06:13.872
+section's three tables reproducible. The
+second is a sketch of the idempotent
+
+00:06:13.872 --> 00:06:18.033
+consumer of the foundations subsection,
+marked as a sketch because it needs a
+
+00:06:18.033 --> 00:06:21.113
+client library and a database that the kit
+does not have.
+
+00:06:22.233 --> 00:06:25.986
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:06:25.986 --> 00:06:26.793
+before moving on.
+
+00:06:27.967 --> 00:06:32.316
+Use the pattern vocabulary of this section
+in any design discussion where a
+
+00:06:32.316 --> 00:06:36.955
+constraint is stated: name the pattern,
+say what it buys and what it costs, then
+
+00:06:36.955 --> 00:06:41.827
+name the Google Cloud service and the AWS
+and Azure parallels. Use synchronous calls
+
+00:06:41.827 --> 00:06:46.582
+where a user is waiting and the chain is
+short, queues and events where the caller
+
+00:06:46.582 --> 00:06:50.699
+need not wait, sagas where a business
+transaction crosses services, and
+
+00:06:50.699 --> 00:06:54.527
+breakers, bulkheads and levelling where a
+failure must not spread.
+
+00:06:55.667 --> 00:06:59.789
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:06:59.789 --> 00:07:01.367
+failure modes before moving on.
+
+00:07:02.533 --> 00:07:06.632
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:07:06.632 --> 00:07:07.913
+focus on / what to avoid?
+
+00:07:15.300 --> 00:07:19.181
+Use the pattern vocabulary of this section
+in any design discussion where a
+
+00:07:19.181 --> 00:07:23.321
+constraint is stated: name the pattern,
+say what it buys and what it costs, then
+
+00:07:23.321 --> 00:07:26.530
+name the Google Cloud service and the AWS
+and Azure parallels.
+
+00:07:27.733 --> 00:07:32.343
+Close the page and answer from memory.
+What were the three steps of the critical
+
+00:07:32.343 --> 00:07:36.665
+path in the retold six-hop story, and
+which patterns moved the rest off the
+
+00:07:36.665 --> 00:07:40.872
+clock (gateway, transfer in one
+transaction, ledger; events, a task queue
+
+00:07:40.872 --> 00:07:41.563
+and a saga)?
+
+00:07:42.700 --> 00:07:47.898
+Which service fits each job: broadcast to
+many, route a Google Cloud event, hand one
+
+00:07:47.898 --> 00:07:52.909
+task to one handler, run ordered steps
+with undo (Pub/Sub, Eventarc, Cloud Tasks,
+
+00:07:52.909 --> 00:07:53.590
+Workflows)?
+
+00:07:54.767 --> 00:07:59.567
+Lock 4.2 Architecture Patterns on Google
+Cloud: Sync, Async, Event-Driven and
+
+00:07:59.567 --> 00:08:04.803
+Resilience Design in with the memory hook
+P, G, S, A. P stands for Patterns: clarify
+
+00:08:04.803 --> 00:08:09.479
+the core workload requirements and
+boundaries. G stands for Google: compare
+
+00:08:09.479 --> 00:08:14.528
+the architectural trade-offs and failure
+modes. S stands for Sync: trace the end-
+
+00:08:14.528 --> 00:08:19.827
+to-end request and data flow. A stands for
+Async: validate reliability, security, and
+
+00:08:19.827 --> 00:08:20.887
+cost assumptions.
+
+00:08:21.500 --> 00:08:24.643
+Close your eyes and say P, G, S, A back to
+yourself before moving to the next
+
+00:08:24.643 --> 00:08:24.970
+chapter.

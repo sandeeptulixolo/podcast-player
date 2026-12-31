@@ -1,0 +1,197 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.722
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.6
+
+00:00:05.722 --> 00:00:10.677
+Compute: Question Bank, Mistakes,
+Comparisons, Organisation-Scale Cost and
+
+00:00:10.677 --> 00:00:16.033
+Principal Review. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.033 --> 00:00:19.180
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.667 --> 00:00:24.274
+Tuesday afternoon of the fifth week was
+the part of the day that Maya Chen had put
+
+00:00:24.274 --> 00:00:28.768
+off . The morning had placed Helios, the
+fictional order platform, on the Google
+
+00:00:28.768 --> 00:00:32.027
+Cloud compute spectrum and run the numbers
+of section 4.5.
+
+00:00:32.833 --> 00:00:37.030
+Walk through this diagram: process flow:
+every compute answer in this section is
+
+00:00:37.030 --> 00:00:40.912
+built in the same five moves. Trace how
+each step connects directly to the
+
+00:00:40.912 --> 00:00:42.433
+chapter's design constraints.
+
+00:00:53.267 --> 00:00:57.097
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.097 --> 00:00:58.257
+modes before moving on.
+
+00:00:59.433 --> 00:01:03.605
+Walk through this diagram: blue-green on
+managed instance groups: traffic moves by
+
+00:01:03.605 --> 00:01:07.675
+weight and rollback is a weight change.
+Trace how each step connects directly to
+
+00:01:07.675 --> 00:01:09.353
+the chapter's design constraints.
+
+00:01:19.867 --> 00:01:24.595
+Walk through this diagram: decision tree:
+duration, resources and orchestration
+
+00:01:24.595 --> 00:01:29.143
+separate a function, a Cloud Run job and
+Batch. Trace how each step connects
+
+00:01:29.143 --> 00:01:31.837
+directly to the chapter's design
+constraints.
+
+00:01:42.333 --> 00:01:46.054
+Walk through this diagram: four layers of
+compute cost control: each layer takes
+
+00:01:46.054 --> 00:01:49.495
+what the one above it leaves. Trace how
+each step connects directly to the
+
+00:01:49.495 --> 00:01:50.843
+chapter's design constraints.
+
+00:02:01.667 --> 00:02:04.137
+The first is to separate the decision from
+the detail.
+
+00:02:05.300 --> 00:02:09.314
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:09.314 --> 00:02:10.330
+Plain-English first?
+
+00:02:17.733 --> 00:02:21.975
+Tuesday afternoon of the fifth week was
+the part of the day that Maya Chen had put
+
+00:02:21.975 --> 00:02:22.233
+off .
+
+00:02:23.433 --> 00:02:27.751
+The code of this section has three jobs,
+and nothing in it calls Google Cloud. The
+
+00:02:27.751 --> 00:02:31.594
+first block recomputes the earlier
+edition's programme to cut the compute
+
+00:02:31.594 --> 00:02:35.912
+bill, once as the earlier edition added it
+and once as a sequence, and reports the
+
+00:02:35.912 --> 00:02:37.333
+gap to a 45 percent target.
+
+00:02:38.467 --> 00:02:41.817
+The second checks the sums and paces of
+its two migration programmes.
+
+00:02:43.000 --> 00:02:47.042
+Learn the five moves of an answer,
+bottleneck, deciding property, model,
+
+00:02:47.042 --> 00:02:51.420
+failure mode and trigger number, and apply
+them to every question in the bank.
+
+00:02:52.567 --> 00:02:57.108
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:57.108 --> 00:02:58.847
+failure modes before moving on.
+
+00:03:00.000 --> 00:03:04.518
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:04.518 --> 00:03:05.930
+focus on / what to avoid?
+
+00:03:13.333 --> 00:03:17.548
+Learn the five moves of an answer,
+bottleneck, deciding property, model,
+
+00:03:17.548 --> 00:03:22.113
+failure mode and trigger number, and apply
+them to every question in the bank.
+
+00:03:23.300 --> 00:03:27.815
+Close the page and answer from memory.
+What are the five moves of every compute
+
+00:03:27.815 --> 00:03:29.130
+answer in this section?
+
+00:03:30.267 --> 00:03:36.355
+Why does a saving programme with rows that
+cover 165 units of a 150-unit spend
+
+00:03:36.355 --> 00:03:42.365
+overstate its saving, and what do the
+sequence and the additive table give in
+
+00:03:42.365 --> 00:03:47.127
+the first block (40.3 and 50.7 percent; a
+gap of 6.99 units)?
+
+00:03:48.300 --> 00:03:53.895
+Lock 4.6 Compute: Question Bank, Mistakes,
+Comparisons, Organisation-Scale Cost and
+
+00:03:53.895 --> 00:03:59.422
+Principal Review in with the memory hook
+C, Q, B, M. C stands for Compute: clarify
+
+00:03:59.422 --> 00:04:04.612
+the core workload requirements and
+boundaries. Q stands for Question: compare
+
+00:04:04.612 --> 00:04:10.072
+the architectural trade-offs and failure
+modes. B stands for Bank: trace the end-
+
+00:04:10.072 --> 00:04:15.734
+to-end request and data flow. M stands for
+Mistakes: validate reliability, security,
+
+00:04:15.734 --> 00:04:17.150
+and cost assumptions.
+
+00:04:17.767 --> 00:04:21.997
+Close your eyes and say C, Q, B, M back to
+yourself before moving to the next
+
+00:04:21.997 --> 00:04:22.437
+chapter.

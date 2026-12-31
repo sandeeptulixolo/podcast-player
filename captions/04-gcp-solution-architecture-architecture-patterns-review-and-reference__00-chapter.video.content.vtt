@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.769
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.4
+
+00:00:05.769 --> 00:00:11.173
+Architecture Patterns: L5 Level, Questions
+by Level and What's New. We cover all
+
+00:00:11.173 --> 00:00:16.779
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:16.779 --> 00:00:17.590
+memory hook.
+
+00:00:18.100 --> 00:00:22.265
+By the late afternoon of the Monday of the
+fifth week Maya Chen had a drill that
+
+00:00:22.265 --> 00:00:26.430
+tested a single candidate on a single
+service, and Priya, the director, asked in
+
+00:00:26.430 --> 00:00:27.940
+narration for the other half.
+
+00:00:28.733 --> 00:00:33.222
+Walk through this diagram: process flow:
+how an L5 answer is built, from the stem
+
+00:00:33.222 --> 00:00:37.489
+to the decision the organisation will live
+with. Trace how each step connects
+
+00:00:37.489 --> 00:00:39.983
+directly to the chapter's design
+constraints.
+
+00:00:50.800 --> 00:00:54.638
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.638 --> 00:00:55.800
+modes before moving on.
+
+00:00:56.967 --> 00:01:01.274
+Walk through this diagram: the global
+order system: one transactional core, one
+
+00:01:01.274 --> 00:01:05.581
+read path for the world. Trace how each
+step connects directly to the chapter's
+
+00:01:05.581 --> 00:01:06.617
+design constraints.
+
+00:01:17.100 --> 00:01:21.208
+Walk through this diagram: choosing a saga
+style: the shape of the flow decides, then
+
+00:01:21.208 --> 00:01:25.220
+a prototype confirms. Trace how each step
+connects directly to the chapter's design
+
+00:01:25.220 --> 00:01:25.800
+constraints.
+
+00:01:36.300 --> 00:01:40.593
+Walk through this diagram: three layers of
+governance: automatic guardrails, golden
+
+00:01:40.593 --> 00:01:44.783
+paths, and a time-boxed decision record.
+Trace how each step connects directly to
+
+00:01:44.783 --> 00:01:46.490
+the chapter's design constraints.
+
+00:01:57.000 --> 00:02:00.870
+Walk through this diagram: the review
+gate: the checklist feeds a priority, and
+
+00:02:00.870 --> 00:02:04.495
+the tier decides whether the priority
+blocks. Trace how each step connects
+
+00:02:04.495 --> 00:02:06.700
+directly to the chapter's design
+constraints.
+
+00:02:17.533 --> 00:02:21.650
+In the first of the earlier edition's
+three questions the requirement is a
+
+00:02:21.650 --> 00:02:26.045
+globally consistent order system, the
+number is a million orders a day, and the
+
+00:02:26.045 --> 00:02:28.993
+constraint is the wish for transactions
+across order.
+
+00:02:30.167 --> 00:02:34.300
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:34.300 --> 00:02:35.347
+Plain-English first?
+
+00:02:42.733 --> 00:02:46.543
+By the late afternoon of the Monday of the
+fifth week Maya Chen had a drill that
+
+00:02:46.543 --> 00:02:50.352
+tested a single candidate on a single
+service, and Priya, the director, asked in
+
+00:02:50.352 --> 00:02:51.733
+narration for the other half.
+
+00:02:52.933 --> 00:02:58.039
+The section owns no kit figure, so the
+program below is written for it and is not
+
+00:02:58.039 --> 00:03:02.892
+part of validation/ch04/corpus.py. It
+plays three pieces of arithmetic of the
+
+00:03:02.892 --> 00:03:08.187
+section: the tiered review of depth four,
+the error budget behind the review rule of
+
+00:03:08.187 --> 00:03:12.473
+depth three, and the activity-based cost
+sharing for pooled tenants.
+
+00:03:13.600 --> 00:03:17.931
+It is a toy that proves a mechanism; it
+proves nothing about Google Cloud, and
+
+00:03:17.931 --> 00:03:19.430
+every constant is Declared.
+
+00:03:20.600 --> 00:03:24.768
+Focus on the stakeholder behind the
+technical question, because every L5 stem
+
+00:03:24.768 --> 00:03:29.154
+hides one. Focus on giving two or three
+real options and a decision rule, so that
+
+00:03:29.154 --> 00:03:30.940
+the recommendation can be tested.
+
+00:03:32.067 --> 00:03:36.547
+Focus on the landing: a pilot, a paved
+road, a guardrail, a record with a five-
+
+00:03:36.547 --> 00:03:40.177
+day answer, since a decision nobody can
+adopt is not a decision.
+
+00:03:41.333 --> 00:03:46.080
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:46.080 --> 00:03:47.563
+focus on / what to avoid?
+
+00:03:54.967 --> 00:03:58.788
+Focus on the stakeholder behind the
+technical question, because every L5 stem
+
+00:03:58.788 --> 00:04:02.809
+hides one. Focus on giving two or three
+real options and a decision rule, so that
+
+00:04:02.809 --> 00:04:04.447
+the recommendation can be tested.
+
+00:04:05.633 --> 00:04:10.474
+Close the page and answer aloud. What are
+the six steps of an L5 answer, in order
+
+00:04:10.474 --> 00:04:15.016
+(constraint, options, recommendation and
+rule, price, how it lands, reversal
+
+00:04:15.016 --> 00:04:15.673
+condition)?
+
+00:04:16.800 --> 00:04:21.496
+For the global order system, what are the
+average and peak order rates and which of
+
+00:04:21.496 --> 00:04:26.078
+the three options did the earlier edition
+recommend (11.6 and about 100 a second;
+
+00:04:26.078 --> 00:04:29.020
+Spanner for the transactional core with
+CQRS reads)?
+
+00:04:30.200 --> 00:04:34.828
+Lock 4.4 Architecture Patterns: L5 Level,
+Questions by Level and What's New in with
+
+00:04:34.828 --> 00:04:39.065
+the memory hook P, L, Q, C. P stands for
+Patterns: clarify the core workload
+
+00:04:39.065 --> 00:04:43.581
+requirements and boundaries. L stands for
+Level: compare the architectural trade-
+
+00:04:43.581 --> 00:04:47.818
+offs and failure modes. Q stands for
+Questions: trace the end-to-end request
+
+00:04:47.818 --> 00:04:52.111
+and data flow. C stands for Context:
+validate reliability, security, and cost
+
+00:04:52.111 --> 00:04:52.780
+assumptions.
+
+00:04:53.367 --> 00:04:56.764
+Close your eyes and say P, L, Q, C back to
+yourself before moving to the next
+
+00:04:56.764 --> 00:04:57.117
+chapter.

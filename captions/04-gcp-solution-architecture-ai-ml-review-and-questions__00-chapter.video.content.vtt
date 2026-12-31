@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.934
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.25
+
+00:00:06.934 --> 00:00:12.879
+AI and ML: Question Bank, Mistakes,
+Comparison, L5 Level and Glossary. We
+
+00:00:12.879 --> 00:00:19.313
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:19.313 --> 00:00:21.430
+and a closing memory hook.
+
+00:00:21.933 --> 00:00:25.848
+On Wednesday evening of the fifth week
+Maya Chen put the AI and machine learning
+
+00:00:25.848 --> 00:00:29.615
+architecture of Google Cloud next to the
+plan for Helios, the fictional order
+
+00:00:29.615 --> 00:00:33.285
+platform that this book uses as its
+running design . Section 4.24 had shown
+
+00:00:33.285 --> 00:00:37.297
+her the shape of the platform: the place
+where models are trained, the place where
+
+00:00:37.297 --> 00:00:41.211
+they are served, the Gemini family of
+models that Google runs for customers, and
+
+00:00:41.211 --> 00:00:44.293
+the services that sit between a raw model
+and a useful product.
+
+00:00:45.100 --> 00:00:49.625
+Walk through this diagram: process flow:
+how the question bank of this section is
+
+00:00:49.625 --> 00:00:54.094
+built, from a team's mistake to an answer
+with a named trap. Trace how each step
+
+00:00:54.094 --> 00:00:57.110
+connects directly to the chapter's design
+constraints.
+
+00:01:07.933 --> 00:01:11.411
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:11.411 --> 00:01:12.463
+modes before moving on.
+
+00:01:13.633 --> 00:01:17.591
+Walk through this diagram: memory aid:
+where does the missing knowledge belong?
+
+00:01:17.591 --> 00:01:21.750
+The decision behind half of the questions.
+Trace how each step connects directly to
+
+00:01:21.750 --> 00:01:23.403
+the chapter's design constraints.
+
+00:01:33.900 --> 00:01:37.666
+Walk through this diagram: memory aid: the
+twelve mistakes in three families, with
+
+00:01:37.666 --> 00:01:41.294
+the question that catches each family.
+Trace how each step connects directly to
+
+00:01:41.294 --> 00:01:42.810
+the chapter's design constraints.
+
+00:01:53.300 --> 00:01:57.439
+Walk through this diagram: memory aid: the
+six layers, from data to the loop that
+
+00:01:57.439 --> 00:02:01.477
+feeds retraining. Trace how each step
+connects directly to the chapter's design
+
+00:02:01.477 --> 00:02:02.090
+constraints.
+
+00:02:12.600 --> 00:02:16.437
+Walk through this diagram: process flow:
+the gate shared by the three top-tier
+
+00:02:16.437 --> 00:02:20.077
+answers, from a change to its users and
+back. Trace how each step connects
+
+00:02:20.077 --> 00:02:22.290
+directly to the chapter's design
+constraints.
+
+00:02:33.133 --> 00:02:37.660
+It is a memory aid and not a source: each
+row has its Documented label in the text
+
+00:02:37.660 --> 00:02:38.543
+that follows it.
+
+00:02:39.700 --> 00:02:43.538
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:43.538 --> 00:02:44.510
+Plain-English first?
+
+00:02:51.900 --> 00:02:55.908
+On Wednesday evening of the fifth week
+Maya Chen put the AI and machine learning
+
+00:02:55.908 --> 00:02:59.765
+architecture of Google Cloud next to the
+plan for Helios, the fictional order
+
+00:02:59.765 --> 00:03:02.370
+platform that this book uses as its
+running design .
+
+00:03:03.567 --> 00:03:07.727
+The block below is this section's own
+offline program, not a kit figure. It does
+
+00:03:07.727 --> 00:03:11.992
+four jobs, all supporting arguments made
+above, and every input is Declared in the
+
+00:03:11.992 --> 00:03:15.737
+first lines so that the reader can change
+one and watch the tables move.
+
+00:03:16.867 --> 00:03:20.998
+The first measures how far three serving
+distributions have drifted from a
+
+00:03:20.998 --> 00:03:25.241
+baseline, with the Jensen-Shannon
+divergence in bits, and compares each with
+
+00:03:25.241 --> 00:03:27.977
+the three tier thresholds of the earlier
+edition.
+
+00:03:29.133 --> 00:03:33.764
+Use the twelve mistakes as the first pass
+of a design review of any model proposal,
+
+00:03:33.764 --> 00:03:37.949
+reading each as mistake, reason and
+correction. Use the comparison table to
+
+00:03:37.949 --> 00:03:42.413
+carry an idea across clouds, naming the
+cloud-neutral idea first and the product
+
+00:03:42.413 --> 00:03:46.653
+second, and use the three top-tier
+questions to rehearse the longest answers
+
+00:03:46.653 --> 00:03:47.713
+aloud with a clock.
+
+00:03:48.833 --> 00:03:53.026
+Use the review table when a model is about
+to be signed off, asking for the evidence
+
+00:03:53.026 --> 00:03:54.473
+column and not only the tick.
+
+00:03:55.633 --> 00:04:00.258
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:00.258 --> 00:04:01.703
+focus on / what to avoid?
+
+00:04:09.100 --> 00:04:13.748
+Use the twelve mistakes as the first pass
+of a design review of any model proposal,
+
+00:04:13.748 --> 00:04:16.380
+reading each as mistake, reason and
+correction.
+
+00:04:17.567 --> 00:04:21.755
+Close the page and answer from memory.
+Which three families do the twelve
+
+00:04:21.755 --> 00:04:26.174
+mistakes fall into, and which question
+catches each (moving and shaping data,
+
+00:04:26.174 --> 00:04:28.297
+serving and cost, trust and release)?
+
+00:04:29.433 --> 00:04:35.473
+In the program of this section, what are
+the three drift numbers against the
+
+00:04:35.473 --> 00:04:41.909
+baseline and which tiers alert on each
+(0.001, none; 0.107, tiers 1 and 2; 0.309,
+
+00:04:41.909 --> 00:04:42.783
+all three)?
+
+00:04:43.967 --> 00:04:48.728
+Lock 4.25 AI and ML: Question Bank,
+Mistakes, Comparison, L5 Level and
+
+00:04:48.728 --> 00:04:54.442
+Glossary in with the memory hook Q, B, M,
+C. Q stands for Question: clarify the core
+
+00:04:54.442 --> 00:05:00.019
+workload requirements and boundaries. B
+stands for Bank: compare the architectural
+
+00:05:00.019 --> 00:05:05.801
+trade-offs and failure modes. M stands for
+Mistakes: trace the end-to-end request and
+
+00:05:05.801 --> 00:05:10.970
+data flow. C stands for Comparison:
+validate reliability, security, and cost
+
+00:05:10.970 --> 00:05:11.787
+assumptions.
+
+00:05:12.400 --> 00:05:18.524
+Close your eyes and say Q, B, M, C back to
+yourself before moving to the next
+
+00:05:18.524 --> 00:05:19.160
+chapter.

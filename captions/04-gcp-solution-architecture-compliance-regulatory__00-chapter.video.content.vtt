@@ -1,0 +1,316 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.685
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.34
+
+00:00:05.685 --> 00:00:10.607
+Compliance and Regulatory Architecture on
+Google Cloud: Frameworks, Assured
+
+00:00:10.607 --> 00:00:15.792
+Workloads and Evidence. We cover all
+sections and diagrams in this chapter, key
+
+00:00:15.792 --> 00:00:19.270
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:19.767 --> 00:00:24.154
+Late on the Thursday afternoon of the
+fifth week, with the governance of
+
+00:00:24.154 --> 00:00:29.212
+sections 4.32 and 4.33 settled, Maya Chen
+opened the compliance file of the earlier
+
+00:00:29.212 --> 00:00:34.027
+edition and read, as every candidate for a
+regulated-industry interview should.
+
+00:00:34.833 --> 00:00:39.871
+Walk through this diagram: process flow:
+from a workload with regulated data to
+
+00:00:39.871 --> 00:00:44.844
+evidence that an auditor accepts. Trace
+how each step connects directly to the
+
+00:00:44.844 --> 00:00:46.693
+chapter's design constraints.
+
+00:00:57.533 --> 00:01:01.602
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.602 --> 00:01:02.833
+modes before moving on.
+
+00:01:04.000 --> 00:01:08.555
+Walk through this diagram: memory aid:
+which layer a requirement belongs to, so
+
+00:01:08.555 --> 00:01:12.706
+the first words of an answer name the
+right control. Trace how each step
+
+00:01:12.706 --> 00:01:15.820
+connects directly to the chapter's design
+constraints.
+
+00:01:26.333 --> 00:01:30.623
+Walk through this diagram: memory aid: the
+eight layers of F18, and where the
+
+00:01:30.623 --> 00:01:34.746
+customer's side begins for a virtual
+machine. Trace how each step connects
+
+00:01:34.746 --> 00:01:37.253
+directly to the chapter's design
+constraints.
+
+00:01:47.767 --> 00:01:52.213
+Walk through this diagram: decision tree:
+the check a service must pass before it
+
+00:01:52.213 --> 00:01:56.605
+may touch protected health information.
+Trace how each step connects directly to
+
+00:01:56.605 --> 00:01:58.417
+the chapter's design constraints.
+
+00:02:08.900 --> 00:02:13.223
+Walk through this diagram: process flow:
+how tokenization shrinks the cardholder
+
+00:02:13.223 --> 00:02:17.492
+data environment. Trace how each step
+connects directly to the chapter's design
+
+00:02:17.492 --> 00:02:18.140
+constraints.
+
+00:02:28.633 --> 00:02:33.074
+Walk through this diagram: process flow:
+an erasure request travels through every
+
+00:02:33.074 --> 00:02:37.459
+data store and ends in a record that can
+be shown to a regulator. Trace how each
+
+00:02:37.459 --> 00:02:40.693
+step connects directly to the chapter's
+design constraints.
+
+00:02:51.200 --> 00:02:55.229
+Walk through this diagram: process flow:
+what creating a controlled folder does,
+
+00:02:55.229 --> 00:02:59.408
+and what it leaves for the customer to do.
+Trace how each step connects directly to
+
+00:02:59.408 --> 00:03:01.070
+the chapter's design constraints.
+
+00:03:11.567 --> 00:03:17.198
+Walk through this diagram: decision tree:
+choosing the level of key control from the
+
+00:03:17.198 --> 00:03:22.092
+requirement, not from habit. Trace how
+each step connects directly to the
+
+00:03:22.092 --> 00:03:24.037
+chapter's design constraints.
+
+00:03:34.533 --> 00:03:38.188
+Walk through this diagram: process flow:
+the sovereign design for a bank whose
+
+00:03:38.188 --> 00:03:41.984
+regulator wants a European key holder and
+no automatic provider access. Trace how
+
+00:03:41.984 --> 00:03:44.983
+each step connects directly to the
+chapter's design constraints.
+
+00:03:55.467 --> 00:03:59.800
+Walk through this diagram: process flow:
+one audit trail, four destinations, each
+
+00:03:59.800 --> 00:04:04.241
+answering a different compliance question.
+Trace how each step connects directly to
+
+00:04:04.241 --> 00:04:06.007
+the chapter's design constraints.
+
+00:04:16.500 --> 00:04:21.186
+Walk through this diagram: process flow:
+from raw data to a de-identified copy that
+
+00:04:21.186 --> 00:04:25.759
+analysts may use, with the original kept
+restricted. Trace how each step connects
+
+00:04:25.759 --> 00:04:28.300
+directly to the chapter's design
+constraints.
+
+00:04:38.800 --> 00:04:42.742
+Walk through this diagram: decision tree:
+choosing between the controlled folder and
+
+00:04:42.742 --> 00:04:46.496
+sovereign controls from the requirement
+that actually binds. Trace how each step
+
+00:04:46.496 --> 00:04:49.030
+connects directly to the chapter's design
+constraints.
+
+00:04:59.867 --> 00:05:04.046
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:05:04.046 --> 00:05:05.707
+failure modes before moving on.
+
+00:05:06.867 --> 00:05:11.152
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:05:11.152 --> 00:05:12.237
+Plain-English first?
+
+00:05:19.633 --> 00:05:23.644
+Late on the Thursday afternoon of the
+fifth week, with the governance of
+
+00:05:23.644 --> 00:05:28.266
+sections 4.32 and 4.33 settled, Maya Chen
+opened the compliance file of the earlier
+
+00:05:28.266 --> 00:05:29.213
+edition and read.
+
+00:05:30.400 --> 00:05:34.623
+The code of this section has three jobs.
+The first block pastes the kit's figure
+
+00:05:34.623 --> 00:05:39.057
+F18 unchanged, so that the table of eight
+layers and three service styles in Depth 2
+
+00:05:39.057 --> 00:05:40.430
+can be reproduced offline.
+
+00:05:41.567 --> 00:05:45.491
+The second block is a small original
+program, a retention check, that turns the
+
+00:05:45.491 --> 00:05:47.677
+lesson of Depth 10 into something that
+runs.
+
+00:05:48.833 --> 00:05:53.469
+Use this section when a scenario names a
+regulation and a data type and asks for a
+
+00:05:53.469 --> 00:05:58.106
+design, which is the shape of nearly every
+compliance question in the Professional
+
+00:05:58.106 --> 00:06:02.685
+Cloud Architect exam and in a regulated-
+industry interview. Use the order of the
+
+00:06:02.685 --> 00:06:07.208
+first diagram: scope, regime, boundary,
+key custody, perimeter, logs, monitoring
+
+00:06:07.208 --> 00:06:07.943
+and evidence.
+
+00:06:09.067 --> 00:06:13.254
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:06:13.254 --> 00:06:14.857
+failure modes before moving on.
+
+00:06:16.033 --> 00:06:21.176
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:06:21.176 --> 00:06:22.783
+focus on / what to avoid?
+
+00:06:30.167 --> 00:06:34.470
+Use this section when a scenario names a
+regulation and a data type and asks for a
+
+00:06:34.470 --> 00:06:38.773
+design, which is the shape of nearly every
+compliance question in the Professional
+
+00:06:38.773 --> 00:06:41.397
+Cloud Architect exam and in a regulated-
+industry.
+
+00:06:42.600 --> 00:06:48.049
+Close the page and answer from memory.
+What does F18 say about the customer's
+
+00:06:48.049 --> 00:06:53.922
+share of layers for a virtual machine, a
+platform service and a software service (5
+
+00:06:53.922 --> 00:06:59.441
+of 8, 3 of 8 and 2 of 8, which are 62.5,
+37.5 and 25.0 percent), and which two
+
+00:06:59.441 --> 00:07:02.130
+layers never move (data and identity)?
+
+00:07:03.267 --> 00:07:06.903
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:07:06.903 --> 00:07:07.727
+before moving on.
+
+00:07:08.900 --> 00:07:13.706
+Lock 4.34 Compliance and Regulatory
+Architecture on Google Cloud: Frameworks,
+
+00:07:13.706 --> 00:07:18.636
+Assured Workloads and Evidence in with the
+memory hook C, R, G, F. C stands for
+
+00:07:18.636 --> 00:07:23.566
+Compliance: clarify the core workload
+requirements and boundaries. R stands for
+
+00:07:23.566 --> 00:07:28.559
+Regulatory: compare the architectural
+trade-offs and failure modes. G stands for
+
+00:07:28.559 --> 00:07:33.302
+Google: trace the end-to-end request and
+data flow. F stands for Frameworks:
+
+00:07:33.302 --> 00:07:36.610
+validate reliability, security, and cost
+assumptions.
+
+00:07:37.200 --> 00:07:40.950
+Close your eyes and say C, R, G, F back to
+yourself before moving to the next
+
+00:07:40.950 --> 00:07:41.340
+chapter.

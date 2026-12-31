@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.203
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.23
+
+00:00:06.203 --> 00:00:11.834
+BigQuery, Iceberg Lakehouses, Managed
+Spark and Airflow, and Knowledge Catalog
+
+00:00:11.834 --> 00:00:17.320
+in 2026. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.320 --> 00:00:20.280
+recall checks, and a closing memory hook.
+
+00:00:20.767 --> 00:00:24.860
+On the Wednesday afternoon of the fifth
+week, Maya Chen put down the section on
+
+00:00:24.860 --> 00:00:28.902
+streaming pipelines and opened the part of
+her Helios design that she had been
+
+00:00:28.902 --> 00:00:29.887
+avoiding all week .
+
+00:00:30.700 --> 00:00:35.206
+Walk through this diagram: process flow:
+from files in a bucket to a trusted
+
+00:00:35.206 --> 00:00:39.652
+answer, and which 2026 name sits at each
+step. Trace how each step connects
+
+00:00:39.652 --> 00:00:42.320
+directly to the chapter's design
+constraints.
+
+00:00:53.167 --> 00:00:57.028
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.028 --> 00:00:58.197
+modes before moving on.
+
+00:00:59.367 --> 00:01:03.839
+Walk through this diagram: decision aid:
+loaded copy, query in place, or Iceberg,
+
+00:01:03.839 --> 00:01:08.145
+chosen from how the data is read. Trace
+how each step connects directly to the
+
+00:01:08.145 --> 00:01:09.747
+chapter's design constraints.
+
+00:01:20.233 --> 00:01:24.409
+Walk through this diagram: memory aid:
+where a fixed block of slots and pay-
+
+00:01:24.409 --> 00:01:28.640
+while-busy capacity cross (F12). Trace how
+each step connects directly to the
+
+00:01:28.640 --> 00:01:30.233
+chapter's design constraints.
+
+00:01:40.733 --> 00:01:45.338
+Walk through this diagram: memory aid: the
+four 2026 names and the one ending, each
+
+00:01:45.338 --> 00:01:49.444
+with the date its page gives. Trace how
+each step connects directly to the
+
+00:01:49.444 --> 00:01:51.053
+chapter's design constraints.
+
+00:02:01.900 --> 00:02:05.643
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:05.643 --> 00:02:07.130
+failure modes before moving on.
+
+00:02:08.300 --> 00:02:12.553
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:12.553 --> 00:02:13.630
+Plain-English first?
+
+00:02:21.033 --> 00:02:25.042
+On the Wednesday afternoon of the fifth
+week, Maya Chen put down the section on
+
+00:02:25.042 --> 00:02:28.999
+streaming pipelines and opened the part of
+her Helios design that she had been
+
+00:02:28.999 --> 00:02:29.963
+avoiding all week .
+
+00:02:31.167 --> 00:02:35.779
+The code of this section has three jobs.
+The first block pastes the kit's figure
+
+00:02:35.779 --> 00:02:40.506
+F12 unchanged, so that the two tables of
+Depth 2 and Depth 3 and the break-even of
+
+00:02:40.506 --> 00:02:42.467
+Depth 3 can be reproduced offline.
+
+00:02:43.600 --> 00:02:47.906
+The second is a small original program,
+the register of renames, that turns the
+
+00:02:47.906 --> 00:02:50.740
+habit of dating every name into something
+that runs.
+
+00:02:51.900 --> 00:02:55.685
+Read the read share and the scan
+multiplier of each large table before
+
+00:02:55.685 --> 00:02:59.902
+choosing between a loaded copy and a table
+queried in place, because those two
+
+00:02:59.902 --> 00:03:04.012
+numbers decide the arithmetic of F12, and
+write them in the decision record.
+
+00:03:04.012 --> 00:03:08.392
+Separate the choice of capacity style from
+the choice of capacity size: the first
+
+00:03:08.392 --> 00:03:12.717
+comes from the shape of demand, with a
+floor and a ceiling, and the second comes
+
+00:03:12.717 --> 00:03:14.880
+from measuring slot use after a quarter.
+
+00:03:16.000 --> 00:03:20.708
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:20.708 --> 00:03:22.510
+failure modes before moving on.
+
+00:03:23.667 --> 00:03:28.581
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:28.581 --> 00:03:30.117
+focus on / what to avoid?
+
+00:03:37.533 --> 00:03:40.750
+Read the read share and the scan
+multiplier of each large table before
+
+00:03:40.750 --> 00:03:44.333
+choosing between a loaded copy and a table
+queried in place, because those two
+
+00:03:44.333 --> 00:03:46.033
+numbers decide the arithmetic of F12.
+
+00:03:47.233 --> 00:03:51.486
+Close the page and answer from memory.
+What are the three things the Documented
+
+00:03:51.486 --> 00:03:55.792
+editions page says about editions, on-
+demand pricing and quota, and why does it
+
+00:03:55.792 --> 00:03:58.483
+matter that slots of all editions share
+one quota?
+
+00:03:59.633 --> 00:04:05.284
+What do the first two tables of F12 show
+for a lake of 50,000 gigabytes read 4,000
+
+00:04:05.284 --> 00:04:10.935
+gigabytes a month (1000.0 and 20.0 units),
+and what two numbers decide whether the
+
+00:04:10.935 --> 00:04:12.313
+comparison reverses?
+
+00:04:13.467 --> 00:04:18.831
+Lock 4.23 BigQuery, Iceberg Lakehouses,
+Managed Spark and Airflow, and Knowledge
+
+00:04:18.831 --> 00:04:24.330
+Catalog in 2026 in with the memory hook B,
+I, L, M. B stands for Bigquery: clarify
+
+00:04:24.330 --> 00:04:29.426
+the core workload requirements and
+boundaries. I stands for Iceberg: compare
+
+00:04:29.426 --> 00:04:34.925
+the architectural trade-offs and failure
+modes. L stands for Lakehouses: trace the
+
+00:04:34.925 --> 00:04:40.088
+end-to-end request and data flow. M stands
+for Managed: validate reliability,
+
+00:04:40.088 --> 00:04:42.167
+security, and cost assumptions.
+
+00:04:42.767 --> 00:04:46.553
+Close your eyes and say B, I, L, M back to
+yourself before moving to the next
+
+00:04:46.553 --> 00:04:46.947
+chapter.
