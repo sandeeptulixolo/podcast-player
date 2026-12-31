@@ -1,0 +1,1599 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.183
+Welcome to Chapter 37: Architecture
+Decisions for AI Systems. Across 28
+
+00:00:05.183 --> 00:00:10.789
+sections and all 85 book diagrams, we will
+walk through every core mechanism, failure
+
+00:00:10.789 --> 00:00:16.065
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:16.065 --> 00:00:17.120
+hook at the end.
+
+00:00:17.633 --> 00:00:23.775
+Chapter 37 opens with Maya Chen staring at
+fifteen platform decisions with nothing in
+
+00:00:23.775 --> 00:00:25.003
+the 'Why' column.
+
+00:00:25.800 --> 00:00:30.460
+Follow this diagram to see how 37.0 The
+Story That Frames This Chapter preserves
+
+00:00:30.460 --> 00:00:32.440
+architectural reasoning over time.
+
+00:00:42.933 --> 00:00:47.384
+Take a look at this diagram from the book
+on 37.0 The Story That Frames This
+
+00:00:47.384 --> 00:00:52.245
+Chapter. It traces the flow starting at A
+course change is proposed, moving through
+
+00:00:52.245 --> 00:00:56.872
+Were the affected watches asked?, and
+ending at The next officer can judge, not
+
+00:00:56.872 --> 00:01:00.503
+just obey. Notice how each step connects
+directly to the next.
+
+00:01:11.000 --> 00:01:15.639
+Take a look at this diagram from the book
+on Monday: the page. It traces the flow
+
+00:01:15.639 --> 00:01:20.335
+starting at Choice made 14 months ago, no
+reason written, moving through Retrieval
+
+00:01:20.335 --> 00:01:24.917
+store choice, and ending at Write what is
+missing. Notice how each step connects
+
+00:01:24.917 --> 00:01:26.120
+directly to the next.
+
+00:01:36.633 --> 00:01:41.729
+Take a look at this diagram from the book
+on 37.0 The Story That Frames This
+
+00:01:41.729 --> 00:01:47.227
+Chapter. It traces the flow starting at
+Nothing written — 40 reversed in the dark,
+
+00:01:47.227 --> 00:01:52.725
+moving through A record each — 8, 37.1,
+and ending at Name an owner for each risk,
+
+00:01:52.725 --> 00:01:56.613
+37.15. Notice how each step connects
+directly to the next.
+
+00:02:07.100 --> 00:02:11.453
+Take a look at this diagram from the book
+on 37.0 The Story That Frames This
+
+00:02:11.453 --> 00:02:16.035
+Chapter. It traces the flow starting at
+Plan as data questions and homes, moving
+
+00:02:16.035 --> 00:02:20.731
+through Check — no gap, no repeat, homes
+real, and ending at A review, an incident
+
+00:02:20.731 --> 00:02:24.740
+and a bill decide. Notice how each step
+connects directly to the next.
+
+00:02:35.567 --> 00:02:39.252
+Architecture isn't just what you
+built—it's the recorded reasoning that
+
+00:02:39.252 --> 00:02:40.187
+survives turnover.
+
+00:02:41.367 --> 00:02:45.125
+The quick-reference table defines core
+architecture decision terms with kit-
+
+00:02:45.125 --> 00:02:45.917
+backed examples.
+
+00:02:47.033 --> 00:02:51.623
+Distinguish records, proposals, diagrams,
+and automated checks cleanly.
+
+00:02:52.800 --> 00:02:56.573
+Chapter 37's three overview diagrams
+connect all eighteen sections and their
+
+00:02:56.573 --> 00:02:56.920
+proofs.
+
+00:02:57.733 --> 00:03:02.745
+Follow this diagram to see how Chapter
+Diagrams preserves architectural reasoning
+
+00:03:02.745 --> 00:03:03.363
+over time.
+
+00:03:13.867 --> 00:03:19.064
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:19.064 --> 00:03:24.262
+starting at A choice is proposed, moving
+through RFC window open 37.3, and ending
+
+00:03:24.262 --> 00:03:29.267
+at Still true, still read. Notice how each
+step connects directly to the next.
+
+00:03:39.767 --> 00:03:45.155
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:45.155 --> 00:03:50.477
+starting at What was decided, and why?,
+moving through Nothing written — 12893.0
+
+00:03:50.477 --> 00:03:55.399
+hours; a record each —, and ending at Each
+number is declared, not a field
+
+00:03:55.399 --> 00:03:59.657
+measurement. Notice how each step connects
+directly to the next.
+
+00:04:10.500 --> 00:04:14.566
+Track every architectural decision from
+initial proposal through automated
+
+00:04:14.566 --> 00:04:16.050
+verification and reopening.
+
+00:04:17.233 --> 00:04:23.650
+Section 37.1 quantifies the cost of
+unwritten choices and separates ADRs,
+
+00:04:23.650 --> 00:04:25.583
+RFCs, and design docs.
+
+00:04:26.367 --> 00:04:31.655
+Follow this diagram to see how 37.1 Why
+Architects Write: ADR, RFC, and Technical
+
+00:04:31.655 --> 00:04:35.247
+Design Doc preserves architectural
+reasoning over time.
+
+00:04:45.733 --> 00:04:51.387
+Take a look at this diagram from the book
+on 37.1 Why Architects Write: ADR, RFC,
+
+00:04:51.387 --> 00:04:56.901
+and Technical Design Doc. It traces the
+flow starting at RFC should we, and who
+
+00:04:56.901 --> 00:05:02.345
+objects?, moving through Decision made,
+and ending at A year later — why is it
+
+00:05:02.345 --> 00:05:06.253
+so?. Notice how each step connects
+directly to the next.
+
+00:05:16.767 --> 00:05:22.947
+Take a look at this diagram from the book
+on 37.1 Why Architects Write: ADR, RFC,
+
+00:05:22.947 --> 00:05:29.051
+and Technical Design Doc. It traces the
+flow starting at Nothing written 12893.0
+
+00:05:29.051 --> 00:05:35.155
+hours, moving through Writing — 0.0, and
+ending at Unwinding reversals — 1280.0.
+
+00:05:35.155 --> 00:05:39.047
+Notice how each step connects directly to
+the next.
+
+00:05:49.533 --> 00:05:54.690
+Take a look at this diagram from the book
+on 37.1 Why Architects Write: ADR, RFC,
+
+00:05:54.690 --> 00:05:59.911
+and Technical Design Doc. It traces the
+flow starting at A choice is on the table,
+
+00:05:59.911 --> 00:06:05.068
+moving through Hard to undo or touches
+structure?, and ending at Write the record
+
+00:06:05.068 --> 00:06:08.633
+now. Notice how each step connects
+directly to the next.
+
+00:06:19.467 --> 00:06:24.073
+Write short, durable ADRs so teams stop
+paying the tax of rediscovering old
+
+00:06:24.073 --> 00:06:24.687
+decisions.
+
+00:06:25.867 --> 00:06:31.670
+Section 37.2 uses MADR to build ADRs that
+a stranger can actually trust a year
+
+00:06:31.670 --> 00:06:32.117
+later.
+
+00:06:32.933 --> 00:06:38.132
+Follow this diagram to see how 37.2 The
+Anatomy of an ADR: The MADR Format
+
+00:06:38.132 --> 00:06:41.223
+preserves architectural reasoning over
+time.
+
+00:06:51.733 --> 00:06:56.561
+Take a look at this diagram from the book
+on 37.2 The Anatomy of an ADR: The MADR
+
+00:06:56.561 --> 00:07:01.330
+Format. It traces the flow starting at
+Title, moving through Context and Problem
+
+00:07:01.330 --> 00:07:06.337
+Statement, and ending at More Information.
+Notice how each step connects directly to
+
+00:07:06.337 --> 00:07:06.873
+the next.
+
+00:07:17.367 --> 00:07:22.460
+Take a look at this diagram from the book
+on 37.2 The Anatomy of an ADR: The MADR
+
+00:07:22.460 --> 00:07:27.365
+Format. It traces the flow starting at An
+accepted record is now wrong, moving
+
+00:07:27.365 --> 00:07:32.145
+through Is it a typo, a link or the
+status?, and ending at Old record stays,
+
+00:07:32.145 --> 00:07:36.547
+status superseded. Notice how each step
+connects directly to the next.
+
+00:07:47.033 --> 00:07:52.383
+Take a look at this diagram from the book
+on 37.2 The Anatomy of an ADR: The MADR
+
+00:07:52.383 --> 00:07:57.666
+Format. It traces the flow starting at No
+check 5.1 answered 0 sent back, moving
+
+00:07:57.666 --> 00:08:03.082
+through Options and reasons 6.0 answered
+28 sent back, and ending at 100.0 percent
+
+00:08:03.082 --> 00:08:08.233
+carry the cost of undoing. Notice how each
+step connects directly to the next.
+
+00:08:19.067 --> 00:08:23.644
+An ADR isn't complete until it names
+rejected options, confidence, undo cost,
+
+00:08:23.644 --> 00:08:24.477
+and a trigger.
+
+00:08:25.633 --> 00:08:30.473
+Section 37.3 structures RFC comment
+windows so affected teams are genuinely
+
+00:08:30.473 --> 00:08:31.763
+heard before coding.
+
+00:08:32.567 --> 00:08:36.965
+Follow this diagram to see how 37.3 RFCs:
+Deciding Before You Build preserves
+
+00:08:36.965 --> 00:08:38.907
+architectural reasoning over time.
+
+00:08:49.400 --> 00:08:54.926
+Take a look at this diagram from the book
+on 37.3 RFCs: Deciding Before You Build.
+
+00:08:54.926 --> 00:09:00.250
+It traces the flow starting at 31 real
+objections in 100 RFCs, moving through 2
+
+00:09:00.250 --> 00:09:05.979
+day window 15 heard, 16 missed, and ending
+at A silent team remains in 99, 96, 71, 55
+
+00:09:05.979 --> 00:09:09.820
+RFCs. Notice how each step connects
+directly to the next.
+
+00:09:20.333 --> 00:09:25.532
+Take a look at this diagram from the book
+on 37.3 RFCs: Deciding Before You Build.
+
+00:09:25.532 --> 00:09:30.414
+It traces the flow starting at One
+objection heard late costs X units, moving
+
+00:09:30.414 --> 00:09:35.614
+through Is X below 37.5 units?, and ending
+at Close, name the silent teams. Notice
+
+00:09:35.614 --> 00:09:38.403
+how each step connects directly to the
+next.
+
+00:09:49.233 --> 00:09:54.061
+Pair every RFC with explicit required
+reviewers and a time-boxed escalation
+
+00:09:54.061 --> 00:09:54.383
+path.
+
+00:09:55.567 --> 00:10:00.959
+Section 37.4 keeps C4 diagrams honest by
+verifying them against deployed lists
+
+00:10:00.959 --> 00:10:01.927
+during builds.
+
+00:10:02.733 --> 00:10:07.427
+Follow this diagram to see how 37.4 The C4
+Model for AI Systems preserves
+
+00:10:07.427 --> 00:10:09.613
+architectural reasoning over time.
+
+00:10:20.100 --> 00:10:24.465
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:10:24.465 --> 00:10:29.109
+traces the flow starting at Product teams
+call the platform, moving through Gateway
+
+00:10:29.109 --> 00:10:33.641
+routes model calls, and ending at Eval
+runner scheduled job. Notice how each step
+
+00:10:33.641 --> 00:10:35.320
+connects directly to the next.
+
+00:10:45.833 --> 00:10:51.600
+Take a look at this diagram from the book
+on 37.4 The C4 Model for AI Systems. It
+
+00:10:51.600 --> 00:10:57.224
+traces the flow starting at 24 containers
+plus 14 added, 38 at month 12, moving
+
+00:10:57.224 --> 00:11:02.919
+through Drawn once 29 differences, 23.7
+true, and ending at Price of the check —
+
+00:11:02.919 --> 00:11:08.543
+8.4 hours, 7 failed builds. Notice how
+each step connects directly to the next.
+
+00:11:19.033 --> 00:11:23.747
+Take a look at this diagram from the book
+on 37.4 The C4 Model for AI Systems. It
+
+00:11:23.747 --> 00:11:28.169
+traces the flow starting at A diagram is
+wanted, moving through Does a wrong
+
+00:11:28.169 --> 00:11:32.708
+picture cost a bad decision?, and ending
+at Diagram as code plus the inventory
+
+00:11:32.708 --> 00:11:36.083
+check. Notice how each step connects
+directly to the next.
+
+00:11:46.900 --> 00:11:51.181
+Check architecture diagrams against real
+deployed components so pictures stay
+
+00:11:51.181 --> 00:11:51.570
+honest.
+
+00:11:52.733 --> 00:11:57.620
+Section 37.5 prices five ways of enforcing
+architecture rules and shows automated
+
+00:11:57.620 --> 00:11:58.283
+checks win.
+
+00:11:59.067 --> 00:12:02.814
+Follow this diagram to see how 37.5
+Architectural Fitness Functions:
+
+00:12:02.814 --> 00:12:06.287
+Governance as Code preserves architectural
+reasoning over time.
+
+00:12:16.800 --> 00:12:21.351
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:12:21.351 --> 00:12:26.252
+traces the flow starting at A page in the
+wiki 31 of 32 reach, moving through A line
+
+00:12:26.252 --> 00:12:30.861
+in the checklist 19 of 32 reach, and
+ending at Expiry on every waiver 1 open at
+
+00:12:30.861 --> 00:12:34.420
+month 12. Notice how each step connects
+directly to the next.
+
+00:12:44.933 --> 00:12:49.991
+Take a look at this diagram from the book
+on 37.5 Architectural Fitness Functions:
+
+00:12:49.991 --> 00:12:54.741
+Governance as Code. It traces the flow
+starting at Blocked, waiver granted in
+
+00:12:54.741 --> 00:12:59.799
+month 3, moving through Expiry policy, and
+ending at Renewed with a reason. Notice
+
+00:12:59.799 --> 00:13:02.513
+how each step connects directly to the
+next.
+
+00:13:13.333 --> 00:13:19.007
+Promote every critical architectural rule
+from prose hope into an automated CI
+
+00:13:19.007 --> 00:13:20.243
+fitness function.
+
+00:13:21.400 --> 00:13:24.700
+Why record rejected options inside an ADR?
+
+00:13:32.100 --> 00:13:36.360
+So future teams know what was already
+considered and why it lost.
+
+00:13:37.567 --> 00:13:42.972
+Section 37.6 routes decisions across three
+tiers so the board focuses strictly on
+
+00:13:42.972 --> 00:13:44.307
+high-stakes choices.
+
+00:13:45.100 --> 00:13:49.782
+Follow this diagram to see how 37.6 The
+Architecture Review Board and Tiered
+
+00:13:49.782 --> 00:13:53.170
+Governance preserves architectural
+reasoning over time.
+
+00:14:03.667 --> 00:14:09.520
+Take a look at this diagram from the book
+on 37.6 The Architecture Review Board and
+
+00:14:09.520 --> 00:14:14.880
+Tiered Governance. It traces the flow
+starting at All to the board, 6 a week
+
+00:14:14.880 --> 00:14:20.734
+load 1.35 median 52.0 days, moving through
+110 still waiting at week 52, and ending
+
+00:14:20.734 --> 00:14:26.447
+at 0 waiting median 2.0 days. Notice how
+each step connects directly to the next.
+
+00:14:36.933 --> 00:14:42.093
+Take a look at this diagram from the book
+on 37.6 The Architecture Review Board and
+
+00:14:42.093 --> 00:14:47.066
+Tiered Governance. It traces the flow
+starting at A decision to classify, moving
+
+00:14:47.066 --> 00:14:51.852
+through Hard to undo, or a new data
+source?, and ending at Tier 1 — automatic
+
+00:14:51.852 --> 00:14:56.763
+check plus a sampled audit. Notice how
+each step connects directly to the next.
+
+00:15:07.267 --> 00:15:12.917
+Take a look at this diagram from the book
+on 37.6 The Architecture Review Board and
+
+00:15:12.917 --> 00:15:18.091
+Tiered Governance. It traces the flow
+starting at 422 decisions arrive in 52
+
+00:15:18.091 --> 00:15:23.536
+weeks, mean 8.1, moving through Board
+takes 6 a week 312 in 52 weeks, and ending
+
+00:15:23.536 --> 00:15:28.846
+at Cost — twice the board hours. Notice
+how each step connects directly to the
+
+00:15:28.846 --> 00:15:29.187
+next.
+
+00:15:40.033 --> 00:15:44.644
+Use tiered governance to keep review
+queues fast without sacrificing oversight
+
+00:15:44.644 --> 00:15:45.353
+on big bets.
+
+00:15:46.533 --> 00:15:51.636
+Section 37.7 fixes discoverability so
+engineers find the exact record even with
+
+00:15:51.636 --> 00:15:52.863
+different keywords.
+
+00:15:53.667 --> 00:15:58.833
+Follow this diagram to see how 37.7 ADR
+Storage, Discoverability, and the Decision
+
+00:15:58.833 --> 00:16:01.857
+Log preserves architectural reasoning over
+time.
+
+00:16:12.367 --> 00:16:17.132
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:16:17.132 --> 00:16:22.264
+traces the flow starting at Reader types —
+response cache. Record title says, moving
+
+00:16:22.264 --> 00:16:27.273
+through Wiki — title words must match, and
+ending at Found — the text carries both
+
+00:16:27.273 --> 00:16:30.817
+words. Notice how each step connects
+directly to the next.
+
+00:16:41.300 --> 00:16:46.122
+Take a look at this diagram from the book
+on 37.7 ADR Storage, Discoverability, and
+
+00:16:46.122 --> 00:16:50.537
+the Decision Log. It traces the flow
+starting at Where should records live?,
+
+00:16:50.537 --> 00:16:55.301
+moving through Does more than one service
+read them?, and ending at Central folder
+
+00:16:55.301 --> 00:16:59.600
+and a generated index. Notice how each
+step connects directly to the next.
+
+00:17:10.433 --> 00:17:16.023
+A written ADR nobody can find provides
+zero value—invest in indexing and aliases.
+
+00:17:17.200 --> 00:17:22.973
+Section 37.8 calculates governance hours
+across company sizes comparing all-board
+
+00:17:22.973 --> 00:17:24.470
+vs three-tier models.
+
+00:17:25.267 --> 00:17:29.909
+Follow this diagram to see how 37.8
+Scaling, Security, Cost, and Cloud
+
+00:17:29.909 --> 00:17:33.557
+Deployment preserves architectural
+reasoning over time.
+
+00:17:44.067 --> 00:17:48.469
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:17:48.469 --> 00:17:53.154
+traces the flow starting at 60 engineers,
+72 decisions a year, moving through Every
+
+00:17:53.154 --> 00:17:57.783
+decision at the board, and ending at 0.14
+decisions a week reach the board. Notice
+
+00:17:57.783 --> 00:18:00.267
+how each step connects directly to the
+next.
+
+00:18:10.767 --> 00:18:15.575
+Take a look at this diagram from the book
+on 37.8 Scaling, Security, Cost, and Cloud
+
+00:18:15.575 --> 00:18:20.441
+Deployment. It traces the flow starting at
+A record is merged, moving through Does it
+
+00:18:20.441 --> 00:18:25.136
+name a control or a secret location?, and
+ending at Reader asks the owner, who can
+
+00:18:25.136 --> 00:18:28.857
+grant access. Notice how each step
+connects directly to the next.
+
+00:18:39.367 --> 00:18:44.225
+Take a look at this diagram from the book
+on 37.8 Scaling, Security, Cost, and Cloud
+
+00:18:44.225 --> 00:18:49.142
+Deployment. It traces the flow starting at
+Repository — records and the index script,
+
+00:18:49.142 --> 00:18:53.711
+moving through First runner builds the
+index, and ending at Find what differs —
+
+00:18:53.711 --> 00:18:58.107
+order, version, setting. Notice how each
+step connects directly to the next.
+
+00:19:08.933 --> 00:19:13.152
+Measure the engineer-hour cost of your
+governance process before scaling the
+
+00:19:13.152 --> 00:19:13.873
+organization.
+
+00:19:15.033 --> 00:19:20.969
+Section 37.9 pairs one-way vs two-way
+doors with exact timing for the last
+
+00:19:20.969 --> 00:19:22.493
+responsible moment.
+
+00:19:23.300 --> 00:19:28.045
+Follow this diagram to see how 37.9 One-
+Way and Two-Way Doors and the Last
+
+00:19:28.045 --> 00:19:32.030
+Responsible Moment preserves architectural
+reasoning over time.
+
+00:19:42.533 --> 00:19:47.228
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:19:47.228 --> 00:19:52.043
+traces the flow starting at Month 0 3.8
+weeks, moving through Month 3 8.8 weeks,
+
+00:19:52.043 --> 00:19:56.918
+and ending at The layer costs 3 weeks and
+pays from month 2. Notice how each step
+
+00:19:56.918 --> 00:19:58.723
+connects directly to the next.
+
+00:20:09.233 --> 00:20:14.864
+Take a look at this diagram from the book
+on 37.9 One-Way and Two-Way Doors and the
+
+00:20:14.864 --> 00:20:20.155
+Last Responsible Moment. It traces the
+flow starting at Decide now 36.0 units,
+
+00:20:20.155 --> 00:20:25.717
+moving through Wait 4 weeks 27.6 units,
+and ending at Two-way door — 1.2 units now
+
+00:20:25.717 --> 00:20:30.533
+12.4 after 8 weeks. Notice how each step
+connects directly to the next.
+
+00:20:41.033 --> 00:20:45.134
+Take a look at this diagram from the book
+on 37.9 One-Way and Two-Way Doors and the
+
+00:20:45.134 --> 00:20:49.036
+Last Responsible Moment. It traces the
+flow starting at Tempted to wait, moving
+
+00:20:49.036 --> 00:20:53.038
+through Does the open question block a
+team?, and ending at Wait to the decide-by
+
+00:20:53.038 --> 00:20:55.853
+date. Notice how each step connects
+directly to the next.
+
+00:21:06.700 --> 00:21:11.461
+Sort every choice by reversal cost so
+speed matches risk and waiting buys real
+
+00:21:11.461 --> 00:21:12.010
+evidence.
+
+00:21:13.167 --> 00:21:17.801
+Section 37.10 narrows eight candidate
+options down to the undominated frontier
+
+00:21:17.801 --> 00:21:18.277
+cleanly.
+
+00:21:19.067 --> 00:21:23.413
+Follow this diagram to see how 37.10
+Options Analysis: the Do-Nothing Option
+
+00:21:23.413 --> 00:21:27.187
+and Dominated Choices preserves
+architectural reasoning over time.
+
+00:21:37.700 --> 00:21:42.169
+Take a look at this diagram from the book
+on 37.10 Options Analysis: the Do-Nothing
+
+00:21:42.169 --> 00:21:46.099
+Option and Dominated Choices. It traces
+the flow starting at 8 options, 4
+
+00:21:46.099 --> 00:21:50.137
+criteria, moving through No worse
+everywhere, better somewhere?, and ending
+
+00:21:50.137 --> 00:21:53.960
+at Scored in 37.11. Notice how each step
+connects directly to the next.
+
+00:22:04.467 --> 00:22:09.584
+Take a look at this diagram from the book
+on 37.10 Options Analysis: the Do-Nothing
+
+00:22:09.584 --> 00:22:14.517
+Option and Dominated Choices. It traces
+the flow starting at Self-hosted cluster
+
+00:22:14.517 --> 00:22:19.511
+3000 units, 110 ms burden 5, 10, moving
+through Compare four criteria, and ending
+
+00:22:19.511 --> 00:22:24.012
+at Dominated — one line, no weights
+needed. Notice how each step connects
+
+00:22:24.012 --> 00:22:25.307
+directly to the next.
+
+00:22:35.800 --> 00:22:41.248
+Take a look at this diagram from the book
+on 37.10 Options Analysis: the Do-Nothing
+
+00:22:41.248 --> 00:22:46.236
+Option and Dominated Choices. It traces
+the flow starting at An option looks
+
+00:22:46.236 --> 00:22:51.028
+dominated, moving through Was every
+criterion that matters compared?, and
+
+00:22:51.028 --> 00:22:56.082
+ending at Reopen if a criterion is added
+later. Notice how each step connects
+
+00:22:56.082 --> 00:22:57.460
+directly to the next.
+
+00:23:08.300 --> 00:23:13.393
+Prune dominated options and benchmark
+against do-nothing before running any
+
+00:23:13.393 --> 00:23:14.480
+weighted matrix.
+
+00:23:15.633 --> 00:23:20.271
+Section 37.11 checks whether a winning
+architecture survives realistic weight
+
+00:23:20.271 --> 00:23:20.753
+changes.
+
+00:23:21.567 --> 00:23:26.192
+Follow this diagram to see how 37.11
+Trade-off Scoring: Weighted Sums, Weight
+
+00:23:26.192 --> 00:23:30.637
+Sensitivity and Rank Reversal preserves
+architectural reasoning over time.
+
+00:23:41.133 --> 00:23:46.732
+Take a look at this diagram from the book
+on 37.11 Trade-off Scoring: Weighted Sums,
+
+00:23:46.732 --> 00:23:52.265
+Weight Sensitivity and Rank. It traces the
+flow starting at Custom index added — 20
+
+00:23:52.265 --> 00:23:57.731
+weeks to leave, moving through Exit range
+grows from 14 to 20 weeks, and ending at
+
+00:23:57.731 --> 00:24:02.930
+Winner flips — 0.697 over 0.694. Notice
+how each step connects directly to the
+
+00:24:02.930 --> 00:24:03.263
+next.
+
+00:24:13.767 --> 00:24:19.819
+Take a look at this diagram from the book
+on 37.11 Trade-off Scoring: Weighted Sums,
+
+00:24:19.819 --> 00:24:25.584
+Weight Sensitivity and Rank. It traces the
+flow starting at Latency weight 0.300
+
+00:24:25.584 --> 00:24:31.132
+factor 1.00, moving through Vector
+extension 0.688, cluster 0.675, and ending
+
+00:24:31.132 --> 00:24:36.897
+at Self-hosted cluster wins. Notice how
+each step connects directly to the next.
+
+00:24:47.400 --> 00:24:51.829
+Take a look at this diagram from the book
+on 37.11 Trade-off Scoring: Weighted Sums,
+
+00:24:51.829 --> 00:24:56.205
+Weight Sensitivity and Rank. It traces the
+flow starting at Scores and flip factors
+
+00:24:56.205 --> 00:25:00.423
+are printed, moving through Does a 10
+percent change in any weight flip it?, and
+
+00:25:00.423 --> 00:25:04.588
+ending at Record — tie within the weights,
+evidence added. Notice how each step
+
+00:25:04.588 --> 00:25:06.170
+connects directly to the next.
+
+00:25:17.000 --> 00:25:20.690
+Never trust a weighted score without
+reporting its weight-sensitivity margin.
+
+00:25:21.867 --> 00:25:24.477
+What comes before a weighted scoring
+matrix?
+
+00:25:31.867 --> 00:25:35.567
+Include do-nothing and remove strictly
+dominated options first.
+
+00:25:36.767 --> 00:25:41.313
+Section 37.12 computes how many benchmark
+requests are needed to separate two tied
+
+00:25:41.313 --> 00:25:41.757
+options.
+
+00:25:42.567 --> 00:25:46.874
+Follow this diagram to see how 37.12
+Spikes and Benchmarks: How Much Evidence
+
+00:25:46.874 --> 00:25:50.567
+Separates Two Options preserves
+architectural reasoning over time.
+
+00:26:01.067 --> 00:26:05.758
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:26:05.758 --> 00:26:10.449
+traces the flow starting at 50 requests
+error 11.5 percent, moving through 200
+
+00:26:10.449 --> 00:26:15.502
+requests error 6.1 percent, and ending at
+8 percent gap — 97 of 100. Notice how each
+
+00:26:15.502 --> 00:26:17.607
+step connects directly to the next.
+
+00:26:28.100 --> 00:26:33.852
+Take a look at this diagram from the book
+on 37.12 Spikes and Benchmarks: How Much
+
+00:26:33.852 --> 00:26:39.254
+Evidence Separates Two Options. It traces
+the flow starting at Lead of 0.0124
+
+00:26:39.254 --> 00:26:44.375
+between the top two, moving through
+Latency weight 0.3, range 110 ms, and
+
+00:26:44.375 --> 00:26:49.847
+ending at Choose by exit time and set a
+trigger. Notice how each step connects
+
+00:26:49.847 --> 00:26:51.320
+directly to the next.
+
+00:27:01.833 --> 00:27:06.954
+Take a look at this diagram from the book
+on 37.12 Spikes and Benchmarks: How Much
+
+00:27:06.954 --> 00:27:12.138
+Evidence Separates Two Options. It traces
+the flow starting at A spike is proposed,
+
+00:27:12.138 --> 00:27:16.947
+moving through Is the difference one a
+test can measure?, and ending at Run a
+
+00:27:16.947 --> 00:27:21.443
+small spike or none. Notice how each step
+connects directly to the next.
+
+00:27:32.267 --> 00:27:37.077
+Size every benchmark spike from the gap it
+must detect—not from habit or gut feel.
+
+00:27:38.233 --> 00:27:44.012
+Section 37.13 tests five trigger rules
+over noisy monthly ratios to catch stale
+
+00:27:44.012 --> 00:27:44.743
+decisions.
+
+00:27:45.533 --> 00:27:50.127
+Follow this diagram to see how 37.13
+Reopening Triggers: Fitness Functions That
+
+00:27:50.127 --> 00:27:53.673
+Watch a Decision preserves architectural
+reasoning over time.
+
+00:28:04.167 --> 00:28:09.398
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:28:09.398 --> 00:28:14.630
+traces the flow starting at Total =
+reviews x 1.0 + months wrong x 3.0, moving
+
+00:28:14.630 --> 00:28:19.996
+through Annual review 19.0 units, and
+ending at Two in a row or notice 1.0 unit.
+
+00:28:19.996 --> 00:28:23.417
+Notice how each step connects directly to
+the next.
+
+00:28:33.900 --> 00:28:38.868
+Take a look at this diagram from the book
+on 37.13 Reopening Triggers: Fitness
+
+00:28:38.868 --> 00:28:44.027
+Functions That Watch a Decision. It traces
+the flow starting at Month 7 — outlier
+
+00:28:44.027 --> 00:28:48.805
+1.135 single reading alarms, moving
+through Month 11 — outlier 1.093 single
+
+00:28:48.805 --> 00:28:54.027
+reading alarms, and ending at Month 24 —
+annual review acts, 6 months late. Notice
+
+00:28:54.027 --> 00:28:56.830
+how each step connects directly to the
+next.
+
+00:29:07.333 --> 00:29:11.681
+Take a look at this diagram from the book
+on 37.13 Reopening Triggers: Fitness
+
+00:29:11.681 --> 00:29:16.140
+Functions That Watch a Decision. It traces
+the flow starting at A record needs a
+
+00:29:16.140 --> 00:29:20.431
+trigger, moving through Is a signal
+measured today?, and ending at Three in a
+
+00:29:20.431 --> 00:29:24.835
+row, and ask for a notice source. Notice
+how each step connects directly to the
+
+00:29:24.835 --> 00:29:25.113
+next.
+
+00:29:35.933 --> 00:29:40.859
+Attach concrete signal-based reopening
+triggers to every major ADR to catch drift
+
+00:29:40.859 --> 00:29:41.223
+early.
+
+00:29:42.400 --> 00:29:47.753
+Section 37.14 traces transitive
+dependencies across a 30-record decision
+
+00:29:47.753 --> 00:29:48.050
+log.
+
+00:29:48.867 --> 00:29:52.811
+Follow this diagram to see how 37.14
+Decision Graphs: Supersession,
+
+00:29:52.811 --> 00:29:57.462
+Dependencies and Records That Went Stale
+preserves architectural reasoning over
+
+00:29:57.462 --> 00:29:57.757
+time.
+
+00:30:08.267 --> 00:30:13.255
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:30:13.255 --> 00:30:18.307
+traces the flow starting at Record 4
+superseded by 12, moving through Record 5,
+
+00:30:18.307 --> 00:30:23.167
+and ending at Record 23. Notice how each
+step connects directly to the next.
+
+00:30:33.667 --> 00:30:38.284
+Take a look at this diagram from the book
+on 37.14 Decision Graphs: Supersession,
+
+00:30:38.284 --> 00:30:42.673
+Dependencies and Records That Went. It
+traces the flow starting at One record
+
+00:30:42.673 --> 00:30:47.290
+(and the date, moving through Names its
+replacement 1 violation, and ending at No
+
+00:30:47.290 --> 00:30:51.337
+cycle 0 violations. Notice how each step
+connects directly to the next.
+
+00:31:01.833 --> 00:31:06.541
+Take a look at this diagram from the book
+on 37.14 Decision Graphs: Supersession,
+
+00:31:06.541 --> 00:31:11.016
+Dependencies and Records That Went. It
+traces the flow starting at A rule for
+
+00:31:11.016 --> 00:31:15.548
+accepted text, moving through Must an
+auditor see the text frozen?, and ending
+
+00:31:15.548 --> 00:31:20.023
+at Check it in the build. Notice how each
+step connects directly to the next.
+
+00:31:30.867 --> 00:31:35.294
+Model ADRs as a dependency graph so
+supersessions automatically surface stale
+
+00:31:35.294 --> 00:31:36.387
+downstream records.
+
+00:31:37.567 --> 00:31:42.989
+Section 37.15 sorts a 14-risk register
+using both bands and expected loss while
+
+00:31:42.989 --> 00:31:44.087
+auditing owners.
+
+00:31:44.900 --> 00:31:50.030
+Follow this diagram to see how 37.15 Risk
+Registers: Scores, Expected Loss and Risks
+
+00:31:50.030 --> 00:31:53.450
+Nobody Owns preserves architectural
+reasoning over time.
+
+00:32:03.967 --> 00:32:08.557
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:32:08.557 --> 00:32:13.324
+traces the flow starting at Cache leak 1 x
+5, moving through Score 5 rank 12, and
+
+00:32:13.324 --> 00:32:18.267
+ending at Sorted by loss — 22 times apart.
+Notice how each step connects directly to
+
+00:32:18.267 --> 00:32:18.797
+the next.
+
+00:32:29.300 --> 00:32:34.863
+Take a look at this diagram from the book
+on 37.15 Risk Registers: Scores, Expected
+
+00:32:34.863 --> 00:32:40.359
+Loss and Risks Nobody Owns. It traces the
+flow starting at Prompt injection 330.5,
+
+00:32:40.359 --> 00:32:45.520
+overdue and old, moving through Vector
+index, deleted doc 65.6, no owner, and
+
+00:32:45.520 --> 00:32:50.279
+ending at 7 rows, 55 percent of the
+expected loss. Notice how each step
+
+00:32:50.279 --> 00:32:52.290
+connects directly to the next.
+
+00:33:02.800 --> 00:33:08.502
+Take a look at this diagram from the book
+on 37.15 Risk Registers: Scores, Expected
+
+00:33:08.502 --> 00:33:14.068
+Loss and Risks Nobody Owns. It traces the
+flow starting at Risks to track, moving
+
+00:33:14.068 --> 00:33:19.426
+through More than one team owns rows?, and
+ending at Reset a date only after a
+
+00:33:19.426 --> 00:33:23.480
+review. Notice how each step connects
+directly to the next.
+
+00:33:34.300 --> 00:33:38.884
+Every risk in the register needs an owner,
+a clear mitigation, and realistic
+
+00:33:38.884 --> 00:33:40.030
+expected-loss math.
+
+00:33:41.200 --> 00:33:45.983
+Section 37.16 calculates when an
+abstraction layer actually pays for itself
+
+00:33:45.983 --> 00:33:47.450
+against vendor lock-in.
+
+00:33:48.267 --> 00:33:52.892
+Follow this diagram to see how 37.16 Lock-
+in and Abstraction: When a Layer Pays
+
+00:33:52.892 --> 00:33:55.437
+preserves architectural reasoning over
+time.
+
+00:34:05.933 --> 00:34:10.844
+Take a look at this diagram from the book
+on 37.16 Lock-in and Abstraction: When a
+
+00:34:10.844 --> 00:34:15.516
+Layer Pays. It traces the flow starting at
+No layer start 0, slope 5.0, moving
+
+00:34:15.516 --> 00:34:20.307
+through Horizon in years, and ending at
+Thick layer is cheapest. Notice how each
+
+00:34:20.307 --> 00:34:22.403
+step connects directly to the next.
+
+00:34:32.900 --> 00:34:38.334
+Take a look at this diagram from the book
+on 37.16 Lock-in and Abstraction: When a
+
+00:34:38.334 --> 00:34:43.901
+Layer Pays. It traces the flow starting at
+Year 1 none 5.0, thin 5.5, moving through
+
+00:34:43.901 --> 00:34:49.468
+Year 2 thin 8.0, thick 9.5, and ending at
+Thick layer. Notice how each step connects
+
+00:34:49.468 --> 00:34:50.860
+directly to the next.
+
+00:35:01.367 --> 00:35:05.859
+Take a look at this diagram from the book
+on 37.16 Lock-in and Abstraction: When a
+
+00:35:05.859 --> 00:35:10.516
+Layer Pays. It traces the flow starting at
+A provider dependency, moving through Is a
+
+00:35:10.516 --> 00:35:14.680
+forced switch plausible in the horizon?,
+and ending at Revisit when a notice
+
+00:35:14.680 --> 00:35:17.967
+arrives. Notice how each step connects
+directly to the next.
+
+00:35:28.800 --> 00:35:33.437
+Price abstraction layers like insurance:
+compare steady premiums against likely
+
+00:35:33.437 --> 00:35:34.200
+switch costs.
+
+00:35:35.367 --> 00:35:40.380
+Section 37.17 checks whether stated team
+confidence actually matches decision
+
+00:35:40.380 --> 00:35:41.357
+survival rates.
+
+00:35:42.167 --> 00:35:46.655
+Follow this diagram to see how 37.17
+Calibration: Writing Down How Sure You
+
+00:35:46.655 --> 00:35:49.587
+Were preserves architectural reasoning
+over time.
+
+00:36:00.100 --> 00:36:10.566
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:36:10.566 --> 00:36:21.435
+traces the flow starting at Stated 0.77 to
+0.79 60 decisions each, moving through
+
+00:36:21.435 --> 00:36:32.841
+Team A — held 0.80 reliability 0.008 Brier
+0.138, and ending at Underconfident at 0.8
+
+00:36:32.841 --> 00:36:41.160
+and above. Notice how each step connects
+directly to the next.
+
+00:36:51.667 --> 00:36:56.536
+Take a look at this diagram from the book
+on 37.17 Calibration: Writing Down How
+
+00:36:56.536 --> 00:37:01.649
+Sure You Were. It traces the flow starting
+at Team B writes 0.90 on a record, moving
+
+00:37:01.649 --> 00:37:06.519
+through Cell holds 11 decisions 7 held,
+rate 0.64, and ending at Read again when
+
+00:37:06.519 --> 00:37:11.267
+the cell has 20 decisions. Notice how each
+step connects directly to the next.
+
+00:37:21.767 --> 00:37:26.516
+Take a look at this diagram from the book
+on 37.17 Calibration: Writing Down How
+
+00:37:26.516 --> 00:37:31.502
+Sure You Were. It traces the flow starting
+at A decision is recorded, moving through
+
+00:37:31.502 --> 00:37:36.192
+Hard to reverse or others build on it?,
+and ending at Keep counting. Notice how
+
+00:37:36.192 --> 00:37:38.567
+each step connects directly to the next.
+
+00:37:49.400 --> 00:37:53.799
+Record numeric confidence in every ADR and
+score calibration quarterly against
+
+00:37:53.799 --> 00:37:54.250
+reality.
+
+00:37:55.400 --> 00:37:57.770
+Why build a dependency graph of ADRs?
+
+00:38:05.167 --> 00:38:09.397
+So superseding one decision automatically
+surfaces every downstream record it
+
+00:38:09.397 --> 00:38:09.837
+affects.
+
+00:38:11.033 --> 00:38:16.058
+Section 37.18 turns Maya's fourteen
+figures into a signed Friday decision-
+
+00:38:16.058 --> 00:38:16.873
+process ADR.
+
+00:38:17.667 --> 00:38:22.414
+Follow this diagram to see how 37.18 The
+Architecture Decision Process Record: From
+
+00:38:22.414 --> 00:38:26.017
+Evidence to an ADR preserves architectural
+reasoning over time.
+
+00:38:36.533 --> 00:38:41.700
+Take a look at this diagram from the book
+on 37.18 The Architecture Decision Process
+
+00:38:41.700 --> 00:38:46.435
+Record: From Evidence to an ADR. It traces
+the flow starting at C1 record per
+
+00:38:46.435 --> 00:38:51.417
+decision, moving through C2 merge check,
+and ending at C5 blocking checks. Notice
+
+00:38:51.417 --> 00:38:54.123
+how each step connects directly to the
+next.
+
+00:39:04.633 --> 00:39:09.342
+Take a look at this diagram from the book
+on 37.18 The Architecture Decision Process
+
+00:39:09.342 --> 00:39:13.714
+Record: From Evidence to an ADR. It traces
+the flow starting at Weeks to undo,
+
+00:39:13.714 --> 00:39:18.311
+Judgement, moving through C1 record — 2.0
+alone 14.0 with 5 dependants, and ending
+
+00:39:18.311 --> 00:39:22.683
+at Sign with the director. Notice how each
+step connects directly to the next.
+
+00:39:33.167 --> 00:39:37.861
+Take a look at this diagram from the book
+on 37.18 The Architecture Decision Process
+
+00:39:37.861 --> 00:39:42.165
+Record: From Evidence to an ADR. It traces
+the flow starting at A practice is
+
+00:39:42.165 --> 00:39:46.636
+proposed, moving through Does another
+practice rest on it?, and ending at Board.
+
+00:39:46.636 --> 00:39:49.487
+Notice how each step connects directly to
+the next.
+
+00:40:00.333 --> 00:40:04.330
+Seal your architecture practice in one
+lightweight, auditable process teams
+
+00:40:04.330 --> 00:40:05.023
+actually use.
+
+00:40:06.200 --> 00:40:11.753
+What's New in 2025–2026 uses the milk-
+carton stamp analogy for dated
+
+00:40:11.753 --> 00:40:12.880
+documentation.
+
+00:40:13.667 --> 00:40:19.166
+Follow this diagram to see how What's New
+in 2025-2026 preserves architectural
+
+00:40:19.166 --> 00:40:20.577
+reasoning over time.
+
+00:40:31.067 --> 00:40:36.130
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:40:36.130 --> 00:40:40.892
+flow starting at A fact with a date,
+moving through Read on the check day?, and
+
+00:40:40.892 --> 00:40:45.775
+ending at Cite with date and label. Notice
+how each step connects directly to the
+
+00:40:45.775 --> 00:40:46.077
+next.
+
+00:40:56.567 --> 00:41:01.294
+Take a look at this diagram from the book
+on The earlier edition's What's New, item
+
+00:41:01.294 --> 00:41:06.021
+by item. It traces the flow starting at An
+earlier What's New claim, moving through
+
+00:41:06.021 --> 00:41:10.578
+Read on the check day?, and ending at
+Register row or none. Notice how each step
+
+00:41:10.578 --> 00:41:12.287
+connects directly to the next.
+
+00:41:23.133 --> 00:41:28.145
+Keep durable decision-making principles
+steady and date-stamp every external tool
+
+00:41:28.145 --> 00:41:28.763
+reference.
+
+00:41:29.933 --> 00:41:34.085
+The Principal Architect's Perspective
+audits decision practices in five crisp
+
+00:41:34.085 --> 00:41:34.893
+ordered checks.
+
+00:41:35.700 --> 00:41:38.857
+Follow this diagram to see how The
+Principal Architect's Perspective
+
+00:41:38.857 --> 00:41:40.900
+preserves architectural reasoning over
+time.
+
+00:41:51.400 --> 00:41:56.360
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:41:56.360 --> 00:42:01.021
+traces the flow starting at Earlier
+perspective — twelve tools, moving through
+
+00:42:01.021 --> 00:42:05.682
+Reworked here — 37.18 and F1 to F14, and
+ending at A page that can be refused.
+
+00:42:05.682 --> 00:42:08.730
+Notice how each step connects directly to
+the next.
+
+00:42:19.233 --> 00:42:23.875
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:42:23.875 --> 00:42:28.518
+and what the page grants. It traces the
+flow starting at A proposed practice with
+
+00:42:28.518 --> 00:42:33.217
+its evidence line, moving through Reason,
+lost option and flip value written?, and
+
+00:42:33.217 --> 00:42:37.630
+ending at Reopening trigger with a named
+owner. Notice how each step connects
+
+00:42:37.630 --> 00:42:38.833
+directly to the next.
+
+00:42:49.667 --> 00:42:54.009
+Great architecture leadership builds a
+calm, findable memory—not a stack of
+
+00:42:54.009 --> 00:42:55.167
+ignored slide decks.
+
+00:42:56.333 --> 00:43:00.694
+The interview section delivers thirty
+L1-to-L5 architecture-decision interview
+
+00:43:00.694 --> 00:43:01.253
+questions.
+
+00:43:02.400 --> 00:43:07.026
+Defend architecture governance with
+concrete hour math, reversal costs, and
+
+00:43:07.026 --> 00:43:08.260
+measurable triggers.
+
+00:43:09.433 --> 00:43:13.278
+The exercises section offers eight
+runnable exercises built on the chapter's
+
+00:43:13.278 --> 00:43:13.783
+local kit.
+
+00:43:14.567 --> 00:43:18.789
+Follow this diagram to see how Exercises
+preserves architectural reasoning over
+
+00:43:18.789 --> 00:43:19.057
+time.
+
+00:43:29.900 --> 00:43:33.667
+Learn decision mechanisms by varying one
+assumption and watching which option
+
+00:43:33.667 --> 00:43:33.960
+flips.
+
+00:43:35.133 --> 00:43:39.935
+Chapter 37 hands off cleanly into Chapter
+38's evidence-driven agent harness
+
+00:43:39.935 --> 00:43:40.693
+engineering.
+
+00:43:41.500 --> 00:43:45.109
+Follow this diagram to see how Chapter
+Summary preserves architectural reasoning
+
+00:43:45.109 --> 00:43:45.560
+over time.
+
+00:43:56.400 --> 00:44:01.658
+Good architecture records make every
+future decision faster, calmer, and easier
+
+00:44:01.658 --> 00:44:02.190
+to undo.
+
+00:44:03.367 --> 00:44:06.827
+Appendix 37A keeps the earlier MedPortal
+Vienna edition whole.
+
+00:44:07.967 --> 00:44:12.677
+Use Appendix 37A for historical context
+and build from the verified main chapter.
+
+00:44:13.833 --> 00:44:22.803
+Appendix 37B records every dated source
+table verified on 6 November 2026.
+
+00:44:23.933 --> 00:44:29.663
+Use Appendix 37B to verify exact reading
+dates behind every cited external page.
+
+00:44:30.833 --> 00:44:36.821
+Lock Chapter 37 in with R-V-F-D-C:
+Records, Voices, Fitness functions,
+
+00:44:36.821 --> 00:44:39.643
+Decision graphs, and Calibration.
+
+00:44:40.233 --> 00:44:44.948
+Say R-V-F-D-C back: Records, Voices,
+Fitness functions, Decision graphs,
+
+00:44:44.948 --> 00:44:45.733
+Calibration.

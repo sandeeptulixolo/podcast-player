@@ -1,0 +1,410 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.301
+Welcome to Chapter 38: Harness
+Engineering. Across 17 sections and all 11
+
+00:00:05.301 --> 00:00:10.234
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:10.234 --> 00:00:15.627
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:15.627 --> 00:00:15.890
+end.
+
+00:00:16.400 --> 00:00:21.645
+Chapter 38 v1 opens in Rotterdam with
+Anneke Visser questioning a shipment-
+
+00:00:21.645 --> 00:00:27.101
+exception slide: resolution ticked up
+slowly across model upgrades while costs
+
+00:00:27.101 --> 00:00:27.730
+exploded.
+
+00:00:28.533 --> 00:00:33.081
+Follow this diagram to see how 38.0 The
+Story That Frames This Chapter improves
+
+00:00:33.081 --> 00:00:35.153
+reliability without swapping models.
+
+00:00:45.667 --> 00:00:50.344
+Take a look at this diagram from the book
+on 38.0 The Story That Frames This
+
+00:00:50.344 --> 00:00:54.961
+Chapter. It traces the flow starting at
+Failure — 9 months of changes, none
+
+00:00:54.961 --> 00:00:59.761
+attributable, moving through Harness
+evaluation 38.9, and ending at Delegation
+
+00:00:59.761 --> 00:01:03.947
+boundaries 38.8. Notice how each step
+connects directly to the next.
+
+00:01:14.767 --> 00:01:18.465
+Measure the harness separately from the
+model or you will never know what moved
+
+00:01:18.465 --> 00:01:19.027
+your metric.
+
+00:01:20.200 --> 00:01:23.790
+The quick-reference table defines core
+harness terms—turning unnamed runner
+
+00:01:23.790 --> 00:01:25.800
+scripts into clear engineering primitives.
+
+00:01:26.933 --> 00:01:31.253
+Naming the harness turns invisible glue
+code into an owned, testable system
+
+00:01:31.253 --> 00:01:31.713
+surface.
+
+00:01:32.867 --> 00:01:37.487
+Section 38.1 names the four seams the
+harness owns—turning a neglected runner
+
+00:01:37.487 --> 00:01:39.887
+file into a first-class owned component.
+
+00:01:40.700 --> 00:01:45.048
+Follow this diagram to see how 38.1 What
+the Harness Is, and the Four Things It
+
+00:01:45.048 --> 00:01:47.800
+Owns improves reliability without swapping
+models.
+
+00:01:58.633 --> 00:02:02.545
+Put one owner on the harness so loop,
+context, tool, and permission bugs stop
+
+00:02:02.545 --> 00:02:03.713
+falling through cracks.
+
+00:02:04.867 --> 00:02:09.419
+Section 38.2 breaks framework selection
+into two distinct questions: who supplies
+
+00:02:09.419 --> 00:02:12.567
+the harness logic, and who supplies the
+host running it.
+
+00:02:13.700 --> 00:02:17.434
+Choose your harness library and your
+hosting runtime separately rather than
+
+00:02:17.434 --> 00:02:18.230
+conflating them.
+
+00:02:19.400 --> 00:02:23.986
+Section 38.3 exposes vague truncation
+defaults and replaces them with an
+
+00:02:23.986 --> 00:02:28.890
+explicit turn contract defining exactly
+what goes into the window every turn.
+
+00:02:29.700 --> 00:02:34.666
+Follow this diagram to see how 38.3 The
+Turn Contract: What the Loop Sends Every
+
+00:02:34.666 --> 00:02:38.080
+Iteration improves reliability without
+swapping models.
+
+00:02:48.900 --> 00:02:53.529
+Write an explicit turn contract so long
+runs never accidentally drop critical
+
+00:02:53.529 --> 00:02:54.310
+instructions.
+
+00:02:55.467 --> 00:03:00.677
+Section 38.4 shows how raw customs JSON
+bloats every subsequent turn, and fixes it
+
+00:03:00.677 --> 00:03:04.807
+by projecting only decision-relevant
+fields at the tool boundary.
+
+00:03:05.600 --> 00:03:10.107
+Follow this diagram to see how 38.4
+Shaping Tool Results Before They Re-Enter
+
+00:03:10.107 --> 00:03:13.210
+Context improves reliability without
+swapping models.
+
+00:03:24.033 --> 00:03:28.353
+Shape every tool result before it enters
+the context window—never append raw API
+
+00:03:28.353 --> 00:03:29.163
+dumps verbatim.
+
+00:03:30.333 --> 00:03:32.903
+Why define an explicit turn contract?
+
+00:03:40.300 --> 00:03:45.254
+So you always know what stays pinned, what
+gets evicted, and what reaches the model
+
+00:03:45.254 --> 00:03:46.030
+on long runs.
+
+00:03:47.233 --> 00:03:52.302
+Section 38.5 proves that clean DRY
+dispatchers can hurt LLM accuracy—favor
+
+00:03:52.302 --> 00:03:56.343
+focused, self-describing tools with
+helpful error messages.
+
+00:03:57.133 --> 00:04:01.880
+Follow this diagram to see how 38.5 The
+Tool Surface Is Harness Design improves
+
+00:04:01.880 --> 00:04:04.043
+reliability without swapping models.
+
+00:04:14.867 --> 00:04:19.437
+Design tool surfaces for model clarity and
+recovery, not just code deduplication.
+
+00:04:20.600 --> 00:04:25.770
+Section 38.6 replaces arbitrary turn caps
+with convergence detection paired with
+
+00:04:25.770 --> 00:04:27.580
+hard time and cost ceilings.
+
+00:04:28.367 --> 00:04:33.609
+Follow this diagram to see how 38.6 Stop
+Conditions: Ceilings, Convergence, and
+
+00:04:33.609 --> 00:04:37.657
+What Each Costs improves reliability
+without swapping models.
+
+00:04:48.500 --> 00:04:52.391
+Stop runs based on progress and
+budgets—not arbitrary turn guesses bumped
+
+00:04:52.391 --> 00:04:53.350
+during migrations.
+
+00:04:54.500 --> 00:04:59.716
+Section 38.7 fixes drifted approval checks
+across six tools by consolidating human-
+
+00:04:59.716 --> 00:05:03.110
+in-the-loop permissions into one central
+harness gate.
+
+00:05:03.900 --> 00:05:07.872
+Follow this diagram to see how 38.7
+Approval and Permission as Harness
+
+00:05:07.872 --> 00:05:11.050
+Primitives improves reliability without
+swapping models.
+
+00:05:21.900 --> 00:05:26.201
+Enforce permissions centrally in the
+harness—never bury approval rules inside
+
+00:05:26.201 --> 00:05:27.150
+individual tools.
+
+00:05:28.300 --> 00:05:32.756
+Section 38.8 delegates deep customs
+research to isolated sub-agents so tens of
+
+00:05:32.756 --> 00:05:36.640
+thousands of lookup tokens never pollute
+the parent agent's context.
+
+00:05:37.433 --> 00:05:41.957
+Follow this diagram to see how 38.8
+Delegation: Sub-Agents as Context
+
+00:05:41.957 --> 00:05:45.563
+Isolation improves reliability without
+swapping models.
+
+00:05:56.400 --> 00:06:00.589
+Use sub-agents for context isolation so
+messy intermediate lookups stay out of the
+
+00:06:00.589 --> 00:06:01.100
+main loop.
+
+00:06:02.267 --> 00:06:06.267
+Why can an overloaded generic tool hurt
+agent accuracy?
+
+00:06:13.667 --> 00:06:18.219
+Models pick focused, single-purpose tools
+with clear descriptions much more reliably
+
+00:06:18.219 --> 00:06:19.737
+than overloaded dispatchers.
+
+00:06:20.933 --> 00:06:25.573
+Section 38.9 builds the core experimental
+discipline of the chapter: compare models
+
+00:06:25.573 --> 00:06:29.933
+and harnesses in a controlled grid so you
+know what actually caused each gain.
+
+00:06:30.733 --> 00:06:35.737
+Follow this diagram to see how 38.9
+Harness Evaluation: Attributing Failure to
+
+00:06:35.737 --> 00:06:40.483
+the Model or the Scaffolding improves
+reliability without swapping models.
+
+00:06:51.333 --> 00:06:56.011
+Never ship two experimental changes at
+once—run the model-vs-harness grid to
+
+00:06:56.011 --> 00:06:57.303
+attribute real gains.
+
+00:06:58.467 --> 00:07:03.708
+Section 38.10 enforces one crisp migration
+rule: change the model and nothing else,
+
+00:07:03.708 --> 00:07:07.307
+measure cleanly, and tune the harness in a
+separate step.
+
+00:07:08.100 --> 00:07:12.842
+Follow this diagram to see how 38.10
+Migrating Models Under a Frozen Harness
+
+00:07:12.842 --> 00:07:15.650
+improves reliability without swapping
+models.
+
+00:07:26.500 --> 00:07:30.509
+Upgrade the model under a completely
+frozen harness before tuning a single line
+
+00:07:30.509 --> 00:07:31.270
+of scaffolding.
+
+00:07:32.433 --> 00:07:35.273
+What is the rule for migrating an agent to
+a new model?
+
+00:07:42.667 --> 00:07:46.985
+Keep the harness completely frozen, swap
+only the model, measure, and tune
+
+00:07:46.985 --> 00:07:48.327
+scaffolding separately.
+
+00:07:49.533 --> 00:07:54.389
+Section 38.11 breaks down full per-
+resolution economics across main loops,
+
+00:07:54.389 --> 00:07:57.043
+sub-agents, shaping calls, and tool APIs.
+
+00:07:58.167 --> 00:08:03.228
+Price the entire harness—main loop, sub-
+agents, shaping, and tools—per successful
+
+00:08:03.228 --> 00:08:03.907
+resolution.
+
+00:08:05.067 --> 00:08:09.977
+What's New in 2025–2026 notes how harness
+engineering graduated from framework
+
+00:08:09.977 --> 00:08:13.377
+chatter into a named, measured engineering
+discipline.
+
+00:08:14.500 --> 00:08:18.870
+Treat your agent harness as a core
+engineered product with its own owner and
+
+00:08:18.870 --> 00:08:19.330
+metrics.
+
+00:08:20.500 --> 00:08:24.049
+The Principal Architect's Perspective
+observes that teams fixate on model
+
+00:08:24.049 --> 00:08:27.987
+identity while treating the harness as
+plumbing—missing huge reliability and cost
+
+00:08:27.987 --> 00:08:28.230
+wins.
+
+00:08:29.367 --> 00:08:33.376
+Review the harness with the same rigor you
+give the model—it drives just as much
+
+00:08:33.376 --> 00:08:33.827
+behavior.
+
+00:08:35.000 --> 00:08:39.289
+The interview section walks through
+L1-to-L5 harness interview questions from
+
+00:08:39.289 --> 00:08:42.130
+core definitions to diagnosing failure
+attribution.
+
+00:08:43.267 --> 00:08:47.306
+Lead harness interview answers with clear
+ownership, isolated experiments, and
+
+00:08:47.306 --> 00:08:48.497
+measurable cost impact.
+
+00:08:49.667 --> 00:08:54.459
+Chapter 38 v1 concludes with Rotterdam's
+core lesson: owning the loop, context,
+
+00:08:54.459 --> 00:08:59.129
+tools, and permissions unlocks massive
+reliability and cost wins on the exact
+
+00:08:59.129 --> 00:08:59.797
+same model.
+
+00:09:00.933 --> 00:09:05.181
+Before waiting for the next flagship
+model, measure and repair the four seams
+
+00:09:05.181 --> 00:09:06.063
+of your harness.
+
+00:09:07.233 --> 00:09:13.990
+Lock Chapter 38 v1 in with L-C-T-P: Loop
+control, Context shaping, Tool clarity,
+
+00:09:13.990 --> 00:09:15.763
+and Permission gates.
+
+00:09:16.367 --> 00:09:20.747
+Say L-C-T-P back: Loop, Context, Tools,
+Permissions.

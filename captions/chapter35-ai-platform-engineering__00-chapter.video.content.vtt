@@ -1,0 +1,2392 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.018
+Welcome to Chapter 35: AI Platform
+Engineering — Building the Internal
+
+00:00:05.018 --> 00:00:10.052
+Developer Platform. Across 28 sections and
+all 112 book diagrams, we will walk
+
+00:00:10.052 --> 00:00:14.957
+through every core mechanism, failure
+mode, and architectural decision, with
+
+00:00:14.957 --> 00:00:18.700
+spaced recall checks and a chapter memory
+hook at the end.
+
+00:00:19.200 --> 00:00:23.981
+Chapter 35 opens on Monday morning with
+Maya Chen staring at a roster of twenty-
+
+00:00:23.981 --> 00:00:28.582
+two product teams. Every team calls a
+language model and wants the exact same
+
+00:00:28.582 --> 00:00:33.244
+four shared rails—proving why one Internal
+Developer Platform beats twenty-two
+
+00:00:33.244 --> 00:00:34.140
+private copies.
+
+00:00:34.933 --> 00:00:39.381
+Follow Maya's week building a self-service
+AI Internal Developer Platform for twenty-
+
+00:00:39.381 --> 00:00:40.323
+two product teams.
+
+00:00:50.833 --> 00:00:55.159
+Take a look at this diagram from the book
+on 35.0 The Story That Frames This
+
+00:00:55.159 --> 00:00:59.882
+Chapter. It traces the flow starting at A
+twenty-third flat asks to move in, moving
+
+00:00:59.882 --> 00:01:04.321
+through Standard plan — lock, meter,
+valve, contact?, and ending at A flat the
+
+00:01:04.321 --> 00:01:08.703
+manager can stand behind. Notice how each
+step connects directly to the next.
+
+00:01:19.200 --> 00:01:23.381
+Take a look at this diagram from the book
+on 35.0 The Story That Frames This
+
+00:01:23.381 --> 00:01:27.728
+Chapter. It traces the flow starting at A
+new AI service wants to take traffic,
+
+00:01:27.728 --> 00:01:32.404
+moving through Template 2 steps, 0.5 days,
+and ending at 1 of 8 controls, 9.5 days to
+
+00:01:32.404 --> 00:01:35.650
+repair. Notice how each step connects
+directly to the next.
+
+00:01:46.133 --> 00:01:50.518
+Take a look at this diagram from the book
+on 35.0 The Story That Frames This
+
+00:01:50.518 --> 00:01:54.960
+Chapter. It traces the flow starting at
+Copying a neighbour leaves 5 controls
+
+00:01:54.960 --> 00:01:59.691
+missing, moving through A template, 35.1,
+and ending at Block at admission, 35.13.
+
+00:01:59.691 --> 00:02:02.633
+Notice how each step connects directly to
+the next.
+
+00:02:13.133 --> 00:02:17.097
+Take a look at this diagram from the book
+on 35.0 The Story That Frames This
+
+00:02:17.097 --> 00:02:21.166
+Chapter. It traces the flow starting at
+Plan as data titles, questions, homes,
+
+00:02:21.166 --> 00:02:25.443
+moving through Check — no gap, no repeat,
+homes real, and ending at A reviewer, an
+
+00:02:25.443 --> 00:02:29.563
+incident and a bill decide. Notice how
+each step connects directly to the next.
+
+00:02:40.067 --> 00:02:44.379
+Take a look at this diagram from the book
+on 35.0 The Story That Frames This
+
+00:02:44.379 --> 00:02:49.089
+Chapter. It traces the flow starting at A
+company that calls models, moving through
+
+00:02:49.089 --> 00:02:53.685
+Many teams, services or providers?, and
+ending at Change one thing, count before,
+
+00:02:53.685 --> 00:02:56.977
+after. Notice how each step connects
+directly to the next.
+
+00:03:07.800 --> 00:03:13.264
+Stop twenty-two teams from rebuilding the
+same keys, budgets, and safety rails—build
+
+00:03:13.264 --> 00:03:13.980
+one AI IDP.
+
+00:03:15.133 --> 00:03:20.019
+Chapter 35's quick-reference table defines
+nineteen platform engineering terms—from
+
+00:03:20.019 --> 00:03:24.846
+Internal Developer Platform, Golden Path,
+Paved Road, and Developer Portal through
+
+00:03:24.846 --> 00:03:29.261
+Virtual Keys, Showback, Chargeback,
+Cognitive Load, Inner Source, and DORA-
+
+00:03:29.261 --> 00:03:29.673
+for-AI.
+
+00:03:30.800 --> 00:03:36.426
+Master these nineteen platform terms from
+Golden Paths and virtual keys to showback
+
+00:03:36.426 --> 00:03:37.510
+and DORA-for-AI.
+
+00:03:38.667 --> 00:03:43.057
+Chapter 35's four overview diagrams map
+the whole IDP on one page: eighteen
+
+00:03:43.057 --> 00:03:47.624
+sections across five questions, where
+every guard sits on a new service's path
+
+00:03:47.624 --> 00:03:50.727
+to traffic, the measured proofs, and
+Friday's review.
+
+00:03:51.533 --> 00:03:56.303
+Keep this five-question platform map in
+view as every shared capability connects.
+
+00:04:06.800 --> 00:04:12.343
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:12.343 --> 00:04:17.681
+starting at A new AI service, moving
+through Template with 8 controls 35.1 and
+
+00:04:17.681 --> 00:04:23.087
+35.5, and ending at Upgrades, retirements
+35.15 and 35.16. Notice how each step
+
+00:04:23.087 --> 00:04:25.140
+connects directly to the next.
+
+00:04:35.633 --> 00:04:40.401
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:40.401 --> 00:04:44.933
+starting at Would a new team start
+safely?, moving through Template 0.5 days,
+
+00:04:44.933 --> 00:04:49.583
+8 of 8 controls, scratch 13.0, F1, and
+ending at Each number is declared, not a
+
+00:04:49.583 --> 00:04:53.703
+field measurement. Notice how each step
+connects directly to the next.
+
+00:05:04.200 --> 00:05:08.337
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:05:08.337 --> 00:05:12.372
+starting at A candidate design, moving
+through Ten review checks — does it pass
+
+00:05:12.372 --> 00:05:16.407
+all?, and ending at Fix the design, review
+again. Notice how each step connects
+
+00:05:16.407 --> 00:05:17.480
+directly to the next.
+
+00:05:28.300 --> 00:05:32.284
+Design your IDP so every new service
+inherits all required controls
+
+00:05:32.284 --> 00:05:33.770
+automatically on day one.
+
+00:05:34.933 --> 00:05:39.490
+Section 35.1 proves why twenty-two teams
+cannot each build their own AI plumbing.
+
+00:05:39.490 --> 00:05:43.877
+Comparing three routes across 40 new
+services shows that starting from a paved
+
+00:05:43.877 --> 00:05:48.602
+template ships all eight required controls
+on the very first call with zero retrofit
+
+00:05:48.602 --> 00:05:48.883
+bill.
+
+00:05:49.667 --> 00:05:53.822
+Make the golden-path template the easiest
+path so every new service launches with
+
+00:05:53.822 --> 00:05:54.797
+all eight controls.
+
+00:06:05.300 --> 00:06:09.568
+Take a look at this diagram from the book
+on 35.1 What an AI Platform Is and Why
+
+00:06:09.568 --> 00:06:13.837
+Twenty-Two Teams Cannot Each Build. It
+traces the flow starting at Product team,
+
+00:06:13.837 --> 00:06:17.785
+moving through Business logic and user
+features, and ending at Golden path
+
+00:06:17.785 --> 00:06:22.000
+templates and the evaluation harness.
+Notice how each step connects directly to
+
+00:06:22.000 --> 00:06:22.480
+the next.
+
+00:06:32.967 --> 00:06:38.464
+Take a look at this diagram from the book
+on 35.1 What an AI Platform Is and Why
+
+00:06:38.464 --> 00:06:44.030
+Twenty-Two Teams Cannot Each Build. It
+traces the flow starting at New AI feature
+
+00:06:44.030 --> 00:06:49.596
+kickoff, moving through Paved road fill in
+three fields, and ending at First call
+
+00:06:49.596 --> 00:06:55.368
+after 13.0 days, then 9.5 days of repairs.
+Notice how each step connects directly to
+
+00:06:55.368 --> 00:06:55.987
+the next.
+
+00:07:06.500 --> 00:07:12.339
+Take a look at this diagram from the book
+on 35.1 What an AI Platform Is and Why
+
+00:07:12.339 --> 00:07:17.667
+Twenty-Two Teams Cannot Each Build. It
+traces the flow starting at 40 new
+
+00:07:17.667 --> 00:07:23.652
+services, 50 percent from template, moving
+through 20 from the template 20 x 0.5 =
+
+00:07:23.652 --> 00:07:29.710
+10.0 days, and ending at At 80 percent —
+154.0 and 48 missing. Notice how each step
+
+00:07:29.710 --> 00:07:31.900
+connects directly to the next.
+
+00:07:42.400 --> 00:07:47.274
+Take a look at this diagram from the book
+on 35.1 What an AI Platform Is and Why
+
+00:07:47.274 --> 00:07:52.209
+Twenty-Two Teams Cannot Each Build. It
+traces the flow starting at How many teams
+
+00:07:52.209 --> 00:07:56.900
+make model calls?, moving through Fewer
+than 8?, and ending at Then price the
+
+00:07:56.900 --> 00:08:01.652
+platform — fixed cost sets the line.
+Notice how each step connects directly to
+
+00:08:01.652 --> 00:08:02.200
+the next.
+
+00:08:13.033 --> 00:08:17.647
+Make the safe paved road the fastest route
+to production so every service starts
+
+00:08:17.647 --> 00:08:18.223
+compliant.
+
+00:08:19.400 --> 00:08:23.709
+Section 35.2 breaks the AI Internal
+Developer Platform into four layers that
+
+00:08:23.709 --> 00:08:28.018
+change at four different speeds—each on
+its own release pipeline so updating
+
+00:08:28.018 --> 00:08:31.930
+templates or portal pages never disrupts
+core gateway infrastructure.
+
+00:08:32.733 --> 00:08:36.964
+Split your IDP into four layers on
+separate pipelines so each evolves at its
+
+00:08:36.964 --> 00:08:37.743
+natural speed.
+
+00:08:48.233 --> 00:08:52.457
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:08:52.457 --> 00:08:56.627
+traces the flow starting at Product
+engineer, moving through Layer 4 — portal
+
+00:08:56.627 --> 00:09:01.176
+click New service, and ending at Capacity
+that scales. Notice how each step connects
+
+00:09:01.176 --> 00:09:02.313
+directly to the next.
+
+00:09:12.800 --> 00:09:17.356
+Take a look at this diagram from the book
+on 35.2 The Four-Layer AI IDP —
+
+00:09:17.356 --> 00:09:22.599
+Structuring the Platform So It Scales. It
+traces the flow starting at A template fix
+
+00:09:22.599 --> 00:09:27.780
+is ready on a Monday, moving through Own
+pipeline or the train?, and ending at Same
+
+00:09:27.780 --> 00:09:32.648
+fix, same team, 44.5 days later. Notice
+how each step connects directly to the
+
+00:09:32.648 --> 00:09:32.960
+next.
+
+00:09:43.467 --> 00:09:48.216
+Take a look at this diagram from the book
+on 35.2 The Four-Layer AI IDP —
+
+00:09:48.216 --> 00:09:53.682
+Structuring the Platform So It Scales. It
+traces the flow starting at How big is the
+
+00:09:53.682 --> 00:09:58.952
+platform team?, moving through More than
+about 50 engineers?, and ending at Check
+
+00:09:58.952 --> 00:10:04.157
+the boundary in the imports. Notice how
+each step connects directly to the next.
+
+00:10:15.000 --> 00:10:21.171
+Structure your AI IDP in four independent
+layers so every layer ships at its own
+
+00:10:21.171 --> 00:10:22.020
+safe speed.
+
+00:10:23.200 --> 00:10:27.970
+Why does starting new AI services from a
+golden-path template beat DIY or copy-
+
+00:10:27.970 --> 00:10:29.660
+paste across forty services?
+
+00:10:37.067 --> 00:10:41.475
+Because DIY and copy-paste accumulate
+heavy security, billing, and observability
+
+00:10:41.475 --> 00:10:45.993
+retrofit bills, whereas the golden-path
+template ships all eight required controls
+
+00:10:45.993 --> 00:10:47.867
+on the very first production call.
+
+00:10:49.067 --> 00:10:54.001
+Section 35.3 places the LLM gateway as the
+single choke point for all twenty-two
+
+00:10:54.001 --> 00:10:59.058
+teams. Refusals happen before any provider
+call is billed, vendor keys stay hidden
+
+00:10:59.058 --> 00:11:02.697
+behind virtual keys, and every request
+writes a tagged row.
+
+00:11:03.500 --> 00:11:08.263
+Put one LLM gateway in front of all
+twenty-two teams to unify virtual keys,
+
+00:11:08.263 --> 00:11:09.660
+refusals, and tagging.
+
+00:11:20.167 --> 00:11:25.719
+Take a look at this diagram from the book
+on 35.3 The LLM Gateway — One Choke Point,
+
+00:11:25.719 --> 00:11:31.271
+Many Benefits. It traces the flow starting
+at 22 services, moving through 15 use the
+
+00:11:31.271 --> 00:11:36.559
+platform client, and ending at 7 break on
+the day. Notice how each step connects
+
+00:11:36.559 --> 00:11:37.947
+directly to the next.
+
+00:11:48.433 --> 00:11:53.825
+Take a look at this diagram from the book
+on 35.3 The LLM Gateway — One Choke Point,
+
+00:11:53.825 --> 00:11:59.088
+Many Benefits. It traces the flow starting
+at 60 of 100 units spent 5 calls arrive
+
+00:11:59.088 --> 00:12:04.286
+together, moving through Which rule checks
+them?, and ending at Retry wave of 2 1
+
+00:12:04.286 --> 00:12:08.843
+admitted, spend 96. Notice how each step
+connects directly to the next.
+
+00:12:19.333 --> 00:12:24.298
+Take a look at this diagram from the book
+on 35.3 The LLM Gateway — One Choke Point,
+
+00:12:24.298 --> 00:12:29.322
+Many Benefits. It traces the flow starting
+at Day 0 7 services around, moving through
+
+00:12:29.322 --> 00:12:33.873
+Template carries the virtual key, and
+ending at 0 around the platform. Notice
+
+00:12:33.873 --> 00:12:36.473
+how each step connects directly to the
+next.
+
+00:12:46.967 --> 00:12:51.737
+Take a look at this diagram from the book
+on 35.3 The LLM Gateway — One Choke Point,
+
+00:12:51.737 --> 00:12:56.394
+Many Benefits. It traces the flow starting
+at A team calls a model, moving through
+
+00:12:56.394 --> 00:13:01.050
+More than three teams share the platform?,
+and ending at Gateway is the only road.
+
+00:13:01.050 --> 00:13:03.947
+Notice how each step connects directly to
+the next.
+
+00:13:14.767 --> 00:13:19.892
+Give every team virtual keys behind one
+LLM gateway so refusals and tagging happen
+
+00:13:19.892 --> 00:13:20.767
+automatically.
+
+00:13:21.933 --> 00:13:26.880
+Section 35.4 builds AI FinOps from
+showback to chargeback. Across 200,000
+
+00:13:26.880 --> 00:13:32.504
+units of model spend and 120,000 units of
+shared platform cost, publish transparent
+
+00:13:32.504 --> 00:13:36.773
+showback reports teams recognize before
+gating real chargeback.
+
+00:13:37.567 --> 00:13:41.939
+Start with transparent showback covering
+direct and shared costs, and gate
+
+00:13:41.939 --> 00:13:43.417
+chargeback on data trust.
+
+00:13:53.933 --> 00:13:59.404
+Take a look at this diagram from the book
+on 35.4 FinOps for AI — From Showback to
+
+00:13:59.404 --> 00:14:04.674
+Chargeback. It traces the flow starting at
+120000 shared units 6 teams, equal =
+
+00:14:04.674 --> 00:14:10.011
+20000, moving through Equal split gap 0,
+and ending at Cutting tokens lowers the
+
+00:14:10.011 --> 00:14:13.813
+bill. Notice how each step connects
+directly to the next.
+
+00:14:24.300 --> 00:14:31.242
+Take a look at this diagram from the book
+on 35.4 FinOps for AI — From Showback to
+
+00:14:31.242 --> 00:14:38.185
+Chargeback. It traces the flow starting at
+Marketing true bill 72000 units, moving
+
+00:14:38.185 --> 00:14:44.788
+through Tags on 40 percent 28800 units
+tagged, and ending at Disputes +13455.5
+
+00:14:44.788 --> 00:14:50.630
+support +12776.3. Notice how each step
+connects directly to the next.
+
+00:15:01.133 --> 00:15:06.645
+Take a look at this diagram from the book
+on 35.4 FinOps for AI — From Showback to
+
+00:15:06.645 --> 00:15:12.292
+Chargeback. It traces the flow starting at
+Instrument tags from the key, rows add to
+
+00:15:12.292 --> 00:15:17.804
+the bill, moving through Showback a report
+per team, no money moves, and ending at
+
+00:15:17.804 --> 00:15:23.383
+Chargeback live, subsidy named. Notice how
+each step connects directly to the next.
+
+00:15:33.867 --> 00:15:38.682
+Take a look at this diagram from the book
+on 35.4 FinOps for AI — From Showback to
+
+00:15:38.682 --> 00:15:43.673
+Chargeback. It traces the flow starting at
+A month closes, moving through Do the rows
+
+00:15:43.673 --> 00:15:48.195
+add up to the bill?, and ending at
+Chargeback may start. Notice how each step
+
+00:15:48.195 --> 00:15:49.957
+connects directly to the next.
+
+00:16:00.800 --> 00:16:05.404
+Allocate direct and shared AI costs
+transparently via showback first, then
+
+00:16:05.404 --> 00:16:06.960
+gate chargeback on trust.
+
+00:16:08.133 --> 00:16:12.825
+Section 35.5 pairs Backstage with the
+Golden Path. Seeing 36 of 40 new services
+
+00:16:12.825 --> 00:16:17.220
+registered is only the top of the
+funnel—track real end-to-end golden-path
+
+00:16:17.220 --> 00:16:20.723
+adoption and fix template friction
+wherever teams drop off.
+
+00:16:21.533 --> 00:16:25.471
+Make the right thing the easy thing in
+Backstage, and measure real funnel
+
+00:16:25.471 --> 00:16:27.143
+completion beyond registration.
+
+00:16:37.633 --> 00:16:42.531
+Take a look at this diagram from the book
+on 35.5 Backstage and the Golden Path —
+
+00:16:42.531 --> 00:16:47.489
+Making the Right Thing the Easy. It traces
+the flow starting at 40 new services in
+
+00:16:47.489 --> 00:16:52.568
+the year, moving through Registered 36 of
+40, and ending at Within two versions 7 of
+
+00:16:52.568 --> 00:16:55.893
+40. Notice how each step connects directly
+to the next.
+
+00:17:06.400 --> 00:17:11.376
+Take a look at this diagram from the book
+on 35.5 Backstage and the Golden Path —
+
+00:17:11.376 --> 00:17:16.106
+Making the Right Thing the Easy. It traces
+the flow starting at 22 teams, one
+
+00:17:16.106 --> 00:17:21.204
+template, moving through 1 hour to extend
+81.8 percent stay, and ending at 18 of 22
+
+00:17:21.204 --> 00:17:26.180
+register and build their own. Notice how
+each step connects directly to the next.
+
+00:17:36.667 --> 00:17:41.545
+Take a look at this diagram from the book
+on What the template gives on day one. It
+
+00:17:41.545 --> 00:17:46.365
+traces the flow starting at Golden path
+template 2 steps, 0.5 days, moving through
+
+00:17:46.365 --> 00:17:51.009
+8 of 8 controls in place, and ending at
+9.5 more days to add the missing seven.
+
+00:17:51.009 --> 00:17:54.007
+Notice how each step connects directly to
+the next.
+
+00:18:04.500 --> 00:18:09.753
+Take a look at this diagram from the book
+on 35.5 Backstage and the Golden Path —
+
+00:18:09.753 --> 00:18:14.877
+Making the Right Thing the Easy. It traces
+the flow starting at More than about
+
+00:18:14.877 --> 00:18:20.325
+twenty teams?, moving through One README,
+a folder of templates, a chat channel, and
+
+00:18:20.325 --> 00:18:25.708
+ending at Portal, template and a catalog
+with owners. Notice how each step connects
+
+00:18:25.708 --> 00:18:27.070
+directly to the next.
+
+00:18:37.900 --> 00:18:42.471
+Make the golden path the fastest route in
+Backstage and track real funnel
+
+00:18:42.471 --> 00:18:43.160
+completion.
+
+00:18:44.333 --> 00:18:47.956
+Why should an AI platform start with
+FinOps showback before turning on
+
+00:18:47.956 --> 00:18:49.043
+automated chargeback?
+
+00:18:56.433 --> 00:19:00.252
+Because teams need time to inspect,
+recognize, and trust direct token and
+
+00:19:00.252 --> 00:19:03.913
+shared-cost allocations before real budget
+dollars move automatically.
+
+00:19:05.100 --> 00:19:10.028
+Section 35.6 measures platform health
+across 60 deploy events of 12 active
+
+00:19:10.028 --> 00:19:15.155
+services. Track DORA-for-AI metrics
+alongside developer cognitive load so you
+
+00:19:15.155 --> 00:19:19.750
+earn voluntary adoption with evidence
+rather than executive mandates.
+
+00:19:20.567 --> 00:19:25.373
+Measure DORA-for-AI speed and developer
+cognitive load to prove your platform
+
+00:19:25.373 --> 00:19:26.747
+genuinely helps teams.
+
+00:19:37.233 --> 00:19:42.704
+Take a look at this diagram from the book
+on 35.6 Measuring the Platform — DORA-for-
+
+00:19:42.704 --> 00:19:47.785
+AI and the Cognitive-Load North. It traces
+the flow starting at Eight platform
+
+00:19:47.785 --> 00:19:52.995
+metrics four inside, four outside, moving
+through Throughput frequency 1.2, lead
+
+00:19:52.995 --> 00:19:57.946
+16.3 h, and ending at One inside, one
+outside. Notice how each step connects
+
+00:19:57.946 --> 00:19:59.313
+directly to the next.
+
+00:20:09.800 --> 00:20:14.795
+Take a look at this diagram from the book
+on 35.6 Measuring the Platform — DORA-for-
+
+00:20:14.795 --> 00:20:19.730
+AI and the Cognitive-Load North. It traces
+the flow starting at Month 9, no mandate
+
+00:20:19.730 --> 00:20:24.427
+13 registered, 13 weekly, moving through
+Month 12, no mandate 18 registered, 18
+
+00:20:24.427 --> 00:20:29.481
+weekly, and ending at Same 18 weekly users
+at month 12. Notice how each step connects
+
+00:20:29.481 --> 00:20:30.730
+directly to the next.
+
+00:20:41.233 --> 00:20:45.254
+Take a look at this diagram from the book
+on The cognitive-load north star. It
+
+00:20:45.254 --> 00:20:49.275
+traces the flow starting at Quarterly
+question to the 22 teams, moving through
+
+00:20:49.275 --> 00:20:53.450
+How many steps did your last AI feature
+take?, and ending at Roadmap for the next
+
+00:20:53.450 --> 00:20:56.543
+quarter. Notice how each step connects
+directly to the next.
+
+00:21:07.033 --> 00:21:11.322
+Take a look at this diagram from the book
+on 35.6 Measuring the Platform — DORA-for-
+
+00:21:11.322 --> 00:21:15.458
+AI and the Cognitive-Load North. It traces
+the flow starting at Is there a deploy
+
+00:21:15.458 --> 00:21:19.440
+record to compute from?, moving through
+Start recording events before choosing
+
+00:21:19.440 --> 00:21:23.627
+metrics, and ending at Publish it with its
+range, its count and its window. Notice
+
+00:21:23.627 --> 00:21:25.873
+how each step connects directly to the
+next.
+
+00:21:36.700 --> 00:21:40.980
+Track DORA-for-AI and cognitive load so
+teams choose your platform because it
+
+00:21:40.980 --> 00:21:41.980
+makes them faster.
+
+00:21:43.133 --> 00:21:48.006
+Section 35.7 scales the AI platform from
+22 to 1,000 engineers by separating what
+
+00:21:48.006 --> 00:21:52.758
+must be up on the hot path—gateway and
+identity—from beside-the-path components
+
+00:21:52.758 --> 00:21:54.803
+like portals, judges, and billing.
+
+00:21:55.600 --> 00:22:00.599
+Keep portals, async judges, and billing
+off the live hot path so your platform
+
+00:22:00.599 --> 00:22:01.560
+scales cleanly.
+
+00:22:12.067 --> 00:22:16.774
+Take a look at this diagram from the book
+on 35.7 Production Architecture and
+
+00:22:16.774 --> 00:22:21.419
+Scaling — From 22 to 1,000 Engineers. It
+traces the flow starting at Gateway
+
+00:22:21.419 --> 00:22:26.126
+0.9990, moving through Multiply the three
+links, and ending at Worse than the
+
+00:22:26.126 --> 00:22:30.467
+weakest link 99.90. Notice how each step
+connects directly to the next.
+
+00:22:40.967 --> 00:22:46.946
+Take a look at this diagram from the book
+on What moving a component onto the path
+
+00:22:46.946 --> 00:22:53.071
+would cost. It traces the flow starting at
+As declared 107.9 minutes, moving through
+
+00:22:53.071 --> 00:22:58.978
+Add catalog read 323.4 minutes, and ending
+at All six on the path 1176.6 minutes.
+
+00:22:58.978 --> 00:23:02.697
+Notice how each step connects directly to
+the next.
+
+00:23:13.200 --> 00:23:17.591
+Take a look at this diagram from the book
+on 35.7 Production Architecture and
+
+00:23:17.591 --> 00:23:22.268
+Scaling — From 22 to 1,000 Engineers. It
+traces the flow starting at Is the answer
+
+00:23:22.268 --> 00:23:26.374
+wrong or unsafe without it?, moving
+through On the path fail closed, and
+
+00:23:26.374 --> 00:23:30.822
+ending at Count dropped calls and alert on
+them. Notice how each step connects
+
+00:23:30.822 --> 00:23:32.020
+directly to the next.
+
+00:23:42.533 --> 00:23:46.987
+Take a look at this diagram from the book
+on The four pressure points of the earlier
+
+00:23:46.987 --> 00:23:50.910
+edition. It traces the flow starting at
+Growth from 22 teams to a thousand
+
+00:23:50.910 --> 00:23:54.939
+engineers, moving through Gateway
+throughput, and ending at Split by trigger
+
+00:23:54.939 --> 00:23:58.703
+champions in teams. Notice how each step
+connects directly to the next.
+
+00:24:09.200 --> 00:24:13.401
+Take a look at this diagram from the book
+on 35.7 Production Architecture and
+
+00:24:13.401 --> 00:24:17.601
+Scaling — From 22 to 1,000 Engineers. It
+traces the flow starting at Platform
+
+00:24:17.601 --> 00:24:22.129
+product manager, moving through Platform
+core 10 engineers, and ending at About 100
+
+00:24:22.129 --> 00:24:25.730
+product teams. Notice how each step
+connects directly to the next.
+
+00:24:36.567 --> 00:24:41.239
+Scale from 22 to 1,000 engineers by
+keeping your live hot path lean and
+
+00:24:41.239 --> 00:24:42.687
+everything else async.
+
+00:24:43.867 --> 00:24:47.967
+Which platform components belong on the
+live request hot path, and which must stay
+
+00:24:47.967 --> 00:24:48.767
+beside the path?
+
+00:24:56.167 --> 00:25:00.647
+Only the gateway, identity checks, and
+active model routing sit on the hot path;
+
+00:25:00.647 --> 00:25:05.295
+developer portals, async quality judges,
+and FinOps billing stay beside the path so
+
+00:25:05.295 --> 00:25:07.087
+blips never affect live traffic.
+
+00:25:08.300 --> 00:25:12.692
+Section 35.8 delivers security, PII
+protection, and EU AI Act compliance by
+
+00:25:12.692 --> 00:25:17.495
+default. Applying every rule in a fixed
+order at the gateway lets twenty-two teams
+
+00:25:17.495 --> 00:25:20.130
+inherit audit-ready protection
+automatically.
+
+00:25:20.933 --> 00:25:25.679
+Enforce PII masking, injection screening,
+and compliance logging in fixed order at
+
+00:25:25.679 --> 00:25:26.373
+the gateway.
+
+00:25:36.867 --> 00:25:41.390
+Take a look at this diagram from the book
+on 35.8 Security, PII, and EU AI Act
+
+00:25:41.390 --> 00:25:46.146
+Compliance by Default. It traces the flow
+starting at Spread setup, moving through
+
+00:25:46.146 --> 00:25:51.075
+31 places hold a live key, and ending at A
+departure — revoke one virtual key. Notice
+
+00:25:51.075 --> 00:25:53.627
+how each step connects directly to the
+next.
+
+00:26:04.133 --> 00:26:09.408
+Take a look at this diagram from the book
+on 35.8 Security, PII, and EU AI Act
+
+00:26:09.408 --> 00:26:14.954
+Compliance by Default. It traces the flow
+starting at What does a false block cost
+
+00:26:14.954 --> 00:26:20.635
+here?, moving through Block high 0.8 — 13
+stopped, 0 blocked, and ending at Size the
+
+00:26:20.635 --> 00:26:26.045
+review queue before turning it on. Notice
+how each step connects directly to the
+
+00:26:26.045 --> 00:26:26.383
+next.
+
+00:26:36.867 --> 00:26:41.846
+Take a look at this diagram from the book
+on 35.8 Security, PII, and EU AI Act
+
+00:26:41.846 --> 00:26:46.954
+Compliance by Default. It traces the flow
+starting at Record 0 flag, prev start,
+
+00:26:46.954 --> 00:26:52.189
+moving through Record 1 block, prev r0,
+and ending at Verification stops at record
+
+00:26:52.189 --> 00:26:55.637
+1. Notice how each step connects directly
+to the next.
+
+00:27:06.133 --> 00:27:11.162
+Take a look at this diagram from the book
+on 35.8 Security, PII, and EU AI Act
+
+00:27:11.162 --> 00:27:16.514
+Compliance by Default. It traces the flow
+starting at Platform owns, moving through
+
+00:27:16.514 --> 00:27:21.994
+Provider key custody and virtual keys, and
+ending at Human-review screens. Notice how
+
+00:27:21.994 --> 00:27:24.573
+each step connects directly to the next.
+
+00:27:35.400 --> 00:27:40.757
+Deliver security and EU AI Act compliance
+by default through fixed-order gateway
+
+00:27:40.757 --> 00:27:41.360
+controls.
+
+00:27:42.533 --> 00:27:46.951
+Section 35.9 stops the noisy neighbor
+problem when a marketing batch job hits a
+
+00:27:46.951 --> 00:27:51.201
+shared provider limit. Give production
+teams guaranteed quota shares and let
+
+00:27:51.201 --> 00:27:54.723
+batch jobs borrow idle capacity only when
+it is genuinely free.
+
+00:27:55.533 --> 00:28:00.035
+Combine guaranteed tenant shares with
+preemptible idle borrowing to stop noisy
+
+00:28:00.035 --> 00:28:01.073
+neighbors cleanly.
+
+00:28:11.567 --> 00:28:16.008
+Take a look at this diagram from the book
+on 35.9 Tenant Quotas: Guaranteed Shares,
+
+00:28:16.008 --> 00:28:20.075
+Borrowing and the Noisy Neighbour. It
+traces the flow starting at One shared
+
+00:28:20.075 --> 00:28:24.355
+pool, moving through Everyone is cut by
+the same share, and ending at Hurts only
+
+00:28:24.355 --> 00:28:28.529
+the one that asked for too much. Notice
+how each step connects directly to the
+
+00:28:28.529 --> 00:28:28.797
+next.
+
+00:28:39.300 --> 00:28:44.272
+Take a look at this diagram from the book
+on 35.9 Tenant Quotas: Guaranteed Shares,
+
+00:28:44.272 --> 00:28:48.885
+Borrowing and the Noisy Neighbour. It
+traces the flow starting at Limit — 600
+
+00:28:48.885 --> 00:28:53.618
+thousand tokens in the minute, moving
+through Floors served first — 530 in all,
+
+00:28:53.618 --> 00:28:58.470
+and ending at Nobody else is short. Notice
+how each step connects directly to the
+
+00:28:58.470 --> 00:28:58.770
+next.
+
+00:29:09.267 --> 00:29:13.443
+Take a look at this diagram from the book
+on 35.9 Tenant Quotas: Guaranteed Shares,
+
+00:29:13.443 --> 00:29:17.469
+Borrowing and the Noisy Neighbour. It
+traces the flow starting at Do two or more
+
+00:29:17.469 --> 00:29:21.596
+tenants share one limit?, moving through
+One pool is enough — watch the limit, and
+
+00:29:21.596 --> 00:29:25.370
+ending at Count the short minutes per
+tenant. Notice how each step connects
+
+00:29:25.370 --> 00:29:26.427
+directly to the next.
+
+00:29:37.267 --> 00:29:41.510
+Stop noisy neighbors with guaranteed
+shares for live traffic and preemptible
+
+00:29:41.510 --> 00:29:42.627
+borrowing for batch.
+
+00:29:43.800 --> 00:29:49.646
+Section 35.10 turns the developer catalog
+into a live dependency graph. Registering
+
+00:29:49.646 --> 00:29:55.139
+models, prompts, tools, and routes as
+linked entities lets a retirement notice
+
+00:29:55.139 --> 00:29:58.520
+on model 2 name every affected owner in
+seconds.
+
+00:29:59.333 --> 00:30:04.641
+Link models, prompts, tools, and routes in
+your catalog graph so blast-radius queries
+
+00:30:04.641 --> 00:30:05.453
+take seconds.
+
+00:30:15.967 --> 00:30:20.943
+Take a look at this diagram from the book
+on 35.10 The Catalog as a Dependency
+
+00:30:20.943 --> 00:30:25.601
+Graph: Models, Prompts, Tools and. It
+traces the flow starting at Model 2
+
+00:30:25.601 --> 00:30:30.323
+retires, moving through Route 2, and
+ending at Blast radius — 20 services.
+
+00:30:30.323 --> 00:30:33.577
+Notice how each step connects directly to
+the next.
+
+00:30:44.067 --> 00:30:48.762
+Take a look at this diagram from the book
+on The upstream link: why the second block
+
+00:30:48.762 --> 00:30:53.346
+exists. It traces the flow starting at A
+missing edge, moving through Where in the
+
+00:30:53.346 --> 00:30:57.930
+graph is it?, and ending at Review first —
+check every route. Notice how each step
+
+00:30:57.930 --> 00:30:59.607
+connects directly to the next.
+
+00:31:10.100 --> 00:31:14.612
+Take a look at this diagram from the book
+on 35.10 The Catalog as a Dependency
+
+00:31:14.612 --> 00:31:19.182
+Graph: Models, Prompts, Tools and. It
+traces the flow starting at More than one
+
+00:31:19.182 --> 00:31:23.926
+service shares a model or prompt?, moving
+through A table in the README — service,
+
+00:31:23.926 --> 00:31:28.496
+model, owner, and ending at Add the log
+first, then trust the graph. Notice how
+
+00:31:28.496 --> 00:31:30.810
+each step connects directly to the next.
+
+00:31:41.633 --> 00:31:45.466
+Turn your service catalog into a
+dependency graph so retirement notices
+
+00:31:45.466 --> 00:31:46.923
+find every owner instantly.
+
+00:31:48.100 --> 00:31:51.930
+How do guaranteed quota shares with
+preemptible idle borrowing stop a
+
+00:31:51.930 --> 00:31:55.150
+marketing batch job from starving live
+production traffic?
+
+00:32:02.567 --> 00:32:07.324
+Guaranteed floors protect production
+tenants' tokens-per-minute capacity, while
+
+00:32:07.324 --> 00:32:11.540
+batch jobs borrow unused quota
+opportunistically and yield immediately
+
+00:32:11.540 --> 00:32:13.407
+whenever live traffic needs it.
+
+00:32:14.600 --> 00:32:19.811
+Section 35.11 manages company-wide token
+budgets so nobody hits a surprise cutoff
+
+00:32:19.811 --> 00:32:25.023
+on day 26. Split monthly budgets into team
+shares plus a central reserve, and run
+
+00:32:25.023 --> 00:32:27.210
+daily burn forecasts to act early.
+
+00:32:28.000 --> 00:32:32.749
+Pair team budget shares with daily burn
+forecasts and a central reserve to avoid
+
+00:32:32.749 --> 00:32:33.640
+day-26 cutoffs.
+
+00:32:44.133 --> 00:32:48.974
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:32:48.974 --> 00:32:54.062
+traces the flow starting at Equal split
+forecast — all teams alike, moving through
+
+00:32:54.062 --> 00:32:58.965
+4 of 8 cut off 4425 unserved 3711 unused,
+and ending at Stranded budget is what
+
+00:32:58.965 --> 00:33:03.743
+separates the three rows. Notice how each
+step connects directly to the next.
+
+00:33:14.233 --> 00:33:19.946
+Take a look at this diagram from the book
+on The identity behind the table. It
+
+00:33:19.946 --> 00:33:25.805
+traces the flow starting at Demand of 8
+teams 26714 units, moving through Budget
+
+00:33:25.805 --> 00:33:31.298
+26000 units, and ending at fraud 95,
+payouts 788, risk 1750, coaching 1078.
+
+00:33:31.298 --> 00:33:35.033
+Notice how each step connects directly to
+the next.
+
+00:33:45.533 --> 00:33:50.086
+Take a look at this diagram from the book
+on Forecasts: the knob that matters more
+
+00:33:50.086 --> 00:33:54.084
+than the reserve. It traces the flow
+starting at Is the budget below the
+
+00:33:54.084 --> 00:33:58.692
+expected demand?, moving through Any rule
+works; keep a warning, and ending at Last
+
+00:33:58.692 --> 00:34:02.967
+month's share plus a reserve, sized by a
+sweep. Notice how each step connects
+
+00:34:02.967 --> 00:34:04.133
+directly to the next.
+
+00:34:14.633 --> 00:34:19.019
+Take a look at this diagram from the book
+on 35.11 Company Budgets: Shares,
+
+00:34:19.019 --> 00:34:23.580
+Forecasts and a Reserve. It traces the
+flow starting at A day's demand for one
+
+00:34:23.580 --> 00:34:27.966
+team, moving through Take what the
+allowance covers, and ending at Wait for
+
+00:34:27.966 --> 00:34:31.533
+tomorrow. Notice how each step connects
+directly to the next.
+
+00:34:42.367 --> 00:34:46.979
+Prevent day-26 budget cliffs with team
+shares, daily burn forecasts, and an
+
+00:34:46.979 --> 00:34:48.517
+explicit central reserve.
+
+00:34:49.700 --> 00:34:54.823
+Section 35.12 reconciles monthly token
+bills for finance. Map provider invoices
+
+00:34:54.823 --> 00:35:00.010
+into standard FOCUS columns, join gateway
+tags to produce one line per team, and
+
+00:35:00.010 --> 00:35:02.280
+shrink the untagged bucket to zero.
+
+00:35:03.067 --> 00:35:07.276
+Normalize token bills with FOCUS columns
+and drive your untagged spend bucket down
+
+00:35:07.276 --> 00:35:07.687
+to zero.
+
+00:35:18.200 --> 00:35:23.743
+Take a look at this diagram from the book
+on 35.12 Reading a Token Bill: FOCUS
+
+00:35:23.743 --> 00:35:29.642
+Columns, Tags and the Untagged Bucket. It
+traces the flow starting at Bill — 280850
+
+00:35:29.642 --> 00:35:35.540
+units, moving through Output tokens 188280
+units, 67.0 percent, and ending at Saved
+
+00:35:35.540 --> 00:35:41.155
+against fresh prices 41130 units. Notice
+how each step connects directly to the
+
+00:35:41.155 --> 00:35:41.510
+next.
+
+00:35:52.000 --> 00:35:57.455
+Take a look at this diagram from the book
+on 35.12 Reading a Token Bill: FOCUS
+
+00:35:57.455 --> 00:36:03.120
+Columns, Tags and the Untagged Bucket. It
+traces the flow starting at Marketing —
+
+00:36:03.120 --> 00:36:08.504
+154900 units 0.0 percent cached, moving
+through fast — 2900, and ending at 6M
+
+00:36:08.504 --> 00:36:13.190
+output — 48000. Notice how each step
+connects directly to the next.
+
+00:36:23.700 --> 00:36:27.904
+Take a look at this diagram from the book
+on The untagged bucket is a measurement.
+
+00:36:27.904 --> 00:36:32.262
+It traces the flow starting at Is untagged
+cost above 10 percent of the bill?, moving
+
+00:36:32.262 --> 00:36:36.467
+through Review the tag schema — who is not
+tagging, why, and ending at Spread by a
+
+00:36:36.467 --> 00:36:40.569
+declared key and say so on the report.
+Notice how each step connects directly to
+
+00:36:40.569 --> 00:36:41.030
+the next.
+
+00:36:51.533 --> 00:36:55.790
+Take a look at this diagram from the book
+on 35.12 Reading a Token Bill: FOCUS
+
+00:36:55.790 --> 00:37:00.047
+Columns, Tags and the Untagged Bucket. It
+traces the flow starting at Usage by
+
+00:37:00.047 --> 00:37:04.686
+bucket, tier and direction, moving through
+Build one row per nonzero combination, and
+
+00:37:04.686 --> 00:37:08.997
+ending at Compare with the kit and with
+the bill. Notice how each step connects
+
+00:37:08.997 --> 00:37:10.143
+directly to the next.
+
+00:37:20.967 --> 00:37:24.635
+Use FOCUS billing columns and tagged
+virtual keys so every dollar on the
+
+00:37:24.635 --> 00:37:25.807
+invoice maps to a team.
+
+00:37:26.967 --> 00:37:31.333
+Why should models, prompts, MCP tools, and
+gateway routes be modeled as linked
+
+00:37:31.333 --> 00:37:33.237
+entities in the developer catalog?
+
+00:37:40.633 --> 00:37:44.955
+Because turning the catalog into a
+dependency graph lets a model deprecation
+
+00:37:44.955 --> 00:37:49.333
+or security notice identify every affected
+service and team owner in seconds.
+
+00:37:50.533 --> 00:37:56.489
+Section 35.13 governs growing agent tools
+across twenty-two teams. Replace ad-hoc
+
+00:37:56.489 --> 00:38:02.666
+approvals with a central MCP registry and
+an automated admission baseline that holds
+
+00:38:02.666 --> 00:38:06.563
+any tool missing schema pins, auth, or
+audit logging.
+
+00:38:07.367 --> 00:38:12.375
+Put a central MCP registry and a blocking
+admission baseline in front of every new
+
+00:38:12.375 --> 00:38:13.047
+agent tool.
+
+00:38:23.533 --> 00:38:28.054
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:38:28.054 --> 00:38:32.691
+traces the flow starting at One agent
+tool, moving through 1 Who owns it and who
+
+00:38:32.691 --> 00:38:37.502
+is paged?, and ending at All six — admit.
+Notice how each step connects directly to
+
+00:38:37.502 --> 00:38:38.023
+the next.
+
+00:38:48.533 --> 00:38:53.686
+Take a look at this diagram from the book
+on 35.13 Admitting Agent Tools: The MCP
+
+00:38:53.686 --> 00:38:58.903
+Registry and a Baseline That Blocks. It
+traces the flow starting at A tool fails a
+
+00:38:58.903 --> 00:39:04.056
+rule, moving through Advisory report — a
+line in a file, and ending at 0 live, 80
+
+00:39:04.056 --> 00:39:07.873
+waiting. Notice how each step connects
+directly to the next.
+
+00:39:18.367 --> 00:39:23.069
+Take a look at this diagram from the book
+on 35.13 Admitting Agent Tools: The MCP
+
+00:39:23.069 --> 00:39:27.770
+Registry and a Baseline That Blocks. It
+traces the flow starting at ticket-search
+
+00:39:27.770 --> 00:39:32.356
+asks to go live, moving through Scopes
+narrow?, and ending at Held until fixed.
+
+00:39:32.356 --> 00:39:35.317
+Notice how each step connects directly to
+the next.
+
+00:39:45.833 --> 00:39:50.377
+Take a look at this diagram from the book
+on 35.13 Admitting Agent Tools: The MCP
+
+00:39:50.377 --> 00:39:54.865
+Registry and a Baseline That Blocks. It
+traces the flow starting at Can the tool
+
+00:39:54.865 --> 00:39:59.296
+write anything?, moving through Block on
+all six rules, with a waiver path, and
+
+00:39:59.296 --> 00:40:04.008
+ending at Report only, no production data.
+Notice how each step connects directly to
+
+00:40:04.008 --> 00:40:04.513
+the next.
+
+00:40:15.000 --> 00:40:19.599
+Take a look at this diagram from the book
+on Where the gate sits in the platform. It
+
+00:40:19.599 --> 00:40:24.144
+traces the flow starting at ToolEntry with
+recorded facts, moving through failing —
+
+00:40:24.144 --> 00:40:28.360
+six checks, list of rule indices, and
+ending at Decision text returned to the
+
+00:40:28.360 --> 00:40:31.590
+caller. Notice how each step connects
+directly to the next.
+
+00:40:42.100 --> 00:40:46.633
+Take a look at this diagram from the book
+on 35.13 Admitting Agent Tools: The MCP
+
+00:40:46.633 --> 00:40:50.999
+Registry and a Baseline That Blocks. It
+traces the flow starting at Is there a
+
+00:40:50.999 --> 00:40:55.588
+named reviewer and a fix for each rule?,
+moving through Build the fast path first;
+
+00:40:55.588 --> 00:41:00.121
+warn in the meantime, and ending at README
+line — owner and date. Notice how each
+
+00:41:00.121 --> 00:41:02.080
+step connects directly to the next.
+
+00:41:12.900 --> 00:41:17.391
+Govern agent tool sprawl with a central
+MCP registry and a baseline that blocks
+
+00:41:17.391 --> 00:41:18.130
+unsafe tools.
+
+00:41:19.300 --> 00:41:24.088
+How do FOCUS columns and an explicit
+untagged bucket reconcile a raw provider
+
+00:41:24.088 --> 00:41:26.140
+invoice into team showback lines?
+
+00:41:33.533 --> 00:41:38.059
+Normalize multi-provider bills into FOCUS
+columns, join virtual-key tags to
+
+00:41:38.059 --> 00:41:43.128
+attribute spend per team, and expose every
+untagged dollar in a visible bucket until
+
+00:41:43.128 --> 00:41:44.093
+it reaches zero.
+
+00:41:45.300 --> 00:41:51.122
+Section 35.14 turns maturity scoring into
+a practical quarterly planning tool. With
+
+00:41:51.122 --> 00:41:56.663
+12 engineer-weeks a quarter across five
+platform aspects, respect prerequisites
+
+00:41:56.663 --> 00:42:00.240
+first so every funded investment compounds
+cleanly.
+
+00:42:01.033 --> 00:42:05.745
+Use a five-aspect maturity table and honor
+prerequisites to allocate quarterly
+
+00:42:05.745 --> 00:42:07.073
+platform weeks wisely.
+
+00:42:17.567 --> 00:42:22.000
+Take a look at this diagram from the book
+on The repair, in plain language. It
+
+00:42:22.000 --> 00:42:26.320
+traces the flow starting at Investment
+level 2 to 3, moving through Target —
+
+00:42:26.320 --> 00:42:30.697
+level 3 for all five, and ending at
+Measurement level 1 to 3. Notice how each
+
+00:42:30.697 --> 00:42:32.687
+step connects directly to the next.
+
+00:42:43.200 --> 00:42:48.088
+Take a look at this diagram from the book
+on Where the prerequisite comes from. It
+
+00:42:48.088 --> 00:42:53.096
+traces the flow starting at Measurement 1
+to 2 4 weeks, moving through Adoption 2 to
+
+00:42:53.096 --> 00:42:58.043
+3 4 weeks, and ending at Not in the plan.
+Notice how each step connects directly to
+
+00:42:58.043 --> 00:42:58.580
+the next.
+
+00:43:09.067 --> 00:43:14.330
+Take a look at this diagram from the book
+on 35.14 Maturity as a Planning Tool: Five
+
+00:43:14.330 --> 00:43:19.280
+Aspects, One Prerequisite. It traces the
+flow starting at Quarter 1 — 12 weeks,
+
+00:43:19.280 --> 00:43:24.105
+moving through Buy adoption 1 to 2 4
+weeks, 8 left, and ending at Adoption at
+
+00:43:24.105 --> 00:43:28.617
+target in quarter 1. Notice how each step
+connects directly to the next.
+
+00:43:39.133 --> 00:43:44.036
+Take a look at this diagram from the book
+on 35.14 Maturity as a Planning Tool: Five
+
+00:43:44.036 --> 00:43:48.880
+Aspects, One Prerequisite. It traces the
+flow starting at 4 weeks a quarter, moving
+
+00:43:48.880 --> 00:43:53.666
+through Adoption slips from quarter 2 to
+3; 2 of 5, and ending at The prerequisite
+
+00:43:53.666 --> 00:43:58.393
+costs more as budget shrinks. Notice how
+each step connects directly to the next.
+
+00:44:08.900 --> 00:44:13.594
+Take a look at this diagram from the book
+on 35.14 Maturity as a Planning Tool: Five
+
+00:44:13.594 --> 00:44:18.176
+Aspects, One Prerequisite. It traces the
+flow starting at More candidate work than
+
+00:44:18.176 --> 00:44:22.479
+engineer-weeks?, moving through Keep a
+short ordered list, and ending at Plan
+
+00:44:22.479 --> 00:44:26.837
+with prices, gains and a review day.
+Notice how each step connects directly to
+
+00:44:26.837 --> 00:44:27.340
+the next.
+
+00:44:38.167 --> 00:44:42.600
+Turn maturity scores into a fundable
+quarterly schedule by fixing foundational
+
+00:44:42.600 --> 00:44:43.737
+prerequisites first.
+
+00:44:44.900 --> 00:44:49.225
+Section 35.15 builds the platform
+dependency calendar. Track every model,
+
+00:44:49.225 --> 00:44:53.847
+runtime, and controller support-end date
+in one place and work backward to set
+
+00:44:53.847 --> 00:44:57.520
+mandatory migration start days before
+emergencies ever happen.
+
+00:44:58.333 --> 00:45:03.080
+Keep one dependency calendar so every
+support-end date becomes an early, calm
+
+00:45:03.080 --> 00:45:04.313
+migration start day.
+
+00:45:14.800 --> 00:45:18.771
+Take a look at this diagram from the book
+on 35.15 The Dependency Calendar:
+
+00:45:18.771 --> 00:45:22.953
+Retirements the Platform Must Schedule. It
+traces the flow starting at Hard end
+
+00:45:22.953 --> 00:45:27.295
+(ingress controller, moving through Date
+is on a page, and ending at Ask — on what
+
+00:45:27.295 --> 00:45:31.530
+day do we stop speaking it?. Notice how
+each step connects directly to the next.
+
+00:45:42.033 --> 00:45:47.290
+Take a look at this diagram from the book
+on 35.15 The Dependency Calendar:
+
+00:45:47.290 --> 00:45:52.757
+Retirements the Platform Must Schedule. It
+traces the flow starting at Ingress
+
+00:45:52.757 --> 00:45:58.364
+controller done day 9, 209 late, moving
+through Gateway image day 14 against 60,
+
+00:45:58.364 --> 00:46:03.831
+and ending at Two rows miss in the same
+quarter. Notice how each step connects
+
+00:46:03.831 --> 00:46:05.303
+directly to the next.
+
+00:46:15.800 --> 00:46:20.312
+Take a look at this diagram from the book
+on 35.15 The Dependency Calendar:
+
+00:46:20.312 --> 00:46:25.366
+Retirements the Platform Must Schedule. It
+traces the flow starting at More than one
+
+00:46:25.366 --> 00:46:30.059
+dependency or more than one team?, moving
+through A list in the README — date,
+
+00:46:30.059 --> 00:46:34.993
+reader, owner, and ending at A board with
+a review day and a quarterly sum. Notice
+
+00:46:34.993 --> 00:46:37.640
+how each step connects directly to the
+next.
+
+00:46:48.467 --> 00:46:53.056
+Turn every support-end date into an early
+start day on one shared platform
+
+00:46:53.056 --> 00:46:54.297
+dependency calendar.
+
+00:46:55.467 --> 00:47:00.655
+Section 35.16 solves day-two fleet
+upgrades across forty services. Merging a
+
+00:47:00.655 --> 00:47:05.570
+fix into a template only helps future
+services—keep core rails in shared
+
+00:47:05.570 --> 00:47:10.691
+versioned packages, roll out automated
+PRs, and enforce template retirement
+
+00:47:10.691 --> 00:47:11.237
+windows.
+
+00:47:12.033 --> 00:47:16.590
+Propagate template fixes across your fleet
+with shared packages, automated PRs, and
+
+00:47:16.590 --> 00:47:17.633
+retirement windows.
+
+00:47:28.133 --> 00:47:32.771
+Take a look at this diagram from the book
+on 35.16 Upgrading Forty Services:
+
+00:47:32.771 --> 00:47:37.593
+Template Updates and Retirement Policy. It
+traces the flow starting at Template
+
+00:47:37.593 --> 00:47:42.231
+change, moving through Scaffolded copy
+(team owns it, and ending at Platform
+
+00:47:42.231 --> 00:47:47.174
+keeps control, one mistake reaches all.
+Notice how each step connects directly to
+
+00:47:47.174 --> 00:47:47.723
+the next.
+
+00:47:58.233 --> 00:48:03.260
+Take a look at this diagram from the book
+on 35.16 Upgrading Forty Services:
+
+00:48:03.260 --> 00:48:08.882
+Template Updates and Retirement Policy. It
+traces the flow starting at Announced in a
+
+00:48:08.882 --> 00:48:14.041
+channel, moving through Day 30 — 16 of 40,
+and ending at Day 180 — 40 of 40, 0
+
+00:48:14.041 --> 00:48:17.943
+behind. Notice how each step connects
+directly to the next.
+
+00:48:28.433 --> 00:48:32.799
+Take a look at this diagram from the book
+on 35.16 Upgrading Forty Services:
+
+00:48:32.799 --> 00:48:37.568
+Template Updates and Retirement Policy. It
+traces the flow starting at Pull request
+
+00:48:37.568 --> 00:48:42.278
+opened by the platform for a fix?, moving
+through Never merge — ask the owner, and
+
+00:48:42.278 --> 00:48:46.817
+ending at Merge, announce, record in the
+catalog. Notice how each step connects
+
+00:48:46.817 --> 00:48:48.023
+directly to the next.
+
+00:48:58.533 --> 00:49:03.467
+Take a look at this diagram from the book
+on 35.16 Upgrading Forty Services:
+
+00:49:03.467 --> 00:49:08.466
+Template Updates and Retirement Policy. It
+traces the flow starting at Owners
+
+00:49:08.466 --> 00:49:13.984
+migrate, 90 day deadline, moving through 4
+past the deadline, and ending at 9.6 weeks
+
+00:49:13.984 --> 00:49:18.463
+a year, for ever. Notice how each step
+connects directly to the next.
+
+00:49:28.967 --> 00:49:33.668
+Take a look at this diagram from the book
+on 35.16 Upgrading Forty Services:
+
+00:49:33.668 --> 00:49:38.741
+Template Updates and Retirement Policy. It
+traces the flow starting at More than a
+
+00:49:38.741 --> 00:49:43.752
+handful of services from the template?,
+moving through Message the owners and fix
+
+00:49:43.752 --> 00:49:48.083
+them together, and ending at Merge
+backstop, hold rule, dated template
+
+00:49:48.083 --> 00:49:51.857
+versions. Notice how each step connects
+directly to the next.
+
+00:50:02.700 --> 00:50:07.439
+Keep forty services current with shared
+packages, automated upgrade PRs, and
+
+00:50:07.439 --> 00:50:09.060
+template retirement rules.
+
+00:50:10.233 --> 00:50:15.124
+Why does fixing a starter template not
+upgrade forty existing AI services, and
+
+00:50:15.124 --> 00:50:17.443
+how do you upgrade the fleet cleanly?
+
+00:50:24.833 --> 00:50:29.061
+Copy-pasted starter code drifts
+immediately after creation. Keep core
+
+00:50:29.061 --> 00:50:33.900
+rails in shared versioned packages, roll
+out automated upgrade PRs, and enforce
+
+00:50:33.900 --> 00:50:35.983
+clear template retirement windows.
+
+00:50:37.167 --> 00:50:43.269
+Section 35.17 looks at the people running
+the platform. Measure support hours across
+
+00:50:43.269 --> 00:50:49.227
+Team Topologies interaction modes, default
+to X-as-a-Service self-service, and use
+
+00:50:49.227 --> 00:50:52.787
+capacity thresholds to trigger clean team
+splits.
+
+00:50:53.600 --> 00:50:58.242
+Track support hours against capacity,
+default to X-as-a-Service, and split the
+
+00:50:58.242 --> 00:50:59.790
+team on measured triggers.
+
+00:51:10.300 --> 00:51:15.326
+Take a look at this diagram from the book
+on The trigger, read twice. It traces the
+
+00:51:15.326 --> 00:51:20.050
+flow starting at 6 engineers 6.2 percent,
+moving through Keep as one team, and
+
+00:51:20.050 --> 00:51:24.955
+ending at Keep one team and read again.
+Notice how each step connects directly to
+
+00:51:24.955 --> 00:51:25.500
+the next.
+
+00:51:36.000 --> 00:51:40.733
+Take a look at this diagram from the book
+on The platform team as a product team. It
+
+00:51:40.733 --> 00:51:45.240
+traces the flow starting at Does the team
+need a capability the platform lacks?,
+
+00:51:45.240 --> 00:51:49.917
+moving through Collaboration with a goal
+and an end date, and ending at Re-scope or
+
+00:51:49.917 --> 00:51:54.368
+stop; it is a cost with no asset. Notice
+how each step connects directly to the
+
+00:51:54.368 --> 00:51:54.650
+next.
+
+00:52:05.133 --> 00:52:10.007
+Take a look at this diagram from the book
+on 35.17 Platform Team Capacity:
+
+00:52:10.007 --> 00:52:15.474
+Interaction Modes and the Split Trigger.
+It traces the flow starting at One team of
+
+00:52:15.474 --> 00:52:20.940
+32 31 colleagues each 15.5 hours a week,
+moving through Over 30 percent three weeks
+
+00:52:20.940 --> 00:52:26.275
+running?, and ending at Inside — 7 x 0.5
+hours Across — 3 x 1.0 hours 6.5. Notice
+
+00:52:26.275 --> 00:52:29.173
+how each step connects directly to the
+next.
+
+00:52:39.667 --> 00:52:43.695
+Take a look at this diagram from the book
+on 35.17 Platform Team Capacity:
+
+00:52:43.695 --> 00:52:48.049
+Interaction Modes and the Split Trigger.
+It traces the flow starting at Does the
+
+00:52:48.049 --> 00:52:52.404
+platform team serve more teams than it
+has, moving through A shared calendar and
+
+00:52:52.404 --> 00:52:56.649
+a chat channel, and ending at Ask the
+engineers how the week feels. Notice how
+
+00:52:56.649 --> 00:52:58.827
+each step connects directly to the next.
+
+00:53:09.667 --> 00:53:14.200
+Default to self-service X-as-a-Service and
+let measured support hours trigger
+
+00:53:14.200 --> 00:53:15.437
+platform team splits.
+
+00:53:16.600 --> 00:53:22.011
+Section 35.18 delivers Friday's Platform
+Decision Record—locking Maya's week of
+
+00:53:22.011 --> 00:53:27.422
+four-layer IDP design, golden paths,
+tenant quotas, FOCUS FinOps, MCP admission
+
+00:53:27.422 --> 00:53:32.490
+baselines, and dependency calendars into
+one signed, script-checkable ADR.
+
+00:53:33.300 --> 00:53:38.840
+Lock your entire AI IDP contract into one
+signed ADR that automation can enforce.
+
+00:53:49.333 --> 00:53:54.457
+Take a look at this diagram from the book
+on 35.18 The Platform Decision Record:
+
+00:53:54.457 --> 00:53:59.580
+From Evidence to an ADR. It traces the
+flow starting at The option taken, moving
+
+00:53:59.580 --> 00:54:04.575
+through The option that lost, and ending
+at Add the weeks it takes to undo the
+
+00:54:04.575 --> 00:54:08.353
+choice. Notice how each step connects
+directly to the next.
+
+00:54:18.867 --> 00:54:24.412
+Take a look at this diagram from the book
+on What can be undone in a day, and what
+
+00:54:24.412 --> 00:54:29.957
+stays where it landed. It traces the flow
+starting at Seven choices 25.0 engineer-
+
+00:54:29.957 --> 00:54:35.232
+weeks, moving through Hard — 2 choices
+14.0 weeks, 56.0 percent, and ending at
+
+00:54:35.232 --> 00:54:40.777
+Both triggers have no reading. Notice how
+each step connects directly to the next.
+
+00:54:51.267 --> 00:54:56.206
+Take a look at this diagram from the book
+on 35.18 The Platform Decision Record:
+
+00:54:56.206 --> 00:55:01.022
+From Evidence to an ADR. It traces the
+flow starting at Ten review checks five
+
+00:55:01.022 --> 00:55:06.270
+designs, moving through No check passed by
+every design, and ending at Each check has
+
+00:55:06.270 --> 00:55:10.777
+a row where it fails. Notice how each step
+connects directly to the next.
+
+00:55:21.267 --> 00:55:26.010
+Take a look at this diagram from the book
+on 35.18 The Platform Decision Record:
+
+00:55:26.010 --> 00:55:30.754
+From Evidence to an ADR. It traces the
+flow starting at The page as data, moving
+
+00:55:30.754 --> 00:55:35.083
+through Guard, and ending at Each
+condition has an owner role and a test.
+
+00:55:35.083 --> 00:55:38.107
+Notice how each step connects directly to
+the next.
+
+00:55:48.600 --> 00:55:53.184
+Take a look at this diagram from the book
+on 35.18 The Platform Decision Record:
+
+00:55:53.184 --> 00:55:57.767
+From Evidence to an ADR. It traces the
+flow starting at Can the owner undo it in
+
+00:55:57.767 --> 00:56:02.293
+a day?, moving through A line in the
+repository with the flip value, and ending
+
+00:56:02.293 --> 00:56:06.877
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+00:56:06.877 --> 00:56:08.080
+directly to the next.
+
+00:56:18.900 --> 00:56:23.980
+Seal your AI platform contract in one
+signed, script-checkable Platform ADR.
+
+00:56:25.133 --> 00:56:29.498
+How does a platform team serving twenty-
+two product teams prevent ad-hoc support
+
+00:56:29.498 --> 00:56:31.383
+requests from starving its roadmap?
+
+00:56:38.800 --> 00:56:43.221
+Default to X-as-a-Service self-service,
+time-box facilitating and collaboration
+
+00:56:43.221 --> 00:56:47.138
+modes, and track support hours against
+capacity to trigger team splits
+
+00:56:47.138 --> 00:56:47.810
+objectively.
+
+00:56:49.000 --> 00:56:54.183
+What's New in 2025–2026 compares platform
+docs to an office noticeboard: permanent
+
+00:56:54.183 --> 00:56:58.417
+product principles endure, while
+Backstage, FOCUS, and MCP registry
+
+00:56:58.417 --> 00:57:02.020
+releases checked on 4 November 2026 carry
+explicit dates.
+
+00:57:02.833 --> 00:57:07.457
+Anchor your IDP on timeless principles and
+always verify check dates on external
+
+00:57:07.457 --> 00:57:07.803
+tools.
+
+00:57:18.300 --> 00:57:22.702
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:57:22.702 --> 00:57:26.999
+flow starting at A claim about a tool, a
+protocol or a date, moving through Did I
+
+00:57:26.999 --> 00:57:31.030
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+00:57:31.030 --> 00:57:34.000
+day. Notice how each step connects
+directly to the next.
+
+00:57:44.500 --> 00:57:50.226
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:57:50.226 --> 00:57:55.193
+flow starting at MCP specification,
+authorization, OTel MCP conventions,
+
+00:57:55.193 --> 00:58:00.850
+moving through 35.8 Security by default
+35.13 Admitting Agent Tools, and ending at
+
+00:58:00.850 --> 00:58:06.231
+35.5 Golden Path 35.16 Upgrading Forty
+Services. Notice how each step connects
+
+00:58:06.231 --> 00:58:07.680
+directly to the next.
+
+00:58:18.500 --> 00:58:23.909
+Keep permanent platform principles steady
+and always read the date on ecosystem
+
+00:58:23.909 --> 00:58:24.320
+specs.
+
+00:58:25.500 --> 00:58:29.999
+From the Principal Architect's
+perspective, audit every AI platform in
+
+00:58:29.999 --> 00:58:35.141
+five ordered checks: how a new service
+starts, how the bill reconciles, who gets
+
+00:58:35.141 --> 00:58:39.640
+permission, how big batch jobs behave, and
+the way out on retirements.
+
+00:58:40.433 --> 00:58:46.395
+Audit every AI platform in five steps: the
+start, the bill, the permission, the big
+
+00:58:46.395 --> 00:58:47.903
+job, and the way out.
+
+00:58:58.400 --> 00:59:04.160
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:59:04.160 --> 00:59:09.574
+traces the flow starting at Earlier
+perspective — twelve tools, moving through
+
+00:59:09.574 --> 00:59:15.334
+Reworked here — 35.18 and F14, and ending
+at A page that can be refused. Notice how
+
+00:59:15.334 --> 00:59:18.110
+each step connects directly to the next.
+
+00:59:28.600 --> 00:59:33.147
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:59:33.147 --> 00:59:37.470
+and what the page grants. It traces the
+flow starting at A platform decision,
+
+00:59:37.470 --> 00:59:41.905
+moving through A setting you can change in
+a week?, and ending at Who reads the
+
+00:59:41.905 --> 00:59:45.330
+trigger?. Notice how each step connects
+directly to the next.
+
+00:59:56.167 --> 01:00:01.360
+Audit every AI platform in five checks:
+start, bill, permission, big job, and way
+
+01:00:01.360 --> 01:00:01.617
+out.
+
+01:00:02.767 --> 01:00:07.751
+Chapter 35 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:00:07.751 --> 01:00:12.736
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:00:12.736 --> 01:00:15.897
+modes, and measurements for AI platform
+engineering.
+
+01:00:17.033 --> 01:00:22.161
+Thirty L1-to-L5 questions sharpen your
+instincts on golden paths, FOCUS FinOps,
+
+01:00:22.161 --> 01:00:23.653
+quotas, and team scale.
+
+01:00:24.833 --> 01:00:30.272
+Every figure Maya brings to Priya's review
+comes from runnable offline toys—testing
+
+01:00:30.272 --> 01:00:35.384
+three onboarding routes, noisy-tenant
+quotas, shared-cost keys, five adoption-
+
+01:00:35.384 --> 01:00:40.233
+funnel counts, sixty deploy events,
+support hours, and MCP tool baselines.
+
+01:00:41.033 --> 01:00:45.428
+Run the local platform kit to verify
+onboarding routes, noisy-tenant quotas,
+
+01:00:45.428 --> 01:00:46.873
+FinOps, and support load.
+
+01:00:57.367 --> 01:01:01.938
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:01:01.938 --> 01:01:06.233
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:01:06.233 --> 01:01:10.639
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:01:10.639 --> 01:01:12.567
+step connects directly to the next.
+
+01:01:23.067 --> 01:01:27.322
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:01:27.322 --> 01:01:31.372
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:01:31.372 --> 01:01:35.269
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:01:35.269 --> 01:01:36.807
+connects directly to the next.
+
+01:01:47.633 --> 01:01:52.742
+Run the deterministic platform kit locally
+to prove quotas, FinOps, adoption funnels,
+
+01:01:52.742 --> 01:01:53.823
+and team capacity.
+
+01:01:55.000 --> 01:01:59.627
+Chapter 35 closes at Priya's Friday
+review: shared keys, limits, costs,
+
+01:01:59.627 --> 01:02:04.384
+templates, tools, and retirement dates
+belong to nobody until an IDP owns
+
+01:02:04.384 --> 01:02:08.620
+them—making the safe golden path the
+fastest path for every team.
+
+01:02:09.433 --> 01:02:15.039
+Carry this AI Internal Developer Platform
+into Chapter 36 as we engineer distributed
+
+01:02:15.039 --> 01:02:15.773
+AI systems.
+
+01:02:26.600 --> 01:02:31.593
+Close Chapter 35 with one principle: own
+the shared rails as a product so every
+
+01:02:31.593 --> 01:02:33.300
+team ships safely and fast.
+
+01:02:34.467 --> 01:02:39.259
+Appendix 35A preserves the earlier first
+edition of Chapter 35—featuring Rania
+
+01:02:39.259 --> 01:02:43.928
+Khalil at ScaleFintech in Cairo, whose
+02:14 marketing batch job exhausted a
+
+01:02:43.928 --> 01:02:47.737
+shared provider ceiling—word for word as
+historical reference.
+
+01:02:48.867 --> 01:02:53.520
+Appendix 35A keeps the Rania Khalil and
+ScaleFintech edition whole—build from the
+
+01:02:53.520 --> 01:02:54.267
+main chapter.
+
+01:02:55.433 --> 01:03:00.812
+Appendix 35B timestamps all AI platform
+engineering references to 4 November 2026
+
+01:03:00.812 --> 01:03:06.124
+with Documented, Secondary, Observed, and
+Unverified labels. Pin your builds and
+
+01:03:06.124 --> 01:03:07.253
+verify live docs.
+
+01:03:08.400 --> 01:03:14.219
+Appendix 35B dates all platform references
+to 4 November 2026—pin builds and verify
+
+01:03:14.219 --> 01:03:14.990
+live specs.
+
+01:03:16.167 --> 01:03:21.382
+Lock Chapter 35 in with P-A-V-E-D: Pave
+golden paths across four decoupled layers,
+
+01:03:21.382 --> 01:03:26.469
+Attribute spend with FOCUS showback and
+budget reserves, Verify security PII and
+
+01:03:26.469 --> 01:03:31.684
+MCP tools by default, Enforce guaranteed
+quotas and catalog dependency graphs, and
+
+01:03:31.684 --> 01:03:36.835
+Drive adoption via DORA-for-AI and low
+cognitive load. Picture twenty-two product
+
+01:03:36.835 --> 01:03:41.796
+teams inheriting eight built-in controls
+on day one, keeping the live hot path
+
+01:03:41.796 --> 01:03:46.438
+lean, upgrading forty services through
+shared packages, and sealing every
+
+01:03:46.438 --> 01:03:49.237
+platform promise in one signed Platform
+ADR.
+
+01:03:49.833 --> 01:03:55.061
+Close your eyes and say P-A-V-E-D
+back—Pave golden paths, Attribute spend in
+
+01:03:55.061 --> 01:04:00.701
+FOCUS, Verify security and MCP baselines,
+Enforce quotas and catalog graphs, Drive
+
+01:04:00.701 --> 01:04:06.479
+adoption via DORA-for-AI and low cognitive
+load—and remember: make the safe path the
+
+01:04:06.479 --> 01:04:07.373
+fastest path.

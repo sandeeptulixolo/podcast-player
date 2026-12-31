@@ -1,0 +1,2402 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.019
+Welcome to Chapter 36: Distributed AI
+Systems. Across 30 sections and all 127
+
+00:00:06.019 --> 00:00:11.395
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:11.395 --> 00:00:17.273
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.273 --> 00:00:17.560
+end.
+
+00:00:18.067 --> 00:00:23.648
+Chapter 36 opens with Maya Chen's single-
+region platform meeting global users, data
+
+00:00:23.648 --> 00:00:26.837
+residency rules, and models too big for
+one GPU.
+
+00:00:27.633 --> 00:00:33.005
+Follow this diagram to see how 36.0 The
+Story That Frames This Chapter scales AI
+
+00:00:33.005 --> 00:00:35.623
+systems safely across regions and GPUs.
+
+00:00:46.133 --> 00:00:50.861
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:00:50.861 --> 00:00:56.024
+Chapter. It traces the flow starting at An
+order from a far town, moving through Is
+
+00:00:56.024 --> 00:01:00.813
+the nearest kitchen close enough?, and
+ending at An order the baker can stand
+
+00:01:00.813 --> 00:01:04.483
+behind. Notice how each step connects
+directly to the next.
+
+00:01:15.000 --> 00:01:19.387
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:01:19.387 --> 00:01:23.831
+Chapter. It traces the flow starting at A
+request arrives from a user, moving
+
+00:01:23.831 --> 00:01:28.506
+through Which regions are legal for it?,
+and ending at Served legally and as near
+
+00:01:28.506 --> 00:01:32.200
+as possible. Notice how each step connects
+directly to the next.
+
+00:01:42.700 --> 00:01:48.234
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:01:48.234 --> 00:01:54.131
+Chapter. It traces the flow starting at
+One region leaves 40 percent over 120 ms,
+
+00:01:54.131 --> 00:02:00.029
+moving through Three regions — 0 percent,
+36.1, and ending at Bounded queue — 0.0
+
+00:02:00.029 --> 00:02:04.980
+too late, 36.19. Notice how each step
+connects directly to the next.
+
+00:02:15.467 --> 00:02:20.091
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:02:20.091 --> 00:02:25.020
+Chapter. It traces the flow starting at
+Declared inputs km, rates, sizes, shares,
+
+00:02:25.020 --> 00:02:29.949
+moving through corpus.py — hashlib and
+math only, and ending at Not a measurement
+
+00:02:29.949 --> 00:02:34.757
+of a provider or a network. Notice how
+each step connects directly to the next.
+
+00:02:45.267 --> 00:02:49.967
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:02:49.967 --> 00:02:54.790
+Chapter. It traces the flow starting at
+Plan as data titles, questions, homes,
+
+00:02:54.790 --> 00:02:59.861
+moving through Check — no gap, no repeat,
+homes real, and ending at A reviewer, an
+
+00:02:59.861 --> 00:03:04.747
+incident and a bill decide. Notice how
+each step connects directly to the next.
+
+00:03:15.233 --> 00:03:19.625
+Take a look at this diagram from the book
+on 36.0 The Story That Frames This
+
+00:03:19.625 --> 00:03:24.306
+Chapter. It traces the flow starting at A
+service that runs in one region, moving
+
+00:03:24.306 --> 00:03:28.987
+through Can you name the driver in one
+sentence?, and ending at Change one thing,
+
+00:03:28.987 --> 00:03:33.263
+measure before, after. Notice how each
+step connects directly to the next.
+
+00:03:44.100 --> 00:03:50.064
+Never distribute for prestige—distribute
+only when latency, law, or GPU capacity
+
+00:03:50.064 --> 00:03:50.810
+forces it.
+
+00:03:51.967 --> 00:03:56.950
+The quick-reference jargon table updates
+24 distributed AI terms with kit-verified
+
+00:03:56.950 --> 00:03:57.497
+examples.
+
+00:03:58.633 --> 00:04:02.861
+Keep residency laws, consistency
+guarantees, and GPU parallelism terms
+
+00:04:02.861 --> 00:04:03.223
+sharp.
+
+00:04:04.400 --> 00:04:09.652
+Chapter 36's four overview diagrams map
+the full distributed AI architecture on
+
+00:04:09.652 --> 00:04:10.250
+one page.
+
+00:04:11.033 --> 00:04:15.930
+Follow this diagram to see how Chapter
+Diagrams scales AI systems safely across
+
+00:04:15.930 --> 00:04:16.983
+regions and GPUs.
+
+00:04:27.500 --> 00:04:32.469
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:32.469 --> 00:04:37.684
+starting at A user request, moving through
+Policy engine, default deny 36.2 and 36.3,
+
+00:04:37.684 --> 00:04:42.040
+and ending at An answer inside its
+deadline 36.19. Notice how each step
+
+00:04:42.040 --> 00:04:43.880
+connects directly to the next.
+
+00:04:54.367 --> 00:04:58.933
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:58.933 --> 00:05:03.329
+starting at Who is far from the model?,
+moving through One region — 40 percent
+
+00:05:03.329 --> 00:05:07.839
+over 120 ms; a too-small new, and ending
+at Each number is declared, not a field
+
+00:05:07.839 --> 00:05:11.447
+measurement. Notice how each step connects
+directly to the next.
+
+00:05:21.933 --> 00:05:26.487
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:05:26.487 --> 00:05:30.928
+starting at A candidate design, moving
+through Evidence from F1, F3, F7 and F13
+
+00:05:30.928 --> 00:05:35.425
+in hand?, and ending at Priya signs, with
+the conditions on the page. Notice how
+
+00:05:35.425 --> 00:05:37.673
+each step connects directly to the next.
+
+00:05:48.500 --> 00:05:52.368
+Read all four diagrams together to see how
+global routing and cluster internals
+
+00:05:52.368 --> 00:05:52.760
+connect.
+
+00:05:53.933 --> 00:05:58.623
+Section 36.1 shows the exact proof Maya
+runs before spending money on a second
+
+00:05:58.623 --> 00:05:59.043
+region.
+
+00:05:59.833 --> 00:06:04.327
+Follow this diagram to see how 36.1 Why
+Distribute At All — The Single-Region
+
+00:06:04.327 --> 00:06:07.653
+Ceiling scales AI systems safely across
+regions and GPUs.
+
+00:06:18.167 --> 00:06:22.692
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:06:22.692 --> 00:06:27.218
+traces the flow starting at One region
+serves everyone, moving through Latency
+
+00:06:27.218 --> 00:06:31.918
+distance sets a floor, and ending at 36.4
+and 36.6. Notice how each step connects
+
+00:06:31.918 --> 00:06:33.137
+directly to the next.
+
+00:06:43.633 --> 00:06:49.833
+Take a look at this diagram from the book
+on 36.1 Why Distribute At All — The
+
+00:06:49.833 --> 00:06:56.274
+Single-Region Ceiling. It traces the flow
+starting at One region us-east, moving
+
+00:06:56.274 --> 00:07:03.037
+through 40 percent over 120 ms mean 93.8,
+p95 175.0, and ending at Southeast Asia is
+
+00:07:03.037 --> 00:07:08.753
+still over, at 125. Notice how each step
+connects directly to the next.
+
+00:07:19.267 --> 00:07:25.256
+Take a look at this diagram from the book
+on 36.1 Why Distribute At All — The
+
+00:07:25.256 --> 00:07:31.556
+Single-Region Ceiling. It traces the flow
+starting at Before the move 145.0 ms at
+
+00:07:31.556 --> 00:07:37.700
+p95, moving through Capacity 85 queue
+599.1 ms, and ending at 57.0 ms — better.
+
+00:07:37.700 --> 00:07:41.667
+Notice how each step connects directly to
+the next.
+
+00:07:52.167 --> 00:07:56.559
+Take a look at this diagram from the book
+on 36.1 Why Distribute At All — The
+
+00:07:56.559 --> 00:08:00.895
+Single-Region Ceiling. It traces the flow
+starting at Cohort's measured 95th
+
+00:08:00.895 --> 00:08:04.946
+percentile, moving through Over the
+product's own limit?, and ending at
+
+00:08:04.946 --> 00:08:09.567
+Predict, move, measure again. Notice how
+each step connects directly to the next.
+
+00:08:20.400 --> 00:08:24.910
+Run the cohort latency table first before
+approving the bill for a second region.
+
+00:08:26.067 --> 00:08:31.337
+Section 36.2 builds a sovereignty registry
+jointly reviewed by legal and engineering.
+
+00:08:32.133 --> 00:08:37.202
+Follow this diagram to see how 36.2 The
+Sovereignty Map — Which Laws Force Which
+
+00:08:37.202 --> 00:08:40.813
+Regions scales AI systems safely across
+regions and GPUs.
+
+00:08:51.300 --> 00:08:55.782
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:08:55.782 --> 00:09:00.322
+traces the flow starting at Transfer
+conditions EU and EEA — 26 percent, moving
+
+00:09:00.322 --> 00:09:05.092
+through Check the conditions, then choose
+a region, and ending at Free to choose 51
+
+00:09:05.092 --> 00:09:08.540
+percent. Notice how each step connects
+directly to the next.
+
+00:09:19.033 --> 00:09:23.192
+Take a look at this diagram from the book
+on 36.2 The Sovereignty Map — Which Laws
+
+00:09:23.192 --> 00:09:27.046
+Force Which Regions. It traces the flow
+starting at Incoming request, moving
+
+00:09:27.046 --> 00:09:30.850
+through Jurisdiction of the user, and
+ending at Is that region deployed and
+
+00:09:30.850 --> 00:09:33.943
+healthy?. Notice how each step connects
+directly to the next.
+
+00:09:44.433 --> 00:09:49.560
+Take a look at this diagram from the book
+on 36.2 The Sovereignty Map — Which Laws
+
+00:09:49.560 --> 00:09:54.436
+Force Which Regions. It traces the flow
+starting at One region us-east, moving
+
+00:09:54.436 --> 00:09:59.687
+through 49 percent without a legal region
+deployed, and ending at The remainder is a
+
+00:09:59.687 --> 00:10:04.063
+business decision. Notice how each step
+connects directly to the next.
+
+00:10:14.567 --> 00:10:19.762
+Take a look at this diagram from the book
+on 36.2 The Sovereignty Map — Which Laws
+
+00:10:19.762 --> 00:10:24.703
+Force Which Regions. It traces the flow
+starting at Do you serve users in more
+
+00:10:24.703 --> 00:10:29.201
+than one jurisdiction?, moving through
+Does any rule name a region or a
+
+00:10:29.201 --> 00:10:33.953
+transfer?, and ending at Both owners
+review every change in Git. Notice how
+
+00:10:33.953 --> 00:10:36.487
+each step connects directly to the next.
+
+00:10:47.333 --> 00:10:51.323
+A legal residency constraint always
+overrides a faster routing path.
+
+00:10:52.500 --> 00:10:58.188
+Section 36.3 wires Open Policy Agent
+directly into the router so every request
+
+00:10:58.188 --> 00:10:59.500
+asks policy first.
+
+00:11:00.300 --> 00:11:05.509
+Follow this diagram to see how 36.3 Open
+Policy Agent — Compliance as Code at the
+
+00:11:05.509 --> 00:11:09.110
+Router scales AI systems safely across
+regions and GPUs.
+
+00:11:19.600 --> 00:11:24.448
+Take a look at this diagram from the book
+on 36.3 Open Policy Agent — Compliance as
+
+00:11:24.448 --> 00:11:28.653
+Code at the Router. It traces the flow
+starting at Three copies in three
+
+00:11:28.653 --> 00:11:33.442
+services, moving through A missed change
+keeps the old rule for months, and ending
+
+00:11:33.442 --> 00:11:38.173
+at So add default deny, tests and a staged
+rollout. Notice how each step connects
+
+00:11:38.173 --> 00:11:39.400
+directly to the next.
+
+00:11:49.900 --> 00:11:54.843
+Take a look at this diagram from the book
+on 36.3 Open Policy Agent — Compliance as
+
+00:11:54.843 --> 00:11:59.667
+Code at the Router. It traces the flow
+starting at A request that no rule covers,
+
+00:11:59.667 --> 00:12:04.491
+moving through What is the default?, and
+ending at 22 legal requests denied found
+
+00:12:04.491 --> 00:12:08.600
+by our own graph. Notice how each step
+connects directly to the next.
+
+00:12:19.100 --> 00:12:23.998
+Take a look at this diagram from the book
+on 36.3 Open Policy Agent — Compliance as
+
+00:12:23.998 --> 00:12:28.660
+Code at the Router. It traces the flow
+starting at Bad bundle published, moving
+
+00:12:28.660 --> 00:12:33.440
+through All at once — 100 percent for 10
+min, and ending at 15 denied. Notice how
+
+00:12:33.440 --> 00:12:35.800
+each step connects directly to the next.
+
+00:12:46.300 --> 00:12:51.311
+Take a look at this diagram from the book
+on polling. It traces the flow starting at
+
+00:12:51.311 --> 00:12:55.963
+Pull request edits data.json, moving
+through Tests in CI pass? names, registry
+
+00:12:55.963 --> 00:13:00.437
+match, and ending at Promote to all
+sidecars. Notice how each step connects
+
+00:13:00.437 --> 00:13:01.690
+directly to the next.
+
+00:13:12.200 --> 00:13:16.513
+Take a look at this diagram from the book
+on 36.3 Open Policy Agent — Compliance as
+
+00:13:16.513 --> 00:13:20.515
+Code at the Router. It traces the flow
+starting at Does more than one service
+
+00:13:20.515 --> 00:13:24.724
+decide where data may go?, moving through
+Do rules change more than a few times a
+
+00:13:24.724 --> 00:13:28.881
+year?, and ending at Time the rollback,
+including the poll. Notice how each step
+
+00:13:28.881 --> 00:13:30.440
+connects directly to the next.
+
+00:13:41.267 --> 00:13:45.662
+Put declarative deny-by-default compliance
+policy directly in front of regional
+
+00:13:45.662 --> 00:13:46.107
+routing.
+
+00:13:47.267 --> 00:13:53.119
+Section 36.4 balances active-active region
+count, failure headroom, and strict model
+
+00:13:53.119 --> 00:13:53.607
+parity.
+
+00:13:54.400 --> 00:13:59.571
+Follow this diagram to see how 36.4 Multi-
+Region Routing — Active-Active and Model
+
+00:13:59.571 --> 00:14:03.060
+Parity scales AI systems safely across
+regions and GPUs.
+
+00:14:13.567 --> 00:14:17.900
+Take a look at this diagram from the book
+on 36.4 Multi-Region Routing — Active-
+
+00:14:17.900 --> 00:14:22.016
+Active and Model Parity. It traces the
+flow starting at Single region 1200 a
+
+00:14:22.016 --> 00:14:26.241
+month, moving through Loses 300 a second
+until it returns, and ending at Loses
+
+00:14:26.241 --> 00:14:30.087
+1000, then nothing. Notice how each step
+connects directly to the next.
+
+00:14:40.600 --> 00:14:44.653
+Take a look at this diagram from the book
+on The closed form behind the half-
+
+00:14:44.653 --> 00:14:48.969
+headroom row. It traces the flow starting
+at Normal minute — 100 each capacity 150
+
+00:14:48.969 --> 00:14:53.338
+each, moving through Region 1 fails, and
+ending at But two regions are now at their
+
+00:14:53.338 --> 00:14:56.970
+limit — a second. Notice how each step
+connects directly to the next.
+
+00:15:07.467 --> 00:15:11.386
+Take a look at this diagram from the book
+on 36.4 Multi-Region Routing — Active-
+
+00:15:11.386 --> 00:15:15.306
+Active and Model Parity. It traces the
+flow starting at Hash of the weights file
+
+00:15:15.306 --> 00:15:19.470
+only, moving through Sees a different file
+— quantisation, and ending at Needs enough
+
+00:15:19.470 --> 00:15:23.586
+prompts and a tolerance for numeric noise.
+Notice how each step connects directly to
+
+00:15:23.586 --> 00:15:24.027
+the next.
+
+00:15:34.533 --> 00:15:38.781
+Take a look at this diagram from the book
+on 36.4 Multi-Region Routing — Active-
+
+00:15:38.781 --> 00:15:42.922
+Active and Model Parity. It traces the
+flow starting at Would a few minutes of
+
+00:15:42.922 --> 00:15:47.169
+outage a quarter be fine?, moving through
+Single region or cold standby, restore
+
+00:15:47.169 --> 00:15:51.151
+tested, and ending at Parity check after
+every deploy. Notice how each step
+
+00:15:51.151 --> 00:15:52.743
+connects directly to the next.
+
+00:16:03.567 --> 00:16:07.439
+Active-active routing only works when
+regions maintain both headroom and model
+
+00:16:07.439 --> 00:16:07.787
+parity.
+
+00:16:08.967 --> 00:16:12.207
+Why apply sovereignty before health checks
+on failover?
+
+00:16:19.600 --> 00:16:24.473
+Law always beats availability—never spill
+restricted data into an unauthorized
+
+00:16:24.473 --> 00:16:24.910
+region.
+
+00:16:26.100 --> 00:16:30.668
+Section 36.5 keeps retrieval close to
+serving GPUs while managing eventual
+
+00:16:30.668 --> 00:16:32.150
+consistency and deletes.
+
+00:16:32.967 --> 00:16:37.866
+Follow this diagram to see how 36.5 Vector
+Index Replication — Living With Eventual
+
+00:16:37.866 --> 00:16:41.467
+Consistency scales AI systems safely
+across regions and GPUs.
+
+00:16:51.967 --> 00:16:57.737
+Take a look at this diagram from the book
+on 36.5 Vector Index Replication — Living
+
+00:16:57.737 --> 00:17:03.439
+With Eventual Consistency. It traces the
+flow starting at Is a read of an old copy
+
+00:17:03.439 --> 00:17:09.279
+unsafe?, moving through Asynchronous 5 ms
+write 6.7 percent old reads, and ending at
+
+00:17:09.279 --> 00:17:14.911
+Do not replicate — read at the primary.
+Notice how each step connects directly to
+
+00:17:14.911 --> 00:17:15.537
+the next.
+
+00:17:26.033 --> 00:17:31.457
+Take a look at this diagram from the book
+on 36.5 Vector Index Replication — Living
+
+00:17:31.457 --> 00:17:36.553
+With Eventual Consistency. It traces the
+flow starting at Upsert v1 written at
+
+00:17:36.553 --> 00:17:42.042
+second 0, moving through Delete v2 written
+at second 100, and ending at v1 applied —
+
+00:17:42.042 --> 00:17:47.073
+deleted document is back. Notice how each
+step connects directly to the next.
+
+00:17:57.567 --> 00:18:02.953
+Take a look at this diagram from the book
+on 36.5 Vector Index Replication — Living
+
+00:18:02.953 --> 00:18:08.339
+With Eventual Consistency. It traces the
+flow starting at Life 0 hours 49 come back
+
+00:18:08.339 --> 00:18:13.725
+0.0 held, moving through Cheap and wrong,
+and ending at Needed life = longest delay
+
+00:18:13.725 --> 00:18:18.397
+you plan to survive. Notice how each step
+connects directly to the next.
+
+00:18:28.900 --> 00:18:34.130
+Take a look at this diagram from the book
+on 36.5 Vector Index Replication — Living
+
+00:18:34.130 --> 00:18:39.170
+With Eventual Consistency. It traces the
+flow starting at Event arrives op, doc,
+
+00:18:39.170 --> 00:18:44.337
+version, moving through Reap tombstones
+older than their life, and ending at Store
+
+00:18:44.337 --> 00:18:48.180
+the copy. Notice how each step connects
+directly to the next.
+
+00:18:58.667 --> 00:19:03.066
+Take a look at this diagram from the book
+on 36.5 Vector Index Replication — Living
+
+00:19:03.066 --> 00:19:07.359
+With Eventual Consistency. It traces the
+flow starting at Does the registry allow
+
+00:19:07.359 --> 00:19:11.599
+this region to hold it?, moving through
+Leave it out — read from a legal region,
+
+00:19:11.599 --> 00:19:15.627
+and ending at Write the conflict rule and
+a test first. Notice how each step
+
+00:19:15.627 --> 00:19:17.217
+connects directly to the next.
+
+00:19:28.067 --> 00:19:32.781
+Replicate vector indexes regionally and
+verify both replication lag and delete
+
+00:19:32.781 --> 00:19:33.507
+propagation.
+
+00:19:34.667 --> 00:19:39.179
+Section 36.6 puts law ahead of health
+checks so failover never creates a
+
+00:19:39.179 --> 00:19:40.307
+compliance breach.
+
+00:19:41.100 --> 00:19:46.154
+Follow this diagram to see how 36.6 Health
+Checks and Sovereignty-Aware Failover
+
+00:19:46.154 --> 00:19:49.250
+scales AI systems safely across regions
+and GPUs.
+
+00:19:59.767 --> 00:20:05.042
+Take a look at this diagram from the book
+on 36.6 Health Checks and Sovereignty-
+
+00:20:05.042 --> 00:20:09.922
+Aware Failover. It traces the flow
+starting at Cheapest healthy region, no
+
+00:20:09.922 --> 00:20:15.330
+registry, moving through 6570 legal 3430
+illegal 3430 on a good day, and ending at
+
+00:20:15.330 --> 00:20:20.672
+9020 legal 0 illegal, 980 errors 420 on a
+good day. Notice how each step connects
+
+00:20:20.672 --> 00:20:22.057
+directly to the next.
+
+00:20:32.567 --> 00:20:37.103
+Take a look at this diagram from the book
+on 36.6 Health Checks and Sovereignty-
+
+00:20:37.103 --> 00:20:41.355
+Aware Failover. It traces the flow
+starting at Which check?, moving through
+
+00:20:41.355 --> 00:20:45.835
+TCP connect only, and ending at Sees —
+dead process, wrong answer, slow region.
+
+00:20:45.835 --> 00:20:48.727
+Notice how each step connects directly to
+the next.
+
+00:20:59.233 --> 00:21:04.557
+Take a look at this diagram from the book
+on 36.6 Health Checks and Sovereignty-
+
+00:21:04.557 --> 00:21:09.615
+Aware Failover. It traces the flow
+starting at SERVING, moving through Count
+
+00:21:09.615 --> 00:21:14.806
+bad in a row, and ending at Count good in
+a row. Notice how each step connects
+
+00:21:14.806 --> 00:21:16.203
+directly to the next.
+
+00:21:26.700 --> 00:21:31.493
+Take a look at this diagram from the book
+on 36.6 Health Checks and Sovereignty-
+
+00:21:31.493 --> 00:21:36.047
+Aware Failover. It traces the flow
+starting at Does the request class have a
+
+00:21:36.047 --> 00:21:40.780
+second legal region?, moving through
+Redundancy inside the region and a written
+
+00:21:40.780 --> 00:21:45.873
+error path, and ending at Automated legal-
+first failover with a run of 3. Notice how
+
+00:21:45.873 --> 00:21:48.270
+each step connects directly to the next.
+
+00:21:59.100 --> 00:22:04.140
+Apply sovereignty filters before health-
+based failover on every single request.
+
+00:22:05.300 --> 00:22:10.152
+Section 36.7 introduces federated
+averaging for multi-site learning without
+
+00:22:10.152 --> 00:22:11.510
+centralizing records.
+
+00:22:12.300 --> 00:22:17.071
+Follow this diagram to see how 36.7
+Federated Learning — Training Without
+
+00:22:17.071 --> 00:22:21.450
+Centralising Data scales AI systems safely
+across regions and GPUs.
+
+00:22:31.967 --> 00:22:36.195
+Take a look at this diagram from the book
+on 36.7 Federated Learning — Training
+
+00:22:36.195 --> 00:22:40.477
+Without Centralising Data. It traces the
+flow starting at Does a named rule stop
+
+00:22:40.477 --> 00:22:44.491
+the data moving?, moving through
+Centralise it — anonymise and sign a data-
+
+00:22:44.491 --> 00:22:48.613
+use deal, and ending at Keep the central
+model. Notice how each step connects
+
+00:22:48.613 --> 00:22:49.737
+directly to the next.
+
+00:23:00.233 --> 00:23:05.872
+Take a look at this diagram from the book
+on 36.7 Federated Learning — Training
+
+00:23:05.872 --> 00:23:11.653
+Without Centralising Data. It traces the
+flow starting at Global weight starts at
+
+00:23:11.653 --> 00:23:17.219
+5.0, central run reaches -0.263, moving
+through 1 local step settles at -0.263
+
+00:23:17.219 --> 00:23:22.572
+distance 0.000, and ending at Extra loss
+21.0 percent. Notice how each step
+
+00:23:22.572 --> 00:23:24.713
+connects directly to the next.
+
+00:23:35.200 --> 00:23:39.806
+Take a look at this diagram from the book
+on 36.7 Federated Learning — Training
+
+00:23:39.806 --> 00:23:44.528
+Without Centralising Data. It traces the
+flow starting at One round of 50 sites 2
+
+00:23:44.528 --> 00:23:49.192
+percent silent 10 percent six, moving
+through Wait for every site median 600.0 s
+
+00:23:49.192 --> 00:23:54.148
+68 of 100 rounds, and ending at Slow sites
+miss every round they are slow. Notice how
+
+00:23:54.148 --> 00:23:56.480
+each step connects directly to the next.
+
+00:24:06.967 --> 00:24:11.431
+Take a look at this diagram from the book
+on 36.7 Federated Learning — Training
+
+00:24:11.431 --> 00:24:16.120
+Without Centralising Data. It traces the
+flow starting at Averaging by examples the
+
+00:24:16.120 --> 00:24:20.867
+only step in the kit, moving through Noise
+on the updates not in the kit, and ending
+
+00:24:20.867 --> 00:24:25.500
+at Round log — who was in every average
+(in the kit. Notice how each step connects
+
+00:24:25.500 --> 00:24:26.687
+directly to the next.
+
+00:24:37.200 --> 00:24:42.498
+Take a look at this diagram from the book
+on 36.7 Federated Learning — Training
+
+00:24:42.498 --> 00:24:47.596
+Without Centralising Data. It traces the
+flow starting at run(rounds, steps,
+
+00:24:47.596 --> 00:24:53.028
+policy, moving through Ask every site for
+its time this round, and ending at Keep
+
+00:24:53.028 --> 00:24:57.790
+the global weights. Notice how each step
+connects directly to the next.
+
+00:25:08.633 --> 00:25:12.923
+When data cannot move to the training job,
+move the training job to the data.
+
+00:25:14.100 --> 00:25:19.062
+Section 36.8 protects edge fleets with
+memory budgeting, A/B fallback slots, and
+
+00:25:19.062 --> 00:25:19.930
+wave rollouts.
+
+00:25:20.733 --> 00:25:25.470
+Follow this diagram to see how 36.8 Edge
+AI — When the Network Itself Is the
+
+00:25:25.470 --> 00:25:29.023
+Problem scales AI systems safely across
+regions and GPUs.
+
+00:25:39.533 --> 00:25:44.021
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:25:44.021 --> 00:25:48.450
+traces the flow starting at Why not call
+the cloud?, moving through No usable
+
+00:25:48.450 --> 00:25:53.167
+network test — link downtime, and ending
+at Stay in a region. Notice how each step
+
+00:25:53.167 --> 00:25:54.893
+connects directly to the next.
+
+00:26:05.400 --> 00:26:10.744
+Take a look at this diagram from the book
+on 36.8 Edge AI — When the Network Itself
+
+00:26:10.744 --> 00:26:15.444
+Is the Problem. It traces the flow
+starting at 3-billion model 25 percent
+
+00:26:15.444 --> 00:26:20.530
+headroom plus 0.5 GB runtime, moving
+through 16-bit — 6.0 GB needs 8.00 GB, and
+
+00:26:20.530 --> 00:26:25.230
+ending at 4 GB class. Notice how each step
+connects directly to the next.
+
+00:26:35.733 --> 00:26:41.066
+Take a look at this diagram from the book
+on 36.8 Edge AI — When the Network Itself
+
+00:26:41.066 --> 00:26:45.949
+Is the Problem. It traces the flow
+starting at Update fails to boot on 41 of
+
+00:26:45.949 --> 00:26:51.346
+1000 devices, moving through All at once,
+no rollback 41 unusable 2952.0, and ending
+
+00:26:51.346 --> 00:26:56.615
+at 900 devices never try the bad update.
+Notice how each step connects directly to
+
+00:26:56.615 --> 00:26:57.193
+the next.
+
+00:27:07.700 --> 00:27:12.694
+Take a look at this diagram from the book
+on 36.8 Edge AI — When the Network Itself
+
+00:27:12.694 --> 00:27:17.266
+Is the Problem. It traces the flow
+starting at CLOUD TIER the fleet of 36.11
+
+00:27:17.266 --> 00:27:21.898
+to 36.17 largest models, moving through
+EDGE SERVER 32 GB class 11-billion at
+
+00:27:21.898 --> 00:27:26.772
+16-bit — 28.00, and ending at Heartbeats —
+which model runs and that it is alive.
+
+00:27:26.772 --> 00:27:29.840
+Notice how each step connects directly to
+the next.
+
+00:27:40.333 --> 00:27:44.964
+Take a look at this diagram from the book
+on 36.8 Edge AI — When the Network Itself
+
+00:27:44.964 --> 00:27:49.260
+Is the Problem. It traces the flow
+starting at fleet — waves and the rollback
+
+00:27:49.260 --> 00:27:53.891
+setting, moving through Take the next wave
+— 10, then 100, then 1000, and ending at
+
+00:27:53.891 --> 00:27:57.573
+Fleet updated. Notice how each step
+connects directly to the next.
+
+00:28:08.400 --> 00:28:12.527
+Pair every edge model deployment with A/B
+rollback slots and wave-based rollout
+
+00:28:12.527 --> 00:28:12.840
+gates.
+
+00:28:14.000 --> 00:28:18.731
+Section 36.9 designs safe model delivery
+inside completely disconnected sovereign
+
+00:28:18.731 --> 00:28:19.490
+environments.
+
+00:28:20.300 --> 00:28:25.653
+Follow this diagram to see how 36.9
+Sovereign AI — Air-Gapped and Government
+
+00:28:25.653 --> 00:28:29.950
+Deployments scales AI systems safely
+across regions and GPUs.
+
+00:28:40.433 --> 00:28:45.015
+Take a look at this diagram from the book
+on 36.9 Sovereign AI — Air-Gapped and
+
+00:28:45.015 --> 00:28:49.597
+Government Deployments. It traces the flow
+starting at Copy the files 0 of 5, 0
+
+00:28:49.597 --> 00:28:54.469
+minutes, moving through Hash in the bundle
+1 of 5, 5 minutes, and ending at adds — a
+
+00:28:54.469 --> 00:28:59.341
+stolen build key and a worse signed model.
+Notice how each step connects directly to
+
+00:28:59.341 --> 00:28:59.863
+the next.
+
+00:29:10.367 --> 00:29:15.026
+Take a look at this diagram from the book
+on 36.9 Sovereign AI — Air-Gapped and
+
+00:29:15.026 --> 00:29:19.980
+Government Deployments. It traces the flow
+starting at Bundle signed with the stolen
+
+00:29:19.980 --> 00:29:24.345
+build key, moving through Manifest
+signature valid?, and ending at Without
+
+00:29:24.345 --> 00:29:28.768
+the second key — score 0.91 passes, the
+swap. Notice how each step connects
+
+00:29:28.768 --> 00:29:30.007
+directly to the next.
+
+00:29:40.500 --> 00:29:45.678
+Take a look at this diagram from the book
+on 36.9 Sovereign AI — Air-Gapped and
+
+00:29:45.678 --> 00:29:51.248
+Government Deployments. It traces the flow
+starting at Hash in the bundle 5 min for 1
+
+00:29:51.248 --> 00:29:56.557
+attack 5.0 for each, moving through Signed
+manifest 15 more for 2 attacks 7.5 for
+
+00:29:56.557 --> 00:30:01.800
+each, and ending at 18.0 hours a year.
+Notice how each step connects directly to
+
+00:30:01.800 --> 00:30:02.390
+the next.
+
+00:30:12.900 --> 00:30:17.322
+Take a look at this diagram from the book
+on 36.9 Sovereign AI — Air-Gapped and
+
+00:30:17.322 --> 00:30:22.080
+Government Deployments. It traces the flow
+starting at Bundle arrives, moving through
+
+00:30:22.080 --> 00:30:26.391
+Signature on the manifest valid?, and
+ending at Promote. Notice how each step
+
+00:30:26.391 --> 00:30:28.070
+connects directly to the next.
+
+00:30:38.567 --> 00:30:43.430
+Take a look at this diagram from the book
+on 36.9 Sovereign AI — Air-Gapped and
+
+00:30:43.430 --> 00:30:48.541
+Government Deployments. It traces the flow
+starting at Does the rule bar any shared
+
+00:30:48.541 --> 00:30:53.343
+public region?, moving through VPC-
+isolated 4 of 8 duties 3.00 weeks, 3 days,
+
+00:30:53.343 --> 00:30:58.330
+and ending at Air-gapped 8 of 8 duties
+12.75 weeks, 60 days. Notice how each step
+
+00:30:58.330 --> 00:31:00.177
+connects directly to the next.
+
+00:31:11.000 --> 00:31:15.035
+Price the ongoing operational duties and
+patch lag before committing to an air-
+
+00:31:15.035 --> 00:31:15.750
+gapped flavor.
+
+00:31:16.933 --> 00:31:21.113
+Section 36.10 puts full regional,
+replication, and staffing costs directly
+
+00:31:21.113 --> 00:31:22.863
+into the architecture decision.
+
+00:31:23.667 --> 00:31:29.001
+Follow this diagram to see how 36.10 Cost,
+Cloud Choices, and Production Architecture
+
+00:31:29.001 --> 00:31:32.077
+scales AI systems safely across regions
+and GPUs.
+
+00:31:42.567 --> 00:31:47.139
+Take a look at this diagram from the book
+on 36.10 Cost, Cloud Choices, and
+
+00:31:47.139 --> 00:31:51.712
+Production Architecture. It traces the
+flow starting at Three regions, half
+
+00:31:51.712 --> 00:31:56.406
+headroom 18156 units a month, moving
+through Nodes 1800, and ending at Hidden
+
+00:31:56.406 --> 00:32:01.467
+5400 2 regions after the first. Notice how
+each step connects directly to the next.
+
+00:32:11.967 --> 00:32:17.897
+Take a look at this diagram from the book
+on 36.10 Cost, Cloud Choices, and
+
+00:32:17.897 --> 00:32:23.985
+Production Architecture. It traces the
+flow starting at One region 1.00, 4764
+
+00:32:23.985 --> 00:32:30.231
+units, moving through Warm standby 2.63,
+and ending at 10 s, 1000 lost, nothing
+
+00:32:30.231 --> 00:32:34.817
+after. Notice how each step connects
+directly to the next.
+
+00:32:45.300 --> 00:32:50.170
+Take a look at this diagram from the book
+on 36.10 Cost, Cloud Choices, and
+
+00:32:50.170 --> 00:32:55.429
+Production Architecture. It traces the
+flow starting at Does a rule name a region
+
+00:32:55.429 --> 00:33:00.817
+you do not have?, moving through Does your
+current cloud offer a region there?, and
+
+00:33:00.817 --> 00:33:06.077
+ending at Price it with F7 part 2 and ask
+who pays. Notice how each step connects
+
+00:33:06.077 --> 00:33:07.440
+directly to the next.
+
+00:33:17.933 --> 00:33:22.646
+Take a look at this diagram from the book
+on 36.10 Cost, Cloud Choices, and
+
+00:33:22.646 --> 00:33:27.484
+Production Architecture. It traces the
+flow starting at Users in six cohorts,
+
+00:33:27.484 --> 00:33:32.448
+moving through Global entry — nearest
+legal region, and ending at Decision log,
+
+00:33:32.448 --> 00:33:37.349
+health and cost for each region. Notice
+how each step connects directly to the
+
+00:33:37.349 --> 00:33:37.663
+next.
+
+00:33:48.500 --> 00:33:53.883
+Never sign a distributed design until the
+price of headroom, egress, and ops sits on
+
+00:33:53.883 --> 00:33:54.460
+the page.
+
+00:33:55.633 --> 00:34:01.491
+Section 36.11 cuts a model that cannot fit
+one GPU cleanly across tensor and pipeline
+
+00:34:01.491 --> 00:34:01.973
+groups.
+
+00:34:02.767 --> 00:34:08.183
+Follow this diagram to see how 36.11
+Splitting One Model Across GPUs: Tensor
+
+00:34:08.183 --> 00:34:13.457
+and Pipeline Parallelism scales AI systems
+safely across regions and GPUs.
+
+00:34:23.967 --> 00:34:31.250
+Take a look at this diagram from the book
+on 36.11 Splitting One Model Across GPUs:
+
+00:34:31.250 --> 00:34:38.445
+Tensor and Pipeline Parallelism. It traces
+the flow starting at Degree 2 70.0 GB a
+
+00:34:38.445 --> 00:34:45.552
+GPU over the 64.0 limit, moving through
+Degree 4 35.0 GB, step 16.1 ms 995 a GPU,
+
+00:34:45.552 --> 00:34:52.484
+and ending at All-reduce 103.9 ms start-up
+on the network. Notice how each step
+
+00:34:52.484 --> 00:34:55.117
+connects directly to the next.
+
+00:35:05.633 --> 00:35:12.295
+Take a look at this diagram from the book
+on 36.11 Splitting One Model Across GPUs:
+
+00:35:12.295 --> 00:35:18.956
+Tensor and Pipeline Parallelism. It traces
+the flow starting at Message 64 tokens x
+
+00:35:18.956 --> 00:35:25.296
+8192 values x 2 bytes = 1 MiB, moving
+through Ring of 4 GPUs 2 x 3 = 6 messages
+
+00:35:25.296 --> 00:35:31.476
+each, and ending at 5.6 ms of talking in a
+16.1 ms step. Notice how each step
+
+00:35:31.476 --> 00:35:33.883
+connects directly to the next.
+
+00:35:44.367 --> 00:35:50.387
+Take a look at this diagram from the book
+on 36.11 Splitting One Model Across GPUs:
+
+00:35:50.387 --> 00:35:56.334
+Tensor and Pipeline Parallelism. It traces
+the flow starting at 1 micro-batch 75.0
+
+00:35:56.334 --> 00:36:01.991
+percent idle, moving through 4 micro-
+batches 42.9 percent idle, and ending at
+
+00:36:01.991 --> 00:36:08.084
+91 tokens a second at 64 slices, not 5851.
+Notice how each step connects directly to
+
+00:36:08.084 --> 00:36:08.737
+the next.
+
+00:36:19.233 --> 00:36:24.692
+Take a look at this diagram from the book
+on 36.11 Splitting One Model Across GPUs:
+
+00:36:24.692 --> 00:36:30.216
+Tensor and Pipeline Parallelism. It traces
+the flow starting at Kit constants model,
+
+00:36:30.216 --> 00:36:35.412
+links, memory speed, formula, moving
+through Block 1 table 1 and its parts, and
+
+00:36:35.412 --> 00:36:40.673
+ending at Figures reproduce. Notice how
+each step connects directly to the next.
+
+00:36:51.167 --> 00:36:56.460
+Take a look at this diagram from the book
+on 36.11 Splitting One Model Across GPUs:
+
+00:36:56.460 --> 00:37:01.882
+Tensor and Pipeline Parallelism. It traces
+the flow starting at Do weights plus cache
+
+00:37:01.882 --> 00:37:06.920
+fit one GPU?, moving through Do not cut a
+smaller failure domain, and ending at
+
+00:37:06.920 --> 00:37:12.023
+Layout to measure on the engine's log.
+Notice how each step connects directly to
+
+00:37:12.023 --> 00:37:12.597
+the next.
+
+00:37:23.433 --> 00:37:28.153
+Match tensor parallelism to fast intra-
+node fabrics and pipeline parallelism to
+
+00:37:28.153 --> 00:37:28.743
+node hops.
+
+00:37:29.900 --> 00:37:36.022
+Section 36.12 tracks replica throughput
+and MoE imbalance where the hottest GPU
+
+00:37:36.022 --> 00:37:37.340
+slows every step.
+
+00:37:38.133 --> 00:37:42.798
+Follow this diagram to see how 36.12
+Replicas and Experts: Data and Expert
+
+00:37:42.798 --> 00:37:47.903
+Parallelism and the Busiest GPU scales AI
+systems safely across regions and GPUs.
+
+00:37:58.400 --> 00:38:02.919
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:38:02.919 --> 00:38:07.554
+traces the flow starting at Demand beyond
+one group, moving through Is the model
+
+00:38:07.554 --> 00:38:12.015
+dense or built from experts?, and ending
+at A step waits for the busiest GPU.
+
+00:38:12.015 --> 00:38:14.970
+Notice how each step connects directly to
+the next.
+
+00:38:25.467 --> 00:38:31.461
+Take a look at this diagram from the book
+on 36.12 Replicas and Experts: Data and
+
+00:38:31.461 --> 00:38:37.456
+Expert Parallelism and the Busiest. It
+traces the flow starting at Expert 0 draws
+
+00:38:37.456 --> 00:38:43.376
+sqrt of 1/64 = 12.5 percent of picks,
+moving through 12.5 percent of 8192 = 1024
+
+00:38:43.376 --> 00:38:49.074
+tokens (measured 1022, and ending at
+Speed-up 8192 / 1022 = 8.02 12.5 percent
+
+00:38:49.074 --> 00:38:53.737
+efficiency. Notice how each step connects
+directly to the next.
+
+00:39:04.233 --> 00:39:09.792
+Take a look at this diagram from the book
+on 36.12 Replicas and Experts: Data and
+
+00:39:09.792 --> 00:39:15.076
+Expert Parallelism and the Busiest. It
+traces the flow starting at Contiguous
+
+00:39:15.076 --> 00:39:20.498
+blocks busiest 2.80 over mean no extra,
+moving through Striped by expert number
+
+00:39:20.498 --> 00:39:25.713
+1.73, no extra memory, and ending at
+Window moves — 1.77 against 1.43 fresh.
+
+00:39:25.713 --> 00:39:29.213
+Notice how each step connects directly to
+the next.
+
+00:39:39.700 --> 00:39:44.032
+Take a look at this diagram from the book
+on 36.12 Replicas and Experts: Data and
+
+00:39:44.032 --> 00:39:48.204
+Expert Parallelism and the Busiest. It
+traces the flow starting at Block 1 toy
+
+00:39:48.204 --> 00:39:52.483
+expert layer route, run, combine, moving
+through Placement changes speed not the
+
+00:39:52.483 --> 00:39:56.655
+answer, and ending at Aligned ranks keep
+57 percent at 8. Notice how each step
+
+00:39:56.655 --> 00:39:58.260
+connects directly to the next.
+
+00:40:08.767 --> 00:40:13.631
+Take a look at this diagram from the book
+on 36.12 Replicas and Experts: Data and
+
+00:40:13.631 --> 00:40:18.376
+Expert Parallelism and the Busiest. It
+traces the flow starting at Is the model
+
+00:40:18.376 --> 00:40:23.060
+dense or built from experts?, moving
+through Copies of the group 3978 tokens a
+
+00:40:23.060 --> 00:40:28.105
+s each, and ending at Raise the admission
+caps with the copies. Notice how each step
+
+00:40:28.105 --> 00:40:29.907
+connects directly to the next.
+
+00:40:40.733 --> 00:40:45.620
+In Mixture-of-Experts serving, the busiest
+GPU sets your step time—never average
+
+00:40:45.620 --> 00:40:46.353
+utilization.
+
+00:40:47.533 --> 00:40:51.895
+Section 36.13 separates prefill and decode
+pools while pricing the KV-cache move
+
+00:40:51.895 --> 00:40:52.603
+between them.
+
+00:40:53.400 --> 00:40:58.674
+Follow this diagram to see how 36.13
+Prefill and Decode on Separate GPUs: What
+
+00:40:58.674 --> 00:41:03.610
+the KV Cache Move Costs scales AI systems
+safely across regions and GPUs.
+
+00:41:14.100 --> 00:41:19.670
+Take a look at this diagram from the book
+on 36.13 Prefill and Decode on Separate
+
+00:41:19.670 --> 00:41:25.102
+GPUs: What the KV Cache Move Costs. It
+traces the flow starting at Prefill side
+
+00:41:25.102 --> 00:41:30.878
+groups x 8000 tokens a s over mean prompt,
+moving through Smallest of the three, and
+
+00:41:30.878 --> 00:41:35.966
+ending at Faster link or one link per
+group. Notice how each step connects
+
+00:41:35.966 --> 00:41:37.410
+directly to the next.
+
+00:41:47.900 --> 00:41:52.864
+Take a look at this diagram from the book
+on 36.13 Prefill and Decode on Separate
+
+00:41:52.864 --> 00:41:57.767
+GPUs: What the KV Cache Move Costs. It
+traces the flow starting at Run together,
+
+00:41:57.767 --> 00:42:02.609
+moving through Stream is decoding, and
+ending at Stream never waits. Notice how
+
+00:42:02.609 --> 00:42:05.060
+each step connects directly to the next.
+
+00:42:15.567 --> 00:42:20.310
+Take a look at this diagram from the book
+on 36.13 Prefill and Decode on Separate
+
+00:42:20.310 --> 00:42:24.818
+GPUs: What the KV Cache Move Costs. It
+traces the flow starting at Do running
+
+00:42:24.818 --> 00:42:29.444
+streams stall past the budget?, moving
+through Leave the pool run together, and
+
+00:42:29.444 --> 00:42:34.070
+ending at Split on a fraction of traffic,
+keep a way back. Notice how each step
+
+00:42:34.070 --> 00:42:35.827
+connects directly to the next.
+
+00:42:46.667 --> 00:42:51.324
+Disaggregate prefill and decode only when
+smoother streaming justifies moving the KV
+
+00:42:51.324 --> 00:42:51.657
+cache.
+
+00:42:52.833 --> 00:42:56.003
+What sets step latency in Mixture-of-
+Experts serving?
+
+00:43:03.400 --> 00:43:07.480
+The single busiest GPU dictates step time
+whenever token routing skews.
+
+00:43:08.667 --> 00:43:13.822
+Section 36.14 routes repeated prompt
+prefixes to warm replicas to slash latency
+
+00:43:13.822 --> 00:43:14.997
+and compute waste.
+
+00:43:15.800 --> 00:43:20.439
+Follow this diagram to see how 36.14
+Cache-Aware Routing: Sending a Prompt to
+
+00:43:20.439 --> 00:43:25.440
+the Replica That Holds Its Prefix scales
+AI systems safely across regions and GPUs.
+
+00:43:35.933 --> 00:43:41.274
+Take a look at this diagram from the book
+on 36.14 Cache-Aware Routing: Sending a
+
+00:43:41.274 --> 00:43:46.417
+Prompt to the Replica That Holds. It
+traces the flow starting at Prefix 0 20.7
+
+00:43:46.417 --> 00:43:51.956
+percent of requests, moving through Prefix
+8 a few percent, and ending at Replicas 1
+
+00:43:51.956 --> 00:43:57.033
+to 7 8.2 to 14.9 percent. Notice how each
+step connects directly to the next.
+
+00:44:07.533 --> 00:44:12.077
+Take a look at this diagram from the book
+on 36.14 Cache-Aware Routing: Sending a
+
+00:44:12.077 --> 00:44:16.229
+Prompt to the Replica That Holds. It
+traces the flow starting at Stateless
+
+00:44:16.229 --> 00:44:20.717
+owner hash of the prefix, moving through
+No state to lose ignores evictions, and
+
+00:44:20.717 --> 00:44:25.373
+ending at A miss, not an error. Notice how
+each step connects directly to the next.
+
+00:44:35.867 --> 00:44:41.166
+Take a look at this diagram from the book
+on 36.14 Cache-Aware Routing: Sending a
+
+00:44:41.166 --> 00:44:45.877
+Prompt to the Replica That Holds. It
+traces the flow starting at Do many
+
+00:44:45.877 --> 00:44:50.915
+requests share a long prefix?, moving
+through Round robin or least loaded, no
+
+00:44:50.915 --> 00:44:56.150
+state, and ending at Stateless owner plus
+a spill; watch work, queue. Notice how
+
+00:44:56.150 --> 00:44:58.767
+each step connects directly to the next.
+
+00:45:09.600 --> 00:45:14.243
+Route by prefix affinity while falling
+back smoothly when the warm replica gets
+
+00:45:14.243 --> 00:45:14.890
+overloaded.
+
+00:45:16.067 --> 00:45:22.328
+Section 36.15 schedules multi-GPU blocks
+atomically across competing teams on a
+
+00:45:22.328 --> 00:45:23.517
+shared cluster.
+
+00:45:24.333 --> 00:45:29.651
+Follow this diagram to see how 36.15 Gang
+Scheduling and Fair Share: All-or-Nothing
+
+00:45:29.651 --> 00:45:34.583
+Placement for Training Jobs scales AI
+systems safely across regions and GPUs.
+
+00:45:45.067 --> 00:45:51.054
+Take a look at this diagram from the book
+on 36.15 Gang Scheduling and Fair Share:
+
+00:45:51.054 --> 00:45:56.822
+All-or-Nothing Placement for. It traces
+the flow starting at 8 jobs ask for 216
+
+00:45:56.822 --> 00:46:02.590
+GPUs on a cluster of 64, moving through
+Pod by pod, take turns, and ending at 6
+
+00:46:02.590 --> 00:46:08.066
+jobs done 88.0 GPU-hours held by nobody,
+82.8 percent. Notice how each step
+
+00:46:08.066 --> 00:46:10.257
+connects directly to the next.
+
+00:46:20.767 --> 00:46:25.304
+Take a look at this diagram from the book
+on 36.15 Gang Scheduling and Fair Share:
+
+00:46:25.304 --> 00:46:29.842
+All-or-Nothing Placement for. It traces
+the flow starting at Do the pods need each
+
+00:46:29.842 --> 00:46:33.770
+other to do any useful work?, moving
+through Independent pods — serving
+
+00:46:33.770 --> 00:46:38.253
+replicas, schedule one by, and ending at
+Gang with a queue, quotas and a backfill
+
+00:46:38.253 --> 00:46:41.407
+rule. Notice how each step connects
+directly to the next.
+
+00:46:51.900 --> 00:46:57.538
+Take a look at this diagram from the book
+on 36.15 Gang Scheduling and Fair Share:
+
+00:46:57.538 --> 00:47:03.038
+All-or-Nothing Placement for. It traces
+the flow starting at Quotas of 64 GPUs —
+
+00:47:03.038 --> 00:47:08.056
+32.0, 19.2, 12.8, moving through
+Assistants ask for 10, below their 19.2,
+
+00:47:08.056 --> 00:47:13.556
+and ending at Loans stay in place. Notice
+how each step connects directly to the
+
+00:47:13.556 --> 00:47:13.900
+next.
+
+00:47:24.400 --> 00:47:28.810
+Take a look at this diagram from the book
+on 36.15 Gang Scheduling and Fair Share:
+
+00:47:28.810 --> 00:47:33.221
+All-or-Nothing Placement for. It traces
+the flow starting at Job arrives in a team
+
+00:47:33.221 --> 00:47:37.470
+queue, moving through Inside the team's
+quota, or can it borrow?, and ending at
+
+00:47:37.470 --> 00:47:41.880
+Admit and bind the whole gang. Notice how
+each step connects directly to the next.
+
+00:47:52.700 --> 00:47:56.788
+Use gang scheduling and fair-share
+priorities to stop shared GPU clusters
+
+00:47:56.788 --> 00:47:57.740
+from deadlocking.
+
+00:47:58.900 --> 00:48:04.122
+Section 36.16 shows what happens when one
+GPU faults inside a serving group and how
+
+00:48:04.122 --> 00:48:05.380
+PDBs protect uptime.
+
+00:48:06.167 --> 00:48:10.919
+Follow this diagram to see how 36.16
+Serving Groups: Failure Domains, Restarts
+
+00:48:10.919 --> 00:48:15.307
+and Disruption Budgets scales AI systems
+safely across regions and GPUs.
+
+00:48:25.800 --> 00:48:32.077
+Take a look at this diagram from the book
+on 36.16 Serving Groups: Failure Domains,
+
+00:48:32.077 --> 00:48:38.505
+Restarts and Disruption Budgets. It traces
+the flow starting at 140.2 failures a year
+
+00:48:38.505 --> 00:48:44.479
+in 64 GPUs, either way, moving through
+Groups of 4 — 84.1 GPU-hours restarting,
+
+00:48:44.479 --> 00:48:50.453
+and ending at 735.8 hours — healthy GPUs
+waiting, 93.8 percent. Notice how each
+
+00:48:50.453 --> 00:48:53.100
+step connects directly to the next.
+
+00:49:03.600 --> 00:49:09.147
+Take a look at this diagram from the book
+on 36.16 Serving Groups: Failure Domains,
+
+00:49:09.147 --> 00:49:14.627
+Restarts and Disruption Budgets. It traces
+the flow starting at Replicas R and the
+
+00:49:14.627 --> 00:49:19.974
+load as a share of capacity L, moving
+through Largest m that keeps capacity at L
+
+00:49:19.974 --> 00:49:25.521
+after one more, and ending at Lower m, or
+add a canary stage (34.4. Notice how each
+
+00:49:25.521 --> 00:49:27.860
+step connects directly to the next.
+
+00:49:38.367 --> 00:49:44.644
+Take a look at this diagram from the book
+on 36.16 Serving Groups: Failure Domains,
+
+00:49:44.644 --> 00:49:50.770
+Restarts and Disruption Budgets. It traces
+the flow starting at Group of 1 99.998
+
+00:49:50.770 --> 00:49:56.972
+percent dip 1.6 percent, moving through
+Group of 2 99.994 percent dip 3.1 percent,
+
+00:49:56.972 --> 00:50:02.871
+and ending at All the headroom of a 75
+percent load in one failure. Notice how
+
+00:50:02.871 --> 00:50:05.897
+each step connects directly to the next.
+
+00:50:16.733 --> 00:50:21.577
+Isolate coupled GPU groups inside clear
+failure domains and enforce disruption
+
+00:50:21.577 --> 00:50:22.073
+budgets.
+
+00:50:23.233 --> 00:50:27.935
+Section 36.17 tracks training goodput
+across interruptions, checkpoint
+
+00:50:27.935 --> 00:50:29.883
+intervals, and restart times.
+
+00:50:30.700 --> 00:50:35.091
+Follow this diagram to see how 36.17
+Training at Scale: Interruptions,
+
+00:50:35.091 --> 00:50:39.670
+Checkpoints and Goodput scales AI systems
+safely across regions and GPUs.
+
+00:50:50.167 --> 00:50:55.528
+Take a look at this diagram from the book
+on 36.17 Training at Scale: Interruptions,
+
+00:50:55.528 --> 00:51:00.506
+Checkpoints and Goodput. It traces the
+flow starting at Checkpoint interval I,
+
+00:51:00.506 --> 00:51:05.803
+moving through I short, and ending at I =
+square root of 2 x c x M. Notice how each
+
+00:51:05.803 --> 00:51:08.037
+step connects directly to the next.
+
+00:51:18.533 --> 00:51:24.434
+Take a look at this diagram from the book
+on 36.17 Training at Scale: Interruptions,
+
+00:51:24.434 --> 00:51:30.124
+Checkpoints and Goodput. It traces the
+flow starting at 16384 GPUs, async 0.3 min
+
+00:51:30.124 --> 00:51:35.463
+best interval 10 min goodput, moving
+through 18.0 points lost, and ending at
+
+00:51:35.463 --> 00:51:41.223
+Recovery 5 min — 91.0 percent. Notice how
+each step connects directly to the next.
+
+00:51:51.733 --> 00:51:56.401
+Take a look at this diagram from the book
+on 36.17 Training at Scale: Interruptions,
+
+00:51:56.401 --> 00:52:00.680
+Checkpoints and Goodput. It traces the
+flow starting at Goodput below target,
+
+00:52:00.680 --> 00:52:05.070
+moving through Which of the three losses
+is the largest?, and ending at Measure
+
+00:52:05.070 --> 00:52:08.293
+again. Notice how each step connects
+directly to the next.
+
+00:52:18.800 --> 00:52:24.015
+Take a look at this diagram from the book
+on 36.17 Training at Scale: Interruptions,
+
+00:52:24.015 --> 00:52:29.045
+Checkpoints and Goodput. It traces the
+flow starting at Is the job long enough to
+
+00:52:29.045 --> 00:52:34.260
+be interrupted?, moving through Checkpoint
+at the end and keep it simple, and ending
+
+00:52:34.260 --> 00:52:39.351
+at Report goodput with its three inputs.
+Notice how each step connects directly to
+
+00:52:39.351 --> 00:52:39.910
+the next.
+
+00:52:50.400 --> 00:52:56.711
+Take a look at this diagram from the book
+on 36.17 Training at Scale: Interruptions,
+
+00:52:56.711 --> 00:53:02.796
+Checkpoints and Goodput. It traces the
+flow starting at 16384 GPUs, 22.0 failures
+
+00:53:02.796 --> 00:53:09.032
+per million GPU-hours, moving through Sync
+checkpoint recovery 20 min 72.5 percent,
+
+00:53:09.032 --> 00:53:15.192
+and ending at Each lever is worth 9.0 to
+9.5 points. Notice how each step connects
+
+00:53:15.192 --> 00:53:16.770
+directly to the next.
+
+00:53:27.600 --> 00:53:32.520
+Judge large distributed training clusters
+by goodput, not peak theoretical FLOPS.
+
+00:53:33.700 --> 00:53:38.661
+Section 36.18 counts how long it takes a
+changed rule or weight bundle to reach
+
+00:53:38.661 --> 00:53:39.980
+every decision point.
+
+00:53:40.767 --> 00:53:45.832
+Follow this diagram to see how 36.18
+Distributing Policy and Weights: How Long
+
+00:53:45.832 --> 00:53:51.092
+Until Every Decision Point Holds the Rule
+scales AI systems safely across regions
+
+00:53:51.092 --> 00:53:51.677
+and GPUs.
+
+00:54:02.167 --> 00:54:08.359
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:54:08.359 --> 00:54:14.869
+traces the flow starting at Poll every 10
+s median 4.8 s, worst 10.0 40.0 polls a,
+
+00:54:14.869 --> 00:54:21.299
+moving through Poll every 300 s median
+146.5 s, worst 298.5 1.3 polls, and ending
+
+00:54:21.299 --> 00:54:27.650
+at Fast for most, bounded for all. Notice
+how each step connects directly to the
+
+00:54:27.650 --> 00:54:28.047
+next.
+
+00:54:38.533 --> 00:54:43.182
+Take a look at this diagram from the book
+on 36.18 Distributing Policy and Weights:
+
+00:54:43.182 --> 00:54:47.438
+How Long Until Every Decision. It traces
+the flow starting at 400 sidecars 5
+
+00:54:47.438 --> 00:54:51.751
+requests a second each, moving through
+Interval 10 s, and ending at Delay and
+
+00:54:51.751 --> 00:54:56.119
+load trade one for one — change the.
+Notice how each step connects directly to
+
+00:54:56.119 --> 00:54:56.623
+the next.
+
+00:55:07.133 --> 00:55:11.547
+Take a look at this diagram from the book
+on 36.18 Distributing Policy and Weights:
+
+00:55:11.547 --> 00:55:15.854
+How Long Until Every Decision. It traces
+the flow starting at What is the longest
+
+00:55:15.854 --> 00:55:19.682
+delay the owners will sign?, moving
+through Poll at that interval load —
+
+00:55:19.682 --> 00:55:23.670
+sidecars / interval, and ending at
+Delivered means the last sidecar says it
+
+00:55:23.670 --> 00:55:26.913
+holds it. Notice how each step connects
+directly to the next.
+
+00:55:37.400 --> 00:55:42.351
+Take a look at this diagram from the book
+on 36.18 Distributing Policy and Weights:
+
+00:55:42.351 --> 00:55:47.182
+How Long Until Every Decision. It traces
+the flow starting at Registry in us-east
+
+00:55:47.182 --> 00:55:51.954
+140.0 GB of weights, moving through Every
+replica pulls — files after 420 s, and
+
+00:55:51.954 --> 00:55:56.367
+ending at Mixed fleet for five of six
+waves. Notice how each step connects
+
+00:55:56.367 --> 00:55:57.620
+directly to the next.
+
+00:56:08.467 --> 00:56:12.537
+Track exact convergence time and canary
+every policy bundle before global
+
+00:56:12.537 --> 00:56:13.207
+propagation.
+
+00:56:14.367 --> 00:56:19.273
+Section 36.19 protects saturated services
+using caller deadlines, bounded queues,
+
+00:56:19.273 --> 00:56:20.667
+and fast load shedding.
+
+00:56:21.467 --> 00:56:26.884
+Follow this diagram to see how 36.19
+Overload: Deadlines, Bounded Queues and
+
+00:56:26.884 --> 00:56:31.517
+Early Rejection scales AI systems safely
+across regions and GPUs.
+
+00:56:42.000 --> 00:56:47.957
+Take a look at this diagram from the book
+on 36.19 Overload: Deadlines, Bounded
+
+00:56:47.957 --> 00:56:53.989
+Queues and Early Rejection. It traces the
+flow starting at 14317 arrivals at 1.2
+
+00:56:53.989 --> 00:56:59.871
+times capacity, moving through Queue
+everything, serve in order, and ending at
+
+00:56:59.871 --> 00:57:05.677
+83.8 in time 13.4 turned away 2.8 still
+queued. Notice how each step connects
+
+00:57:05.677 --> 00:57:07.260
+directly to the next.
+
+00:57:17.767 --> 00:57:23.289
+Take a look at this diagram from the book
+on 36.19 Overload: Deadlines, Bounded
+
+00:57:23.289 --> 00:57:28.952
+Queues and Early Rejection. It traces the
+flow starting at Arrivals 1.2 times the
+
+00:57:28.952 --> 00:57:34.474
+capacity, moving through The queue grows
+by 20 requests a second, and ending at
+
+00:57:34.474 --> 00:57:40.277
+Callers ask again, adding load. Notice how
+each step connects directly to the next.
+
+00:57:50.767 --> 00:57:55.655
+Take a look at this diagram from the book
+on 36.19 Overload: Deadlines, Bounded
+
+00:57:55.655 --> 00:58:00.605
+Queues and Early Rejection. It traces the
+flow starting at Is the answer useless
+
+00:58:00.605 --> 00:58:05.741
+after a deadline?, moving through Queue it
+— a batch job (section 36.15, and ending
+
+00:58:05.741 --> 00:58:10.877
+at Refuse early, with a reason. Notice how
+each step connects directly to the next.
+
+00:58:21.367 --> 00:58:27.485
+Take a look at this diagram from the book
+on 36.19 Overload: Deadlines, Bounded
+
+00:58:27.485 --> 00:58:33.991
+Queues and Early Rejection. It traces the
+flow starting at Capacity halves for 20 s,
+
+00:58:33.991 --> 00:58:40.342
+load 0.9, moving through Serve in order,
+and ending at 94.1 in time 5.9 refused at
+
+00:58:40.342 --> 00:58:45.067
+the door. Notice how each step connects
+directly to the next.
+
+00:58:55.900 --> 00:59:00.478
+Reject overload early with bounded queues
+rather than letting latency collapse for
+
+00:59:00.478 --> 00:59:00.980
+everyone.
+
+00:59:02.133 --> 00:59:04.813
+Why reject early during an overload spike?
+
+00:59:12.200 --> 00:59:15.994
+Bounded queues protect admitted requests
+inside their deadline instead of timing
+
+00:59:15.994 --> 00:59:16.610
+out everyone.
+
+00:59:17.800 --> 00:59:23.324
+Section 36.20 turns Maya's week of
+distributed AI measurements into Priya's
+
+00:59:23.324 --> 00:59:24.650
+signed Friday ADR.
+
+00:59:25.433 --> 00:59:30.478
+Follow this diagram to see how 36.20 The
+Distributed AI Decision Record: From
+
+00:59:30.478 --> 00:59:34.933
+Evidence to an ADR scales AI systems
+safely across regions and GPUs.
+
+00:59:45.433 --> 00:59:50.294
+Take a look at this diagram from the book
+on 36.20 The Distributed AI Decision
+
+00:59:50.294 --> 00:59:55.591
+Record: From Evidence to an ADR. It traces
+the flow starting at A choice is proposed,
+
+00:59:55.591 --> 01:00:00.639
+moving through Does it cite a figure and
+numbers from it?, and ending at Cheap or
+
+01:00:00.639 --> 01:00:05.562
+costly — a line, an owner and a test.
+Notice how each step connects directly to
+
+01:00:05.562 --> 01:00:06.123
+the next.
+
+01:00:16.633 --> 01:00:21.890
+Take a look at this diagram from the book
+on 36.20 The Distributed AI Decision
+
+01:00:21.890 --> 01:00:27.416
+Record: From Evidence to an ADR. It traces
+the flow starting at Friday page, first
+
+01:00:27.416 --> 01:00:33.009
+draft, moving through Guard — every number
+in its figure?, and ending at P2, P3, P4
+
+01:00:33.009 --> 01:00:38.333
+shut — C5, C6, C7, C9, C10. Notice how
+each step connects directly to the next.
+
+01:00:48.833 --> 01:00:54.272
+Take a look at this diagram from the book
+on 36.20 The Distributed AI Decision
+
+01:00:54.272 --> 01:00:59.850
+Record: From Evidence to an ADR. It traces
+the flow starting at 19 choices, 60.6
+
+01:00:59.850 --> 01:01:05.149
+weeks to undo, moving through Hard — 4
+choices 30.0 weeks, 49.5 percent, and
+
+01:01:05.149 --> 01:01:10.309
+ending at A line in a file and a flip
+value. Notice how each step connects
+
+01:01:10.309 --> 01:01:11.773
+directly to the next.
+
+01:01:22.267 --> 01:01:26.937
+Take a look at this diagram from the book
+on 36.20 The Distributed AI Decision
+
+01:01:26.937 --> 01:01:31.727
+Record: From Evidence to an ADR. It traces
+the flow starting at A distributed AI
+
+01:01:31.727 --> 01:01:36.756
+choice, moving through Can one person undo
+it in a week?, and ending at A short note
+
+01:01:36.756 --> 01:01:41.367
+with an owner and a test. Notice how each
+step connects directly to the next.
+
+01:01:52.200 --> 01:01:57.154
+Turn every distributed AI architecture
+into a signed, testable ADR with explicit
+
+01:01:57.154 --> 01:01:58.330
+reopening triggers.
+
+01:01:59.500 --> 01:02:04.480
+What's New in 2025–2026 compares dated
+docs to a railway departures board.
+
+01:02:05.267 --> 01:02:10.267
+Follow this diagram to see how What's New
+in 2025-2026 scales AI systems safely
+
+01:02:10.267 --> 01:02:11.787
+across regions and GPUs.
+
+01:02:22.300 --> 01:02:27.016
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:02:27.016 --> 01:02:31.733
+flow starting at A claim about an engine,
+a scheduler or a date, moving through Did
+
+01:02:31.733 --> 01:02:36.108
+I open the page on the check day?, and
+ending at Adopt the idea and write the
+
+01:02:36.108 --> 01:02:39.290
+day. Notice how each step connects
+directly to the next.
+
+01:02:49.800 --> 01:02:55.586
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:02:55.586 --> 01:03:01.233
+flow starting at NCCL, Megatron-LM, vLLM
+parallelism, moving through 36.11 Tensor
+
+01:03:01.233 --> 01:03:06.740
+and pipeline parallelism 36.12 Replicas,
+and ending at 36.3, 36.18 Policy 36.2,
+
+01:03:06.740 --> 01:03:11.480
+36.10 Law, cost. Notice how each step
+connects directly to the next.
+
+01:03:21.967 --> 01:03:26.538
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+01:03:26.538 --> 01:03:31.220
+flow starting at A release lands or a page
+changes, moving through Find the rows that
+
+01:03:31.220 --> 01:03:35.791
+name that page, and ending at Row closed.
+Notice how each step connects directly to
+
+01:03:35.791 --> 01:03:36.287
+the next.
+
+01:03:47.133 --> 01:03:50.677
+Separate enduring distributed-systems
+physics from dated documentation
+
+01:03:50.677 --> 01:03:51.183
+snapshots.
+
+01:03:52.333 --> 01:03:55.981
+The Principal Architect's Perspective
+shares the exact five-step audit order
+
+01:03:55.981 --> 01:03:56.893
+behind Maya's week.
+
+01:03:57.700 --> 01:04:01.508
+Follow this diagram to see how The
+Principal Architect's Perspective scales
+
+01:04:01.508 --> 01:04:03.640
+AI systems safely across regions and GPUs.
+
+01:04:14.133 --> 01:04:19.394
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+01:04:19.394 --> 01:04:24.147
+traces the flow starting at Earlier
+perspective — ten tools, moving through
+
+01:04:24.147 --> 01:04:29.091
+Reworked here — 36.20 and F1 to F14, and
+ending at A page that can be refused.
+
+01:04:29.091 --> 01:04:32.323
+Notice how each step connects directly to
+the next.
+
+01:04:42.833 --> 01:04:47.544
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+01:04:47.544 --> 01:04:51.790
+and what the page grants. It traces the
+flow starting at A distributed AI
+
+01:04:51.790 --> 01:04:56.733
+decision, moving through A setting you can
+change in a week?, and ending at Who reads
+
+01:04:56.733 --> 01:05:00.513
+the trigger?. Notice how each step
+connects directly to the next.
+
+01:05:11.333 --> 01:05:17.385
+Always review distributed AI systems in
+order: footprint, law, cost, failure, and
+
+01:05:17.385 --> 01:05:17.833
+clock.
+
+01:05:19.000 --> 01:05:23.781
+The interview section walks through thirty
+L1-to-L5 distributed AI interview
+
+01:05:23.781 --> 01:05:24.410
+questions.
+
+01:05:25.533 --> 01:05:30.474
+Frame distributed AI answers around hard
+laws, failure domains, bottleneck GPUs,
+
+01:05:30.474 --> 01:05:31.153
+and clocks.
+
+01:05:32.333 --> 01:05:36.907
+The exercises section collects runnable
+offline simulations backing every number
+
+01:05:36.907 --> 01:05:37.993
+Maya took to Priya.
+
+01:05:38.800 --> 01:05:43.843
+Follow this diagram to see how Exercises
+scales AI systems safely across regions
+
+01:05:43.843 --> 01:05:44.410
+and GPUs.
+
+01:05:54.900 --> 01:05:59.531
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:05:59.531 --> 01:06:03.883
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:06:03.883 --> 01:06:08.347
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:06:08.347 --> 01:06:10.300
+step connects directly to the next.
+
+01:06:20.800 --> 01:06:25.105
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:06:25.105 --> 01:06:29.202
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:06:29.202 --> 01:06:33.144
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:06:33.144 --> 01:06:34.700
+connects directly to the next.
+
+01:06:45.533 --> 01:06:50.859
+Run the deterministic distributed-AI toys
+to build intuition for failover, skew, and
+
+01:06:50.859 --> 01:06:51.303
+queues.
+
+01:06:52.467 --> 01:06:57.336
+Chapter 36 closes by handing Priya's
+signed distributed architecture into
+
+01:06:57.336 --> 01:06:59.337
+Chapter 37's decision records.
+
+01:07:00.133 --> 01:07:05.298
+Follow this diagram to see how Chapter
+Summary scales AI systems safely across
+
+01:07:05.298 --> 01:07:06.423
+regions and GPUs.
+
+01:07:17.267 --> 01:07:21.326
+Distribute deliberately, fail closed on
+law, and measure every bottleneck
+
+01:07:21.326 --> 01:07:21.827
+honestly.
+
+01:07:23.000 --> 01:07:27.170
+Appendix 36A preserves the earlier PayNow
+Seoul edition word for word.
+
+01:07:28.300 --> 01:07:33.210
+Read Appendix 36A for lineage and rely on
+the main chapter for verified patterns.
+
+01:07:34.367 --> 01:07:39.387
+Appendix 36B logs every dated source table
+read on 4 November 2026.
+
+01:07:40.533 --> 01:07:44.548
+Treat Appendix 36B as an auditable
+snapshot and refresh live docs before
+
+01:07:44.548 --> 01:07:45.663
+production rollouts.
+
+01:07:46.833 --> 01:07:53.469
+Lock Chapter 36 in with L-A-C-F-O: Law
+before health, Active-active parity, Cost
+
+01:07:53.469 --> 01:07:57.533
+headroom, Failure domains, and Overload
+shedding.
+
+01:07:58.133 --> 01:08:04.413
+Say L-A-C-F-O back: Law, Active-active,
+Cost, Failure domains, Overload.
