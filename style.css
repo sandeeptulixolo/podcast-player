@@ -140,3 +140,5 @@ pre.mermaid.drawn{position:relative}
 /* auto-hide */
 #vbar,#vclose{transition:opacity .3s,visibility .3s}
 #vwrap.idle #vbar,#vwrap.idle #vclose{opacity:0;visibility:hidden}
+/* zoom a paused video */
+#vwrap{overflow:hidden}

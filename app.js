@@ -355,12 +355,12 @@ function playVideo(url, title) {
   if (p > 2) V.addEventListener("loadedmetadata", () => { if (p < (V.duration || 1e9) - 3) V.currentTime = p; }, { once: true });
   // requested inside the tap itself: a browser only allows full screen as the direct answer to a tap
   const W = $("vwrap");                                    // the box, not the video, so the control bar stays on screen
-  const fs = W.requestFullscreen ? W.requestFullscreen({ navigationUI: "hide" }) : (V.webkitEnterFullscreen ? V.webkitEnterFullscreen() : null);
+  const fs = W.requestFullscreen ? W.requestFullscreen({ navigationUI: "hide" }) : null;
   Promise.resolve(fs).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
   V.play().catch(() => {});
 }
 function closeVideo() {
-  V.pause(); if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1));
+  resetZoom(); V.pause(); if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1));
   $("vwrap").classList.add("hidden");
   try { screen.orientation.unlock(); } catch (_) {}
   if (document.fullscreenElement === $("vwrap")) document.exitFullscreen().catch(() => {});
@@ -368,6 +368,61 @@ function closeVideo() {
 V.addEventListener("timeupdate", () => { if (V.dataset.url) LS.set("pp.vpos." + V.dataset.url, (V.currentTime || 0).toFixed(1)); });
 V.addEventListener("ended", () => { LS.set("pp.vpos." + V.dataset.url, 0); closeVideo(); });
 $("vclose").onclick = closeVideo;
+// ---- zoom a paused video: pinch or double-tap, mouse wheel, or the Zoom button; drag to move; play resets ----
+function zoomable(video, btn, playBtn) {
+  let s = 1, x = 0, y = 0, down = null, lastTap = 0;
+  const pts = new Map();
+  const apply = () => {
+    const mx = (s - 1) * video.offsetWidth / 2, my = (s - 1) * video.offsetHeight / 2;
+    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    video.style.transform = s > 1 ? `translate(${x}px,${y}px) scale(${s})` : "";
+    video.controls = s === 1;                        // the built-in controls would be enlarged with the picture
+    btn.textContent = s > 1 ? `\u{1F50D} ${Math.round(s * 10) / 10}×` : "\u{1F50D} Zoom";
+    playBtn.classList.toggle("hidden", s === 1);
+  };
+  const zoomTo = (n, cx, cy) => {                     // keeps the point under the fingers or mouse where it is
+    n = Math.max(1, Math.min(4, n));
+    const r = video.getBoundingClientRect();
+    const px = cx === undefined ? 0 : cx - (r.left + r.width / 2 - x), py = cy === undefined ? 0 : cy - (r.top + r.height / 2 - y);
+    x = px - (px - x) * n / s; y = py - (py - y) * n / s; s = n; apply();
+  };
+  const reset = () => { s = 1; x = y = 0; pts.clear(); apply(); };
+  const spread = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  video.addEventListener("pointerdown", (ev) => {
+    if (!video.paused) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    down = pts.size === 1 ? { x: ev.clientX, y: ev.clientY } : null;
+    if (s > 1 || pts.size === 2) pts.forEach((_, id) => { try { video.setPointerCapture(id); } catch (e) { /* gone */ } });
+  });
+  video.addEventListener("pointermove", (ev) => {
+    const p = pts.get(ev.pointerId); if (!p) return;
+    if (pts.size === 2) {
+      const a = spread(); p.x = ev.clientX; p.y = ev.clientY; const b = spread();
+      x += b.x - a.x; y += b.y - a.y; zoomTo(a.d ? s * b.d / a.d : s, b.x, b.y);
+    } else {
+      if (s > 1) { x += ev.clientX - p.x; y += ev.clientY - p.y; apply(); }
+      p.x = ev.clientX; p.y = ev.clientY;
+    }
+  });
+  video.addEventListener("pointerup", (ev) => {
+    pts.delete(ev.pointerId);
+    if (!down || !video.paused || Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 10) { down = null; return; }
+    down = null;
+    if (s === 1 && ev.clientY > video.getBoundingClientRect().bottom - 80) return;    // the built-in control strip
+    if (Date.now() - lastTap < 300) { zoomTo(s > 1 ? 1 : 2, ev.clientX, ev.clientY); lastTap = 0; } else lastTap = Date.now();
+  });
+  video.addEventListener("pointercancel", (ev) => { pts.delete(ev.pointerId); down = null; });
+  video.addEventListener("dblclick", (ev) => ev.preventDefault());
+  video.addEventListener("wheel", (ev) => { if (!video.paused) return; ev.preventDefault(); zoomTo(s * (ev.deltaY < 0 ? 1.2 : 1 / 1.2), ev.clientX, ev.clientY); }, { passive: false });
+  video.addEventListener("pause", () => { video.style.touchAction = "none"; });
+  video.addEventListener("play", () => { video.style.touchAction = ""; reset(); });
+  video.addEventListener("loadstart", reset);
+  btn.onclick = () => { video.pause(); video.style.touchAction = "none"; zoomTo(s >= 3.9 ? 1 : Math.floor(s) + 1); };
+  playBtn.onclick = () => video.play();
+  apply();
+  return reset;
+}
+const resetZoom = zoomable(V, $("vzoom"), $("vplay"));
 // ---- auto-hide: the bar and the close button fade after 3 s of play; a tap, mouse move or key brings them back ----
 let vbarTimer = 0;
 function showVbar() {
