@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.154
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.39
+
+00:00:06.154 --> 00:00:11.951
+High Availability: Questions by Level,
+What's New, Glossary and Principal Review.
+
+00:00:11.951 --> 00:00:17.819
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.819 --> 00:00:19.680
+and a closing memory hook.
+
+00:00:20.167 --> 00:00:24.709
+On the Friday of the fifth week Maya Chen
+finished the core of the availability
+
+00:00:24.709 --> 00:00:29.137
+section, the one that turns zones, regions
+and failure domains into a design.
+
+00:00:29.933 --> 00:00:34.401
+Walk through this diagram: process flow:
+how this section turns the second half of
+
+00:00:34.401 --> 00:00:38.870
+the earlier edition's availability file
+into a rehearsal, from the question to the
+
+00:00:38.870 --> 00:00:42.629
+review. Trace how each step connects
+directly to the chapter's design
+
+00:00:42.629 --> 00:00:43.283
+constraints.
+
+00:00:54.133 --> 00:00:57.972
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.972 --> 00:00:59.133
+modes before moving on.
+
+00:01:00.300 --> 00:01:04.866
+Walk through this diagram: memory aid: the
+failure ladder, from one host to the whole
+
+00:01:04.866 --> 00:01:09.003
+provider, and the remedy that answers each
+rung. Trace how each step connects
+
+00:01:09.003 --> 00:01:11.420
+directly to the chapter's design
+constraints.
+
+00:01:21.933 --> 00:01:26.040
+Walk through this diagram: process flow:
+the earlier edition's three-tier design
+
+00:01:26.040 --> 00:01:30.300
+for the Helios web front, from the client
+to the database and the checks that watch
+
+00:01:30.300 --> 00:01:34.303
+it. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:01:44.800 --> 00:01:49.073
+Walk through this diagram: decision flow:
+the diagnosis of a service that loses all
+
+00:01:49.073 --> 00:01:53.140
+traffic when one zone fails, in the order
+the earlier edition found the causes.
+
+00:01:53.140 --> 00:01:56.950
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:07.467 --> 00:02:11.694
+Walk through this diagram: process flow:
+the twelve-month programme for a hundred
+
+00:02:11.694 --> 00:02:15.868
+and fifty applications, from the asset
+inventory to the monthly dashboard. Trace
+
+00:02:15.868 --> 00:02:19.417
+how each step connects directly to the
+chapter's design constraints.
+
+00:02:29.933 --> 00:02:34.334
+Walk through this diagram: decision flow:
+the seven sign-off criteria as a gate that
+
+00:02:34.334 --> 00:02:38.316
+an availability design must pass before
+launch. Trace how each step connects
+
+00:02:38.316 --> 00:02:40.673
+directly to the chapter's design
+constraints.
+
+00:02:51.500 --> 00:02:53.370
+The correct reasoning has three tiers.
+
+00:02:54.533 --> 00:02:58.803
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:58.803 --> 00:02:59.883
+Plain-English first?
+
+00:03:07.267 --> 00:03:11.404
+On the Friday of the fifth week Maya Chen
+finished the core of the availability
+
+00:03:11.404 --> 00:03:15.437
+section, the one that turns zones, regions
+and failure domains into a design.
+
+00:03:16.633 --> 00:03:21.565
+This section owns no figure of the kit,
+because the availability figure F20
+
+00:03:21.565 --> 00:03:26.890
+belongs to section 4.38 and the numbers of
+the earlier edition's second half were
+
+00:03:26.890 --> 00:03:32.282
+plans, prices and claims. The one program
+below is original to this section and is
+
+00:03:32.282 --> 00:03:36.819
+offline, standard library only,
+deterministic and free of any call to
+
+00:03:36.819 --> 00:03:37.673
+Google Cloud.
+
+00:03:38.800 --> 00:03:42.100
+It tests three claims of the questions
+against arithmetic.
+
+00:03:43.267 --> 00:03:47.953
+Use the four rungs of Depths 1 to 4 as a
+rehearsal ladder: answer each question at
+
+00:03:47.953 --> 00:03:52.412
+the rung it was asked, then answer it
+again one rung up, adding the regulator,
+
+00:03:52.412 --> 00:03:55.727
+the failure of a whole region or the owner
+of a programme.
+
+00:03:56.867 --> 00:04:01.445
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:01.445 --> 00:04:03.197
+failure modes before moving on.
+
+00:04:04.367 --> 00:04:09.197
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:09.197 --> 00:04:10.707
+focus on / what to avoid?
+
+00:04:18.100 --> 00:04:22.396
+Use the four rungs of Depths 1 to 4 as a
+rehearsal ladder: answer each question at
+
+00:04:22.396 --> 00:04:26.482
+the rung it was asked, then answer it
+again one rung up, adding the regulator,
+
+00:04:26.482 --> 00:04:29.520
+the failure of a whole region or the owner
+of a programme.
+
+00:04:30.733 --> 00:04:35.320
+Close the page and answer from memory.
+Which failure domain does each of these
+
+00:04:35.320 --> 00:04:40.082
+stems point at: a zone fails, a region
+fails, a release breaks the service (zonal
+
+00:04:40.082 --> 00:04:42.963
+spread; a second region and a global entry
+point.
+
+00:04:44.100 --> 00:04:47.687
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:47.687 --> 00:04:48.500
+before moving on.
+
+00:04:49.667 --> 00:04:54.910
+Lock 4.39 High Availability: Questions by
+Level, What's New, Glossary and Principal
+
+00:04:54.910 --> 00:04:59.837
+Review in with the memory hook H, A, Q, L.
+H stands for High: clarify the core
+
+00:04:59.837 --> 00:05:04.637
+workload requirements and boundaries. A
+stands for Availability: compare the
+
+00:05:04.637 --> 00:05:09.501
+architectural trade-offs and failure
+modes. Q stands for Questions: trace the
+
+00:05:09.501 --> 00:05:14.870
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:05:14.870 --> 00:05:16.197
+and cost assumptions.
+
+00:05:16.800 --> 00:05:20.931
+Close your eyes and say H, A, Q, L back to
+yourself before moving to the next
+
+00:05:20.931 --> 00:05:21.360
+chapter.

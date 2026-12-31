@@ -1,0 +1,308 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.986
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.51
+
+00:00:05.986 --> 00:00:11.750
+Migration: Questions by Level and What's
+New. We cover all sections and diagrams in
+
+00:00:11.750 --> 00:00:16.680
+this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:17.167 --> 00:00:22.911
+Friday of the fifth week was the last day
+of Maya Chen's Google Cloud week , and the
+
+00:00:22.911 --> 00:00:28.588
+numbered topics of the chapter were nearly
+finished. Helios, the fictional teaching
+
+00:00:28.588 --> 00:00:33.991
+composite platform of this book whose
+every number is invented, had been placed
+
+00:00:33.991 --> 00:00:39.051
+on Google Cloud, joined to its data
+centre, secured, governed, watched and
+
+00:00:39.051 --> 00:00:43.497
+priced, and section 4.50 had taught how an
+estate is moved there.
+
+00:00:44.300 --> 00:00:48.663
+Walk through this diagram: process flow:
+the second half of the migration file,
+
+00:00:48.663 --> 00:00:52.915
+rung by rung, and where the dated pages
+come in. Trace how each step connects
+
+00:00:52.915 --> 00:00:55.400
+directly to the chapter's design
+constraints.
+
+00:01:06.233 --> 00:01:10.901
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.901 --> 00:01:12.313
+modes before moving on.
+
+00:01:13.467 --> 00:01:17.343
+Walk through this diagram: memory aid: the
+four moving parts of any migration, and
+
+00:01:17.343 --> 00:01:21.077
+one tool for each on the three clouds.
+Trace how each step connects directly to
+
+00:01:21.077 --> 00:01:22.637
+the chapter's design constraints.
+
+00:01:33.133 --> 00:01:37.524
+Walk through this diagram: process flow:
+the four phases of the 300-machine plan,
+
+00:01:37.524 --> 00:01:41.805
+with the landing zone running beside
+discovery and not after it. Trace how each
+
+00:01:41.805 --> 00:01:45.003
+step connects directly to the chapter's
+design constraints.
+
+00:01:55.500 --> 00:01:59.631
+Walk through this diagram: process flow:
+the cutover of the five-terabyte database,
+
+00:01:59.631 --> 00:02:03.663
+minute by minute, with the point after
+which the way back narrows. Trace how each
+
+00:02:03.663 --> 00:02:06.600
+step connects directly to the chapter's
+design constraints.
+
+00:02:17.100 --> 00:02:21.647
+Walk through this diagram: process flow:
+the questions asked of each application,
+
+00:02:21.647 --> 00:02:25.969
+in order, that sort 500 applications into
+six treatments. Trace how each step
+
+00:02:25.969 --> 00:02:29.000
+connects directly to the chapter's design
+constraints.
+
+00:02:39.500 --> 00:02:43.291
+Walk through this diagram: process flow:
+the four phases of the warehouse move,
+
+00:02:43.291 --> 00:02:47.178
+with the check that closes each one. Trace
+how each step connects directly to the
+
+00:02:47.178 --> 00:02:48.570
+chapter's design constraints.
+
+00:02:59.067 --> 00:03:03.370
+Walk through this diagram: worked example:
+the earlier edition's dependency chain
+
+00:03:03.370 --> 00:03:07.726
+with each application's wave, and the two
+dependencies the earlier plan left open.
+
+00:03:07.726 --> 00:03:11.657
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:03:22.167 --> 00:03:27.616
+Walk through this diagram: process flow:
+one wave of the 200-machine plan, from
+
+00:03:27.616 --> 00:03:33.341
+replication to a decision on each machine.
+Trace how each step connects directly to
+
+00:03:33.341 --> 00:03:35.617
+the chapter's design constraints.
+
+00:03:46.100 --> 00:03:50.745
+Walk through this diagram: process flow:
+the cutover of one PostgreSQL database,
+
+00:03:50.745 --> 00:03:55.564
+with the step that the earlier edition's
+setting could not do alone. Trace how each
+
+00:03:55.564 --> 00:03:58.990
+step connects directly to the chapter's
+design constraints.
+
+00:04:09.500 --> 00:04:13.731
+Walk through this diagram: organisation
+chart: the governance of the exit
+
+00:04:13.731 --> 00:04:18.020
+programme, who decides what and who
+escalates to whom. Trace how each step
+
+00:04:18.020 --> 00:04:21.150
+connects directly to the chapter's design
+constraints.
+
+00:04:31.633 --> 00:04:35.886
+Walk through this diagram: process flow:
+the five sources of the 500-terabyte
+
+00:04:35.886 --> 00:04:40.469
+programme, the route each takes and where
+reconciliation closes the loop. Trace how
+
+00:04:40.469 --> 00:04:44.003
+each step connects directly to the
+chapter's design constraints.
+
+00:04:54.833 --> 00:04:59.520
+The tool that moves virtual machines is
+described on a product page that the old
+
+00:04:59.520 --> 00:05:04.148
+address redirects to a cloud-migration
+products path, titled Migrate To Virtual
+
+00:05:04.148 --> 00:05:04.733
+Machines .
+
+00:05:05.900 --> 00:05:10.201
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:05:10.201 --> 00:05:11.290
+Plain-English first?
+
+00:05:18.700 --> 00:05:22.789
+Friday of the fifth week was the last day
+of Maya Chen's Google Cloud week , and the
+
+00:05:22.789 --> 00:05:25.320
+numbered topics of the chapter were nearly
+finished.
+
+00:05:26.533 --> 00:05:30.674
+The code of this section is two small
+programs of my own and one illustration.
+
+00:05:30.674 --> 00:05:34.920
+The programs run offline with the standard
+library alone, exit with status 0 and
+
+00:05:34.920 --> 00:05:39.379
+print a proof; the illustrations are text,
+labelled as such, because nothing was run
+
+00:05:39.379 --> 00:05:42.033
+against Google Cloud, a database or
+another cloud.
+
+00:05:43.167 --> 00:05:47.051
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:05:47.051 --> 00:05:47.887
+before moving on.
+
+00:05:49.067 --> 00:05:53.617
+Use the order of the fifteen questions as
+the order of your own answer to any
+
+00:05:53.617 --> 00:05:58.404
+migration question: name what constrains
+the move before you name a tool, put the
+
+00:05:58.404 --> 00:06:02.482
+answer in one of the four parts of
+inventory, decision, transport and
+
+00:06:02.482 --> 00:06:07.447
+cutover. Retire first, retain with a date,
+and classify by access path before sizing
+
+00:06:07.447 --> 00:06:08.097
+a transfer.
+
+00:06:09.233 --> 00:06:14.592
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:06:14.592 --> 00:06:16.643
+failure modes before moving on.
+
+00:06:17.800 --> 00:06:22.592
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:06:22.592 --> 00:06:24.090
+focus on / what to avoid?
+
+00:06:31.500 --> 00:06:35.430
+Use the order of the fifteen questions as
+the order of your own answer to any
+
+00:06:35.430 --> 00:06:39.563
+migration question: name what constrains
+the move before you name a tool, put the
+
+00:06:39.563 --> 00:06:42.370
+answer in one of the four parts of
+inventory, decision.
+
+00:06:43.567 --> 00:06:47.740
+Close the page and answer from memory.
+What are the four moving parts of any
+
+00:06:47.740 --> 00:06:52.022
+migration, and which of them is the
+transport (inventory, decision, transport,
+
+00:06:52.022 --> 00:06:52.517
+cutover)?
+
+00:06:53.633 --> 00:06:57.755
+What does a clone test prove that a copy
+does not, and why is the gate per machine
+
+00:06:57.755 --> 00:06:59.463
+and not a pass rate of 95 percent?
+
+00:07:00.633 --> 00:07:05.567
+Lock 4.51 Migration: Questions by Level
+and What's New in with the memory hook M,
+
+00:07:05.567 --> 00:07:10.135
+Q, L, C. M stands for Migration: clarify
+the core workload requirements and
+
+00:07:10.135 --> 00:07:14.764
+boundaries. Q stands for Questions:
+compare the architectural trade-offs and
+
+00:07:14.764 --> 00:07:19.637
+failure modes. L stands for Level: trace
+the end-to-end request and data flow. C
+
+00:07:19.637 --> 00:07:24.083
+stands for Context: validate reliability,
+security, and cost assumptions.
+
+00:07:24.700 --> 00:07:28.958
+Close your eyes and say M, Q, L, C back to
+yourself before moving to the next
+
+00:07:28.958 --> 00:07:29.400
+chapter.

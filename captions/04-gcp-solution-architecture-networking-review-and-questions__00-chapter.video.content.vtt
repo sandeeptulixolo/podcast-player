@@ -1,0 +1,239 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.928
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.12
+
+00:00:05.928 --> 00:00:10.463
+Networking: Mistakes, Comparison,
+Enterprise Network, L5 Level and
+
+00:00:10.463 --> 00:00:15.823
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.823 --> 00:00:18.640
+recall checks, and a closing memory hook.
+
+00:00:19.133 --> 00:00:23.624
+It was still Tuesday, late in the evening
+of the fifth week, when Maya Chen finished
+
+00:00:23.624 --> 00:00:28.115
+the design half of the networking day and
+found that Alex, who had been quiet for an
+
+00:00:28.115 --> 00:00:32.018
+hour, had written one line on the
+whiteboard under her Helios diagram. It
+
+00:00:32.018 --> 00:00:33.033
+said: now break it.
+
+00:00:33.833 --> 00:00:38.679
+Walk through this diagram: process flow:
+from a network review to an evidence pack,
+
+00:00:38.679 --> 00:00:43.583
+one mistake at a time. Trace how each step
+connects directly to the chapter's design
+
+00:00:43.583 --> 00:00:44.283
+constraints.
+
+00:00:55.100 --> 00:00:58.869
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.869 --> 00:01:00.010
+modes before moving on.
+
+00:01:01.167 --> 00:01:05.332
+Walk through this diagram: memory aid:
+thirteen mistakes in four families,
+
+00:01:05.332 --> 00:01:09.554
+ordered by the cost of repair. Trace how
+each step connects directly to the
+
+00:01:09.554 --> 00:01:11.187
+chapter's design constraints.
+
+00:01:21.700 --> 00:01:25.251
+Walk through this diagram: enterprise
+layout: the host project as the hub,
+
+00:01:25.251 --> 00:01:28.849
+service projects as tenants, the data
+centre and the internet at the edges.
+
+00:01:28.849 --> 00:01:32.400
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:42.900 --> 00:01:46.904
+Walk through this diagram: comparison:
+five ways to reach one logging service
+
+00:01:46.904 --> 00:01:51.012
+from a hundred projects. Trace how each
+step connects directly to the chapter's
+
+00:01:51.012 --> 00:01:52.000
+design constraints.
+
+00:02:02.833 --> 00:02:06.404
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:06.404 --> 00:02:07.823
+failure modes before moving on.
+
+00:02:09.000 --> 00:02:13.038
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:13.038 --> 00:02:14.060
+Plain-English first?
+
+00:02:21.467 --> 00:02:25.710
+It was still Tuesday, late in the evening
+of the fifth week, when Maya Chen finished
+
+00:02:25.710 --> 00:02:29.954
+the design half of the networking day and
+found that Alex, who had been quiet for an
+
+00:02:29.954 --> 00:02:30.207
+hour.
+
+00:02:31.400 --> 00:02:35.973
+This section owns no figure of the kit, so
+the one block below is local, with
+
+00:02:35.973 --> 00:02:40.783
+Declared inputs and names ending 12, and
+it is offline: it uses only the standard
+
+00:02:40.783 --> 00:02:45.593
+library, reads no clock and no network,
+and prints its proof. It does three small
+
+00:02:45.593 --> 00:02:47.850
+jobs that the section argued in prose.
+
+00:02:49.000 --> 00:02:52.593
+It finds address overlaps across a
+Declared estate of three clouds and a data
+
+00:02:52.593 --> 00:02:56.513
+centre, which is the failure mode that the
+multi-cloud case warned would be found in
+
+00:02:56.513 --> 00:02:56.980
+month ten.
+
+00:02:58.133 --> 00:03:02.584
+Use the mistake list as an audit before
+every launch and as a source of guard
+
+00:03:02.584 --> 00:03:07.092
+rails after it: turn each fault into a
+policy, a module, a registry check or a
+
+00:03:07.092 --> 00:03:11.369
+pipeline test, so that the review finds
+nothing the system did not already
+
+00:03:11.369 --> 00:03:15.531
+prevent. Use the comparison as a
+phrasebook for candidates and teams who
+
+00:03:15.531 --> 00:03:20.212
+arrive from another cloud, and use the
+depth ladder for practice: have one person
+
+00:03:20.212 --> 00:03:23.333
+ask the questions at the rung of the
+person answering.
+
+00:03:24.467 --> 00:03:29.016
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:29.016 --> 00:03:30.757
+failure modes before moving on.
+
+00:03:31.933 --> 00:03:37.122
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:37.122 --> 00:03:38.743
+focus on / what to avoid?
+
+00:03:46.133 --> 00:03:50.020
+Use the mistake list as an audit before
+every launch and as a source of guard
+
+00:03:50.020 --> 00:03:53.957
+rails after it: turn each fault into a
+policy, a module, a registry check or a
+
+00:03:53.957 --> 00:03:54.663
+pipeline test.
+
+00:03:55.867 --> 00:04:00.682
+Close the page and answer from memory.
+Into which four families do the thirteen
+
+00:04:00.682 --> 00:04:05.010
+mistakes fall, and which family is the
+one-way door (address, exposure,
+
+00:04:05.010 --> 00:04:09.398
+connectivity, evidence; the address
+family: auto mode, the pod range and
+
+00:04:09.398 --> 00:04:09.947
+overlap)?
+
+00:04:11.067 --> 00:04:15.433
+Which two products does a candidate
+wrongly credit with Google API access, and
+
+00:04:15.433 --> 00:04:20.023
+what is the right pair (Cloud NAT is not
+for Google APIs; NAT for the internet and
+
+00:04:20.023 --> 00:04:21.927
+Private Google Access for Google)?
+
+00:04:23.100 --> 00:04:28.432
+Lock 4.12 Networking: Mistakes,
+Comparison, Enterprise Network, L5 Level
+
+00:04:28.432 --> 00:04:34.505
+and Questions in with the memory hook N,
+M, C, E. N stands for Networking: clarify
+
+00:04:34.505 --> 00:04:40.207
+the core workload requirements and
+boundaries. M stands for Mistakes: compare
+
+00:04:40.207 --> 00:04:46.280
+the architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:04:46.280 --> 00:04:52.204
+end-to-end request and data flow. E stands
+for Enterprise: validate reliability,
+
+00:04:52.204 --> 00:04:54.500
+security, and cost assumptions.
+
+00:04:55.100 --> 00:05:00.472
+Close your eyes and say N, M, C, E back to
+yourself before moving to the next
+
+00:05:00.472 --> 00:05:01.030
+chapter.

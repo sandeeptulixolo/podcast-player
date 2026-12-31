@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.246
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.44
+
+00:00:06.246 --> 00:00:11.411
+Google Cloud Observability, the
+Stackdriver and Cloud Debugger Past and
+
+00:00:11.411 --> 00:00:17.085
+OpenTelemetry in 2026. We cover all
+sections and diagrams in this chapter, key
+
+00:00:17.085 --> 00:00:20.940
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:21.433 --> 00:00:26.780
+On the Friday evening of the fifth week,
+after the questions of section 4.43 had
+
+00:00:26.780 --> 00:00:32.193
+been worked through, Maya Chen opened the
+one document that Helios, the fictional
+
+00:00:32.193 --> 00:00:37.673
+teaching composite platform of this book
+whose every number is invented. Its first
+
+00:00:37.673 --> 00:00:41.883
+instruction was to open Stackdriver and
+look at the dashboards.
+
+00:00:42.700 --> 00:00:47.403
+Walk through this diagram: process flow:
+from an old runbook line to a checked,
+
+00:00:47.403 --> 00:00:52.286
+current instruction. Trace how each step
+connects directly to the chapter's design
+
+00:00:52.286 --> 00:00:53.000
+constraints.
+
+00:01:03.833 --> 00:01:07.534
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.534 --> 00:01:08.653
+modes before moving on.
+
+00:01:09.833 --> 00:01:14.656
+Walk through this diagram: timeline: the
+life of the debugger, from deprecation to
+
+00:01:14.656 --> 00:01:19.538
+the archived remnant. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.538 --> 00:01:20.243
+constraints.
+
+00:01:30.733 --> 00:01:35.163
+Walk through this diagram: decision: three
+ways to send telemetry from an application
+
+00:01:35.163 --> 00:01:39.228
+to Google Cloud. Trace how each step
+connects directly to the chapter's design
+
+00:01:39.228 --> 00:01:39.853
+constraints.
+
+00:01:50.367 --> 00:01:54.653
+Walk through this diagram: decision aid:
+the telemetry policy a service needs
+
+00:01:54.653 --> 00:01:59.329
+before its first bill. Trace how each step
+connects directly to the chapter's design
+
+00:01:59.329 --> 00:01:59.997
+constraints.
+
+00:02:10.833 --> 00:02:14.733
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:14.733 --> 00:02:16.283
+failure modes before moving on.
+
+00:02:17.433 --> 00:02:21.886
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:21.886 --> 00:02:23.013
+Plain-English first?
+
+00:02:30.400 --> 00:02:35.728
+On the Friday evening of the fifth week,
+after the questions of section 4.43 had
+
+00:02:35.728 --> 00:02:40.190
+been worked through, Maya Chen opened the
+one document that Helios.
+
+00:02:41.400 --> 00:02:46.183
+The code of this section is the kit's F23
+figure, pasted unchanged from the kit, and
+
+00:02:46.183 --> 00:02:50.568
+two small programs of my own that run
+offline, exit with status 0 and print a
+
+00:02:50.568 --> 00:02:55.181
+proof. The kit figure is the arithmetic of
+the log bill and the trace sample; the
+
+00:02:55.181 --> 00:02:59.566
+first program turns the three Documented
+dates of the debugger into days; the
+
+00:02:59.566 --> 00:03:02.470
+second shows what head sampling can and
+cannot see.
+
+00:03:03.600 --> 00:03:11.755
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:11.755 --> 00:03:13.510
+before moving on.
+
+00:03:14.667 --> 00:03:19.364
+Use the date and the evidence with every
+name: the present family name from the
+
+00:03:19.364 --> 00:03:23.823
+page that carries it, the services by
+function, the debugger as a shut-down
+
+00:03:23.823 --> 00:03:28.402
+service with its dates, and the open-
+source remnant as a named debt. Use the
+
+00:03:28.402 --> 00:03:32.980
+open-standard API with a collector as the
+default for a new service, with the
+
+00:03:32.980 --> 00:03:37.737
+instrumentation API as the one-way door
+and the export path as the two-way door.
+
+00:03:38.867 --> 00:03:43.358
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:43.358 --> 00:03:45.077
+failure modes before moving on.
+
+00:03:46.233 --> 00:03:50.302
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.302 --> 00:03:51.573
+focus on / what to avoid?
+
+00:03:58.967 --> 00:04:03.399
+Use the date and the evidence with every
+name: the present family name from the
+
+00:04:03.399 --> 00:04:07.606
+page that carries it, the services by
+function, the debugger as a shut-down
+
+00:04:07.606 --> 00:04:08.897
+service with its dates.
+
+00:04:10.100 --> 00:04:14.775
+Close the page and answer from memory.
+What is the family of observability
+
+00:04:14.775 --> 00:04:19.893
+services called on 14 Nov 2026, which two
+earlier names do the pages not use, and
+
+00:04:19.893 --> 00:04:22.420
+which date of the renames is Unverified?
+
+00:04:23.567 --> 00:04:27.618
+Which four services keep their names, and
+which of the earlier edition's six members
+
+00:04:27.618 --> 00:04:29.307
+has a page that returned not found?
+
+00:04:30.467 --> 00:04:35.973
+Lock 4.44 Google Cloud Observability, the
+Stackdriver and Cloud Debugger Past and
+
+00:04:35.973 --> 00:04:41.276
+OpenTelemetry in 2026 in with the memory
+hook G, O, S, D. G stands for Google:
+
+00:04:41.276 --> 00:04:46.850
+clarify the core workload requirements and
+boundaries. O stands for Observability:
+
+00:04:46.850 --> 00:04:52.357
+compare the architectural trade-offs and
+failure modes. S stands for Stackdriver:
+
+00:04:52.357 --> 00:04:57.455
+trace the end-to-end request and data
+flow. D stands for Debugger: validate
+
+00:04:57.455 --> 00:05:00.447
+reliability, security, and cost
+assumptions.
+
+00:05:01.033 --> 00:05:04.693
+Close your eyes and say G, O, S, D back to
+yourself before moving to the next
+
+00:05:04.693 --> 00:05:05.073
+chapter.

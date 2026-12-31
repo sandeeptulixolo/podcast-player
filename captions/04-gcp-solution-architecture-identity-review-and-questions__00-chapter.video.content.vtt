@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.556
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.31
+
+00:00:06.556 --> 00:00:12.611
+Identity: Mistakes, Comparison, L5 Level,
+Questions by Level and What's New. We
+
+00:00:12.611 --> 00:00:18.667
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:18.667 --> 00:00:20.660
+and a closing memory hook.
+
+00:00:21.167 --> 00:00:25.293
+On the Thursday of the fifth week Maya
+Chen finished the core of the identity
+
+00:00:25.293 --> 00:00:29.418
+chapter before lunch and found that the
+earlier edition's identity file had a
+
+00:00:29.418 --> 00:00:31.187
+second half as long as the first.
+
+00:00:32.000 --> 00:00:36.058
+Walk through this diagram: process flow:
+how this section turns the earlier
+
+00:00:36.058 --> 00:00:40.496
+edition's review half into a rehearsal,
+from mistakes to the rung of the question.
+
+00:00:40.496 --> 00:00:44.500
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:00:55.333 --> 00:00:59.118
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.118 --> 00:01:00.263
+modes before moving on.
+
+00:01:01.433 --> 00:01:05.330
+Walk through this diagram: decision flow:
+the keyless choice for a workload, which
+
+00:01:05.330 --> 00:01:09.085
+is the repair behind three of the twelve
+mistakes. Trace how each step connects
+
+00:01:09.085 --> 00:01:11.223
+directly to the chapter's design
+constraints.
+
+00:01:21.733 --> 00:01:25.892
+Walk through this diagram: architecture:
+the seven parts of the enterprise identity
+
+00:01:25.892 --> 00:01:29.599
+design and the two principles that join
+them. Trace how each step connects
+
+00:01:29.599 --> 00:01:31.853
+directly to the chapter's design
+constraints.
+
+00:01:42.367 --> 00:01:46.200
+Walk through this diagram: process flow:
+the twelve-month key-elimination program,
+
+00:01:46.200 --> 00:01:49.892
+with the control that stops the stock
+growing placed first. Trace how each step
+
+00:01:49.892 --> 00:01:52.417
+connects directly to the chapter's design
+constraints.
+
+00:02:03.233 --> 00:02:07.069
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:07.069 --> 00:02:08.593
+failure modes before moving on.
+
+00:02:09.767 --> 00:02:13.573
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:13.573 --> 00:02:14.537
+Plain-English first?
+
+00:02:21.933 --> 00:02:25.705
+On the Thursday of the fifth week Maya
+Chen finished the core of the identity
+
+00:02:25.705 --> 00:02:29.477
+chapter before lunch and found that the
+earlier edition's identity file had a
+
+00:02:29.477 --> 00:02:31.093
+second half as long as the first.
+
+00:02:32.300 --> 00:02:36.014
+This section owns no figure of the kit,
+because every number in the earlier
+
+00:02:36.014 --> 00:02:40.075
+edition's second half was a plan and not a
+calculation. The two programs below are
+
+00:02:40.075 --> 00:02:44.136
+original to this section and are offline,
+standard library only, deterministic and
+
+00:02:44.136 --> 00:02:45.770
+free of any call to Google Cloud.
+
+00:02:46.900 --> 00:02:50.873
+Each takes a plan of the earlier edition
+and turns it into arithmetic that a reader
+
+00:02:50.873 --> 00:02:51.400
+can change.
+
+00:02:52.567 --> 00:02:56.891
+Use the rungs of Depth 4 to 8 as a
+rehearsal ladder: answer each question at
+
+00:02:56.891 --> 00:03:01.328
+the rung it was asked, then answer it
+again one rung up, adding the regulator,
+
+00:03:01.328 --> 00:03:05.880
+the owner or the program. Use the keyless
+flow of Depth 1 to answer any question
+
+00:03:05.880 --> 00:03:10.431
+about credentials, the seven parts of
+Depth 3 to place any new identity question
+
+00:03:10.431 --> 00:03:15.097
+in the picture, and the two programs of
+the walkthrough to put a number on a plan.
+
+00:03:16.233 --> 00:03:20.558
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:20.558 --> 00:03:22.213
+failure modes before moving on.
+
+00:03:23.367 --> 00:03:27.991
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:27.991 --> 00:03:29.437
+focus on / what to avoid?
+
+00:03:36.833 --> 00:03:40.820
+Use the rungs of Depth 4 to 8 as a
+rehearsal ladder: answer each question at
+
+00:03:40.820 --> 00:03:44.912
+the rung it was asked, then answer it
+again one rung up, adding the regulator,
+
+00:03:44.912 --> 00:03:46.223
+the owner or the program.
+
+00:03:47.433 --> 00:03:51.824
+Close the page and answer from memory.
+Which four families do the twelve mistakes
+
+00:03:51.824 --> 00:03:56.323
+fall into, and which single mistake makes
+all the others permanent (roles too wide,
+
+00:03:56.323 --> 00:04:00.659
+credentials too long, controls confused,
+visibility missing; the audit logs that
+
+00:04:00.659 --> 00:04:01.743
+were never enabled)?
+
+00:04:02.867 --> 00:04:06.494
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:06.494 --> 00:04:07.317
+before moving on.
+
+00:04:08.467 --> 00:04:13.652
+Lock 4.31 Identity: Mistakes, Comparison,
+L5 Level, Questions by Level and What's
+
+00:04:13.652 --> 00:04:18.709
+New in with the memory hook I, M, C, L. I
+stands for Identity: clarify the core
+
+00:04:18.709 --> 00:04:23.318
+workload requirements and boundaries. M
+stands for Mistakes: compare the
+
+00:04:23.318 --> 00:04:28.311
+architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:04:28.311 --> 00:04:33.752
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:04:33.752 --> 00:04:35.097
+and cost assumptions.
+
+00:04:35.700 --> 00:04:39.668
+Close your eyes and say I, M, C, L back to
+yourself before moving to the next
+
+00:04:39.668 --> 00:04:40.080
+chapter.

@@ -1,0 +1,240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.330
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.33
+
+00:00:06.330 --> 00:00:12.012
+Governance: Questions by Level, What's
+New, Glossary and Principal Review. We
+
+00:00:12.012 --> 00:00:17.841
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.841 --> 00:00:19.760
+and a closing memory hook.
+
+00:00:20.267 --> 00:00:24.753
+On the Thursday afternoon of the fifth
+week, with section 4.32 behind her and the
+
+00:00:24.753 --> 00:00:29.350
+folders, projects, organization policies
+and tags of Helios drawn on the wall, Maya
+
+00:00:29.350 --> 00:00:33.837
+Chen did the thing that she had learned in
+the first week to do after any design.
+
+00:00:34.633 --> 00:00:39.233
+Walk through this diagram: process flow:
+one governance question, sorted by the
+
+00:00:39.233 --> 00:00:43.949
+layer it is really about, to an answer
+that carries a number. Trace how each step
+
+00:00:43.949 --> 00:00:47.093
+connects directly to the chapter's design
+constraints.
+
+00:00:57.933 --> 00:01:01.872
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.872 --> 00:01:03.063
+modes before moving on.
+
+00:01:04.233 --> 00:01:09.422
+Walk through this diagram: decision tree:
+the order of checks the earlier edition
+
+00:01:09.422 --> 00:01:14.354
+drew for one API call (Secondary; status
+Unverified, read Organization Policy
+
+00:01:14.354 --> 00:01:19.606
+overview and IAM overview). Trace how each
+step connects directly to the chapter's
+
+00:01:19.606 --> 00:01:20.823
+design constraints.
+
+00:01:31.333 --> 00:01:35.952
+Walk through this diagram: process flow:
+the governance-as-code loop, from a pull
+
+00:01:35.952 --> 00:01:40.570
+request to drift detection and back. Trace
+how each step connects directly to the
+
+00:01:40.570 --> 00:01:42.223
+chapter's design constraints.
+
+00:01:52.733 --> 00:01:57.156
+Walk through this diagram: timeline: the
+four phases of a ninety-day programme to
+
+00:01:57.156 --> 00:02:01.196
+remove standing Owner access from
+production. Trace how each step connects
+
+00:02:01.196 --> 00:02:03.653
+directly to the chapter's design
+constraints.
+
+00:02:14.167 --> 00:02:17.972
+Walk through this diagram: timeline: the
+four phases of an eighteen-month
+
+00:02:17.972 --> 00:02:22.141
+enterprise adoption, with the governance
+gate at the end of each. Trace how each
+
+00:02:22.141 --> 00:02:25.217
+step connects directly to the chapter's
+design constraints.
+
+00:02:35.700 --> 00:02:39.815
+Walk through this diagram: process flow:
+three sources of evidence for an audit,
+
+00:02:39.815 --> 00:02:43.878
+and the question each one answers. Trace
+how each step connects directly to the
+
+00:02:43.878 --> 00:02:45.370
+chapter's design constraints.
+
+00:02:56.200 --> 00:02:57.780
+The honest answer has two halves.
+
+00:02:58.933 --> 00:03:03.003
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:03.003 --> 00:03:04.033
+Plain-English first?
+
+00:03:11.433 --> 00:03:15.738
+On the Thursday afternoon of the fifth
+week, with section 4.32 behind her and the
+
+00:03:15.738 --> 00:03:19.883
+folders, projects, organization policies
+and tags of Helios drawn on the wall.
+
+00:03:21.067 --> 00:03:25.941
+This section owns no figure of the kit, so
+the code is two small original programs,
+
+00:03:25.941 --> 00:03:30.463
+and three illustrations that are not
+programs. The programs are offline: each
+
+00:03:30.463 --> 00:03:35.102
+uses only the standard library, reads no
+real project and calls no Google Cloud
+
+00:03:35.102 --> 00:03:38.567
+interface, and each exits with status 0
+and prints a proof.
+
+00:03:39.700 --> 00:03:43.550
+The first turns the drift table of Depth 6
+into something that runs.
+
+00:03:44.700 --> 00:03:48.589
+Use the bank and the reasoning of this
+section when you are preparing for the
+
+00:03:48.589 --> 00:03:52.579
+governance and security areas of the
+Professional Cloud Architect exam, and for
+
+00:03:52.579 --> 00:03:56.266
+any interview in which a principal is
+asked to design a hierarchy, remove
+
+00:03:56.266 --> 00:04:00.155
+privilege. Use the four-way split of who,
+what, where and proof to sort every
+
+00:04:00.155 --> 00:04:01.620
+question before answering it.
+
+00:04:02.767 --> 00:04:06.947
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:06.947 --> 00:04:08.547
+failure modes before moving on.
+
+00:04:09.700 --> 00:04:14.050
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:14.050 --> 00:04:15.410
+focus on / what to avoid?
+
+00:04:22.800 --> 00:04:25.714
+Use the bank and the reasoning of this
+section when you are preparing for the
+
+00:04:25.714 --> 00:04:28.400
+governance and security areas of the
+Professional Cloud Architect exam.
+
+00:04:29.600 --> 00:04:33.812
+Close the page and answer from memory.
+What is the one sentence that answers the
+
+00:04:33.812 --> 00:04:38.076
+first question of the bank, and what four
+things follow from the tree (placement;
+
+00:04:38.076 --> 00:04:42.393
+additive inheritance with deny as the only
+subtraction; the project as billing and
+
+00:04:42.393 --> 00:04:45.130
+permission unit; sharing by explicit
+configuration)?
+
+00:04:46.267 --> 00:04:49.984
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:49.984 --> 00:04:50.827
+before moving on.
+
+00:04:52.000 --> 00:04:56.605
+Lock 4.33 Governance: Questions by Level,
+What's New, Glossary and Principal Review
+
+00:04:56.605 --> 00:05:00.877
+in with the memory hook G, Q, L, G. G
+stands for Governance: clarify the core
+
+00:05:00.877 --> 00:05:04.927
+workload requirements and boundaries. Q
+stands for Questions: compare the
+
+00:05:04.927 --> 00:05:09.255
+architectural trade-offs and failure
+modes. L stands for Level: trace the end-
+
+00:05:09.255 --> 00:05:13.915
+to-end request and data flow. G stands for
+Glossary: validate reliability, security,
+
+00:05:13.915 --> 00:05:15.080
+and cost assumptions.
+
+00:05:15.667 --> 00:05:19.209
+Close your eyes and say G, Q, L, G back to
+yourself before moving to the next
+
+00:05:19.209 --> 00:05:19.577
+chapter.

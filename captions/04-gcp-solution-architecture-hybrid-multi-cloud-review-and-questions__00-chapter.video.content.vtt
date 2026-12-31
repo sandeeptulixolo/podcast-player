@@ -1,0 +1,204 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.278
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.14
+
+00:00:06.278 --> 00:00:11.836
+Hybrid and Multi-Cloud: Mistakes,
+Comparison, L5 Level, Principal Review and
+
+00:00:11.836 --> 00:00:17.541
+Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.541 --> 00:00:20.540
+recall checks, and a closing memory hook.
+
+00:00:21.033 --> 00:00:25.328
+The Tuesday night of the fifth week was
+the quiet part of Maya Chen's day, and she
+
+00:00:25.328 --> 00:00:29.727
+used it the way she had learned to use the
+quiet part of every day in Chapter 3: she
+
+00:00:29.727 --> 00:00:32.293
+asked Alex to play the architecture review
+board.
+
+00:00:33.100 --> 00:00:38.442
+Walk through this diagram: process flow:
+from a hybrid design that works to one the
+
+00:00:38.442 --> 00:00:43.848
+review board can sign. Trace how each step
+connects directly to the chapter's design
+
+00:00:43.848 --> 00:00:44.620
+constraints.
+
+00:00:55.467 --> 00:00:59.297
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.297 --> 00:01:00.457
+modes before moving on.
+
+00:01:01.633 --> 00:01:06.116
+Walk through this diagram: memory aid: the
+five pieces of a multi-cloud estate and
+
+00:01:06.116 --> 00:01:10.707
+what each one answers. Trace how each step
+connects directly to the chapter's design
+
+00:01:10.707 --> 00:01:11.363
+constraints.
+
+00:01:21.867 --> 00:01:25.966
+Walk through this diagram: memory aid: the
+four moves of a worked answer and the
+
+00:01:25.966 --> 00:01:29.861
+responsibility each depth adds. Trace how
+each step connects directly to the
+
+00:01:29.861 --> 00:01:31.347
+chapter's design constraints.
+
+00:01:42.167 --> 00:01:45.817
+Mistake 1: describing the fleet platform
+as just Kubernetes.
+
+00:01:46.967 --> 00:01:51.028
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:51.028 --> 00:01:52.057
+Plain-English first?
+
+00:01:59.467 --> 00:02:03.975
+The Tuesday night of the fifth week was
+the quiet part of Maya Chen's day, and she
+
+00:02:03.975 --> 00:02:08.593
+used it the way she had learned to use the
+quiet part of every day in Chapter 3: she
+
+00:02:08.593 --> 00:02:11.287
+asked Alex to play the architecture review
+board.
+
+00:02:12.500 --> 00:02:16.638
+The section owns no figure of the kit, and
+the code here is original and small,
+
+00:02:16.638 --> 00:02:20.724
+because the lessons of a review are
+arguments and not computations. Two blocks
+
+00:02:20.724 --> 00:02:24.600
+run offline with the standard library
+alone and exit with a printed proof.
+
+00:02:25.733 --> 00:02:29.755
+The first redoes the payback of the
+twenty-four-month WAN programme of the
+
+00:02:29.755 --> 00:02:34.158
+principal-depth question, in PLACEHOLDER
+units, once at the steady state and once
+
+00:02:34.158 --> 00:02:36.223
+on a Declared ramp of office cutovers.
+
+00:02:37.400 --> 00:02:41.855
+Learn the ten mistakes as five families,
+the join, what runs on it, control, cost
+
+00:02:41.855 --> 00:02:46.035
+and proof, so that a new scenario is
+placed before it is answered. Learn the
+
+00:02:46.035 --> 00:02:50.325
+comparison as a table of neutral ideas
+with dated cells, and say no equivalent
+
+00:02:50.325 --> 00:02:52.690
+exists only as the earlier edition said
+it.
+
+00:02:53.833 --> 00:02:58.946
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:58.946 --> 00:03:00.903
+failure modes before moving on.
+
+00:03:02.067 --> 00:03:06.105
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:06.105 --> 00:03:07.367
+focus on / what to avoid?
+
+00:03:14.767 --> 00:03:19.897
+Learn the ten mistakes as five families,
+the join, what runs on it, control, cost
+
+00:03:19.897 --> 00:03:24.077
+and proof, so that a new scenario is
+placed before it is answered.
+
+00:03:25.267 --> 00:03:29.777
+Close the page and answer from memory.
+Which five families do the ten mistakes
+
+00:03:29.777 --> 00:03:34.692
+fall into, and which question exposes each
+(the join, what runs on the join, control,
+
+00:03:34.692 --> 00:03:35.617
+cost and proof)?
+
+00:03:36.733 --> 00:03:41.498
+In the WAN payback block, what is the
+steady-state saving and payback, and in
+
+00:03:41.498 --> 00:03:46.448
+which month does the balance first turn
+non-negative on the Declared ramp (1,700
+
+00:03:46.448 --> 00:03:48.923
+units a year and 17.6 months; month 32)?
+
+00:03:50.100 --> 00:03:55.008
+Lock 4.14 Hybrid and Multi-Cloud:
+Mistakes, Comparison, L5 Level, Principal
+
+00:03:55.008 --> 00:04:00.046
+Review and Questions in with the memory
+hook H, M, M, C. H stands for Hybrid:
+
+00:04:00.046 --> 00:04:05.412
+clarify the core workload requirements and
+boundaries. M stands for Multi: compare
+
+00:04:05.412 --> 00:04:10.647
+the architectural trade-offs and failure
+modes. M stands for Mistakes: trace the
+
+00:04:10.647 --> 00:04:15.882
+end-to-end request and data flow. C stands
+for Comparison: validate reliability,
+
+00:04:15.882 --> 00:04:17.910
+security, and cost assumptions.
+
+00:04:18.500 --> 00:04:21.761
+Close your eyes and say H, M, M, C back to
+yourself before moving to the next
+
+00:04:21.761 --> 00:04:22.100
+chapter.

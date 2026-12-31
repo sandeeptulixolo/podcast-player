@@ -1,0 +1,263 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.852
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.50
+
+00:00:05.852 --> 00:00:11.136
+Migration to Google Cloud: Strategies,
+Migration Center, Waves and Tooling. We
+
+00:00:11.136 --> 00:00:16.489
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.489 --> 00:00:18.250
+and a closing memory hook.
+
+00:00:18.733 --> 00:00:22.732
+It was the Friday evening of the fifth
+week, and Maya Chen had a Google Cloud
+
+00:00:22.732 --> 00:00:26.730
+version of Helios on the whiteboard and
+one thing missing from it. Priya, the
+
+00:00:26.730 --> 00:00:30.780
+director, had asked in narration that the
+design be defensible in front of the
+
+00:00:30.780 --> 00:00:34.675
+architecture review board and in the
+Professional Cloud Architect exam, and
+
+00:00:34.675 --> 00:00:38.413
+Helios is a fictional teaching composite
+whose every number is invented.
+
+00:00:39.200 --> 00:00:43.620
+Walk through this diagram: process flow: a
+migration from the data centre to Google
+
+00:00:43.620 --> 00:00:47.934
+Cloud, from the first inventory to the
+decommissioned source. Trace how each step
+
+00:00:47.934 --> 00:00:50.810
+connects directly to the chapter's design
+constraints.
+
+00:01:01.633 --> 00:01:05.587
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.587 --> 00:01:06.783
+modes before moving on.
+
+00:01:07.967 --> 00:01:11.680
+Walk through this diagram: process flow:
+why the second wave stopped, and the
+
+00:01:11.680 --> 00:01:15.152
+assessment that would have found each
+blocker first. Trace how each step
+
+00:01:15.152 --> 00:01:17.757
+connects directly to the chapter's design
+constraints.
+
+00:01:28.267 --> 00:01:32.501
+Walk through this diagram: decision tree:
+choosing an R for one workload, in the
+
+00:01:32.501 --> 00:01:36.525
+order that discovery makes the answers
+visible. Trace how each step connects
+
+00:01:36.525 --> 00:01:38.907
+directly to the chapter's design
+constraints.
+
+00:01:49.400 --> 00:01:53.512
+Walk through this diagram: memory aid: the
+four phases with the earlier edition's
+
+00:01:53.512 --> 00:01:57.269
+shares of effort, and the artefact each
+leaves behind. Trace how each step
+
+00:01:57.269 --> 00:02:00.010
+connects directly to the chapter's design
+constraints.
+
+00:02:10.500 --> 00:02:14.630
+Walk through this diagram: process flow:
+two sites at once, with the paths that
+
+00:02:14.630 --> 00:02:18.708
+must work in both directions until the
+last wave. Trace how each step connects
+
+00:02:18.708 --> 00:02:21.060
+directly to the chapter's design
+constraints.
+
+00:02:31.567 --> 00:02:35.698
+Walk through this diagram: process flow:
+the three-tier migration, from the first
+
+00:02:35.698 --> 00:02:39.932
+inventory to the source switched off, with
+the point of no return marked. Trace how
+
+00:02:39.932 --> 00:02:43.197
+each step connects directly to the
+chapter's design constraints.
+
+00:02:53.700 --> 00:03:03.168
+Walk through this diagram: decision tree:
+the rollback path of a database cutover,
+
+00:03:03.168 --> 00:03:12.521
+chosen by when the problem is found. Trace
+how each step connects directly to the
+
+00:03:12.521 --> 00:03:15.870
+chapter's design constraints.
+
+00:03:26.367 --> 00:03:31.244
+Walk through this diagram: process flow:
+the validation ladder of one wave, each
+
+00:03:31.244 --> 00:03:35.633
+rung a gate that must pass before the
+next. Trace how each step connects
+
+00:03:35.633 --> 00:03:38.377
+directly to the chapter's design
+constraints.
+
+00:03:49.200 --> 00:03:53.500
+The second is the strategies, the Rs, and
+the tools that map to them.
+
+00:03:54.667 --> 00:03:59.183
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:59.183 --> 00:04:00.327
+Plain-English first?
+
+00:04:07.733 --> 00:04:12.154
+It was the Friday evening of the fifth
+week, and Maya Chen had a Google Cloud
+
+00:04:12.154 --> 00:04:15.943
+version of Helios on the whiteboard and
+one thing missing from it.
+
+00:04:17.133 --> 00:04:22.006
+The code of this section has five jobs,
+and nothing in it calls Google Cloud. The
+
+00:04:22.006 --> 00:04:25.133
+first program is the transfer arithmetic
+of Depth 3.
+
+00:04:26.267 --> 00:04:31.408
+The second is the kit's figure F26, pasted
+unchanged from the kit, which orders the
+
+00:04:31.408 --> 00:04:36.487
+declared applications into waves, shows a
+cycle and totals the effort by strategy.
+
+00:04:37.667 --> 00:04:42.428
+Learn the sequence: assess, plan, deploy,
+optimise, with the assessment as the
+
+00:04:42.428 --> 00:04:47.433
+largest share of the early effort and the
+optimisation owned by someone. Learn the
+
+00:04:47.433 --> 00:04:52.500
+Rs as a decision for each workload with a
+reason, the six that carry the weight and
+
+00:04:52.500 --> 00:04:57.689
+the seventh as a hosted VMware estate, and
+say that effort is concentrated in the few
+
+00:04:57.689 --> 00:04:59.337
+workloads that are rebuilt.
+
+00:05:00.467 --> 00:05:04.813
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:04.813 --> 00:05:06.477
+failure modes before moving on.
+
+00:05:07.633 --> 00:05:12.090
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:12.090 --> 00:05:13.483
+focus on / what to avoid?
+
+00:05:20.900 --> 00:05:25.700
+Learn the sequence: assess, plan, deploy,
+optimise, with the assessment as the
+
+00:05:25.700 --> 00:05:30.130
+largest share of the early effort and the
+optimisation owned by someone.
+
+00:05:31.333 --> 00:05:35.777
+Close the page and answer from memory.
+What are the four phases of the method and
+
+00:05:35.777 --> 00:05:40.055
+why is the assessment the largest early
+share (assess, plan, deploy, optimise;
+
+00:05:40.055 --> 00:05:42.743
+most failures come from what was not
+discovered)?
+
+00:05:43.867 --> 00:05:48.057
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:48.057 --> 00:05:49.007
+before moving on.
+
+00:05:50.167 --> 00:05:54.886
+Lock 4.50 Migration to Google Cloud:
+Strategies, Migration Center, Waves and
+
+00:05:54.886 --> 00:05:59.792
+Tooling in with the memory hook M, G, S,
+C. M stands for Migration: clarify the
+
+00:05:59.792 --> 00:06:04.449
+core workload requirements and boundaries.
+G stands for Google: compare the
+
+00:06:04.449 --> 00:06:09.292
+architectural trade-offs and failure
+modes. S stands for Strategies: trace the
+
+00:06:09.292 --> 00:06:14.012
+end-to-end request and data flow. C stands
+for Center: validate reliability,
+
+00:06:14.012 --> 00:06:15.937
+security, and cost assumptions.
+
+00:06:16.533 --> 00:06:20.891
+Close your eyes and say M, G, S, C back to
+yourself before moving to the next
+
+00:06:20.891 --> 00:06:21.343
+chapter.

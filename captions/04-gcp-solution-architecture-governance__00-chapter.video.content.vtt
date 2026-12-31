@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.811
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.32
+
+00:00:06.811 --> 00:00:13.522
+Governance on Google Cloud: Organization,
+Folders, Projects, Organization Policy and
+
+00:00:13.522 --> 00:00:19.914
+Tags. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:19.914 --> 00:00:22.630
+checks, and a closing memory hook.
+
+00:00:23.133 --> 00:00:27.704
+By the afternoon of the Thursday in the
+fifth week Maya Chen had counted every key
+
+00:00:27.704 --> 00:00:31.940
+and every administrator in the Helios
+identity design (Helios is a fictional
+
+00:00:31.940 --> 00:00:36.343
+teaching composite, and every Helios
+number in this book is invented to teach).
+
+00:00:37.133 --> 00:00:41.566
+Walk through this diagram: process flow:
+the five jobs of governance on Google
+
+00:00:41.566 --> 00:00:45.715
+Cloud, from structure to the loop that
+keeps it true. Trace how each step
+
+00:00:45.715 --> 00:00:48.783
+connects directly to the chapter's design
+constraints.
+
+00:00:59.600 --> 00:01:03.638
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.638 --> 00:01:04.860
+modes before moving on.
+
+00:01:06.033 --> 00:01:10.286
+Walk through this diagram: architecture:
+the Helios folder tree, with the two rules
+
+00:01:10.286 --> 00:01:14.488
+that carry the most weight marked where
+they are set. Trace how each step connects
+
+00:01:14.488 --> 00:01:16.793
+directly to the chapter's design
+constraints.
+
+00:01:27.300 --> 00:01:31.889
+Walk through this diagram: process flow:
+the real-time governance loop that turns a
+
+00:01:31.889 --> 00:01:36.092
+change in the inventory into a fix or a
+ticket. Trace how each step connects
+
+00:01:36.092 --> 00:01:38.580
+directly to the chapter's design
+constraints.
+
+00:01:49.067 --> 00:01:52.913
+Walk through this diagram: process flow:
+from a labelled resource to a team's
+
+00:01:52.913 --> 00:01:56.759
+monthly chargeback report and the alert
+that precedes it. Trace how each step
+
+00:01:56.759 --> 00:01:59.457
+connects directly to the chapter's design
+constraints.
+
+00:02:09.967 --> 00:02:14.210
+Walk through this diagram: process flow:
+the project vending machine, from a
+
+00:02:14.210 --> 00:02:18.732
+request in a repository to a compliant
+project with a budget. Trace how each step
+
+00:02:18.732 --> 00:02:21.747
+connects directly to the chapter's design
+constraints.
+
+00:02:32.233 --> 00:02:36.508
+Walk through this diagram: architecture:
+the five layers of the governance control
+
+00:02:36.508 --> 00:02:40.522
+plane and what each one answers. Trace how
+each step connects directly to the
+
+00:02:40.522 --> 00:02:42.033
+chapter's design constraints.
+
+00:02:52.867 --> 00:02:56.817
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:56.817 --> 00:02:58.387
+failure modes before moving on.
+
+00:02:59.567 --> 00:03:03.916
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:03.916 --> 00:03:05.017
+Plain-English first?
+
+00:03:12.433 --> 00:03:16.927
+By the afternoon of the Thursday in the
+fifth week Maya Chen had counted every key
+
+00:03:16.927 --> 00:03:21.092
+and every administrator in the Helios
+identity design (Helios is a fictional
+
+00:03:21.092 --> 00:03:22.133
+teaching composite.
+
+00:03:23.333 --> 00:03:28.399
+The code of this section has two jobs. The
+first block pastes the kit's figure F17
+
+00:03:28.399 --> 00:03:33.093
+unchanged, so that the tree arithmetic of
+Depth 2 can be reproduced offline.
+
+00:03:34.233 --> 00:03:38.741
+The second block is a small original
+program that puts numbers on the argument
+
+00:03:38.741 --> 00:03:42.093
+for a trial before enforcement and for a
+rollout in waves.
+
+00:03:43.267 --> 00:03:47.532
+Use the tree of Depth 1 as the first
+drawing in any governance answer, the
+
+00:03:47.532 --> 00:03:52.315
+layers of Depth 11 to place any new tool,
+and F17 to say in a sentence why settings
+
+00:03:52.315 --> 00:03:56.984
+belong in the tree. Use the scenarios of
+Depth 7 and Depth 8 as templates for the
+
+00:03:56.984 --> 00:04:01.768
+tree, the vending machine, the regulated
+folder and the chargeback, and the twenty-
+
+00:04:01.768 --> 00:04:04.477
+one questions of Depth 9 as the rehearsal
+bank.
+
+00:04:05.600 --> 00:04:09.879
+Use the dry-run toy to put a number on the
+argument for a trial and a rollout in
+
+00:04:09.879 --> 00:04:10.200
+waves.
+
+00:04:11.367 --> 00:04:16.022
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:16.022 --> 00:04:17.477
+focus on / what to avoid?
+
+00:04:24.867 --> 00:04:29.202
+Use the tree of Depth 1 as the first
+drawing in any governance answer, the
+
+00:04:29.202 --> 00:04:34.064
+layers of Depth 11 to place any new tool,
+and F17 to say in a sentence why settings
+
+00:04:34.064 --> 00:04:35.177
+belong in the tree.
+
+00:04:36.367 --> 00:04:42.302
+Close the page and answer from memory.
+What are the effective constraints of the
+
+00:04:42.302 --> 00:04:47.495
+five projects in F17, and how many
+constraints are written in the tree
+
+00:04:47.495 --> 00:04:52.837
+against repeated in every project (10, 10,
+21, 19 and 7; 29 against 67)?
+
+00:04:53.967 --> 00:04:58.390
+Why does adding a sixth project leave the
+tree's 29 unchanged and raise the flat
+
+00:04:58.390 --> 00:05:02.758
+total, and what does that say about which
+part of governance scales (the tree's
+
+00:05:02.758 --> 00:05:05.247
+count depends on folders and not on
+projects.
+
+00:05:06.400 --> 00:05:10.787
+Lock 4.32 Governance on Google Cloud:
+Organization, Folders, Projects,
+
+00:05:10.787 --> 00:05:15.612
+Organization Policy and Tags in with the
+memory hook G, G, O, F. G stands for
+
+00:05:15.612 --> 00:05:20.563
+Governance: clarify the core workload
+requirements and boundaries. G stands for
+
+00:05:20.563 --> 00:05:25.388
+Google: compare the architectural trade-
+offs and failure modes. O stands for
+
+00:05:25.388 --> 00:05:30.339
+Organization: trace the end-to-end request
+and data flow. F stands for Folders:
+
+00:05:30.339 --> 00:05:33.660
+validate reliability, security, and cost
+assumptions.
+
+00:05:34.267 --> 00:05:38.805
+Close your eyes and say G, G, O, F back to
+yourself before moving to the next
+
+00:05:38.805 --> 00:05:39.277
+chapter.

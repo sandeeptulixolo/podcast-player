@@ -1,0 +1,277 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.279
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.42
+
+00:00:06.279 --> 00:00:11.985
+Monitoring and Observability on Google
+Cloud: Cloud Monitoring, Logging, Trace
+
+00:00:11.985 --> 00:00:17.911
+and Alerting. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.911 --> 00:00:20.910
+recall checks, and a closing memory hook.
+
+00:00:21.400 --> 00:00:25.432
+It was the Friday evening of the fifth
+week, and Maya Chen had come to the part
+
+00:00:25.432 --> 00:00:29.361
+of the chapter that decides whether
+everything before it works: the part that
+
+00:00:29.361 --> 00:00:33.699
+notices. Priya, the director, had asked in
+narration that the Google Cloud version of
+
+00:00:33.699 --> 00:00:37.425
+Helios be defensible in front of the
+architecture review board and in the
+
+00:00:37.425 --> 00:00:39.160
+Professional Cloud Architect exam.
+
+00:00:39.967 --> 00:00:44.410
+Walk through this diagram: process flow:
+from a user's request to a page that wakes
+
+00:00:44.410 --> 00:00:48.638
+the right person, through signals, an
+objective and a burn rate. Trace how each
+
+00:00:48.638 --> 00:00:51.797
+step connects directly to the chapter's
+design constraints.
+
+00:01:02.633 --> 00:01:06.372
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.372 --> 00:01:07.503
+modes before moving on.
+
+00:01:08.667 --> 00:01:12.847
+Walk through this diagram: pillars: five
+signals and the identifier that joins them
+
+00:01:12.847 --> 00:01:16.776
+into one story about one request. Trace
+how each step connects directly to the
+
+00:01:16.776 --> 00:01:18.237
+chapter's design constraints.
+
+00:01:28.733 --> 00:01:33.002
+Walk through this diagram: anatomy: an
+alerting policy is conditions, channels
+
+00:01:33.002 --> 00:01:37.270
+and documentation, and the documentation
+is the cheap part that saves the most
+
+00:01:37.270 --> 00:01:40.937
+time. Trace how each step connects
+directly to the chapter's design
+
+00:01:40.937 --> 00:01:41.593
+constraints.
+
+00:01:52.100 --> 00:01:56.462
+Walk through this diagram: routing: every
+log entry passes the router, and each sink
+
+00:01:56.462 --> 00:02:00.719
+decides a destination by filter, so cost
+and evidence are chosen separately. Trace
+
+00:02:00.719 --> 00:02:04.250
+how each step connects directly to the
+chapter's design constraints.
+
+00:02:14.767 --> 00:02:18.793
+Walk through this diagram: propagation:
+trace context crosses a synchronous call
+
+00:02:18.793 --> 00:02:22.769
+in a header, but a queue needs it written
+into the message. Trace how each step
+
+00:02:22.769 --> 00:02:25.487
+connects directly to the chapter's design
+constraints.
+
+00:02:36.000 --> 00:02:39.702
+Walk through this diagram: decision: where
+a metric belongs, set by how it is
+
+00:02:39.702 --> 00:02:43.356
+produced and what will read it. Trace how
+each step connects directly to the
+
+00:02:43.356 --> 00:02:44.750
+chapter's design constraints.
+
+00:02:55.267 --> 00:02:59.514
+Walk through this diagram: alert policy: a
+page needs a fast burn on a long and a
+
+00:02:59.514 --> 00:03:03.447
+short window, and slower burns become
+tickets. Trace how each step connects
+
+00:03:03.447 --> 00:03:05.807
+directly to the chapter's design
+constraints.
+
+00:03:16.300 --> 00:03:21.344
+Walk through this diagram: tiers: one
+scope per team, one scope above them, and
+
+00:03:21.344 --> 00:03:26.197
+organisation sinks feeding one logging
+project. Trace how each step connects
+
+00:03:26.197 --> 00:03:29.070
+directly to the chapter's design
+constraints.
+
+00:03:39.567 --> 00:03:44.157
+Walk through this diagram: mapping: the
+same observability jobs on three clouds,
+
+00:03:44.157 --> 00:03:48.575
+with the open standard as the part that
+travels. Trace how each step connects
+
+00:03:48.575 --> 00:03:51.157
+directly to the chapter's design
+constraints.
+
+00:04:02.000 --> 00:04:05.964
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:04:05.964 --> 00:04:07.540
+failure modes before moving on.
+
+00:04:08.700 --> 00:04:13.017
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:13.017 --> 00:04:14.110
+Plain-English first?
+
+00:04:21.500 --> 00:04:25.662
+It was the Friday evening of the fifth
+week, and Maya Chen had come to the part
+
+00:04:25.662 --> 00:04:29.719
+of the chapter that decides whether
+everything before it works: the part that
+
+00:04:29.719 --> 00:04:30.140
+notices.
+
+00:04:31.333 --> 00:04:35.665
+The code of this section has three jobs,
+and nothing in it calls Google Cloud. The
+
+00:04:35.665 --> 00:04:39.733
+first block is the kit's figure F22,
+pasted unchanged with its helpers, which
+
+00:04:39.733 --> 00:04:43.695
+prints the alarm quality of a Declared
+month, the burn rate and the time to
+
+00:04:43.695 --> 00:04:46.283
+exhaust a thirty day budget for four error
+rates.
+
+00:04:47.400 --> 00:04:51.202
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:51.202 --> 00:04:52.020
+before moving on.
+
+00:04:53.200 --> 00:04:56.840
+Learn to start from the user and the
+objective and to work down to the signals,
+
+00:04:56.840 --> 00:04:59.190
+and to say the four golden signals with a
+boundary.
+
+00:05:00.333 --> 00:05:04.687
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:04.687 --> 00:05:06.353
+failure modes before moving on.
+
+00:05:07.533 --> 00:05:11.838
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:11.838 --> 00:05:13.183
+focus on / what to avoid?
+
+00:05:20.600 --> 00:05:24.173
+Learn to start from the user and the
+objective and to work down to the signals,
+
+00:05:24.173 --> 00:05:26.480
+and to say the four golden signals with a
+boundary.
+
+00:05:27.667 --> 00:05:32.739
+Close the page and answer from memory.
+What are the four golden signals, and what
+
+00:05:32.739 --> 00:05:37.498
+is the first place to measure them
+(latency, traffic, errors and saturation;
+
+00:05:37.498 --> 00:05:39.127
+the user-facing boundary)?
+
+00:05:40.267 --> 00:05:44.873
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:44.873 --> 00:05:45.917
+before moving on.
+
+00:05:47.067 --> 00:05:52.542
+Lock 4.42 Monitoring and Observability on
+Google Cloud: Cloud Monitoring, Logging,
+
+00:05:52.542 --> 00:05:57.817
+Trace and Alerting in with the memory hook
+M, O, G, L. M stands for Monitoring:
+
+00:05:57.817 --> 00:06:03.293
+clarify the core workload requirements and
+boundaries. O stands for Observability:
+
+00:06:03.293 --> 00:06:08.768
+compare the architectural trade-offs and
+failure modes. G stands for Google: trace
+
+00:06:08.768 --> 00:06:14.177
+the end-to-end request and data flow. L
+stands for Logging: validate reliability,
+
+00:06:14.177 --> 00:06:16.247
+security, and cost assumptions.
+
+00:06:16.833 --> 00:06:21.317
+Close your eyes and say M, O, G, L back to
+yourself before moving to the next
+
+00:06:21.317 --> 00:06:21.783
+chapter.

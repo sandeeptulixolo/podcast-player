@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.016
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.38
+
+00:00:06.016 --> 00:00:11.882
+High Availability on Google Cloud: Zones,
+Regions, Failure Domains and Cloud Run and
+
+00:00:11.882 --> 00:00:17.677
+GKE Resilience. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.677 --> 00:00:20.540
+recall checks, and a closing memory hook.
+
+00:00:21.033 --> 00:00:25.156
+Friday morning of the fifth week began
+with a failure story, which was how the
+
+00:00:25.156 --> 00:00:29.383
+earlier edition of the high availability
+file began and how Maya Chen decided to
+
+00:00:29.383 --> 00:00:30.123
+begin as well.
+
+00:00:30.933 --> 00:00:35.028
+Walk through this diagram: process flow:
+from a requirement for availability to a
+
+00:00:35.028 --> 00:00:39.073
+deployment that meets it. Trace how each
+step connects directly to the chapter's
+
+00:00:39.073 --> 00:00:40.033
+design constraints.
+
+00:00:50.867 --> 00:00:54.836
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.836 --> 00:00:56.037
+modes before moving on.
+
+00:00:57.200 --> 00:01:01.156
+Walk through this diagram: memory aid: the
+four location scopes, ranked by what a
+
+00:01:01.156 --> 00:01:05.064
+failure can reach. Trace how each step
+connects directly to the chapter's design
+
+00:01:05.064 --> 00:01:05.650
+constraints.
+
+00:01:16.133 --> 00:01:20.647
+Walk through this diagram: worked example:
+how a second zone and a common cause shape
+
+00:01:20.647 --> 00:01:24.896
+F20's first table. Trace how each step
+connects directly to the chapter's design
+
+00:01:24.896 --> 00:01:25.533
+constraints.
+
+00:01:36.033 --> 00:01:40.105
+Walk through this diagram: memory aid:
+what a regional cluster protects and what
+
+00:01:40.105 --> 00:01:44.176
+the three mechanisms add. Trace how each
+step connects directly to the chapter's
+
+00:01:44.176 --> 00:01:45.143
+design constraints.
+
+00:01:55.633 --> 00:01:59.424
+Walk through this diagram: process flow:
+the multi-region Cloud Run pattern and
+
+00:01:59.424 --> 00:02:03.262
+what happens in a regional failure. Trace
+how each step connects directly to the
+
+00:02:03.262 --> 00:02:04.653
+chapter's design constraints.
+
+00:02:15.167 --> 00:02:19.216
+Walk through this diagram: memory aid: the
+data tier ladder, from a single zone to a
+
+00:02:19.216 --> 00:02:22.976
+global, strongly consistent database.
+Trace how each step connects directly to
+
+00:02:22.976 --> 00:02:24.567
+the chapter's design constraints.
+
+00:02:35.067 --> 00:02:39.134
+Walk through this diagram: worked example:
+the four scenarios sorted by the property
+
+00:02:39.134 --> 00:02:43.007
+each one is really about. Trace how each
+step connects directly to the chapter's
+
+00:02:43.007 --> 00:02:43.927
+design constraints.
+
+00:02:54.767 --> 00:02:58.488
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:58.488 --> 00:02:59.967
+failure modes before moving on.
+
+00:03:01.133 --> 00:03:05.315
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:05.315 --> 00:03:06.373
+Plain-English first?
+
+00:03:13.767 --> 00:03:17.381
+Friday morning of the fifth week began
+with a failure story, which was how the
+
+00:03:17.381 --> 00:03:21.088
+earlier edition of the high availability
+file began and how Maya Chen decided to
+
+00:03:21.088 --> 00:03:21.737
+begin as well.
+
+00:03:22.933 --> 00:03:28.343
+This section has two code blocks and a set
+of illustrations. The first block pastes
+
+00:03:28.343 --> 00:03:33.035
+the kit's figure F20 unchanged, so that
+the arithmetic of Depth 3 can be
+
+00:03:33.035 --> 00:03:34.273
+reproduced offline.
+
+00:03:35.400 --> 00:03:40.934
+The second block is an original program
+that reproduces the stack arithmetic of
+
+00:03:40.934 --> 00:03:46.748
+the reliability guide, with the cap on a
+multi-region claim, so that the reader can
+
+00:03:46.748 --> 00:03:49.690
+check the 99.73, 99.91 and capped figures.
+
+00:03:50.867 --> 00:03:55.580
+Use this section whenever a scenario
+states an availability target or names a
+
+00:03:55.580 --> 00:04:00.600
+failure, and in every design review of a
+production workload. Use the order of the
+
+00:04:00.600 --> 00:04:05.558
+first diagram: the failure to survive, the
+failure domain, the copies, the shared
+
+00:04:05.558 --> 00:04:07.517
+fate that remains and the price.
+
+00:04:08.667 --> 00:04:13.071
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:13.071 --> 00:04:14.757
+failure modes before moving on.
+
+00:04:15.933 --> 00:04:20.909
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:20.909 --> 00:04:22.463
+focus on / what to avoid?
+
+00:04:29.867 --> 00:04:33.912
+Use this section whenever a scenario
+states an availability target or names a
+
+00:04:33.912 --> 00:04:37.117
+failure, and in every design review of a
+production workload.
+
+00:04:38.300 --> 00:04:44.878
+Close the page and answer from memory.
+What are the three location targets of the
+
+00:04:44.878 --> 00:04:51.455
+reliability guide and the downtime each
+allows in a thirty-day month (99.9, 99.99
+
+00:04:51.455 --> 00:04:56.490
+and 99.999 percent; 43.2 minutes, 4.3
+minutes and 26 seconds)?
+
+00:04:57.633 --> 00:05:01.911
+Name the four location scopes and one
+example of each, and say what the page
+
+00:05:01.911 --> 00:05:03.543
+warns about global resources.
+
+00:05:04.700 --> 00:05:09.788
+Lock 4.38 High Availability on Google
+Cloud: Zones, Regions, Failure Domains and
+
+00:05:09.788 --> 00:05:15.067
+Cloud Run and GKE Resilience in with the
+memory hook H, A, G, Z. H stands for High:
+
+00:05:15.067 --> 00:05:20.219
+clarify the core workload requirements and
+boundaries. A stands for Availability:
+
+00:05:20.219 --> 00:05:25.434
+compare the architectural trade-offs and
+failure modes. G stands for Google: trace
+
+00:05:25.434 --> 00:05:30.458
+the end-to-end request and data flow. Z
+stands for Zones: validate reliability,
+
+00:05:30.458 --> 00:05:32.430
+security, and cost assumptions.
+
+00:05:33.033 --> 00:05:36.648
+Close your eyes and say H, A, G, Z back to
+yourself before moving to the next
+
+00:05:36.648 --> 00:05:37.023
+chapter.

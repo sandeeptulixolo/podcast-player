@@ -1,0 +1,240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.282
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.17
+
+00:00:06.282 --> 00:00:12.211
+Databases on Google Cloud: Purpose-Built
+Choice, Cloud SQL, Spanner, Bigtable and
+
+00:00:12.211 --> 00:00:17.921
+Design Considerations. We cover all
+sections and diagrams in this chapter, key
+
+00:00:17.921 --> 00:00:21.800
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:22.300 --> 00:00:26.720
+Wednesday afternoon of the fifth week
+found Maya Chen with her storage notes
+
+00:00:26.720 --> 00:00:31.488
+closed and a colleague, Alex, who wanted
+to tell her a story before she opened the
+
+00:00:31.488 --> 00:00:36.140
+next page. Alex believed, as he had said
+over coffee that morning about buckets,
+
+00:00:36.140 --> 00:00:39.920
+that nobody remembers a rule and everybody
+remembers an incident.
+
+00:00:40.733 --> 00:00:45.186
+Walk through this diagram: process flow:
+how Maya sorts a database request into a
+
+00:00:45.186 --> 00:00:49.529
+family before she names a product. Trace
+how each step connects directly to the
+
+00:00:49.529 --> 00:00:51.123
+chapter's design constraints.
+
+00:01:01.967 --> 00:01:06.645
+This one is a composite, retold without
+names, places, amounts or outcomes, and it
+
+00:01:06.645 --> 00:01:08.927
+opens the earlier edition of this guide.
+
+00:01:10.100 --> 00:01:14.195
+Walk through this diagram: memory aid:
+what each Cloud SQL protection covers, and
+
+00:01:14.195 --> 00:01:18.340
+the failure it leaves open. Trace how each
+step connects directly to the chapter's
+
+00:01:18.340 --> 00:01:19.300
+design constraints.
+
+00:01:29.800 --> 00:01:34.480
+Walk through this diagram: memory aid: F9
+in one picture, why a hot key beats extra
+
+00:01:34.480 --> 00:01:38.483
+capacity. Trace how each step connects
+directly to the chapter's design
+
+00:01:38.483 --> 00:01:39.160
+constraints.
+
+00:01:49.667 --> 00:01:54.028
+Walk through this diagram: decision tree:
+Spanner against Cloud SQL and AlloyDB, as
+
+00:01:54.028 --> 00:01:58.178
+the questions are asked. Trace how each
+step connects directly to the chapter's
+
+00:01:58.178 --> 00:01:59.177
+design constraints.
+
+00:02:09.667 --> 00:02:14.030
+Walk through this diagram: memory aid: the
+six layers of database security, outside
+
+00:02:14.030 --> 00:02:17.816
+to inside. Trace how each step connects
+directly to the chapter's design
+
+00:02:17.816 --> 00:02:18.447
+constraints.
+
+00:02:29.267 --> 00:02:32.816
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:32.816 --> 00:02:34.227
+failure modes before moving on.
+
+00:02:35.400 --> 00:02:39.637
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:39.637 --> 00:02:40.710
+Plain-English first?
+
+00:02:48.100 --> 00:02:52.149
+Wednesday afternoon of the fifth week
+found Maya Chen with her storage notes
+
+00:02:52.149 --> 00:02:56.517
+closed and a colleague, Alex, who wanted
+to tell her a story before she opened the
+
+00:02:56.517 --> 00:02:57.050
+next page.
+
+00:02:58.233 --> 00:03:03.162
+The first block is the kit's figure F9,
+pasted verbatim with its helpers. It turns
+
+00:03:03.162 --> 00:03:08.090
+a Declared read rate and write rate into
+processing units on toy ratios, shows the
+
+00:03:08.090 --> 00:03:12.898
+total rate that survives when a share of
+the traffic lands on one hot split, and
+
+00:03:12.898 --> 00:03:16.203
+prices three sizings for a month at a
+PLACEHOLDER rate.
+
+00:03:17.333 --> 00:03:22.153
+Every input is declared and the rate is a
+unit, so the output proves a mechanism: it
+
+00:03:22.153 --> 00:03:25.653
+does not prove Spanner's capacity, a
+Spanner price or a bill.
+
+00:03:26.833 --> 00:03:31.254
+Use Cloud SQL as the default for a
+relational workload that fits one region
+
+00:03:31.254 --> 00:03:35.439
+and one writer, with the baseline of
+backups, point-in-time recovery, a
+
+00:03:35.439 --> 00:03:39.919
+regional standby for zone failures,
+replicas for reads, private connectivity
+
+00:03:39.919 --> 00:03:44.811
+and IAM authentication. Use AlloyDB when
+the same workload needs analytics in place
+
+00:03:44.811 --> 00:03:48.053
+or in-database models or more than Cloud
+SQL can carry.
+
+00:03:49.200 --> 00:03:53.084
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:53.084 --> 00:03:54.570
+failure modes before moving on.
+
+00:03:55.733 --> 00:04:00.495
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:00.495 --> 00:04:01.983
+focus on / what to avoid?
+
+00:04:09.400 --> 00:04:13.221
+Use Cloud SQL as the default for a
+relational workload that fits one region
+
+00:04:13.221 --> 00:04:16.838
+and one writer, with the baseline of
+backups, point-in-time recovery, a
+
+00:04:16.838 --> 00:04:19.640
+regional standby for zone failures,
+replicas for reads.
+
+00:04:20.833 --> 00:04:24.890
+Close the page and answer from memory.
+What did the opening story's developer
+
+00:04:24.890 --> 00:04:28.788
+misunderstand about point-in-time
+recovery, and what five changes repaired
+
+00:04:28.788 --> 00:04:31.053
+it (it rests on a chain of backups and
+log.
+
+00:04:32.200 --> 00:04:35.322
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:35.322 --> 00:04:36.030
+before moving on.
+
+00:04:37.200 --> 00:04:41.641
+Lock 4.17 Databases on Google Cloud:
+Purpose-Built Choice, Cloud SQL, Spanner,
+
+00:04:41.641 --> 00:04:46.367
+Bigtable and Design Considerations in with
+the memory hook D, G, P, B. D stands for
+
+00:04:46.367 --> 00:04:50.808
+Databases: clarify the core workload
+requirements and boundaries. G stands for
+
+00:04:50.808 --> 00:04:55.193
+Google: compare the architectural trade-
+offs and failure modes. P stands for
+
+00:04:55.193 --> 00:04:59.805
+Purpose: trace the end-to-end request and
+data flow. B stands for Built: validate
+
+00:04:59.805 --> 00:05:02.310
+reliability, security, and cost
+assumptions.
+
+00:05:02.900 --> 00:05:07.891
+Close your eyes and say D, G, P, B back to
+yourself before moving to the next
+
+00:05:07.891 --> 00:05:08.410
+chapter.

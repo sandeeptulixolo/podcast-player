@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.779
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.47
+
+00:00:05.779 --> 00:00:10.790
+Delivery in 2026: Container Registry and
+Cloud Source Repositories Retired,
+
+00:00:10.790 --> 00:00:15.734
+Infrastructure Manager and Terraform
+Blueprints. We cover all sections and
+
+00:00:15.734 --> 00:00:21.280
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:21.767 --> 00:00:25.624
+On the Friday evening of the fifth week,
+after the questions of section 4.46 had
+
+00:00:25.624 --> 00:00:29.289
+been worked through, Maya Chen opened the
+repository that holds the delivery
+
+00:00:29.289 --> 00:00:33.050
+pipeline of Helios. She had spent four
+days learning where Helios would run on
+
+00:00:33.050 --> 00:00:36.907
+Google Cloud, and she now wanted to know
+how a change would get there, because a
+
+00:00:36.907 --> 00:00:39.077
+design that cannot be delivered is a
+drawing.
+
+00:00:39.867 --> 00:00:43.615
+Walk through this diagram: process flow:
+from a pipeline that names three old
+
+00:00:43.615 --> 00:00:47.266
+things to one that names three current
+things. Trace how each step connects
+
+00:00:47.266 --> 00:00:49.457
+directly to the chapter's design
+constraints.
+
+00:01:00.300 --> 00:01:03.693
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.693 --> 00:01:04.720
+modes before moving on.
+
+00:01:05.900 --> 00:01:10.259
+Walk through this diagram: memory aid: the
+three stages of a retirement and where
+
+00:01:10.259 --> 00:01:14.510
+each service stood on 14 Nov 2026. Trace
+how each step connects directly to the
+
+00:01:14.510 --> 00:01:16.070
+chapter's design constraints.
+
+00:01:26.567 --> 00:01:30.674
+Walk through this diagram: decision flow:
+choosing a place for the code on Google
+
+00:01:30.674 --> 00:01:34.528
+Cloud in 2026. Trace how each step
+connects directly to the chapter's design
+
+00:01:34.528 --> 00:01:35.137
+constraints.
+
+00:01:45.633 --> 00:01:49.542
+Walk through this diagram: process flow:
+the preview, apply and drift loop of a
+
+00:01:49.542 --> 00:01:53.450
+declarative tool. Trace how each step
+connects directly to the chapter's design
+
+00:01:53.450 --> 00:01:54.043
+constraints.
+
+00:02:04.867 --> 00:02:09.198
+Closed to new customers means that nobody
+who did not already use the service can
+
+00:02:09.198 --> 00:02:13.689
+start using it, while those who already do
+carry on, usually for a long and unstated
+
+00:02:13.689 --> 00:02:13.957
+time.
+
+00:02:15.133 --> 00:02:19.027
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:19.027 --> 00:02:20.013
+Plain-English first?
+
+00:02:27.400 --> 00:02:31.331
+On the Friday evening of the fifth week,
+after the questions of section 4.46 had
+
+00:02:31.331 --> 00:02:35.066
+been worked through, Maya Chen opened the
+repository that holds the delivery
+
+00:02:35.066 --> 00:02:36.000
+pipeline of Helios.
+
+00:02:37.200 --> 00:02:41.236
+The code of this section is of two kinds.
+The first is an illustration, not run, of
+
+00:02:41.236 --> 00:02:44.980
+the configuration that the section
+describes, in the language of the tool and
+
+00:02:44.980 --> 00:02:46.390
+with a comment on every line.
+
+00:02:47.533 --> 00:02:50.792
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:50.792 --> 00:02:51.493
+before moving on.
+
+00:02:52.667 --> 00:02:57.505
+Use the checked date and the evidence with
+every name in the delivery path: Artifact
+
+00:02:57.505 --> 00:03:02.343
+Registry for images and packages, with the
+legacy hosts counted and the bridge given
+
+00:03:02.343 --> 00:03:07.067
+an owner and a date; a deliberate choice
+of source host with its history mirrored.
+
+00:03:08.200 --> 00:03:12.771
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:12.771 --> 00:03:14.520
+failure modes before moving on.
+
+00:03:15.700 --> 00:03:20.233
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:20.233 --> 00:03:21.650
+focus on / what to avoid?
+
+00:03:29.067 --> 00:03:33.365
+Use the checked date and the evidence with
+every name in the delivery path: Artifact
+
+00:03:33.365 --> 00:03:37.663
+Registry for images and packages, with the
+legacy hosts counted and the bridge given
+
+00:03:37.663 --> 00:03:38.687
+an owner and a date.
+
+00:03:39.900 --> 00:03:45.341
+Close the page and answer from memory.
+What is the difference between deprecated,
+
+00:03:45.341 --> 00:03:50.782
+closed to new customers and shut down, and
+which stage had Container Registry and
+
+00:03:50.782 --> 00:03:56.088
+Cloud Source Repositories reached on 14
+Nov 2026, with which dates (18 Mar 2025
+
+00:03:56.088 --> 00:03:57.230
+and 17 Jun 2024)?
+
+00:03:58.367 --> 00:04:03.233
+Why does the same gcr.io host name tell
+you nothing by itself, and what are the
+
+00:04:03.233 --> 00:04:04.897
+three meanings it can have?
+
+00:04:06.067 --> 00:04:10.651
+Lock 4.47 Delivery in 2026: Container
+Registry and Cloud Source Repositories
+
+00:04:10.651 --> 00:04:15.176
+Retired, Infrastructure Manager and
+Terraform Blueprints in with the memory
+
+00:04:15.176 --> 00:04:20.122
+hook D, C, R, S. D stands for Delivery:
+clarify the core workload requirements and
+
+00:04:20.122 --> 00:04:24.707
+boundaries. C stands for Container:
+compare the architectural trade-offs and
+
+00:04:24.707 --> 00:04:29.231
+failure modes. R stands for Registry:
+trace the end-to-end request and data
+
+00:04:29.231 --> 00:04:33.273
+flow. S stands for Source: validate
+reliability, security, and cost
+
+00:04:33.273 --> 00:04:33.997
+assumptions.
+
+00:04:34.600 --> 00:04:38.115
+Close your eyes and say D, C, R, S back to
+yourself before moving to the next
+
+00:04:38.115 --> 00:04:38.480
+chapter.

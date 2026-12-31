@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.075
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.10
+
+00:00:06.075 --> 00:00:11.791
+GKE in 2026: Anthos and GKE Enterprise
+Folded In, Autopilot as the Default Advice
+
+00:00:11.791 --> 00:00:17.367
+and Fleets. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.367 --> 00:00:20.260
+recall checks, and a closing memory hook.
+
+00:00:20.767 --> 00:00:25.475
+Late on the Tuesday of the fifth week,
+with the container section and its review
+
+00:00:25.475 --> 00:00:29.888
+behind her, Maya Chen opened the one page
+that she had been putting off all
+
+00:00:29.888 --> 00:00:30.477
+afternoon.
+
+00:00:31.267 --> 00:00:35.912
+Walk through this diagram: process flow:
+how an architect handles a product name
+
+00:00:35.912 --> 00:00:40.441
+the earlier edition used, from the old
+name to a safe sentence. Trace how each
+
+00:00:40.441 --> 00:00:43.867
+step connects directly to the chapter's
+design constraints.
+
+00:00:54.700 --> 00:00:58.607
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.607 --> 00:00:59.790
+modes before moving on.
+
+00:01:00.967 --> 00:01:05.147
+Walk through this diagram: decision flow:
+choosing how to run a workload, with the
+
+00:01:05.147 --> 00:01:09.022
+default first and every exception written
+down. Trace how each step connects
+
+00:01:09.022 --> 00:01:11.317
+directly to the chapter's design
+constraints.
+
+00:01:21.833 --> 00:01:25.890
+Walk through this diagram: layered view:
+what a fleet adds to a set of clusters,
+
+00:01:25.890 --> 00:01:30.100
+and where the blast radius of a push lies.
+Trace how each step connects directly to
+
+00:01:30.100 --> 00:01:31.773
+the chapter's design constraints.
+
+00:01:42.600 --> 00:01:45.420
+The first is the GKE Enterprise release
+notes page.
+
+00:01:46.600 --> 00:01:50.829
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:50.829 --> 00:01:51.900
+Plain-English first?
+
+00:01:59.300 --> 00:02:03.533
+Late on the Tuesday of the fifth week,
+with the container section and its review
+
+00:02:03.533 --> 00:02:07.501
+behind her, Maya Chen opened the one page
+that she had been putting off all
+
+00:02:07.501 --> 00:02:08.030
+afternoon.
+
+00:02:09.233 --> 00:02:13.040
+The code of this section is three
+programs, each placed beside the text it
+
+00:02:13.040 --> 00:02:17.001
+illustrates, and two sketches of real
+objects. The first program checks draft
+
+00:02:17.001 --> 00:02:20.910
+sentences for retired names without a
+label, the second applies the default-
+
+00:02:20.910 --> 00:02:24.614
+then-exception rule to eight Declared
+workloads and the third counts the
+
+00:02:24.614 --> 00:02:27.803
+clusters that a faulty change reaches
+under two push policies.
+
+00:02:28.933 --> 00:02:32.826
+They are standard-library Python with
+Declared inputs, they were run offline and
+
+00:02:32.826 --> 00:02:34.383
+their outputs are printed above.
+
+00:02:35.533 --> 00:02:40.289
+Use this section's three layers whenever a
+question or a design touches how a Google
+
+00:02:40.289 --> 00:02:44.761
+Cloud cluster is run or how several are
+managed. State a retired name only with
+
+00:02:44.761 --> 00:02:48.836
+its label and its page, answer by
+capability, lead with Autopilot as the
+
+00:02:48.836 --> 00:02:53.592
+recommended mode with the exception clause
+named, and introduce a fleet whenever the
+
+00:02:53.592 --> 00:02:55.233
+clusters outnumber a handful.
+
+00:02:56.367 --> 00:03:01.024
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:01.024 --> 00:03:02.807
+failure modes before moving on.
+
+00:03:03.967 --> 00:03:08.576
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:08.576 --> 00:03:10.017
+focus on / what to avoid?
+
+00:03:17.433 --> 00:03:21.996
+Use this section's three layers whenever a
+question or a design touches how a Google
+
+00:03:21.996 --> 00:03:24.603
+Cloud cluster is run or how several are
+managed.
+
+00:03:25.800 --> 00:03:30.518
+Close the page and answer from memory; the
+old names in these questions are renamed
+
+00:03:30.518 --> 00:03:35.179
+or retired. What does the GKE Enterprise
+release notes page say about editions and
+
+00:03:35.179 --> 00:03:39.499
+tiers, and what does the old Anthos
+address lead to (an archive stating that
+
+00:03:39.499 --> 00:03:44.160
+GKE is a single offering without editions
+or tiers and that clusters have no tier;
+
+00:03:44.160 --> 00:03:45.410
+the GKE product page)?
+
+00:03:46.533 --> 00:03:50.063
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:03:50.063 --> 00:03:50.863
+before moving on.
+
+00:03:52.033 --> 00:03:56.923
+Lock 4.10 GKE in 2026: Anthos and GKE
+Enterprise Folded In, Autopilot as the
+
+00:03:56.923 --> 00:04:01.685
+Default Advice and Fleets in with the
+memory hook A, E, F, A. A stands for
+
+00:04:01.685 --> 00:04:06.510
+Anthos: clarify the core workload
+requirements and boundaries. E stands for
+
+00:04:06.510 --> 00:04:11.658
+Enterprise: compare the architectural
+trade-offs and failure modes. F stands for
+
+00:04:11.658 --> 00:04:16.483
+Folded: trace the end-to-end request and
+data flow. A stands for Autopilot:
+
+00:04:16.483 --> 00:04:19.893
+validate reliability, security, and cost
+assumptions.
+
+00:04:20.500 --> 00:04:24.268
+Close your eyes and say A, E, F, A back to
+yourself before moving to the next
+
+00:04:24.268 --> 00:04:24.660
+chapter.

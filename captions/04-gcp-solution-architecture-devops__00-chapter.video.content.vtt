@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.587
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.45
+
+00:00:05.587 --> 00:00:10.932
+DevOps on Google Cloud: Cloud Build, Cloud
+Deploy, Artifact Registry and Deployment
+
+00:00:10.932 --> 00:00:16.020
+Strategies. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.020 --> 00:00:18.660
+recall checks, and a closing memory hook.
+
+00:00:19.167 --> 00:00:24.252
+By the Friday afternoon of the fifth week,
+Maya Chen had a design for how Helios, the
+
+00:00:24.252 --> 00:00:29.158
+fictional teaching composite platform of
+this book whose every number is invented,
+
+00:00:29.158 --> 00:00:33.944
+would be watched once it ran on Google
+Cloud. Section 4.42 gave her the parts of
+
+00:00:33.944 --> 00:00:39.029
+the observability suite, section 4.43 gave
+her the habit of reading a failure through
+
+00:00:39.029 --> 00:00:43.337
+them, and section 4.44 told her what those
+instruments are called today.
+
+00:00:44.133 --> 00:00:48.451
+Walk through this diagram: process flow:
+from a commit to a release that can undo
+
+00:00:48.451 --> 00:00:52.875
+itself, and the checks that stand in the
+way. Trace how each step connects directly
+
+00:00:52.875 --> 00:00:54.793
+to the chapter's design constraints.
+
+00:01:05.633 --> 00:01:09.326
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.326 --> 00:01:10.443
+modes before moving on.
+
+00:01:11.600 --> 00:01:16.241
+Walk through this diagram: memory aid: the
+five things a pipeline decides, and the
+
+00:01:16.241 --> 00:01:20.712
+question an architect asks about each.
+Trace how each step connects directly to
+
+00:01:20.712 --> 00:01:22.580
+the chapter's design constraints.
+
+00:01:33.067 --> 00:01:37.285
+Walk through this diagram: decision flow:
+choosing a strategy from the constraint
+
+00:01:37.285 --> 00:01:41.452
+that matters most. Trace how each step
+connects directly to the chapter's design
+
+00:01:41.452 --> 00:01:42.077
+constraints.
+
+00:01:52.567 --> 00:01:56.868
+Walk through this diagram: process flow:
+one canary phase, from the traffic shift
+
+00:01:56.868 --> 00:02:01.009
+to the decision. Trace how each step
+connects directly to the chapter's design
+
+00:02:01.009 --> 00:02:01.647
+constraints.
+
+00:02:12.133 --> 00:02:16.471
+Walk through this diagram: decision flow:
+the gates between a commit and a running
+
+00:02:16.471 --> 00:02:20.439
+pod, and what each one proves. Trace how
+each step connects directly to the
+
+00:02:20.439 --> 00:02:21.973
+chapter's design constraints.
+
+00:02:32.800 --> 00:02:36.385
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:36.385 --> 00:02:37.810
+failure modes before moving on.
+
+00:02:38.967 --> 00:02:43.483
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:43.483 --> 00:02:44.627
+Plain-English first?
+
+00:02:52.033 --> 00:02:56.307
+By the Friday afternoon of the fifth week,
+Maya Chen had a design for how Helios, the
+
+00:02:56.307 --> 00:03:00.431
+fictional teaching composite platform of
+this book whose every number is invented,
+
+00:03:00.431 --> 00:03:02.693
+would be watched once it ran on Google
+Cloud.
+
+00:03:03.900 --> 00:03:08.464
+This section has two programs and six
+illustrations. The first program pastes
+
+00:03:08.464 --> 00:03:13.325
+the kit's figure F24 unchanged, so that
+the blast-radius arithmetic of Depth 5 can
+
+00:03:13.325 --> 00:03:16.170
+be reproduced offline with the standard
+library.
+
+00:03:17.300 --> 00:03:21.308
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:21.308 --> 00:03:22.170
+before moving on.
+
+00:03:23.333 --> 00:03:27.625
+Focus on the question before the tool. Ask
+first which of the five things, blast
+
+00:03:27.625 --> 00:03:32.132
+radius, velocity, trust, evidence or cost,
+the situation turns on, and then name the
+
+00:03:32.132 --> 00:03:36.370
+build service for production of artifacts,
+the registry for their identity, the
+
+00:03:36.370 --> 00:03:38.033
+delivery service for promotion.
+
+00:03:39.167 --> 00:03:43.578
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:43.578 --> 00:03:45.267
+failure modes before moving on.
+
+00:03:46.433 --> 00:03:50.586
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:50.586 --> 00:03:51.883
+focus on / what to avoid?
+
+00:03:59.300 --> 00:04:01.170
+Focus on the question before the tool.
+
+00:04:02.367 --> 00:04:06.153
+Close the page and answer from memory.
+Which five things does a delivery pipeline
+
+00:04:06.153 --> 00:04:10.127
+decide, and which of the four DORA metrics
+measure speed and which measure stability?
+
+00:04:11.267 --> 00:04:15.436
+What does each of Cloud Build, Artifact
+Registry, Cloud Deploy and Binary
+
+00:04:15.436 --> 00:04:19.777
+Authorization do, and what is the exam
+trap of swapping the first and third?
+
+00:04:20.933 --> 00:04:25.562
+Lock 4.45 DevOps on Google Cloud: Cloud
+Build, Cloud Deploy, Artifact Registry and
+
+00:04:25.562 --> 00:04:29.965
+Deployment Strategies in with the memory
+hook D, G, B, D. D stands for Devops:
+
+00:04:29.965 --> 00:04:34.650
+clarify the core workload requirements and
+boundaries. G stands for Google: compare
+
+00:04:34.650 --> 00:04:39.279
+the architectural trade-offs and failure
+modes. B stands for Build: trace the end-
+
+00:04:39.279 --> 00:04:43.908
+to-end request and data flow. D stands for
+Deploy: validate reliability, security,
+
+00:04:43.908 --> 00:04:45.093
+and cost assumptions.
+
+00:04:45.700 --> 00:04:49.740
+Close your eyes and say D, G, B, D back to
+yourself before moving to the next
+
+00:04:49.740 --> 00:04:50.160
+chapter.

@@ -1,0 +1,265 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.576
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.40
+
+00:00:06.576 --> 00:00:13.036
+Disaster Recovery on Google Cloud: Backup
+and DR, Replication, RTO and RPO. We cover
+
+00:00:13.036 --> 00:00:19.112
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:19.112 --> 00:00:20.650
+closing memory hook.
+
+00:00:21.133 --> 00:00:25.769
+By the afternoon of the fifth Friday Maya
+Chen had the availability ladder of
+
+00:00:25.769 --> 00:00:30.103
+section 4.39 behind her and a question
+that the ladder could not answer.
+
+00:00:30.900 --> 00:00:35.473
+Walk through this diagram: process flow:
+how this section takes a disaster from the
+
+00:00:35.473 --> 00:00:39.826
+business question to a tested recovery, in
+the order the earlier edition's file
+
+00:00:39.826 --> 00:00:43.849
+teaches it. Trace how each step connects
+directly to the chapter's design
+
+00:00:43.849 --> 00:00:44.510
+constraints.
+
+00:00:55.333 --> 00:00:59.947
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.947 --> 00:01:01.343
+modes before moving on.
+
+00:01:02.500 --> 00:01:06.654
+Walk through this diagram: memory aid: the
+five questions of the opening story, each
+
+00:01:06.654 --> 00:01:10.660
+with the control that would have caught
+it. Trace how each step connects directly
+
+00:01:10.660 --> 00:01:12.440
+to the chapter's design constraints.
+
+00:01:22.933 --> 00:01:27.349
+Walk through this diagram: process flow:
+what each service copies, from a whole
+
+00:01:27.349 --> 00:01:31.876
+machine to a cluster's definition, and
+what each copy is good for. Trace how each
+
+00:01:31.876 --> 00:01:35.173
+step connects directly to the chapter's
+design constraints.
+
+00:01:45.667 --> 00:01:50.096
+Walk through this diagram: memory aid: the
+four tiers on one line, from the cheapest
+
+00:01:50.096 --> 00:01:54.421
+and slowest to the dearest and fastest,
+with what runs in the second region. Trace
+
+00:01:54.421 --> 00:01:58.007
+how each step connects directly to the
+chapter's design constraints.
+
+00:02:08.500 --> 00:02:12.909
+Walk through this diagram: process flow:
+the five failover steps of a warm standby,
+
+00:02:12.909 --> 00:02:17.000
+each with what must be true before it can
+start. Trace how each step connects
+
+00:02:17.000 --> 00:02:19.390
+directly to the chapter's design
+constraints.
+
+00:02:29.900 --> 00:02:33.792
+Walk through this diagram: process flow:
+the active-active trading platform, with
+
+00:02:33.792 --> 00:02:37.588
+the layer that gives each region its
+independence. Trace how each step connects
+
+00:02:37.588 --> 00:02:39.750
+directly to the chapter's design
+constraints.
+
+00:02:50.233 --> 00:02:54.054
+Walk through this diagram: process flow:
+the two sovereignty zones of the
+
+00:02:54.054 --> 00:02:58.084
+healthcare application, each with its own
+primary, recovery region and backup
+
+00:02:58.084 --> 00:03:01.695
+region. Trace how each step connects
+directly to the chapter's design
+
+00:03:01.695 --> 00:03:02.323
+constraints.
+
+00:03:12.833 --> 00:03:18.183
+Walk through this diagram: decision flow:
+how to choose a tier from the two numbers,
+
+00:03:18.183 --> 00:03:23.087
+in the order a design review asks the
+questions. Trace how each step connects
+
+00:03:23.087 --> 00:03:25.953
+directly to the chapter's design
+constraints.
+
+00:03:36.800 --> 00:03:41.225
+The company had a written plan, which said
+that in a regional failure the team would
+
+00:03:41.225 --> 00:03:44.965
+promote the database replica in a
+secondary region and redirect traffic
+
+00:03:44.965 --> 00:03:45.860
+within two hours.
+
+00:03:47.033 --> 00:03:51.390
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:51.390 --> 00:03:52.493
+Plain-English first?
+
+00:03:59.900 --> 00:04:04.494
+By the afternoon of the fifth Friday Maya
+Chen had the availability ladder of
+
+00:04:04.494 --> 00:04:08.790
+section 4.39 behind her and a question
+that the ladder could not answer.
+
+00:04:10.000 --> 00:04:14.606
+This section owns the kit's figure F21,
+which sets four recovery tiers against
+
+00:04:14.606 --> 00:04:19.270
+their recovery time, their data-loss
+window and a PLACEHOLDER cost, and it adds
+
+00:04:19.270 --> 00:04:23.994
+one original program that extends the
+figure. Both are offline, standard library
+
+00:04:23.994 --> 00:04:27.360
+only, deterministic and free of any call
+to Google Cloud.
+
+00:04:28.500 --> 00:04:32.834
+Every input is Declared or PLACEHOLDER,
+and nothing here measures a Google Cloud
+
+00:04:32.834 --> 00:04:34.730
+restore speed, price or commitment.
+
+00:04:35.900 --> 00:04:40.715
+Use the two numbers of Depths 1 to 3 as
+the first question of any recovery stem,
+
+00:04:40.715 --> 00:04:45.530
+and the four tiers and the decision flow
+of Depth 10 to turn them into a design.
+
+00:04:46.667 --> 00:04:50.644
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:50.644 --> 00:04:52.167
+failure modes before moving on.
+
+00:04:53.333 --> 00:04:57.585
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:57.585 --> 00:04:58.913
+focus on / what to avoid?
+
+00:05:06.300 --> 00:05:10.865
+Use the two numbers of Depths 1 to 3 as
+the first question of any recovery stem,
+
+00:05:10.865 --> 00:05:15.430
+and the four tiers and the decision flow
+of Depth 10 to turn them into a design.
+
+00:05:16.633 --> 00:05:20.694
+Close the page and answer from memory.
+What are the two numbers that every
+
+00:05:20.694 --> 00:05:25.193
+recovery stem hides, and which is about
+data and which about service (the recovery
+
+00:05:25.193 --> 00:05:29.253
+point objective is about data, the
+recovery time objective about service)?
+
+00:05:30.400 --> 00:05:35.240
+Why is a replica the wrong answer to
+corruption, and what is the right one (it
+
+00:05:35.240 --> 00:05:40.142
+copies the damage faithfully; point-in-
+time recovery, or an isolated immutable
+
+00:05:40.142 --> 00:05:42.810
+backup in another project or
+organisation)?
+
+00:05:43.967 --> 00:05:49.239
+Lock 4.40 Disaster Recovery on Google
+Cloud: Backup and DR, Replication, RTO and
+
+00:05:49.239 --> 00:05:54.446
+RPO in with the memory hook D, R, G, B. D
+stands for Disaster: clarify the core
+
+00:05:54.446 --> 00:05:59.191
+workload requirements and boundaries. R
+stands for Recovery: compare the
+
+00:05:59.191 --> 00:06:04.398
+architectural trade-offs and failure
+modes. G stands for Google: trace the end-
+
+00:06:04.398 --> 00:06:09.803
+to-end request and data flow. B stands for
+Backup: validate reliability, security,
+
+00:06:09.803 --> 00:06:11.187
+and cost assumptions.
+
+00:06:11.800 --> 00:06:15.668
+Close your eyes and say D, R, G, B back to
+yourself before moving to the next
+
+00:06:15.668 --> 00:06:16.070
+chapter.

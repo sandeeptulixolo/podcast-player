@@ -1,0 +1,284 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.759
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.41
+
+00:00:05.759 --> 00:00:11.151
+Disaster Recovery: Questions by Level,
+What's New, Glossary and Principal Review.
+
+00:00:11.151 --> 00:00:16.609
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:16.609 --> 00:00:18.340
+and a closing memory hook.
+
+00:00:18.833 --> 00:00:23.666
+It was the Friday afternoon of the fifth
+week, and Maya Chen had finished the main
+
+00:00:23.666 --> 00:00:28.500
+recovery section, 4.40, in which the four
+recovery tiers were set side by side and
+
+00:00:28.500 --> 00:00:33.215
+the kit priced them. Priya, the director,
+had asked in narration that the Google
+
+00:00:33.215 --> 00:00:38.107
+Cloud version of Helios be defensible in
+front of the architecture review board and
+
+00:00:38.107 --> 00:00:40.523
+in the Professional Cloud Architect exam.
+
+00:00:41.333 --> 00:00:46.377
+Walk through this diagram: process flow:
+one disaster recovery question, from the
+
+00:00:46.377 --> 00:00:51.358
+business's two numbers to a mechanism, a
+test and a piece of evidence. Trace how
+
+00:00:51.358 --> 00:00:55.343
+each step connects directly to the
+chapter's design constraints.
+
+00:01:06.167 --> 00:01:10.097
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.097 --> 00:01:11.287
+modes before moving on.
+
+00:01:12.467 --> 00:01:17.092
+Walk through this diagram: decision tree:
+the data-loss budget chooses how the data
+
+00:01:17.092 --> 00:01:21.271
+is copied to the second place. Trace how
+each step connects directly to the
+
+00:01:21.271 --> 00:01:22.887
+chapter's design constraints.
+
+00:01:33.400 --> 00:01:37.714
+Walk through this diagram: timeline: a
+warm standby failover, six steps added
+
+00:01:37.714 --> 00:01:42.139
+into a recovery time, with the biggest
+step first. Trace how each step connects
+
+00:01:42.139 --> 00:01:44.660
+directly to the chapter's design
+constraints.
+
+00:01:55.167 --> 00:01:59.436
+Walk through this diagram: layers: the
+balancer switches regions in seconds, DNS
+
+00:01:59.436 --> 00:02:03.865
+only in minutes, so the balancer carries
+the failover. Trace how each step connects
+
+00:02:03.865 --> 00:02:06.267
+directly to the chapter's design
+constraints.
+
+00:02:16.767 --> 00:02:20.694
+Walk through this diagram: decomposition:
+each failure scenario of the payment
+
+00:02:20.694 --> 00:02:24.671
+system and the part of the design that
+absorbs it. Trace how each step connects
+
+00:02:24.671 --> 00:02:26.937
+directly to the chapter's design
+constraints.
+
+00:02:37.433 --> 00:02:41.272
+Walk through this diagram: decision: how
+each stateful part of a two-cluster
+
+00:02:41.272 --> 00:02:45.161
+application is protected in the recovery
+region. Trace how each step connects
+
+00:02:45.161 --> 00:02:47.433
+directly to the chapter's design
+constraints.
+
+00:02:57.933 --> 00:03:01.921
+Walk through this diagram: programme: the
+twelve-month recovery governance plan,
+
+00:03:01.921 --> 00:03:05.510
+with the evidence flowing to the
+regulator. Trace how each step connects
+
+00:03:05.510 --> 00:03:07.753
+directly to the chapter's design
+constraints.
+
+00:03:18.267 --> 00:03:22.785
+Walk through this diagram: isolation:
+backups survive the compromise of the
+
+00:03:22.785 --> 00:03:27.303
+production project because they live
+elsewhere, locked. Trace how each step
+
+00:03:27.303 --> 00:03:30.557
+connects directly to the chapter's design
+constraints.
+
+00:03:41.067 --> 00:03:45.572
+Walk through this diagram: review: the
+recovery-specific questions a Principal
+
+00:03:45.572 --> 00:03:50.367
+Architect asks before a design is signed
+off. Trace how each step connects directly
+
+00:03:50.367 --> 00:03:52.447
+to the chapter's design constraints.
+
+00:04:03.267 --> 00:04:07.517
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:04:07.517 --> 00:04:09.207
+failure modes before moving on.
+
+00:04:10.367 --> 00:04:14.851
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:14.851 --> 00:04:15.987
+Plain-English first?
+
+00:04:23.400 --> 00:04:28.164
+It was the Friday afternoon of the fifth
+week, and Maya Chen had finished the main
+
+00:04:28.164 --> 00:04:32.928
+recovery section, 4.40, in which the four
+recovery tiers were set side by side and
+
+00:04:32.928 --> 00:04:34.090
+the kit priced them.
+
+00:04:35.300 --> 00:04:39.768
+The code of this section has five jobs,
+and nothing in it calls Google Cloud. The
+
+00:04:39.768 --> 00:04:44.235
+first program adds the six steps of the
+warm standby sum for two traffic designs,
+
+00:04:44.235 --> 00:04:48.482
+a balancer switch and a name record
+switch, and then repeats the sum with the
+
+00:04:48.482 --> 00:04:52.674
+scale-up and readiness steps doubled, as
+they might be for a fleet ten times
+
+00:04:52.674 --> 00:04:53.060
+larger.
+
+00:04:54.200 --> 00:04:57.681
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:57.681 --> 00:04:58.430
+before moving on.
+
+00:04:59.600 --> 00:05:04.304
+Learn the two objectives and say that the
+business sets them. Learn the ladder of
+
+00:05:04.304 --> 00:05:08.775
+copies, backup, asynchronous replica,
+quorum write, and say which gives which
+
+00:05:08.775 --> 00:05:11.040
+recovery point and what each cannot do.
+
+00:05:12.167 --> 00:05:15.970
+Learn the traffic layers and their speeds,
+the balancer in seconds and the name
+
+00:05:15.970 --> 00:05:16.837
+record in minutes.
+
+00:05:18.000 --> 00:05:22.983
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:22.983 --> 00:05:24.540
+focus on / what to avoid?
+
+00:05:31.933 --> 00:05:36.259
+Learn the two objectives and say that the
+business sets them. Learn the ladder of
+
+00:05:36.259 --> 00:05:40.371
+copies, backup, asynchronous replica,
+quorum write, and say which gives which
+
+00:05:40.371 --> 00:05:42.453
+recovery point and what each cannot do.
+
+00:05:43.667 --> 00:05:48.570
+Close the page and answer from memory.
+What are the two objectives and who sets
+
+00:05:48.570 --> 00:05:53.660
+them, and which of the four tiers of F21
+meet a 30 minute recovery time (the data-
+
+00:05:53.660 --> 00:05:58.377
+loss window and the downtime; the
+business; warm standby and active-active)?
+
+00:05:59.500 --> 00:06:03.592
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:06:03.592 --> 00:06:04.520
+before moving on.
+
+00:06:05.700 --> 00:06:11.233
+Lock 4.41 Disaster Recovery: Questions by
+Level, What's New, Glossary and Principal
+
+00:06:11.233 --> 00:06:16.700
+Review in with the memory hook D, R, Q, L.
+D stands for Disaster: clarify the core
+
+00:06:16.700 --> 00:06:21.500
+workload requirements and boundaries. R
+stands for Recovery: compare the
+
+00:06:21.500 --> 00:06:26.633
+architectural trade-offs and failure
+modes. Q stands for Questions: trace the
+
+00:06:26.633 --> 00:06:32.300
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:06:32.300 --> 00:06:33.700
+and cost assumptions.
+
+00:06:34.300 --> 00:06:38.739
+Close your eyes and say D, R, Q, L back to
+yourself before moving to the next
+
+00:06:38.739 --> 00:06:39.200
+chapter.

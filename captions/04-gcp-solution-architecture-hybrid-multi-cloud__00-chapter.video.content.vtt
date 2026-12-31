@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.005
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.13
+
+00:00:06.005 --> 00:00:11.370
+Hybrid and Multi-Cloud with Google Cloud:
+Connectivity, Distributed Cloud and
+
+00:00:11.370 --> 00:00:16.945
+Operating Models. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.945 --> 00:00:20.220
+offs, recall checks, and a closing memory
+hook.
+
+00:00:20.733 --> 00:00:25.176
+Maya Chen's Tuesday evening in the fifth
+week began with a story that her colleague
+
+00:00:25.176 --> 00:00:29.458
+Alex told her while the office emptied,
+because Alex held that nobody respects a
+
+00:00:29.458 --> 00:00:33.955
+connectivity assumption until it has cost
+them a quarter. The story was a composite,
+
+00:00:33.955 --> 00:00:36.363
+invented for this book, and it ran like
+this.
+
+00:00:37.167 --> 00:00:41.863
+Walk through this diagram: process flow:
+from a workload that cannot move to a
+
+00:00:41.863 --> 00:00:46.560
+design that joins it to Google Cloud.
+Trace how each step connects directly to
+
+00:00:46.560 --> 00:00:48.547
+the chapter's design constraints.
+
+00:00:59.367 --> 00:01:03.420
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.420 --> 00:01:04.647
+modes before moving on.
+
+00:01:05.800 --> 00:01:10.752
+Walk through this diagram: memory aid: one
+request crossing two clusters in the mesh,
+
+00:01:10.752 --> 00:01:15.413
+and what each hop checks. Trace how each
+step connects directly to the chapter's
+
+00:01:15.413 --> 00:01:16.520
+design constraints.
+
+00:01:27.033 --> 00:01:31.703
+Walk through this diagram: memory aid: the
+three modes of Google Distributed Cloud,
+
+00:01:31.703 --> 00:01:36.092
+by what each does when the link to Google
+is cut. Trace how each step connects
+
+00:01:36.092 --> 00:01:38.623
+directly to the chapter's design
+constraints.
+
+00:01:49.133 --> 00:01:53.878
+Walk through this diagram: memory aid: the
+hybrid link with two Interconnect paths
+
+00:01:53.878 --> 00:01:58.739
+and a VPN behind them. Trace how each step
+connects directly to the chapter's design
+
+00:01:58.739 --> 00:01:59.433
+constraints.
+
+00:02:09.933 --> 00:02:13.755
+Walk through this diagram: worked
+reasoning: choosing among the three
+
+00:02:13.755 --> 00:02:18.187
+scenarios by the join that matters. Trace
+how each step connects directly to the
+
+00:02:18.187 --> 00:02:19.793
+chapter's design constraints.
+
+00:02:30.633 --> 00:02:35.134
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:35.134 --> 00:02:36.923
+failure modes before moving on.
+
+00:02:38.100 --> 00:02:43.247
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:43.247 --> 00:02:44.550
+Plain-English first?
+
+00:02:51.967 --> 00:02:56.110
+Maya Chen's Tuesday evening in the fifth
+week began with a story that her colleague
+
+00:02:56.110 --> 00:02:58.057
+Alex told her while the office emptied.
+
+00:02:59.267 --> 00:03:03.978
+The code of this section has three jobs,
+and nothing in it calls Google Cloud. The
+
+00:03:03.978 --> 00:03:08.805
+first block is the kit's figure F7, pasted
+unchanged with its helpers and constants,
+
+00:03:08.805 --> 00:03:13.459
+which prints the days to move 10, 100 and
+500 terabytes at three link speeds, the
+
+00:03:13.459 --> 00:03:16.677
+break-even volume and the monthly cost at
+three volumes.
+
+00:03:17.800 --> 00:03:21.478
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:21.478 --> 00:03:22.270
+before moving on.
+
+00:03:23.433 --> 00:03:28.051
+Learn the sequence of questions before the
+products: why does the workload stay
+
+00:03:28.051 --> 00:03:32.786
+outside, which join is the hard one, what
+keeps working when the link is cut, and
+
+00:03:32.786 --> 00:03:37.521
+who operates the result. Learn the renames
+as a translation table, so that an old
+
+00:03:37.521 --> 00:03:41.613
+name in a question is answered with the
+current capability and a date.
+
+00:03:42.733 --> 00:03:46.870
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:46.870 --> 00:03:48.453
+failure modes before moving on.
+
+00:03:49.633 --> 00:03:54.441
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:54.441 --> 00:03:55.943
+focus on / what to avoid?
+
+00:04:03.333 --> 00:04:07.592
+Learn the sequence of questions before the
+products: why does the workload stay
+
+00:04:07.592 --> 00:04:11.959
+outside, which join is the hard one, what
+keeps working when the link is cut, and
+
+00:04:11.959 --> 00:04:13.253
+who operates the result.
+
+00:04:14.467 --> 00:04:19.605
+Close the page and answer from memory.
+What do the pages of 14 Nov 2026 say about
+
+00:04:19.605 --> 00:04:24.236
+the renamed earlier-edition names GKE
+Enterprise, Anthos Service Mesh and
+
+00:04:24.236 --> 00:04:29.247
+Traffic Director, and what is a fleet (an
+archive page and one offering without
+
+00:04:29.247 --> 00:04:30.897
+tiers; Cloud Service Mesh.
+
+00:04:32.033 --> 00:04:35.188
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:35.188 --> 00:04:35.903
+before moving on.
+
+00:04:37.067 --> 00:04:42.082
+Lock 4.13 Hybrid and Multi-Cloud with
+Google Cloud: Connectivity, Distributed
+
+00:04:42.082 --> 00:04:46.968
+Cloud and Operating Models in with the
+memory hook H, M, G, C. H stands for
+
+00:04:46.968 --> 00:04:51.853
+Hybrid: clarify the core workload
+requirements and boundaries. M stands for
+
+00:04:51.853 --> 00:04:56.804
+Multi: compare the architectural trade-
+offs and failure modes. G stands for
+
+00:04:56.804 --> 00:05:01.884
+Google: trace the end-to-end request and
+data flow. C stands for Connectivity:
+
+00:05:01.884 --> 00:05:05.337
+validate reliability, security, and cost
+assumptions.
+
+00:05:05.933 --> 00:05:10.100
+Close your eyes and say H, M, G, C back to
+yourself before moving to the next
+
+00:05:10.100 --> 00:05:10.533
+chapter.

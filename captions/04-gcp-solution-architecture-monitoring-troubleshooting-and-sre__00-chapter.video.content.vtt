@@ -1,0 +1,249 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.654
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.43
+
+00:00:06.654 --> 00:00:13.276
+Monitoring: Troubleshooting Scenarios, SRE
+Practice, L5 Level and Questions by Level.
+
+00:00:13.276 --> 00:00:19.664
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:19.664 --> 00:00:21.690
+and a closing memory hook.
+
+00:00:22.200 --> 00:00:26.873
+By the Friday afternoon of the fifth week,
+Maya Chen had a monitoring design for
+
+00:00:26.873 --> 00:00:31.605
+Helios, the fictional teaching composite
+platform of this book whose every number
+
+00:00:31.605 --> 00:00:35.986
+is invented. Section 4.42 had given her
+the parts: the metrics service, the
+
+00:00:35.986 --> 00:00:40.717
+logging service with its router, the trace
+service, the alerting policies and the
+
+00:00:40.717 --> 00:00:41.360
+dashboards.
+
+00:00:42.167 --> 00:00:46.913
+Walk through this diagram: process flow:
+from a symptom on a dashboard to a cause,
+
+00:00:46.913 --> 00:00:51.427
+a fix and a prevention. Trace how each
+step connects directly to the chapter's
+
+00:00:51.427 --> 00:00:52.527
+design constraints.
+
+00:01:03.367 --> 00:01:07.266
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.266 --> 00:01:08.447
+modes before moving on.
+
+00:01:09.600 --> 00:01:13.624
+Walk through this diagram: decision aid:
+which instrument answers which question.
+
+00:01:13.624 --> 00:01:17.300
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:27.800 --> 00:01:32.332
+Walk through this diagram: memory aid: the
+signals, what each answers and what each
+
+00:01:32.332 --> 00:01:36.045
+costs. Trace how each step connects
+directly to the chapter's design
+
+00:01:36.045 --> 00:01:36.700
+constraints.
+
+00:01:47.200 --> 00:01:51.061
+Walk through this diagram: reference
+architecture: one scoping project reads
+
+00:01:51.061 --> 00:01:55.074
+many workload projects, while logs travel
+by sink. Trace how each step connects
+
+00:01:55.074 --> 00:01:57.360
+directly to the chapter's design
+constraints.
+
+00:02:07.867 --> 00:02:11.789
+Walk through this diagram: escalation
+ladder: each tier of burn rate has a
+
+00:02:11.789 --> 00:02:16.030
+window, an audience and a response. Trace
+how each step connects directly to the
+
+00:02:16.030 --> 00:02:17.567
+chapter's design constraints.
+
+00:02:28.400 --> 00:02:32.171
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:32.171 --> 00:02:33.670
+failure modes before moving on.
+
+00:02:34.833 --> 00:02:38.871
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:38.871 --> 00:02:39.893
+Plain-English first?
+
+00:02:47.300 --> 00:02:51.439
+By the Friday afternoon of the fifth week,
+Maya Chen had a monitoring design for
+
+00:02:51.439 --> 00:02:55.629
+Helios, the fictional teaching composite
+platform of this book whose every number
+
+00:02:55.629 --> 00:02:56.250
+is invented.
+
+00:02:57.433 --> 00:03:01.866
+The code of this section is two small
+programs of my own that run offline, exit
+
+00:03:01.866 --> 00:03:06.524
+with status 0 and print a proof, and one
+illustration of an alerting policy that is
+
+00:03:06.524 --> 00:03:11.181
+not run. The first program checks the two
+limit scenarios of Depth 1: the fan-in of
+
+00:03:11.181 --> 00:03:15.334
+an elastic service against a fixed
+connection ceiling, and the growth of a
+
+00:03:15.334 --> 00:03:17.073
+backlog behind a slow consumer.
+
+00:03:18.200 --> 00:03:22.241
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:22.241 --> 00:03:23.110
+before moving on.
+
+00:03:24.267 --> 00:03:28.820
+Use the order of the instruments as the
+order of every answer: the metric for how
+
+00:03:28.820 --> 00:03:33.430
+much and since when, the log for what was
+said, the trace for where the time went,
+
+00:03:33.430 --> 00:03:37.928
+the audit log for who changed what, and
+then the fix and the prevention. Use the
+
+00:03:37.928 --> 00:03:42.538
+arithmetic of the budget before the alert:
+the budget in minutes, the share a burn
+
+00:03:42.538 --> 00:03:47.204
+rate spends at its window, the pairing of
+a long and a short window, and the policy
+
+00:03:47.204 --> 00:03:49.847
+that turns a spent budget into slower
+releases.
+
+00:03:50.967 --> 00:03:55.414
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:55.414 --> 00:03:57.117
+failure modes before moving on.
+
+00:03:58.300 --> 00:04:03.024
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:03.024 --> 00:04:04.500
+focus on / what to avoid?
+
+00:04:11.900 --> 00:04:16.261
+Use the order of the instruments as the
+order of every answer: the metric for how
+
+00:04:16.261 --> 00:04:20.676
+much and since when, the log for what was
+said, the trace for where the time went,
+
+00:04:20.676 --> 00:04:22.560
+the audit log for who changed what.
+
+00:04:23.767 --> 00:04:28.384
+Close the page and answer from memory. In
+what order do you walk an investigation,
+
+00:04:28.384 --> 00:04:32.945
+and which instrument answers how much,
+what was said, which step was slow and who
+
+00:04:32.945 --> 00:04:33.677
+changed what?
+
+00:04:34.800 --> 00:04:39.398
+What was the cause of each of the five
+scenarios (a connection ceiling multiplied
+
+00:04:39.398 --> 00:04:43.768
+by autoscaling, a probe wired to a
+dependency after a configuration change, a
+
+00:04:43.768 --> 00:04:46.890
+message that grew a hundredfold slower, a
+removed role.
+
+00:04:48.067 --> 00:04:52.887
+Lock 4.43 Monitoring: Troubleshooting
+Scenarios, SRE Practice, L5 Level and
+
+00:04:52.887 --> 00:04:57.964
+Questions by Level in with the memory hook
+M, T, S, P. M stands for Monitoring:
+
+00:04:57.964 --> 00:05:03.362
+clarify the core workload requirements and
+boundaries. T stands for Troubleshooting:
+
+00:05:03.362 --> 00:05:08.439
+compare the architectural trade-offs and
+failure modes. S stands for Scenarios:
+
+00:05:08.439 --> 00:05:13.259
+trace the end-to-end request and data
+flow. P stands for Practice: validate
+
+00:05:13.259 --> 00:05:16.087
+reliability, security, and cost
+assumptions.
+
+00:05:16.700 --> 00:05:20.940
+Close your eyes and say M, T, S, P back to
+yourself before moving to the next
+
+00:05:20.940 --> 00:05:21.380
+chapter.

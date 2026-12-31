@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.932
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.27
+
+00:00:05.932 --> 00:00:11.294
+Vertex AI Renamed: the Gemini Enterprise
+Agent Platform, Gemini Enterprise and
+
+00:00:11.294 --> 00:00:16.726
+Agent Services in 2026. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.726 --> 00:00:20.370
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:20.867 --> 00:00:26.219
+Late on the Wednesday of the fifth week,
+with the data platform of sections 4.20 to
+
+00:00:26.219 --> 00:00:31.378
+4.23 settled and the models of section
+4.24 read, Maya Chen opened the last file
+
+00:00:31.378 --> 00:00:35.377
+of her day and found that half of its
+words no longer existed.
+
+00:00:36.167 --> 00:00:40.085
+Walk through this diagram: process flow:
+one agent task from a user request to a
+
+00:00:40.085 --> 00:00:44.102
+grounded, checked answer, and the service
+that owns each step. Trace how each step
+
+00:00:44.102 --> 00:00:46.747
+connects directly to the chapter's design
+constraints.
+
+00:00:57.567 --> 00:01:01.305
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.305 --> 00:01:02.437
+modes before moving on.
+
+00:01:03.600 --> 00:01:07.404
+Walk through this diagram: memory aid: the
+rename register, with the evidence behind
+
+00:01:07.404 --> 00:01:10.892
+each row and the one thing the pages do
+not say. Trace how each step connects
+
+00:01:10.892 --> 00:01:12.930
+directly to the chapter's design
+constraints.
+
+00:01:23.433 --> 00:01:27.835
+Walk through this diagram: decision flow:
+sort an AI request into buy, build or
+
+00:01:27.835 --> 00:01:32.237
+embed before choosing any service. Trace
+how each step connects directly to the
+
+00:01:32.237 --> 00:01:33.853
+chapter's design constraints.
+
+00:01:44.367 --> 00:01:48.117
+Walk through this diagram: decision flow:
+choose the model tier for a request, and
+
+00:01:48.117 --> 00:01:51.867
+where a router, a cache or a budget sits.
+Trace how each step connects directly to
+
+00:01:51.867 --> 00:01:53.377
+the chapter's design constraints.
+
+00:02:04.200 --> 00:02:08.471
+Azure sells it as Microsoft Foundry with
+its agent service (Chapter 3, section
+
+00:02:08.471 --> 00:02:08.800
+3.25).
+
+00:02:09.967 --> 00:02:14.140
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:14.140 --> 00:02:15.197
+Plain-English first?
+
+00:02:22.600 --> 00:02:27.945
+Late on the Wednesday of the fifth week,
+with the data platform of sections 4.20 to
+
+00:02:27.945 --> 00:02:31.100
+4.23 settled and the models of section
+4.24 read.
+
+00:02:32.300 --> 00:02:36.976
+The code of this section has two jobs. The
+first block pastes the kit's figure F14
+
+00:02:36.976 --> 00:02:41.766
+unchanged, so that the two tables of Depth
+4 and Depth 5 and the ratio of 4.0 can be
+
+00:02:41.766 --> 00:02:42.850
+reproduced offline.
+
+00:02:44.000 --> 00:02:47.869
+The second block is a small original
+program, an agent loop with a step budget,
+
+00:02:47.869 --> 00:02:50.710
+that turns the lesson of Depth 5 into
+something that runs.
+
+00:02:51.867 --> 00:02:56.412
+Use the Gemini Enterprise Agent Platform
+when the team has to build an agent that a
+
+00:02:56.412 --> 00:03:00.738
+finished product does not provide, when
+the grounding data is already on Google
+
+00:03:00.738 --> 00:03:05.284
+Cloud, and when the team will accept the
+lock-in of a managed runtime in return for
+
+00:03:05.284 --> 00:03:09.720
+sessions. Use Agent Search when the need
+is retrieval over documents and the hard
+
+00:03:09.720 --> 00:03:12.787
+work is the freshness and the access rules
+of the index.
+
+00:03:13.933 --> 00:03:18.287
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:18.287 --> 00:03:19.953
+failure modes before moving on.
+
+00:03:21.133 --> 00:03:25.560
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:25.560 --> 00:03:26.943
+focus on / what to avoid?
+
+00:03:34.333 --> 00:03:38.552
+Use the Gemini Enterprise Agent Platform
+when the team has to build an agent that a
+
+00:03:38.552 --> 00:03:42.568
+finished product does not provide, when
+the grounding data is already on Google
+
+00:03:42.568 --> 00:03:42.873
+Cloud.
+
+00:03:44.067 --> 00:03:51.118
+Close the page and answer from memory.
+What do the first and second tables of F14
+
+00:03:51.118 --> 00:03:57.561
+show, in tokens, units and percentages
+(6,000, 12,000 and 24,000 tokens at
+
+00:03:57.561 --> 00:04:00.347
+0.0300, 0.0600 and 0.1200 units.
+
+00:04:01.467 --> 00:04:05.306
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:05.306 --> 00:04:06.177
+before moving on.
+
+00:04:07.333 --> 00:04:12.255
+Lock 4.27 Vertex AI Renamed: the Gemini
+Enterprise Agent Platform, Gemini
+
+00:04:12.255 --> 00:04:17.783
+Enterprise and Agent Services in 2026 in
+with the memory hook V, R, G, E. V stands
+
+00:04:17.783 --> 00:04:23.108
+for Vertex: clarify the core workload
+requirements and boundaries. R stands for
+
+00:04:23.108 --> 00:04:28.367
+Renamed: compare the architectural trade-
+offs and failure modes. G stands for
+
+00:04:28.367 --> 00:04:33.490
+Gemini: trace the end-to-end request and
+data flow. E stands for Enterprise:
+
+00:04:33.490 --> 00:04:37.063
+validate reliability, security, and cost
+assumptions.
+
+00:04:37.667 --> 00:04:41.743
+Close your eyes and say V, R, G, E back to
+yourself before moving to the next
+
+00:04:41.743 --> 00:04:42.167
+chapter.

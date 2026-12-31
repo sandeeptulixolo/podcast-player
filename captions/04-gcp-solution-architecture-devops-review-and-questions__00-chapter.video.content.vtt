@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.981
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.46
+
+00:00:05.981 --> 00:00:11.462
+DevOps: Questions by Level, What's New,
+Glossary and Principal Review. We cover
+
+00:00:11.462 --> 00:00:16.942
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:16.942 --> 00:00:18.330
+closing memory hook.
+
+00:00:18.833 --> 00:00:23.080
+Maya Chen closed section 4.45 with a
+delivery design for Helios, the fictional
+
+00:00:23.080 --> 00:00:27.490
+teaching composite platform whose every
+number is invented, that she could defend
+
+00:00:27.490 --> 00:00:31.900
+to the architecture review board in five
+sentences. On the same Friday evening of
+
+00:00:31.900 --> 00:00:36.419
+the fifth week she turned to the half of
+the earlier edition's DevOps file that the
+
+00:00:36.419 --> 00:00:38.433
+design did not need and the team did.
+
+00:00:39.233 --> 00:00:43.464
+Walk through this diagram: process flow:
+how this section turns the second half of
+
+00:00:43.464 --> 00:00:47.385
+the earlier edition's DevOps file into a
+rehearsal, from the question to the
+
+00:00:47.385 --> 00:00:50.944
+review. Trace how each step connects
+directly to the chapter's design
+
+00:00:50.944 --> 00:00:51.563
+constraints.
+
+00:01:02.400 --> 00:01:06.154
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.154 --> 00:01:07.290
+modes before moving on.
+
+00:01:08.467 --> 00:01:12.647
+Walk through this diagram: memory aid: the
+four DORA metrics, the telemetry that
+
+00:01:12.647 --> 00:01:16.565
+feeds each, and the one table that joins
+them. Trace how each step connects
+
+00:01:16.565 --> 00:01:18.917
+directly to the chapter's design
+constraints.
+
+00:01:29.400 --> 00:01:33.934
+Walk through this diagram: process flow:
+the four links of a rollback, the long
+
+00:01:33.934 --> 00:01:38.526
+ones, and the lever that shortens each.
+Trace how each step connects directly to
+
+00:01:38.526 --> 00:01:40.420
+the chapter's design constraints.
+
+00:01:50.933 --> 00:01:54.412
+Walk through this diagram: decision flow:
+the delivery review as a gate, from the
+
+00:01:54.412 --> 00:01:57.847
+first check to the board. Trace how each
+step connects directly to the chapter's
+
+00:01:57.847 --> 00:01:58.663
+design constraints.
+
+00:02:09.500 --> 00:02:13.600
+The correct model is that Cloud Build is a
+managed build service in which a pipeline
+
+00:02:13.600 --> 00:02:17.456
+is a sequence of steps, each a container,
+defined in a file of steps and run on
+
+00:02:17.456 --> 00:02:19.750
+Google-managed workers that scale with
+demand .
+
+00:02:20.900 --> 00:02:25.233
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:25.233 --> 00:02:26.330
+Plain-English first?
+
+00:02:33.733 --> 00:02:37.938
+Maya Chen closed section 4.45 with a
+delivery design for Helios, the fictional
+
+00:02:37.938 --> 00:02:42.304
+teaching composite platform whose every
+number is invented, that she could defend
+
+00:02:42.304 --> 00:02:45.053
+to the architecture review board in five
+sentences.
+
+00:02:46.267 --> 00:02:49.909
+This section has one program and the
+illustrations that sit beside the
+
+00:02:49.909 --> 00:02:52.927
+questions above. The program is original
+and has two jobs.
+
+00:02:54.067 --> 00:02:58.908
+The first computes the four DORA measures
+from ten declared production deployments
+
+00:02:58.908 --> 00:03:03.395
+and compares them with the earlier
+edition's elite bands, so that Question 4
+
+00:03:03.395 --> 00:03:06.347
+can be reproduced with a different set of
+numbers.
+
+00:03:07.500 --> 00:03:12.333
+Focus on the order of an answer: what the
+interviewer is looking for, the reasoning
+
+00:03:12.333 --> 00:03:16.874
+with the evidence labelled, and the trap.
+Focus on three habits that this bank
+
+00:03:16.874 --> 00:03:17.340
+rewards.
+
+00:03:18.467 --> 00:03:22.763
+Read the date of every status before
+relying on it, since the rollout of the
+
+00:03:22.763 --> 00:03:26.777
+assistant in Question 15 was overtaken by
+a release note within a year.
+
+00:03:27.933 --> 00:03:33.267
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:33.267 --> 00:03:34.933
+focus on / what to avoid?
+
+00:03:42.333 --> 00:03:47.092
+Focus on the order of an answer: what the
+interviewer is looking for, the reasoning
+
+00:03:47.092 --> 00:03:51.565
+with the evidence labelled, and the trap.
+Focus on three habits that this bank
+
+00:03:51.565 --> 00:03:52.023
+rewards.
+
+00:03:53.233 --> 00:03:58.318
+Close the page and answer from memory.
+What are the three parts of every answer
+
+00:03:58.318 --> 00:04:03.660
+in this bank, and what is the trap in each
+of the first four questions (Cloud Build
+
+00:04:03.660 --> 00:04:08.874
+against GitHub Actions: native is not a
+verdict; Cloud Deploy: it does not build;
+
+00:04:08.874 --> 00:04:11.963
+Artifact Registry: tags move and digests
+do not.
+
+00:04:13.100 --> 00:04:17.119
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:17.119 --> 00:04:18.030
+before moving on.
+
+00:04:19.200 --> 00:04:24.128
+Lock 4.46 DevOps: Questions by Level,
+What's New, Glossary and Principal Review
+
+00:04:24.128 --> 00:04:28.681
+in with the memory hook D, Q, L, G. D
+stands for Devops: clarify the core
+
+00:04:28.681 --> 00:04:33.235
+workload requirements and boundaries. Q
+stands for Questions: compare the
+
+00:04:33.235 --> 00:04:38.100
+architectural trade-offs and failure
+modes. L stands for Level: trace the end-
+
+00:04:38.100 --> 00:04:43.340
+to-end request and data flow. G stands for
+Glossary: validate reliability, security,
+
+00:04:43.340 --> 00:04:44.650
+and cost assumptions.
+
+00:04:45.267 --> 00:04:49.017
+Close your eyes and say D, Q, L, G back to
+yourself before moving to the next
+
+00:04:49.017 --> 00:04:49.407
+chapter.
