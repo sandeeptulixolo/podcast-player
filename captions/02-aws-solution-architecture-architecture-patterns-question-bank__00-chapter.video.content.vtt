@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.568
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.3
+
+00:00:05.568 --> 00:00:10.507
+Architecture Patterns: The Question Bank
+by Level. We cover all sections and
+
+00:00:10.507 --> 00:00:15.900
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:16.400 --> 00:00:21.373
+Maya Chen's Monday in the third week had
+one more block of work after section 2.2
+
+00:00:21.373 --> 00:00:25.794
+had given her the patterns themselves.
+Priya, the director, had asked in
+
+00:00:25.794 --> 00:00:30.644
+narration, as she always did, that the
+platform team be able to defend a design
+
+00:00:30.644 --> 00:00:35.249
+for Helios, the fictional order platform
+that this book uses as its running
+
+00:00:35.249 --> 00:00:35.740
+example.
+
+00:00:36.533 --> 00:00:41.010
+Walk through this diagram: process flow:
+how to answer any pattern question, from
+
+00:00:41.010 --> 00:00:45.100
+the stem to the failure case. Trace how
+each step connects directly to the
+
+00:00:45.100 --> 00:00:46.703
+chapter's design constraints.
+
+00:00:57.533 --> 00:01:01.448
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.448 --> 00:01:02.633
+modes before moving on.
+
+00:01:03.800 --> 00:01:08.221
+Walk through this diagram: decision aid:
+orchestration or choreography for a saga.
+
+00:01:08.221 --> 00:01:12.210
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:22.700 --> 00:01:27.167
+Walk through this diagram: comparison:
+three layers at which a circuit breaker
+
+00:01:27.167 --> 00:01:31.233
+can live. Trace how each step connects
+directly to the chapter's design
+
+00:01:31.233 --> 00:01:31.920
+constraints.
+
+00:01:42.767 --> 00:01:47.290
+Level two has five pattern-selection
+questions: a food-delivery transaction, a
+
+00:01:47.290 --> 00:01:51.929
+flash sale against a slow payment partner,
+EventBridge against SNS, a read-heavy
+
+00:01:51.929 --> 00:01:55.177
+search system, and an eighteen-month
+monolith migration.
+
+00:01:56.333 --> 00:02:00.890
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:00.890 --> 00:02:02.043
+Plain-English first?
+
+00:02:09.433 --> 00:02:13.340
+Maya Chen's Monday in the third week had
+one more block of work after section 2.2
+
+00:02:13.340 --> 00:02:15.173
+had given her the patterns themselves.
+
+00:02:16.367 --> 00:02:20.884
+The section owns no figure, but two small
+programs make the reasoning of the
+
+00:02:20.884 --> 00:02:25.937
+questions concrete. The first is the kit's
+own F2, pasted unchanged with its comments
+
+00:02:25.937 --> 00:02:30.336
+from validation/ch02/corpus.py, so that
+the chain, the queue and the retry
+
+00:02:30.336 --> 00:02:34.497
+multiplier of the level-four retry
+question can be reproduced offline.
+
+00:02:35.633 --> 00:02:39.073
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:39.073 --> 00:02:39.813
+before moving on.
+
+00:02:40.967 --> 00:02:45.786
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:02:45.786 --> 00:02:50.311
+from stems whose answer options are
+patterns applied to the wrong constraint.
+
+00:02:50.311 --> 00:02:54.836
+Focus on the cost that comes with each
+pattern: the saga's compensations, the
+
+00:02:54.836 --> 00:02:59.302
+queue's delay, the CQRS read model's gap,
+the outbox's publisher, the cell's
+
+00:02:59.302 --> 00:03:01.007
+multiplication of operations.
+
+00:03:02.133 --> 00:03:07.637
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:07.637 --> 00:03:09.743
+failure modes before moving on.
+
+00:03:10.900 --> 00:03:15.647
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:15.647 --> 00:03:17.130
+focus on / what to avoid?
+
+00:03:24.533 --> 00:03:28.819
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:03:28.819 --> 00:03:32.843
+from stems whose answer options are
+patterns applied to the wrong constraint.
+
+00:03:34.033 --> 00:03:37.863
+Close the page and answer aloud. What are
+the five steps of the answer order, and
+
+00:03:37.863 --> 00:03:41.693
+which comes first (constraint, pattern,
+services, trade-off, failure and number)?
+
+00:03:42.833 --> 00:03:47.034
+In the flash-sale design, which setting
+caps the consumer, what does the page say
+
+00:03:47.034 --> 00:03:50.717
+about its relation to reserved
+concurrency, and what does a dead-letter
+
+00:03:50.717 --> 00:03:52.843
+queue on a first-in-first-out queue risk?
+
+00:03:54.000 --> 00:03:58.660
+Lock 2.3 Architecture Patterns: The
+Question Bank by Level in with the memory
+
+00:03:58.660 --> 00:04:03.623
+hook P, Q, B, L. P stands for Patterns:
+clarify the core workload requirements and
+
+00:04:03.623 --> 00:04:08.646
+boundaries. Q stands for Question: compare
+the architectural trade-offs and failure
+
+00:04:08.646 --> 00:04:13.669
+modes. B stands for Bank: trace the end-
+to-end request and data flow. L stands for
+
+00:04:13.669 --> 00:04:17.300
+Level: validate reliability, security, and
+cost assumptions.
+
+00:04:17.900 --> 00:04:21.433
+Close your eyes and say P, Q, B, L back to
+yourself before moving to the next
+
+00:04:21.433 --> 00:04:21.800
+chapter.

@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.489
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point nine: Trade-Off
+
+00:00:05.489 --> 00:00:10.862
+Frameworks and Decision Records. We cover
+all five sections, all seven diagrams, the
+
+00:00:10.862 --> 00:00:16.044
+five moves of a defended decision, one-way
+versus two-way doors, the F nine flip-
+
+00:00:16.044 --> 00:00:19.050
+point script, recall checks, and a memory
+hook.
+
+00:00:19.533 --> 00:00:24.508
+After three worked designs on Friday
+afternoon, Maya turns a rough habit into a
+
+00:00:24.508 --> 00:00:29.294
+repeatable framework. A real trade-off is
+a choice where gaining on one axis
+
+00:00:29.294 --> 00:00:34.331
+explicitly costs you on another. Defend
+every major decision in five moves: name
+
+00:00:34.331 --> 00:00:39.558
+real options, pick the owner's axes, lay
+out the trade-off table, state the forcing
+
+00:00:39.558 --> 00:00:44.407
+function and accepted price, and write the
+review trigger that would flip the
+
+00:00:44.407 --> 00:00:44.973
+decision.
+
+00:00:45.767 --> 00:00:50.708
+Follow this workflow from section one.
+Start with a choice on the table, name two
+
+00:00:50.708 --> 00:00:55.588
+or three real options, pick the axes that
+matter to this owner, find the forcing
+
+00:00:55.588 --> 00:00:59.737
+function, check how hard it is to undo,
+and write a decision record.
+
+00:01:10.233 --> 00:01:15.073
+Memorize these five moves in order:
+alternatives, axes, the trade-off table,
+
+00:01:15.073 --> 00:01:19.913
+the forcing function and accepted price,
+and finally the review trigger that
+
+00:01:19.913 --> 00:01:21.123
+reopens the record.
+
+00:01:31.967 --> 00:01:36.132
+Never end a decision at the winner —
+always name the accepted price and the
+
+00:01:36.132 --> 00:01:37.077
+reversal trigger.
+
+00:01:38.233 --> 00:01:42.644
+Trade-off discussions carry fourteen
+recurring terms — from forcing function
+
+00:01:42.644 --> 00:01:46.764
+and blast radius to lock-in and
+reversibility — organized here into six
+
+00:01:46.764 --> 00:01:48.563
+clean clusters for fast recall.
+
+00:01:59.067 --> 00:02:03.416
+Watch the five moves in action on the
+fraud store decision: compare real options
+
+00:02:03.416 --> 00:02:07.821
+against latency and cost, call out the
+forcing function, accept the price openly,
+
+00:02:07.821 --> 00:02:10.757
+and state what load or budget change flips
+the choice.
+
+00:02:21.267 --> 00:02:26.137
+Most architecture interviews revisit the
+same twelve recurring decisions — SQL
+
+00:02:26.137 --> 00:02:31.195
+versus NoSQL, sync versus async, managed
+versus self-hosted, single versus multi-
+
+00:02:31.195 --> 00:02:34.317
+region — each decided by a clear forcing
+function.
+
+00:02:44.800 --> 00:02:48.750
+Look at Figure F nine's weighted scoring
+matrix: the winning option depends
+
+00:02:48.750 --> 00:02:53.121
+directly on the weights — and knowing the
+exact flip points tells you when a change
+
+00:02:53.121 --> 00:02:56.070
+in cost or latency priority should reverse
+the decision.
+
+00:03:06.567 --> 00:03:11.263
+Finally, weigh the door before slowing the
+team down: two-way doors are cheap to
+
+00:03:11.263 --> 00:03:15.959
+reverse and deserve fast action, while
+heavy one-way doors demand a written ADR,
+
+00:03:15.959 --> 00:03:18.307
+peer review, and explicit flip triggers.
+
+00:03:29.133 --> 00:03:33.693
+Weigh the door first, then state the exact
+weight or constraint that would flip your
+
+00:03:33.693 --> 00:03:34.073
+choice.
+
+00:03:35.233 --> 00:03:39.708
+Quick recall check from topic one: what
+are the five moves of a defended
+
+00:03:39.708 --> 00:03:43.623
+architectural decision, and which part do
+most candidates omit?
+
+00:03:51.033 --> 00:03:55.892
+Alternatives, axes, trade-off table,
+forcing function with accepted price, and
+
+00:03:55.892 --> 00:04:00.875
+review trigger. Most candidates forget to
+name the accepted price and the review
+
+00:04:00.875 --> 00:04:01.373
+trigger.
+
+00:04:02.567 --> 00:04:07.398
+The code walkthrough runs three offline
+jobs with zero cloud calls. It reproduces
+
+00:04:07.398 --> 00:04:12.230
+Figure F nine's scores, ranking, and flip
+points, then sweeps a second weight and
+
+00:04:12.230 --> 00:04:17.181
+nudges every score by one point to expose
+whether the winner is genuinely robust or
+
+00:04:17.181 --> 00:04:17.837
+razor-thin.
+
+00:04:18.967 --> 00:04:23.627
+Sensitivity sweeps show whether a decision
+is solid or just a disguised tie.
+
+00:04:24.800 --> 00:04:28.919
+Focus on three habits: deliver all five
+moves in order so you never omit the
+
+00:04:28.919 --> 00:04:33.255
+accepted price or review trigger; know the
+forcing function on both sides of the
+
+00:04:33.255 --> 00:04:37.700
+twelve recurring decisions; and match your
+review rigor to the weight of the door.
+
+00:04:38.833 --> 00:04:43.294
+No decision record is complete without the
+accepted price and the trigger to revisit
+
+00:04:43.294 --> 00:04:43.453
+it.
+
+00:04:44.633 --> 00:04:49.100
+Recall check from topic two: how should
+door weight change your process, and what
+
+00:04:49.100 --> 00:04:52.243
+does nudging scores by one point reveal in
+Figure F nine?
+
+00:04:59.633 --> 00:05:04.249
+Two-way doors move fast while one-way
+doors require an ADR and flip triggers.
+
+00:05:04.249 --> 00:05:08.564
+Nudging scores by one point reveals
+whether a winner is robust or just a
+
+00:05:08.564 --> 00:05:09.463
+razor-thin tie.
+
+00:05:10.667 --> 00:05:15.155
+Pause for the closed-book recall drill.
+Without looking, name all five moves of a
+
+00:05:15.155 --> 00:05:19.422
+defended decision, which move candidates
+omit most often, three of the twelve
+
+00:05:19.422 --> 00:05:23.744
+recurring decisions with their forcing
+functions, and how one-way doors differ
+
+00:05:23.744 --> 00:05:24.797
+from two-way doors.
+
+00:05:25.933 --> 00:05:29.803
+Write every decision so future-you knows
+exactly when to reverse it.
+
+00:05:30.967 --> 00:05:36.071
+Lock Chapter one point nine in with one
+memory hook: F, R, A, M, E. Picture a
+
+00:05:36.071 --> 00:05:41.242
+heavy vault door with a brass plaque
+listing options, price, and the condition
+
+00:05:41.242 --> 00:05:46.545
+to reopen it. F is Forcing function: name
+the single constraint that settles the
+
+00:05:46.545 --> 00:05:52.113
+choice. R is Real options: compare two or
+three serious alternatives. A is Axes that
+
+00:05:52.113 --> 00:05:57.151
+matter to this specific owner. M is
+Measured price accepted openly. And E is
+
+00:05:57.151 --> 00:06:02.057
+Exit or review trigger: write down exactly
+what change flips the decision.
+
+00:06:02.667 --> 00:06:08.090
+Close your eyes and say F, R, A, M, E back
+to yourself: Forcing function, Real
+
+00:06:08.090 --> 00:06:11.427
+options, Axes, Measured price, and Exit
+trigger.

@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.829
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point twelve: Designing
+
+00:00:05.829 --> 00:00:10.625
+for AI-Era Workloads in Interviews. We
+cover all five sections, all four
+
+00:00:10.625 --> 00:00:16.020
+diagrams, token economics, prompt caching,
+ten-step agent loop multipliers, the F
+
+00:00:16.020 --> 00:00:19.750
+twelve planner script, recall checks, and
+a memory hook.
+
+00:00:20.267 --> 00:00:24.947
+When an interviewer says 'add an AI
+feature to the product', treat the model
+
+00:00:24.947 --> 00:00:29.442
+exactly like any other distributed
+component: it has a price per token, a
+
+00:00:29.442 --> 00:00:34.492
+latency profile, a rate quota, and failure
+modes. Pin the exact job first, then do
+
+00:00:34.492 --> 00:00:39.357
+the token arithmetic aloud across input,
+output, caching, and agent loop depth.
+
+00:00:40.167 --> 00:00:45.131
+Follow this workflow from section one. Pin
+the exact job the model must perform,
+
+00:00:45.131 --> 00:00:49.599
+budget tokens, delay, and rate per
+request, define the exact data it may
+
+00:00:49.599 --> 00:00:51.957
+read, and wrap it in clear guardrails.
+
+00:01:02.467 --> 00:01:06.711
+Look at the request cost breakdown: output
+tokens cost more per token than input
+
+00:01:06.711 --> 00:01:10.954
+tokens, so once prompt caching cuts input
+cost, output tokens quickly become the
+
+00:01:10.954 --> 00:01:12.387
+dominant share of the bill.
+
+00:01:23.233 --> 00:01:29.263
+Size every AI feature by tokens, latency,
+quota, cache hit rate, and failure mode.
+
+00:01:30.433 --> 00:01:34.905
+Here is the math that surprises candidates
+in Figure F twelve. A million single
+
+00:01:34.905 --> 00:01:39.149
+requests cost sixteen thousand five
+hundred units uncached, dropping to ten
+
+00:01:39.149 --> 00:01:43.507
+thousand twenty units with an eighty
+percent prompt cache — leaving output as
+
+00:01:43.507 --> 00:01:48.035
+the bigger share. And a ten-step agent
+loop costs fourteen point zero nine times
+
+00:01:48.035 --> 00:01:52.393
+a single call, not ten times, because each
+step re-sends accumulated history.
+
+00:02:02.900 --> 00:02:07.984
+Keep these seven questions ready for any
+AI prompt: what job it does, what data it
+
+00:02:07.984 --> 00:02:12.696
+sees, what latency and budget apply, how
+you evaluate quality, how you guard
+
+00:02:12.696 --> 00:02:15.920
+safety, and what fallback runs when the
+model fails.
+
+00:02:26.767 --> 00:02:30.964
+Re-sending growing context makes multi-
+step agent loops superlinear in token
+
+00:02:30.964 --> 00:02:31.237
+cost.
+
+00:02:32.400 --> 00:02:36.494
+Quick recall check from topic two: in
+Figure F twelve, what do a million
+
+00:02:36.494 --> 00:02:40.872
+requests cost uncached versus with an
+eighty percent cache, and why do output
+
+00:02:40.872 --> 00:02:42.350
+tokens dominate afterward?
+
+00:02:49.733 --> 00:02:54.091
+Sixteen thousand five hundred units
+uncached versus ten thousand twenty units
+
+00:02:54.091 --> 00:02:58.392
+with an eighty percent cache. Caching
+shrinks input cost while output tokens
+
+00:02:58.392 --> 00:03:00.203
+stay uncached and higher priced.
+
+00:03:01.400 --> 00:03:06.086
+The code walkthrough runs two offline
+scripts. Block one reproduces Figure F
+
+00:03:06.086 --> 00:03:11.203
+twelve so the request prices, the fourteen
+point zero nine agent-loop multiple, and
+
+00:03:11.203 --> 00:03:16.382
+accelerator counts are verified directly;
+block two acts as a monthly budget planner
+
+00:03:16.382 --> 00:03:20.020
+checking how much traffic fits inside a
+fixed cost ceiling.
+
+00:03:21.167 --> 00:03:25.837
+Always bound agent step counts and context
+growth so token bills cannot run away.
+
+00:03:27.000 --> 00:03:32.161
+Focus on three habits: treat every model
+as a sized component with token price,
+
+00:03:32.161 --> 00:03:36.865
+latency, and quota; do the token
+arithmetic aloud — input, output, price
+
+00:03:36.865 --> 00:03:42.418
+ratio, cache, and loop multiple; and never
+omit evaluation harnesses or deterministic
+
+00:03:42.418 --> 00:03:45.750
+fallbacks when the model times out or hits
+a quota.
+
+00:03:46.867 --> 00:03:51.836
+Cache repeated prefixes, cap output tokens
+and loop steps, and design a fallback
+
+00:03:51.836 --> 00:03:52.147
+path.
+
+00:03:53.300 --> 00:03:57.809
+Recall check from topic two: why does a
+ten-step agent loop cost fourteen point
+
+00:03:57.809 --> 00:04:00.720
+zero nine times a single call instead of
+ten times?
+
+00:04:08.133 --> 00:04:12.931
+Because every step appends prior turns and
+tool outputs to the prompt, so each turn
+
+00:04:12.931 --> 00:04:17.093
+re-sends a larger context window, making
+cost grow faster than linearly.
+
+00:04:18.300 --> 00:04:22.871
+Pause for the closed-book recall drill.
+Without looking, give the F twelve price
+
+00:04:22.871 --> 00:04:27.613
+for a million requests without and with an
+eighty percent cache, explain why output
+
+00:04:27.613 --> 00:04:32.241
+tokens take the larger share once caching
+works, and explain why a ten-step agent
+
+00:04:32.241 --> 00:04:35.440
+loop costs fourteen point zero nine times
+a single call.
+
+00:04:36.567 --> 00:04:39.957
+Know the cache drop and superlinear agent-
+loop math cold.
+
+00:04:41.133 --> 00:04:45.759
+Lock Chapter one point twelve in with one
+memory hook: T, O, K, E, N. Picture
+
+00:04:45.759 --> 00:04:50.745
+growing stacks of tokens flowing through a
+cache filter with a ten-step brake. T is
+
+00:04:50.745 --> 00:04:55.191
+Task pinned first before choosing any
+model. O is Output dominates once an
+
+00:04:55.191 --> 00:04:59.877
+eighty percent cache cuts input cost from
+sixteen thousand five hundred to ten
+
+00:04:59.877 --> 00:05:04.262
+thousand twenty units. K is Keep loop
+steps capped because ten steps cost
+
+00:05:04.262 --> 00:05:08.948
+fourteen point zero nine times one call. E
+is Evals and guardrails on data and
+
+00:05:08.948 --> 00:05:13.033
+safety. And N is Next-step fallback
+whenever latency or quotas bite.
+
+00:05:13.633 --> 00:05:18.328
+Close your eyes and say T, O, K, E, N back
+to yourself: Task pinned, Output
+
+00:05:18.328 --> 00:05:22.083
+dominates, Keep loops capped, Evals, and
+Next-step fallback.

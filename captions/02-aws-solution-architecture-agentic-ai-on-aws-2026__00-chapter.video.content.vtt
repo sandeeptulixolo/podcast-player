@@ -1,0 +1,261 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.634
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.25
+
+00:00:06.634 --> 00:00:12.535
+Agentic AI on AWS in 2026: Bedrock
+AgentCore, Agent Frameworks and Developer
+
+00:00:12.535 --> 00:00:18.436
+Tooling. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:18.436 --> 00:00:21.620
+recall checks, and a closing memory hook.
+
+00:00:22.133 --> 00:00:26.670
+By Wednesday evening the platform team had
+gone home, and Maya Chen stayed to write
+
+00:00:26.670 --> 00:00:31.097
+the last section of her day, because the
+review of the afternoon had ended with a
+
+00:00:31.097 --> 00:00:35.634
+question that nobody could answer from the
+notes . The product group that wanted an
+
+00:00:35.634 --> 00:00:39.624
+assistant had come back with a bigger
+idea: not an assistant that answers
+
+00:00:39.624 --> 00:00:42.083
+support agents' questions, but one that
+acts.
+
+00:00:42.867 --> 00:00:47.493
+Walk through this diagram: process flow:
+the loop of an agent, with the two places
+
+00:00:47.493 --> 00:00:51.950
+where a boundary outside the model decides
+what may happen. Trace how each step
+
+00:00:51.950 --> 00:00:54.997
+connects directly to the chapter's design
+constraints.
+
+00:01:05.833 --> 00:01:09.848
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:09.848 --> 00:01:11.063
+modes before moving on.
+
+00:01:12.233 --> 00:01:16.498
+Walk through this diagram: decision tree:
+whether a task needs an agent, a fixed
+
+00:01:16.498 --> 00:01:20.922
+workflow or a workflow with a model inside
+it, and which controls follow. Trace how
+
+00:01:20.922 --> 00:01:24.333
+each step connects directly to the
+chapter's design constraints.
+
+00:01:34.833 --> 00:01:39.465
+Walk through this diagram: memory aid: the
+thirteen services of AgentCore in groups,
+
+00:01:39.465 --> 00:01:43.656
+and the loop that improves an agent from
+its own traces. Trace how each step
+
+00:01:43.656 --> 00:01:46.633
+connects directly to the chapter's design
+constraints.
+
+00:01:57.467 --> 00:02:01.309
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:01.309 --> 00:02:02.837
+failure modes before moving on.
+
+00:02:04.000 --> 00:02:08.501
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:08.501 --> 00:02:09.640
+Plain-English first?
+
+00:02:17.033 --> 00:02:20.986
+By Wednesday evening the platform team had
+gone home, and Maya Chen stayed to write
+
+00:02:20.986 --> 00:02:24.842
+the last section of her day, because the
+review of the afternoon had ended with a
+
+00:02:24.842 --> 00:02:27.223
+question that nobody could answer from the
+notes .
+
+00:02:28.433 --> 00:02:32.997
+The product group's idea, an agent that
+handles late orders, is a good test of the
+
+00:02:32.997 --> 00:02:37.394
+section because it can be built badly in
+an afternoon. Maya's design starts, as
+
+00:02:37.394 --> 00:02:41.790
+every design in this chapter does, from
+the constraint that matters most, which
+
+00:02:41.790 --> 00:02:46.521
+here is that the agent will move money and
+write to customers, so the worst case is a
+
+00:02:46.521 --> 00:02:49.303
+wrong refund, a wrong promise or a leaked
+address.
+
+00:02:50.433 --> 00:02:55.626
+Anchor A worked design for Helios: the
+order-exception agent directly to your
+
+00:02:55.626 --> 00:02:59.403
+workload constraints and failure modes
+before moving on.
+
+00:03:00.567 --> 00:03:05.496
+The scenarios below are original, written
+for this book; they are not any published
+
+00:03:05.496 --> 00:03:10.307
+exam's questions. Each is read the way
+section 2.1 taught: find the constraint in
+
+00:03:10.307 --> 00:03:14.287
+the last sentence, name the service by its
+verb, and find the trap.
+
+00:03:15.433 --> 00:03:19.649
+A company has never used Bedrock Agents
+and wants to create its first agent in a
+
+00:03:19.649 --> 00:03:23.495
+newly created account; a colleague
+proposes using the service because the
+
+00:03:23.495 --> 00:03:26.393
+course notes say it is the managed way to
+build agents.
+
+00:03:27.567 --> 00:03:32.203
+Two small programs and three illustrations
+put numbers and shapes behind the section.
+
+00:03:32.203 --> 00:03:36.567
+Neither program talks to AWS, draws a
+random number or reads a clock; both print
+
+00:03:36.567 --> 00:03:40.167
+the same lines every time and use the
+interpreter's isolated mode.
+
+00:03:41.300 --> 00:03:45.437
+The sketches are marked as not run because
+they need an account or are written in a
+
+00:03:45.437 --> 00:03:47.530
+language that this book has not validated.
+
+00:03:48.700 --> 00:03:52.991
+Focus on these habits when an exam or an
+interview asks you to design an agent.
+
+00:03:52.991 --> 00:03:57.390
+Decide first whether the task needs an
+agent or a workflow with a model step, and
+
+00:03:57.390 --> 00:04:00.540
+keep the agent's volume to the tail that
+cannot be listed.
+
+00:04:01.667 --> 00:04:05.304
+Place each control where it cannot be
+argued with: the credential in the tool's
+
+00:04:05.304 --> 00:04:08.804
+role, the rule at the gateway, the
+approval in the application and the limit
+
+00:04:08.804 --> 00:04:09.357
+in the loop.
+
+00:04:10.533 --> 00:04:15.181
+Recall check: what high-value habit or
+design rule should you apply from Five
+
+00:04:15.181 --> 00:04:17.293
+exam stems, read for what they ask?
+
+00:04:24.700 --> 00:04:28.825
+The scenarios below are original, written
+for this book; they are not any published
+
+00:04:28.825 --> 00:04:29.670
+exam's questions.
+
+00:04:30.867 --> 00:04:35.314
+Close the page and answer from memory.
+What is an agent, in one sentence, and
+
+00:04:35.314 --> 00:04:39.761
+which five questions does an exam or
+interviewer rotate through when asked to
+
+00:04:39.761 --> 00:04:40.397
+design one?
+
+00:04:41.533 --> 00:04:46.225
+What has changed about Bedrock Agents,
+from which date, and what does it mean for
+
+00:04:46.225 --> 00:04:47.963
+an account that never used it?
+
+00:04:49.133 --> 00:04:54.417
+Lock 2.25 Agentic AI on AWS in 2026:
+Bedrock AgentCore, Agent Frameworks and
+
+00:04:54.417 --> 00:05:00.188
+Developer Tooling in with the memory hook
+A, B, A, A. A stands for Agentic: clarify
+
+00:05:00.188 --> 00:05:05.472
+the core workload requirements and
+boundaries. B stands for Bedrock: compare
+
+00:05:05.472 --> 00:05:11.104
+the architectural trade-offs and failure
+modes. A stands for Agentcore: trace the
+
+00:05:11.104 --> 00:05:17.013
+end-to-end request and data flow. A stands
+for Agent: validate reliability, security,
+
+00:05:17.013 --> 00:05:18.473
+and cost assumptions.
+
+00:05:19.067 --> 00:05:23.315
+Close your eyes and say A, B, A, A back to
+yourself before moving to the next
+
+00:05:23.315 --> 00:05:23.757
+chapter.

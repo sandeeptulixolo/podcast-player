@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.232
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point fourteen:
+
+00:00:05.232 --> 00:00:10.688
+Behavioral Questions — Technical Decisions
+and Stakeholder Management. We cover all
+
+00:00:10.688 --> 00:00:16.012
+five sections, all six diagrams, Category
+one and Category two questions, the 150
+
+00:00:16.012 --> 00:00:21.007
+and 180 second word budgets, the F
+fourteen rehearsal script, recall checks,
+
+00:00:21.007 --> 00:00:22.190
+and a memory hook.
+
+00:00:22.700 --> 00:00:26.682
+Technical-decision and stakeholder
+questions are won in the first thirty
+
+00:00:26.682 --> 00:00:30.831
+seconds. After a crisp two-sentence
+situation, name either the two or three
+
+00:00:30.831 --> 00:00:35.089
+options and axes for a technical choice,
+or who disagreed and what their real
+
+00:00:35.089 --> 00:00:39.459
+concern was for a stakeholder conflict —
+then finish cleanly inside one hundred
+
+00:00:39.459 --> 00:00:41.450
+fifty to one hundred eighty seconds.
+
+00:00:42.233 --> 00:00:46.429
+Follow this opening flow. Spot whether the
+prompt tests a technical choice or a
+
+00:00:46.429 --> 00:00:50.943
+people conflict: for a choice, name two or
+three options and axes; for a person, name
+
+00:00:50.943 --> 00:00:53.333
+who disagreed and what they genuinely
+needed.
+
+00:01:03.833 --> 00:01:07.890
+Category one covers the five classic
+technical-decision questions —
+
+00:01:07.890 --> 00:01:12.855
+architecture trade-offs, ambiguity, tech
+debt, build versus buy, and changing your
+
+00:01:12.855 --> 00:01:17.153
+mind — each rewarding clear options, axes,
+and one deciding constraint.
+
+00:01:28.000 --> 00:01:32.325
+Two sentences of context, then state the
+decision or disagreement before the
+
+00:01:32.325 --> 00:01:32.780
+history.
+
+00:01:33.933 --> 00:01:38.214
+Look at Figure F fourteen's six rehearsal
+runs against the one-hundred-eighty-second
+
+00:01:38.214 --> 00:01:42.188
+ceiling. At one hundred thirty words a
+minute, one hundred fifty seconds holds
+
+00:01:42.188 --> 00:01:46.417
+only three hundred twenty-five words — so
+rehearsing aloud with a timer is the only
+
+00:01:46.417 --> 00:01:48.863
+way to stop backstory from stealing your
+Action.
+
+00:01:59.367 --> 00:02:03.767
+Category two covers the five stakeholder
+questions — pushing back on leadership,
+
+00:02:03.767 --> 00:02:08.387
+aligning competing teams, translating risk
+for executives, saying no to scope creep,
+
+00:02:08.387 --> 00:02:10.587
+and winning influence without authority.
+
+00:02:21.100 --> 00:02:26.261
+All ten stories across Categories one and
+two share five repeatable moves: short
+
+00:02:26.261 --> 00:02:31.164
+setup, explicit options or concerns,
+deciding evidence, concrete action, and
+
+00:02:31.164 --> 00:02:32.390
+measurable outcome.
+
+00:02:42.900 --> 00:02:46.935
+See the before-and-after cut on Maya's
+migration story: trimming bloated history
+
+00:02:46.935 --> 00:02:50.667
+keeps every technical trade-off and result
+intact while pulling the answer
+
+00:02:50.667 --> 00:02:52.180
+comfortably under the ceiling.
+
+00:03:03.000 --> 00:03:07.243
+Rehearse on a clock: cut backstory
+ruthlessly so options, concerns, and
+
+00:03:07.243 --> 00:03:08.080
+results shine.
+
+00:03:09.233 --> 00:03:13.523
+Quick recall check from topic two: at one
+hundred thirty words a minute, how many
+
+00:03:13.523 --> 00:03:17.283
+words do one hundred fifty seconds and one
+hundred eighty seconds hold?
+
+00:03:24.700 --> 00:03:29.254
+One hundred fifty seconds holds three
+hundred twenty-five words, and the one-
+
+00:03:29.254 --> 00:03:32.980
+hundred-eighty-second ceiling holds three
+hundred ninety words.
+
+00:03:34.167 --> 00:03:38.596
+The code walkthrough runs three offline
+jobs. It reproduces Figure F fourteen's
+
+00:03:38.596 --> 00:03:43.081
+speaking-rate math, STAR-A part shares,
+and rehearsal log, then measures all ten
+
+00:03:43.081 --> 00:03:47.566
+model answers against the one-hundred-
+eighty-second ceiling so you know by word
+
+00:03:47.566 --> 00:03:49.417
+count when a draft needs cutting.
+
+00:03:50.567 --> 00:03:56.537
+A 500-word draft cannot fit in 3 minutes
+at 130 wpm — trim it before you rehearse.
+
+00:03:57.700 --> 00:04:01.907
+Focus on three habits: land the decision
+or disagreement in the first thirty
+
+00:04:01.907 --> 00:04:06.557
+seconds after two sentences of setup; for
+technical choices, name options, axes, and
+
+00:04:06.557 --> 00:04:10.764
+the single deciding constraint; and for
+stakeholder stories, state the other
+
+00:04:10.764 --> 00:04:14.750
+person's legitimate concern before
+explaining how you reached alignment.
+
+00:04:15.900 --> 00:04:20.602
+Always articulate the other person's real
+concern before describing how you resolved
+
+00:04:20.602 --> 00:04:20.770
+it.
+
+00:04:21.933 --> 00:04:26.003
+Recall check from topic four: what belongs
+in the first thirty seconds of a
+
+00:04:26.003 --> 00:04:28.173
+technical-decision or stakeholder story?
+
+00:04:35.567 --> 00:04:39.232
+After a two-sentence setup, immediately
+name the decision or disagreement —
+
+00:04:39.232 --> 00:04:43.190
+options and axes for a technical choice,
+or the other person's real concern for a
+
+00:04:43.190 --> 00:04:44.217
+stakeholder conflict.
+
+00:04:45.433 --> 00:04:49.409
+Pause for the closed-book recall drill.
+Without looking, calculate how many words
+
+00:04:49.409 --> 00:04:53.482
+one hundred fifty and one hundred eighty
+seconds hold at one hundred thirty words a
+
+00:04:53.482 --> 00:04:57.506
+minute, name the five moves shared by all
+ten stories, and explain what belongs in
+
+00:04:57.506 --> 00:04:58.733
+the first thirty seconds.
+
+00:04:59.867 --> 00:05:04.667
+Lead with the conflict in 30 seconds and
+finish clean before 180 seconds.
+
+00:05:05.833 --> 00:05:10.441
+Lock Chapter one point fourteen in with
+one memory hook: P, A, C, E, R. Picture a
+
+00:05:10.441 --> 00:05:14.708
+one-hundred-eighty-second timer beside a
+scale balancing technical axes and
+
+00:05:14.708 --> 00:05:19.088
+stakeholder concerns. P is Put the
+conflict in the first thirty seconds. A is
+
+00:05:19.088 --> 00:05:23.184
+Axes and options for every technical
+decision. C is Concern of the other
+
+00:05:23.184 --> 00:05:27.450
+stakeholder stated fairly. E is Edit
+bloated backstory ruthlessly. And R is
+
+00:05:27.450 --> 00:05:32.001
+Rehearse on a clock under one hundred
+eighty seconds at one hundred thirty words
+
+00:05:32.001 --> 00:05:32.513
+a minute.
+
+00:05:33.100 --> 00:05:38.643
+Close your eyes and say P, A, C, E, R back
+to yourself: Put conflict first, Axes and
+
+00:05:38.643 --> 00:05:43.790
+options, Concern named fairly, Edit
+backstory, and Rehearse under 180 seconds.

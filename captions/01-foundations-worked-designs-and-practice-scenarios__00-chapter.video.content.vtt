@@ -1,0 +1,306 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.710
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point eight: Worked
+
+00:00:05.710 --> 00:00:11.057
+Designs and the Practice Scenario Bank. We
+cover all five sections, all twelve
+
+00:00:11.057 --> 00:00:16.541
+diagrams, the short-link, chat, file-
+store, AI, and fraud patterns, the F eight
+
+00:00:16.541 --> 00:00:19.420
+scripts, recall checks, and a memory hook.
+
+00:00:19.933 --> 00:00:24.376
+On Friday morning, Maya puts the five
+phases, back-of-envelope math, and
+
+00:00:24.376 --> 00:00:29.497
+availability rules to work on real briefs.
+The secret to reading a worked design is
+
+00:00:29.497 --> 00:00:34.372
+two passes: in pass one, trace which
+single number binds first and forces every
+
+00:00:34.372 --> 00:00:36.963
+box; don't memorize diagrams in isolation.
+
+00:00:37.767 --> 00:00:42.580
+Follow this unified flow: take a one-
+sentence brief, pin requirements, estimate
+
+00:00:42.580 --> 00:00:46.973
+rates and bytes, draw the high-level
+skeleton, and dive deep on whichever
+
+00:00:46.973 --> 00:00:48.357
+bottleneck binds first.
+
+00:00:58.867 --> 00:01:03.177
+Notice how one method produces three
+completely different shapes because three
+
+00:01:03.177 --> 00:01:07.155
+different pressures bind: read
+amplification in short links, fan-out and
+
+00:01:07.155 --> 00:01:10.637
+delivery order in chat, and large binary
+bytes in file storage.
+
+00:01:21.467 --> 00:01:25.525
+Let the binding estimate choose the
+architecture instead of memorizing service
+
+00:01:25.525 --> 00:01:25.837
+boxes.
+
+00:01:27.000 --> 00:01:31.187
+In the short-link service, reads dominate
+writes by orders of magnitude, so put an
+
+00:01:31.187 --> 00:01:34.863
+edge and cache directly in front of the
+redirect path while keeping code
+
+00:01:34.863 --> 00:01:36.650
+generation clean on the write side.
+
+00:01:47.133 --> 00:01:51.585
+Look at code length math over six billion
+links: a seven-character base-sixty-two
+
+00:01:51.585 --> 00:01:55.871
+code gives huge headroom, and using a
+range counter avoids both Snowflake bit-
+
+00:01:55.871 --> 00:01:59.223
+length overflow and the extra database
+lookup of random keys.
+
+00:02:09.733 --> 00:02:13.301
+In the chat service, persistent
+connections carry messages through a
+
+00:02:13.301 --> 00:02:17.604
+gateway to durable storage partitioned by
+conversation so history reads stay local
+
+00:02:17.604 --> 00:02:18.233
+and ordered.
+
+00:02:28.733 --> 00:02:33.514
+Group delivery hinges on group size: fan
+out on write for small groups so reads are
+
+00:02:33.514 --> 00:02:38.063
+instant, and switch to fan-out on read for
+huge channels to avoid write storms.
+
+00:02:48.567 --> 00:02:52.924
+In the file store, separate bytes from
+metadata: issue presigned URLs so clients
+
+00:02:52.924 --> 00:02:57.226
+upload chunks directly to object storage,
+keeping application servers light and
+
+00:02:57.226 --> 00:02:58.697
+enabling resumable uploads.
+
+00:03:09.200 --> 00:03:12.849
+When two users edit the same file
+concurrently, use version numbers on
+
+00:03:12.849 --> 00:03:16.603
+metadata updates so silent overwrites
+never happen and conflicts surface
+
+00:03:16.603 --> 00:03:17.020
+cleanly.
+
+00:03:27.533 --> 00:03:31.661
+Use this decision aid to navigate the
+scenario bank: pick your next practice
+
+00:03:31.661 --> 00:03:36.006
+prompt by which pressure — reads, writes,
+latency, bytes, or AI cost — you least
+
+00:03:36.006 --> 00:03:37.363
+trust yourself to handle.
+
+00:03:47.867 --> 00:03:52.819
+In the AI assistant scenario, trace the
+request path from gateway and guardrails
+
+00:03:52.819 --> 00:03:58.082
+to model routing and cache, seeing exactly
+where caching and smaller models drop per-
+
+00:03:58.082 --> 00:03:58.887
+request cost.
+
+00:04:09.400 --> 00:04:13.892
+For real-time fraud scoring inside a one-
+hundred-millisecond budget, precompute hot
+
+00:04:13.892 --> 00:04:18.062
+features in low-latency memory and keep a
+fast deterministic fallback if model
+
+00:04:18.062 --> 00:04:19.720
+scoring approaches the timeout.
+
+00:04:30.233 --> 00:04:34.440
+Finally, in configuration management,
+serve reads from local in-memory caches
+
+00:04:34.440 --> 00:04:38.811
+for speed and isolation, while gating
+writes through validation, versioning, and
+
+00:04:38.811 --> 00:04:39.903
+progressive rollout.
+
+00:04:50.733 --> 00:04:55.142
+Separate bytes from metadata, cache
+dominant reads, and partition by the local
+
+00:04:55.142 --> 00:04:55.763
+access key.
+
+00:04:56.933 --> 00:05:01.959
+Quick recall check from topic two: why
+does a seven-character short-link code use
+
+00:05:01.959 --> 00:05:06.363
+a counter instead of a Snowflake ID or
+random key at six billion links?
+
+00:05:13.767 --> 00:05:18.071
+A counter fits cleanly inside seven base-
+sixty-two characters with plenty of
+
+00:05:18.071 --> 00:05:22.711
+headroom over six billion links, whereas
+Snowflake IDs are too wide and random keys
+
+00:05:22.711 --> 00:05:24.947
+force a collision check on every insert.
+
+00:05:26.133 --> 00:05:30.277
+The code walkthrough runs seven offline
+jobs with zero cloud calls. Block one
+
+00:05:30.277 --> 00:05:34.367
+reproduces Figure F eight for the short-
+link math; block two recomputes the
+
+00:05:34.367 --> 00:05:38.619
+estimates for all three flagship designs
+and exposes where earlier file-storage
+
+00:05:38.619 --> 00:05:42.763
+inputs disagreed; and the remaining blocks
+verify chat, AI, and fraud latency
+
+00:05:42.763 --> 00:05:43.193
+budgets.
+
+00:05:44.333 --> 00:05:48.061
+Verify that your storage, rate, and
+latency numbers agree across the whole
+
+00:05:48.061 --> 00:05:48.413
+design.
+
+00:05:49.567 --> 00:05:53.638
+Drill three universal reflexes: name the
+number that binds first and trace every
+
+00:05:53.638 --> 00:05:57.811
+component back to it; separate large bytes
+from small metadata; and put a cache in
+
+00:05:57.811 --> 00:06:01.882
+front of dominant reads while partitioning
+by the key that keeps the most common
+
+00:06:01.882 --> 00:06:02.697
+operation local.
+
+00:06:03.833 --> 00:06:06.773
+If a box has no number forcing it onto the
+whiteboard, erase it.
+
+00:06:07.933 --> 00:06:12.379
+Recall check from topic four: what three
+universal architectural patterns show up
+
+00:06:12.379 --> 00:06:15.013
+across short-link, chat, and file-store
+designs?
+
+00:06:22.400 --> 00:06:26.419
+Separate large bytes from metadata, put a
+cache or edge in front of dominant reads,
+
+00:06:26.419 --> 00:06:29.470
+and partition by the key that keeps the
+common operation local.
+
+00:06:30.667 --> 00:06:34.819
+Pause for the closed-book recall drill.
+Without looking, name what binds first in
+
+00:06:34.819 --> 00:06:38.868
+the short-link, chat, and file-store
+designs, why a seven-character code uses a
+
+00:06:38.868 --> 00:06:42.866
+counter rather than a Snowflake ID or
+random key, and how a fraud engine stays
+
+00:06:42.866 --> 00:06:44.917
+inside a one-hundred-millisecond budget.
+
+00:06:46.067 --> 00:06:50.217
+Practice diagnosing the binding pressure,
+not memorizing static diagrams.
+
+00:06:51.400 --> 00:06:56.351
+Lock Chapter one point eight in with one
+memory hook: B, I, N, D. Picture a
+
+00:06:56.351 --> 00:07:01.633
+blueprint where one glowing bottleneck
+number snaps four blocks into place. B is
+
+00:07:01.633 --> 00:07:06.519
+Bytes separated from metadata via
+presigned URLs. I is Index and partition
+
+00:07:06.519 --> 00:07:11.866
+locally by the hottest access key. N is
+Number binds first: trace every component
+
+00:07:11.866 --> 00:07:17.478
+back to the estimate that forced it. And D
+is Dominant reads cached at the edge or in
+
+00:07:17.478 --> 00:07:17.940
+memory.
+
+00:07:18.533 --> 00:07:23.715
+Close your eyes and say B, I, N, D back to
+yourself: Bytes separated, Index locally,
+
+00:07:23.715 --> 00:07:26.553
+Number binds first, and Dominant reads
+cached.

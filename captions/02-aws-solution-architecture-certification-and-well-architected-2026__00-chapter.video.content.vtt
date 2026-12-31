@@ -1,0 +1,224 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.799
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.1
+
+00:00:05.799 --> 00:00:11.302
+AWS Certifications in 2026 and the Well-
+Architected Framework: What to Study and
+
+00:00:11.302 --> 00:00:16.805
+What Changed. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.805 --> 00:00:19.590
+recall checks, and a closing memory hook.
+
+00:00:20.100 --> 00:00:24.918
+On the Monday of the third week Maya Chen
+sat down with a blank page headed AWS and
+
+00:00:24.918 --> 00:00:29.619
+the same sentence she had carried out of
+Chapter 1, which constraint matters most
+
+00:00:29.619 --> 00:00:30.490
+here, and why .
+
+00:00:31.300 --> 00:00:36.342
+Walk through this diagram: process flow:
+from a request on Monday to a study plan
+
+00:00:36.342 --> 00:00:41.447
+that carries its own dates. Trace how each
+step connects directly to the chapter's
+
+00:00:41.447 --> 00:00:42.630
+design constraints.
+
+00:00:53.467 --> 00:00:57.198
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.198 --> 00:00:58.327
+modes before moving on.
+
+00:00:59.500 --> 00:01:04.511
+Walk through this diagram: comparison: the
+exam and the review score different things
+
+00:01:04.511 --> 00:01:09.050
+and meet in one defended design. Trace how
+each step connects directly to the
+
+00:01:09.050 --> 00:01:10.760
+chapter's design constraints.
+
+00:01:21.267 --> 00:01:25.509
+Walk through this diagram: memory aid:
+each pillar points at the sections whose
+
+00:01:25.509 --> 00:01:29.589
+design questions it asks first. Trace how
+each step connects directly to the
+
+00:01:29.589 --> 00:01:31.147
+chapter's design constraints.
+
+00:01:41.633 --> 00:01:46.322
+Walk through this diagram: decision: how
+to read a stem, last sentence first, and
+
+00:01:46.322 --> 00:01:50.605
+strike options by constraint. Trace how
+each step connects directly to the
+
+00:01:50.605 --> 00:01:52.283
+chapter's design constraints.
+
+00:02:02.767 --> 00:02:06.957
+Walk through this diagram: loop: the page-
+check cycle that keeps a plan from going
+
+00:02:06.957 --> 00:02:10.391
+stale. Trace how each step connects
+directly to the chapter's design
+
+00:02:10.391 --> 00:02:10.997
+constraints.
+
+00:02:21.833 --> 00:02:25.762
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:25.762 --> 00:02:27.323
+failure modes before moving on.
+
+00:02:28.500 --> 00:02:32.713
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:32.713 --> 00:02:33.780
+Plain-English first?
+
+00:02:41.167 --> 00:02:45.989
+On the Monday of the third week Maya Chen
+sat down with a blank page headed AWS and
+
+00:02:45.989 --> 00:02:50.695
+the same sentence she had carried out of
+Chapter 1, which constraint matters most
+
+00:02:50.695 --> 00:02:51.567
+here, and why .
+
+00:02:52.767 --> 00:02:56.616
+Four small programs make the section's
+arithmetic and its reading habit
+
+00:02:56.616 --> 00:03:00.953
+reproducible on any machine with Python
+and nothing else installed. Nothing here
+
+00:03:00.953 --> 00:03:05.236
+talks to AWS, reads a page or needs a
+network: the page facts were read by hand
+
+00:03:05.236 --> 00:03:09.573
+on 13 Nov 2026, and the programs only do
+the arithmetic on them or run a reading
+
+00:03:09.573 --> 00:03:11.037
+method on an original stem.
+
+00:03:12.167 --> 00:03:17.075
+The first program is figure F1, copied
+unchanged from the chapter's shared kit so
+
+00:03:17.075 --> 00:03:20.287
+that the tables above come from code that
+can be run.
+
+00:03:21.467 --> 00:03:25.778
+Focus on reading the exam page for the
+exam you actually plan to sit, on the day
+
+00:03:25.778 --> 00:03:28.527
+you decide, and writing its date next to
+your plan.
+
+00:03:29.667 --> 00:03:34.165
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:34.165 --> 00:03:35.887
+failure modes before moving on.
+
+00:03:37.067 --> 00:03:41.943
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:41.943 --> 00:03:43.467
+focus on / what to avoid?
+
+00:03:50.867 --> 00:03:54.995
+Focus on reading the exam page for the
+exam you actually plan to sit, on the day
+
+00:03:54.995 --> 00:03:57.627
+you decide, and writing its date next to
+your plan.
+
+00:03:58.833 --> 00:04:04.069
+Close the page and answer from memory.
+What are the six Well-Architected pillars,
+
+00:04:04.069 --> 00:04:09.304
+and on which two dates did the framework
+last receive major updates before 13 Nov
+
+00:04:09.304 --> 00:04:14.539
+2026 (operational excellence, security,
+reliability, performance efficiency, cost
+
+00:04:14.539 --> 00:04:16.413
+optimization, sustainability.
+
+00:04:17.533 --> 00:04:21.275
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:21.275 --> 00:04:22.123
+before moving on.
+
+00:04:23.300 --> 00:04:28.624
+Lock 2.1 AWS Certifications in 2026 and
+the Well-Architected Framework: What to
+
+00:04:28.624 --> 00:04:33.408
+Study and What Changed in with the memory
+hook C, W, A, F. C stands for
+
+00:04:33.408 --> 00:04:39.001
+Certifications: clarify the core workload
+requirements and boundaries. W stands for
+
+00:04:39.001 --> 00:04:43.988
+Well: compare the architectural trade-offs
+and failure modes. A stands for
+
+00:04:43.988 --> 00:04:49.379
+Architected: trace the end-to-end request
+and data flow. F stands for Framework:
+
+00:04:49.379 --> 00:04:52.950
+validate reliability, security, and cost
+assumptions.
+
+00:04:53.567 --> 00:04:57.399
+Close your eyes and say C, W, A, F back to
+yourself before moving to the next
+
+00:04:57.399 --> 00:04:57.797
+chapter.

@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.778
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.4
+
+00:00:05.778 --> 00:00:10.988
+Architecture Patterns: Principal Review,
+Mistakes, Cross-Cloud Comparison and
+
+00:00:10.988 --> 00:00:16.266
+Reference. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.266 --> 00:00:19.040
+recall checks, and a closing memory hook.
+
+00:00:19.533 --> 00:00:24.371
+Maya Chen's Monday afternoon in the third
+week began with a calendar invitation and
+
+00:00:24.371 --> 00:00:29.268
+no agenda. As the narration has it, Priya,
+the director, had asked that the platform
+
+00:00:29.268 --> 00:00:33.931
+team show the architecture review board a
+design for Helios, the fictional order
+
+00:00:33.931 --> 00:00:35.213
+platform of this book.
+
+00:00:36.000 --> 00:00:40.633
+Walk through this diagram: process flow:
+how a Principal Architect reviews a
+
+00:00:40.633 --> 00:00:45.328
+pattern-based design, from the questions
+to the sign-off. Trace how each step
+
+00:00:45.328 --> 00:00:48.620
+connects directly to the chapter's design
+constraints.
+
+00:00:59.467 --> 00:01:03.267
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.267 --> 00:01:04.417
+modes before moving on.
+
+00:01:05.600 --> 00:01:09.940
+Walk through this diagram: comparison: a
+blocker, a comment and a sign-off
+
+00:01:09.940 --> 00:01:14.515
+criterion are three different things.
+Trace how each step connects directly to
+
+00:01:14.515 --> 00:01:16.450
+the chapter's design constraints.
+
+00:01:26.933 --> 00:01:31.316
+Walk through this diagram: memory aid: the
+selection cheat sheet as one question per
+
+00:01:31.316 --> 00:01:34.967
+pattern. Trace how each step connects
+directly to the chapter's design
+
+00:01:34.967 --> 00:01:35.593
+constraints.
+
+00:01:46.100 --> 00:01:50.677
+Walk through this diagram: memory aid:
+seven patterns and the services that carry
+
+00:01:50.677 --> 00:01:55.027
+each (redraw of the earlier edition's
+overview). Trace how each step connects
+
+00:01:55.027 --> 00:01:57.570
+directly to the chapter's design
+constraints.
+
+00:02:08.400 --> 00:02:12.214
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:12.214 --> 00:02:13.730
+failure modes before moving on.
+
+00:02:14.900 --> 00:02:19.145
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:19.145 --> 00:02:20.220
+Plain-English first?
+
+00:02:27.633 --> 00:02:32.122
+Maya Chen's Monday afternoon in the third
+week began with a calendar invitation and
+
+00:02:32.122 --> 00:02:32.663
+no agenda.
+
+00:02:33.867 --> 00:02:38.208
+The review is a gate, and a gate can be
+written as a short program. The program
+
+00:02:38.208 --> 00:02:42.495
+below encodes the sign-off criteria and
+the red flags of the checklist for two
+
+00:02:42.495 --> 00:02:46.507
+composite drafts of the Helios design ,
+and prints the decision for each.
+
+00:02:47.633 --> 00:02:51.622
+It is not a tool for a real review: the
+inputs are declared by this section and
+
+00:02:51.622 --> 00:02:55.661
+the output only shows the rule, that any
+red flag blocks and that every sign-off
+
+00:02:55.661 --> 00:02:56.923
+criterion needs evidence.
+
+00:02:58.100 --> 00:03:02.764
+Focus on writing the checklist once and
+using it everywhere, on the difference
+
+00:03:02.764 --> 00:03:07.488
+between a blocker and a comment, on the
+decision record beside every row of the
+
+00:03:07.488 --> 00:03:11.973
+trade-off table, on naming the failure
+mode and its owner, and on the date-
+
+00:03:11.973 --> 00:03:12.930
+sensitive facts.
+
+00:03:14.067 --> 00:03:18.695
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:18.695 --> 00:03:20.467
+failure modes before moving on.
+
+00:03:21.633 --> 00:03:26.563
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:26.563 --> 00:03:28.103
+focus on / what to avoid?
+
+00:03:35.500 --> 00:03:39.872
+Focus on writing the checklist once and
+using it everywhere, on the difference
+
+00:03:39.872 --> 00:03:44.299
+between a blocker and a comment, on the
+decision record beside every row of the
+
+00:03:44.299 --> 00:03:47.550
+trade-off table, on naming the failure
+mode and its owner.
+
+00:03:48.767 --> 00:03:53.320
+Close the page and answer from memory.
+What are the eight items of the decision
+
+00:03:53.320 --> 00:03:56.317
+checklist, and which five are the sign-off
+criteria?
+
+00:03:57.433 --> 00:04:00.923
+What are the five red flags, and how does
+a blocker differ from a comment?
+
+00:04:02.100 --> 00:04:07.120
+Lock 2.4 Architecture Patterns: Principal
+Review, Mistakes, Cross-Cloud Comparison
+
+00:04:07.120 --> 00:04:12.017
+and Reference in with the memory hook P,
+P, R, M. P stands for Patterns: clarify
+
+00:04:12.017 --> 00:04:16.303
+the core workload requirements and
+boundaries. P stands for Principal:
+
+00:04:16.303 --> 00:04:21.322
+compare the architectural trade-offs and
+failure modes. R stands for Review: trace
+
+00:04:21.322 --> 00:04:26.342
+the end-to-end request and data flow. M
+stands for Mistakes: validate reliability,
+
+00:04:26.342 --> 00:04:28.240
+security, and cost assumptions.
+
+00:04:28.833 --> 00:04:32.430
+Close your eyes and say P, P, R, M back to
+yourself before moving to the next
+
+00:04:32.430 --> 00:04:32.803
+chapter.

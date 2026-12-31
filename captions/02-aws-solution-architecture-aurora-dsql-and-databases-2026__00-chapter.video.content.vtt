@@ -1,0 +1,222 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.551
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.20
+
+00:00:06.551 --> 00:00:11.913
+Aurora DSQL and the 2026 Database
+Portfolio. We cover all sections and
+
+00:00:11.913 --> 00:00:18.270
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:18.767 --> 00:00:22.826
+On Wednesday evening of the third week,
+with the question bank behind her, Maya
+
+00:00:22.826 --> 00:00:27.040
+Chen opened the one page of the database
+material that she had been postponing all
+
+00:00:27.040 --> 00:00:27.297
+day .
+
+00:00:28.100 --> 00:00:32.912
+Walk through this diagram: process flow:
+from a ledger that needs two Regions to a
+
+00:00:32.912 --> 00:00:37.725
+decision about Aurora DSQL. Trace how each
+step connects directly to the chapter's
+
+00:00:37.725 --> 00:00:38.840
+design constraints.
+
+00:00:49.667 --> 00:00:53.659
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.659 --> 00:00:54.867
+modes before moving on.
+
+00:00:56.033 --> 00:01:00.431
+Walk through this diagram: architecture: a
+multi-Region cluster as the pages describe
+
+00:01:00.431 --> 00:01:04.466
+it, with two endpoints and a witness.
+Trace how each step connects directly to
+
+00:01:04.466 --> 00:01:06.173
+the chapter's design constraints.
+
+00:01:16.667 --> 00:01:20.792
+Walk through this diagram: commit
+lifecycle: a transaction from snapshot to
+
+00:01:20.792 --> 00:01:25.247
+success or a retry. Trace how each step
+connects directly to the chapter's design
+
+00:01:25.247 --> 00:01:25.907
+constraints.
+
+00:01:36.400 --> 00:01:40.447
+Walk through this diagram: migration order
+for a ledger: the checks and changes in
+
+00:01:40.447 --> 00:01:44.149
+the order that fails cheapest. Trace how
+each step connects directly to the
+
+00:01:44.149 --> 00:01:45.580
+chapter's design constraints.
+
+00:01:56.067 --> 00:02:00.394
+Walk through this diagram: memory aid: the
+three engines for multi-Region writes, by
+
+00:02:00.394 --> 00:02:04.618
+how they settle a conflict. Trace how each
+step connects directly to the chapter's
+
+00:02:04.618 --> 00:02:05.597
+design constraints.
+
+00:02:16.433 --> 00:02:20.255
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:20.255 --> 00:02:21.773
+failure modes before moving on.
+
+00:02:22.933 --> 00:02:26.995
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:26.995 --> 00:02:28.023
+Plain-English first?
+
+00:02:35.433 --> 00:02:39.350
+On Wednesday evening of the third week,
+with the question bank behind her, Maya
+
+00:02:39.350 --> 00:02:43.415
+Chen opened the one page of the database
+material that she had been postponing all
+
+00:02:43.415 --> 00:02:43.663
+day .
+
+00:02:44.867 --> 00:02:48.993
+Nothing in this section was run against
+AWS, and no Aurora DSQL cluster was
+
+00:02:48.993 --> 00:02:53.394
+created, connected to or measured; the
+blocks are offline Python on the standard
+
+00:02:53.394 --> 00:02:57.740
+library that run to exit zero and print
+what they prove. The first block pastes
+
+00:02:57.740 --> 00:03:02.031
+the kit definitions of the figure F11
+unchanged, with their comments, from the
+
+00:03:02.031 --> 00:03:06.432
+shared kit file, so that its output equals
+the F11 lines of the expected figures
+
+00:03:06.432 --> 00:03:06.707
+file.
+
+00:03:07.833 --> 00:03:11.808
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:11.808 --> 00:03:12.663
+before moving on.
+
+00:03:13.833 --> 00:03:18.860
+Focus on these when a question mentions
+Aurora DSQL or active-active SQL. - Read
+
+00:03:18.860 --> 00:03:23.887
+the Regions first: a multi-Region cluster
+stays inside one Region set, and three
+
+00:03:23.887 --> 00:03:27.343
+continents rule the product out before any
+other check.
+
+00:03:28.467 --> 00:03:33.159
+- Name the concurrency model in one
+sentence: optimistic, conflicts judged at
+
+00:03:33.159 --> 00:03:36.937
+commit, the loser gets a serialization
+failure and must retry.
+
+00:03:38.100 --> 00:03:42.946
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:42.946 --> 00:03:44.460
+focus on / what to avoid?
+
+00:03:51.867 --> 00:03:56.353
+Read the Regions first: a multi-Region
+cluster stays inside one Region set, and
+
+00:03:56.353 --> 00:03:59.817
+three continents rule the product out
+before any other check.
+
+00:04:01.000 --> 00:04:05.443
+Close the page and answer from memory. Why
+can Aurora DSQL not serve a ledger written
+
+00:04:05.443 --> 00:04:09.781
+from the United States, Europe and Asia-
+Pacific, and which two plans in block five
+
+00:04:09.781 --> 00:04:10.460
+were allowed?
+
+00:04:11.600 --> 00:04:14.933
+What is the isolation level of the
+service, what error does a losing
+
+00:04:14.933 --> 00:04:18.020
+transaction receive and what should the
+application do with it?
+
+00:04:19.200 --> 00:04:24.198
+Lock 2.20 Aurora DSQL and the 2026
+Database Portfolio in with the memory hook
+
+00:04:24.198 --> 00:04:29.066
+A, D, D, P. A stands for Aurora: clarify
+the core workload requirements and
+
+00:04:29.066 --> 00:04:34.194
+boundaries. D stands for Dsql: compare the
+architectural trade-offs and failure
+
+00:04:34.194 --> 00:04:39.516
+modes. D stands for Database: trace the
+end-to-end request and data flow. P stands
+
+00:04:39.516 --> 00:04:43.930
+for Portfolio: validate reliability,
+security, and cost assumptions.
+
+00:04:44.533 --> 00:04:47.876
+Close your eyes and say A, D, D, P back to
+yourself before moving to the next
+
+00:04:47.876 --> 00:04:48.223
+chapter.

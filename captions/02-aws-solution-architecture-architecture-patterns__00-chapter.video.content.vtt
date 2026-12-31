@@ -1,0 +1,290 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.648
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.2
+
+00:00:05.648 --> 00:00:10.730
+Architecture Patterns on AWS: Sync, Async,
+Event-Driven, Resilience and Well-
+
+00:00:10.730 --> 00:00:16.208
+Architected Reviews. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.208 --> 00:00:19.310
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.800 --> 00:00:24.258
+On Monday afternoon of the third week,
+with her hours and her pillar map in the
+
+00:00:24.258 --> 00:00:28.715
+team calendar, Maya Chen opened the first
+of the nineteen topics, and she chose
+
+00:00:28.715 --> 00:00:29.900
+patterns on purpose .
+
+00:00:30.700 --> 00:00:34.791
+Walk through this diagram: process flow:
+from a seven-hop synchronous chain to a
+
+00:00:34.791 --> 00:00:38.677
+design that absorbs a slow hop. Trace how
+each step connects directly to the
+
+00:00:38.677 --> 00:00:40.160
+chapter's design constraints.
+
+00:00:51.000 --> 00:00:54.907
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.907 --> 00:00:56.090
+modes before moving on.
+
+00:00:57.267 --> 00:01:01.774
+Walk through this diagram: worked example:
+the same failure under a chain, a queue
+
+00:01:01.774 --> 00:01:05.952
+and a retry budget (F2 values). Trace how
+each step connects directly to the
+
+00:01:05.952 --> 00:01:07.547
+chapter's design constraints.
+
+00:01:18.033 --> 00:01:23.003
+Walk through this diagram: decision: which
+AWS event service fits which need (earlier
+
+00:01:23.003 --> 00:01:27.738
+edition's guide, Unverified limits). Trace
+how each step connects directly to the
+
+00:01:27.738 --> 00:01:29.433
+chapter's design constraints.
+
+00:01:39.933 --> 00:01:44.064
+Walk through this diagram: process flow: a
+command writes once, a stream feeds every
+
+00:01:44.064 --> 00:01:47.653
+read model. Trace how each step connects
+directly to the chapter's design
+
+00:01:47.653 --> 00:01:48.243
+constraints.
+
+00:01:58.733 --> 00:02:03.046
+Walk through this diagram: decision:
+choreography or orchestration for a saga,
+
+00:02:03.046 --> 00:02:07.580
+and what each costs. Trace how each step
+connects directly to the chapter's design
+
+00:02:07.580 --> 00:02:08.243
+constraints.
+
+00:02:18.733 --> 00:02:22.887
+Walk through this diagram: comparison:
+silo, pool and bridge isolation, by what
+
+00:02:22.887 --> 00:02:26.882
+each gives up. Trace how each step
+connects directly to the chapter's design
+
+00:02:26.882 --> 00:02:27.513
+constraints.
+
+00:02:38.000 --> 00:02:42.208
+Walk through this diagram: process flow: a
+strangler migration, one route and one
+
+00:02:42.208 --> 00:02:46.363
+weighted shift at a time. Trace how each
+step connects directly to the chapter's
+
+00:02:46.363 --> 00:02:47.350
+design constraints.
+
+00:02:57.867 --> 00:03:01.561
+Walk through this diagram: state machine:
+the three states of a circuit breaker and
+
+00:03:01.561 --> 00:03:05.211
+what moves it between them. Trace how each
+step connects directly to the chapter's
+
+00:03:05.211 --> 00:03:06.057
+design constraints.
+
+00:03:16.567 --> 00:03:20.613
+Walk through this diagram: process flow: a
+queue between a bursty producer and a
+
+00:03:20.613 --> 00:03:24.660
+steady consumer, with a safety net. Trace
+how each step connects directly to the
+
+00:03:24.660 --> 00:03:26.127
+chapter's design constraints.
+
+00:03:36.633 --> 00:03:41.645
+Walk through this diagram: memory aid:
+which patterns compose, drawn as pairs and
+
+00:03:41.645 --> 00:03:46.658
+the seam each pair shares. Trace how each
+step connects directly to the chapter's
+
+00:03:46.658 --> 00:03:47.833
+design constraints.
+
+00:03:58.333 --> 00:04:02.824
+Walk through this diagram: worked example:
+the outbox pattern removes the dual-write
+
+00:04:02.824 --> 00:04:06.512
+window. Trace how each step connects
+directly to the chapter's design
+
+00:04:06.512 --> 00:04:07.153
+constraints.
+
+00:04:18.000 --> 00:04:22.397
+If a request must pass through seven such
+calls in a row, then the request succeeds
+
+00:04:22.397 --> 00:04:26.158
+only if all seven succeed, and
+probabilities of independent events that
+
+00:04:26.158 --> 00:04:27.800
+must all happen are multiplied.
+
+00:04:28.967 --> 00:04:33.364
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:33.364 --> 00:04:34.477
+Plain-English first?
+
+00:04:41.867 --> 00:04:46.717
+On Monday afternoon of the third week,
+with her hours and her pillar map in the
+
+00:04:46.717 --> 00:04:51.567
+team calendar, Maya Chen opened the first
+of the nineteen topics, and she chose
+
+00:04:51.567 --> 00:04:52.857
+patterns on purpose .
+
+00:04:54.067 --> 00:04:58.712
+Five small programs make the section's
+arithmetic reproducible with Python and
+
+00:04:58.712 --> 00:05:03.536
+nothing else installed. Nothing talks to
+AWS: the page facts were read by hand on
+
+00:05:03.536 --> 00:05:07.527
+13 Nov 2026 and the programs only do
+arithmetic on Declared inputs.
+
+00:05:08.667 --> 00:05:12.641
+Run each with the interpreter's isolated
+mode so that no stray file on the path is
+
+00:05:12.641 --> 00:05:13.077
+imported.
+
+00:05:14.233 --> 00:05:18.234
+Focus on naming the pattern before the
+service; computing the chain before
+
+00:05:18.234 --> 00:05:22.613
+drawing it; asking what happens at ten
+times the load; pairing every retry with a
+
+00:05:22.613 --> 00:05:24.883
+budget; keeping every consumer idempotent.
+
+00:05:26.033 --> 00:05:30.308
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:30.308 --> 00:05:31.943
+failure modes before moving on.
+
+00:05:33.100 --> 00:05:37.092
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:37.092 --> 00:05:38.340
+focus on / what to avoid?
+
+00:05:45.733 --> 00:05:49.587
+Focus on naming the pattern before the
+service; computing the chain before
+
+00:05:49.587 --> 00:05:53.806
+drawing it; asking what happens at ten
+times the load; pairing every retry with a
+
+00:05:53.806 --> 00:05:55.993
+budget; keeping every consumer idempotent.
+
+00:05:57.200 --> 00:06:03.079
+Close the page and answer from memory.
+What does a seven-hop chain at 98 percent
+
+00:06:03.079 --> 00:06:08.738
+per hop deliver, and what does a queue
+after two hops change it to (86.81 and
+
+00:06:08.738 --> 00:06:09.840
+96.04 percent)?
+
+00:06:10.967 --> 00:06:16.998
+How many calls reach the bottom service
+when three layers each retry twice, and
+
+00:06:16.998 --> 00:06:20.357
+with a 10 percent budget (27 and 1.1
+times)?
+
+00:06:21.533 --> 00:06:26.504
+Lock 2.2 Architecture Patterns on AWS:
+Sync, Async, Event-Driven, Resilience and
+
+00:06:26.504 --> 00:06:31.039
+Well-Architected Reviews in with the
+memory hook P, S, A, E. P stands for
+
+00:06:31.039 --> 00:06:35.823
+Patterns: clarify the core workload
+requirements and boundaries. S stands for
+
+00:06:35.823 --> 00:06:40.856
+Sync: compare the architectural trade-offs
+and failure modes. A stands for Async:
+
+00:06:40.856 --> 00:06:45.330
+trace the end-to-end request and data
+flow. E stands for Event: validate
+
+00:06:45.330 --> 00:06:48.063
+reliability, security, and cost
+assumptions.
+
+00:06:48.667 --> 00:06:52.209
+Close your eyes and say P, S, A, E back to
+yourself before moving to the next
+
+00:06:52.209 --> 00:06:52.577
+chapter.

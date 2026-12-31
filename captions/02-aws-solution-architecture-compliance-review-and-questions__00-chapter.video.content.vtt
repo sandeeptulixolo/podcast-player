@@ -1,0 +1,210 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.036
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.34
+
+00:00:06.036 --> 00:00:11.572
+Compliance: Principal Review, Decision
+Tree, Comparison and Questions. We cover
+
+00:00:11.572 --> 00:00:17.108
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:17.108 --> 00:00:18.510
+closing memory hook.
+
+00:00:19.000 --> 00:00:23.685
+By Thursday evening of the third week Maya
+Chen had built the compliance design of
+
+00:00:23.685 --> 00:00:28.027
+section 2.33 for the Helios order
+platform, the fictional teaching composite
+
+00:00:28.027 --> 00:00:30.370
+of this chapter, and Priya, the director.
+
+00:00:31.167 --> 00:00:35.161
+Walk through this diagram: process flow:
+how a Principal Architect reviews a
+
+00:00:35.161 --> 00:00:39.576
+compliance design, from the data it holds
+to a sign-off or a blocker. Trace how each
+
+00:00:39.576 --> 00:00:42.677
+step connects directly to the chapter's
+design constraints.
+
+00:00:53.500 --> 00:00:57.239
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.239 --> 00:00:58.370
+modes before moving on.
+
+00:00:59.533 --> 00:01:03.869
+Walk through this diagram: memory aid: one
+compliance idea, three clouds, and where
+
+00:01:03.869 --> 00:01:07.996
+the names differ. Trace how each step
+connects directly to the chapter's design
+
+00:01:07.996 --> 00:01:08.623
+constraints.
+
+00:01:19.133 --> 00:01:23.504
+Walk through this diagram: decision tree:
+the first question is the data, and each
+
+00:01:23.504 --> 00:01:27.395
+answer names a framework and its first
+move. Trace how each step connects
+
+00:01:27.395 --> 00:01:29.793
+directly to the chapter's design
+constraints.
+
+00:01:40.633 --> 00:01:44.576
+Is there a management hierarchy,
+organisation, management group or folder,
+
+00:01:44.576 --> 00:01:47.773
+from which guardrails can be applied to
+everything below it?
+
+00:01:48.933 --> 00:01:53.298
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:53.298 --> 00:01:54.403
+Plain-English first?
+
+00:02:01.800 --> 00:02:05.813
+By Thursday evening of the third week Maya
+Chen had built the compliance design of
+
+00:02:05.813 --> 00:02:09.533
+section 2.33 for the Helios order
+platform, the fictional teaching composite
+
+00:02:09.533 --> 00:02:11.540
+of this chapter, and Priya, the director.
+
+00:02:12.733 --> 00:02:17.018
+The earlier edition's What's New block was
+written in early 2026 and covers
+
+00:02:17.018 --> 00:02:21.246
+regulatory milestones, services, best
+practices, interview topics, two new
+
+00:02:21.246 --> 00:02:25.931
+questions and a note on exams. The block
+is a good illustration of why every dated
+
+00:02:25.931 --> 00:02:30.501
+claim is a claim about a page on a date,
+so I keep it in full, say for each item
+
+00:02:30.501 --> 00:02:34.843
+what the earlier edition claimed, and say
+what is known now and what is not.
+
+00:02:35.967 --> 00:02:40.245
+Anchor What's New in 2025 and 2026, and
+what has moved since directly to your
+
+00:02:40.245 --> 00:02:43.357
+workload constraints and failure modes
+before moving on.
+
+00:02:44.533 --> 00:02:49.135
+The code of this section has two jobs and
+nothing in it calls AWS. The first is the
+
+00:02:49.135 --> 00:02:53.515
+decision tree of the review part as a
+lookup, so that a workload that holds two
+
+00:02:53.515 --> 00:02:57.673
+kinds of data takes two branches and a
+label on a workload does not matter.
+
+00:02:58.800 --> 00:03:03.618
+The second counts the saving that comes
+from collecting evidence once and mapping
+
+00:03:03.618 --> 00:03:08.139
+it to every framework that accepts it,
+which is the dual-framework answer of
+
+00:03:08.139 --> 00:03:10.280
+section 2.33 turned into arithmetic.
+
+00:03:11.433 --> 00:03:15.673
+Focus on the habits that distinguish a
+reviewer from a builder. Ask for the
+
+00:03:15.673 --> 00:03:17.143
+record before the diagram.
+
+00:03:18.267 --> 00:03:20.907
+Keep a blocker list that no schedule
+changes.
+
+00:03:22.067 --> 00:03:26.297
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:03:26.297 --> 00:03:26.957
+walkthrough?
+
+00:03:34.367 --> 00:03:38.307
+The code of this section has two jobs and
+nothing in it calls AWS.
+
+00:03:39.500 --> 00:03:43.147
+Close the page and answer from memory.
+Name the eight questions a compliance
+
+00:03:43.147 --> 00:03:46.170
+reviewer asks and the five blockers that
+no schedule can waive.
+
+00:03:47.300 --> 00:03:50.480
+Group the ten common mistakes under their
+three causes.
+
+00:03:51.633 --> 00:03:56.931
+Lock 2.34 Compliance: Principal Review,
+Decision Tree, Comparison and Questions in
+
+00:03:56.931 --> 00:04:02.294
+with the memory hook C, P, R, D. C stands
+for Compliance: clarify the core workload
+
+00:04:02.294 --> 00:04:07.334
+requirements and boundaries. P stands for
+Principal: compare the architectural
+
+00:04:07.334 --> 00:04:12.697
+trade-offs and failure modes. R stands for
+Review: trace the end-to-end request and
+
+00:04:12.697 --> 00:04:17.478
+data flow. D stands for Decision: validate
+reliability, security, and cost
+
+00:04:17.478 --> 00:04:18.253
+assumptions.
+
+00:04:18.867 --> 00:04:22.545
+Close your eyes and say C, P, R, D back to
+yourself before moving to the next
+
+00:04:22.545 --> 00:04:22.927
+chapter.

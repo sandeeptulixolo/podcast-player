@@ -1,0 +1,321 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.238
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.24
+
+00:00:06.238 --> 00:00:11.976
+AI and ML: Principal Review, Mistakes,
+Comparison, L5 Questions and What's New.
+
+00:00:11.976 --> 00:00:17.932
+We cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.932 --> 00:00:19.820
+and a closing memory hook.
+
+00:00:20.333 --> 00:00:24.707
+On Wednesday at four in the afternoon Maya
+Chen put the Helios assistant and the
+
+00:00:24.707 --> 00:00:29.244
+returns model in front of the review she
+had been preparing for since the morning .
+
+00:00:29.244 --> 00:00:33.617
+Priya, the director, had asked, in the
+story as told, that the design be able to
+
+00:00:33.617 --> 00:00:38.045
+survive the board's questions, and Maya
+had learned on Monday that the board asks
+
+00:00:38.045 --> 00:00:40.013
+the same question in every language.
+
+00:00:40.800 --> 00:00:44.931
+Walk through this diagram: process flow:
+how an AI design reaches sign-off, with
+
+00:00:44.931 --> 00:00:49.321
+the depth of review set by the risk of the
+use. Trace how each step connects directly
+
+00:00:49.321 --> 00:00:51.180
+to the chapter's design constraints.
+
+00:01:02.000 --> 00:01:06.353
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.353 --> 00:01:07.670
+modes before moving on.
+
+00:01:08.833 --> 00:01:13.203
+Walk through this diagram: memory aid: the
+twelve mistakes by family, numbered as in
+
+00:01:13.203 --> 00:01:17.364
+the earlier edition, with the one cure
+that serves all five. Trace how each step
+
+00:01:17.364 --> 00:01:20.173
+connects directly to the chapter's design
+constraints.
+
+00:01:31.000 --> 00:01:35.050
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:35.050 --> 00:01:36.660
+failure modes before moving on.
+
+00:01:37.833 --> 00:01:42.789
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:42.789 --> 00:01:44.043
+Plain-English first?
+
+00:01:51.433 --> 00:01:55.203
+On Wednesday at four in the afternoon Maya
+Chen put the Helios assistant and the
+
+00:01:55.203 --> 00:01:59.113
+returns model in front of the review she
+had been preparing for since the morning .
+
+00:02:00.300 --> 00:02:04.821
+The earlier edition compared AWS with
+Azure and Google Cloud across twenty-three
+
+00:02:04.821 --> 00:02:09.343
+capabilities and a row for what it called
+the 2026 differentiator, and the table
+
+00:02:09.343 --> 00:02:14.147
+below keeps every row in a shortened form.
+Every cell about Azure and Google Cloud is
+
+00:02:14.147 --> 00:02:18.612
+the earlier edition's claim, Secondary,
+and its product status is Unverified in
+
+00:02:18.612 --> 00:02:22.907
+this chapter, because this section read
+AWS pages only; every cell about AWS
+
+00:02:22.907 --> 00:02:25.620
+carries the corrections set out after the
+table.
+
+00:02:26.767 --> 00:02:31.304
+Anchor The parallel answers on Azure and
+Google Cloud, capability by capability
+
+00:02:31.304 --> 00:02:35.497
+directly to your workload constraints and
+failure modes before moving on.
+
+00:02:36.667 --> 00:02:40.821
+Walk through this diagram: process flow:
+the five layers of the platform and the
+
+00:02:40.821 --> 00:02:44.871
+retrieval path that crosses them. Trace
+how each step connects directly to the
+
+00:02:44.871 --> 00:02:46.377
+chapter's design constraints.
+
+00:02:57.200 --> 00:03:01.828
+Anchor The platform in layers: the earlier
+edition's architecture diagram, described
+
+00:03:01.828 --> 00:03:05.850
+directly to your workload constraints and
+failure modes before moving on.
+
+00:03:07.000 --> 00:03:10.811
+The earlier edition closed the pre-2025
+content with three questions for a
+
+00:03:10.811 --> 00:03:15.138
+distinguished or chief architect, and the
+interviewer's question at that level is no
+
+00:03:15.138 --> 00:03:19.052
+longer whether you know the service but
+whether you can carry a design. Each
+
+00:03:19.052 --> 00:03:23.172
+answer below states what the interviewer
+looks for, the reasoning, the trap and,
+
+00:03:23.172 --> 00:03:26.520
+because this is level five, one sentence
+on organisational scope.
+
+00:03:27.667 --> 00:03:31.935
+Anchor Level five: three questions for a
+distinguished architect directly to your
+
+00:03:31.935 --> 00:03:34.887
+workload constraints and failure modes
+before moving on.
+
+00:03:36.067 --> 00:03:40.429
+The earlier edition's What's New block
+covered announcements up to the re:Invent
+
+00:03:40.429 --> 00:03:44.954
+conference of 2025 and the early months of
+2026, and it is the part of this chapter
+
+00:03:44.954 --> 00:03:49.479
+most likely to be wrong today. The table
+below takes each of its items, states what
+
+00:03:49.479 --> 00:03:53.787
+the earlier edition claimed, and says what
+the pages read on 13 Nov 2026 allow.
+
+00:03:54.933 --> 00:03:58.960
+A cell that says Documented carries its
+page and its date; a cell that says
+
+00:03:58.960 --> 00:04:01.483
+Secondary or Unverified names the page to
+read.
+
+00:04:02.667 --> 00:04:06.773
+The earlier text ended with a glossary of
+about forty terms, a scene and three
+
+00:04:06.773 --> 00:04:10.879
+plain-English boxes, and ten generic
+questions with answers. The terms are all
+
+00:04:10.879 --> 00:04:14.775
+defined where they first appear in
+sections 2.23 to 2.25 and are listed in
+
+00:04:14.775 --> 00:04:18.987
+the notes for the book's jargon table, so
+they are not repeated as a table here.
+
+00:04:20.133 --> 00:04:21.563
+Two pieces need a correction.
+
+00:04:22.733 --> 00:04:26.894
+Two small programs put numbers behind the
+two level-five answers that rest on
+
+00:04:26.894 --> 00:04:31.378
+arithmetic. Neither talks to AWS, neither
+draws a random number and neither reads a
+
+00:04:31.378 --> 00:04:35.863
+clock, so they print the same lines every
+time; both use the interpreter's isolated
+
+00:04:35.863 --> 00:04:36.133
+mode.
+
+00:04:37.267 --> 00:04:42.805
+They use no shared-kit names; the figure
+that this section relies on, F13, is
+
+00:04:42.805 --> 00:04:45.107
+printed in full in section 2.23.
+
+00:04:46.267 --> 00:04:51.145
+Focus on these habits when a review or an
+interview asks you to examine an AI
+
+00:04:51.145 --> 00:04:55.897
+design. Ask the specialist inspector's
+questions in addition to the generic
+
+00:04:55.897 --> 00:05:00.839
+checklist of section 2.4: evaluation,
+quota, unit cost, permissions, abuse and
+
+00:05:00.839 --> 00:05:03.247
+drift, and name the evidence for each.
+
+00:05:04.367 --> 00:05:09.022
+Tier the review by risk, so that a low-
+risk use gets automated checks and a high-
+
+00:05:09.022 --> 00:05:13.337
+risk one gets the board and legal, and
+record an owner and a re-review date.
+
+00:05:14.500 --> 00:05:18.974
+Recall check: what high-value habit or
+design rule should you apply from The
+
+00:05:18.974 --> 00:05:23.330
+platform in layers: the earlier edition's
+architecture diagram, described?
+
+00:05:30.733 --> 00:05:35.086
+The earlier edition closed its pattern
+chapters with a picture of the whole AI
+
+00:05:35.086 --> 00:05:39.383
+and ML platform in six layers, and the
+picture is retold here as a diagram so
+
+00:05:39.383 --> 00:05:41.113
+that a candidate can redraw it.
+
+00:05:42.300 --> 00:05:46.787
+Close the page and answer from memory.
+What does a principal add to the generic
+
+00:05:46.787 --> 00:05:51.501
+review checklist for a design with a model
+in it, and which three sign-off criteria
+
+00:05:51.501 --> 00:05:52.580
+are specific to AI?
+
+00:05:53.700 --> 00:05:57.693
+Name the five families of the twelve
+common mistakes and one cure that serves
+
+00:05:57.693 --> 00:05:58.160
+all five.
+
+00:05:59.333 --> 00:06:04.279
+Lock 2.24 AI and ML: Principal Review,
+Mistakes, Comparison, L5 Questions and
+
+00:06:04.279 --> 00:06:09.546
+What's New in with the memory hook P, R,
+M, C. P stands for Principal: clarify the
+
+00:06:09.546 --> 00:06:14.363
+core workload requirements and boundaries.
+R stands for Review: compare the
+
+00:06:14.363 --> 00:06:19.244
+architectural trade-offs and failure
+modes. M stands for Mistakes: trace the
+
+00:06:19.244 --> 00:06:24.382
+end-to-end request and data flow. C stands
+for Comparison: validate reliability,
+
+00:06:24.382 --> 00:06:26.373
+security, and cost assumptions.
+
+00:06:26.967 --> 00:06:30.726
+Close your eyes and say P, R, M, C back to
+yourself before moving to the next
+
+00:06:30.726 --> 00:06:31.117
+chapter.

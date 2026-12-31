@@ -1,0 +1,281 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.349
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point ten: FinOps and
+
+00:00:05.349 --> 00:00:10.322
+Sustainability as First-Class Constraints.
+We cover all five sections, all seven
+
+00:00:10.322 --> 00:00:15.357
+diagrams, unit economics, the 70 percent
+commitment break-even, carbon intensity,
+
+00:00:15.357 --> 00:00:18.590
+the F ten scripts, recall checks, and a
+memory hook.
+
+00:00:19.100 --> 00:00:23.654
+Monday of week two starts with two
+requests from Finance that turn into pure
+
+00:00:23.654 --> 00:00:28.567
+architecture work. Cost and carbon are not
+accounting footnotes; they are a closed
+
+00:00:28.567 --> 00:00:33.480
+design loop. Attribute every unit to an
+owner and product, convert raw totals into
+
+00:00:33.480 --> 00:00:38.154
+unit cost per order or user, cut waste
+with usage optimization first, and only
+
+00:00:38.154 --> 00:00:41.030
+then commit steady baseline with rate
+discounts.
+
+00:00:41.833 --> 00:00:46.258
+Follow this loop from section one. When
+the bill and energy report arrive,
+
+00:00:46.258 --> 00:00:50.742
+attribute every unit to an owner,
+translate totals into unit cost per order
+
+00:00:50.742 --> 00:00:55.346
+or user, choose between rate and usage
+levers, and feed savings back into the
+
+00:00:55.346 --> 00:00:56.123
+architecture.
+
+00:01:06.633 --> 00:01:10.886
+Keep the two levers in order: usage
+optimization removes idle capacity without
+
+00:01:10.886 --> 00:01:15.248
+lock-in, whereas rate commitments trade
+flexibility for discount and backfire if
+
+00:01:15.248 --> 00:01:16.883
+demand drops below break-even.
+
+00:01:27.700 --> 00:01:32.520
+Attribute to unit cost, trim waste first,
+and commit only the steady baseline.
+
+00:01:33.700 --> 00:01:38.771
+All three clouds name cost optimization as
+a pillar, and FinOps organizes it into
+
+00:01:38.771 --> 00:01:43.403
+three owned activities: Inform for
+visibility and unit economics, Optimize
+
+00:01:43.403 --> 00:01:47.910
+for architecture and rate levers, and
+Operate for continuous guardrails.
+
+00:01:58.400 --> 00:02:03.091
+Look closely at Figure F ten Table one: a
+commitment with a thirty percent discount
+
+00:02:03.091 --> 00:02:07.442
+only breaks even above one minus the
+discount — seventy point zero percent of
+
+00:02:07.442 --> 00:02:11.454
+hours. Below that line, committing
+actually loses money compared to on-
+
+00:02:11.454 --> 00:02:11.850
+demand.
+
+00:02:22.333 --> 00:02:26.410
+Carbon is simply energy multiplied by how
+dirty the regional grid is. Running the
+
+00:02:26.410 --> 00:02:30.387
+exact same workload in regions at sixty,
+three hundred fifty, and seven hundred
+
+00:02:30.387 --> 00:02:34.615
+grams per kilowatt-hour changes emissions
+by more than an order of magnitude without
+
+00:02:34.615 --> 00:02:35.873
+rewriting a line of code.
+
+00:02:46.367 --> 00:02:50.611
+Notice how Maya frames all three changes —
+including scheduling a fifty-hour
+
+00:02:50.611 --> 00:02:55.079
+development week — as explicit trade-offs
+pairing every dollar and carbon saving
+
+00:02:55.079 --> 00:02:56.587
+with its operational price.
+
+00:03:07.100 --> 00:03:11.691
+Match purchase models strictly to demand
+shape: commit only the flat, always-on
+
+00:03:11.691 --> 00:03:16.515
+floor; serve variable peaks on-demand; and
+push fault-tolerant batch jobs onto spot
+
+00:03:16.515 --> 00:03:17.910
+or preemptible capacity.
+
+00:03:28.733 --> 00:03:34.653
+A 30% discount breaks even at 70.0%
+utilization; grid intensity multiplies
+
+00:03:34.653 --> 00:03:36.253
+every kilowatt-hour.
+
+00:03:37.433 --> 00:03:41.374
+Quick recall check from topic two: what is
+the break-even utilization for a
+
+00:03:41.374 --> 00:03:44.053
+commitment with a thirty percent discount,
+and why?
+
+00:03:51.467 --> 00:03:55.517
+Seventy point zero percent of hours,
+because break-even is one minus the
+
+00:03:55.517 --> 00:03:59.567
+discount. Below seventy percent, a
+commitment costs more than on-demand.
+
+00:04:00.767 --> 00:04:04.966
+The code walkthrough runs four offline
+jobs with zero cloud calls. Block one
+
+00:04:04.966 --> 00:04:09.275
+reproduces Figure F ten so the break-even,
+the fifty-hour development schedule
+
+00:04:09.275 --> 00:04:13.750
+saving, and the carbon table are verified;
+block two layers hourly demand against
+
+00:04:13.750 --> 00:04:17.949
+commitments to show how quickly a demand
+drop flips an over-sized commitment
+
+00:04:17.949 --> 00:04:18.557
+underwater.
+
+00:04:19.700 --> 00:04:23.710
+Only commit the demand layer that survives
+a realistic traffic downturn.
+
+00:04:24.867 --> 00:04:29.485
+Focus on three habits: write unit cost per
+order or user as an upfront requirement
+
+00:04:29.485 --> 00:04:33.991
+with an owner; memorize the break-even
+rule — one minus the discount, or seventy
+
+00:04:33.991 --> 00:04:38.271
+point zero percent at thirty percent off —
+and never commit a fifty-hour dev
+
+00:04:38.271 --> 00:04:42.720
+environment; and factor regional grid
+intensity into placement whenever latency
+
+00:04:42.720 --> 00:04:43.847
+and residency allow.
+
+00:04:44.967 --> 00:04:49.279
+Design to unit cost, commit only the
+steady floor, and choose cleaner regions
+
+00:04:49.279 --> 00:04:50.287
+when free to move.
+
+00:04:51.467 --> 00:04:55.958
+Recall check from topic two: how does
+regional grid intensity affect emissions
+
+00:04:55.958 --> 00:04:59.817
+for the same workload, and which lever
+comes first — usage or rate?
+
+00:05:07.200 --> 00:05:12.247
+Carbon equals energy times grid intensity,
+so moving across sixty, three hundred
+
+00:05:12.247 --> 00:05:17.167
+fifty, and seven hundred gram grids
+changes emissions over tenfold. Always cut
+
+00:05:17.167 --> 00:05:19.880
+usage first before buying rate
+commitments.
+
+00:05:21.067 --> 00:05:24.999
+Pause for the closed-book recall drill.
+Without looking, give the break-even
+
+00:05:24.999 --> 00:05:29.294
+utilization for a thirty percent discount
+and why it equals one minus the discount,
+
+00:05:29.294 --> 00:05:33.537
+what a fifty-hour development week teaches
+about scheduling versus committing, and
+
+00:05:33.537 --> 00:05:37.728
+how carbon changes across sixty, three
+hundred fifty, and seven hundred grams per
+
+00:05:37.728 --> 00:05:38.867
+kilowatt-hour regions.
+
+00:05:40.000 --> 00:05:44.190
+Remember 1 minus discount for commitments
+and grid intensity for carbon.
+
+00:05:45.367 --> 00:05:50.688
+Lock Chapter one point ten in with one
+memory hook: G, R, E, E, N. Picture a
+
+00:05:50.688 --> 00:05:55.940
+green power meter resting on a unit-cost
+receipt with a red line at seventy
+
+00:05:55.940 --> 00:06:01.891
+percent. G is Grid intensity: sixty, three
+hundred fifty, and seven hundred grams per
+
+00:06:01.891 --> 00:06:07.633
+kilowatt-hour. R is Rightsize and schedule
+usage first — like turning off a fifty-
+
+00:06:07.633 --> 00:06:13.304
+hour dev week. E is Economics per unit:
+cost per order or user. E is Exact break-
+
+00:06:13.304 --> 00:06:18.696
+even: one minus the discount, seventy
+percent at thirty percent off. And N is
+
+00:06:18.696 --> 00:06:21.637
+Never over-commit beyond the steady floor.
+
+00:06:22.233 --> 00:06:27.816
+Close your eyes and say G, R, E, E, N back
+to yourself: Grid intensity, Rightsize
+
+00:06:27.816 --> 00:06:32.503
+first, Economics per unit, Exact break-
+even, and Never over-commit.

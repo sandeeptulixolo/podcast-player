@@ -1,0 +1,264 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:04.989
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point sixteen:
+
+00:00:04.989 --> 00:00:09.983
+Behavioral Questions — Cloud Choices,
+Strategy, and AI Leadership. We cover all
+
+00:00:09.983 --> 00:00:15.040
+five sections, all five diagrams, the
+three executive question families, lock-in
+
+00:00:15.040 --> 00:00:19.971
+exit sorting, AI action tiers, offline
+arithmetic audits, recall checks, and a
+
+00:00:19.971 --> 00:00:20.730
+memory hook.
+
+00:00:21.233 --> 00:00:25.301
+Chapter one point sixteen closes
+Foundations at the principal and executive
+
+00:00:25.301 --> 00:00:29.585
+level. Questions here fall into three
+families — cloud choice, strategy, and AI
+
+00:00:29.585 --> 00:00:34.086
+leadership — and all three test the same
+core skill: judgment. Name the door weight
+
+00:00:34.086 --> 00:00:38.479
+of the decision, carry one verified number
+that proves the call, and re-add every
+
+00:00:38.479 --> 00:00:39.943
+total before the interview.
+
+00:00:40.733 --> 00:00:45.106
+Follow this workflow from section one.
+Classify the prompt into cloud choice,
+
+00:00:45.106 --> 00:00:49.479
+strategy, or AI leadership, state what
+reversing the decision would cost, and
+
+00:00:49.479 --> 00:00:51.693
+back your call with one audited figure.
+
+00:01:02.200 --> 00:01:06.960
+Keep this memory aid handy: cloud choice
+proves migration and cost discipline,
+
+00:01:06.960 --> 00:01:11.536
+strategy proves proportional lock-in
+defense, and AI leadership proves safe
+
+00:01:11.536 --> 00:01:12.940
+action-tier governance.
+
+00:01:23.767 --> 00:01:27.805
+Name the reversibility cost of every
+strategic call and re-add every number
+
+00:01:27.805 --> 00:01:28.667
+before speaking.
+
+00:01:29.833 --> 00:01:33.921
+Look closely at the four phases of the
+cost-savings story: cut waste and
+
+00:01:33.921 --> 00:01:38.576
+rightsize before signing commitments, and
+always re-add your numbers — the chapter
+
+00:01:38.576 --> 00:01:42.947
+catches how an earlier composite's phases
+fell six hundred units short of the
+
+00:01:42.947 --> 00:01:47.603
+claimed sixty-nine thousand four hundred.
+Likewise, in the migration story, verify
+
+00:01:47.603 --> 00:01:52.144
+how the six piles — twenty-three, eleven,
+forty-one, thirty-eight, nineteen, and
+
+00:01:52.144 --> 00:01:55.323
+eight — sum cleanly, with wave one
+retiring thirty-four.
+
+00:02:05.833 --> 00:02:10.005
+Never treat vendor lock-in as all-or-
+nothing. Sort every service by what
+
+00:02:10.005 --> 00:02:14.290
+leaving actually costs, and pay for an
+abstraction layer only when the exit
+
+00:02:14.290 --> 00:02:17.833
+probability and exit cost justify the
+ongoing engineering tax.
+
+00:02:28.333 --> 00:02:32.618
+In AI leadership, govern risk with four
+action tiers — from read-only and draft
+
+00:02:32.618 --> 00:02:36.794
+suggestions up to human-approved and
+bounded autonomous actions — enforced by
+
+00:02:36.794 --> 00:02:40.373
+hard system walls that never depend on the
+model obeying a prompt.
+
+00:02:51.200 --> 00:02:55.723
+Re-add every story's numbers, size
+portability to exit cost, and enforce AI
+
+00:02:55.723 --> 00:02:57.050
+walls outside prompts.
+
+00:02:58.200 --> 00:03:02.535
+Quick recall check from topic one: what
+are the three question families in Chapter
+
+00:03:02.535 --> 00:03:05.760
+one point sixteen, and what single quality
+do all three test?
+
+00:03:13.167 --> 00:03:18.408
+Cloud choice, strategy, and AI leadership
+— and all three test executive judgment
+
+00:03:18.408 --> 00:03:19.897
+under real constraints.
+
+00:03:21.100 --> 00:03:25.673
+The code walkthrough runs two offline jobs
+with zero cloud calls. Block one re-adds
+
+00:03:25.673 --> 00:03:29.971
+the cloud-choice and strategy stories so
+you see which totals hold and where a
+
+00:03:29.971 --> 00:03:34.545
+claimed sixty-nine thousand four hundred
+slips by six hundred units; block two runs
+
+00:03:34.545 --> 00:03:39.063
+three sensitivity checks, including the
+break-even probability required to justify
+
+00:03:39.063 --> 00:03:40.220
+an abstraction layer.
+
+00:03:41.367 --> 00:03:47.063
+Re-add every claim in your story bank — a
+600-unit arithmetic slip erodes executive
+
+00:03:47.063 --> 00:03:47.887
+credibility.
+
+00:03:49.067 --> 00:03:53.372
+Focus on three principal habits: pick the
+story matching the stem and name its
+
+00:03:53.372 --> 00:03:57.733
+reversibility — one-way door, two-way
+door, or term commitment; give one strong
+
+00:03:57.733 --> 00:04:01.983
+number that proves the decision after re-
+adding it yourself; and in every AI
+
+00:04:01.983 --> 00:04:05.847
+leadership answer, enforce action tiers
+with walls outside the prompt.
+
+00:04:06.967 --> 00:04:11.930
+State door weight, check your sums, and
+never rely on prompt text for AI safety
+
+00:04:11.930 --> 00:04:12.307
+walls.
+
+00:04:13.467 --> 00:04:17.742
+Recall check from topic two: how should
+you decide how much portability to buy
+
+00:04:17.742 --> 00:04:20.977
+against lock-in, and where must AI action-
+tier walls live?
+
+00:04:28.367 --> 00:04:33.022
+Sort services by exit cost and abstract
+only when expected exit cost beats the
+
+00:04:33.022 --> 00:04:37.618
+abstraction tax. And enforce AI action-
+tier walls in system code outside the
+
+00:04:37.618 --> 00:04:39.707
+prompt, never in prompt text alone.
+
+00:04:40.900 --> 00:04:45.046
+Pause for the closed-book recall drill.
+Without looking, name the three question
+
+00:04:45.046 --> 00:04:49.089
+families and what they all test, recite
+how the six migration piles add up and
+
+00:04:49.089 --> 00:04:53.235
+what wave one removed, explain why the
+savings phases missed sixty-nine thousand
+
+00:04:53.235 --> 00:04:55.930
+four hundred, and describe the four AI
+action tiers.
+
+00:04:57.067 --> 00:05:01.811
+Strategic judgment is audited numbers plus
+proportional portability plus hard AI
+
+00:05:01.811 --> 00:05:02.167
+walls.
+
+00:05:03.333 --> 00:05:08.267
+Lock Chapter one point sixteen in with one
+memory hook: J, U, D, G, E. Picture an
+
+00:05:08.267 --> 00:05:13.201
+executive gavel beside a verified ledger,
+a portability scale, and a four-tier AI
+
+00:05:13.201 --> 00:05:18.013
+gate. J is Judgment across cloud choice,
+strategy, and AI leadership. U is Undo
+
+00:05:18.013 --> 00:05:23.069
+cost: always name whether it is a one-way
+door, two-way door, or term commitment. D
+
+00:05:23.069 --> 00:05:27.637
+is Double-check every sum so you never
+slip by six hundred units. G is Gate
+
+00:05:27.637 --> 00:05:32.389
+portability strictly by exit cost and
+probability. And E is Enforce AI action-
+
+00:05:32.389 --> 00:05:34.703
+tier walls in code outside the prompt.
+
+00:05:35.300 --> 00:05:40.284
+Close your eyes and say J, U, D, G, E back
+to yourself: Judgment, Undo cost, Double-
+
+00:05:40.284 --> 00:05:43.310
+check sums, Gate portability, and Enforce
+AI walls.

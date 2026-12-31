@@ -1,0 +1,337 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.354
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.23
+
+00:00:06.354 --> 00:00:12.430
+AI and ML Architecture on AWS: SageMaker,
+Bedrock and the AI Services Spectrum. We
+
+00:00:12.430 --> 00:00:18.283
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:18.283 --> 00:00:20.210
+and a closing memory hook.
+
+00:00:20.700 --> 00:00:24.635
+It was Wednesday afternoon of the third
+week, and Maya Chen had spent the morning
+
+00:00:24.635 --> 00:00:28.619
+on storage and databases for Helios, the
+fictional order platform that the owner's
+
+00:00:28.619 --> 00:00:30.320
+books use as a teaching composite .
+
+00:00:31.133 --> 00:00:34.667
+Walk through this diagram: process flow:
+from a business need to the cheapest
+
+00:00:34.667 --> 00:00:38.292
+service that can keep the promise. Trace
+how each step connects directly to the
+
+00:00:38.292 --> 00:00:39.623
+chapter's design constraints.
+
+00:00:50.467 --> 00:00:54.159
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:54.159 --> 00:00:55.277
+modes before moving on.
+
+00:00:56.433 --> 00:01:00.286
+Walk through this diagram: memory aid: the
+machine learning loop, with the gate that
+
+00:01:00.286 --> 00:01:03.726
+stops a bad model and the alarm that
+restarts the loop. Trace how each step
+
+00:01:03.726 --> 00:01:06.203
+connects directly to the chapter's design
+constraints.
+
+00:01:16.700 --> 00:01:20.760
+Walk through this diagram: decision tree:
+choosing how to serve a model from four
+
+00:01:20.760 --> 00:01:24.369
+questions. Trace how each step connects
+directly to the chapter's design
+
+00:01:24.369 --> 00:01:24.970
+constraints.
+
+00:01:35.467 --> 00:01:39.277
+Walk through this diagram: process flow:
+the two phases of retrieval-augmented
+
+00:01:39.277 --> 00:01:43.185
+generation, ingestion on the left and the
+question path below it. Trace how each
+
+00:01:43.185 --> 00:01:46.067
+step connects directly to the chapter's
+design constraints.
+
+00:01:56.567 --> 00:02:00.499
+Walk through this diagram: decision tree:
+the order of the questions that choose
+
+00:02:00.499 --> 00:02:04.185
+between prompting, retrieval and fine-
+tuning. Trace how each step connects
+
+00:02:04.185 --> 00:02:06.397
+directly to the chapter's design
+constraints.
+
+00:02:16.900 --> 00:02:20.505
+Walk through this diagram: process flow:
+the model monitor chain, from captured
+
+00:02:20.505 --> 00:02:24.156
+traffic to a retraining run that a person
+approves. Trace how each step connects
+
+00:02:24.156 --> 00:02:26.210
+directly to the chapter's design
+constraints.
+
+00:02:37.033 --> 00:02:40.754
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:40.754 --> 00:02:42.233
+failure modes before moving on.
+
+00:02:43.400 --> 00:02:47.669
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:47.669 --> 00:02:48.750
+Plain-English first?
+
+00:02:56.133 --> 00:02:59.778
+It was Wednesday afternoon of the third
+week, and Maya Chen had spent the morning
+
+00:02:59.778 --> 00:03:03.468
+on storage and databases for Helios, the
+fictional order platform that the owner's
+
+00:03:03.468 --> 00:03:05.043
+books use as a teaching composite .
+
+00:03:06.233 --> 00:03:11.124
+The earlier edition closed its pattern
+chapter with three scenarios, a financial
+
+00:03:11.124 --> 00:03:16.197
+MLOps platform, a healthcare chatbot with
+retrieval and a real-time fraud pipeline.
+
+00:03:16.197 --> 00:03:20.965
+They are retold here as Helios designs,
+with the sector details of the earlier
+
+00:03:20.965 --> 00:03:25.733
+text kept as composite context, because
+the reasoning is what an exam rewards.
+
+00:03:26.867 --> 00:03:31.498
+Each is shown the way an answer should be
+given: the constraint first, then the
+
+00:03:31.498 --> 00:03:33.667
+choices, then what each choice costs.
+
+00:03:34.833 --> 00:03:39.130
+The cloud-neutral idea is the ladder at
+the top of this section: a finished
+
+00:03:39.130 --> 00:03:43.770
+service, a hosted model with private data
+supplied at request time, or a model of
+
+00:03:43.770 --> 00:03:48.468
+your own. On Azure the same ladder is the
+Azure AI services for the finished ones,
+
+00:03:48.468 --> 00:03:52.993
+Azure OpenAI and the Azure AI Foundry
+portal for hosted models, Azure AI Search
+
+00:03:52.993 --> 00:03:57.118
+with a vector index for retrieval, and
+Azure Machine Learning for custom
+
+00:03:57.118 --> 00:03:57.633
+training.
+
+00:03:58.767 --> 00:04:03.287
+Anchor The parallel answers on Azure and
+Google Cloud directly to your workload
+
+00:04:03.287 --> 00:04:05.977
+constraints and failure modes before
+moving on.
+
+00:04:07.133 --> 00:04:12.054
+At ten times the load the first failure in
+a hosted-model design is the quota: models
+
+00:04:12.054 --> 00:04:16.801
+are served within a rate limit and a token
+limit, so a burst turns into throttling
+
+00:04:16.801 --> 00:04:20.563
+responses, and the design needs retries
+with backoff and a queue.
+
+00:04:21.700 --> 00:04:26.240
+Anchor Failure behaviour, operating model
+and the debt of the pragmatic path
+
+00:04:26.240 --> 00:04:30.600
+directly to your workload constraints and
+failure modes before moving on.
+
+00:04:31.767 --> 00:04:36.030
+The earlier edition ended its AI and ML
+chapter with a bank of questions in four
+
+00:04:36.030 --> 00:04:40.027
+levels: definitions, implementation,
+design under constraints and principal
+
+00:04:40.027 --> 00:04:44.450
+judgement. They are answered here as the
+reasoning an interviewer wants to hear, in
+
+00:04:44.450 --> 00:04:48.447
+the same order, with what the question is
+testing, the answer and the trap.
+
+00:04:49.567 --> 00:04:54.464
+Anchor The question bank for levels one to
+four, answered as reasoning directly to
+
+00:04:54.464 --> 00:04:58.107
+your workload constraints and failure
+modes before moving on.
+
+00:04:59.267 --> 00:05:04.030
+Five pieces of code put numbers behind the
+section. Nothing here talks to AWS: the
+
+00:05:04.030 --> 00:05:08.445
+first is the shared kit's figure F13; the
+second, third and fourth are small
+
+00:05:08.445 --> 00:05:12.976
+programs with no random draws and no
+clock, so they print the same lines every
+
+00:05:12.976 --> 00:05:13.267
+time.
+
+00:05:14.400 --> 00:05:17.430
+Run the first four with the interpreter's
+isolated mode.
+
+00:05:18.600 --> 00:05:23.086
+Focus on these habits when an exam or an
+interview asks you to design an AI or ML
+
+00:05:23.086 --> 00:05:27.793
+system. Climb the ladder from the cheapest
+rung: a finished AI service, then a hosted
+
+00:05:27.793 --> 00:05:32.279
+model with private data supplied in the
+prompt, then your own model, and say what
+
+00:05:32.279 --> 00:05:33.940
+would make you move up a rung.
+
+00:05:35.067 --> 00:05:38.979
+Choose the serving mode from four
+questions, speed, steadiness, payload and
+
+00:05:38.979 --> 00:05:42.787
+whether the answer can be known in
+advance, and say where the pager goes.
+
+00:05:43.967 --> 00:05:49.108
+Recall check: what high-value habit or
+design rule should you apply from The
+
+00:05:49.108 --> 00:05:52.017
+parallel answers on Azure and Google
+Cloud?
+
+00:05:59.433 --> 00:06:03.315
+The cloud-neutral idea is the ladder at
+the top of this section: a finished
+
+00:06:03.315 --> 00:06:07.508
+service, a hosted model with private data
+supplied at request time, or a model of
+
+00:06:07.508 --> 00:06:07.973
+your own.
+
+00:06:09.167 --> 00:06:13.381
+Close the page and answer from memory.
+What are the three rungs of the ladder for
+
+00:06:13.381 --> 00:06:17.646
+obtaining intelligence on AWS, and what is
+the first question that decides whether
+
+00:06:17.646 --> 00:06:18.167
+you climb?
+
+00:06:19.300 --> 00:06:23.551
+Why was a large model inside a function a
+failure, what was the cure, and what is
+
+00:06:23.551 --> 00:06:25.860
+the exception that a balanced answer
+admits?
+
+00:06:27.033 --> 00:06:32.373
+Lock 2.23 AI and ML Architecture on AWS:
+SageMaker, Bedrock and the AI Services
+
+00:06:32.373 --> 00:06:37.781
+Spectrum in with the memory hook S, B, S,
+S. S stands for Sagemaker: clarify the
+
+00:06:37.781 --> 00:06:42.918
+core workload requirements and boundaries.
+B stands for Bedrock: compare the
+
+00:06:42.918 --> 00:06:48.055
+architectural trade-offs and failure
+modes. S stands for Services: trace the
+
+00:06:48.055 --> 00:06:53.328
+end-to-end request and data flow. S stands
+for Spectrum: validate reliability,
+
+00:06:53.328 --> 00:06:55.423
+security, and cost assumptions.
+
+00:06:56.033 --> 00:06:59.557
+Close your eyes and say S, B, S, S back to
+yourself before moving to the next
+
+00:06:59.557 --> 00:06:59.923
+chapter.

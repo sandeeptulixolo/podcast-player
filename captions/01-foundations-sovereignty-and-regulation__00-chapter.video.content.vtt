@@ -1,0 +1,231 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.097
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point eleven:
+
+00:00:05.097 --> 00:00:10.285
+Sovereignty, Residency, and Regulation as
+Design Constraints. We cover all five
+
+00:00:10.285 --> 00:00:15.473
+sections, all four diagrams, the four
+shapes of a data wall, key custody rungs,
+
+00:00:15.473 --> 00:00:19.610
+the F eleven checker scripts, recall
+checks, and a memory hook.
+
+00:00:20.100 --> 00:00:24.666
+When a regulator asks where customer data
+may live, never guess a region first.
+
+00:00:24.666 --> 00:00:29.348
+Split the rule into four distinct walls —
+location, operator access, key custody,
+
+00:00:29.348 --> 00:00:34.030
+and required service capability — write
+each wall on your requirement set with an
+
+00:00:34.030 --> 00:00:38.250
+owner, and filter candidate regions
+through every wall before naming one.
+
+00:00:39.033 --> 00:00:43.251
+Follow this workflow from section one.
+When a data rule arrives, split it into
+
+00:00:43.251 --> 00:00:47.792
+separate constraints, write each as a hard
+wall on the one-page requirement set, and
+
+00:00:47.792 --> 00:00:51.793
+filter your regions through every wall so
+a reviewer can audit the choice.
+
+00:01:02.300 --> 00:01:06.728
+Keep the four data walls separate: where
+bytes rest and move, who may operate the
+
+00:01:06.728 --> 00:01:10.936
+control plane, who holds the encryption
+keys, and whether the region actually
+
+00:01:10.936 --> 00:01:15.200
+offers the needed services — noticing that
+capability is technical, not legal.
+
+00:01:26.033 --> 00:01:31.197
+Split every regulatory ask into four walls
+and filter regions before naming a single
+
+00:01:31.197 --> 00:01:31.443
+one.
+
+00:01:32.600 --> 00:01:37.390
+Look at Figure F eleven Table one: across
+six candidate regions, stacking walls
+
+00:01:37.390 --> 00:01:41.998
+shrinks the four workloads to six, two,
+one, and three eligible regions. And
+
+00:01:41.998 --> 00:01:46.666
+notice the workload left with just one
+eligible region — it has no second in-
+
+00:01:46.666 --> 00:01:51.274
+jurisdiction region for disaster recovery,
+forcing an explicit risk or scope
+
+00:01:51.274 --> 00:01:51.820
+decision.
+
+00:02:02.333 --> 00:02:06.568
+Walk up the key custody ladder only as
+high as the wall requires: provider-
+
+00:02:06.568 --> 00:02:10.634
+managed keys are simplest, customer-
+managed keys add lifecycle control,
+
+00:02:10.634 --> 00:02:15.094
+dedicated HSMs isolate hardware, and
+external key management keeps keys outside
+
+00:02:15.094 --> 00:02:17.183
+the cloud at higher operational cost.
+
+00:02:28.000 --> 00:02:32.241
+If filtering leaves only 1 region, flag
+the missing in-jurisdiction DR pair
+
+00:02:32.241 --> 00:02:32.920
+immediately.
+
+00:02:34.100 --> 00:02:38.028
+Quick recall check from topic one: what
+are the four shapes of a data wall, and
+
+00:02:38.028 --> 00:02:39.520
+which one is not a legal rule?
+
+00:02:46.933 --> 00:02:51.029
+Location, operator access, key custody,
+and service capability — and service
+
+00:02:51.029 --> 00:02:53.993
+capability is a technical constraint, not
+a legal rule.
+
+00:02:55.200 --> 00:02:59.723
+The code walkthrough runs two offline jobs
+with zero cloud calls. Block one
+
+00:02:59.723 --> 00:03:04.427
+reproduces Figure F eleven's eligible-
+region counts and recovery table; block
+
+00:03:04.427 --> 00:03:09.070
+two checks a data-flow inventory of the
+Helios personal-data composite across
+
+00:03:09.070 --> 00:03:12.990
+every store and region to catch any
+unintended cross-border copy.
+
+00:03:14.133 --> 00:03:18.883
+Audit backups, logs, and analytics
+replicas alongside the primary database.
+
+00:03:20.067 --> 00:03:24.371
+Focus on three habits: split every
+compliance rule into location, operator,
+
+00:03:24.371 --> 00:03:28.847
+key custody, and capability walls with
+named owners; run the region filter and
+
+00:03:28.847 --> 00:03:33.151
+write down the survivor count before
+naming a region; and escalate honestly
+
+00:03:33.151 --> 00:03:37.857
+whenever zero or one region survives so
+recovery trade-offs are approved up front.
+
+00:03:39.000 --> 00:03:43.638
+Count surviving regions first and escalate
+immediately if no second in-jurisdiction
+
+00:03:43.638 --> 00:03:44.420
+region exists.
+
+00:03:45.600 --> 00:03:50.804
+Recall check from topic two: what are the
+four eligible-region counts in Figure F
+
+00:03:50.804 --> 00:03:54.530
+eleven, and what risk does the one-region
+workload expose?
+
+00:04:01.933 --> 00:04:07.080
+Six, two, one, and three. The workload
+with just one eligible region has no
+
+00:04:07.080 --> 00:04:12.843
+second in-jurisdiction region for disaster
+recovery, which must be escalated openly.
+
+00:04:14.033 --> 00:04:18.716
+Pause for the closed-book recall drill.
+Without looking, name the four shapes of a
+
+00:04:18.716 --> 00:04:23.284
+data wall and which one is not a legal
+rule, recite the F eleven eligible-region
+
+00:04:23.284 --> 00:04:27.909
+counts of six, two, one, and three, and
+explain what happens when only one region
+
+00:04:27.909 --> 00:04:28.423
+survives.
+
+00:04:29.567 --> 00:04:35.698
+Four walls filter six regions down to 6,
+2, 1, and 3 — watch the single-region DR
+
+00:04:35.698 --> 00:04:36.077
+wall.
+
+00:04:37.233 --> 00:04:42.765
+Lock Chapter one point eleven in with one
+memory hook: L, O, C, K. Picture four
+
+00:04:42.765 --> 00:04:48.437
+padlocks on a map of six regions clicking
+shut until only eligible regions remain
+
+00:04:48.437 --> 00:04:54.179
+lit. L is Location residency: where bytes
+rest and flow. O is Operator access: who
+
+00:04:54.179 --> 00:04:59.921
+can touch the control plane. C is Custody
+of keys: from default KMS up to external
+
+00:04:59.921 --> 00:05:05.593
+keys. And K is Capability: the technical
+wall of whether the region actually runs
+
+00:05:05.593 --> 00:05:07.133
+the services you need.
+
+00:05:07.733 --> 00:05:13.296
+Close your eyes and say L, O, C, K back to
+yourself: Location, Operator, Custody of
+
+00:05:13.296 --> 00:05:14.703
+keys, and Capability.

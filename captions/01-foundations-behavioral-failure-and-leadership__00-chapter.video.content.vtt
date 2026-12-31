@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.173
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point fifteen:
+
+00:00:05.173 --> 00:00:10.504
+Behavioral Questions — Failure, Recovery,
+Leadership, and Influence. We cover all
+
+00:00:10.504 --> 00:00:15.769
+five sections, all seven diagrams, the
+2:15 rollback decision, the recovery test
+
+00:00:15.769 --> 00:00:21.100
+ladder, error budgets as shared rules,
+offline story checks, recall checks, and a
+
+00:00:21.100 --> 00:00:21.890
+memory hook.
+
+00:00:22.400 --> 00:00:26.670
+Failure and leadership questions expose
+fake humility immediately. Interviewers
+
+00:00:26.670 --> 00:00:31.210
+believe a failure story only when you name
+the exact call you made, the warning sign
+
+00:00:31.210 --> 00:00:35.481
+you dismissed, how you stabilized the
+incident, and the permanent guardrail you
+
+00:00:35.481 --> 00:00:39.859
+built. And leadership stories shine when
+you turn a mandate into shared ownership
+
+00:00:39.859 --> 00:00:41.210
+without relying on title.
+
+00:00:42.000 --> 00:00:46.577
+Follow this workflow from section one.
+Pick the bank story that fits best, set
+
+00:00:46.577 --> 00:00:51.389
+the system, stakes, and your exact role,
+say candidly what you did and missed, and
+
+00:00:51.389 --> 00:00:54.910
+close with the measurable guardrail that
+prevented a repeat.
+
+00:01:05.400 --> 00:01:09.925
+Notice what each prompt truly tests:
+failure stories test accountability, calm
+
+00:01:09.925 --> 00:01:14.218
+recovery, and systemic learning;
+leadership stories test how you earn buy-
+
+00:01:14.218 --> 00:01:16.190
+in across teams you do not manage.
+
+00:01:27.033 --> 00:01:31.038
+State the warning sign you missed before
+the interviewer asks, then show the
+
+00:01:31.038 --> 00:01:31.723
+systemic fix.
+
+00:01:32.900 --> 00:01:36.915
+Look at the migration decision at two
+fifteen: the decisive moment is calling
+
+00:01:36.915 --> 00:01:40.825
+the rollback while the rollback path is
+still clean and tested, rather than
+
+00:01:40.825 --> 00:01:43.380
+gambling on a forward fix as blast radius
+widens.
+
+00:01:53.867 --> 00:01:58.299
+Use the recovery test ladder to prove real
+readiness: a written document is the
+
+00:01:58.299 --> 00:02:02.844
+bottom rung; real confidence only comes
+after tabletop drills, staging tests, and
+
+00:02:02.844 --> 00:02:04.247
+scheduled live exercises.
+
+00:02:14.733 --> 00:02:18.900
+In the leadership example, watch how a
+platform working group turns a resented
+
+00:02:18.900 --> 00:02:23.173
+top-down mandate into shared ownership by
+inviting product engineers into design
+
+00:02:23.173 --> 00:02:25.843
+reviews, publishing paved paths, and
+sharing wins.
+
+00:02:36.333 --> 00:02:40.358
+An error budget isn't just a reliability
+metric — it is a leadership tool. When
+
+00:02:40.358 --> 00:02:44.078
+engineering and product agree on the
+budget rule up front, launch freezes
+
+00:02:44.078 --> 00:02:46.523
+become objective decisions instead of
+arguments.
+
+00:02:57.033 --> 00:03:01.248
+Finally, use this decision aid to select
+the right story in five seconds: match
+
+00:03:01.248 --> 00:03:05.730
+outage recovery, personal misjudgment, or
+cross-team influence to the cleanest story
+
+00:03:05.730 --> 00:03:06.423
+in your bank.
+
+00:03:17.267 --> 00:03:21.380
+Protect rollback windows in incidents and
+use shared rules like error budgets to
+
+00:03:21.380 --> 00:03:21.997
+align teams.
+
+00:03:23.167 --> 00:03:27.963
+Quick recall check from topic two: why is
+the two-fifteen migration decision a
+
+00:03:27.963 --> 00:03:32.637
+strong incident example, and what are the
+rungs of the recovery test ladder?
+
+00:03:40.033 --> 00:03:45.010
+Because they rolled back cleanly at two
+fifteen while the rollback path was still
+
+00:03:45.010 --> 00:03:49.925
+open. And the recovery ladder climbs from
+a written document to tabletop drills,
+
+00:03:49.925 --> 00:03:52.013
+staging tests, and live exercises.
+
+00:03:53.200 --> 00:03:57.852
+This section owns no kit figure, so the
+code walkthrough gives you four small
+
+00:03:57.852 --> 00:04:02.445
+offline checks to run on your own stories
+— verifying timeline order, candid
+
+00:04:02.445 --> 00:04:07.157
+ownership of your own miss, incident
+communication roles, and lasting systemic
+
+00:04:07.157 --> 00:04:07.520
+fixes.
+
+00:04:08.667 --> 00:04:13.936
+Verify every failure story has a clear
+clock, honest personal ownership, and a
+
+00:04:13.936 --> 00:04:14.747
+durable fix.
+
+00:04:15.900 --> 00:04:19.689
+Focus on three habits: tell the
+unvarnished truth about your own part —
+
+00:04:19.689 --> 00:04:24.171
+including the warning sign you dismissed —
+before the interviewer probes; show clear
+
+00:04:24.171 --> 00:04:28.386
+order and communication during incidents;
+and skip fake humble-brags or blaming
+
+00:04:28.386 --> 00:04:28.920
+teammates.
+
+00:04:30.067 --> 00:04:34.297
+Owning a real miss and the systemic
+guardrail you built proves far more than a
+
+00:04:34.297 --> 00:04:35.057
+fake weakness.
+
+00:04:36.233 --> 00:04:40.786
+Recall check from topic four: what makes a
+failure story immediately credible, and
+
+00:04:40.786 --> 00:04:43.673
+how does an error budget serve as a
+leadership tool?
+
+00:04:51.067 --> 00:04:55.302
+Candidly naming your own decision and the
+warning sign you missed, plus the
+
+00:04:55.302 --> 00:04:59.198
+permanent guardrail you built. And an
+error budget aligns product and
+
+00:04:59.198 --> 00:05:02.417
+engineering around an objective rule
+instead of politics.
+
+00:05:03.600 --> 00:05:07.844
+Pause for the closed-book recall drill.
+Without looking, explain why the two-
+
+00:05:07.844 --> 00:05:12.528
+fifteen migration rollback succeeded, name
+the rungs of the recovery test ladder, and
+
+00:05:12.528 --> 00:05:16.993
+describe how a working group and shared
+error budget turn a top-down mandate into
+
+00:05:16.993 --> 00:05:18.150
+cross-team ownership.
+
+00:05:19.300 --> 00:05:23.730
+Test recovery live and align product and
+engineering with shared objective rules.
+
+00:05:24.900 --> 00:05:30.500
+Lock Chapter one point fifteen in with one
+memory hook: O, W, N, I, T. Picture a two-
+
+00:05:30.500 --> 00:05:35.639
+fifteen incident clock beside a recovery
+test ladder and a shared error-budget
+
+00:05:35.639 --> 00:05:40.712
+dial. O is Own the miss candidly before
+being asked. W is Window for rollback
+
+00:05:40.712 --> 00:05:45.917
+respected while still safe. N is Name
+clear incident and communication roles. I
+
+00:05:45.917 --> 00:05:51.386
+is Influence via working groups and shared
+error budgets instead of mandates. And T
+
+00:05:51.386 --> 00:05:54.680
+is Test recovery all the way up to live
+exercises.
+
+00:05:55.267 --> 00:06:00.156
+Close your eyes and say O, W, N, I, T back
+to yourself: Own the miss, Window for
+
+00:06:00.156 --> 00:06:04.617
+rollback, Name roles, Influence via shared
+rules, and Test recovery live.

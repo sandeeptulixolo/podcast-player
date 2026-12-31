@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.157
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.33
+
+00:00:06.157 --> 00:00:12.171
+Compliance and Regulatory Architecture on
+AWS: Frameworks, Shared Responsibility and
+
+00:00:12.171 --> 00:00:17.684
+Evidence. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.684 --> 00:00:20.620
+recall checks, and a closing memory hook.
+
+00:00:21.133 --> 00:00:25.743
+Maya Chen's Thursday of the third week had
+started with security and identity, and by
+
+00:00:25.743 --> 00:00:30.299
+the afternoon it had narrowed to a single
+awkward question that Priya, the director,
+
+00:00:30.299 --> 00:00:34.583
+had put to her in a meeting and that Maya
+now wrote at the top of a clean page.
+
+00:00:35.400 --> 00:00:39.804
+Walk through this diagram: process flow:
+from a rule written by a lawmaker or a
+
+00:00:39.804 --> 00:00:44.430
+customer to evidence an auditor can query.
+Trace how each step connects directly to
+
+00:00:44.430 --> 00:00:46.270
+the chapter's design constraints.
+
+00:00:57.100 --> 00:01:00.954
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.954 --> 00:01:02.120
+modes before moving on.
+
+00:01:03.300 --> 00:01:08.208
+Walk through this diagram: memory aid: the
+line between AWS and the customer moves up
+
+00:01:08.208 --> 00:01:12.654
+the stack as the service becomes more
+managed, but never past the data. Trace
+
+00:01:12.654 --> 00:01:16.580
+how each step connects directly to the
+chapter's design constraints.
+
+00:01:27.067 --> 00:01:31.581
+Walk through this diagram: memory aid: six
+frameworks, six shapes of question, and
+
+00:01:31.581 --> 00:01:35.600
+the first AWS move for each. Trace how
+each step connects directly to the
+
+00:01:35.600 --> 00:01:37.197
+chapter's design constraints.
+
+00:01:47.700 --> 00:01:52.153
+Walk through this diagram: memory aid:
+three layers keep data inside a boundary,
+
+00:01:52.153 --> 00:01:56.605
+and each one catches what the one before
+it cannot. Trace how each step connects
+
+00:01:56.605 --> 00:01:59.110
+directly to the chapter's design
+constraints.
+
+00:02:09.600 --> 00:02:13.607
+Walk through this diagram: process flow:
+the audit pipeline, from an event to an
+
+00:02:13.607 --> 00:02:17.665
+auditor's answer, with the one property
+that makes it trustworthy. Trace how each
+
+00:02:17.665 --> 00:02:20.620
+step connects directly to the chapter's
+design constraints.
+
+00:02:31.133 --> 00:02:35.521
+Walk through this diagram: worked example:
+tokenisation keeps card numbers inside one
+
+00:02:35.521 --> 00:02:39.650
+small account and everything else sees
+only tokens. Trace how each step connects
+
+00:02:39.650 --> 00:02:41.973
+directly to the chapter's design
+constraints.
+
+00:02:52.800 --> 00:02:56.650
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:56.650 --> 00:02:58.180
+failure modes before moving on.
+
+00:02:59.333 --> 00:03:03.307
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:03.307 --> 00:03:04.313
+Plain-English first?
+
+00:03:11.700 --> 00:03:16.337
+Maya Chen's Thursday of the third week had
+started with security and identity, and by
+
+00:03:16.337 --> 00:03:20.920
+the afternoon it had narrowed to a single
+awkward question that Priya, the director.
+
+00:03:22.133 --> 00:03:26.753
+The code of this section has three jobs
+and nothing in it calls AWS. The first
+
+00:03:26.753 --> 00:03:31.668
+block reproduces the shared kit's figure
+F17, which counts the ten controls that an
+
+00:03:31.668 --> 00:03:36.169
+auditor's list contains and says, for
+three styles of service, who owns each
+
+00:03:36.169 --> 00:03:38.123
+under Declared ownership letters.
+
+00:03:39.267 --> 00:03:42.953
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:42.953 --> 00:03:43.747
+before moving on.
+
+00:03:44.900 --> 00:03:49.219
+Focus on the habits an examiner converts
+into stems. Separate the platform from the
+
+00:03:49.219 --> 00:03:51.560
+workload in the first sentence of any
+answer.
+
+00:03:52.700 --> 00:03:56.988
+Map every rule to a service and a setting
+and say what evidence the setting
+
+00:03:56.988 --> 00:03:57.560
+generates.
+
+00:03:58.733 --> 00:04:03.290
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:03.290 --> 00:04:04.713
+focus on / what to avoid?
+
+00:04:12.100 --> 00:04:16.081
+Focus on the habits an examiner converts
+into stems. Separate the platform from the
+
+00:04:16.081 --> 00:04:18.240
+workload in the first sentence of any
+answer.
+
+00:04:19.433 --> 00:04:23.620
+Close the page and answer from memory. Say
+why running on a compliant platform and
+
+00:04:23.620 --> 00:04:27.653
+running a compliant workload are different
+statements, and name the portal that
+
+00:04:27.653 --> 00:04:29.593
+supplies the AWS side of the evidence.
+
+00:04:30.733 --> 00:04:34.133
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:34.133 --> 00:04:34.903
+before moving on.
+
+00:04:36.067 --> 00:04:40.466
+Lock 2.33 Compliance and Regulatory
+Architecture on AWS: Frameworks, Shared
+
+00:04:40.466 --> 00:04:44.924
+Responsibility and Evidence in with the
+memory hook C, R, F, S. C stands for
+
+00:04:44.924 --> 00:04:49.558
+Compliance: clarify the core workload
+requirements and boundaries. R stands for
+
+00:04:49.558 --> 00:04:54.250
+Regulatory: compare the architectural
+trade-offs and failure modes. F stands for
+
+00:04:54.250 --> 00:04:58.708
+Frameworks: trace the end-to-end request
+and data flow. S stands for Shared:
+
+00:04:58.708 --> 00:05:01.817
+validate reliability, security, and cost
+assumptions.
+
+00:05:02.400 --> 00:05:06.522
+Close your eyes and say C, R, F, S back to
+yourself before moving to the next
+
+00:05:06.522 --> 00:05:06.950
+chapter.

@@ -1,0 +1,257 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.567
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point thirteen:
+
+00:00:05.567 --> 00:00:11.198
+Behavioral Interviews for Architects —
+STAR-A, the Story Bank, and Red and Green
+
+00:00:11.198 --> 00:00:16.758
+Flags. We cover all five sections, all
+seven diagrams, STAR-A timing, the 10 to
+
+00:00:16.758 --> 00:00:22.670
+15 story bank, the F thirteen greedy cover
+script, recall checks, and a memory hook.
+
+00:00:23.167 --> 00:00:28.123
+Behavioral interviews for architects are
+not casual chats — interviewers map every
+
+00:00:28.123 --> 00:00:32.778
+answer to specific competencies and
+maturity levels. Prepare a bank of ten to
+
+00:00:32.778 --> 00:00:37.614
+fifteen real stories, deliver each in
+STAR-A order under three minutes with real
+
+00:00:37.614 --> 00:00:42.208
+numbers, and keep the Action — your
+options, your choice, and your because —
+
+00:00:42.208 --> 00:00:43.417
+as the longest part.
+
+00:00:44.233 --> 00:00:48.396
+Follow this workflow from section one.
+When a behavioral question lands, identify
+
+00:00:48.396 --> 00:00:52.713
+the competency being probed, pull the best
+matching story from your bank, deliver it
+
+00:00:52.713 --> 00:00:56.773
+in STAR-A order, and check that it stays
+under three minutes with hard numbers.
+
+00:01:07.267 --> 00:01:11.898
+Interviewers listen for three levels of
+behavioral maturity: executing a single
+
+00:01:11.898 --> 00:01:16.354
+task, leading a multi-team system
+decision, or reshaping standards across an
+
+00:01:16.354 --> 00:01:17.527
+entire organization.
+
+00:01:28.367 --> 00:01:32.727
+Keep Action longest, carry real numbers,
+and aim at architect-level scope.
+
+00:01:33.900 --> 00:01:38.533
+Here are the ten core behavioral terms
+grouped cleanly so you recognize what
+
+00:01:38.533 --> 00:01:43.470
+interviewers mean by scope, ambiguity,
+influence without authority, and blameless
+
+00:01:43.470 --> 00:01:44.080
+ownership.
+
+00:01:54.567 --> 00:01:58.958
+Compare the exact same incident told at
+three maturity levels: junior focuses on
+
+00:01:58.958 --> 00:02:03.076
+tickets closed, senior explains options
+and trade-offs, and principal shows
+
+00:02:03.076 --> 00:02:05.217
+lasting guardrails and business impact.
+
+00:02:15.700 --> 00:02:20.069
+Budget your speaking time intentionally
+using STAR-A shares: keep Situation and
+
+00:02:20.069 --> 00:02:24.328
+Task brief, spend the largest share on
+your Action and trade-offs, and finish
+
+00:02:24.328 --> 00:02:27.370
+tightly with measured Results and
+Architecture lessons.
+
+00:02:37.867 --> 00:02:42.316
+Before any interview, run your stories
+through the five-group red and green flag
+
+00:02:42.316 --> 00:02:46.431
+check: replace vague 'we' with clear 'I',
+own mistakes directly, name real
+
+00:02:46.431 --> 00:02:50.157
+alternatives, quantify outcomes, and show
+what changed permanently.
+
+00:03:00.667 --> 00:03:04.756
+Figure F thirteen proves that four well-
+chosen stories can greedily cover all
+
+00:03:04.756 --> 00:03:08.950
+eight competencies — but in real loops you
+build ten to fifteen stories so every
+
+00:03:08.950 --> 00:03:12.777
+competency has at least two fresh examples
+and you never repeat yourself.
+
+00:03:23.600 --> 00:03:28.088
+Four stories cover eight competencies on
+paper, but a 10 to 15 story bank prevents
+
+00:03:28.088 --> 00:03:28.690
+thin spots.
+
+00:03:29.867 --> 00:03:34.521
+Quick recall check from topic one: what
+does STAR-A stand for, and which part
+
+00:03:34.521 --> 00:03:36.637
+should take the most speaking time?
+
+00:03:44.033 --> 00:03:49.658
+Situation, Task, Action, Result, and
+Architecture or Aftermath. Action should
+
+00:03:49.658 --> 00:03:55.063
+take the longest share, walking through
+your options, choice, and because.
+
+00:03:56.267 --> 00:04:00.804
+The code walkthrough runs three offline
+jobs with zero cloud calls. Block one
+
+00:04:00.804 --> 00:04:05.400
+reproduces Figure F thirteen's eight
+competencies and four-story greedy cover;
+
+00:04:05.400 --> 00:04:10.056
+block two lints drafted stories for red
+and green flag signals; and block three
+
+00:04:10.056 --> 00:04:14.416
+runs a leave-one-out check so thin
+competencies show up in data instead of
+
+00:04:14.416 --> 00:04:14.947
+gut feel.
+
+00:04:16.067 --> 00:04:20.351
+Test story coverage with leave-one-out
+checks so no single question catches you
+
+00:04:20.351 --> 00:04:20.677
+empty.
+
+00:04:21.833 --> 00:04:26.874
+Focus on three habits: maintain a ten-to-
+fifteen story bank with at least two
+
+00:04:26.874 --> 00:04:32.303
+stories per competency; keep Action as the
+longest part of STAR-A — options, choice,
+
+00:04:32.303 --> 00:04:37.474
+and because; and eliminate red flags like
+blaming others, hiding behind 'we', or
+
+00:04:37.474 --> 00:04:39.283
+rambling past three minutes.
+
+00:04:40.433 --> 00:04:44.729
+Options, choice, and because belong in
+Action — and Action gets the biggest slice
+
+00:04:44.729 --> 00:04:45.153
+of time.
+
+00:04:46.333 --> 00:04:51.122
+Recall check from topic two: how many
+stories cover all eight competencies in
+
+00:04:51.122 --> 00:04:55.723
+Figure F thirteen's greedy cover, and how
+many should your real bank hold?
+
+00:05:03.133 --> 00:05:07.846
+Four stories cover eight competencies on
+paper, but your real bank should hold ten
+
+00:05:07.846 --> 00:05:11.523
+to fifteen stories so every competency has
+at least two backups.
+
+00:05:12.733 --> 00:05:17.436
+Pause for the closed-book recall drill.
+Without looking, spell out STAR-A and
+
+00:05:17.436 --> 00:05:22.444
+which section takes the most time, name
+the three behavioral maturity levels, list
+
+00:05:22.444 --> 00:05:27.268
+the five red-and-green flag groups, and
+explain why ten to fifteen stories beat
+
+00:05:27.268 --> 00:05:29.833
+relying on a bare four-story greedy cover.
+
+00:05:30.967 --> 00:05:35.807
+A prepared 10-to-15 story bank lets you
+stay calm, specific, and under 3 minutes.
+
+00:05:36.967 --> 00:05:42.515
+Lock Chapter one point thirteen in with
+one memory hook: S, T, A, R, A. Picture a
+
+00:05:42.515 --> 00:05:48.269
+three-minute hourglass beside a cabinet of
+ten to fifteen color-coded story cards. S
+
+00:05:48.269 --> 00:05:53.612
+is Situation kept brief. T is Task and
+your exact ownership. A is Action — the
+
+00:05:53.612 --> 00:05:59.023
+longest slice, showing options, choice,
+and because. R is Result backed by real
+
+00:05:59.023 --> 00:06:04.571
+numbers. And the final A is Architecture
+and Aftermath — the lasting guardrail or
+
+00:06:04.571 --> 00:06:06.147
+lesson you left behind.
+
+00:06:06.733 --> 00:06:12.777
+Close your eyes and say S, T, A, R, A back
+to yourself: Situation, Task, Action
+
+00:06:12.777 --> 00:06:16.143
+longest, Result, and Architecture
+aftermath.
