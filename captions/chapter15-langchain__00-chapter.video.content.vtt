@@ -1,0 +1,2203 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.259
+Welcome to Chapter 15: LangChain —
+Building Composable AI Applications.
+
+00:00:05.259 --> 00:00:10.352
+Across 25 sections and all 85 book
+diagrams, we will walk through every core
+
+00:00:10.352 --> 00:00:15.982
+mechanism, failure mode, and architectural
+decision, with spaced recall checks and a
+
+00:00:15.982 --> 00:00:18.060
+chapter memory hook at the end.
+
+00:00:18.567 --> 00:00:23.837
+Chapter 15 opens on Sunday night with an
+unsettling bug. Maya Chen reads a report
+
+00:00:23.837 --> 00:00:28.717
+citing refund policy P9—yet the team's
+handbook stops at P6. Even worse, no
+
+00:00:28.717 --> 00:00:33.662
+exception fired and no dashboard turned
+red. Step 1 returned nothing, step 2
+
+00:00:33.662 --> 00:00:38.738
+accepted nothing without complaint, and
+step 3 wrote confidently from an empty
+
+00:00:38.738 --> 00:00:43.878
+page. Every step did its job, and the
+composed report was a lie. Over the week,
+
+00:00:43.878 --> 00:00:49.083
+Maya learns where a composed pipeline can
+lie, what LangChain 1.x actually gives
+
+00:00:49.083 --> 00:00:52.207
+you, and where plain Python functions
+still win.
+
+00:00:53.000 --> 00:00:58.063
+Look at the week's map: Monday maps
+LangChain 1.x layers, Runnables, and typed
+
+00:00:58.063 --> 00:01:02.802
+prompts; Tuesday covers retrievers,
+parsers, and memory; Wednesday covers
+
+00:01:02.802 --> 00:01:07.605
+create_agent, streaming, retries, and
+tracing; Thursday tests when to skip
+
+00:01:07.605 --> 00:01:12.539
+LangChain and handles models, messages,
+and middleware; Friday locks version
+
+00:01:12.539 --> 00:01:15.460
+policy and hands off to Chapter 16
+LangGraph.
+
+00:01:25.967 --> 00:01:30.446
+Take a look at this diagram from the book
+on 15.0 The Story That Frames This
+
+00:01:30.446 --> 00:01:34.925
+Chapter. It traces the flow starting at
+Four months Four steps run without a
+
+00:01:34.925 --> 00:01:39.522
+visible fault, moving through A client
+library update changes one reply shape,
+
+00:01:39.522 --> 00:01:44.119
+and ending at Rewrite with checks and
+traces; the same fault found. Notice how
+
+00:01:44.119 --> 00:01:46.477
+each step connects directly to the next.
+
+00:01:56.967 --> 00:02:02.166
+Take a look at this diagram from the book
+on Six places a pipeline can lie. It
+
+00:02:02.166 --> 00:02:07.232
+traces the flow starting at A composed
+pipeline gives a wrong answer, moving
+
+00:02:07.232 --> 00:02:12.764
+through A value goes missing between steps
+15.2 and 15.5, and ending at The library
+
+00:02:12.764 --> 00:02:18.297
+moved under a pinned line 15.1 and 15.14.
+Notice how each step connects directly to
+
+00:02:18.297 --> 00:02:18.897
+the next.
+
+00:02:29.733 --> 00:02:34.310
+Remember the P9 bug: a pipe never checks
+what it carries, so a composed application
+
+00:02:34.310 --> 00:02:37.563
+is only as honest as the named checks
+where its steps meet.
+
+00:02:38.733 --> 00:02:44.500
+Chapter 15's glossary pairs each term with
+a plain explanation, a memory hook, and a
+
+00:02:44.500 --> 00:02:49.992
+sourced example: 14 core terms re-anchored
+on dispute tickets plus new terms for
+
+00:02:49.992 --> 00:02:55.828
+LangChain 1.x. Every figure states whether
+it was measured on the 22-passage fake kit
+
+00:02:55.828 --> 00:03:01.594
+or documented/observed on 24 October 2026.
+Keep one classic pitfall front of mind: 2
+
+00:03:01.594 --> 00:03:07.018
+quiet client retries (3 calls) wrapped
+inside with_retry of 3 silently multiply
+
+00:03:07.018 --> 00:03:09.283
+into 9 requests per failing call.
+
+00:03:10.400 --> 00:03:14.877
+Use the glossary hooks as a lookup, verify
+dates on package claims, and watch out for
+
+00:03:14.877 --> 00:03:17.300
+stacked retries multiplying 3 attempts
+into 9.
+
+00:03:18.467 --> 00:03:22.902
+All Chapter 15 diagrams are inline Mermaid
+flowcharts versioned right alongside the
+
+00:03:22.902 --> 00:03:27.178
+prose, with at least three per topic and
+five front-matter overviews. The second
+
+00:03:27.178 --> 00:03:31.507
+overview maps the habit the whole chapter
+trains: start from a wrong report where
+
+00:03:31.507 --> 00:03:35.568
+nothing threw an error, follow the trace
+to the silent join, install a named
+
+00:03:35.568 --> 00:03:39.737
+boundary check, and decide objectively
+whether to keep or leave the framework.
+
+00:03:40.533 --> 00:03:44.494
+Keep this investigation loop beside you
+whenever a composed LLM app returns a
+
+00:03:44.494 --> 00:03:45.523
+fluent wrong answer.
+
+00:03:56.033 --> 00:04:01.625
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:01.625 --> 00:04:06.941
+starting at Monday 15.0 Story 15.1 Layers
+15.2 Runnables 15.3, moving through
+
+00:04:06.941 --> 00:04:12.533
+Tuesday 15.4 Retrievers 15.5 Parsers 15.6
+Memory, and ending at Review with Priya
+
+00:04:12.533 --> 00:04:17.503
+six questions again. Notice how each step
+connects directly to the next.
+
+00:04:28.333 --> 00:04:32.341
+When nothing throws and the answer is
+wrong, trace the pipeline, name the
+
+00:04:32.341 --> 00:04:36.514
+unchecked join, install a check, and
+decide whether the framework earned its
+
+00:04:36.514 --> 00:04:36.843
+place.
+
+00:04:38.000 --> 00:04:43.402
+'LangChain' means at least three different
+things: the langchain package, the broader
+
+00:04:43.402 --> 00:04:48.676
+package family, or the company publishing
+them. Think of a house: langchain-core is
+
+00:04:48.676 --> 00:04:53.633
+the electrical socket agreement behind the
+walls that every appliance follows,
+
+00:04:53.633 --> 00:04:58.463
+partner packages are the appliances, and
+langchain 1.x provides higher-level
+
+00:04:58.463 --> 00:05:03.356
+harnesses where Agent equals Model plus
+Harness. Pin compatible ranges across
+
+00:05:03.356 --> 00:05:08.249
+neighbouring packages—not just one
+isolated package—and write the date beside
+
+00:05:08.249 --> 00:05:09.520
+every version claim.
+
+00:05:10.333 --> 00:05:14.125
+Numbers about a library are dated
+photographs—always inspect your actual
+
+00:05:14.125 --> 00:05:16.653
+registry and pin neighbouring packages
+together.
+
+00:05:27.167 --> 00:05:32.025
+Take a look at this diagram from the book
+on Agent = Model + Harness. It traces the
+
+00:05:32.025 --> 00:05:36.824
+flow starting at A task to build, moving
+through One prompt, one answer, no tools,
+
+00:05:36.824 --> 00:05:41.448
+no retrieval?, and ending at Trace and
+evaluate with LangSmith. Notice how each
+
+00:05:41.448 --> 00:05:43.497
+step connects directly to the next.
+
+00:05:54.000 --> 00:05:59.883
+Take a look at this diagram from the book
+on Where the name came from, and the
+
+00:05:59.883 --> 00:06:05.389
+dates. It traces the flow starting at
+2022-10 first upload chains and LLM
+
+00:06:05.389 --> 00:06:11.273
+abstractions, moving through 2022-12 to
+2023-01 first agents; OpenAI chat, and
+
+00:06:11.273 --> 00:06:17.231
+ending at 2026-10-21 langchain 1.4.7.
+Notice how each step connects directly to
+
+00:06:17.231 --> 00:06:17.910
+the next.
+
+00:06:28.400 --> 00:06:33.312
+Take a look at this diagram from the book
+on Pinning a range, with a lock file. It
+
+00:06:33.312 --> 00:06:37.985
+traces the flow starting at Requirement
+line langchain>=1.4,<2, moving through
+
+00:06:37.985 --> 00:06:42.777
+Resolver picks the newest langchain inside
+the range, and ending at Hold the old
+
+00:06:42.777 --> 00:06:47.390
+lock; read the changelog. Notice how each
+step connects directly to the next.
+
+00:06:58.233 --> 00:07:03.203
+Never just say 'we use LangChain'—name the
+exact package layer from langchain-core
+
+00:07:03.203 --> 00:07:06.293
+upward, pin ranges cleanly, and date every
+version.
+
+00:07:07.467 --> 00:07:12.241
+Replacing a sorting-office clerk with a
+conveyor belt changes less than teams
+
+00:07:12.241 --> 00:07:17.201
+assume. A Runnable pipe gives you uniform
+invoke, batch, and stream methods plus
+
+00:07:17.201 --> 00:07:22.100
+shared config propagation—yet it passes
+None or an empty list straight down the
+
+00:07:22.100 --> 00:07:27.122
+belt without a murmur. Write the plain
+Python baseline first, require the pipe to
+
+00:07:27.122 --> 00:07:32.020
+earn its keep, and place explicit named
+checks at boundaries so any trace shows
+
+00:07:32.020 --> 00:07:34.377
+the exact step where bad data stopped.
+
+00:07:35.167 --> 00:07:39.457
+A pipe with explicit checks reads like a
+form—and a form tells you immediately
+
+00:07:39.457 --> 00:07:40.447
+which line failed.
+
+00:07:50.933 --> 00:07:55.924
+Take a look at this diagram from the book
+on 15.2 Runnables: Hand-Written Steps
+
+00:07:55.924 --> 00:08:00.788
+against the Pipe. It traces the flow
+starting at The pipe, moving through One
+
+00:08:00.788 --> 00:08:05.653
+call shape invoke, stream, batch, and
+ending at Not a promise that every step
+
+00:08:05.653 --> 00:08:09.443
+streams. Notice how each step connects
+directly to the next.
+
+00:08:19.933 --> 00:08:24.974
+Take a look at this diagram from the book
+on 15.2 Runnables: Hand-Written Steps
+
+00:08:24.974 --> 00:08:29.888
+against the Pipe. It traces the flow
+starting at extract returns None for Q1,
+
+00:08:29.888 --> 00:08:34.865
+moving through Check after extract?, and
+ending at Trace — first empty span is
+
+00:08:34.865 --> 00:08:38.693
+extract. Notice how each step connects
+directly to the next.
+
+00:08:49.533 --> 00:08:54.470
+A conveyor belt carries an empty tray just
+as smoothly as a full one, so pair every
+
+00:08:54.470 --> 00:08:57.443
+Runnable pipe with named checks at its
+boundaries.
+
+00:08:58.600 --> 00:09:03.847
+How did Maya's four-step pipeline cite
+non-existent policy P9 without raising a
+
+00:09:03.847 --> 00:09:04.710
+single error?
+
+00:09:12.100 --> 00:09:17.148
+Step one returned nothing, step two
+accepted nothing quietly, and step three
+
+00:09:17.148 --> 00:09:22.262
+wrote confidently from an empty page.
+Because a pipe passes along whatever it
+
+00:09:22.262 --> 00:09:26.380
+receives, only named checks at each join
+catch silent empties.
+
+00:09:27.567 --> 00:09:32.200
+Prompts are usually written first and
+tested last, yet a single missing variable
+
+00:09:32.200 --> 00:09:36.370
+or unescaped brace breaks a whole
+pipeline. Treat a prompt template as a
+
+00:09:36.370 --> 00:09:40.945
+strict function from a dictionary to a
+typed list of system, history, and human
+
+00:09:40.945 --> 00:09:45.521
+messages: refuse immediately and name any
+missing blank, bind stable slots with
+
+00:09:45.521 --> 00:09:49.864
+partials, escape literal JSON braces
+cleanly, and keep unit tests on prompt
+
+00:09:49.864 --> 00:09:52.297
+formatting so edits get reviewed in diffs.
+
+00:09:53.100 --> 00:09:57.665
+Refusing a missing blank up front stops
+empty-page hallucinations before the model
+
+00:09:57.665 --> 00:09:58.500
+is even called.
+
+00:10:09.000 --> 00:10:13.935
+Take a look at this diagram from the book
+on 15.3 Prompts as Typed Message Lists. It
+
+00:10:13.935 --> 00:10:18.810
+traces the flow starting at Pasted string
+— one long line, moving through Roles are
+
+00:10:18.810 --> 00:10:23.158
+gone, and ending at Missing blank is
+refused by name. Notice how each step
+
+00:10:23.158 --> 00:10:24.920
+connects directly to the next.
+
+00:10:35.433 --> 00:10:39.959
+Take a look at this diagram from the book
+on The five cases of the figure. It traces
+
+00:10:39.959 --> 00:10:44.107
+the flow starting at One prompt — role,
+history, question, moving through All
+
+00:10:44.107 --> 00:10:48.147
+variables — 4 messages, and ending at
+Refused by name. Notice how each step
+
+00:10:48.147 --> 00:10:49.763
+connects directly to the next.
+
+00:11:00.267 --> 00:11:04.557
+Take a look at this diagram from the book
+on Prompts are code. It traces the flow
+
+00:11:04.557 --> 00:11:09.007
+starting at A prompt in your code, moving
+through Does it carry a value that changes
+
+00:11:09.007 --> 00:11:12.874
+per call?, and ending at One human
+message. Notice how each step connects
+
+00:11:12.874 --> 00:11:13.987
+directly to the next.
+
+00:11:24.833 --> 00:11:29.573
+A template that accepts anything will
+render anything—validate required blanks,
+
+00:11:29.573 --> 00:11:32.693
+escape braces, and test prompt diffs like
+real code.
+
+00:11:33.867 --> 00:11:38.633
+Maya configured k=5 and a score threshold
+of 0.75, even writing a comment that weak
+
+00:11:38.633 --> 00:11:42.998
+matches would be dropped—until Tomas
+checked the test log and saw all 6 test
+
+00:11:42.998 --> 00:11:47.592
+queries returning the exact same document
+count. Because of the search type, the
+
+00:11:47.592 --> 00:11:51.956
+retriever accepted the parameter and never
+read it. Test that your threshold
+
+00:11:51.956 --> 00:11:56.550
+genuinely drops low-scoring matches, re-
+scan whenever the embedder changes, and
+
+00:11:56.550 --> 00:11:59.537
+add an explicit guard when zero documents
+come back.
+
+00:12:00.333 --> 00:12:05.022
+A threshold nobody tested is just a
+comment—verify it drops weak hits and
+
+00:12:05.022 --> 00:12:07.013
+stops cleanly on empty results.
+
+00:12:17.500 --> 00:12:22.771
+Take a look at this diagram from the book
+on 15.4 Retrievers as Runnables. It traces
+
+00:12:22.771 --> 00:12:28.105
+the flow starting at Six questions, k = 4,
+moving through Default type, and ending at
+
+00:12:28.105 --> 00:12:33.250
+22 documents, 3 at the fewest. Notice how
+each step connects directly to the next.
+
+00:12:43.767 --> 00:12:48.179
+Take a look at this diagram from the book
+on Choosing the number: the scan. It
+
+00:12:48.179 --> 00:12:52.762
+traces the flow starting at Threshold on
+the six questions, moving through 0.30 —
+
+00:12:52.762 --> 00:12:57.344
+22 documents, 7 not gold, and ending at
+All six questions get nothing. Notice how
+
+00:12:57.344 --> 00:12:59.607
+each step connects directly to the next.
+
+00:13:10.100 --> 00:13:14.868
+Take a look at this diagram from the book
+on 15.4 Retrievers as Runnables. It traces
+
+00:13:14.868 --> 00:13:19.522
+the flow starting at Retriever returned a
+list, moving through Is the list empty?,
+
+00:13:19.522 --> 00:13:24.119
+and ending at Answer cites passage ids.
+Notice how each step connects directly to
+
+00:13:24.119 --> 00:13:24.630
+the next.
+
+00:13:35.133 --> 00:13:39.164
+Take a look at this diagram from the book
+on Where the retriever classes live now.
+
+00:13:39.164 --> 00:13:43.292
+It traces the flow starting at A retriever
+you need, moving through What is it built
+
+00:13:43.292 --> 00:13:47.421
+on?, and ending at Avoid a new dependency.
+Notice how each step connects directly to
+
+00:13:47.421 --> 00:13:47.863
+the next.
+
+00:13:58.700 --> 00:14:02.500
+Never trust a retriever config comment:
+prove in your test log that
+
+00:14:02.500 --> 00:14:07.320
+score_threshold actually filters, and wire
+an explicit guard when nothing comes back.
+
+00:14:08.500 --> 00:14:13.404
+What does langchain-core represent in the
+house analogy, and why is pinning only one
+
+00:14:13.404 --> 00:14:14.280
+package unsafe?
+
+00:14:21.667 --> 00:14:25.465
+langchain-core is the wall-socket
+agreement behind the walls that every
+
+00:14:25.465 --> 00:14:29.638
+partner package shares. Pinning only one
+package leaves its neighbours free to
+
+00:14:29.638 --> 00:14:33.597
+drift, so pin compatible ranges across the
+family and write down the date.
+
+00:14:34.800 --> 00:14:39.729
+Every place where free-form LLM text turns
+into an integer or enum for ordinary
+
+00:14:39.729 --> 00:14:44.472
+code—like a refund tool—is a high-risk
+boundary. Separate parsing (stripping
+
+00:14:44.472 --> 00:14:49.339
+markdown fences and reading valid JSON)
+from validation (checking field types,
+
+00:14:49.339 --> 00:14:54.268
+ranges, and allowed values), and separate
+blind retry from targeted repair that
+
+00:14:54.268 --> 00:14:58.886
+feeds the exact schema error back once
+under a strict count. Skipping this
+
+00:14:58.886 --> 00:15:02.380
+boundary means a refund tool acting on a
+cut-off string.
+
+00:15:03.167 --> 00:15:07.857
+Count every repair call in telemetry so
+silent schema drift shows up immediately.
+
+00:15:18.367 --> 00:15:23.777
+Take a look at this diagram from the book
+on 15.5 Parsers, Schemas and Repair. It
+
+00:15:23.777 --> 00:15:29.254
+traces the flow starting at Reply stops
+inside the last string — refund the whole,
+
+00:15:29.254 --> 00:15:34.665
+moving through Parser alone, and ending at
+The run stops and says why. Notice how
+
+00:15:34.665 --> 00:15:37.337
+each step connects directly to the next.
+
+00:15:47.833 --> 00:15:52.828
+Take a look at this diagram from the book
+on 15.5 Parsers, Schemas and Repair. It
+
+00:15:52.828 --> 00:15:57.946
+traces the flow starting at A reply that
+does not parse, moving through withretry —
+
+00:15:57.946 --> 00:16:03.125
+same input again, and ending at Bad, then
+fixed 2 calls, 1 is a fix. Notice how each
+
+00:16:03.125 --> 00:16:05.283
+step connects directly to the next.
+
+00:16:15.767 --> 00:16:20.342
+Take a look at this diagram from the book
+on 15.5 Parsers, Schemas and Repair. It
+
+00:16:20.342 --> 00:16:24.974
+traces the flow starting at Need a typed
+value from a model?, moving through Is it
+
+00:16:24.974 --> 00:16:29.323
+the final answer of an agent run?, and
+ending at Business rules run after the
+
+00:16:29.323 --> 00:16:33.447
+parse, not inside it. Notice how each step
+connects directly to the next.
+
+00:16:43.933 --> 00:16:48.464
+Take a look at this diagram from the book
+on 15.5 Parsers, Schemas and Repair. It
+
+00:16:48.464 --> 00:16:53.050
+traces the flow starting at A reply did
+not parse, moving through Did the provider
+
+00:16:53.050 --> 00:16:57.636
+say the reply was cut off?, and ending at
+Stop with a named error. Notice how each
+
+00:16:57.636 --> 00:16:59.593
+step connects directly to the next.
+
+00:17:10.433 --> 00:17:15.645
+Parse is not validate, and repair is not
+retry: strip fences, validate strict
+
+00:17:15.645 --> 00:17:20.653
+fields, bound repairs, and refuse anything
+a downstream tool cannot trust.
+
+00:17:21.833 --> 00:17:26.525
+Why did Maya's retriever return all five
+documents on all six test queries despite
+
+00:17:26.525 --> 00:17:29.443
+setting a score threshold of zero point
+seven five?
+
+00:17:36.833 --> 00:17:41.396
+The retriever accepted the setting under
+the wrong search type and never read it,
+
+00:17:41.396 --> 00:17:45.620
+turning the threshold into decoration.
+Always verify in test logs that your
+
+00:17:45.620 --> 00:17:50.013
+threshold genuinely drops weak matches,
+and stop cleanly when nothing returns.
+
+00:17:51.200 --> 00:17:55.768
+An LLM remembers nothing between requests;
+memory is strictly the prior messages your
+
+00:17:55.768 --> 00:18:00.229
+code re-sends. If history lives in local
+pod memory, the moment a handler's follow-
+
+00:18:00.229 --> 00:18:04.367
+up turn lands on a second pod, the
+assistant forgets everything. Key state by
+
+00:18:04.367 --> 00:18:08.613
+thread_id in a shared external store or
+checkpointer, trim history strictly for
+
+00:18:08.613 --> 00:18:13.020
+the current call's token budget without
+deleting the stored transcript, and assign
+
+00:18:13.020 --> 00:18:14.740
+a human owner to data retention.
+
+00:18:15.533 --> 00:18:19.590
+Externalising state adds a store
+dependency and an extra read/write per
+
+00:18:19.590 --> 00:18:22.903
+turn—the mandatory price for stateless
+horizontal scaling.
+
+00:18:33.400 --> 00:18:37.948
+Take a look at this diagram from the book
+on Two pods, one conversation. It traces
+
+00:18:37.948 --> 00:18:42.386
+the flow starting at Alice — turns 1 to 4
+one thread, moving through Round-robin
+
+00:18:42.386 --> 00:18:47.045
+balancer, and ending at Shared result — 0
+/ 2 / 4 / 6. Notice how each step connects
+
+00:18:47.045 --> 00:18:48.210
+directly to the next.
+
+00:18:58.700 --> 00:19:03.674
+Take a look at this diagram from the book
+on Trimming: what fits, where it starts,
+
+00:19:03.674 --> 00:19:08.527
+what is lost. It traces the flow starting
+at 15 messages, 203 toy tokens, moving
+
+00:19:08.527 --> 00:19:12.955
+through Keep the system message — 7
+tokens, and ending at 3 messages with
+
+00:19:12.955 --> 00:19:17.687
+system, 35 tokens, 25 left over. Notice
+how each step connects directly to the
+
+00:19:17.687 --> 00:19:17.990
+next.
+
+00:19:28.500 --> 00:19:34.526
+Take a look at this diagram from the book
+on 15.6 Memory: Threads, Checkpointers and
+
+00:19:34.526 --> 00:19:39.977
+Trimming. It traces the flow starting at
+Does the next call need the earlier
+
+00:19:39.977 --> 00:19:45.214
+turns?, moving through No memory — pass
+the question alone, and ending at
+
+00:19:45.214 --> 00:19:50.594
+Summarise the old part, count the model
+call. Notice how each step connects
+
+00:19:50.594 --> 00:19:52.100
+directly to the next.
+
+00:20:02.933 --> 00:20:08.419
+The model remembers nothing: store threads
+outside pod memory, trim to fit each
+
+00:20:08.419 --> 00:20:14.043
+call's token budget without erasing stored
+history, and own the retention policy.
+
+00:20:15.200 --> 00:20:19.858
+Picture a returns counter with a clerk who
+talks to customers and a runner who
+
+00:20:19.858 --> 00:20:24.218
+fetches items from the back room.
+`create_agent` wires that loop cleanly,
+
+00:20:24.218 --> 00:20:28.817
+yet an agent fails in ways a fixed pipe
+never can: calling nonexistent tools,
+
+00:20:28.817 --> 00:20:33.475
+passing wrong argument types, or hitting a
+step limit that quietly ends with a
+
+00:20:33.475 --> 00:20:37.775
+confident-looking sentence. Set a
+deliberate step limit, inspect cut-off
+
+00:20:37.775 --> 00:20:42.374
+counts explicitly, and never mistake a
+limit-terminated reply for a completed
+
+00:20:42.374 --> 00:20:43.210
+investigation.
+
+00:20:44.000 --> 00:20:48.420
+Count cut-off runs in production metrics
+rather than waiting for user complaints.
+
+00:20:58.933 --> 00:21:04.560
+Take a look at this diagram from the book
+on One question, message by message. It
+
+00:21:04.560 --> 00:21:09.977
+traces the flow starting at human —
+question about A1, moving through Node run
+
+00:21:09.977 --> 00:21:15.465
+1, model — ask for lookup, and ending at
+Loop ends — no tool requested, 3 model
+
+00:21:15.465 --> 00:21:19.493
+calls. Notice how each step connects
+directly to the next.
+
+00:21:30.000 --> 00:21:35.019
+Take a look at this diagram from the book
+on 15.7 The Agent Loop with createagent.
+
+00:21:35.019 --> 00:21:40.037
+It traces the flow starting at A tool call
+goes wrong, moving through What kind of
+
+00:21:40.037 --> 00:21:44.872
+failure?, and ending at Caller sees an
+exception and must handle it. Notice how
+
+00:21:44.872 --> 00:21:47.320
+each step connects directly to the next.
+
+00:21:57.833 --> 00:22:02.912
+Take a look at this diagram from the book
+on 15.7 The Agent Loop with createagent.
+
+00:22:02.912 --> 00:22:07.991
+It traces the flow starting at What ended
+the run?, moving through Answer message,
+
+00:22:07.991 --> 00:22:12.947
+no tool request, and ending at Caller —
+looks like an answer unless it tests for
+
+00:22:12.947 --> 00:22:16.353
+it. Notice how each step connects directly
+to the next.
+
+00:22:26.867 --> 00:22:31.519
+Take a look at this diagram from the book
+on 15.7 The Agent Loop with createagent.
+
+00:22:31.519 --> 00:22:36.000
+It traces the flow starting at A task
+arrives, moving through Can you write the
+
+00:22:36.000 --> 00:22:40.425
+steps on a card?, and ending at Do not
+ship yet. Notice how each step connects
+
+00:22:40.425 --> 00:22:41.617
+directly to the next.
+
+00:22:52.467 --> 00:22:57.054
+An agent decides its own path and can fail
+silently at a cut-off—always set your own
+
+00:22:57.054 --> 00:23:00.767
+loop limit and check whether the cap or
+real evidence ended the run.
+
+00:23:01.933 --> 00:23:07.994
+Why are parsing, validation, and repair
+three separate jobs between an LLM and a
+
+00:23:07.994 --> 00:23:08.903
+refund tool?
+
+00:23:16.300 --> 00:23:20.940
+Parsing reads JSON, validation enforces
+strict field types and ranges, and bounded
+
+00:23:20.940 --> 00:23:25.693
+repair sends the specific error back under
+a counter. Separating them stops a refund
+
+00:23:25.693 --> 00:23:27.730
+tool from acting on half a sentence.
+
+00:23:28.933 --> 00:23:32.946
+Streaming does not make an LLM finish
+faster—the last word arrives at the exact
+
+00:23:32.946 --> 00:23:36.704
+same moment. It improves perceived
+responsiveness by moving the first word
+
+00:23:36.704 --> 00:23:40.615
+much earlier, just like serving dishes as
+they leave the stove. Watch out for
+
+00:23:40.615 --> 00:23:44.323
+pipeline steps that buffer the entire
+output and silently kill streaming,
+
+00:23:44.323 --> 00:23:48.234
+distinguish token chunks from tool-call
+events when streaming agents, and pin
+
+00:23:48.234 --> 00:23:52.297
+event shapes in automated tests so dropped
+connections never leave half-finished
+
+00:23:52.297 --> 00:23:52.703
+actions.
+
+00:23:53.500 --> 00:23:57.436
+Pin your stream event schema in tests so
+upgrades or network drops fail loudly
+
+00:23:57.436 --> 00:23:59.000
+instead of corrupting UI state.
+
+00:24:09.500 --> 00:24:14.189
+Take a look at this diagram from the book
+on Time to the first word. It traces the
+
+00:24:14.189 --> 00:24:18.707
+flow starting at Fast retrieval — 4 ticks,
+moving through Model — 11 words, and
+
+00:24:18.707 --> 00:24:23.224
+ending at The wait before the first word
+is the retrieval. Notice how each step
+
+00:24:23.224 --> 00:24:24.940
+connects directly to the next.
+
+00:24:35.433 --> 00:24:40.191
+Take a look at this diagram from the book
+on Steps that turn a stream back into one
+
+00:24:40.191 --> 00:24:44.835
+chunk. It traces the flow starting at A
+step sits after the model, moving through
+
+00:24:44.835 --> 00:24:49.421
+Can it work on one piece at a time?, and
+ending at Accept one late chunk. Notice
+
+00:24:49.421 --> 00:24:51.943
+how each step connects directly to the
+next.
+
+00:25:02.433 --> 00:25:07.472
+Take a look at this diagram from the book
+on Tool-call arguments arrive in pieces.
+
+00:25:07.472 --> 00:25:12.266
+It traces the flow starting at Piece 1 —
+id c1, name refund, first part of the
+
+00:25:12.266 --> 00:25:17.428
+args, moving through Join the args of call
+c1, and ending at Parse the whole — order
+
+00:25:17.428 --> 00:25:21.483
+A1, amount 40. Notice how each step
+connects directly to the next.
+
+00:25:31.967 --> 00:25:37.115
+Take a look at this diagram from the book
+on 15.8 Streaming: Chunks, Events and What
+
+00:25:37.115 --> 00:25:42.263
+Arrives When. It traces the flow starting
+at An answer is built, moving through Does
+
+00:25:42.263 --> 00:25:47.105
+a person read it live?, and ending at
+Stream pieces with a contract. Notice how
+
+00:25:47.105 --> 00:25:49.557
+each step connects directly to the next.
+
+00:26:00.400 --> 00:26:05.324
+Streaming moves the first word, not the
+last—audit steps that silently buffer
+
+00:26:05.324 --> 00:26:08.010
+streams and test mid-stream drop handling.
+
+00:26:09.167 --> 00:26:13.408
+What happens when conversation memory
+lives in pod RAM, and how should trimming
+
+00:26:13.408 --> 00:26:13.677
+work?
+
+00:26:21.067 --> 00:26:24.865
+As soon as a follow-up request lands on a
+second pod, the assistant forgets
+
+00:26:24.865 --> 00:26:29.017
+everything. Store thread state in a shared
+external checkpointer and trim only the
+
+00:26:29.017 --> 00:26:32.107
+per-call prompt view without erasing the
+full stored history.
+
+00:26:33.300 --> 00:26:37.777
+Maya wrapped her model call in
+with_retry(3), assuming an outage would
+
+00:26:37.777 --> 00:26:43.085
+send 3 requests. On the receiving end, a
+colleague counted 9—because the SDK client
+
+00:26:43.085 --> 00:26:47.753
+quietly retried twice inside each of
+Maya's 3 attempts. Worse, a careless
+
+00:26:47.753 --> 00:26:52.997
+fallback model can mask a broken API key
+so a misconfiguration looks healthy. Pick
+
+00:26:52.997 --> 00:26:57.922
+exactly one retry layer, disable inner
+retries, list strictly which transient
+
+00:26:57.922 --> 00:27:02.590
+errors may repeat, and let permanent auth
+or schema mistakes fail loudly.
+
+00:27:03.400 --> 00:27:07.049
+Always verify request counts on the
+receiving side of your test fake so
+
+00:27:07.049 --> 00:27:09.670
+stacked defaults never ambush you during
+an outage.
+
+00:27:20.167 --> 00:27:25.028
+Take a look at this diagram from the book
+on The multiplication. It traces the flow
+
+00:27:25.028 --> 00:27:29.480
+starting at One user call, moving through
+Wrapper attempt 1 — client makes 3
+
+00:27:29.480 --> 00:27:33.990
+requests, and ending at 3 x 3 = 9 requests
+for one call. Notice how each step
+
+00:27:33.990 --> 00:27:35.747
+connects directly to the next.
+
+00:27:46.233 --> 00:27:51.073
+Take a look at this diagram from the book
+on 15.9 Resilience: One Retry Layer. It
+
+00:27:51.073 --> 00:27:55.853
+traces the flow starting at Client layer —
+maxretries sees — HTTP status, moving
+
+00:27:55.853 --> 00:28:00.573
+through Good for — one request blind to
+the chain, and ending at Good for — one
+
+00:28:00.573 --> 00:28:05.113
+budget for all services. Notice how each
+step connects directly to the next.
+
+00:28:15.600 --> 00:28:20.015
+Take a look at this diagram from the book
+on 15.9 Resilience: One Retry Layer. It
+
+00:28:20.015 --> 00:28:24.158
+traces the flow starting at A model call
+failed, moving through Can the same
+
+00:28:24.158 --> 00:28:28.300
+request succeed later?, and ending at
+Fallback model for listed errors only.
+
+00:28:28.300 --> 00:28:31.080
+Notice how each step connects directly to
+the next.
+
+00:28:41.567 --> 00:28:46.851
+Take a look at this diagram from the book
+on 15.9 Resilience: One Retry Layer. It
+
+00:28:46.851 --> 00:28:52.330
+traces the flow starting at Primary always
+fails, moving through Overloaded, default
+
+00:28:52.330 --> 00:28:57.680
+handler, and ending at Permanent15 raised
+— fallback 0 calls. Notice how each step
+
+00:28:57.680 --> 00:28:59.637
+connects directly to the next.
+
+00:29:10.133 --> 00:29:15.131
+Take a look at this diagram from the book
+on 15.9 Resilience: One Retry Layer. It
+
+00:29:15.131 --> 00:29:20.067
+traces the flow starting at A model call
+in your pipeline, moving through Does a
+
+00:29:20.067 --> 00:29:25.003
+gateway already retry and fail over?, and
+ending at Test the count on a scripted
+
+00:29:25.003 --> 00:29:28.643
+server. Notice how each step connects
+directly to the next.
+
+00:29:39.467 --> 00:29:43.883
+Remember the 9-request surprise: keep
+exactly one retry layer, allowlist
+
+00:29:43.883 --> 00:29:47.747
+transient faults only, and never let a
+fallback mask a bad key.
+
+00:29:48.900 --> 00:29:54.010
+When a composed pipeline succeeds with
+zero errors and outputs a wrong report,
+
+00:29:54.010 --> 00:29:58.858
+only a trace tree of spans reveals which
+step went empty. Yet Maya set her
+
+00:29:58.858 --> 00:30:03.771
+LangSmith key and still got an empty
+project because the tracing toggle was
+
+00:30:03.771 --> 00:30:08.946
+off. As SRE Daniel Reyes put it: a switch
+nobody tests is wrong in at least one
+
+00:30:08.946 --> 00:30:14.056
+environment. Verify tracing from inside
+the real service environment—and bring
+
+00:30:14.056 --> 00:30:19.166
+data owners into the room, because every
+trace exports copies of your customer
+
+00:30:19.166 --> 00:30:19.690
+tickets.
+
+00:30:20.500 --> 00:30:24.809
+Treat tracing as both an engineering
+switch to test and a data-sharing
+
+00:30:24.809 --> 00:30:26.040
+agreement to govern.
+
+00:30:36.533 --> 00:30:42.273
+Take a look at this diagram from the book
+on 15.10 Tracing with LangSmith. It traces
+
+00:30:42.273 --> 00:30:47.535
+the flow starting at sequence — REPORT.
+(empty body, moving through extract —
+
+00:30:47.535 --> 00:30:52.728
+None, and ending at Looks fine, means
+nothing. Notice how each step connects
+
+00:30:52.728 --> 00:30:54.163
+directly to the next.
+
+00:31:04.667 --> 00:31:09.318
+Take a look at this diagram from the book
+on 15.10 Tracing with LangSmith. It traces
+
+00:31:09.318 --> 00:31:13.969
+the flow starting at Log line — written by
+your code says — extract finished, moving
+
+00:31:13.969 --> 00:31:18.177
+through Holds what the author chose to
+print, and ending at First empty span
+
+00:31:18.177 --> 00:31:21.887
+names the step. Notice how each step
+connects directly to the next.
+
+00:31:32.400 --> 00:31:37.581
+Take a look at this diagram from the book
+on 15.10 Tracing with LangSmith. It traces
+
+00:31:37.581 --> 00:31:42.700
+the flow starting at nothing set, moving
+through off, no trace, and ending at older
+
+00:31:42.700 --> 00:31:46.770
+pair of names. Notice how each step
+connects directly to the next.
+
+00:31:57.267 --> 00:32:01.767
+Take a look at this diagram from the book
+on 15.10 Tracing with LangSmith. It traces
+
+00:32:01.767 --> 00:32:06.213
+the flow starting at A call you may want
+to see later, moving through May a copy of
+
+00:32:06.213 --> 00:32:10.553
+its data be held by a service?, and ending
+at Tag with ticket id and tenant, then
+
+00:32:10.553 --> 00:32:13.607
+ship. Notice how each step connects
+directly to the next.
+
+00:32:24.433 --> 00:32:29.141
+A tracing switch nobody tests is wrong in
+at least one environment—test it inside
+
+00:32:29.141 --> 00:32:33.093
+the real runtime, and treat trace export
+as a data-sharing decision.
+
+00:32:34.267 --> 00:32:39.715
+How did Maya's with_retry of three send
+nine requests to an overloaded provider,
+
+00:32:39.715 --> 00:32:41.077
+and what is the fix?
+
+00:32:48.467 --> 00:32:53.061
+Each of her three outer attempts triggered
+two quiet inner retries inside the
+
+00:32:53.061 --> 00:32:57.835
+provider SDK, multiplying into nine calls.
+Keep exactly one retry layer, disable
+
+00:32:57.835 --> 00:33:02.429
+inner retries, allowlist transient errors
+only, and let permanent faults fail
+
+00:33:02.429 --> 00:33:02.847
+loudly.
+
+00:33:04.033 --> 00:33:09.003
+On a quiet afternoon, Maya rewrote her
+4-step pipeline as plain Python functions
+
+00:33:09.003 --> 00:33:13.786
+with explicit non-empty checks and two
+lines of manual span logging. On all 6
+
+00:33:13.786 --> 00:33:18.818
+test questions—including the broken first
+step—plain Python matched the framework
+
+00:33:18.818 --> 00:33:23.912
+identically. Use LangChain only where its
+standard interfaces genuinely beat plain
+
+00:33:23.912 --> 00:33:28.944
+code; otherwise keep your own domain types
+at the edges behind a thin adapter and
+
+00:33:28.944 --> 00:33:33.478
+twin test so you never pay the entire
+migration bill on a day you did not
+
+00:33:33.478 --> 00:33:33.913
+choose.
+
+00:33:34.700 --> 00:33:39.627
+A team that never leaves pays a small
+adapter tax; a team without an exit pays
+
+00:33:39.627 --> 00:33:42.090
+everything at once on an unplanned day.
+
+00:33:52.600 --> 00:33:57.448
+Take a look at this diagram from the book
+on 15.11 When Not to Use LangChain. It
+
+00:33:57.448 --> 00:34:02.236
+traces the flow starting at Cost — runtime
+overhead 5 to 15 ms per step, moving
+
+00:34:02.236 --> 00:34:06.842
+through Dropped — no source, none
+measured, and ending at Kept — tracing, if
+
+00:34:06.842 --> 00:34:11.690
+the switch is on and tested. Notice how
+each step connects directly to the next.
+
+00:34:22.200 --> 00:34:27.930
+Take a look at this diagram from the book
+on 15.11 When Not to Use LangChain. It
+
+00:34:27.930 --> 00:34:34.018
+traces the flow starting at Step 1 returns
+None, moving through Legacy chain — passes
+
+00:34:34.018 --> 00:34:39.891
+None on, and ending at Stopped at extract
+— first empty span. Notice how each step
+
+00:34:39.891 --> 00:34:42.040
+connects directly to the next.
+
+00:34:52.533 --> 00:34:57.667
+Take a look at this diagram from the book
+on 15.11 When Not to Use LangChain. It
+
+00:34:57.667 --> 00:35:03.058
+traces the flow starting at A piece of the
+app, moving through Can you name what the
+
+00:35:03.058 --> 00:35:08.256
+library adds?, and ending at Keep the twin
+test running on a schedule. Notice how
+
+00:35:08.256 --> 00:35:10.823
+each step connects directly to the next.
+
+00:35:21.667 --> 00:35:26.510
+Never adopt a framework without an exit
+plan: name what it beats plain Python on,
+
+00:35:26.510 --> 00:35:30.217
+keep your own types at the edges, and
+maintain a thin adapter.
+
+00:35:31.400 --> 00:35:36.169
+Moving from fake scripts to hosted models
+brings two real problems. First, avoid
+
+00:35:36.169 --> 00:35:40.878
+scattering hard-coded model IDs across
+files—use init_chat_model driven by tier
+
+00:35:40.878 --> 00:35:45.766
+config. Second, handle structured message
+content blocks cleanly: when a reasoning
+
+00:35:45.766 --> 00:35:50.177
+model emits a signed thinking block
+alongside a tool call, you must return
+
+00:35:50.177 --> 00:35:54.230
+that assistant message completely
+unmodified on the next turn or the
+
+00:35:54.230 --> 00:35:59.059
+provider rejects the request. Test every
+serialiser and checkpointer to guarantee
+
+00:35:59.059 --> 00:36:00.370
+messages travel whole.
+
+00:36:01.167 --> 00:36:05.576
+Read through standard blocks, send
+messages back whole, and test every helper
+
+00:36:05.576 --> 00:36:07.237
+that touches message history.
+
+00:36:17.733 --> 00:36:22.653
+Take a look at this diagram from the book
+on Messages: the list is the interface. It
+
+00:36:22.653 --> 00:36:27.280
+traces the flow starting at content is a
+string plain text only, moving through
+
+00:36:27.280 --> 00:36:31.790
+contentblocks — one text block, and ending
+at Read through the view, keep the
+
+00:36:31.790 --> 00:36:35.363
+original. Notice how each step connects
+directly to the next.
+
+00:36:45.867 --> 00:36:51.321
+Take a look at this diagram from the book
+on The thinking-block rule, through the
+
+00:36:51.321 --> 00:36:56.507
+framework. It traces the flow starting at
+Reply — signed thinking, text, tool
+
+00:36:56.507 --> 00:37:01.759
+request, moving through Standard view —
+reasoning/text/toolcall, and ending at
+
+00:37:01.759 --> 00:37:07.147
+Simulated server — HTTP 400. Notice how
+each step connects directly to the next.
+
+00:37:17.633 --> 00:37:22.283
+Take a look at this diagram from the book
+on 15.12 Models and Messages:
+
+00:37:22.283 --> 00:37:27.130
+initchatmodel and Content Blocks. It
+traces the flow starting at Your code
+
+00:37:27.130 --> 00:37:32.304
+touches an AI message, moving through Does
+it store or change the content?, and
+
+00:37:32.304 --> 00:37:37.543
+ending at Safe to send back. Notice how
+each step connects directly to the next.
+
+00:37:48.033 --> 00:37:52.473
+Take a look at this diagram from the book
+on 15.12 Models and Messages:
+
+00:37:52.473 --> 00:37:57.413
+initchatmodel and Content Blocks. It
+traces the flow starting at A call needs a
+
+00:37:57.413 --> 00:38:02.728
+model, moving through Will the provider or
+tier change?, and ending at Test the round
+
+00:38:02.728 --> 00:38:07.543
+trip with a signed reply. Notice how each
+step connects directly to the next.
+
+00:38:18.367 --> 00:38:23.323
+Select models by tier via init_chat_model,
+read standard content blocks, and return
+
+00:38:23.323 --> 00:38:26.847
+assistant messages completely unmodified
+across tool turns.
+
+00:38:28.000 --> 00:38:33.290
+What did SRE Daniel Reyes teach Maya about
+LangSmith tracing switches and trace data?
+
+00:38:40.700 --> 00:38:45.333
+A switch nobody tests is wrong in at least
+one environment, so ask the real service
+
+00:38:45.333 --> 00:38:49.576
+process whether tracing is active. And
+remember every trace exports customer
+
+00:38:49.576 --> 00:38:52.200
+tickets, making it a data-sharing decision
+too.
+
+00:38:53.400 --> 00:38:58.221
+Maya's agent loop had accumulated five
+cross-cutting rules—call caps, overload
+
+00:38:58.221 --> 00:39:02.794
+retries, history compression, email
+masking, and human refund approval—all
+
+00:39:02.794 --> 00:39:07.924
+bolted on as ad-hoc `if` statements until
+nobody dared edit the file. LangChain 1.x
+
+00:39:07.924 --> 00:39:12.807
+middleware moves those policies into
+ordered hooks around model and tool calls.
+
+00:39:12.807 --> 00:39:17.628
+Always read your middleware list in exact
+execution order, never split a tool-
+
+00:39:17.628 --> 00:39:21.831
+call/tool-result pair during
+summarisation, and check which defaults
+
+00:39:21.831 --> 00:39:24.550
+return a message quietly instead of
+raising.
+
+00:39:25.333 --> 00:39:30.060
+Ordered middleware keeps cross-cutting
+controls auditable—just pin versions and
+
+00:39:30.060 --> 00:39:32.333
+verify quiet-return defaults in tests.
+
+00:39:42.833 --> 00:39:47.361
+Take a look at this diagram from the book
+on Hooks, and the order they run in. It
+
+00:39:47.361 --> 00:39:51.609
+traces the flow starting at before A,
+moving through before B, and ending at
+
+00:39:51.609 --> 00:39:54.963
+leave A. Notice how each step connects
+directly to the next.
+
+00:40:05.467 --> 00:40:10.259
+Take a look at this diagram from the book
+on 15.13 Middleware: Limits, Retries,
+
+00:40:10.259 --> 00:40:14.809
+Approval, Masking. It traces the flow
+starting at Stop after N model calls,
+
+00:40:14.809 --> 00:40:19.783
+moving through beforemodel, and ending at
+tool step. Notice how each step connects
+
+00:40:19.783 --> 00:40:21.057
+directly to the next.
+
+00:40:31.567 --> 00:40:35.961
+Take a look at this diagram from the book
+on 15.13 Middleware: Limits, Retries,
+
+00:40:35.961 --> 00:40:40.022
+Approval, Masking. It traces the flow
+starting at Retry outside, fallback
+
+00:40:40.022 --> 00:40:44.639
+inside, moving through Primary 1 request,
+fallback 1 request, and ending at Primary
+
+00:40:44.639 --> 00:40:49.257
+3 requests, fallback 1 request. Notice how
+each step connects directly to the next.
+
+00:40:59.767 --> 00:41:04.084
+Take a look at this diagram from the book
+on Summarising a long history without
+
+00:41:04.084 --> 00:41:08.184
+cutting a pair. It traces the flow
+starting at 24 messages, 222 toy tokens,
+
+00:41:08.184 --> 00:41:12.829
+moving through Keep the last 6, and ending
+at Provider sees a result with no request.
+
+00:41:12.829 --> 00:41:15.617
+Notice how each step connects directly to
+the next.
+
+00:41:26.100 --> 00:41:31.498
+Take a look at this diagram from the book
+on 15.13 Middleware: Limits, Retries,
+
+00:41:31.498 --> 00:41:36.622
+Approval, Masking. It traces the flow
+starting at Model asks — lookup, then
+
+00:41:36.622 --> 00:41:41.952
+refund 40, moving through lookup runs
+unattended, and ending at Model sees the
+
+00:41:41.952 --> 00:41:46.940
+result and says done. Notice how each step
+connects directly to the next.
+
+00:41:57.433 --> 00:42:02.232
+Take a look at this diagram from the book
+on 15.13 Middleware: Limits, Retries,
+
+00:42:02.232 --> 00:42:06.848
+Approval, Masking. It traces the flow
+starting at A new rule arrives, moving
+
+00:42:06.848 --> 00:42:12.011
+through Does it change what the agent does
+next?, and ending at Test it with a script
+
+00:42:12.011 --> 00:42:16.323
+that makes it fire. Notice how each step
+connects directly to the next.
+
+00:42:27.167 --> 00:42:31.549
+Pull cross-cutting rules out of your agent
+loop into ordered middleware—protecting
+
+00:42:31.549 --> 00:42:35.237
+tool-call pairs during summarisation and
+testing every quiet default.
+
+00:42:36.400 --> 00:42:41.452
+An unmaintained prototype notebook breaks
+on line 1 not because the model died, but
+
+00:42:41.452 --> 00:42:46.077
+because unpinned packages moved underneath
+it. Replace panic rewrites with a
+
+00:42:46.077 --> 00:42:51.250
+repeatable four-step plan: audit and count
+every moved import, write down your pinned
+
+00:42:51.250 --> 00:42:55.754
+version ranges explicitly, make
+deprecation warnings fail your CI build so
+
+00:42:55.754 --> 00:43:00.623
+drift cannot accumulate silently, and
+migrate behind a feature flag with a named
+
+00:43:00.623 --> 00:43:04.640
+owner. Deprecated means you have a
+runway—use it on your schedule.
+
+00:43:05.433 --> 00:43:09.393
+Count it, pin it, gate it, and bridge it
+behind a flag with an owner.
+
+00:43:19.900 --> 00:43:24.820
+Take a look at this diagram from the book
+on What the policy promises, and what it
+
+00:43:24.820 --> 00:43:29.440
+does not. It traces the flow starting at
+Feature works, moving through Marked
+
+00:43:29.440 --> 00:43:34.000
+deprecated — warning, still works, and
+ending at New path in place, old path
+
+00:43:34.000 --> 00:43:37.600
+deleted. Notice how each step connects
+directly to the next.
+
+00:43:48.100 --> 00:43:53.532
+Take a look at this diagram from the book
+on 15.14 Migration and Version Policy. It
+
+00:43:53.532 --> 00:43:58.898
+traces the flow starting at Eight lines
+scanned, moving through 1 line — no change
+
+00:43:58.898 --> 00:44:03.807
+import os, and ending at 1 legacy —
+bridge, then exit. Notice how each step
+
+00:44:03.807 --> 00:44:05.770
+connects directly to the next.
+
+00:44:16.267 --> 00:44:21.314
+Take a look at this diagram from the book
+on 15.14 Migration and Version Policy. It
+
+00:44:21.314 --> 00:44:26.361
+traces the flow starting at What are you
+shipping?, moving through requirements — a
+
+00:44:26.361 --> 00:44:31.287
+range such as ~=1.4, and ending at Weekly
+— regenerate the lock on a branch, read
+
+00:44:31.287 --> 00:44:34.997
+the diff. Notice how each step connects
+directly to the next.
+
+00:44:45.833 --> 00:44:50.366
+Turn LangChain upgrades into routine
+engineering: count old imports, pin
+
+00:44:50.366 --> 00:44:54.899
+ranges, fail CI on new deprecation
+warnings, and migrate behind an owned
+
+00:44:54.899 --> 00:44:55.213
+flag.
+
+00:44:56.367 --> 00:45:00.587
+What is the signed thinking-block rule
+when calling tools with a reasoning model?
+
+00:45:08.000 --> 00:45:12.437
+You must send the assistant message and
+its signed thinking block back completely
+
+00:45:12.437 --> 00:45:16.928
+unmodified with the tool result, or the
+provider rejects the next turn. Test every
+
+00:45:16.928 --> 00:45:20.050
+checkpointer and trimmer to ensure blocks
+survive intact.
+
+00:45:21.267 --> 00:45:25.608
+Knowing where LangChain ends is just as
+important as knowing where it starts.
+
+00:45:25.608 --> 00:45:29.950
+Always name the shape of the work first—a
+straight line, a branched router, a
+
+00:45:29.950 --> 00:45:34.347
+bounded tool loop, or durable multi-step
+state—and pick the smallest tool that
+
+00:45:34.347 --> 00:45:38.632
+fits, ending every branch by counting
+model calls and testing against a fake
+
+00:45:38.632 --> 00:45:43.256
+model. When a workflow must pause for a
+human, survive a crash, and resume cleanly
+
+00:45:43.256 --> 00:45:47.372
+across turns, a linear pipe is no longer
+enough—that is where Chapter 16,
+
+00:45:47.372 --> 00:45:48.387
+LangGraph, begins.
+
+00:45:49.200 --> 00:45:54.341
+Take one open question into Chapter 16:
+how do you keep an AI run alive across a
+
+00:45:54.341 --> 00:45:56.140
+pause, a crash, and a human?
+
+00:46:06.633 --> 00:46:11.590
+Take a look at this diagram from the book
+on 15.15 Where LangChain Ends: Rooms,
+
+00:46:11.590 --> 00:46:16.798
+Graphs and the Next Chapter. It traces the
+flow starting at Eight questions, moving
+
+00:46:16.798 --> 00:46:21.944
+through Lexical only 6 of 8, 1 call, and
+ending at Lesson — no question here needs
+
+00:46:21.944 --> 00:46:26.273
+the lexical room. Notice how each step
+connects directly to the next.
+
+00:46:36.767 --> 00:46:42.219
+Take a look at this diagram from the book
+on 15.15 Where LangChain Ends: Rooms,
+
+00:46:42.219 --> 00:46:47.948
+Graphs and the Next Chapter. It traces the
+flow starting at One chain 1 model call,
+
+00:46:47.948 --> 00:46:53.814
+moving through Chain with retry 1 call, no
+failure, and ending at Rule — n tool calls
+
+00:46:53.814 --> 00:46:58.577
+make n + 1 calls. Notice how each step
+connects directly to the next.
+
+00:47:09.067 --> 00:47:13.605
+Take a look at this diagram from the book
+on Designing the exit. It traces the flow
+
+00:47:13.605 --> 00:47:17.924
+starting at Does one pass through the
+steps answer it?, moving through Keep the
+
+00:47:17.924 --> 00:47:22.025
+pipe or plain functions, and ending at
+Test with a fake model and count the
+
+00:47:22.025 --> 00:47:25.197
+calls. Notice how each step connects
+directly to the next.
+
+00:47:36.033 --> 00:47:41.053
+Pick the smallest tool that holds the
+shape of your work, test every branch with
+
+00:47:41.053 --> 00:47:46.323
+a fake model, and carry durable pauses and
+crash recovery into Chapter 16 LangGraph.
+
+00:47:47.500 --> 00:47:52.603
+Running from October 2022 through
+LangChain 1.0 in October 2025 to package
+
+00:47:52.603 --> 00:47:58.119
+releases verified on 24 October 2026, this
+dated register keeps perishable shelf
+
+00:47:58.119 --> 00:48:03.360
+labels cleanly separated from verified bug
+fixes. Deprecated features remain
+
+00:48:03.360 --> 00:48:08.738
+supported across 1.x while breaking
+removals wait for 2.0—giving teams a clear
+
+00:48:08.738 --> 00:48:11.910
+runway when they pin ranges and gate
+warnings.
+
+00:48:12.700 --> 00:48:17.351
+Keep your own dated dependency table so
+every upgrade is an intentional calendar
+
+00:48:17.351 --> 00:48:17.700
+event.
+
+00:48:28.200 --> 00:48:32.912
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:48:32.912 --> 00:48:37.681
+flow starting at A claim that aged, moving
+through A name that is gone, and ending at
+
+00:48:37.681 --> 00:48:42.225
+Cure — read the default off the object.
+Notice how each step connects directly to
+
+00:48:42.225 --> 00:48:42.730
+the next.
+
+00:48:53.233 --> 00:48:57.495
+Take a look at this diagram from the book
+on The pattern across the record. It
+
+00:48:57.495 --> 00:49:01.867
+traces the flow starting at A fact you
+want to design on, moving through Did you
+
+00:49:01.867 --> 00:49:06.074
+read it on your own day?, and ending at
+Adopt, with a test that fails when it
+
+00:49:06.074 --> 00:49:09.243
+moves. Notice how each step connects
+directly to the next.
+
+00:49:20.067 --> 00:49:24.774
+LangChain 1.x gives a stable runway—read
+the live registry on your own day and keep
+
+00:49:24.774 --> 00:49:27.837
+perishable package names separate from
+durable habits.
+
+00:49:29.000 --> 00:49:34.056
+What five cross-cutting agent rules belong
+in LangChain 1.x middleware, and what must
+
+00:49:34.056 --> 00:49:35.960
+history summarisation never cut?
+
+00:49:43.367 --> 00:49:48.136
+Model-call limits, retries and fallbacks,
+history summarisation, PII masking, and
+
+00:49:48.136 --> 00:49:52.670
+human approvals. And summarisation must
+never split a tool call away from its
+
+00:49:52.670 --> 00:49:53.907
+matching tool result.
+
+00:49:55.100 --> 00:49:59.753
+Across real production reviews, composed
+AI apps fail in four predictable ways:
+
+00:49:59.753 --> 00:50:04.288
+trusting a pipe to check its joins,
+setting a retriever parameter never read,
+
+00:50:04.288 --> 00:50:08.940
+stacking hidden retry layers, and never
+testing whether tracing was actually on
+
+00:50:08.940 --> 00:50:13.416
+until after an incident. Standardise those
+four engineering questions before
+
+00:50:13.416 --> 00:50:18.010
+standardising any framework, and write the
+date and owner beside every answer.
+
+00:50:18.800 --> 00:50:23.206
+These four small habits survive every
+minor release—and set up Chapter 16's
+
+00:50:23.206 --> 00:50:24.440
+durable state graphs.
+
+00:50:34.933 --> 00:50:39.278
+Take a look at this diagram from the book
+on Governance in one picture. It traces
+
+00:50:39.278 --> 00:50:43.784
+the flow starting at A proposed change to
+a pipeline, moving through Is the shape of
+
+00:50:43.784 --> 00:50:48.183
+the work named?, and ending at Sign, with
+the twin test in the same change. Notice
+
+00:50:48.183 --> 00:50:50.543
+how each step connects directly to the
+next.
+
+00:51:01.367 --> 00:51:06.051
+Standardise the engineering questions
+before standardising the framework—named
+
+00:51:06.051 --> 00:51:10.916
+join checks, one retry layer, a tested
+tracing switch, and a written exit survive
+
+00:51:10.916 --> 00:51:11.757
+every release.
+
+00:51:12.933 --> 00:51:17.412
+Chapter 15 provides 30 interview
+questions—6 per level from L1 to
+
+00:51:17.412 --> 00:51:23.200
+L5—grounded in the deterministic kit of 16
+dispute tickets, 6 policy passages, and 6
+
+00:51:23.200 --> 00:51:28.781
+labelled questions. The unifying thread
+across every level is proof by execution:
+
+00:51:28.781 --> 00:51:34.499
+whether auditing a pipe, a retry count, a
+pod checkpointer, or a version pin, prove
+
+00:51:34.499 --> 00:51:38.013
+it with a run instead of trusting a clean
+sentence.
+
+00:51:39.133 --> 00:51:42.982
+Across all 30 LangChain interview
+questions, never trust a clean
+
+00:51:42.982 --> 00:51:47.493
+sentence—prove every join, threshold,
+retry count, and exit with a runnable
+
+00:51:47.493 --> 00:51:47.793
+test.
+
+00:51:48.967 --> 00:51:54.487
+Every exercise runs completely offline in
+Python 3.10 or later with numpy over 16
+
+00:51:54.487 --> 00:52:00.213
+dispute tickets, 6 policy passages, and 6
+labelled questions. Reproducing the silent
+
+00:52:00.213 --> 00:52:05.733
+empty join, the ignored 0.75 threshold,
+the 9-request retry storm, and the plain-
+
+00:52:05.733 --> 00:52:10.845
+Python twin test cements every lesson—and
+carries straight into Chapter 16,
+
+00:52:10.845 --> 00:52:11.527
+LangGraph.
+
+00:52:12.333 --> 00:52:16.070
+Run all 10 exercises and keep your 20
+files as your composition regression
+
+00:52:16.070 --> 00:52:16.373
+suite.
+
+00:52:26.867 --> 00:52:31.524
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:52:31.524 --> 00:52:36.125
+at Run the starter it prints a baseline,
+moving through Make your change below the
+
+00:52:36.125 --> 00:52:40.782
+marker line, and ending at Next exercise.
+Notice how each step connects directly to
+
+00:52:40.782 --> 00:52:41.287
+the next.
+
+00:52:51.800 --> 00:52:56.707
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:52:56.707 --> 00:53:01.377
+at A starter of Chapter 13 or Chapter 14,
+moving through Does it define its own
+
+00:53:01.377 --> 00:53:05.988
+Retriever with retrieve?, and ending at
+Report SAME or DIFF and the calls that
+
+00:53:05.988 --> 00:53:09.830
+went through. Notice how each step
+connects directly to the next.
+
+00:53:20.667 --> 00:53:25.640
+Run the 10 offline exercises on the
+16-ticket kit—keeping the exact same habit
+
+00:53:25.640 --> 00:53:29.147
+for Chapter 16: always inspect what each
+step returned.
+
+00:53:30.300 --> 00:53:35.583
+Chapter 15 reframes LangChain in one
+sentence: a framework gives you a standard
+
+00:53:35.583 --> 00:53:40.464
+tray and interchangeable parts, while
+leaving the looking inside the tray
+
+00:53:40.464 --> 00:53:45.813
+entirely to you. Put named checks at every
+join, keep one retry layer, test your
+
+00:53:45.813 --> 00:53:51.363
+tracing switch, and maintain a clean exit.
+Because a linear pipe cannot pause for a
+
+00:53:51.363 --> 00:53:56.646
+human or recover mid-run from a crash,
+Chapter 16, LangGraph, takes your agent,
+
+00:53:56.646 --> 00:53:59.120
+threads, and rooms to the next level.
+
+00:53:59.933 --> 00:54:04.789
+Look inside the tray, ask how you know,
+and step cleanly into Chapter 16
+
+00:54:04.789 --> 00:54:05.463
+LangGraph.
+
+00:54:15.967 --> 00:54:21.227
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:54:21.227 --> 00:54:26.488
+starting at Name the joins a check where a
+missing value could pass, moving through
+
+00:54:26.488 --> 00:54:31.622
+Date the stack a range, a lock file, a
+date on each, and ending at Name the room,
+
+00:54:31.622 --> 00:54:36.756
+then the tool — the graphs of the next.
+Notice how each step connects directly to
+
+00:54:36.756 --> 00:54:37.327
+the next.
+
+00:54:48.167 --> 00:54:52.669
+Carry one habit into Chapter 16: look
+inside the tray at every join, prove it
+
+00:54:52.669 --> 00:54:56.177
+with a run, and bring your threads and
+tools into LangGraph.
+
+00:54:57.333 --> 00:55:02.313
+Where does LangChain stop being the right
+tool and Chapter 16 LangGraph take over?
+
+00:55:09.700 --> 00:55:15.139
+LangChain ends where a linear pipe can no
+longer pause for a human, survive a crash,
+
+00:55:15.139 --> 00:55:20.383
+or hold durable loop state—that is where
+Chapter 16 LangGraph begins. Always pick
+
+00:55:20.383 --> 00:55:23.620
+the smallest tool that fits the shape of
+the work.
+
+00:55:24.833 --> 00:55:29.616
+Appendix 15A preserves the earlier
+LangChain 0.x chapter—including LLMChain,
+
+00:55:29.616 --> 00:55:34.651
+SequentialChain, and AgentExecutor—so
+nothing disappears between editions. Treat
+
+00:55:34.651 --> 00:55:39.308
+its numbers and imports strictly as
+historical sketches, while keeping its
+
+00:55:39.308 --> 00:55:44.343
+three timeless lessons: start simple,
+externalise state, and trace from day one.
+
+00:55:45.467 --> 00:55:50.133
+Keep Appendix 15A as a historical archive
+of LangChain 0.x while building
+
+00:55:50.133 --> 00:55:53.137
+exclusively on the main chapter's 1.x
+patterns.
+
+00:55:54.300 --> 00:55:59.666
+Appendix 15B isolates every fast-moving
+fact checked on 24 October 2026 so main-
+
+00:55:59.666 --> 00:56:04.965
+chapter code references only TIER_SMALL
+and TIER_LARGE from the environment. It
+
+00:56:04.965 --> 00:56:10.063
+records documented OpenAI snapshot
+shutdowns on 14 January 2027, Python 3.10
+
+00:56:10.063 --> 00:56:15.227
+end of life on 1 October 2026, observed
+package versions, and LangChain's 1.x
+
+00:56:15.227 --> 00:56:20.124
+deprecation runway—never prices. Always
+re-check these tables on your own
+
+00:56:20.124 --> 00:56:21.130
+deployment day.
+
+00:56:22.267 --> 00:56:26.462
+Reference TIER_SMALL and TIER_LARGE in
+code, isolate perishable model IDs and
+
+00:56:26.462 --> 00:56:30.277
+shutdown dates in Appendix 15B, and re-
+verify on your own deploy day.
+
+00:56:31.433 --> 00:56:36.670
+Lock Chapter 15 in with T-R-A-C-E: Tray
+checks, Retry once, Active switch,
+
+00:56:36.670 --> 00:56:42.260
+Complete state, Exit ready. Picture a
+sorting-office conveyor belt with a named
+
+00:56:42.260 --> 00:56:47.992
+inspection gate at every desk so an empty
+tray never produces policy P9, a single
+
+00:56:47.992 --> 00:56:53.866
+retry counter preventing 3 times 3 equals
+9 storms, a tested glowing trace lamp, an
+
+00:56:53.866 --> 00:56:59.669
+external thread cabinet outside the pods
+keeping signed thinking blocks whole, and
+
+00:56:59.669 --> 00:57:05.047
+a tested exit door back to plain Python.
+One sentence sums up the chapter: a
+
+00:57:05.047 --> 00:57:10.283
+framework carries the tray; your boundary
+checks verify what is inside it.
+
+00:57:10.900 --> 00:57:16.052
+Close your eyes and say T-R-A-C-E
+back—Tray checks, Retry once, Active
+
+00:57:16.052 --> 00:57:21.792
+switch, Complete state, Exit ready—and
+remember: look inside the tray at every
+
+00:57:21.792 --> 00:57:22.160
+join.
