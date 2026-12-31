@@ -1,0 +1,1061 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.108
+Welcome to Chapter 40: Federated Learning
+for Enterprise AI. Across 23 sections and
+
+00:00:06.108 --> 00:00:11.649
+all 55 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.649 --> 00:00:17.190
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.190 --> 00:00:17.460
+end.
+
+00:00:17.967 --> 00:00:22.691
+Chapter 40 opens with Maya Chen facing
+three business units that need one model
+
+00:00:22.691 --> 00:00:24.187
+without pooling raw data.
+
+00:00:25.000 --> 00:00:29.684
+Follow this diagram to see how 40.0 The
+Story That Frames This Chapter learns
+
+00:00:29.684 --> 00:00:32.300
+across silos without centralizing raw
+data.
+
+00:00:42.800 --> 00:00:46.956
+Take a look at this diagram from the book
+on 40.0 The Story That Frames This
+
+00:00:46.956 --> 00:00:51.277
+Chapter. It traces the flow starting at
+Cards may not leave any kitchen, moving
+
+00:00:51.277 --> 00:00:55.761
+through Is a cheaper way possible?, and
+ending at Shared model, cards never moved.
+
+00:00:55.761 --> 00:00:58.550
+Notice how each step connects directly to
+the next.
+
+00:01:09.067 --> 00:01:13.772
+Take a look at this diagram from the book
+on What went wrong, in plain language. It
+
+00:01:13.772 --> 00:01:18.250
+traces the flow starting at Records may
+not be pooled, moving through Federate,
+
+00:01:18.250 --> 00:01:22.615
+after weighing the alternatives, 40.1, and
+ending at Shapes and cost, against
+
+00:01:22.615 --> 00:01:26.527
+central, 40.9-10. Notice how each step
+connects directly to the next.
+
+00:01:37.367 --> 00:01:41.829
+Never federate out of curiosity—verify law
+and alternatives before keeping data
+
+00:01:41.829 --> 00:01:42.507
+distributed.
+
+00:01:43.667 --> 00:01:47.466
+The quick-reference table defines core
+enterprise federated learning terms
+
+00:01:47.466 --> 00:01:47.877
+cleanly.
+
+00:01:49.000 --> 00:01:53.149
+Keep statistical drift, privacy budgets,
+and cryptographic masking clearly
+
+00:01:53.149 --> 00:01:53.710
+separated.
+
+00:01:54.867 --> 00:01:58.789
+Chapter 40's two overview diagrams
+organize the entire federated learning
+
+00:01:58.789 --> 00:01:59.327
+blueprint.
+
+00:02:00.133 --> 00:02:04.100
+Follow this diagram to see how Chapter
+Diagrams learns across silos without
+
+00:02:04.100 --> 00:02:05.263
+centralizing raw data.
+
+00:02:15.767 --> 00:02:19.928
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:02:19.928 --> 00:02:23.885
+starting at Should we federate?, moving
+through 7 sites — 100.00 percent of a
+
+00:02:23.885 --> 00:02:27.738
+round; 1 million phones, and ending at
+Each number is declared, not a field
+
+00:02:27.738 --> 00:02:31.027
+measurement. Notice how each step connects
+directly to the next.
+
+00:02:41.867 --> 00:02:46.388
+Read both diagrams together to connect
+cryptographic privacy, statistical drift,
+
+00:02:46.388 --> 00:02:46.897
+and cost.
+
+00:02:48.067 --> 00:02:53.018
+Section 40.1 walks the decision tree
+deciding when federation beats simpler
+
+00:02:53.018 --> 00:02:53.877
+alternatives.
+
+00:02:54.667 --> 00:02:58.517
+Follow this diagram to see how 40.1 When
+to Federate: Silos, Law and the
+
+00:02:58.517 --> 00:03:01.887
+Alternatives learns across silos without
+centralizing raw data.
+
+00:03:12.400 --> 00:03:18.035
+Take a look at this diagram from the book
+on 40.1 When to Federate: Silos, Law and
+
+00:03:18.035 --> 00:03:23.120
+the Alternatives. It traces the flow
+starting at Cross-silo 7 to 20 sites,
+
+00:03:23.120 --> 00:03:28.686
+moving through Every site in every round
+100.00 percent, and ending at Seen after
+
+00:03:28.686 --> 00:03:34.390
+100 rounds 63.4 or 4.9 percent. Notice how
+each step connects directly to the next.
+
+00:03:44.900 --> 00:03:49.940
+Take a look at this diagram from the book
+on 40.1 When to Federate: Silos, Law and
+
+00:03:49.940 --> 00:03:54.735
+the Alternatives. It traces the flow
+starting at 10 rounds 776 devices, moving
+
+00:03:54.735 --> 00:03:59.775
+through 50 rounds 1851 devices, and ending
+at 3 times or more 1994 devices. Notice
+
+00:03:59.775 --> 00:04:02.480
+how each step connects directly to the
+next.
+
+00:04:13.300 --> 00:04:17.090
+The decision to federate comes before the
+choice of federated algorithm.
+
+00:04:18.267 --> 00:04:22.787
+Section 40.2 shows how round weighting
+shapes which sites benefit from FedAvg.
+
+00:04:23.600 --> 00:04:27.979
+Follow this diagram to see how 40.2
+Federated Averaging: One Round, Weighted
+
+00:04:27.979 --> 00:04:30.860
+learns across silos without centralizing
+raw data.
+
+00:04:41.367 --> 00:04:46.224
+Take a look at this diagram from the book
+on 40.2 Federated Averaging: One Round,
+
+00:04:46.224 --> 00:04:51.321
+Weighted. It traces the flow starting at 7
+sites 12000 down to 100, moving through By
+
+00:04:51.321 --> 00:04:55.819
+examples top site 58.8 percent 2.48
+effective sites, and ending at Distance
+
+00:04:55.819 --> 00:04:59.297
+0.460. Notice how each step connects
+directly to the next.
+
+00:05:09.800 --> 00:05:15.116
+Take a look at this diagram from the book
+on 40.2 Federated Averaging: One Round,
+
+00:05:15.116 --> 00:05:20.497
+Weighted. It traces the flow starting at
+Start — w = 0.50, moving through Finance,
+
+00:05:20.497 --> 00:05:25.813
+5000 examples returns 0.62, and ending at
+Equal weights would give 0.550 instead.
+
+00:05:25.813 --> 00:05:29.160
+Notice how each step connects directly to
+the next.
+
+00:05:40.000 --> 00:05:43.820
+How the server weights updates decides
+whose data the global model actually
+
+00:05:43.820 --> 00:05:44.380
+speaks for.
+
+00:05:45.533 --> 00:05:52.153
+Section 40.3 tests FedAvg, FedProx, and
+SCAFFOLD across skewed client mixtures.
+
+00:05:52.967 --> 00:05:57.997
+Follow this diagram to see how 40.3 Skewed
+Data: Client Drift, FedProx and SCAFFOLD
+
+00:05:57.997 --> 00:06:01.027
+learns across silos without centralizing
+raw data.
+
+00:06:11.533 --> 00:06:16.890
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:06:16.890 --> 00:06:21.972
+traces the flow starting at Site's own
+gradient a times (v minus c, moving
+
+00:06:21.972 --> 00:06:27.672
+through FedAvg no change, and ending at 20
+steps — 0.0000 2 vectors a round. Notice
+
+00:06:27.672 --> 00:06:30.693
+how each step connects directly to the
+next.
+
+00:06:41.200 --> 00:06:45.926
+Take a look at this diagram from the book
+on 40.3 Skewed Data: Client Drift, FedProx
+
+00:06:45.926 --> 00:06:50.483
+and SCAFFOLD. It traces the flow starting
+at Sites look different, moving through
+
+00:06:50.483 --> 00:06:54.928
+Per-site gap or skewed class mix?, and
+ending at Fine-tune per site or per-site
+
+00:06:54.928 --> 00:06:58.360
+adapters. Notice how each step connects
+directly to the next.
+
+00:07:08.867 --> 00:07:15.465
+Take a look at this diagram from the book
+on 40.3 Skewed Data: Client Drift, FedProx
+
+00:07:15.465 --> 00:07:21.984
+and SCAFFOLD. It traces the flow starting
+at Own optima 0.0, 2.0, -3.0, 5.0, moving
+
+00:07:21.984 --> 00:07:28.032
+through Pooled optimum 1.340 by examples,
+curvature, and ending at 20 steps —
+
+00:07:28.032 --> 00:07:32.667
+0.7263. Notice how each step connects
+directly to the next.
+
+00:07:43.500 --> 00:07:48.111
+When site distributions differ sharply,
+limit local steps and tether updates
+
+00:07:48.111 --> 00:07:48.960
+against drift.
+
+00:07:50.133 --> 00:07:53.953
+Why do too many local steps hurt skewed
+federated sites?
+
+00:08:01.367 --> 00:08:05.854
+Sites drift toward their own skewed data
+mixes, pulling the global average off
+
+00:08:05.854 --> 00:08:06.257
+course.
+
+00:08:07.467 --> 00:08:12.627
+Section 40.4 prices update sizes and
+upload times across links and compression
+
+00:08:12.627 --> 00:08:13.157
+methods.
+
+00:08:13.967 --> 00:08:17.952
+Follow this diagram to see how 40.4 The
+Bytes of an Update: Compression and
+
+00:08:17.952 --> 00:08:21.087
+Adapters learns across silos without
+centralizing raw data.
+
+00:08:31.600 --> 00:08:37.134
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:08:37.134 --> 00:08:42.881
+traces the flow starting at One update,
+one 10 Mbit/s uplink, moving through Full
+
+00:08:42.881 --> 00:08:48.770
+weights 22400 s, and ending at Adapters, 8
+bits 13 s. Notice how each step connects
+
+00:08:48.770 --> 00:08:50.260
+directly to the next.
+
+00:09:00.767 --> 00:09:05.266
+Take a look at this diagram from the book
+on 40.4 The Bytes of an Update:
+
+00:09:05.266 --> 00:09:10.259
+Compression and Adapters. It traces the
+flow starting at Upload seconds, from F4,
+
+00:09:10.259 --> 00:09:14.944
+moving through Upload longer than the
+round's compute?, and ending at 8 bits
+
+00:09:14.944 --> 00:09:19.937
+plus top-k, measure accuracy. Notice how
+each step connects directly to the next.
+
+00:09:30.433 --> 00:09:34.939
+Take a look at this diagram from the book
+on 40.4 The Bytes of an Update:
+
+00:09:34.939 --> 00:09:40.001
+Compression and Adapters. It traces the
+flow starting at Dense update 10000 values
+
+00:09:40.001 --> 00:09:45.124
+x 4 bytes 40000 bytes, moving through Keep
+the 100 largest 1 percent, and ending at
+
+00:09:45.124 --> 00:09:49.383
+80 times smaller. Notice how each step
+connects directly to the next.
+
+00:10:00.233 --> 00:10:04.869
+Compress or adapt updates to fit real site
+links without forgetting to measure
+
+00:10:04.869 --> 00:10:05.403
+accuracy.
+
+00:10:06.567 --> 00:10:11.700
+Section 40.5 tracks clipping, calibrated
+noise, and cumulative epsilon across
+
+00:10:11.700 --> 00:10:12.167
+rounds.
+
+00:10:12.967 --> 00:10:17.308
+Follow this diagram to see how 40.5
+Differential Privacy: Clipping, Noise and
+
+00:10:17.308 --> 00:10:20.747
+an Epsilon learns across silos without
+centralizing raw data.
+
+00:10:31.233 --> 00:10:36.498
+Take a look at this diagram from the book
+on 40.5 Differential Privacy: Clipping,
+
+00:10:36.498 --> 00:10:41.828
+Noise and an Epsilon. It traces the flow
+starting at 10 clients noise 10.000 ratio
+
+00:10:41.828 --> 00:10:46.963
+13.768, moving through 100 clients noise
+1.000 ratio 1.377, and ending at Noise
+
+00:10:46.963 --> 00:10:51.253
+equals signal. Notice how each step
+connects directly to the next.
+
+00:11:01.767 --> 00:11:06.277
+Take a look at this diagram from the book
+on 40.5 Differential Privacy: Clipping,
+
+00:11:06.277 --> 00:11:10.676
+Noise and an Epsilon. It traces the flow
+starting at Server trusted with single
+
+00:11:10.676 --> 00:11:15.242
+updates?, moving through Central DP clip
+and noise at server, and ending at Report
+
+00:11:15.242 --> 00:11:19.586
+epsilon, delta, unit and accountant.
+Notice how each step connects directly to
+
+00:11:19.586 --> 00:11:20.087
+the next.
+
+00:11:30.933 --> 00:11:35.079
+Treat epsilon as a finite, non-renewable
+budget across the entire lifetime of
+
+00:11:35.079 --> 00:11:35.563
+training.
+
+00:11:36.733 --> 00:11:41.793
+Section 40.6 shows how pairwise masks hide
+individual updates and handle dropouts.
+
+00:11:42.600 --> 00:11:47.546
+Follow this diagram to see how 40.6 Secure
+Aggregation: Masks the Server Cannot Read
+
+00:11:47.546 --> 00:11:50.490
+learns across silos without centralizing
+raw data.
+
+00:12:01.000 --> 00:12:06.175
+Take a look at this diagram from the book
+on 40.6 Secure Aggregation: Masks the
+
+00:12:06.175 --> 00:12:11.481
+Server Cannot Read. It traces the flow
+starting at Threat, moving through Curious
+
+00:12:11.481 --> 00:12:16.525
+server reads one update, and ending at
+Mutual TLS (40.9. Notice how each step
+
+00:12:16.525 --> 00:12:18.490
+connects directly to the next.
+
+00:12:29.000 --> 00:12:34.075
+Take a look at this diagram from the book
+on 40.6 Secure Aggregation: Masks the
+
+00:12:34.075 --> 00:12:38.829
+Server Cannot Read. It traces the flow
+starting at May the server read one
+
+00:12:38.829 --> 00:12:44.162
+update?, moving through Is the sum itself
+too revealing?, and ending at Then add DP
+
+00:12:44.162 --> 00:12:48.980
+and robust aggregation. Notice how each
+step connects directly to the next.
+
+00:12:59.800 --> 00:13:04.501
+Pair DP with secure aggregation when sites
+do not want the coordinator reading raw
+
+00:13:04.501 --> 00:13:04.960
+updates.
+
+00:13:06.133 --> 00:13:11.182
+Section 40.7 tests four aggregation rules
+against poisoned updates and inspects
+
+00:13:11.182 --> 00:13:11.693
+leakage.
+
+00:13:12.500 --> 00:13:17.247
+Follow this diagram to see how 40.7
+Attacks and Defences: Leakage, Poisoning,
+
+00:13:17.247 --> 00:13:21.500
+Robust Aggregation learns across silos
+without centralizing raw data.
+
+00:13:32.000 --> 00:13:37.442
+Take a look at this diagram from the book
+on 40.7 Attacks and Defences: Leakage,
+
+00:13:37.442 --> 00:13:43.087
+Poisoning, Robust Aggregation. It traces
+the flow starting at Mean 0.600 at f of 2,
+
+00:13:43.087 --> 00:13:48.529
+moving through Bends 0.3 a poisoner, and
+ending at Fails if outvoted. Notice how
+
+00:13:48.529 --> 00:13:51.250
+each step connects directly to the next.
+
+00:14:01.733 --> 00:14:06.363
+Take a look at this diagram from the book
+on 40.7 Attacks and Defences: Leakage,
+
+00:14:06.363 --> 00:14:11.051
+Poisoning, Robust Aggregation. It traces
+the flow starting at Clients in a round,
+
+00:14:11.051 --> 00:14:15.797
+moving through 2f + 3 is 5 — no rule fits,
+and ending at Remove the client. Notice
+
+00:14:15.797 --> 00:14:18.343
+how each step connects directly to the
+next.
+
+00:14:29.167 --> 00:14:33.619
+Never trust a naive average when any
+participating site could be compromised or
+
+00:14:33.619 --> 00:14:33.957
+buggy.
+
+00:14:35.133 --> 00:14:38.383
+How do DP and secure aggregation differ?
+
+00:14:45.800 --> 00:14:49.592
+DP limits output leakage with noise;
+secure aggregation hides individual
+
+00:14:49.592 --> 00:14:51.120
+updates from the coordinator.
+
+00:14:52.333 --> 00:14:57.653
+Section 40.8 scales participation across
+2,000 field devices using over-selection.
+
+00:14:58.467 --> 00:15:03.186
+Follow this diagram to see how 40.8 Cross-
+Device Participation: Stragglers and Over-
+
+00:15:03.186 --> 00:15:06.517
+Selection learns across silos without
+centralizing raw data.
+
+00:15:17.000 --> 00:15:21.953
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:15:21.953 --> 00:15:27.160
+traces the flow starting at Factor, moving
+through Every round fails — 0.6 percent
+
+00:15:27.160 --> 00:15:32.176
+succeed, and ending at Choose just past
+the knee. Notice how each step connects
+
+00:15:32.176 --> 00:15:33.510
+directly to the next.
+
+00:15:44.000 --> 00:15:48.873
+Take a look at this diagram from the book
+on 40.8 Cross-Device Participation:
+
+00:15:48.873 --> 00:15:53.810
+Stragglers and Over-Selection. It traces
+the flow starting at Pool of clients,
+
+00:15:53.810 --> 00:15:58.999
+moving through Nobody to over-select, and
+ending at Ask above the two-thirds floor
+
+00:15:58.999 --> 00:16:02.670
+(40.6. Notice how each step connects
+directly to the next.
+
+00:16:13.500 --> 00:16:17.065
+Over-select in cross-device rounds and
+monitor whether slow regions are
+
+00:16:17.065 --> 00:16:18.220
+systematically skipped.
+
+00:16:19.400 --> 00:16:24.597
+Section 40.9 turns fake local clients into
+real cross-site deployment shapes and ops
+
+00:16:24.597 --> 00:16:25.030
+duties.
+
+00:16:25.833 --> 00:16:30.168
+Follow this diagram to see how 40.9
+Frameworks and Deployment Shapes learns
+
+00:16:30.168 --> 00:16:32.653
+across silos without centralizing raw
+data.
+
+00:16:43.167 --> 00:16:48.346
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:16:48.346 --> 00:16:53.657
+traces the flow starting at Four shapes
+F10 table 1, moving through Simulated 0,
+
+00:16:53.657 --> 00:16:58.902
+0, 0, 0, and ending at One certificate per
+party. Notice how each step connects
+
+00:16:58.902 --> 00:17:00.297
+directly to the next.
+
+00:17:10.800 --> 00:17:15.468
+Take a look at this diagram from the book
+on 40.9 Frameworks and Deployment Shapes.
+
+00:17:15.468 --> 00:17:19.912
+It traces the flow starting at Pick a
+framework, moving through Does its README
+
+00:17:19.912 --> 00:17:24.411
+say it is winding down?, and ending at
+Adopt for the pilot and log the triggers.
+
+00:17:24.411 --> 00:17:27.280
+Notice how each step connects directly to
+the next.
+
+00:17:38.100 --> 00:17:42.068
+Count firewall, certificate, and upgrade
+duties per site before choosing a
+
+00:17:42.068 --> 00:17:42.980
+deployment shape.
+
+00:17:44.133 --> 00:17:48.630
+Section 40.10 lays out a transparent
+federation-vs-central cost model for
+
+00:17:48.630 --> 00:17:49.123
+finance.
+
+00:17:49.933 --> 00:17:55.041
+Follow this diagram to see how 40.10 The
+Cost of a Federation learns across silos
+
+00:17:55.041 --> 00:17:56.933
+without centralizing raw data.
+
+00:18:07.433 --> 00:18:12.549
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:18:12.549 --> 00:18:17.469
+traces the flow starting at Compute +
+transfer + operations, moving through
+
+00:18:17.469 --> 00:18:22.847
+Central run 1100 units 1000 + 100 + 0, and
+ending at Transfer 2000 of 2200. Notice
+
+00:18:22.847 --> 00:18:25.733
+how each step connects directly to the
+next.
+
+00:18:36.233 --> 00:18:40.741
+Take a look at this diagram from the book
+on 40.10 The Cost of a Federation. It
+
+00:18:40.741 --> 00:18:45.249
+traces the flow starting at Central run
+allowed after clearance, moving through
+
+00:18:45.249 --> 00:18:50.042
+How many sites?, and ending at Federation
+costs less (Declared. Notice how each step
+
+00:18:50.042 --> 00:18:51.753
+connects directly to the next.
+
+00:19:02.600 --> 00:19:06.648
+Justify federation by unblocked data
+access and compliance, not by expecting
+
+00:19:06.648 --> 00:19:07.660
+lower compute cost.
+
+00:19:08.833 --> 00:19:14.192
+Section 40.11 prices federated LoRA ranks
+and reveals the error of averaging A and B
+
+00:19:14.192 --> 00:19:14.893
+separately.
+
+00:19:15.700 --> 00:19:20.260
+Follow this diagram to see how 40.11
+Federated LLM Fine-Tuning with Adapters
+
+00:19:20.260 --> 00:19:23.260
+learns across silos without centralizing
+raw data.
+
+00:19:33.767 --> 00:19:39.197
+Take a look at this diagram from the book
+on 40.11 Federated LLM Fine-Tuning with
+
+00:19:39.197 --> 00:19:44.494
+Adapters. It traces the flow starting at
+10 Mbit/s uplink, moving through Whole
+
+00:19:44.494 --> 00:19:49.858
+model, 16 bits 14000 MB, 11200 s, and
+ending at 417 times smaller than the whole
+
+00:19:49.858 --> 00:19:53.747
+model. Notice how each step connects
+directly to the next.
+
+00:20:04.233 --> 00:20:09.390
+Take a look at this diagram from the book
+on 40.11 Federated LLM Fine-Tuning with
+
+00:20:09.390 --> 00:20:14.611
+Adapters. It traces the flow starting at
+Clients trained B and A drift 0.5, moving
+
+00:20:14.611 --> 00:20:19.704
+through Average each factor error 0.328 to
+0.452, and ending at Back to the wire
+
+00:20:19.704 --> 00:20:24.033
+problem of 40.4. Notice how each step
+connects directly to the next.
+
+00:20:34.867 --> 00:20:39.584
+Use adapters to make federated LLM tuning
+feasible—and watch out for naive factor
+
+00:20:39.584 --> 00:20:40.167
+averaging.
+
+00:20:41.333 --> 00:20:45.202
+Section 40.12 builds release gates and
+stop-authority governance across all
+
+00:20:45.202 --> 00:20:46.233
+participating units.
+
+00:20:47.033 --> 00:20:50.817
+Follow this diagram to see how 40.12
+Evaluating and Governing a Federation
+
+00:20:50.817 --> 00:20:53.373
+learns across silos without centralizing
+raw data.
+
+00:21:03.867 --> 00:21:09.054
+Take a look at this diagram from the book
+on 40.12 Evaluating and Governing a
+
+00:21:09.054 --> 00:21:14.713
+Federation. It traces the flow starting at
+Weighted mean 0.925, moving through Looks
+
+00:21:14.713 --> 00:21:20.170
+fine?, and ending at Hold — floor 0.80.
+Notice how each step connects directly to
+
+00:21:20.170 --> 00:21:20.777
+the next.
+
+00:21:31.267 --> 00:21:35.855
+Take a look at this diagram from the book
+on 40.12 Evaluating and Governing a
+
+00:21:35.855 --> 00:21:40.920
+Federation. It traces the flow starting at
+Who owns the shared model?, moving through
+
+00:21:40.920 --> 00:21:45.568
+A — joint slow, hard to exit, and ending
+at Exit hands the model to one party.
+
+00:21:45.568 --> 00:21:48.607
+Notice how each step connects directly to
+the next.
+
+00:21:59.433 --> 00:22:04.228
+Gate every federated release on per-site
+metrics—never just the weighted global
+
+00:22:04.228 --> 00:22:04.713
+average.
+
+00:22:05.867 --> 00:22:08.947
+What mistake occurs when averaging
+federated LoRA?
+
+00:22:16.333 --> 00:22:20.923
+Averaging the A and B factors separately
+introduces mathematical cross-term error.
+
+00:22:22.133 --> 00:22:27.563
+Section 40.13 turns Maya's twelve figures
+into Priya's signed Friday FL ADR.
+
+00:22:28.367 --> 00:22:33.275
+Follow this diagram to see how 40.13 The
+Federated Learning Decision Record: From
+
+00:22:33.275 --> 00:22:37.457
+Evidence to an ADR learns across silos
+without centralizing raw data.
+
+00:22:47.967 --> 00:22:52.884
+Take a look at this diagram from the book
+on 40.13 The Federated Learning Decision
+
+00:22:52.884 --> 00:22:57.921
+Record: From Evidence to an ADR. It traces
+the flow starting at C1 federate across 4
+
+00:22:57.921 --> 00:23:02.539
+sites, moving through C2 weight by
+examples, and ending at C7 norm alerts, no
+
+00:23:02.539 --> 00:23:06.377
+robust rule. Notice how each step connects
+directly to the next.
+
+00:23:16.867 --> 00:23:21.512
+Take a look at this diagram from the book
+on 40.13 The Federated Learning Decision
+
+00:23:21.512 --> 00:23:26.272
+Record: From Evidence to an ADR. It traces
+the flow starting at A change is proposed
+
+00:23:26.272 --> 00:23:30.634
+— a site, a rule, a library, moving
+through Do other choices rest on it?, and
+
+00:23:30.634 --> 00:23:34.487
+ending at Board. Notice how each step
+connects directly to the next.
+
+00:23:45.333 --> 00:23:50.134
+Seal every enterprise federation in a
+signed ADR with explicit epsilon caps and
+
+00:23:50.134 --> 00:23:50.863
+stop rights.
+
+00:23:52.033 --> 00:23:57.273
+What's New in 2025–2026 anchors federated
+learning docs to exact reading dates.
+
+00:23:58.067 --> 00:24:02.924
+Follow this diagram to see how What's New
+in 2025-2026 learns across silos without
+
+00:24:02.924 --> 00:24:04.227
+centralizing raw data.
+
+00:24:14.733 --> 00:24:19.828
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:24:19.828 --> 00:24:24.619
+flow starting at A fact with a date,
+moving through Read on the check day?, and
+
+00:24:24.619 --> 00:24:28.803
+ending at Use it. Notice how each step
+connects directly to the next.
+
+00:24:39.300 --> 00:24:44.274
+Take a look at this diagram from the book
+on The earlier edition's What's New, item
+
+00:24:44.274 --> 00:24:49.248
+by item. It traces the flow starting at An
+earlier What's New claim, moving through
+
+00:24:49.248 --> 00:24:54.042
+Read on the check day?, and ending at
+Register row or none. Notice how each step
+
+00:24:54.042 --> 00:24:55.840
+connects directly to the next.
+
+00:25:06.667 --> 00:25:11.096
+Separate enduring privacy and optimization
+math from dated federated framework
+
+00:25:11.096 --> 00:25:11.607
+releases.
+
+00:25:12.767 --> 00:25:17.652
+The Principal Architect's Perspective
+checks every enterprise federation in five
+
+00:25:17.652 --> 00:25:18.507
+ordered steps.
+
+00:25:19.300 --> 00:25:23.609
+Follow this diagram to see how The
+Principal Architect's Perspective learns
+
+00:25:23.609 --> 00:25:26.080
+across silos without centralizing raw
+data.
+
+00:25:36.567 --> 00:25:41.752
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:25:41.752 --> 00:25:46.625
+traces the flow starting at Earlier
+perspective — lists and thresholds, moving
+
+00:25:46.625 --> 00:25:51.748
+through Reworked as choices — C1 to C10 in
+40.13, and ending at A page that can be
+
+00:25:51.748 --> 00:25:55.497
+refused. Notice how each step connects
+directly to the next.
+
+00:26:06.000 --> 00:26:10.699
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:26:10.699 --> 00:26:15.281
+and what the page grants. It traces the
+flow starting at A proposed change with
+
+00:26:15.281 --> 00:26:19.747
+its evidence line, moving through Do other
+choices rest on it?, and ending at
+
+00:26:19.747 --> 00:26:24.330
+Director and board sign together. Notice
+how each step connects directly to the
+
+00:26:24.330 --> 00:26:24.620
+next.
+
+00:26:35.467 --> 00:26:40.061
+A good federation protects minority sites,
+bounds leakage mathematically, and knows
+
+00:26:40.061 --> 00:26:40.947
+who can stop it.
+
+00:26:42.100 --> 00:26:46.238
+The interview section delivers thirty
+L1-to-L5 federated learning interview
+
+00:26:46.238 --> 00:26:46.790
+questions.
+
+00:26:47.933 --> 00:26:51.879
+Clearly distinguish DP, secure
+aggregation, and poisoning defense in
+
+00:26:51.879 --> 00:26:53.213
+every interview answer.
+
+00:26:54.367 --> 00:26:58.965
+The exercises section collects eight
+runnable exercises from the chapter's
+
+00:26:58.965 --> 00:26:59.587
+local kit.
+
+00:27:00.400 --> 00:27:05.377
+Follow this diagram to see how Exercises
+learns across silos without centralizing
+
+00:27:05.377 --> 00:27:05.930
+raw data.
+
+00:27:16.767 --> 00:27:21.361
+Change dropout rates, skew, and poisoning
+locally to internalize federated failure
+
+00:27:21.361 --> 00:27:21.697
+modes.
+
+00:27:22.867 --> 00:27:27.619
+Chapter 40 closes the entire forty-chapter
+arc from Python basics to governed
+
+00:27:27.619 --> 00:27:28.977
+enterprise federation.
+
+00:27:29.767 --> 00:27:33.852
+Follow this diagram to see how Chapter
+Summary learns across silos without
+
+00:27:33.852 --> 00:27:35.067
+centralizing raw data.
+
+00:27:45.567 --> 00:27:50.894
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:27:50.894 --> 00:27:55.901
+starting at Records may not be pooled,
+moving through Is a cheaper way closed?
+
+00:27:55.901 --> 00:28:00.779
+F1, F11, and ending at Sign the record,
+40.13. Notice how each step connects
+
+00:28:00.779 --> 00:28:02.127
+directly to the next.
+
+00:28:12.967 --> 00:28:17.211
+Great enterprise AI closes with clear
+ownership, honest math, and privacy by
+
+00:28:17.211 --> 00:28:17.937
+architecture.
+
+00:28:19.100 --> 00:28:23.610
+Appendix 40A preserves the earlier Apollo
+Health Networks Mumbai edition whole.
+
+00:28:24.733 --> 00:28:28.573
+Consult Appendix 40A for context and build
+from the verified main chapter.
+
+00:28:29.733 --> 00:28:35.063
+Appendix 40B logs every dated source table
+verified on 6 November 2026.
+
+00:28:36.200 --> 00:28:41.390
+Use Appendix 40B to verify exact reading
+dates behind every external citation.
+
+00:28:42.567 --> 00:28:49.337
+Lock Chapter 40 in with W-A-P-R-G: When to
+federate, Aggregation, Privacy,
+
+00:28:49.337 --> 00:28:51.807
+Robustness, and Governance.
+
+00:28:52.400 --> 00:28:59.210
+Say W-A-P-R-G back: When, Aggregation,
+Privacy, Robustness, Governance.

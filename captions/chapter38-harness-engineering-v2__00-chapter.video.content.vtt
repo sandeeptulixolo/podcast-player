@@ -1,0 +1,1452 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.367
+Welcome to Chapter 38: Harness
+Engineering. Across 29 sections and all 76
+
+00:00:05.367 --> 00:00:10.367
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:10.367 --> 00:00:15.833
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:15.833 --> 00:00:16.100
+end.
+
+00:00:16.600 --> 00:00:22.581
+Chapter 38 opens with Maya Chen staring at
+failed shipment-exception agent runs with
+
+00:00:22.581 --> 00:00:23.720
+no owner column.
+
+00:00:24.533 --> 00:00:29.369
+Follow this diagram to see how 38.0 The
+Story That Frames This Chapter isolates
+
+00:00:29.369 --> 00:00:31.083
+and contains agent failures.
+
+00:00:41.600 --> 00:00:46.155
+Take a look at this diagram from the book
+on 38.0 The Story That Frames This
+
+00:00:46.155 --> 00:00:50.949
+Chapter. It traces the flow starting at A
+plate comes back wrong, moving through
+
+00:00:50.949 --> 00:00:55.924
+Chef or kitchen?, and ending at Write down
+what changed, why, and what reverses it.
+
+00:00:55.924 --> 00:00:58.980
+Notice how each step connects directly to
+the next.
+
+00:01:09.467 --> 00:01:14.585
+Take a look at this diagram from the book
+on Monday: the page. It traces the flow
+
+00:01:14.585 --> 00:01:19.766
+starting at 120 failed runs Declared, F1,
+moving through The loop — 24, and ending
+
+00:01:19.766 --> 00:01:24.947
+at A stronger tier removes 33. Notice how
+each step connects directly to the next.
+
+00:01:35.433 --> 00:01:40.018
+Take a look at this diagram from the book
+on 38.0 The Story That Frames This
+
+00:01:40.018 --> 00:01:44.844
+Chapter. It traces the flow starting at
+Plan as data questions and homes, moving
+
+00:01:44.844 --> 00:01:49.730
+through Check — no gap, no repeat, homes
+real, and ending at A review and a rerun
+
+00:01:49.730 --> 00:01:54.073
+on real runs decide. Notice how each step
+connects directly to the next.
+
+00:02:04.900 --> 00:02:09.021
+Stop blaming the model by
+default—attribute every failed agent run
+
+00:02:09.021 --> 00:02:10.520
+to its real owning seam.
+
+00:02:11.700 --> 00:02:15.416
+The quick-reference table defines core
+harness terms with kitchen analogies and
+
+00:02:15.416 --> 00:02:15.980
+kit numbers.
+
+00:02:17.100 --> 00:02:21.524
+Shared harness vocabulary makes failure
+attribution concrete across engineering
+
+00:02:21.524 --> 00:02:21.860
+teams.
+
+00:02:23.033 --> 00:02:26.674
+Chapter 38's three overview diagrams
+connect all nineteen sections and kit
+
+00:02:26.674 --> 00:02:27.313
+measurements.
+
+00:02:28.100 --> 00:02:32.538
+Follow this diagram to see how Chapter
+Diagrams isolates and contains agent
+
+00:02:32.538 --> 00:02:33.070
+failures.
+
+00:02:43.567 --> 00:02:48.732
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:02:48.732 --> 00:02:53.834
+starting at A run fails, moving through
+Which of five owners 38.1, and ending at
+
+00:02:53.834 --> 00:02:58.617
+Still true, still read. Notice how each
+step connects directly to the next.
+
+00:03:09.100 --> 00:03:14.335
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:03:14.335 --> 00:03:19.506
+starting at Who owns this failure?, moving
+through Tool surface 39 of 120; a fix
+
+00:03:19.506 --> 00:03:24.483
+removes 98, a tier 33, F1, and ending at
+Each number is declared, not a field
+
+00:03:24.483 --> 00:03:28.620
+measurement. Notice how each step connects
+directly to the next.
+
+00:03:39.467 --> 00:03:43.267
+Trace every agent failure through the
+whole harness map before proposing a fix.
+
+00:03:44.433 --> 00:03:48.850
+Section 38.1 defines the four things the
+harness owns so failures get assigned
+
+00:03:48.850 --> 00:03:49.473
+accurately.
+
+00:03:50.267 --> 00:03:54.602
+Follow this diagram to see how 38.1 What
+the Harness Is, and the Four Things It
+
+00:03:54.602 --> 00:03:56.907
+Owns isolates and contains agent failures.
+
+00:04:07.400 --> 00:04:12.301
+Take a look at this diagram from the book
+on 38.1 What the Harness Is, and the Four
+
+00:04:12.301 --> 00:04:16.671
+Things It Owns. It traces the flow
+starting at The harness, moving through
+
+00:04:16.671 --> 00:04:21.454
+The loop when to call again and when to
+stop, and ending at Fails as — one costly
+
+00:04:21.454 --> 00:04:25.470
+action, unasked. Notice how each step
+connects directly to the next.
+
+00:04:35.967 --> 00:04:40.462
+Take a look at this diagram from the book
+on 38.1 What the Harness Is, and the Four
+
+00:04:40.462 --> 00:04:44.307
+Things It Owns. It traces the flow
+starting at A failed run transcript,
+
+00:04:44.307 --> 00:04:48.748
+moving through Did an action that needed
+approval go through?, and ending at Owner
+
+00:04:48.748 --> 00:04:53.189
+— the model, confirm on a stronger tier.
+Notice how each step connects directly to
+
+00:04:53.189 --> 00:04:53.677
+the next.
+
+00:05:04.500 --> 00:05:08.980
+Every agent failure belongs either to the
+model or to one of four harness seams.
+
+00:05:10.133 --> 00:05:15.111
+Section 38.2 splits harness choice from
+host choice across four clear deployment
+
+00:05:15.111 --> 00:05:15.733
+quadrants.
+
+00:05:16.533 --> 00:05:20.984
+Follow this diagram to see how 38.2 Who
+Supplies the Harness, and Who Supplies the
+
+00:05:20.984 --> 00:05:23.263
+Host isolates and contains agent failures.
+
+00:05:33.767 --> 00:05:39.105
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:05:39.105 --> 00:05:44.785
+traces the flow starting at Hand-written
+loop, moving through keeps 8, hands over 0
+
+00:05:44.785 --> 00:05:49.986
+10 days, then 40 a year, and ending at
+keeps 2, hands over 6 1 day, then 6 a
+
+00:05:49.986 --> 00:05:53.887
+year. Notice how each step connects
+directly to the next.
+
+00:06:04.400 --> 00:06:09.653
+Take a look at this diagram from the book
+on 38.2 Who Supplies the Harness, and Who
+
+00:06:09.653 --> 00:06:14.717
+Supplies the Host. It traces the flow
+starting at Failed runs by owner (F1 table
+
+00:06:14.717 --> 00:06:20.033
+1, moving through List the control points
+each owner needs, and ending at Adopt, and
+
+00:06:20.033 --> 00:06:25.160
+write down the reversal cost. Notice how
+each step connects directly to the next.
+
+00:06:36.000 --> 00:06:39.923
+Treat harness supply and compute hosting
+as two independent architectural
+
+00:06:39.923 --> 00:06:40.460
+decisions.
+
+00:06:41.633 --> 00:06:47.223
+Section 38.3 specifies exactly what the
+loop sends on every turn as history grows.
+
+00:06:48.033 --> 00:06:52.991
+Follow this diagram to see how 38.3 The
+Turn Contract: What the Loop Sends Every
+
+00:06:52.991 --> 00:06:55.903
+Iteration isolates and contains agent
+failures.
+
+00:07:06.400 --> 00:07:11.809
+Take a look at this diagram from the book
+on 38.3 The Turn Contract: What the Loop
+
+00:07:11.809 --> 00:07:17.350
+Sends Every Iteration. It traces the flow
+starting at Window 6000 tokens, results of
+
+00:07:17.350 --> 00:07:22.429
+200 to 1399, moving through Drop the
+oldest entry, whatever it is, and ending
+
+00:07:22.429 --> 00:07:27.245
+at Goal on 40 of 40 turns 0 tokens
+evicted. Notice how each step connects
+
+00:07:27.245 --> 00:07:28.630
+directly to the next.
+
+00:07:39.133 --> 00:07:44.125
+Take a look at this diagram from the book
+on 38.3 The Turn Contract: What the Loop
+
+00:07:44.125 --> 00:07:49.055
+Sends Every Iteration. It traces the flow
+starting at Front of the request — 1800
+
+00:07:49.055 --> 00:07:54.168
+tokens, moving through Same bytes as last
+turn?, and ending at Clock in the prompt —
+
+00:07:54.168 --> 00:07:58.733
+39 misses, 280.3 units. Notice how each
+step connects directly to the next.
+
+00:08:09.233 --> 00:08:13.871
+Take a look at this diagram from the book
+on 38.3 The Turn Contract: What the Loop
+
+00:08:13.871 --> 00:08:18.622
+Sends Every Iteration. It traces the flow
+starting at Write a turn contract?, moving
+
+00:08:18.622 --> 00:08:23.260
+through Does the loop run more than a few
+turns?, and ending at Keep it boring and
+
+00:08:23.260 --> 00:08:26.483
+ship. Notice how each step connects
+directly to the next.
+
+00:08:37.300 --> 00:08:41.686
+Write an explicit turn contract so every
+iteration sends a predictable, bounded
+
+00:08:41.686 --> 00:08:42.130
+context.
+
+00:08:43.300 --> 00:08:50.202
+Section 38.4 stops massive event logs from
+choking the window by shaping results
+
+00:08:50.202 --> 00:08:50.720
+first.
+
+00:08:51.533 --> 00:08:56.507
+Follow this diagram to see how 38.4
+Shaping Tool Results Before They Re-Enter
+
+00:08:56.507 --> 00:08:59.413
+Context isolates and contains agent
+failures.
+
+00:09:09.900 --> 00:09:15.912
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:09:15.912 --> 00:09:22.001
+traces the flow starting at 30 results,
+mean 15643 tokens, moving through Raw —
+
+00:09:22.001 --> 00:09:28.167
+15643 tokens kept 30 of 30, and ending at
+Handle — 120 kept 29 of 30. Notice how
+
+00:09:28.167 --> 00:09:31.250
+each step connects directly to the next.
+
+00:09:41.767 --> 00:09:47.887
+Take a look at this diagram from the book
+on 38.4 Shaping Tool Results Before They
+
+00:09:47.887 --> 00:09:53.783
+Re-Enter Context. It traces the flow
+starting at Start — 1800 tokens prefix and
+
+00:09:53.783 --> 00:09:59.828
+goal, moving through Raw — after turn 5
+90788 tokens, and ending at Never full in
+
+00:09:59.828 --> 00:10:05.277
+25 turns; 85.2 units. Notice how each step
+connects directly to the next.
+
+00:10:15.767 --> 00:10:20.434
+Take a look at this diagram from the book
+on 38.4 Shaping Tool Results Before They
+
+00:10:20.434 --> 00:10:24.761
+Re-Enter Context. It traces the flow
+starting at A result is too big, moving
+
+00:10:24.761 --> 00:10:29.428
+through Structured, with known fields?,
+and ending at Truncate, say so, and open a
+
+00:10:29.428 --> 00:10:32.787
+ticket. Notice how each step connects
+directly to the next.
+
+00:10:43.633 --> 00:10:48.315
+Shape every tool result before it joins
+the window—raw API dumps belong in
+
+00:10:48.315 --> 00:10:49.643
+storage, not context.
+
+00:10:50.800 --> 00:10:56.960
+Section 38.5 treats the tool surface as
+first-class UX designed specifically for
+
+00:10:56.960 --> 00:10:57.730
+the model.
+
+00:10:58.533 --> 00:11:03.451
+Follow this diagram to see how 38.5 The
+Tool Surface Is Harness Design isolates
+
+00:11:03.451 --> 00:11:05.193
+and contains agent failures.
+
+00:11:15.700 --> 00:11:20.905
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:11:20.905 --> 00:11:26.243
+traces the flow starting at The same four
+lookups, 400 calls, moving through One
+
+00:11:26.243 --> 00:11:31.782
+tool, kind in one line 34.1 percent wrong,
+and ending at Fourteen overlapping tools
+
+00:11:31.782 --> 00:11:36.520
+35.2 percent wrong. Notice how each step
+connects directly to the next.
+
+00:11:47.033 --> 00:11:51.645
+Take a look at this diagram from the book
+on 38.5 The Tool Surface Is Harness
+
+00:11:51.645 --> 00:11:56.437
+Design. It traces the flow starting at
+Wrong id sent to the customs tool, moving
+
+00:11:56.437 --> 00:12:01.229
+through Reply — Error 400, and ending at
+Fixed on the first retry — 90 percent a
+
+00:12:01.229 --> 00:12:04.583
+try. Notice how each step connects
+directly to the next.
+
+00:12:15.100 --> 00:12:21.315
+Take a look at this diagram from the book
+on 38.5 The Tool Surface Is Harness
+
+00:12:21.315 --> 00:12:27.933
+Design. It traces the flow starting at A
+tool with an argument that varies, moving
+
+00:12:27.933 --> 00:12:34.067
+through Does the value pick a different
+behaviour?, and ending at Ship, then
+
+00:12:34.067 --> 00:12:40.040
+replay the same cases. Notice how each
+step connects directly to the next.
+
+00:12:50.867 --> 00:12:55.556
+Every vague tool description or cryptic
+error message is a predictable harness
+
+00:12:55.556 --> 00:12:55.797
+bug.
+
+00:12:56.967 --> 00:13:00.157
+Why shape tool results before appending
+them?
+
+00:13:07.567 --> 00:13:12.642
+Shaping once keeps raw dumps from crowding
+context and compounding token bills on
+
+00:13:12.642 --> 00:13:13.707
+every later turn.
+
+00:13:14.900 --> 00:13:21.380
+Section 38.6 maps the four clean ways an
+agent loop can stop and what each costs.
+
+00:13:22.167 --> 00:13:26.811
+Follow this diagram to see how 38.6 Stop
+Conditions: Ceilings, Convergence, and
+
+00:13:26.811 --> 00:13:29.927
+What Each Costs isolates and contains
+agent failures.
+
+00:13:40.433 --> 00:13:45.396
+Take a look at this diagram from the book
+on 38.6 Stop Conditions: Ceilings,
+
+00:13:45.396 --> 00:13:50.556
+Convergence, and What Each Costs. It
+traces the flow starting at 176 productive
+
+00:13:50.556 --> 00:13:55.715
+runs, 24 stuck runs, moving through Cap of
+12 — cuts 128, wastes 116 turns, and
+
+00:13:55.715 --> 00:14:01.004
+ending at Progress, not duration — the
+only row low in both. Notice how each step
+
+00:14:01.004 --> 00:14:02.963
+connects directly to the next.
+
+00:14:13.467 --> 00:14:17.305
+Take a look at this diagram from the book
+on 38.6 Stop Conditions: Ceilings,
+
+00:14:17.305 --> 00:14:21.244
+Convergence, and What Each Costs. It
+traces the flow starting at Count runs by
+
+00:14:21.244 --> 00:14:25.537
+the reason they ended, moving through Does
+the cap end runs you did not plan to end?,
+
+00:14:25.537 --> 00:14:29.426
+and ending at Keep the rules and keep
+counting. Notice how each step connects
+
+00:14:29.426 --> 00:14:30.487
+directly to the next.
+
+00:14:41.333 --> 00:14:46.113
+Evaluate progress at the end of every turn
+with explicit hard ceilings behind it.
+
+00:14:47.267 --> 00:14:51.487
+Section 38.7 moves scattered approvals
+into one auditable permission gate.
+
+00:14:52.300 --> 00:14:56.340
+Follow this diagram to see how 38.7
+Approval and Permission as Harness
+
+00:14:56.340 --> 00:14:59.110
+Primitives isolates and contains agent
+failures.
+
+00:15:09.600 --> 00:15:14.208
+Take a look at this diagram from the book
+on 38.7 Approval and Permission as Harness
+
+00:15:14.208 --> 00:15:18.816
+Primitives. It traces the flow starting at
+Tool call arrives, moving through 1 Hooks
+
+00:15:18.816 --> 00:15:23.204
+— deny, allow or pass on?, and ending at
+Allowed or denied. Notice how each step
+
+00:15:23.204 --> 00:15:24.850
+connects directly to the next.
+
+00:15:35.333 --> 00:15:39.647
+Take a look at this diagram from the book
+on 38.7 Approval and Permission as Harness
+
+00:15:39.647 --> 00:15:43.961
+Primitives. It traces the flow starting at
+New tool proposed, moving through Does it
+
+00:15:43.961 --> 00:15:48.224
+change anything outside its own process?,
+and ending at Declare the class, test it,
+
+00:15:48.224 --> 00:15:51.973
+ship behind the gate. Notice how each step
+connects directly to the next.
+
+00:16:02.800 --> 00:16:07.236
+Keep permission logic centralized in the
+harness so every verdict is consistent and
+
+00:16:07.236 --> 00:16:07.610
+logged.
+
+00:16:08.767 --> 00:16:14.527
+Section 38.8 isolates heavy lookups inside
+sub-agents returning concise summaries.
+
+00:16:15.333 --> 00:16:19.771
+Follow this diagram to see how 38.8
+Delegation: Sub-Agents as Context
+
+00:16:19.771 --> 00:16:22.793
+Isolation isolates and contains agent
+failures.
+
+00:16:33.300 --> 00:16:39.056
+Take a look at this diagram from the book
+on 38.8 Delegation: Sub-Agents as Context
+
+00:16:39.056 --> 00:16:44.534
+Isolation. It traces the flow starting at
+The mean sub-task reads 32540 tokens,
+
+00:16:44.534 --> 00:16:50.359
+concludes in 393, moving through Inline —
+runs in the parent loop, and ending at 693
+
+00:16:50.359 --> 00:16:55.976
+tokens reach the parent — 393 plus 300.
+Notice how each step connects directly to
+
+00:16:55.976 --> 00:16:56.600
+the next.
+
+00:17:07.100 --> 00:17:11.640
+Take a look at this diagram from the book
+on 38.8 Delegation: Sub-Agents as Context
+
+00:17:11.640 --> 00:17:15.742
+Isolation. It traces the flow starting at
+Sub-task proposed, moving through
+
+00:17:15.742 --> 00:17:20.118
+Estimated ratio of read to conclusion at
+least 5?, and ending at Delegate with a
+
+00:17:20.118 --> 00:17:24.220
+brief, a cap and a log. Notice how each
+step connects directly to the next.
+
+00:17:35.067 --> 00:17:39.843
+Use sub-agents whenever one subtask needs
+messy intermediate context the parent
+
+00:17:39.843 --> 00:17:40.327
+doesn't.
+
+00:17:41.500 --> 00:17:46.029
+Section 38.9 tests whether a team's
+affordable eval set can truly separate
+
+00:17:46.029 --> 00:17:47.070
+model vs harness.
+
+00:17:47.867 --> 00:17:52.227
+Follow this diagram to see how 38.9
+Harness Evaluation: Attributing Failure to
+
+00:17:52.227 --> 00:17:55.917
+the Model or the Scaffolding isolates and
+contains agent failures.
+
+00:18:06.400 --> 00:18:11.097
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:18:11.097 --> 00:18:15.913
+traces the flow starting at Nine cells,
+one fixed set, moving through 60 cases —
+
+00:18:15.913 --> 00:18:21.032
+half-width 17.9, 30 of 36 pairs right, and
+ending at True — 20.0 and 16.0. Notice how
+
+00:18:21.032 --> 00:18:23.440
+each step connects directly to the next.
+
+00:18:33.933 --> 00:18:38.625
+Take a look at this diagram from the book
+on 38.9 Harness Evaluation: Attributing
+
+00:18:38.625 --> 00:18:43.318
+Failure to the Model or the. It traces the
+flow starting at Remove one component,
+
+00:18:43.318 --> 00:18:47.662
+measure the drop, moving through 200
+cases, independent sets, and ending at
+
+00:18:47.662 --> 00:18:52.007
+Keep 3, cannot tell 3, delete 2 at 800
+cases. Notice how each step connects
+
+00:18:52.007 --> 00:18:53.223
+directly to the next.
+
+00:19:04.067 --> 00:19:08.543
+Always check sample noise before crediting
+either a model or a harness change with a
+
+00:19:08.543 --> 00:19:08.757
+win.
+
+00:19:09.933 --> 00:19:15.439
+Section 38.10 enforces clean model
+migrations by holding the entire harness
+
+00:19:15.439 --> 00:19:15.953
+frozen.
+
+00:19:16.767 --> 00:19:21.286
+Follow this diagram to see how 38.10
+Migrating Models Under a Frozen Harness
+
+00:19:21.286 --> 00:19:23.487
+isolates and contains agent failures.
+
+00:19:34.000 --> 00:19:38.832
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:19:38.832 --> 00:19:43.974
+traces the flow starting at Five changes,
+800 cases, moving through One at a time —
+
+00:19:43.974 --> 00:19:48.929
+6 measurements, 4800 cases scored, and
+ending at The model is credited for 12.0,
+
+00:19:48.929 --> 00:19:53.080
+2.1 times more. Notice how each step
+connects directly to the next.
+
+00:20:03.567 --> 00:20:07.909
+Take a look at this diagram from the book
+on 38.10 Migrating Models Under a Frozen
+
+00:20:07.909 --> 00:20:12.251
+Harness. It traces the flow starting at A
+change you want in the migration, moving
+
+00:20:12.251 --> 00:20:16.381
+through Expected effect bigger than the
+half-width?, and ending at Split it in
+
+00:20:16.381 --> 00:20:20.247
+half and score again. Notice how each step
+connects directly to the next.
+
+00:20:31.067 --> 00:20:34.608
+Freeze the harness completely when
+migrating models—never bundle cleanups
+
+00:20:34.608 --> 00:20:35.287
+into the swap.
+
+00:20:36.467 --> 00:20:41.657
+Section 38.11 examines whole-run cost,
+latency, security, and cloud isolation.
+
+00:20:42.467 --> 00:20:47.157
+Follow this diagram to see how 38.11 Cost,
+Latency, Security, and Cloud isolates and
+
+00:20:47.157 --> 00:20:48.497
+contains agent failures.
+
+00:20:59.000 --> 00:21:03.495
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:21:03.495 --> 00:21:07.990
+traces the flow starting at 500 runs, 18
+heavy, moving through Median 6.93 — a
+
+00:21:07.990 --> 00:21:12.543
+typical run, and ending at Ceiling and
+alert sit near the tail. Notice how each
+
+00:21:12.543 --> 00:21:14.560
+step connects directly to the next.
+
+00:21:25.067 --> 00:21:29.137
+Take a look at this diagram from the book
+on 38.11 Cost, Latency, Security, and
+
+00:21:29.137 --> 00:21:33.258
+Cloud. It traces the flow starting at A
+run finishes, moving through Did it wait
+
+00:21:33.258 --> 00:21:37.431
+for a person?, and ending at Never add
+them into one metric. Notice how each step
+
+00:21:37.431 --> 00:21:38.977
+connects directly to the next.
+
+00:21:49.467 --> 00:21:54.503
+Take a look at this diagram from the book
+on 38.11 Cost, Latency, Security, and
+
+00:21:54.503 --> 00:21:59.475
+Cloud. It traces the flow starting at
+Model asks for a tool, moving through In
+
+00:21:59.475 --> 00:22:04.128
+this run's scope?, and ending at Next
+turn. Notice how each step connects
+
+00:22:04.128 --> 00:22:05.467
+directly to the next.
+
+00:22:16.300 --> 00:22:21.290
+Treat every tool response as potentially
+hostile and budget the whole multi-turn
+
+00:22:21.290 --> 00:22:21.540
+run.
+
+00:22:22.700 --> 00:22:27.826
+Section 38.12 separates classic
+engineering wisdom from genuinely new LLM
+
+00:22:27.826 --> 00:22:29.020
+harness problems.
+
+00:22:29.833 --> 00:22:34.859
+Follow this diagram to see how 38.12 What
+Came Before, and What Is Actually New
+
+00:22:34.859 --> 00:22:37.213
+isolates and contains agent failures.
+
+00:22:47.700 --> 00:22:52.485
+Take a look at this diagram from the book
+on 38.12 What Came Before, and What Is
+
+00:22:52.485 --> 00:22:57.269
+Actually New. It traces the flow starting
+at Harness engineering, moving through
+
+00:22:57.269 --> 00:23:02.054
+Mostly old — queues, budgets, retries,
+mediation, and ending at Risk — calling a
+
+00:23:02.054 --> 00:23:06.240
+habit a discovery. Notice how each step
+connects directly to the next.
+
+00:23:16.733 --> 00:23:21.021
+Take a look at this diagram from the book
+on 38.12 What Came Before, and What Is
+
+00:23:21.021 --> 00:23:25.149
+Actually New. It traces the flow starting
+at A claim about old or new, moving
+
+00:23:25.149 --> 00:23:29.330
+through Is a page read behind it?, and
+ending at A claim a reviewer can check.
+
+00:23:29.330 --> 00:23:32.063
+Notice how each step connects directly to
+the next.
+
+00:23:42.900 --> 00:23:46.880
+Reach for proven reliability patterns
+first—only invent where probabilistic
+
+00:23:46.880 --> 00:23:48.260
+language truly demands it.
+
+00:23:49.433 --> 00:23:54.434
+Section 38.13 handles multi-call model
+turns safely with concurrency limits and
+
+00:23:54.434 --> 00:23:55.193
+ID matching.
+
+00:23:56.000 --> 00:24:00.360
+Follow this diagram to see how 38.13
+Parallel Tool Calls: Running Several at
+
+00:24:00.360 --> 00:24:04.490
+Once and Matching Results to Calls
+isolates and contains agent failures.
+
+00:24:15.000 --> 00:24:20.528
+Take a look at this diagram from the book
+on 38.13 Parallel Tool Calls: Running
+
+00:24:20.528 --> 00:24:26.055
+Several at Once and Matching Results. It
+traces the flow starting at 300 turns,
+
+00:24:26.055 --> 00:24:31.723
+1093 tool calls, moving through One after
+another — median 1394 ms, 95th 4266 ms,
+
+00:24:31.723 --> 00:24:37.181
+and ending at Speed costs a bound, a cut,
+or nothing yet. Notice how each step
+
+00:24:37.181 --> 00:24:39.280
+connects directly to the next.
+
+00:24:49.767 --> 00:24:54.828
+Take a look at this diagram from the book
+on 38.13 Parallel Tool Calls: Running
+
+00:24:54.828 --> 00:24:59.954
+Several at Once and Matching Results. It
+traces the flow starting at One call of
+
+00:24:59.954 --> 00:25:05.271
+the turn has failed, moving through Fail
+the whole turn?, and ending at Rerun risks
+
+00:25:05.271 --> 00:25:10.077
+a repeated side effect. Notice how each
+step connects directly to the next.
+
+00:25:20.900 --> 00:25:26.519
+Parallelize safe reads, protect concurrent
+writes, and bind every result to its call
+
+00:25:26.519 --> 00:25:26.720
+ID.
+
+00:25:27.900 --> 00:25:33.837
+Section 38.14 stops retry storms and
+duplicate writes with one retry layer and
+
+00:25:33.837 --> 00:25:34.750
+idempotency.
+
+00:25:35.533 --> 00:25:40.685
+Follow this diagram to see how 38.14
+Retries, Idempotency and Deadlines: One
+
+00:25:40.685 --> 00:25:44.413
+Layer, One Budget isolates and contains
+agent failures.
+
+00:25:54.900 --> 00:25:59.835
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:25:59.835 --> 00:26:04.770
+traces the flow starting at 1000 actions,
+a failing tool for 5 minutes, moving
+
+00:26:04.770 --> 00:26:10.148
+through One level — 3 attempts, 3000 reach
+the tool, and ending at Layers multiply by
+
+00:26:10.148 --> 00:26:15.210
+construction, the cap holds. Notice how
+each step connects directly to the next.
+
+00:26:25.700 --> 00:26:30.987
+Take a look at this diagram from the book
+on 38.14 Retries, Idempotency and
+
+00:26:30.987 --> 00:26:36.485
+Deadlines: One Layer, One Budget. It
+traces the flow starting at 500 runs of 6
+
+00:26:36.485 --> 00:26:42.407
+tool turns, 2% hang, 3% take 12 s, moving
+through Fixed 30 s — 64 runs over 60 s, 65
+
+00:26:42.407 --> 00:26:47.835
+calls lost, and ending at A decision for
+the owner of the task, not the code.
+
+00:26:47.835 --> 00:26:51.430
+Notice how each step connects directly to
+the next.
+
+00:27:02.267 --> 00:27:07.578
+Retry at one single layer, key every write
+for idempotency, and share one end-to-end
+
+00:27:07.578 --> 00:27:08.147
+deadline.
+
+00:27:09.300 --> 00:27:12.390
+How do you stop retry storms and duplicate
+writes?
+
+00:27:19.800 --> 00:27:24.290
+Use one retry layer, idempotency keys on
+writes, and one shared deadline.
+
+00:27:25.500 --> 00:27:30.475
+Section 38.15 protects long runs against
+worker crashes without repeating external
+
+00:27:30.475 --> 00:27:30.900
+writes.
+
+00:27:31.700 --> 00:27:36.381
+Follow this diagram to see how 38.15
+Checkpoints and Resume: Crashes, Redone
+
+00:27:36.381 --> 00:27:40.630
+Turns and Repeated Side Effects isolates
+and contains agent failures.
+
+00:27:51.133 --> 00:27:55.402
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:27:55.402 --> 00:27:59.889
+traces the flow starting at State a resume
+needs — messages, results, cost, moving
+
+00:27:59.889 --> 00:28:04.212
+through A log outside the harness — append
+each event, and ending at Decide per
+
+00:28:04.212 --> 00:28:08.480
+effect, with a journal and keys. Notice
+how each step connects directly to the
+
+00:28:08.480 --> 00:28:08.753
+next.
+
+00:28:19.267 --> 00:28:24.956
+Take a look at this diagram from the book
+on 38.15 Checkpoints and Resume: Crashes,
+
+00:28:24.956 --> 00:28:30.714
+Redone Turns and Repeated Side. It traces
+the flow starting at 200 runs of 60 turns,
+
+00:28:30.714 --> 00:28:36.129
+2% crash chance a turn, moving through
+None — 1666.2 min lost, 3352 duplicates,
+
+00:28:36.129 --> 00:28:41.750
+and ending at 0 duplicates in every row.
+Notice how each step connects directly to
+
+00:28:41.750 --> 00:28:42.367
+the next.
+
+00:28:53.200 --> 00:28:57.625
+Checkpoint every turn and track side
+effects so crash recovery stays safe and
+
+00:28:57.625 --> 00:28:57.970
+cheap.
+
+00:28:59.133 --> 00:29:04.047
+Section 38.16 models human approvals as a
+bounded queue with expiry and reviewer-
+
+00:29:04.047 --> 00:29:04.653
+load math.
+
+00:29:05.467 --> 00:29:10.775
+Follow this diagram to see how 38.16 Human
+Approval as a Queue: Expiry, Reviewer Load
+
+00:29:10.775 --> 00:29:14.397
+and Unread Approvals isolates and contains
+agent failures.
+
+00:29:24.900 --> 00:29:29.603
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:29:29.603 --> 00:29:34.367
+traces the flow starting at Requests that
+need a person, 5 days of 480 minutes,
+
+00:29:34.367 --> 00:29:39.191
+moving through Every write, 2 reviewers —
+load 1.25, median 269.0, and ending at
+
+00:29:39.191 --> 00:29:43.834
+Four ways to fail — wait, unread, denial,
+cost. Notice how each step connects
+
+00:29:43.834 --> 00:29:45.100
+directly to the next.
+
+00:29:55.600 --> 00:30:00.382
+Take a look at this diagram from the book
+on 38.16 Human Approval as a Queue:
+
+00:30:00.382 --> 00:30:05.289
+Expiry, Reviewer Load and Unread. It
+traces the flow starting at 30 requests an
+
+00:30:05.289 --> 00:30:10.196
+hour, 2 reviewers, moving through No
+expiry — 0 denied, 5569.3 agent-hours, and
+
+00:30:10.196 --> 00:30:15.227
+ending at Expiry converts waiting into
+denial, not capacity. Notice how each step
+
+00:30:15.227 --> 00:30:17.090
+connects directly to the next.
+
+00:30:27.933 --> 00:30:32.440
+A human approval gate is a real queue—size
+reviewer capacity and expiry rules
+
+00:30:32.440 --> 00:30:33.083
+explicitly.
+
+00:30:34.267 --> 00:30:39.291
+Section 38.17 caps runaway damage with
+three fast stop checks in front of every
+
+00:30:39.291 --> 00:30:39.927
+tool call.
+
+00:30:40.733 --> 00:30:45.232
+Follow this diagram to see how 38.17 Kill
+Switches and Containment: Breakers, Tool
+
+00:30:45.232 --> 00:30:48.523
+Removal and Write Caps isolates and
+contains agent failures.
+
+00:30:59.033 --> 00:31:03.525
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:31:03.525 --> 00:31:08.017
+traces the flow starting at Operator sets
+the flag, 24 workers running, moving
+
+00:31:08.017 --> 00:31:12.567
+through Poll every 120 s — last stop 117.3
+s, and ending at Floor — the call in
+
+00:31:12.567 --> 00:31:16.943
+flight takes up to 20 s. Notice how each
+step connects directly to the next.
+
+00:31:27.433 --> 00:31:32.461
+Take a look at this diagram from the book
+on 38.17 Kill Switches and Containment:
+
+00:31:32.461 --> 00:31:37.364
+Breakers, Tool Removal and Write. It
+traces the flow starting at Closed — calls
+
+00:31:37.364 --> 00:31:42.392
+go through, moving through Open — fail
+fast, tool off the list, and ending at Run
+
+00:31:42.392 --> 00:31:47.233
+routes around the tool, or ends. Notice
+how each step connects directly to the
+
+00:31:47.233 --> 00:31:47.543
+next.
+
+00:31:58.367 --> 00:32:02.597
+Enforce breakers, tool kill switches, and
+hard write caps outside the model's
+
+00:32:02.597 --> 00:32:03.037
+control.
+
+00:32:04.200 --> 00:32:06.900
+What three stop checks sit in front of
+each tool call?
+
+00:32:14.300 --> 00:32:17.760
+Circuit breaker status, kill-switch
+allowlist, and hard write caps.
+
+00:32:18.967 --> 00:32:23.931
+Section 38.18 keeps multi-day workflows
+resilient via progress files and the
+
+00:32:23.931 --> 00:32:25.107
+brain-hands split.
+
+00:32:25.900 --> 00:32:30.273
+Follow this diagram to see how 38.18
+Sessions, Logs and Long-Running Work: The
+
+00:32:30.273 --> 00:32:34.590
+Progress File and the Brain-Hands Split
+isolates and contains agent failures.
+
+00:32:45.100 --> 00:32:49.948
+Take a look at this diagram from the book
+on 38.18 Sessions, Logs and Long-Running
+
+00:32:49.948 --> 00:32:54.856
+Work: The Progress File and the. It traces
+the flow starting at What must survive a
+
+00:32:54.856 --> 00:32:59.409
+crash or a limit?, moving through In the
+window only — evicted first (F2, and
+
+00:32:59.409 --> 00:33:04.316
+ending at Same state, different cost — a
+snapshot or a replay. Notice how each step
+
+00:33:04.316 --> 00:33:06.090
+connects directly to the next.
+
+00:33:16.600 --> 00:33:20.846
+Take a look at this diagram from the book
+on 38.18 Sessions, Logs and Long-Running
+
+00:33:20.846 --> 00:33:25.247
+Work: The Progress File and the. It traces
+the flow starting at Brain — the model and
+
+00:33:25.247 --> 00:33:29.441
+its harness, moving through name, input,
+and ending at Vault — credentials, never
+
+00:33:29.441 --> 00:33:32.910
+in the harness. Notice how each step
+connects directly to the next.
+
+00:33:43.733 --> 00:33:48.087
+Design long-running tasks to read and
+write durable progress files across fresh
+
+00:33:48.087 --> 00:33:48.583
+sessions.
+
+00:33:49.733 --> 00:33:54.943
+Section 38.19 turns Maya's week of harness
+proofs into Priya's signed Friday ADR.
+
+00:33:55.733 --> 00:34:00.731
+Follow this diagram to see how 38.19 The
+Harness Decision Record: From Evidence to
+
+00:34:00.731 --> 00:34:03.413
+an ADR isolates and contains agent
+failures.
+
+00:34:13.900 --> 00:34:18.526
+Take a look at this diagram from the book
+on 38.19 The Harness Decision Record: From
+
+00:34:18.526 --> 00:34:22.821
+Evidence to an ADR. It traces the flow
+starting at C1 count failures by owner,
+
+00:34:22.821 --> 00:34:27.116
+moving through C2 own loop and turn
+contract, and ending at C11 flag, breaker,
+
+00:34:27.116 --> 00:34:30.530
+write cap. Notice how each step connects
+directly to the next.
+
+00:34:41.033 --> 00:34:46.367
+Take a look at this diagram from the book
+on 38.19 The Harness Decision Record: From
+
+00:34:46.367 --> 00:34:51.447
+Evidence to an ADR. It traces the flow
+starting at A harness choice is proposed,
+
+00:34:51.447 --> 00:34:56.591
+moving through Do other choices rest on
+it?, and ending at Board. Notice how each
+
+00:34:56.591 --> 00:34:58.813
+step connects directly to the next.
+
+00:35:09.633 --> 00:35:14.591
+Capture your entire harness architecture
+and safety bounds in one script-checkable
+
+00:35:14.591 --> 00:35:14.833
+ADR.
+
+00:35:16.000 --> 00:35:21.750
+What's New in 2025–2026 compares harness
+documentation dates to a ship's sea chart.
+
+00:35:22.533 --> 00:35:28.066
+Follow this diagram to see how What's New
+in 2025-2026 isolates and contains agent
+
+00:35:28.066 --> 00:35:28.673
+failures.
+
+00:35:39.167 --> 00:35:43.798
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:35:43.798 --> 00:35:48.155
+flow starting at A fact with a date,
+moving through Read on the check day?, and
+
+00:35:48.155 --> 00:35:52.621
+ending at Cite with date and label. Notice
+how each step connects directly to the
+
+00:35:52.621 --> 00:35:52.897
+next.
+
+00:36:03.400 --> 00:36:07.664
+Take a look at this diagram from the book
+on The earlier edition's What's New, item
+
+00:36:07.664 --> 00:36:11.929
+by item. It traces the flow starting at An
+earlier What's New claim, moving through
+
+00:36:11.929 --> 00:36:16.039
+Read on the check day?, and ending at
+Register row or none. Notice how each step
+
+00:36:16.039 --> 00:36:17.580
+connects directly to the next.
+
+00:36:28.400 --> 00:36:32.083
+Trust timeless harness physics and always
+check survey dates on vendor
+
+00:36:32.083 --> 00:36:32.820
+documentation.
+
+00:36:34.000 --> 00:36:38.157
+The Principal Architect's Perspective
+reviews Maya's harness in five ordered
+
+00:36:38.157 --> 00:36:38.540
+checks.
+
+00:36:39.333 --> 00:36:43.271
+Follow this diagram to see how The
+Principal Architect's Perspective isolates
+
+00:36:43.271 --> 00:36:44.703
+and contains agent failures.
+
+00:36:55.200 --> 00:36:59.978
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:36:59.978 --> 00:37:04.295
+traces the flow starting at Earlier
+perspective — six tools, moving through
+
+00:37:04.295 --> 00:37:08.784
+Reworked here — 38.19 and F1 to F14, and
+ending at A page that can be refused.
+
+00:37:08.784 --> 00:37:11.720
+Notice how each step connects directly to
+the next.
+
+00:37:22.233 --> 00:37:27.131
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:37:27.131 --> 00:37:31.909
+and what the page grants. It traces the
+flow starting at A proposed choice with
+
+00:37:31.909 --> 00:37:36.807
+its evidence line, moving through Lost
+option and flip value written?, and ending
+
+00:37:36.807 --> 00:37:41.523
+at Reading that reverses it, with a named
+owner. Notice how each step connects
+
+00:37:41.523 --> 00:37:42.793
+directly to the next.
+
+00:37:53.633 --> 00:37:58.144
+Judge an agent by how safely and
+predictably its harness fails, not just
+
+00:37:58.144 --> 00:37:59.083
+its happy path.
+
+00:38:00.233 --> 00:38:04.705
+The interview section provides thirty
+L1-to-L5 harness engineering interview
+
+00:38:04.705 --> 00:38:05.293
+questions.
+
+00:38:06.433 --> 00:38:11.108
+Show both LLM intuition and classic
+reliability rigor in every harness
+
+00:38:11.108 --> 00:38:12.243
+interview answer.
+
+00:38:13.400 --> 00:38:17.482
+The exercises section collects eight
+runnable exercises built on the chapter's
+
+00:38:17.482 --> 00:38:18.110
+harness kit.
+
+00:38:18.900 --> 00:38:23.810
+Follow this diagram to see how Exercises
+isolates and contains agent failures.
+
+00:38:34.633 --> 00:38:39.098
+Tweak retry layers, caps, and queue rates
+locally to feel harness failure modes
+
+00:38:39.098 --> 00:38:39.663
+firsthand.
+
+00:38:40.833 --> 00:38:46.514
+Chapter 38 closes at Priya's Friday review
+and hands off to Chapter 39's GPU training
+
+00:38:46.514 --> 00:38:47.383
+architecture.
+
+00:38:48.167 --> 00:38:51.929
+Follow this diagram to see how Chapter
+Summary isolates and contains agent
+
+00:38:51.929 --> 00:38:52.387
+failures.
+
+00:39:03.233 --> 00:39:07.900
+Strong harness engineering makes agents
+predictable, auditable, and cheaper before
+
+00:39:07.900 --> 00:39:08.753
+any model swap.
+
+00:39:09.933 --> 00:39:13.863
+Appendix 38A preserves the earlier
+Rotterdam edition in full.
+
+00:39:15.000 --> 00:39:20.030
+Consult Appendix 38A for context and build
+from the verified main chapter.
+
+00:39:21.200 --> 00:39:26.660
+Appendix 38B logs every dated source table
+read on 6 November 2026.
+
+00:39:27.800 --> 00:39:32.480
+Keep Appendix 38B as an auditable snapshot
+of exact documentation dates.
+
+00:39:33.633 --> 00:39:39.261
+Lock Chapter 38 in with S-H-A-P-E: Seams
+owned, History shaped, Attribution
+
+00:39:39.261 --> 00:39:43.763
+isolated, Protection via retries, and
+Emergency containment.
+
+00:39:44.367 --> 00:39:49.753
+Say S-H-A-P-E back: Seams, History,
+Attribution, Protection, Emergency
+
+00:39:49.753 --> 00:39:50.677
+containment.

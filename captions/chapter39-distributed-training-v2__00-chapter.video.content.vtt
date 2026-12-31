@@ -1,0 +1,1628 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.008
+Welcome to Chapter 39: Distributed GPU
+Training Architecture. Across 28 sections
+
+00:00:06.008 --> 00:00:11.240
+and all 83 book diagrams, we will walk
+through every core mechanism, failure
+
+00:00:11.240 --> 00:00:16.748
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:16.748 --> 00:00:17.850
+hook at the end.
+
+00:00:18.333 --> 00:00:23.359
+Chapter 39 opens with Maya Chen debugging
+a step-one out-of-memory error on a
+
+00:00:23.359 --> 00:00:24.403
+128-GPU cluster.
+
+00:00:25.200 --> 00:00:29.748
+Follow this diagram to see how 39.0 The
+Story That Frames This Chapter keeps
+
+00:00:29.748 --> 00:00:33.100
+distributed GPU training fitting, fast,
+and recoverable.
+
+00:00:43.600 --> 00:00:47.602
+Take a look at this diagram from the book
+on 39.0 The Story That Frames This
+
+00:00:47.602 --> 00:00:51.815
+Chapter. It traces the flow starting at
+Every desk gets a full box of paperwork,
+
+00:00:51.815 --> 00:00:55.869
+moving through Does one desk's shelf hold
+it?, and ending at Save the work so
+
+00:00:55.869 --> 00:00:59.977
+another set of desks can resume. Notice
+how each step connects directly to the
+
+00:00:59.977 --> 00:01:00.240
+next.
+
+00:01:10.733 --> 00:01:15.742
+Take a look at this diagram from the book
+on What went wrong, in plain language. It
+
+00:01:15.742 --> 00:01:20.630
+traces the flow starting at Model state
+bigger than one GPU, moving through Shard
+
+00:01:20.630 --> 00:01:25.156
+it — ZeRO stages, FSDP2, and ending at
+Layout, stragglers, MFU and goodput.
+
+00:01:25.156 --> 00:01:28.233
+Notice how each step connects directly to
+the next.
+
+00:01:38.733 --> 00:01:43.813
+Take a look at this diagram from the book
+on Monday: the page. It traces the flow
+
+00:01:43.813 --> 00:01:48.641
+starting at 30B parameters Declared, F1,
+moving through 16 bytes of state per
+
+00:01:48.641 --> 00:01:53.595
+parameter, and ending at 7.5 GB of state
+each at stage 3 on 64 GPUs. Notice how
+
+00:01:53.595 --> 00:01:56.103
+each step connects directly to the next.
+
+00:02:06.933 --> 00:02:11.523
+Never rent bigger GPUs before doing the
+exact memory and communication arithmetic.
+
+00:02:12.700 --> 00:02:16.347
+The quick-reference table anchors every
+distributed GPU training term in kit-
+
+00:02:16.347 --> 00:02:17.200
+backed arithmetic.
+
+00:02:18.333 --> 00:02:22.637
+Treat bytes per parameter as an explicit
+recipe you calculate—never a memorized
+
+00:02:22.637 --> 00:02:22.963
+guess.
+
+00:02:24.133 --> 00:02:28.377
+Chapter 39's two overview diagrams
+organize all eighteen sections around five
+
+00:02:28.377 --> 00:02:29.203
+core questions.
+
+00:02:30.000 --> 00:02:33.936
+Follow this diagram to see how Chapter
+Diagrams keeps distributed GPU training
+
+00:02:33.936 --> 00:02:35.500
+fitting, fast, and recoverable.
+
+00:02:46.000 --> 00:02:51.613
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:02:51.613 --> 00:02:57.364
+starting at Does it fit in memory?, moving
+through 30B — 480 GB of state against 80
+
+00:02:57.364 --> 00:03:02.145
+GB, F1; 7.5 GB at, and ending at Each
+number is declared, not a field
+
+00:03:02.145 --> 00:03:06.580
+measurement. Notice how each step connects
+directly to the next.
+
+00:03:17.400 --> 00:03:21.926
+Locate every distributed training
+trick—sharding, recompute, rings,
+
+00:03:21.926 --> 00:03:23.480
+checkpoints—on one map.
+
+00:03:24.633 --> 00:03:30.951
+Section 39.1 turns a parameter count into
+an exact gigabyte bill explaining why step
+
+00:03:30.951 --> 00:03:31.703
+one OOMed.
+
+00:03:32.500 --> 00:03:37.189
+Follow this diagram to see how 39.1 The
+Memory Budget: Why One Training Job Needs
+
+00:03:37.189 --> 00:03:41.820
+More Than One GPU keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:03:52.333 --> 00:03:56.719
+Take a look at this diagram from the book
+on 39.1 The Memory Budget: Why One
+
+00:03:56.719 --> 00:04:01.221
+Training Job Needs More Than One GPU. It
+traces the flow starting at Serving 2
+
+00:04:01.221 --> 00:04:05.664
+bytes a parameter, moving through + 2
+gradients BF16, and ending at Budget on
+
+00:04:05.664 --> 00:04:10.223
+the recipe of the real job. Notice how
+each step connects directly to the next.
+
+00:04:20.733 --> 00:04:25.853
+Take a look at this diagram from the book
+on 39.1 The Memory Budget: Why One
+
+00:04:25.853 --> 00:04:31.444
+Training Job Needs More Than One GPU. It
+traces the flow starting at 70B state over
+
+00:04:31.444 --> 00:04:36.698
+64 GPUs 17.5 GB each, moving through 4096
+tokens, and ending at 413.2 GB — no.
+
+00:04:36.698 --> 00:04:40.133
+Notice how each step connects directly to
+the next.
+
+00:04:50.967 --> 00:04:55.476
+Build the full memory bill—state plus
+activations—before touching cluster launch
+
+00:04:55.476 --> 00:04:55.927
+configs.
+
+00:04:57.100 --> 00:05:02.347
+Section 39.2 compares all five parallelism
+strategies and the exact constraint each
+
+00:05:02.347 --> 00:05:02.790
+solves.
+
+00:05:03.600 --> 00:05:08.115
+Follow this diagram to see how 39.2 The
+Parallelism Strategies: Data, Tensor,
+
+00:05:08.115 --> 00:05:12.512
+Pipeline, Sequence and Expert keeps
+distributed GPU training fitting, fast,
+
+00:05:12.512 --> 00:05:13.450
+and recoverable.
+
+00:05:23.933 --> 00:05:29.158
+Take a look at this diagram from the book
+on 39.2 The Parallelism Strategies: Data,
+
+00:05:29.158 --> 00:05:34.383
+Tensor, Pipeline, Sequence and. It traces
+the flow starting at Data parallel 480 GB
+
+00:05:34.383 --> 00:05:39.293
+of state, moving through 105.0 GB moved
+1.00 times, and ending at Pays in idle
+
+00:05:39.293 --> 00:05:43.573
+time the bubble. Notice how each step
+connects directly to the next.
+
+00:05:54.067 --> 00:05:59.912
+Take a look at this diagram from the book
+on 39.2 The Parallelism Strategies: Data,
+
+00:05:59.912 --> 00:06:05.758
+Tensor, Pipeline, Sequence and. It traces
+the flow starting at Start — sharded data
+
+00:06:05.758 --> 00:06:11.322
+parallel only, moving through Does the
+state fit with room left?, and ending at
+
+00:06:11.322 --> 00:06:17.027
+Grow the sharded group (39.3. Notice how
+each step connects directly to the next.
+
+00:06:27.867 --> 00:06:32.258
+Let what doesn't fit dictate which
+parallelism cut you apply across your GPU
+
+00:06:32.258 --> 00:06:32.547
+pool.
+
+00:06:33.700 --> 00:06:39.846
+Section 39.3 walks through ZeRO Stages 1,
+2, and 3 to eliminate duplicated training
+
+00:06:39.846 --> 00:06:40.290
+state.
+
+00:06:41.100 --> 00:06:45.759
+Follow this diagram to see how 39.3 ZeRO
+Stages: How Far to Shard the Training
+
+00:06:45.759 --> 00:06:49.820
+State keeps distributed GPU training
+fitting, fast, and recoverable.
+
+00:07:00.333 --> 00:07:06.432
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:07:06.432 --> 00:07:12.686
+traces the flow starting at Stage 0 state
+480.0 GB a GPU, moving through Weights
+
+00:07:12.686 --> 00:07:19.332
+60.0 GB 2 bytes a parameter, and ending at
+0.9 GB left. Notice how each step connects
+
+00:07:19.332 --> 00:07:20.973
+directly to the next.
+
+00:07:31.467 --> 00:07:36.866
+Take a look at this diagram from the book
+on 39.3 ZeRO Stages: How Far to Shard the
+
+00:07:36.866 --> 00:07:41.745
+Training State. It traces the flow
+starting at Stage 2 step, moving through
+
+00:07:41.745 --> 00:07:46.950
+Reduce-scatter gradients 59.1 GB, and
+ending at 177.2 GB a step. Notice how each
+
+00:07:46.950 --> 00:07:49.227
+step connects directly to the next.
+
+00:07:59.733 --> 00:08:05.130
+Take a look at this diagram from the book
+on 39.3 ZeRO Stages: How Far to Shard the
+
+00:08:05.130 --> 00:08:10.071
+Training State. It traces the flow
+starting at Does stage 0 fit with slack?,
+
+00:08:10.071 --> 00:08:15.077
+moving through Stage 0 — plain data
+parallel, no sharding, and ending at Host
+
+00:08:15.077 --> 00:08:19.888
+memory, NVMe or a wider layout — 39.5,
+39.8. Notice how each step connects
+
+00:08:19.888 --> 00:08:21.253
+directly to the next.
+
+00:08:32.100 --> 00:08:35.980
+Use the lowest ZeRO stage that comfortably
+fits your model and activation headroom.
+
+00:08:37.133 --> 00:08:42.639
+Section 39.4 implements ZeRO-3 natively
+with PyTorch FSDP2 and DTensor
+
+00:08:42.639 --> 00:08:43.583
+prefetching.
+
+00:08:44.400 --> 00:08:49.338
+Follow this diagram to see how 39.4
+PyTorch FSDP2 and DTensor: ZeRO-3 Without
+
+00:08:49.338 --> 00:08:54.340
+Leaving PyTorch keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:09:04.833 --> 00:09:11.162
+Take a look at this diagram from the book
+on 39.4 PyTorch FSDP2 and DTensor: ZeRO-3
+
+00:09:11.162 --> 00:09:16.881
+Without Leaving PyTorch. It traces the
+flow starting at Where is fullyshard
+
+00:09:16.881 --> 00:09:22.982
+called?, moving through One group of 60
+layers 60.0 GB, 3 collectives 21389, and
+
+00:09:22.982 --> 00:09:29.082
+ending at Page advice — bottom-up. Notice
+how each step connects directly to the
+
+00:09:29.082 --> 00:09:29.463
+next.
+
+00:09:39.967 --> 00:09:46.595
+Take a look at this diagram from the book
+on 39.4 PyTorch FSDP2 and DTensor: ZeRO-3
+
+00:09:46.595 --> 00:09:52.824
+Without Leaving PyTorch. It traces the
+flow starting at Depth 0, between nodes
+
+00:09:52.824 --> 00:09:58.973
+21586 ms 7205 ms exposed, moving through
+Depth 1, 2.0 GB peak 14501 ms 120 ms
+
+00:09:58.973 --> 00:10:05.601
+exposed, and ending at No gain from depth
+2 in the kit's rule. Notice how each step
+
+00:10:05.601 --> 00:10:07.997
+connects directly to the next.
+
+00:10:18.500 --> 00:10:23.408
+Take a look at this diagram from the book
+on 39.4 PyTorch FSDP2 and DTensor: ZeRO-3
+
+00:10:23.408 --> 00:10:27.962
+Without Leaving PyTorch. It traces the
+flow starting at Exposed communication
+
+00:10:27.962 --> 00:10:32.752
+above a few percent?, moving through Keep
+the wrapping, and ending at Profile per
+
+00:10:32.752 --> 00:10:37.660
+layer before changing anything. Notice how
+each step connects directly to the next.
+
+00:10:48.500 --> 00:10:53.750
+Tune wrap size and prefetching in FSDP2 so
+communication hides behind GPU compute.
+
+00:10:54.900 --> 00:10:57.300
+What does each ZeRO stage shard?
+
+00:11:04.700 --> 00:11:10.400
+Stage 1 shards optimizer states, Stage 2
+adds gradients, and Stage 3 shards
+
+00:11:10.400 --> 00:11:11.540
+parameters too.
+
+00:11:12.733 --> 00:11:17.472
+Section 39.5 explores DeepSpeed ZeRO-3,
+host-memory offload, and ZeRO++
+
+00:11:17.472 --> 00:11:18.273
+compression.
+
+00:11:19.067 --> 00:11:23.994
+Follow this diagram to see how 39.5
+DeepSpeed ZeRO-3, Offload and ZeRO++: The
+
+00:11:23.994 --> 00:11:28.857
+Library Route keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:11:39.367 --> 00:11:45.199
+Take a look at this diagram from the book
+on 39.5 DeepSpeed ZeRO-3, Offload and
+
+00:11:45.199 --> 00:11:51.253
+ZeRO++: The Library Route. It traces the
+flow starting at 30B at ZeRO stage 3 on 8
+
+00:11:51.253 --> 00:11:57.455
+GPUs, moving through No offload 60.0 GB on
+the GPU 9.3 s a step, and ending at Extra
+
+00:11:57.455 --> 00:12:03.288
+18.0 s — NVMe 15.0, CPU Adam 3.0. Notice
+how each step connects directly to the
+
+00:12:03.288 --> 00:12:03.657
+next.
+
+00:12:14.167 --> 00:12:18.703
+Take a look at this diagram from the book
+on 39.5 DeepSpeed ZeRO-3, Offload and
+
+00:12:18.703 --> 00:12:23.468
+ZeRO++: The Library Route. It traces the
+flow starting at Out of memory at stage 3,
+
+00:12:23.468 --> 00:12:27.774
+moving through More GPUs available?, and
+ending at Smaller model or shorter
+
+00:12:27.774 --> 00:12:31.277
+sequence. Notice how each step connects
+directly to the next.
+
+00:12:42.100 --> 00:12:46.195
+Use CPU offload to fit tight
+hardware—never mistake it for free
+
+00:12:46.195 --> 00:12:46.910
+throughput.
+
+00:12:48.067 --> 00:12:53.337
+Section 39.6 trades modest recompute time
+for huge activation memory savings.
+
+00:12:54.133 --> 00:12:58.299
+Follow this diagram to see how 39.6
+Activation Memory and Gradient
+
+00:12:58.299 --> 00:13:03.285
+Checkpointing: Trade Compute for Memory
+keeps distributed GPU training fitting,
+
+00:13:03.285 --> 00:13:04.673
+fast, and recoverable.
+
+00:13:15.167 --> 00:13:20.872
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:13:20.872 --> 00:13:25.772
+traces the flow starting at No
+recomputation 317.3 GB 100.0 percent
+
+00:13:25.772 --> 00:13:31.551
+speed, moving through Selective 55.6 GB,
+5.7 times less 97.1 percent speed, and
+
+00:13:31.551 --> 00:13:37.548
+ending at Rebuilds a whole forward pass.
+Notice how each step connects directly to
+
+00:13:37.548 --> 00:13:38.207
+the next.
+
+00:13:48.700 --> 00:13:54.130
+Take a look at this diagram from the book
+on 39.6 Activation Memory and Gradient
+
+00:13:54.130 --> 00:13:58.813
+Checkpointing: Trade Compute for. It
+traces the flow starting at Full
+
+00:13:58.813 --> 00:14:04.107
+recomputation at 65536 tokens, moving
+through Layer inputs 52.3 GB, and ending
+
+00:14:04.107 --> 00:14:09.130
+at Does not fit 80 GB. Notice how each
+step connects directly to the next.
+
+00:14:19.633 --> 00:14:24.357
+Take a look at this diagram from the book
+on 39.6 Activation Memory and Gradient
+
+00:14:24.357 --> 00:14:28.549
+Checkpointing: Trade Compute for. It
+traces the flow starting at Out of
+
+00:14:28.549 --> 00:14:33.273
+memory?, moving through Do not recompute
+3.0 to 33.3 percent of compute for, and
+
+00:14:33.273 --> 00:14:37.642
+ending at Split the sequence context
+parallel — 39.9. Notice how each step
+
+00:14:37.642 --> 00:14:39.413
+connects directly to the next.
+
+00:14:50.233 --> 00:14:54.913
+Use activation checkpointing selectively
+when long sequences or micro-batches
+
+00:14:54.913 --> 00:14:55.703
+squeeze VRAM.
+
+00:14:56.867 --> 00:15:02.327
+Section 39.7 maps one mixed-precision
+training step from FP32 master copy back
+
+00:15:02.327 --> 00:15:03.027
+to update.
+
+00:15:03.833 --> 00:15:09.435
+Follow this diagram to see how 39.7 Mixed
+Precision: BF16, FP16, Loss Scaling and
+
+00:15:09.435 --> 00:15:14.414
+Low-Precision Training keeps distributed
+GPU training fitting, fast, and
+
+00:15:14.414 --> 00:15:15.243
+recoverable.
+
+00:15:25.733 --> 00:15:31.308
+Take a look at this diagram from the book
+on 39.7 Mixed Precision: BF16, FP16, Loss
+
+00:15:31.308 --> 00:15:36.480
+Scaling and Low-Precision. It traces the
+flow starting at FP32 8 exponent, 23
+
+00:15:36.480 --> 00:15:41.853
+mantissa wide and fine, moving through
+Master weights, Adam moments, reductions,
+
+00:15:41.853 --> 00:15:47.293
+and ending at No scaler needed window 78.8
+decades. Notice how each step connects
+
+00:15:47.293 --> 00:15:48.703
+directly to the next.
+
+00:15:59.200 --> 00:16:05.990
+Take a look at this diagram from the book
+on 39.7 Mixed Precision: BF16, FP16, Loss
+
+00:16:05.990 --> 00:16:12.290
+Scaling and Low-Precision. It traces the
+flow starting at Fake gradients 15.0
+
+00:16:12.290 --> 00:16:18.508
+decades wide, moving through FP16, no
+scale 44.5 percent zero, and ending at
+
+00:16:18.508 --> 00:16:24.971
+BF16, no scale 0.0 zero, 0.0 inf. Notice
+how each step connects directly to the
+
+00:16:24.971 --> 00:16:25.380
+next.
+
+00:16:35.867 --> 00:16:41.696
+Take a look at this diagram from the book
+on 39.7 Mixed Precision: BF16, FP16, Loss
+
+00:16:41.696 --> 00:16:47.454
+Scaling and Low-Precision. It traces the
+flow starting at Does the GPU run BF16 in
+
+00:16:47.454 --> 00:16:52.862
+its tensor cores?, moving through FP8
+recipe for this GPU and a parity test?,
+
+00:16:52.862 --> 00:16:58.270
+and ending at Keep the FP32 master and the
+FP32 moments. Notice how each step
+
+00:16:58.270 --> 00:17:00.377
+connects directly to the next.
+
+00:17:11.200 --> 00:17:16.366
+Run fast low-precision matrix math while
+safeguarding optimizer updates in high
+
+00:17:16.366 --> 00:17:17.020
+precision.
+
+00:17:18.200 --> 00:17:25.284
+Section 39.8 narrows 24 possible 3D
+layouts on 128 GPUs to a tight benchmark
+
+00:17:25.284 --> 00:17:25.750
+list.
+
+00:17:26.533 --> 00:17:31.438
+Follow this diagram to see how 39.8
+Megatron Core and 3D Parallelism: Choosing
+
+00:17:31.438 --> 00:17:36.280
+a Layout of Tensor, Pipeline and Data
+keeps distributed GPU training fitting,
+
+00:17:36.280 --> 00:17:37.663
+fast, and recoverable.
+
+00:17:48.167 --> 00:17:52.579
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:17:52.579 --> 00:17:56.765
+traces the flow starting at Tensor
+parallel all-reduce every layer, moving
+
+00:17:56.765 --> 00:18:01.403
+through Fastest link — inside one node,
+and ending at Kit loss — 4 percent when DP
+
+00:18:01.403 --> 00:18:04.967
+is above 1. Notice how each step connects
+directly to the next.
+
+00:18:15.467 --> 00:18:20.590
+Take a look at this diagram from the book
+on 39.8 Megatron Core and 3D Parallelism:
+
+00:18:20.590 --> 00:18:25.775
+Choosing a Layout of Tensor. It traces the
+flow starting at 4 stages, moving through
+
+00:18:25.775 --> 00:18:30.836
+4 micro-batches bubble 42.9 percent, and
+ending at 64 9.9 percent. Notice how each
+
+00:18:30.836 --> 00:18:32.997
+step connects directly to the next.
+
+00:18:43.500 --> 00:18:48.992
+Take a look at this diagram from the book
+on 39.8 Megatron Core and 3D Parallelism:
+
+00:18:48.992 --> 00:18:54.352
+Choosing a Layout of Tensor. It traces the
+flow starting at Does stage 3 fit with
+
+00:18:54.352 --> 00:18:59.579
+slack and a fast network?, moving through
+Skip 3D — FSDP2 or ZeRO-3 only (39.3,
+
+00:18:59.579 --> 00:19:05.005
+39.4, and ending at Take the layout to a
+measured run (39.14. Notice how each step
+
+00:19:05.005 --> 00:19:06.990
+connects directly to the next.
+
+00:19:17.833 --> 00:19:23.123
+Constrain TP inside nodes, manage pipeline
+bubbles, and benchmark a pruned shortlist.
+
+00:19:24.300 --> 00:19:29.287
+Section 39.9 distributes ultra-long ticket
+threads across GPUs using ring-based
+
+00:19:29.287 --> 00:19:30.550
+context parallelism.
+
+00:19:31.367 --> 00:19:35.825
+Follow this diagram to see how 39.9
+Sequence and Context Parallelism: Training
+
+00:19:35.825 --> 00:19:40.397
+on Long Sequences keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:19:50.900 --> 00:19:56.925
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:19:56.925 --> 00:20:03.182
+traces the flow starting at Cell = 15 GB
+state + 1.697 MB a token, moving through
+
+00:20:03.182 --> 00:20:09.748
+32768 tokens a GPU 71 GB, and ending at CP
+16 of 32768. Notice how each step connects
+
+00:20:09.748 --> 00:20:11.370
+directly to the next.
+
+00:20:21.867 --> 00:20:27.825
+Take a look at this diagram from the book
+on 39.9 Sequence and Context Parallelism:
+
+00:20:27.825 --> 00:20:33.856
+Training on Long Sequences. It traces the
+flow starting at CP 8 — 4096-token blocks,
+
+00:20:33.856 --> 00:20:39.384
+moving through Attention 1.49 ms, and
+ending at Exposed — ranks wait for keys
+
+00:20:39.384 --> 00:20:43.907
+and values. Notice how each step connects
+directly to the next.
+
+00:20:54.400 --> 00:20:59.236
+Take a look at this diagram from the book
+on 39.9 Sequence and Context Parallelism:
+
+00:20:59.236 --> 00:21:03.607
+Training on Long Sequences. It traces the
+flow starting at Out of memory on
+
+00:21:03.607 --> 00:21:08.268
+activations?, moving through Do not split
+— CP stays at 1, and ending at Cut the
+
+00:21:08.268 --> 00:21:12.930
+length or add tensor degree. Notice how
+each step connects directly to the next.
+
+00:21:23.767 --> 00:21:27.644
+Split long training sequences across
+context-parallel ranks when activation
+
+00:21:27.644 --> 00:21:28.627
+memory hits a wall.
+
+00:21:29.800 --> 00:21:35.419
+Section 39.10 prices ring vs tree
+collectives across message sizes and GPU
+
+00:21:35.419 --> 00:21:35.950
+counts.
+
+00:21:36.733 --> 00:21:41.244
+Follow this diagram to see how 39.10
+Collective Communication Cost: Rings,
+
+00:21:41.244 --> 00:21:45.572
+Trees and the Network keeps distributed
+GPU training fitting, fast, and
+
+00:21:45.572 --> 00:21:46.303
+recoverable.
+
+00:21:56.800 --> 00:22:01.330
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:22:01.330 --> 00:22:06.091
+traces the flow starting at Cost of one
+all-reduce, moving through Start-up term —
+
+00:22:06.091 --> 00:22:10.737
+steps times alpha, and ending at Large
+message, few GPUs — ring wins. Notice how
+
+00:22:10.737 --> 00:22:13.060
+each step connects directly to the next.
+
+00:22:23.567 --> 00:22:29.140
+Take a look at this diagram from the book
+on 39.10 Collective Communication Cost:
+
+00:22:29.140 --> 00:22:34.439
+Rings, Trees and the Network. It traces
+the flow starting at 1 GB all-reduce,
+
+00:22:34.439 --> 00:22:40.219
+moving through 8 GPUs ring 35.210 ms tree
+40.090 ms, and ending at Tree wins. Notice
+
+00:22:40.219 --> 00:22:43.247
+how each step connects directly to the
+next.
+
+00:22:53.733 --> 00:22:57.951
+Take a look at this diagram from the book
+on 39.10 Collective Communication Cost:
+
+00:22:57.951 --> 00:23:02.221
+Rings, Trees and the Network. It traces
+the flow starting at More than one node in
+
+00:23:02.221 --> 00:23:06.491
+the group?, moving through One level — a
+flat ring or a tree is enough, and ending
+
+00:23:06.491 --> 00:23:10.865
+at Tree — start-up cost is the whole bill.
+Notice how each step connects directly to
+
+00:23:10.865 --> 00:23:11.333
+the next.
+
+00:23:22.167 --> 00:23:25.884
+Always check whether a collective is
+latency-bound or bandwidth-bound before
+
+00:23:25.884 --> 00:23:26.667
+tuning topology.
+
+00:23:27.833 --> 00:23:33.703
+Section 39.11 covers multi-node launch
+contracts and fast straggler detection.
+
+00:23:34.500 --> 00:23:39.323
+Follow this diagram to see how 39.11
+Multi-Node Launch: torchrun, Slurm,
+
+00:23:39.323 --> 00:23:44.078
+Kubernetes and Stragglers keeps
+distributed GPU training fitting, fast,
+
+00:23:44.078 --> 00:23:45.150
+and recoverable.
+
+00:23:55.633 --> 00:24:00.153
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:24:00.153 --> 00:24:04.903
+traces the flow starting at One machine of
+8 GPUs?, moving through torchrun on its
+
+00:24:04.903 --> 00:24:09.538
+own no scheduler needed, and ending at
+Check the rank map before the first step.
+
+00:24:09.538 --> 00:24:12.493
+Notice how each step connects directly to
+the next.
+
+00:24:23.000 --> 00:24:28.256
+Take a look at this diagram from the book
+on 39.11 Multi-Node Launch: torchrun,
+
+00:24:28.256 --> 00:24:33.313
+Slurm, Kubernetes and Stragglers. It
+traces the flow starting at Rank 1 1000
+
+00:24:33.313 --> 00:24:38.436
+ms, moving through The all-reduce waits
+for every rank, and ending at At 1024
+
+00:24:38.436 --> 00:24:43.891
+ranks the kit shows 31.1 percent slower.
+Notice how each step connects directly to
+
+00:24:43.891 --> 00:24:44.490
+the next.
+
+00:24:55.000 --> 00:25:00.473
+Take a look at this diagram from the book
+on 39.11 Multi-Node Launch: torchrun,
+
+00:25:00.473 --> 00:25:05.669
+Slurm, Kubernetes and Stragglers. It
+traces the flow starting at Declared —
+
+00:25:05.669 --> 00:25:11.143
+swap 600 s, slow factor 1.25, moving
+through One node 25 percent slow from step
+
+00:25:11.143 --> 00:25:16.547
+1 of 20000, and ending at Break-even — a
+swap pays if found before step 17600.
+
+00:25:16.547 --> 00:25:20.080
+Notice how each step connects directly to
+the next.
+
+00:25:30.900 --> 00:25:34.671
+In synchronous training, one slow
+straggler sets the pace for the entire
+
+00:25:34.671 --> 00:25:35.090
+cluster.
+
+00:25:36.267 --> 00:25:40.998
+Section 39.12 shows how to hit target
+global batch sizes cleanly without extra
+
+00:25:40.998 --> 00:25:41.787
+network cost.
+
+00:25:42.600 --> 00:25:47.416
+Follow this diagram to see how 39.12
+Gradient Accumulation: Simulating a Bigger
+
+00:25:47.416 --> 00:25:51.805
+Batch Without Paying Twice keeps
+distributed GPU training fitting, fast,
+
+00:25:51.805 --> 00:25:52.780
+and recoverable.
+
+00:26:03.267 --> 00:26:09.575
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:26:09.575 --> 00:26:15.883
+traces the flow starting at Global batch
+2048 sync — every micro-batch against
+
+00:26:15.883 --> 00:26:22.758
+once, moving through 64 GPUs, 2 each, K 16
+24.0 s against 7.5 — 69, and ending at 512
+
+00:26:22.758 --> 00:26:29.309
+GPUs, 2 each, K 2 3.0 against 1.9 — 37.
+Notice how each step connects directly to
+
+00:26:29.309 --> 00:26:30.037
+the next.
+
+00:26:40.533 --> 00:26:45.977
+Take a look at this diagram from the book
+on 39.12 Gradient Accumulation: Simulating
+
+00:26:45.977 --> 00:26:51.031
+a Bigger Batch Without Paying. It traces
+the flow starting at Sync after every
+
+00:26:51.031 --> 00:26:56.474
+micro-batch, moving through 220.5 GB moved
+a step per GPU, and ending at Fits beside
+
+00:26:56.474 --> 00:27:01.723
+the weights and activations?. Notice how
+each step connects directly to the next.
+
+00:27:12.233 --> 00:27:17.142
+Take a look at this diagram from the book
+on 39.12 Gradient Accumulation: Simulating
+
+00:27:17.142 --> 00:27:21.935
+a Bigger Batch Without Paying. It traces
+the flow starting at Maya wants to skip a
+
+00:27:21.935 --> 00:27:26.376
+gradient sync, moving through Unsharded
+gradient fits beside the shard?, and
+
+00:27:26.376 --> 00:27:30.818
+ending at Skip until the last, then
+measure the real saving. Notice how each
+
+00:27:30.818 --> 00:27:32.863
+step connects directly to the next.
+
+00:27:43.700 --> 00:27:47.617
+Suppress intermediate gradient syncs
+during accumulation so you never pay
+
+00:27:47.617 --> 00:27:48.690
+communication twice.
+
+00:27:49.867 --> 00:27:56.151
+Section 39.13 compares sync vs async
+sharded checkpoint saves for large multi-
+
+00:27:56.151 --> 00:27:56.877
+GPU runs.
+
+00:27:57.667 --> 00:28:01.953
+Follow this diagram to see how 39.13
+Checkpointing and Failure Recovery:
+
+00:28:01.953 --> 00:28:06.834
+Sharded Saves, Resharding and Resume keeps
+distributed GPU training fitting, fast,
+
+00:28:06.834 --> 00:28:07.787
+and recoverable.
+
+00:28:18.300 --> 00:28:24.101
+Take a look at this diagram from the book
+on 39.13 Checkpointing and Failure
+
+00:28:24.101 --> 00:28:30.359
+Recovery: Sharded Saves, Resharding and.
+It traces the flow starting at One 980 GB
+
+00:28:30.359 --> 00:28:36.465
+checkpoint 64 GPUs, three ways, moving
+through Gather to rank 0 stall 529 s host
+
+00:28:36.465 --> 00:28:42.647
+memory 980 GB, and ending at Fits, durable
+at 50 s. Notice how each step connects
+
+00:28:42.647 --> 00:28:44.250
+directly to the next.
+
+00:28:54.767 --> 00:28:59.398
+Take a look at this diagram from the book
+on 39.13 Checkpointing and Failure
+
+00:28:59.398 --> 00:29:04.334
+Recovery: Sharded Saves, Resharding and.
+It traces the flow starting at Node lost
+
+00:29:04.334 --> 00:29:09.392
+at step N, moving through Replacement job
+starts 120 s, and ending at First step at
+
+00:29:09.392 --> 00:29:12.927
+859 s. Notice how each step connects
+directly to the next.
+
+00:29:23.433 --> 00:29:27.725
+Take a look at this diagram from the book
+on 39.13 Checkpointing and Failure
+
+00:29:27.725 --> 00:29:32.016
+Recovery: Sharded Saves, Resharding and.
+It traces the flow starting at Is a
+
+00:29:32.016 --> 00:29:36.477
+restart from storage cheap enough for the
+run?, moving through Keep reload from
+
+00:29:36.477 --> 00:29:40.712
+storage — sharded, resharding format, and
+ending at Use it, and keep a slow
+
+00:29:40.712 --> 00:29:45.003
+checkpoint for rollback. Notice how each
+step connects directly to the next.
+
+00:29:55.833 --> 00:29:59.963
+Use asynchronous sharded checkpointing and
+test real crash-resume regularly.
+
+00:30:01.133 --> 00:30:03.973
+When should gradients sync during
+accumulation?
+
+00:30:11.367 --> 00:30:15.907
+Sync only on the final micro-batch so you
+don't pay communication costs repeatedly.
+
+00:30:17.100 --> 00:30:23.410
+Section 39.14 turns raw step times into
+MFU, calendar days, and total GPU-hours.
+
+00:30:24.200 --> 00:30:29.058
+Follow this diagram to see how 39.14 MFU
+and Throughput Economics: What the Cluster
+
+00:30:29.058 --> 00:30:33.740
+Actually Delivers keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:30:44.233 --> 00:30:48.754
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:30:48.754 --> 00:30:53.332
+traces the flow starting at Three ratios
+of one run, moving through MFU — model
+
+00:30:53.332 --> 00:30:57.968
+FLOPs over peak, in the step, and ending
+at 90 or 70 percent sets the GPU-hours.
+
+00:30:57.968 --> 00:31:00.923
+Notice how each step connects directly to
+the next.
+
+00:31:11.433 --> 00:31:17.700
+Take a look at this diagram from the book
+on 39.14 MFU and Throughput Economics:
+
+00:31:17.700 --> 00:31:23.418
+What the Cluster Actually Delivers. It
+traces the flow starting at 70B, 2
+
+00:31:23.418 --> 00:31:29.684
+trillion tokens 1024 GPUs, moving through
+MFU 25 percent 595 tokens/s a GPU 38.0
+
+00:31:29.684 --> 00:31:36.263
+days, and ending at At 90 percent goodput
+— 519 thousand units. Notice how each step
+
+00:31:36.263 --> 00:31:38.613
+connects directly to the next.
+
+00:31:49.100 --> 00:31:54.676
+Take a look at this diagram from the book
+on 39.14 MFU and Throughput Economics:
+
+00:31:54.676 --> 00:32:00.321
+What the Cluster Actually Delivers. It
+traces the flow starting at MFU looks low,
+
+00:32:00.321 --> 00:32:06.106
+moving through Right denominator? Peak of
+the dtype used, no padding, and ending at
+
+00:32:06.106 --> 00:32:11.543
+Then recompute and bubbles — F6, F8.
+Notice how each step connects directly to
+
+00:32:11.543 --> 00:32:12.170
+the next.
+
+00:32:23.000 --> 00:32:27.025
+Track MFU on every benchmark so hardware
+bills stay anchored to measured
+
+00:32:27.025 --> 00:32:27.640
+throughput.
+
+00:32:28.800 --> 00:32:35.120
+Section 39.15 compares AWS HyperPod and
+Azure ML on interconnects and recovery.
+
+00:32:35.933 --> 00:32:41.276
+Follow this diagram to see how 39.15 Cloud
+GPU Clusters on AWS and Azure: HyperPod,
+
+00:32:41.276 --> 00:32:46.103
+Azure ML and the Interconnect keeps
+distributed GPU training fitting, fast,
+
+00:32:46.103 --> 00:32:47.133
+and recoverable.
+
+00:32:57.633 --> 00:33:02.788
+Take a look at this diagram from the book
+on 39.15 Cloud GPU Clusters on AWS and
+
+00:33:02.788 --> 00:33:07.492
+Azure: HyperPod, Azure ML and the. It
+traces the flow starting at A cloud
+
+00:33:07.492 --> 00:33:12.583
+training page, moving through Names a
+service or a device, and ending at Use it
+
+00:33:12.583 --> 00:33:17.673
+for — the vendor questions. Notice how
+each step connects directly to the next.
+
+00:33:28.167 --> 00:33:33.250
+Take a look at this diagram from the book
+on 39.15 Cloud GPU Clusters on AWS and
+
+00:33:33.250 --> 00:33:38.270
+Azure: HyperPod, Azure ML and the. It
+traces the flow starting at A node fails,
+
+00:33:38.270 --> 00:33:42.719
+moving through Scheduler starts a
+replacement — 120 s, and ending at A
+
+00:33:42.719 --> 00:33:47.802
+transfer that replaces only the reload
+saves 49 s. Notice how each step connects
+
+00:33:47.802 --> 00:33:49.137
+directly to the next.
+
+00:33:59.633 --> 00:34:04.992
+Take a look at this diagram from the book
+on 39.15 Cloud GPU Clusters on AWS and
+
+00:34:04.992 --> 00:34:10.216
+Azure: HyperPod, Azure ML and the. It
+traces the flow starting at Does the run
+
+00:34:10.216 --> 00:34:15.306
+last days on dozens of GPUs?, moving
+through A plain VM job is enough — skip
+
+00:34:15.306 --> 00:34:20.999
+the service, and ending at Compare it with
+the cost of your own team. Notice how each
+
+00:34:20.999 --> 00:34:23.343
+step connects directly to the next.
+
+00:34:34.167 --> 00:34:39.107
+Choose a training cloud for interconnect
+quality and fault recovery—not just
+
+00:34:39.107 --> 00:34:40.407
+headline GPU prices.
+
+00:34:41.567 --> 00:34:48.022
+Section 39.16 verifies that a 128-GPU
+distributed run trains identically to a
+
+00:34:48.022 --> 00:34:49.447
+single-GPU check.
+
+00:34:50.233 --> 00:34:55.406
+Follow this diagram to see how 39.16
+Evaluating a Distributed Run: Loss Curves,
+
+00:34:55.406 --> 00:35:00.186
+Parity and Regression Tests keeps
+distributed GPU training fitting, fast,
+
+00:35:00.186 --> 00:35:01.233
+and recoverable.
+
+00:35:11.733 --> 00:35:16.498
+Take a look at this diagram from the book
+on 39.16 Evaluating a Distributed Run:
+
+00:35:16.498 --> 00:35:21.204
+Loss Curves, Parity and Regression. It
+traces the flow starting at What did the
+
+00:35:21.204 --> 00:35:25.969
+change touch?, moving through Order of
+addition or layout, and ending at Compare
+
+00:35:25.969 --> 00:35:30.793
+curves and a held-out metric. Notice how
+each step connects directly to the next.
+
+00:35:41.300 --> 00:35:46.607
+Take a look at this diagram from the book
+on 39.16 Evaluating a Distributed Run:
+
+00:35:46.607 --> 00:35:51.582
+Loss Curves, Parity and Regression. It
+traces the flow starting at Step 0 —
+
+00:35:51.582 --> 00:35:56.822
+healthy loss falling, moving through Step
+120 — one node turns slow, x1.25, and
+
+00:35:56.822 --> 00:36:01.797
+ending at Two alarms, two causes, two
+owners. Notice how each step connects
+
+00:36:01.797 --> 00:36:03.190
+directly to the next.
+
+00:36:13.700 --> 00:36:18.329
+Take a look at this diagram from the book
+on 39.16 Evaluating a Distributed Run:
+
+00:36:18.329 --> 00:36:22.785
+Loss Curves, Parity and Regression. It
+traces the flow starting at Loss alarm
+
+00:36:22.785 --> 00:36:27.414
+fires, moving through Restart, swap or new
+data shard nearby?, and ending at The
+
+00:36:27.414 --> 00:36:32.101
+weights or an infrastructure fault. Notice
+how each step connects directly to the
+
+00:36:32.101 --> 00:36:32.390
+next.
+
+00:36:43.233 --> 00:36:47.262
+Always pass a short parity test after any
+layout, precision, or batch-contract
+
+00:36:47.262 --> 00:36:47.623
+change.
+
+00:36:48.800 --> 00:36:54.844
+Section 39.17 builds a defensible budget
+ask from tokens, parameters, and pilot
+
+00:36:54.844 --> 00:36:55.150
+MFU.
+
+00:36:55.933 --> 00:37:00.499
+Follow this diagram to see how 39.17 The
+Cost of a Training Run: Budgets,
+
+00:37:00.499 --> 00:37:05.003
+Reservations and Waste keeps distributed
+GPU training fitting, fast, and
+
+00:37:05.003 --> 00:37:05.753
+recoverable.
+
+00:37:16.267 --> 00:37:20.680
+Take a look at this diagram from the book
+on Deeper conceptual explanation. It
+
+00:37:20.680 --> 00:37:25.206
+traces the flow starting at The bill of
+one run, moving through Useful compute —
+
+00:37:25.206 --> 00:37:29.619
+F14 table 2, and ending at Priced from the
+bill. Notice how each step connects
+
+00:37:29.619 --> 00:37:30.807
+directly to the next.
+
+00:37:41.300 --> 00:37:47.855
+Take a look at this diagram from the book
+on 39.17 The Cost of a Training Run:
+
+00:37:47.855 --> 00:37:54.410
+Budgets, Reservations and Waste. It traces
+the flow starting at 70B at MFU 40,
+
+00:37:54.410 --> 00:38:01.302
+interruption every 2.78 h, moving through
+Gather to rank 0 — goodput 59.0 percent,
+
+00:38:01.302 --> 00:38:07.689
+and ending at Of 660 — redone work 59.4,
+restarts 17.1. Notice how each step
+
+00:38:07.689 --> 00:38:10.210
+connects directly to the next.
+
+00:38:20.700 --> 00:38:25.868
+Take a look at this diagram from the book
+on 39.17 The Cost of a Training Run:
+
+00:38:25.868 --> 00:38:31.500
+Budgets, Reservations and Waste. It traces
+the flow starting at A block of GPUs for a
+
+00:38:31.500 --> 00:38:36.867
+term, moving through Busy over 60 percent
+of the term?, and ending at Reserve the
+
+00:38:36.867 --> 00:38:40.710
+block. Notice how each step connects
+directly to the next.
+
+00:38:51.533 --> 00:38:55.627
+Back every large reservation request with
+a measured pilot and honest waste
+
+00:38:55.627 --> 00:38:56.173
+allowance.
+
+00:38:57.333 --> 00:39:00.363
+Why measure MFU before reserving GPUs?
+
+00:39:07.767 --> 00:39:12.849
+MFU converts theoretical hardware into
+real calendar days and honest GPU-hour
+
+00:39:12.849 --> 00:39:13.377
+budgets.
+
+00:39:14.567 --> 00:39:20.767
+Section 39.18 turns Maya's training proofs
+into Priya's signed Friday ADR.
+
+00:39:21.567 --> 00:39:26.835
+Follow this diagram to see how 39.18 The
+Distributed Training Decision Record: From
+
+00:39:26.835 --> 00:39:31.977
+Evidence to an ADR keeps distributed GPU
+training fitting, fast, and recoverable.
+
+00:39:42.467 --> 00:39:47.987
+Take a look at this diagram from the book
+on 39.18 The Distributed Training Decision
+
+00:39:47.987 --> 00:39:53.572
+Record: From Evidence to an ADR. It traces
+the flow starting at C1 count bytes first,
+
+00:39:53.572 --> 00:39:58.895
+moving through C2 stage 3 sharding, and
+ending at C11 report MFU with definition.
+
+00:39:58.895 --> 00:40:02.247
+Notice how each step connects directly to
+the next.
+
+00:40:12.733 --> 00:40:17.706
+Take a look at this diagram from the book
+on 39.18 The Distributed Training Decision
+
+00:40:17.706 --> 00:40:22.680
+Record: From Evidence to an ADR. It traces
+the flow starting at A change is proposed
+
+00:40:22.680 --> 00:40:27.297
+— layout, precision, library, moving
+through Do other choices rest on it?, and
+
+00:40:27.297 --> 00:40:31.323
+ending at Board. Notice how each step
+connects directly to the next.
+
+00:40:42.167 --> 00:40:48.008
+Seal every major training run inside a
+signed ADR backed by memory math and pilot
+
+00:40:48.008 --> 00:40:48.297
+MFU.
+
+00:40:49.467 --> 00:40:55.057
+What's New in 2025–2026 separates durable
+physics from dated library releases.
+
+00:40:55.867 --> 00:41:01.003
+Follow this diagram to see how What's New
+in 2025-2026 keeps distributed GPU
+
+00:41:01.003 --> 00:41:03.707
+training fitting, fast, and recoverable.
+
+00:41:14.200 --> 00:41:18.306
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:41:18.306 --> 00:41:22.167
+flow starting at A fact with a date,
+moving through Read on the check day?, and
+
+00:41:22.167 --> 00:41:26.126
+ending at Cite with date and label. Notice
+how each step connects directly to the
+
+00:41:26.126 --> 00:41:26.370
+next.
+
+00:41:36.867 --> 00:41:41.362
+Take a look at this diagram from the book
+on The earlier edition's What's New, item
+
+00:41:41.362 --> 00:41:45.858
+by item. It traces the flow starting at An
+earlier What's New claim, moving through
+
+00:41:45.858 --> 00:41:50.192
+Read on the check day?, and ending at
+Register row or none. Notice how each step
+
+00:41:50.192 --> 00:41:51.817
+connects directly to the next.
+
+00:42:02.667 --> 00:42:06.886
+Anchor training plans on timeless
+memory/network math and pinned software
+
+00:42:06.886 --> 00:42:07.407
+versions.
+
+00:42:08.567 --> 00:42:12.476
+The Principal Architect's Perspective
+walks the exact five-step audit for GPU
+
+00:42:12.476 --> 00:42:13.187
+training runs.
+
+00:42:14.000 --> 00:42:17.700
+Follow this diagram to see how The
+Principal Architect's Perspective keeps
+
+00:42:17.700 --> 00:42:20.500
+distributed GPU training fitting, fast,
+and recoverable.
+
+00:42:31.000 --> 00:42:35.707
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:42:35.707 --> 00:42:39.790
+traces the flow starting at Earlier
+perspective — tables and checklists,
+
+00:42:39.790 --> 00:42:44.440
+moving through Reworked as choices — C1 to
+C12 in 39.18, and ending at A page that
+
+00:42:44.440 --> 00:42:48.240
+can be refused. Notice how each step
+connects directly to the next.
+
+00:42:58.733 --> 00:43:02.783
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:43:02.783 --> 00:43:06.733
+and what the page grants. It traces the
+flow starting at A proposed choice with
+
+00:43:06.733 --> 00:43:10.783
+its evidence line, moving through Lost
+option and flip value written?, and ending
+
+00:43:10.783 --> 00:43:14.933
+at Trigger and owner named for reopening
+it. Notice how each step connects directly
+
+00:43:14.933 --> 00:43:15.533
+to the next.
+
+00:43:26.367 --> 00:43:30.869
+Fix memory math, network topology, and
+recovery before approving a single extra
+
+00:43:30.869 --> 00:43:31.097
+GPU.
+
+00:43:32.267 --> 00:43:36.066
+The interview section delivers thirty
+L1-to-L5 distributed GPU training
+
+00:43:36.066 --> 00:43:37.137
+interview questions.
+
+00:43:38.267 --> 00:43:42.408
+Lead GPU-training interview answers with
+memory math, communication cost, and
+
+00:43:42.408 --> 00:43:43.107
+measured MFU.
+
+00:43:44.267 --> 00:43:47.676
+The exercises section collects eight
+runnable exercises from the chapter's
+
+00:43:47.676 --> 00:43:48.137
+local kit.
+
+00:43:48.933 --> 00:43:52.902
+Follow this diagram to see how Exercises
+keeps distributed GPU training fitting,
+
+00:43:52.902 --> 00:43:53.993
+fast, and recoverable.
+
+00:44:04.833 --> 00:44:10.433
+Run the offline GPU-training sims to build
+intuition before renting a single cluster.
+
+00:44:11.600 --> 00:44:15.880
+Chapter 39 hands off cleanly to Chapter
+40's enterprise federated learning.
+
+00:44:16.667 --> 00:44:21.215
+Follow this diagram to see how Chapter
+Summary keeps distributed GPU training
+
+00:44:21.215 --> 00:44:23.047
+fitting, fast, and recoverable.
+
+00:44:33.533 --> 00:44:38.665
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:44:38.665 --> 00:44:43.549
+starting at Model size and GPUs, moving
+through Write the byte bill F1, R1, and
+
+00:44:43.549 --> 00:44:48.557
+ending at Measure, then report F14, R4.
+Notice how each step connects directly to
+
+00:44:48.557 --> 00:44:49.113
+the next.
+
+00:44:59.933 --> 00:45:06.103
+Measure fit, wire cost, MFU, and recovery
+on a pilot—then scale with confidence.
+
+00:45:07.267 --> 00:45:11.987
+Appendix 39A preserves the earlier
+Bengaluru 128-A100 edition verbatim.
+
+00:45:13.133 --> 00:45:17.883
+Read Appendix 39A for history and use the
+main chapter for verified architecture.
+
+00:45:19.067 --> 00:45:24.067
+Appendix 39B records every dated table
+verified on 6 November 2026.
+
+00:45:25.200 --> 00:45:29.570
+Keep Appendix 39B as your auditable record
+of documentation reading dates.
+
+00:45:30.733 --> 00:45:37.686
+Lock Chapter 39 in with F-W-W-R-P: Fit
+math, Wire cost, Wait less, Recover fast,
+
+00:45:37.686 --> 00:45:39.163
+and Prove parity.
+
+00:45:39.767 --> 00:45:45.017
+Say F-W-W-R-P back: Fit, Wire, Wait,
+Recover, Prove.
