@@ -1,0 +1,214 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.554
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.14
+
+00:00:06.554 --> 00:00:13.069
+Storage on AWS: S3, EBS, EFS and Lifecycle
+Design. We cover all sections and diagrams
+
+00:00:13.069 --> 00:00:18.740
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:19.233 --> 00:00:24.624
+Wednesday morning, the fourth morning of
+the third week, began for Maya Chen with a
+
+00:00:24.624 --> 00:00:26.183
+bill and not a diagram .
+
+00:00:26.967 --> 00:00:31.263
+Walk through this diagram: process flow:
+from a piece of data to the storage type,
+
+00:00:31.263 --> 00:00:35.507
+the tier and the rule that moves it. Trace
+how each step connects directly to the
+
+00:00:35.507 --> 00:00:37.027
+chapter's design constraints.
+
+00:00:47.867 --> 00:00:51.843
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:51.843 --> 00:00:53.047
+modes before moving on.
+
+00:00:54.200 --> 00:00:58.752
+Walk through this diagram: memory aid: the
+S3 class ladder, from the door shelf to
+
+00:00:58.752 --> 00:01:03.194
+the deepest annex. Trace how each step
+connects directly to the chapter's design
+
+00:01:03.194 --> 00:01:03.860
+constraints.
+
+00:01:14.367 --> 00:01:18.825
+Walk through this diagram: worked example:
+a lifecycle waterfall for the Helios
+
+00:01:18.825 --> 00:01:22.887
+invoice archive, and where each rule
+bites. Trace how each step connects
+
+00:01:22.887 --> 00:01:25.427
+directly to the chapter's design
+constraints.
+
+00:01:35.933 --> 00:01:39.633
+Walk through this diagram: decision aid:
+choosing an EBS volume type from the
+
+00:01:39.633 --> 00:01:43.380
+demand of the workload. Trace how each
+step connects directly to the chapter's
+
+00:01:43.380 --> 00:01:44.293
+design constraints.
+
+00:01:54.800 --> 00:01:59.276
+Walk through this diagram: comparison:
+five layers of defence for a sensitive S3
+
+00:01:59.276 --> 00:02:03.697
+bucket, outermost first. Trace how each
+step connects directly to the chapter's
+
+00:02:03.697 --> 00:02:04.760
+design constraints.
+
+00:02:15.600 --> 00:02:19.715
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:19.715 --> 00:02:21.350
+failure modes before moving on.
+
+00:02:22.533 --> 00:02:26.787
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:26.787 --> 00:02:27.863
+Plain-English first?
+
+00:02:35.267 --> 00:02:42.698
+Wednesday morning, the fourth morning of
+the third week, began for Maya Chen with a
+
+00:02:42.698 --> 00:02:44.847
+bill and not a diagram .
+
+00:02:46.033 --> 00:02:50.033
+Nothing in this section was run against
+AWS, and no bucket, volume or file system
+
+00:02:50.033 --> 00:02:53.686
+was created. The code is of two kinds:
+offline kit code that runs with the
+
+00:02:53.686 --> 00:02:57.834
+standard library alone, exits with status
+0 and prints a proof, and illustrations in
+
+00:02:57.834 --> 00:03:01.635
+text fences, labelled as not run, for the
+configuration documents that a real
+
+00:03:01.635 --> 00:03:02.573
+account would take.
+
+00:03:03.700 --> 00:03:06.940
+The three kit blocks answer three
+questions a storage review asks.
+
+00:03:08.100 --> 00:03:13.677
+Focus on the access pattern before the
+class: how often, how fast, by whom and
+
+00:03:13.677 --> 00:03:19.755
+for how long. Focus on the rule that moves
+data, since a class without a lifecycle is
+
+00:03:19.755 --> 00:03:25.619
+a default, and on the minimums that come
+with each cooler class, the 30 and 90 and
+
+00:03:25.619 --> 00:03:30.910
+180 days and the 128 KB floor, because
+they are the price of the discount.
+
+00:03:32.033 --> 00:03:37.498
+Focus on the one-way doors, which are the
+compliance lock, the bucket name, the log
+
+00:03:37.498 --> 00:03:42.173
+format and a lifecycle expiry that applies
+to existing objects at once.
+
+00:03:43.333 --> 00:03:48.552
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:48.552 --> 00:03:50.183
+focus on / what to avoid?
+
+00:03:57.600 --> 00:04:02.786
+Focus on the access pattern before the
+class: how often, how fast, by whom and
+
+00:04:02.786 --> 00:04:03.650
+for how long.
+
+00:04:04.867 --> 00:04:11.140
+Close the page and answer from memory.
+What are the three shapes of storage and
+
+00:04:11.140 --> 00:04:16.857
+the AWS service for each (object, block
+and file: S3, EBS, EFS and FSx)?
+
+00:04:18.000 --> 00:04:24.391
+What are the minimum storage durations of
+the infrequent and archive classes on the
+
+00:04:24.391 --> 00:04:30.244
+page of 13 Nov 2026, and the smallest
+billable object size of the infrequent
+
+00:04:30.244 --> 00:04:33.170
+classes (30, 90 and 180 days; 128 KB)?
+
+00:04:34.333 --> 00:04:40.468
+Lock 2.14 Storage on AWS: S3, EBS, EFS and
+Lifecycle Design in with the memory hook
+
+00:04:40.468 --> 00:04:46.086
+S, L, C, T. S stands for Storage: clarify
+the core workload requirements and
+
+00:04:46.086 --> 00:04:51.703
+boundaries. L stands for Lifecycle:
+compare the architectural trade-offs and
+
+00:04:51.703 --> 00:04:57.764
+failure modes. C stands for Context: trace
+the end-to-end request and data flow. T
+
+00:04:57.764 --> 00:05:02.346
+stands for Tradeoffs: validate
+reliability, security, and cost
+
+00:05:02.346 --> 00:05:03.233
+assumptions.
+
+00:05:03.833 --> 00:05:07.801
+Close your eyes and say S, L, C, T back to
+yourself before moving to the next
+
+00:05:07.801 --> 00:05:08.213
+chapter.

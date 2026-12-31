@@ -1,0 +1,216 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.222
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.24
+
+00:00:06.222 --> 00:00:10.955
+AI and ML: Scenarios, Mistakes,
+Comparison, L5 Level, Questions and
+
+00:00:10.955 --> 00:00:16.394
+Glossary. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.394 --> 00:00:19.290
+recall checks, and a closing memory hook.
+
+00:00:19.800 --> 00:00:25.095
+On the evening of the same Wednesday, with
+the offices emptying around her, Maya Chen
+
+00:00:25.095 --> 00:00:30.202
+put the services and the numbers of the
+previous section away and took out a blank
+
+00:00:30.202 --> 00:00:32.320
+page, because Priya, the director.
+
+00:00:33.133 --> 00:00:37.472
+Walk through this diagram: process flow:
+from three whiteboard scenarios to the
+
+00:00:37.472 --> 00:00:41.591
+answers an interviewer scores. Trace how
+each step connects directly to the
+
+00:00:41.591 --> 00:00:43.183
+chapter's design constraints.
+
+00:00:53.667 --> 00:00:58.236
+Walk through this diagram: scenario 1: the
+governed path of a model in the MLOps
+
+00:00:58.236 --> 00:01:02.291
+platform. Trace how each step connects
+directly to the chapter's design
+
+00:01:02.291 --> 00:01:02.977
+constraints.
+
+00:01:13.467 --> 00:01:17.260
+Walk through this diagram: scenario 2: the
+copilot, with the permission filter
+
+00:01:17.260 --> 00:01:20.956
+between the user and the model. Trace how
+each step connects directly to the
+
+00:01:20.956 --> 00:01:22.367
+chapter's design constraints.
+
+00:01:32.867 --> 00:01:37.079
+Walk through this diagram: scenario 3: the
+claims pipeline, with redaction before
+
+00:01:37.079 --> 00:01:40.979
+anything is stored for search. Trace how
+each step connects directly to the
+
+00:01:40.979 --> 00:01:42.487
+chapter's design constraints.
+
+00:01:53.333 --> 00:01:57.179
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:57.179 --> 00:01:58.343
+modes before moving on.
+
+00:01:59.500 --> 00:02:03.946
+Walk through this diagram: memory aid: the
+six layers of an Azure AI and ML platform,
+
+00:02:03.946 --> 00:02:07.973
+and the failure to name at each. Trace how
+each step connects directly to the
+
+00:02:07.973 --> 00:02:09.490
+chapter's design constraints.
+
+00:02:20.333 --> 00:02:22.583
+The first group is mistakes in retrieval.
+
+00:02:23.733 --> 00:02:27.556
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:27.556 --> 00:02:28.523
+Plain-English first?
+
+00:02:35.933 --> 00:02:40.251
+On the evening of the same Wednesday, with
+the offices emptying around her, Maya Chen
+
+00:02:40.251 --> 00:02:44.416
+put the services and the numbers of the
+previous section away and took out a blank
+
+00:02:44.416 --> 00:02:46.143
+page, because Priya, the director.
+
+00:02:47.333 --> 00:02:50.747
+This section owns no kit figure, so its
+code is two sketches and two
+
+00:02:50.747 --> 00:02:54.863
+illustrations, each written to make one
+claim of the section checkable by reading.
+
+00:02:54.863 --> 00:02:59.029
+The sketches use only the standard library
+and are not run against any service; the
+
+00:02:59.029 --> 00:03:02.743
+first was run offline on its declared
+inputs to confirm the printed lines.
+
+00:03:03.867 --> 00:03:07.455
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:07.455 --> 00:03:08.227
+before moving on.
+
+00:03:09.400 --> 00:03:20.037
+Focus on the order in which an answer is
+given: the constraint first, the pipeline
+
+00:03:20.037 --> 00:03:28.210
+from data to decision second, the failure
+and the number third.
+
+00:03:29.333 --> 00:03:34.143
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:34.143 --> 00:03:35.983
+failure modes before moving on.
+
+00:03:37.133 --> 00:03:41.971
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:41.971 --> 00:03:43.483
+focus on / what to avoid?
+
+00:03:50.867 --> 00:03:55.193
+Focus on the order in which an answer is
+given: the constraint first, the pipeline
+
+00:03:55.193 --> 00:03:58.517
+from data to decision second, the failure
+and the number third.
+
+00:03:59.733 --> 00:04:04.179
+Close the page and answer from memory.
+What is the constraint to name first in
+
+00:04:04.179 --> 00:04:08.454
+each of the three scenarios, the MLOps
+platform, the copilot and the claims
+
+00:04:08.454 --> 00:04:12.728
+pipeline (governance and lineage;
+document-level permissions; personal data
+
+00:04:12.728 --> 00:04:14.153
+redacted before storage)?
+
+00:04:15.300 --> 00:04:19.319
+Which of the twelve mistakes is the root
+of the others, and why (deploying from a
+
+00:04:19.319 --> 00:04:23.090
+notebook with no MLOps, because it makes
+every other correction impossible)?
+
+00:04:24.267 --> 00:04:29.143
+Lock 3.24 AI and ML: Scenarios, Mistakes,
+Comparison, L5 Level, Questions and
+
+00:04:29.143 --> 00:04:34.209
+Glossary in with the memory hook S, M, C,
+L. S stands for Scenarios: clarify the
+
+00:04:34.209 --> 00:04:39.085
+core workload requirements and boundaries.
+M stands for Mistakes: compare the
+
+00:04:39.085 --> 00:04:44.024
+architectural trade-offs and failure
+modes. C stands for Comparison: trace the
+
+00:04:44.024 --> 00:04:49.407
+end-to-end request and data flow. L stands
+for Level: validate reliability, security,
+
+00:04:49.407 --> 00:04:50.737
+and cost assumptions.
+
+00:04:51.333 --> 00:04:55.337
+Close your eyes and say S, M, C, L back to
+yourself before moving to the next
+
+00:04:55.337 --> 00:04:55.753
+chapter.

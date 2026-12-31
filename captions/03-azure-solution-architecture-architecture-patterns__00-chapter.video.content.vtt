@@ -1,0 +1,240 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.136
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.2
+
+00:00:06.136 --> 00:00:11.702
+Architecture Patterns on Azure: Sync,
+Async, Event-Driven, Resilience and Well-
+
+00:00:11.702 --> 00:00:17.549
+Architected Reviews. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:17.549 --> 00:00:20.860
+offs, recall checks, and a closing memory
+hook.
+
+00:00:21.367 --> 00:00:26.139
+On Monday afternoon of the fourth week,
+with her study hours and her pillar map
+
+00:00:26.139 --> 00:00:30.912
+pinned above her desk, Maya Chen opened
+the first of the design topics, and she
+
+00:00:30.912 --> 00:00:36.047
+chose patterns on purpose . Her reading of
+the earlier edition's order was that every
+
+00:00:36.047 --> 00:00:40.759
+other topic feeds this one: compute,
+networks, storage, databases and security
+
+00:00:40.759 --> 00:00:44.807
+are the parts, and patterns are the way
+the parts are put together.
+
+00:00:45.600 --> 00:00:50.309
+Walk through this diagram: process flow:
+from a checkout that waits on five
+
+00:00:50.309 --> 00:00:55.269
+services to one that waits on two. Trace
+how each step connects directly to the
+
+00:00:55.269 --> 00:00:57.090
+chapter's design constraints.
+
+00:01:07.933 --> 00:01:11.687
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:11.687 --> 00:01:12.823
+modes before moving on.
+
+00:01:14.000 --> 00:01:18.738
+Walk through this diagram: decision aid:
+which Azure messaging service fits which
+
+00:01:18.738 --> 00:01:23.360
+job. Trace how each step connects directly
+to the chapter's design constraints.
+
+00:01:33.867 --> 00:01:38.253
+Walk through this diagram: memory aid: a
+four-step order saga, its compensations,
+
+00:01:38.253 --> 00:01:42.586
+and the pivot where reversal stops. Trace
+how each step connects directly to the
+
+00:01:42.586 --> 00:01:44.157
+chapter's design constraints.
+
+00:01:54.667 --> 00:01:58.776
+Walk through this diagram: memory aid: the
+three states of a circuit breaker and what
+
+00:01:58.776 --> 00:02:02.837
+moves it between them. Trace how each step
+connects directly to the chapter's design
+
+00:02:02.837 --> 00:02:03.417
+constraints.
+
+00:02:13.933 --> 00:02:18.171
+Walk through this diagram: process flow:
+the review cadence, from design to the
+
+00:02:18.171 --> 00:02:22.570
+yearly reassessment. Trace how each step
+connects directly to the chapter's design
+
+00:02:22.570 --> 00:02:23.213
+constraints.
+
+00:02:33.700 --> 00:02:37.571
+Walk through this diagram: process flow:
+the earlier edition's self-healing
+
+00:02:37.571 --> 00:02:41.597
+sequence when a primary region fails.
+Trace how each step connects directly to
+
+00:02:41.597 --> 00:02:43.300
+the chapter's design constraints.
+
+00:02:54.133 --> 00:02:59.113
+If the calls are in series and every one
+must succeed, the probabilities multiply.
+
+00:03:00.267 --> 00:03:04.735
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:04.735 --> 00:03:05.867
+Plain-English first?
+
+00:03:13.267 --> 00:03:17.353
+On Monday afternoon of the fourth week,
+with her study hours and her pillar map
+
+00:03:17.353 --> 00:03:21.440
+pinned above her desk, Maya Chen opened
+the first of the design topics, and she
+
+00:03:21.440 --> 00:03:22.837
+chose patterns on purpose .
+
+00:03:24.033 --> 00:03:29.633
+Four small programs and two sketches make
+the section's arithmetic reproducible with
+
+00:03:29.633 --> 00:03:35.033
+Python and nothing else installed. Nothing
+talks to Azure: the facts were read by
+
+00:03:35.033 --> 00:03:40.033
+hand on 13 Nov 2026 and the programs only
+do arithmetic on Declared inputs.
+
+00:03:41.167 --> 00:03:46.020
+Run each program with the interpreter's
+isolated mode so that no stray file on the
+
+00:03:46.020 --> 00:03:47.027
+path is imported.
+
+00:03:48.200 --> 00:03:52.928
+Focus on naming the pattern before the
+service; computing the chain before
+
+00:03:52.928 --> 00:03:57.911
+drawing it; asking what happens at ten
+times the load and when a region fails;
+
+00:03:57.911 --> 00:04:03.150
+pairing every retry with a budget and a
+breaker; making every consumer idempotent.
+
+00:04:04.267 --> 00:04:08.649
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:08.649 --> 00:04:10.327
+failure modes before moving on.
+
+00:04:11.500 --> 00:04:16.033
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:16.033 --> 00:04:17.450
+focus on / what to avoid?
+
+00:04:24.867 --> 00:04:28.903
+Focus on naming the pattern before the
+service; computing the chain before
+
+00:04:28.903 --> 00:04:33.158
+drawing it; asking what happens at ten
+times the load and when a region fails;
+
+00:04:33.158 --> 00:04:35.777
+pairing every retry with a budget and a
+breaker.
+
+00:04:36.967 --> 00:04:42.876
+Close the page and answer from memory.
+What does a chain of one, four and eight
+
+00:04:42.876 --> 00:04:48.786
+hops at 0.999 deliver, and why does a
+queue change the answer (99.90, 99.60 and
+
+00:04:48.786 --> 00:04:52.377
+99.20 percent; the caller waits for fewer
+hops)?
+
+00:04:53.500 --> 00:04:58.356
+How many attempts reach the bottom service
+when one, two and three layers each retry
+
+00:04:58.356 --> 00:05:03.211
+twice, and what limits them (3, 9 and 27;
+one retrying layer, backoff with jitter, a
+
+00:05:03.211 --> 00:05:04.830
+breaker and a retry budget)?
+
+00:05:06.000 --> 00:05:11.483
+Lock 3.2 Architecture Patterns on Azure:
+Sync, Async, Event-Driven, Resilience and
+
+00:05:11.483 --> 00:05:16.363
+Well-Architected Reviews in with the
+memory hook P, A, S, A. P stands for
+
+00:05:16.363 --> 00:05:21.512
+Patterns: clarify the core workload
+requirements and boundaries. A stands for
+
+00:05:21.512 --> 00:05:26.994
+Azure: compare the architectural trade-
+offs and failure modes. S stands for Sync:
+
+00:05:26.994 --> 00:05:31.808
+trace the end-to-end request and data
+flow. A stands for Async: validate
+
+00:05:31.808 --> 00:05:34.750
+reliability, security, and cost
+assumptions.
+
+00:05:35.333 --> 00:05:39.437
+Close your eyes and say P, A, S, A back to
+yourself before moving to the next
+
+00:05:39.437 --> 00:05:39.863
+chapter.

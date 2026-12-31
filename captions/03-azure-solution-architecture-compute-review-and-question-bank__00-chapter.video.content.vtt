@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.836
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.6
+
+00:00:05.836 --> 00:00:10.439
+Compute: Mistakes, Comparisons,
+Organisation-Scale Cost, Questions by
+
+00:00:10.439 --> 00:00:15.975
+Depth and Principal Review. We cover all
+sections and diagrams in this chapter, key
+
+00:00:15.975 --> 00:00:19.510
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:20.000 --> 00:00:24.618
+On the Tuesday afternoon of her fourth
+week, Maya Chen had a compute design for
+
+00:00:24.618 --> 00:00:29.002
+Helios, the fictional teaching composite
+that this book uses as its running
+
+00:00:29.002 --> 00:00:33.502
+example, and she had a nagging sense that
+a design is not the same thing as a
+
+00:00:33.502 --> 00:00:33.970
+defence.
+
+00:00:34.767 --> 00:00:38.825
+Walk through this diagram: process flow:
+from a compute choice to a defended
+
+00:00:38.825 --> 00:00:42.936
+compute review. Trace how each step
+connects directly to the chapter's design
+
+00:00:42.936 --> 00:00:43.577
+constraints.
+
+00:00:54.400 --> 00:00:58.208
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.208 --> 00:00:59.360
+modes before moving on.
+
+00:01:00.533 --> 00:01:04.860
+Walk through this diagram: memory aid: the
+ten mistakes grouped by the failure each
+
+00:01:04.860 --> 00:01:08.718
+one invites. Trace how each step connects
+directly to the chapter's design
+
+00:01:08.718 --> 00:01:09.343
+constraints.
+
+00:01:19.833 --> 00:01:23.903
+Walk through this diagram: decision flow:
+the order in which the cost levers are
+
+00:01:23.903 --> 00:01:27.413
+pulled. Trace how each step connects
+directly to the chapter's design
+
+00:01:27.413 --> 00:01:28.023
+constraints.
+
+00:01:38.533 --> 00:01:42.458
+Walk through this diagram: memory aid:
+what each depth of question is really
+
+00:01:42.458 --> 00:01:46.074
+testing. Trace how each step connects
+directly to the chapter's design
+
+00:01:46.074 --> 00:01:46.693
+constraints.
+
+00:01:57.533 --> 00:02:02.168
+A pattern of reasoning recurs in all ten:
+the mistake is reasonable at the moment it
+
+00:02:02.168 --> 00:02:06.471
+is made, the harm arrives later and
+somewhere else, and the repair is cheap at
+
+00:02:06.471 --> 00:02:08.843
+the template and expensive at the
+incident.
+
+00:02:10.000 --> 00:02:14.213
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:14.213 --> 00:02:15.280
+Plain-English first?
+
+00:02:22.667 --> 00:02:26.836
+On the Tuesday afternoon of her fourth
+week, Maya Chen had a compute design for
+
+00:02:26.836 --> 00:02:30.794
+Helios, the fictional teaching composite
+that this book uses as its running
+
+00:02:30.794 --> 00:02:31.217
+example.
+
+00:02:32.400 --> 00:02:36.708
+Nothing in this section was run against
+Azure, and no machine or cluster was
+
+00:02:36.708 --> 00:02:41.527
+created. The code is of two kinds: offline
+code that uses the standard library alone,
+
+00:02:41.527 --> 00:02:45.835
+exits with status 0 and prints a proof,
+and an illustration in a text fence,
+
+00:02:45.835 --> 00:02:50.483
+labelled as not run, for the commands and
+the policy rule that a real estate would
+
+00:02:50.483 --> 00:02:50.710
+use.
+
+00:02:51.833 --> 00:02:55.298
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:55.298 --> 00:02:56.043
+before moving on.
+
+00:02:57.200 --> 00:03:01.390
+Use the ten-mistake screen on every
+compute design at the template stage,
+
+00:03:01.390 --> 00:03:06.038
+before the first environment is built,
+because each mistake is cheap to remove in
+
+00:03:06.038 --> 00:03:10.802
+a template and expensive in an incident.
+Use the cross-cloud table when a design is
+
+00:03:10.802 --> 00:03:15.164
+to be defended to a board that knows
+another cloud, and lead with the cloud-
+
+00:03:15.164 --> 00:03:15.910
+neutral idea.
+
+00:03:17.033 --> 00:03:21.937
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:21.937 --> 00:03:23.813
+failure modes before moving on.
+
+00:03:24.967 --> 00:03:29.706
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:29.706 --> 00:03:31.187
+focus on / what to avoid?
+
+00:03:38.600 --> 00:03:42.258
+Use the ten-mistake screen on every
+compute design at the template stage,
+
+00:03:42.258 --> 00:03:46.316
+before the first environment is built,
+because each mistake is cheap to remove in
+
+00:03:46.316 --> 00:03:48.320
+a template and expensive in an incident.
+
+00:03:49.533 --> 00:03:53.965
+Close the page and answer from memory.
+Which of the ten mistakes does a single
+
+00:03:53.965 --> 00:03:58.568
+instance with no autoscale commit, what is
+the documented condition for the 99.99
+
+00:03:58.568 --> 00:04:03.113
+percent figure, and what does a second
+zone add that a second instance does not?
+
+00:04:04.233 --> 00:04:09.279
+In the autoscale blind-spot model, what
+were the processor use and the instances
+
+00:04:09.279 --> 00:04:13.693
+needed (16.7 percent and 11), and why did
+the processor rule not fire?
+
+00:04:14.867 --> 00:04:19.708
+Lock 3.6 Compute: Mistakes, Comparisons,
+Organisation-Scale Cost, Questions by
+
+00:04:19.708 --> 00:04:24.364
+Depth and Principal Review in with the
+memory hook C, M, C, O. C stands for
+
+00:04:24.364 --> 00:04:29.081
+Compute: clarify the core workload
+requirements and boundaries. M stands for
+
+00:04:29.081 --> 00:04:33.985
+Mistakes: compare the architectural trade-
+offs and failure modes. C stands for
+
+00:04:33.985 --> 00:04:39.137
+Comparisons: trace the end-to-end request
+and data flow. O stands for Organisation:
+
+00:04:39.137 --> 00:04:42.427
+validate reliability, security, and cost
+assumptions.
+
+00:04:43.033 --> 00:04:46.738
+Close your eyes and say C, M, C, O back to
+yourself before moving to the next
+
+00:04:46.738 --> 00:04:47.123
+chapter.

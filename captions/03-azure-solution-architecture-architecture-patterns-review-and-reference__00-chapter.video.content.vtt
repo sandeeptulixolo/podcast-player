@@ -1,0 +1,222 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.610
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.4
+
+00:00:05.610 --> 00:00:10.144
+Architecture Patterns: Distinguished
+Questions, Questions by Depth, the
+
+00:00:10.144 --> 00:00:15.509
+Principal Review and What's New. We cover
+all sections and diagrams in this chapter,
+
+00:00:15.509 --> 00:00:19.150
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:19.667 --> 00:00:24.496
+On Monday evening of the fourth week Maya
+Chen finished the drill of section 3.3 and
+
+00:00:24.496 --> 00:00:28.577
+read the harder half of the earlier
+edition, the half that tests what a
+
+00:00:28.577 --> 00:00:30.417
+Principal Architect is paid for.
+
+00:00:31.200 --> 00:00:35.727
+Walk through this diagram: process flow:
+how a hard pattern question is answered,
+
+00:00:35.727 --> 00:00:40.366
+from the tension to the owner who runs it.
+Trace how each step connects directly to
+
+00:00:40.366 --> 00:00:42.210
+the chapter's design constraints.
+
+00:00:53.033 --> 00:00:56.933
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:56.933 --> 00:00:58.113
+modes before moving on.
+
+00:00:59.267 --> 00:01:03.476
+Walk through this diagram: inventory by
+region: each region is the authoritative
+
+00:01:03.476 --> 00:01:07.739
+writer for its own stock, so conflicts
+cannot arise. Trace how each step connects
+
+00:01:07.739 --> 00:01:10.107
+directly to the chapter's design
+constraints.
+
+00:01:20.600 --> 00:01:24.534
+Walk through this diagram: the async
+request-response pattern: the customer
+
+00:01:24.534 --> 00:01:28.729
+answer is decoupled from the slow step.
+Trace how each step connects directly to
+
+00:01:28.729 --> 00:01:30.460
+the chapter's design constraints.
+
+00:01:40.967 --> 00:01:45.018
+Walk through this diagram: the sign-off
+gate: five checks a design passes before
+
+00:01:45.018 --> 00:01:48.968
+production, with a red-flag stop. Trace
+how each step connects directly to the
+
+00:01:48.968 --> 00:01:50.437
+chapter's design constraints.
+
+00:02:01.267 --> 00:02:04.317
+The way to read them is to separate the
+tension from the machinery.
+
+00:02:05.467 --> 00:02:09.441
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:09.441 --> 00:02:10.447
+Plain-English first?
+
+00:02:17.833 --> 00:02:22.173
+On Monday evening of the fourth week Maya
+Chen finished the drill of section 3.3 and
+
+00:02:22.173 --> 00:02:25.840
+read the harder half of the earlier
+edition, the half that tests what a
+
+00:02:25.840 --> 00:02:27.493
+Principal Architect is paid for.
+
+00:02:28.700 --> 00:02:34.158
+The section owns no kit figure, so the two
+programs below are written for it and are
+
+00:02:34.158 --> 00:02:39.552
+not part of validation/ch03/corpus.py. The
+first plays the global inventory answer:
+
+00:02:39.552 --> 00:02:44.555
+two customers buy the last unit of a
+product in one region, and a version tag
+
+00:02:44.555 --> 00:02:46.180
+lets exactly one succeed.
+
+00:02:47.300 --> 00:02:50.756
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:50.756 --> 00:02:51.500
+before moving on.
+
+00:02:52.667 --> 00:02:57.456
+Focus on naming the tension before the
+pattern, and on removing a conflict by
+
+00:02:57.456 --> 00:03:01.996
+design when you can: route writes by
+region, split a hot key, make a step
+
+00:03:01.996 --> 00:03:06.723
+asynchronous. Focus on the diagnosis
+before the fix, which means reading the
+
+00:03:06.723 --> 00:03:11.575
+numbers: a 200-millisecond spike that
+becomes a three-second delay points at a
+
+00:03:11.575 --> 00:03:16.426
+multiplier such as retries, and the
+cheapest fix is often a timeout budget and
+
+00:03:16.426 --> 00:03:17.857
+not a new architecture.
+
+00:03:19.000 --> 00:03:24.012
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:24.012 --> 00:03:25.930
+failure modes before moving on.
+
+00:03:27.100 --> 00:03:30.818
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:30.818 --> 00:03:31.980
+focus on / what to avoid?
+
+00:03:39.367 --> 00:03:44.062
+Focus on naming the tension before the
+pattern, and on removing a conflict by
+
+00:03:44.062 --> 00:03:48.514
+design when you can: route writes by
+region, split a hot key, make a step
+
+00:03:48.514 --> 00:03:49.307
+asynchronous.
+
+00:03:50.500 --> 00:03:54.673
+Close the page and answer aloud. In the
+inventory question, which three
+
+00:03:54.673 --> 00:03:58.847
+requirements conflict, and how does
+routing writes by region remove the
+
+00:03:58.847 --> 00:04:03.490
+conflict (100,000 updates a second, no
+overselling, residency, region failure)?
+
+00:04:04.633 --> 00:04:08.982
+Why does session consistency not prevent
+overselling, and what does an entity tag
+
+00:04:08.982 --> 00:04:09.143
+do?
+
+00:04:10.300 --> 00:04:14.236
+Lock 3.4 Architecture Patterns:
+Distinguished Questions, Questions by
+
+00:04:14.236 --> 00:04:18.800
+Depth, the Principal Review and What's New
+in with the memory hook P, D, Q, D. P
+
+00:04:18.800 --> 00:04:23.193
+stands for Patterns: clarify the core
+workload requirements and boundaries. D
+
+00:04:23.193 --> 00:04:27.414
+stands for Distinguished: compare the
+architectural trade-offs and failure
+
+00:04:27.414 --> 00:04:32.149
+modes. Q stands for Questions: trace the
+end-to-end request and data flow. D stands
+
+00:04:32.149 --> 00:04:35.800
+for Depth: validate reliability, security,
+and cost assumptions.
+
+00:04:36.400 --> 00:04:39.915
+Close your eyes and say P, D, Q, D back to
+yourself before moving to the next
+
+00:04:39.915 --> 00:04:40.280
+chapter.

@@ -1,0 +1,231 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.752
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.35
+
+00:00:05.752 --> 00:00:10.550
+Compliance: Comparison, L5 Level,
+Questions by Level, Principal Review and
+
+00:00:10.550 --> 00:00:15.672
+What's New. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:15.672 --> 00:00:18.330
+recall checks, and a closing memory hook.
+
+00:00:18.833 --> 00:00:23.765
+By the end of Thursday evening of the
+fourth week Maya Chen had built the Azure
+
+00:00:23.765 --> 00:00:28.635
+compliance design of section 3.34 for the
+Helios order platform, the fictional
+
+00:00:28.635 --> 00:00:32.193
+teaching composite of this book, and
+Priya, the director.
+
+00:00:33.000 --> 00:00:37.637
+Walk through this diagram: decision flow:
+how a Principal Architect reviews an Azure
+
+00:00:37.637 --> 00:00:42.273
+compliance design, from the data it holds
+to a sign-off or a blocker. Trace how each
+
+00:00:42.273 --> 00:00:45.530
+step connects directly to the chapter's
+design constraints.
+
+00:00:56.367 --> 00:01:00.497
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.497 --> 00:01:01.747
+modes before moving on.
+
+00:01:02.900 --> 00:01:06.896
+Walk through this diagram: memory aid:
+three planes of a compliance control
+
+00:01:06.896 --> 00:01:10.945
+plane, and one example in each. Trace how
+each step connects directly to the
+
+00:01:10.945 --> 00:01:12.490
+chapter's design constraints.
+
+00:01:23.000 --> 00:01:27.443
+Walk through this diagram: decision flow:
+the eight-week triage of eight hundred
+
+00:01:27.443 --> 00:01:31.997
+findings to a scoped, evidenced position.
+Trace how each step connects directly to
+
+00:01:31.997 --> 00:01:33.830
+the chapter's design constraints.
+
+00:01:44.667 --> 00:02:23.538
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:23.538 --> 00:02:38.987
+failure modes before moving on.
+
+00:02:40.167 --> 00:02:44.827
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:44.827 --> 00:02:46.007
+Plain-English first?
+
+00:02:53.400 --> 00:02:57.320
+By the end of Thursday evening of the
+fourth week Maya Chen had built the Azure
+
+00:02:57.320 --> 00:03:01.191
+compliance design of section 3.34 for the
+Helios order platform, the fictional
+
+00:03:01.191 --> 00:03:04.020
+teaching composite of this book, and
+Priya, the director.
+
+00:03:05.233 --> 00:03:09.631
+The earlier edition's What's New block was
+written in early 2026 and covers
+
+00:03:09.631 --> 00:03:14.146
+regulatory milestones, new services,
+updated best practices, interview topics
+
+00:03:14.146 --> 00:03:18.954
+and a note on the certification exam. It
+is a good illustration of why every dated
+
+00:03:18.954 --> 00:03:23.644
+claim is a claim about a page on a date,
+so each item is kept in substance, with
+
+00:03:23.644 --> 00:03:26.693
+what the earlier edition said and what is
+known now.
+
+00:03:27.833 --> 00:03:32.129
+Anchor What's New in 2025 and 2026, and
+what has moved since directly to your
+
+00:03:32.129 --> 00:03:35.253
+workload constraints and failure modes
+before moving on.
+
+00:03:36.433 --> 00:03:41.067
+This section has no figure of its own in
+the kit, so the code is two small toys
+
+00:03:41.067 --> 00:03:45.759
+written for the principal cases and run
+offline with the standard library alone.
+
+00:03:45.759 --> 00:03:49.043
+Neither touches Azure, and neither uses
+the kit's names.
+
+00:03:50.167 --> 00:03:54.726
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:54.726 --> 00:03:55.707
+before moving on.
+
+00:03:56.867 --> 00:04:01.827
+Use the cloud-neutral idea first in every
+comparison, and date each claim about a
+
+00:04:01.827 --> 00:04:06.849
+provider's product. Use the three planes,
+preventive, detective and responsive, to
+
+00:04:06.849 --> 00:04:10.157
+organise a review, and ask which plane
+sees each risk.
+
+00:04:11.300 --> 00:04:15.770
+Use one control mapping across frameworks
+and build each control once per objective.
+
+00:04:16.933 --> 00:04:21.501
+Recall check: what high-value habit or
+design rule should you apply from Code
+
+00:04:21.501 --> 00:04:22.213
+walkthrough?
+
+00:04:29.600 --> 00:04:33.605
+This section has no figure of its own in
+the kit, so the code is two small toys
+
+00:04:33.605 --> 00:04:37.661
+written for the principal cases and run
+offline with the standard library alone.
+
+00:04:37.661 --> 00:04:40.500
+Neither touches Azure, and neither uses
+the kit's names.
+
+00:04:41.700 --> 00:04:46.797
+Close the page and answer from memory.
+Name the three planes of the compliance
+
+00:04:46.797 --> 00:04:51.436
+control plane and one control on each
+(preventive: policy Deny, private
+
+00:04:51.436 --> 00:04:56.663
+endpoints, purge protection; detective:
+the dashboard, Sentinel, Resource Graph;
+
+00:04:56.663 --> 00:05:00.780
+responsive: DeployIfNotExists, playbooks,
+workflow automation).
+
+00:05:01.900 --> 00:05:08.356
+In the eight-week triage, how many of 847
+findings were in scope and how did the in-
+
+00:05:08.356 --> 00:05:11.430
+scope set split (150; 90, 35, 18 and 7)?
+
+00:05:12.600 --> 00:05:16.926
+Lock 3.35 Compliance: Comparison, L5
+Level, Questions by Level, Principal
+
+00:05:16.926 --> 00:05:21.784
+Review and What's New in with the memory
+hook C, C, L, Q. C stands for Compliance:
+
+00:05:21.784 --> 00:05:26.465
+clarify the core workload requirements and
+boundaries. C stands for Comparison:
+
+00:05:26.465 --> 00:05:31.265
+compare the architectural trade-offs and
+failure modes. L stands for Level: trace
+
+00:05:31.265 --> 00:05:35.413
+the end-to-end request and data flow. Q
+stands for Questions: validate
+
+00:05:35.413 --> 00:05:38.020
+reliability, security, and cost
+assumptions.
+
+00:05:38.633 --> 00:05:42.791
+Close your eyes and say C, C, L, Q back to
+yourself before moving to the next
+
+00:05:42.791 --> 00:05:43.223
+chapter.

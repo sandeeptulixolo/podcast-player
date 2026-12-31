@@ -1,0 +1,204 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.190
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.14
+
+00:00:06.190 --> 00:00:11.810
+Azure Local, Azure Arc and the Adaptive
+Cloud in 2026. We cover all sections and
+
+00:00:11.810 --> 00:00:17.640
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:18.133 --> 00:00:22.288
+On Tuesday evening of the fourth week,
+with the compute, container and networking
+
+00:00:22.288 --> 00:00:26.390
+sections of the day behind her, Maya Chen
+was left with the last question of the
+
+00:00:26.390 --> 00:00:30.493
+day, and it was the one that Helios had
+never been able to answer in a sentence.
+
+00:00:31.300 --> 00:00:36.262
+Walk through this diagram: process flow:
+from a site that cannot leave the building
+
+00:00:36.262 --> 00:00:40.686
+to a governed Azure resource. Trace how
+each step connects directly to the
+
+00:00:40.686 --> 00:00:42.420
+chapter's design constraints.
+
+00:00:53.267 --> 00:00:57.120
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:57.120 --> 00:00:58.287
+modes before moving on.
+
+00:00:59.467 --> 00:01:04.034
+Walk through this diagram: decision flow:
+which of the six answers fits a stated
+
+00:01:04.034 --> 00:01:08.602
+reason for staying local. Trace how each
+step connects directly to the chapter's
+
+00:01:08.602 --> 00:01:09.687
+design constraints.
+
+00:01:20.200 --> 00:01:24.560
+Walk through this diagram: memory aid: the
+three modes of a local estate and what
+
+00:01:24.560 --> 00:01:28.544
+limits each. Trace how each step connects
+directly to the chapter's design
+
+00:01:28.544 --> 00:01:29.190
+constraints.
+
+00:01:39.700 --> 00:01:44.032
+Walk through this diagram: memory aid:
+which Arc service connects which machine.
+
+00:01:44.032 --> 00:01:48.040
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:58.867 --> 00:02:02.631
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:02.631 --> 00:02:04.127
+failure modes before moving on.
+
+00:02:05.300 --> 00:02:09.537
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:09.537 --> 00:02:10.610
+Plain-English first?
+
+00:02:18.000 --> 00:02:22.276
+On Tuesday evening of the fourth week,
+with the compute, container and networking
+
+00:02:22.276 --> 00:02:26.499
+sections of the day behind her, Maya Chen
+was left with the last question of the
+
+00:02:26.499 --> 00:02:26.710
+day.
+
+00:02:27.900 --> 00:02:31.673
+This section is new, so it has no earlier
+code. Two small sketches and one
+
+00:02:31.673 --> 00:02:35.904
+illustration are added because they encode
+the two calculations of the section: the
+
+00:02:35.904 --> 00:02:38.810
+choice of family by stated reason, and the
+per-core bill.
+
+00:02:39.933 --> 00:02:43.364
+None can run against Azure, and none
+belongs to the figures of the chapter's
+
+00:02:43.364 --> 00:02:46.750
+kit, which owns no figure for this
+section; they are shown as sketches that
+
+00:02:46.750 --> 00:02:49.323
+use only Declared inputs and as an
+illustration, not run.
+
+00:02:50.500 --> 00:02:55.031
+Focus on the habits that make an answer
+about local Azure score. Begin with the
+
+00:02:55.031 --> 00:02:59.333
+reason a site is local, one of latency,
+continuity, sovereignty or existing
+
+00:02:59.333 --> 00:03:01.570
+servers, and let it choose the product.
+
+00:03:02.700 --> 00:03:06.350
+Draw the six-answer map before naming
+Azure Local.
+
+00:03:07.500 --> 00:03:13.047
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:13.047 --> 00:03:14.780
+focus on / what to avoid?
+
+00:03:22.167 --> 00:03:26.448
+Focus on the habits that make an answer
+about local Azure score. Begin with the
+
+00:03:26.448 --> 00:03:30.513
+reason a site is local, one of latency,
+continuity, sovereignty or existing
+
+00:03:30.513 --> 00:03:32.627
+servers, and let it choose the product.
+
+00:03:33.833 --> 00:03:38.526
+Close the page and answer from memory.
+Which six answers make up the map of local
+
+00:03:38.526 --> 00:03:42.988
+Azure, which of them does Microsoft own
+the hardware for, and which keeps its
+
+00:03:42.988 --> 00:03:45.363
+control plane in the customer's boundary?
+
+00:03:46.500 --> 00:03:52.584
+What does the Azure Local overview of 22
+Apr 2026 say it is priced on, and what do
+
+00:03:52.584 --> 00:03:58.593
+128 physical cores cost at a PLACEHOLDER
+rate of one unit per core whether 384 or
+
+00:03:58.593 --> 00:04:01.190
+768 virtual processors run on them?
+
+00:04:02.367 --> 00:04:07.533
+Lock 3.14 Azure Local, Azure Arc and the
+Adaptive Cloud in 2026 in with the memory
+
+00:04:07.533 --> 00:04:12.511
+hook A, L, A, C. A stands for Azure:
+clarify the core workload requirements and
+
+00:04:12.511 --> 00:04:17.552
+boundaries. L stands for Local: compare
+the architectural trade-offs and failure
+
+00:04:17.552 --> 00:04:22.718
+modes. A stands for Adaptive: trace the
+end-to-end request and data flow. C stands
+
+00:04:22.718 --> 00:04:26.877
+for Context: validate reliability,
+security, and cost assumptions.
+
+00:04:27.467 --> 00:04:31.833
+Close your eyes and say A, L, A, C back to
+yourself before moving to the next
+
+00:04:31.833 --> 00:04:32.287
+chapter.

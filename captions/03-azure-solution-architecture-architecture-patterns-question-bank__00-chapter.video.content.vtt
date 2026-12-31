@@ -1,0 +1,221 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.976
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.3
+
+00:00:05.976 --> 00:00:11.177
+Architecture Patterns: Scenarios, the
+Question Bank, Mistakes and the Cross-
+
+00:00:11.177 --> 00:00:16.653
+Cloud Comparison. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.653 --> 00:00:19.870
+offs, recall checks, and a closing memory
+hook.
+
+00:00:20.367 --> 00:00:24.819
+On the Monday afternoon of the fourth week
+Maya Chen had the patterns of section 3.2
+
+00:00:24.819 --> 00:00:29.059
+in her head and nothing yet that tested
+them. The morning had gone to the AZ-305
+
+00:00:29.059 --> 00:00:33.299
+page and the five pillars of the Well-
+Architected Framework, and she had mapped
+
+00:00:33.299 --> 00:00:37.698
+both onto Helios, the fictional teaching
+composite that stands for the enterprise's
+
+00:00:37.698 --> 00:00:39.447
+migration programme in this book.
+
+00:00:40.233 --> 00:00:44.620
+Walk through this diagram: process flow:
+how to take a pattern scenario from the
+
+00:00:44.620 --> 00:00:49.061
+stem to a defended answer. Trace how each
+step connects directly to the chapter's
+
+00:00:49.061 --> 00:00:50.103
+design constraints.
+
+00:01:00.933 --> 00:01:04.680
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:04.680 --> 00:01:05.813
+modes before moving on.
+
+00:01:06.967 --> 00:01:10.822
+Walk through this diagram: the saga of
+scenario one: a forward path with a
+
+00:01:10.822 --> 00:01:14.626
+compensation for every step. Trace how
+each step connects directly to the
+
+00:01:14.626 --> 00:01:16.137
+chapter's design constraints.
+
+00:01:26.633 --> 00:01:30.807
+Walk through this diagram: the three paths
+of scenario three: one stream, three
+
+00:01:30.807 --> 00:01:34.821
+answers to how stale may it be. Trace how
+each step connects directly to the
+
+00:01:34.821 --> 00:01:36.353
+chapter's design constraints.
+
+00:01:46.867 --> 00:01:50.632
+Walk through this diagram: decision flow
+for a consistency question: from the
+
+00:01:50.632 --> 00:01:54.593
+requirement to the level you can defend.
+Trace how each step connects directly to
+
+00:01:54.593 --> 00:01:56.207
+the chapter's design constraints.
+
+00:02:07.033 --> 00:02:11.041
+The second is thirty-two numbered
+selection questions, from a saga across
+
+00:02:11.041 --> 00:02:14.993
+three services to a comparison of four
+ways of pushing data to a client.
+
+00:02:16.167 --> 00:02:20.364
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:20.364 --> 00:02:21.427
+Plain-English first?
+
+00:02:28.833 --> 00:02:32.838
+On the Monday afternoon of the fourth week
+Maya Chen had the patterns of section 3.2
+
+00:02:32.838 --> 00:02:34.983
+in her head and nothing yet that tested
+them.
+
+00:02:36.200 --> 00:02:40.839
+The section owns no kit figure, so the two
+programs below are written for it and are
+
+00:02:40.839 --> 00:02:45.532
+not part of validation/ch03/corpus.py. The
+first redoes the arithmetic of the section
+
+00:02:45.532 --> 00:02:49.674
+where the text corrects the earlier
+edition, so that you can reproduce each
+
+00:02:49.674 --> 00:02:52.380
+corrected number with the standard library
+alone.
+
+00:02:53.500 --> 00:02:57.871
+The second plays three mechanisms of the
+bank: the outbox, the idempotent consumer
+
+00:02:57.871 --> 00:02:59.150
+and the circuit breaker.
+
+00:03:00.300 --> 00:03:04.800
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:03:04.800 --> 00:03:08.971
+from stems whose wrong options are
+patterns applied to the wrong constraint.
+
+00:03:08.971 --> 00:03:13.252
+Focus on the price that comes with each
+pattern: the saga's compensations, the
+
+00:03:13.252 --> 00:03:17.752
+queue's delay, the read model's lag, the
+outbox's relay, the cell's multiplication
+
+00:03:17.752 --> 00:03:18.520
+of operations.
+
+00:03:19.667 --> 00:03:24.114
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:24.114 --> 00:03:25.817
+failure modes before moving on.
+
+00:03:27.000 --> 00:03:31.290
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:31.290 --> 00:03:32.630
+focus on / what to avoid?
+
+00:03:40.033 --> 00:03:43.879
+Focus on naming the constraint before the
+pattern, because the whole bank is built
+
+00:03:43.879 --> 00:03:47.443
+from stems whose wrong options are
+patterns applied to the wrong constraint.
+
+00:03:48.633 --> 00:03:53.637
+Close the page and answer aloud. What are
+the five moves of the answer order, and
+
+00:03:53.637 --> 00:03:57.713
+which comes first (constraint, pattern,
+services, price, failure)?
+
+00:03:58.833 --> 00:04:03.393
+In the shop scenario, why is the order
+rate of about 2.8 a second not the reason
+
+00:04:03.393 --> 00:04:06.243
+for CQRS, and which step is the pivot of
+the saga?
+
+00:04:07.400 --> 00:04:12.433
+Lock 3.3 Architecture Patterns: Scenarios,
+the Question Bank, Mistakes and the Cross-
+
+00:04:12.433 --> 00:04:17.347
+Cloud Comparison in with the memory hook
+P, S, Q, B. P stands for Patterns: clarify
+
+00:04:17.347 --> 00:04:21.492
+the core workload requirements and
+boundaries. S stands for Scenarios:
+
+00:04:21.492 --> 00:04:26.111
+compare the architectural trade-offs and
+failure modes. Q stands for Question:
+
+00:04:26.111 --> 00:04:30.315
+trace the end-to-end request and data
+flow. B stands for Bank: validate
+
+00:04:30.315 --> 00:04:32.920
+reliability, security, and cost
+assumptions.
+
+00:04:33.533 --> 00:04:37.057
+Close your eyes and say P, S, Q, B back to
+yourself before moving to the next
+
+00:04:37.057 --> 00:04:37.423
+chapter.

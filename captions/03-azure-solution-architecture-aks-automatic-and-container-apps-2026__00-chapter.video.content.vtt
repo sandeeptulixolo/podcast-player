@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.094
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.9
+
+00:00:06.094 --> 00:00:11.897
+AKS Automatic, Container Apps and the 2026
+Container Choices. We cover all sections
+
+00:00:11.897 --> 00:00:17.630
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:17.630 --> 00:00:17.980
+hook.
+
+00:00:18.467 --> 00:00:22.653
+The late afternoon of Maya Chen's Tuesday
+was the part of the day she had been
+
+00:00:22.653 --> 00:00:26.893
+dreading, because it was the part that
+would change before she finished writing
+
+00:00:26.893 --> 00:00:31.187
+it. Priya, the director, had asked in
+narration, with no message of her own, for
+
+00:00:31.187 --> 00:00:35.428
+a one-page placement of every Helios
+workload onto an Azure container platform,
+
+00:00:35.428 --> 00:00:39.722
+and for the reasoning to be firm enough
+that the architecture review board could
+
+00:00:39.722 --> 00:00:40.527
+not simply say.
+
+00:00:41.333 --> 00:00:45.799
+Walk through this diagram: process flow:
+how one Helios workload finds its
+
+00:00:45.799 --> 00:00:50.747
+container platform in 2026. Trace how each
+step connects directly to the chapter's
+
+00:00:50.747 --> 00:00:51.893
+design constraints.
+
+00:01:02.733 --> 00:01:06.618
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:06.618 --> 00:01:07.793
+modes before moving on.
+
+00:01:08.967 --> 00:01:13.412
+Walk through this diagram: memory aid: who
+owns what in Standard, in Automatic and in
+
+00:01:13.412 --> 00:01:17.439
+Container Apps. Trace how each step
+connects directly to the chapter's design
+
+00:01:17.439 --> 00:01:18.067
+constraints.
+
+00:01:28.567 --> 00:01:32.937
+Walk through this diagram: process flow: a
+custom scale rule waking an app from zero
+
+00:01:32.937 --> 00:01:37.048
+replicas and returning it to zero. Trace
+how each step connects directly to the
+
+00:01:37.048 --> 00:01:38.557
+chapter's design constraints.
+
+00:01:49.067 --> 00:01:52.903
+Walk through this diagram: memory aid: the
+scale-to-zero decision, from the busy
+
+00:01:52.903 --> 00:01:56.931
+share to the platform. Trace how each step
+connects directly to the chapter's design
+
+00:01:56.931 --> 00:01:57.507
+constraints.
+
+00:02:08.333 --> 00:02:12.380
+One step up is AKS Standard, where
+Microsoft operates the Kubernetes control
+
+00:02:12.380 --> 00:02:16.533
+plane and you operate the node pools, the
+networking choices and the upgrades.
+
+00:02:17.700 --> 00:02:21.658
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:21.658 --> 00:02:22.660
+Plain-English first?
+
+00:02:30.067 --> 00:02:33.567
+The late afternoon of Maya Chen's Tuesday
+was the part of the day she had been
+
+00:02:33.567 --> 00:02:37.112
+dreading, because it was the part that
+would change before she finished writing
+
+00:02:37.112 --> 00:02:37.262
+it.
+
+00:02:38.433 --> 00:02:42.876
+The kit of this chapter has one figure for
+this section, F5, and it is the arithmetic
+
+00:02:42.876 --> 00:02:47.057
+of the previous subsection written as a
+program that anyone can run offline with
+
+00:02:47.057 --> 00:02:51.238
+the standard library alone. Nothing here
+touches Azure: the hourly rates and the
+
+00:02:51.238 --> 00:02:55.366
+cluster fee are Declared PLACEHOLDER
+units, and the program proves a mechanism,
+
+00:02:55.366 --> 00:02:55.993
+not a price.
+
+00:02:57.133 --> 00:02:59.193
+Read the program top to bottom.
+
+00:03:00.367 --> 00:03:04.913
+Focus on the questions that decide a
+container platform, in the order that Maya
+
+00:03:04.913 --> 00:03:09.575
+asked them. Does the workload need the
+Kubernetes API, and if not, does it fit an
+
+00:03:09.575 --> 00:03:10.957
+app, a job or a session?
+
+00:03:12.100 --> 00:03:17.224
+If it does, does it need anything that
+Automatic locks, such as Windows nodes, a
+
+00:03:17.224 --> 00:03:20.170
+custom network plugin or pinned machine
+sizes?
+
+00:03:21.333 --> 00:03:26.400
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:26.400 --> 00:03:27.983
+focus on / what to avoid?
+
+00:03:35.400 --> 00:03:39.646
+Focus on the questions that decide a
+container platform, in the order that Maya
+
+00:03:39.646 --> 00:03:44.000
+asked them. Does the workload need the
+Kubernetes API, and if not, does it fit an
+
+00:03:44.000 --> 00:03:45.290
+app, a job or a session?
+
+00:03:46.500 --> 00:03:51.292
+Close the page and answer from memory.
+What do the words preconfigured, default
+
+00:03:51.292 --> 00:03:55.842
+and optional mean on the AKS Automatic
+page, and name two features that are
+
+00:03:55.842 --> 00:03:59.300
+preconfigured in Automatic but only
+optional in Standard?
+
+00:04:00.433 --> 00:04:05.981
+What are the two SLA figures of Automatic
+and what does each one not cover (99.95
+
+00:04:05.981 --> 00:04:10.912
+percent for the API server, and 99.9
+percent of qualifying pod readiness
+
+00:04:10.912 --> 00:04:13.103
+operations within five minutes)?
+
+00:04:14.267 --> 00:04:19.601
+Lock 3.9 AKS Automatic, Container Apps and
+the 2026 Container Choices in with the
+
+00:04:19.601 --> 00:04:24.408
+memory hook A, C, A, C. A stands for
+Automatic: clarify the core workload
+
+00:04:24.408 --> 00:04:29.545
+requirements and boundaries. C stands for
+Container: compare the architectural
+
+00:04:29.545 --> 00:04:34.879
+trade-offs and failure modes. A stands for
+Apps: trace the end-to-end request and
+
+00:04:34.879 --> 00:04:39.686
+data flow. C stands for Choices: validate
+reliability, security, and cost
+
+00:04:39.686 --> 00:04:40.477
+assumptions.
+
+00:04:41.067 --> 00:04:44.491
+Close your eyes and say A, C, A, C back to
+yourself before moving to the next
+
+00:04:44.491 --> 00:04:44.847
+chapter.

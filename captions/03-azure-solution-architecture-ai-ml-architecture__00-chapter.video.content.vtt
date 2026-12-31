@@ -1,0 +1,239 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.022
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.23
+
+00:00:06.022 --> 00:00:11.408
+AI and ML Architecture on Azure: Azure
+Machine Learning, Foundry Models and the
+
+00:00:11.408 --> 00:00:16.657
+AI Services Spectrum. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.657 --> 00:00:20.270
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:20.767 --> 00:00:24.601
+Late on the Wednesday of the fourth week,
+after the lake, the warehouse and the
+
+00:00:24.601 --> 00:00:28.436
+unified data platform that the previous
+sections laid out, Maya Chen opened the
+
+00:00:28.436 --> 00:00:31.397
+last of the earlier edition's technical
+chapters for the day.
+
+00:00:32.200 --> 00:00:36.180
+Walk through this diagram: process flow:
+from a request for an assistant to a
+
+00:00:36.180 --> 00:00:40.159
+platform that can say what it costs and
+when it is wrong. Trace how each step
+
+00:00:40.159 --> 00:00:42.950
+connects directly to the chapter's design
+constraints.
+
+00:00:53.467 --> 00:00:57.877
+Walk through this diagram: memory aid: the
+machine learning lifecycle is a loop, and
+
+00:00:57.877 --> 00:01:01.814
+the longest stage is the last. Trace how
+each step connects directly to the
+
+00:01:01.814 --> 00:01:03.337
+chapter's design constraints.
+
+00:01:14.167 --> 00:01:17.951
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:17.951 --> 00:01:19.097
+modes before moving on.
+
+00:01:20.267 --> 00:01:24.713
+Walk through this diagram: memory aid: the
+AI portfolio on a spectrum, from the least
+
+00:01:24.713 --> 00:01:28.793
+you manage to the most. Trace how each
+step connects directly to the chapter's
+
+00:01:28.793 --> 00:01:29.787
+design constraints.
+
+00:01:40.300 --> 00:01:44.265
+Walk through this diagram: process flow: a
+model's journey from commit to production
+
+00:01:44.265 --> 00:01:48.182
+traffic, with the gates that make it safe.
+Trace how each step connects directly to
+
+00:01:48.182 --> 00:01:49.740
+the chapter's design constraints.
+
+00:02:00.233 --> 00:02:04.585
+Walk through this diagram: process flow: a
+retrieval request from question to cited
+
+00:02:04.585 --> 00:02:08.883
+answer, with the filter before the model.
+Trace how each step connects directly to
+
+00:02:08.883 --> 00:02:10.613
+the chapter's design constraints.
+
+00:02:21.100 --> 00:02:24.819
+Walk through this diagram: decision flow:
+which door a request goes through, and
+
+00:02:24.819 --> 00:02:28.352
+which layer stops which threat. Trace how
+each step connects directly to the
+
+00:02:28.352 --> 00:02:29.700
+chapter's design constraints.
+
+00:02:40.533 --> 00:02:44.440
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:44.440 --> 00:02:45.993
+failure modes before moving on.
+
+00:02:47.167 --> 00:02:51.141
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:51.141 --> 00:02:52.147
+Plain-English first?
+
+00:02:59.533 --> 00:03:03.189
+Late on the Wednesday of the fourth week,
+after the lake, the warehouse and the
+
+00:03:03.189 --> 00:03:05.873
+unified data platform that the previous
+sections laid out.
+
+00:03:07.067 --> 00:03:11.195
+The section owns one kit figure, F12, and
+one sketch written for it. The commands
+
+00:03:11.195 --> 00:03:13.897
+below print the kit and show the order of
+the blocks.
+
+00:03:15.033 --> 00:03:21.444
+The first block is the kit definitions of
+F12, pasted unchanged with their comments
+
+00:03:21.444 --> 00:03:26.773
+from validation/ch03/corpus.py, with one
+call that prints the figure.
+
+00:03:27.933 --> 00:03:32.882
+Focus on the level of the spectrum before
+the product, because the exam's scenarios
+
+00:03:32.882 --> 00:03:37.949
+nearly always turn on matching a need to a
+level, and on the tokens before the model,
+
+00:03:37.949 --> 00:03:42.659
+because quota, cost and latency are all
+counted in them. Focus on the two quiet
+
+00:03:42.659 --> 00:03:47.607
+failures, drift and idle cost, and on the
+habit of instrumenting the prediction and
+
+00:03:47.607 --> 00:03:48.143
+the bill.
+
+00:03:49.267 --> 00:03:53.553
+Focus on where the identity filter sits in
+a retrieval system, which is before the
+
+00:03:53.553 --> 00:03:53.867
+model.
+
+00:03:55.033 --> 00:04:00.016
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:00.016 --> 00:04:01.573
+focus on / what to avoid?
+
+00:04:08.967 --> 00:04:13.363
+Focus on the level of the spectrum before
+the product, because the exam's scenarios
+
+00:04:13.363 --> 00:04:17.865
+nearly always turn on matching a need to a
+level, and on the tokens before the model,
+
+00:04:17.865 --> 00:04:18.607
+because quota.
+
+00:04:19.800 --> 00:04:24.100
+Close the page and answer from memory.
+Name the five levels of the AI service
+
+00:04:24.100 --> 00:04:28.680
+spectrum from the least managed by you to
+the most, and say what is traded at each
+
+00:04:28.680 --> 00:04:32.701
+end (finished interfaces, foundation
+models, low-code ML, code-first ML,
+
+00:04:32.701 --> 00:04:33.930
+distributed training).
+
+00:04:35.067 --> 00:04:40.020
+What are the two quiet failures of the
+opening story, and what single habit cures
+
+00:04:40.020 --> 00:04:44.117
+both (drift and idle cost; instrument the
+prediction and the bill)?
+
+00:04:45.267 --> 00:04:50.739
+Lock 3.23 AI and ML Architecture on Azure:
+Azure Machine Learning, Foundry Models and
+
+00:04:50.739 --> 00:04:55.439
+the AI Services Spectrum in with the
+memory hook A, M, L, F. A stands for
+
+00:04:55.439 --> 00:05:00.204
+Azure: clarify the core workload
+requirements and boundaries. M stands for
+
+00:05:00.204 --> 00:05:05.226
+Machine: compare the architectural trade-
+offs and failure modes. L stands for
+
+00:05:05.226 --> 00:05:10.634
+Learning: trace the end-to-end request and
+data flow. F stands for Foundry: validate
+
+00:05:10.634 --> 00:05:13.467
+reliability, security, and cost
+assumptions.
+
+00:05:14.067 --> 00:05:18.170
+Close your eyes and say A, M, L, F back to
+yourself before moving to the next
+
+00:05:18.170 --> 00:05:18.597
+chapter.

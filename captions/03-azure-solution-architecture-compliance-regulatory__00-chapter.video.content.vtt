@@ -1,0 +1,313 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.053
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.34
+
+00:00:06.053 --> 00:00:11.676
+Compliance and Regulatory Architecture on
+Azure: Frameworks, Shared Responsibility
+
+00:00:11.676 --> 00:00:17.229
+and Evidence. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.229 --> 00:00:20.040
+recall checks, and a closing memory hook.
+
+00:00:20.533 --> 00:00:24.900
+Late on the Thursday of the fourth week,
+after a morning given to security and
+
+00:00:24.900 --> 00:00:28.875
+identity and an afternoon given to
+governance , Maya Chen turned to the
+
+00:00:28.875 --> 00:00:33.353
+question that every architecture review
+board eventually asks of a cloud estate.
+
+00:00:34.167 --> 00:00:38.721
+Walk through this diagram: process flow:
+from a legal duty to a piece of evidence
+
+00:00:38.721 --> 00:00:43.332
+an auditor can keep. Trace how each step
+connects directly to the chapter's design
+
+00:00:43.332 --> 00:00:44.007
+constraints.
+
+00:00:54.833 --> 00:00:58.810
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.810 --> 00:01:00.013
+modes before moving on.
+
+00:01:01.167 --> 00:01:05.655
+Walk through this diagram: memory aid: who
+owns each layer, as the service style
+
+00:01:05.655 --> 00:01:10.312
+moves from a virtual machine to software
+as a service. Trace how each step connects
+
+00:01:10.312 --> 00:01:12.837
+directly to the chapter's design
+constraints.
+
+00:01:23.667 --> 00:01:28.203
+A compliance architect at a retail bank in
+a Nordic country was brought in after the
+
+00:01:28.203 --> 00:01:31.983
+bank's customer service team put an
+assistant, built on a hosted large
+
+00:01:31.983 --> 00:01:34.467
+language model, in front of account
+enquiries.
+
+00:01:35.633 --> 00:01:40.365
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:40.365 --> 00:01:41.563
+Plain-English first?
+
+00:01:48.967 --> 00:01:53.181
+Late on the Thursday of the fourth week,
+after a morning given to security and
+
+00:01:53.181 --> 00:01:55.667
+identity and an afternoon given to
+governance.
+
+00:01:56.867 --> 00:02:01.075
+Walk through this diagram: decision flow:
+how tokenisation shrinks the cardholder
+
+00:02:01.075 --> 00:02:05.232
+data environment and the audit with it.
+Trace how each step connects directly to
+
+00:02:05.232 --> 00:02:06.947
+the chapter's design constraints.
+
+00:02:17.767 --> 00:02:21.864
+Every statement of what a framework
+requires is Secondary and none is legal
+
+00:02:21.864 --> 00:02:22.247
+advice.
+
+00:02:23.400 --> 00:02:27.676
+Walk through this diagram: memory aid: the
+three layers of data residency, and the
+
+00:02:27.676 --> 00:02:31.899
+question each one answers. Trace how each
+step connects directly to the chapter's
+
+00:02:31.899 --> 00:02:32.890
+design constraints.
+
+00:02:43.400 --> 00:02:47.609
+Walk through this diagram: process flow:
+the audit trail from a control-plane event
+
+00:02:47.609 --> 00:02:51.666
+to tamper-proof evidence. Trace how each
+step connects directly to the chapter's
+
+00:02:51.666 --> 00:02:52.630
+design constraints.
+
+00:03:03.467 --> 00:03:07.407
+Each is told below as a decision, with the
+layers it needs and the way it fails.
+
+00:03:08.567 --> 00:03:12.884
+The earlier edition's three architecture
+scenarios each carry a table of decisions
+
+00:03:12.884 --> 00:03:17.253
+with their reasons. They are retold here
+as short narratives of what is decided and
+
+00:03:17.253 --> 00:03:21.097
+why, because the order of the reasons is
+what an interviewer listens for.
+
+00:03:22.233 --> 00:03:26.189
+Anchor Three scenarios, retold as
+decisions directly to your workload
+
+00:03:26.189 --> 00:03:28.883
+constraints and failure modes before
+moving on.
+
+00:03:30.033 --> 00:03:34.250
+The earlier edition set its questions in
+two groups: four structured levels, from
+
+00:03:34.250 --> 00:03:38.467
+basic recall to a principal-level case,
+and then nineteen numbered questions. The
+
+00:03:38.467 --> 00:03:42.892
+twenty-six that follow keep every question
+and every fact of its answer in substance,
+
+00:03:42.892 --> 00:03:47.213
+and each is retold the same way: what the
+interviewer is looking for, the reasoning
+
+00:03:47.213 --> 00:03:48.983
+that earns the mark, and the trap.
+
+00:03:50.100 --> 00:03:54.140
+Questions that repeat a framework section
+above are kept short and point back to it.
+
+00:03:55.300 --> 00:03:59.453
+The earlier edition lists ten mistakes,
+and each has a cause that is worth more
+
+00:03:59.453 --> 00:04:03.712
+than the symptom. The first is assuming
+Azure certifications make the application
+
+00:04:03.712 --> 00:04:07.865
+compliant: the cause is reading a platform
+attestation as a statement about the
+
+00:04:07.865 --> 00:04:11.913
+customer's scope, and the correction is to
+document the shared responsibility
+
+00:04:11.913 --> 00:04:13.070
+boundary for auditors.
+
+00:04:14.200 --> 00:04:17.962
+Anchor Common mistakes, and the cause
+behind each directly to your workload
+
+00:04:17.962 --> 00:04:20.320
+constraints and failure modes before
+moving on.
+
+00:04:21.500 --> 00:04:25.823
+Two small programs carry this section's
+numbers, and neither touches Azure. The
+
+00:04:25.823 --> 00:04:30.147
+first is the kit's figure F16, which turns
+the shared responsibility table into
+
+00:04:30.147 --> 00:04:34.525
+counts, so that the sentence data and
+identity never move can be seen in a table
+
+00:04:34.525 --> 00:04:35.510
+and not only read.
+
+00:04:36.633 --> 00:04:40.896
+The second is a toy of the first layer of
+data residency, which shows why a location
+
+00:04:40.896 --> 00:04:43.483
+rule leaves a class of services outside
+its answer.
+
+00:04:44.633 --> 00:04:49.118
+Use the shared responsibility split at the
+start of every compliance answer, and keep
+
+00:04:49.118 --> 00:04:53.444
+it written down for auditors. Use policy
+as code at the management group for every
+
+00:04:53.444 --> 00:04:57.665
+control that a configuration can show,
+audit first and deny second, with a named
+
+00:04:57.665 --> 00:04:58.773
+owner for exceptions.
+
+00:04:59.900 --> 00:05:04.359
+Use scope reduction before more controls,
+tokenisation and hosted forms for card
+
+00:05:04.359 --> 00:05:09.040
+data, pseudonymisation for analytics, and
+a separate network for any regulated zone.
+
+00:05:10.200 --> 00:05:14.038
+Recall check: what high-value habit or
+design rule should you apply from
+
+00:05:14.038 --> 00:05:16.010
+Architecture patterns for compliance?
+
+00:05:23.400 --> 00:05:27.778
+Frameworks differ in vocabulary and agree
+in structure, which is why the same eight
+
+00:05:27.778 --> 00:05:29.940
+patterns recur in every regulated design.
+
+00:05:31.133 --> 00:05:36.403
+Close the page and answer from memory.
+Which two layers of a workload are the
+
+00:05:36.403 --> 00:05:41.810
+customer's in all three service styles,
+and what are the customer shares in F16
+
+00:05:41.810 --> 00:05:45.163
+(data and identity; 62.5, 37.5 and 25.0
+percent)?
+
+00:05:46.300 --> 00:05:50.247
+What are the three layers of data
+residency, and which class of service does
+
+00:05:50.247 --> 00:05:54.453
+a location rule leave unproven (policy,
+network and operations commitment; global
+
+00:05:54.453 --> 00:05:56.530
+services without a region of their own)?
+
+00:05:57.700 --> 00:06:02.077
+Lock 3.34 Compliance and Regulatory
+Architecture on Azure: Frameworks, Shared
+
+00:06:02.077 --> 00:06:06.397
+Responsibility and Evidence in with the
+memory hook C, R, A, F. C stands for
+
+00:06:06.397 --> 00:06:10.887
+Compliance: clarify the core workload
+requirements and boundaries. R stands for
+
+00:06:10.887 --> 00:06:15.434
+Regulatory: compare the architectural
+trade-offs and failure modes. A stands for
+
+00:06:15.434 --> 00:06:19.697
+Azure: trace the end-to-end request and
+data flow. F stands for Frameworks:
+
+00:06:19.697 --> 00:06:22.710
+validate reliability, security, and cost
+assumptions.
+
+00:06:23.300 --> 00:06:26.842
+Close your eyes and say C, R, A, F back to
+yourself before moving to the next
+
+00:06:26.842 --> 00:06:27.210
+chapter.

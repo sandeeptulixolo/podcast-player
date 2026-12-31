@@ -1,0 +1,211 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.985
+Welcome to Cloud Solution Architecture
+Prep, 03-Azure-Solution-Architecture: 3.1
+
+00:00:05.985 --> 00:00:11.676
+Azure Certifications in 2026 and the Well-
+Architected Framework: What to Study and
+
+00:00:11.676 --> 00:00:17.229
+What Changed. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.229 --> 00:00:20.040
+recall checks, and a closing memory hook.
+
+00:00:20.533 --> 00:00:24.674
+Maya Chen began the fourth week on a
+Monday, with the AWS design for Helios
+
+00:00:24.674 --> 00:00:29.035
+finished and signed off by the review
+board, and with a new request that Priya,
+
+00:00:29.035 --> 00:00:33.341
+the director, had put into the weekly
+planning meeting in a single sentence of
+
+00:00:33.341 --> 00:00:33.893
+narration.
+
+00:00:34.700 --> 00:00:39.402
+Walk through this diagram: process flow:
+from one exam page and one framework page
+
+00:00:39.402 --> 00:00:44.047
+to a plan with a date on every line. Trace
+how each step connects directly to the
+
+00:00:44.047 --> 00:00:45.710
+chapter's design constraints.
+
+00:00:56.533 --> 00:01:00.802
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:00.802 --> 00:01:02.093
+modes before moving on.
+
+00:01:03.267 --> 00:01:07.838
+Walk through this diagram: memory aid: the
+four skill areas of the AZ-305 page and
+
+00:01:07.838 --> 00:01:12.020
+the pillars each one leans on. Trace how
+each step connects directly to the
+
+00:01:12.020 --> 00:01:13.637
+chapter's design constraints.
+
+00:01:24.133 --> 00:01:28.071
+Walk through this diagram: decision aid:
+how to read a scenario stem for the
+
+00:01:28.071 --> 00:01:32.164
+constraint before reading the choices.
+Trace how each step connects directly to
+
+00:01:32.164 --> 00:01:33.873
+the chapter's design constraints.
+
+00:01:44.700 --> 00:01:48.829
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:01:48.829 --> 00:01:50.470
+failure modes before moving on.
+
+00:01:51.633 --> 00:01:55.855
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:55.855 --> 00:01:56.923
+Plain-English first?
+
+00:02:04.333 --> 00:02:08.429
+Maya Chen began the fourth week on a
+Monday, with the AWS design for Helios
+
+00:02:08.429 --> 00:02:12.743
+finished and signed off by the review
+board, and with a new request that Priya,
+
+00:02:12.743 --> 00:02:13.453
+the director.
+
+00:02:14.667 --> 00:02:18.968
+Three small programs make the section's
+arithmetic reproducible with Python and
+
+00:02:18.968 --> 00:02:23.487
+nothing else installed. Nothing talks to
+Azure: the page facts were read by hand on
+
+00:02:23.487 --> 00:02:27.843
+13 Nov 2026, and the programs only do
+arithmetic on Declared inputs and on dates
+
+00:02:27.843 --> 00:02:28.987
+printed on the pages.
+
+00:02:30.133 --> 00:02:34.432
+Run each with the interpreter's isolated
+mode so that no stray file on the path is
+
+00:02:34.432 --> 00:02:34.903
+imported.
+
+00:02:36.067 --> 00:02:40.208
+Focus on reading the English update date
+of the AZ-305 page and writing it beside
+
+00:02:40.208 --> 00:02:44.145
+the plan; turning the four ranges into
+hours and then moving hours toward the
+
+00:02:44.145 --> 00:02:48.235
+weak area; checking the neighbours for
+retirement before choosing any credential
+
+00:02:48.235 --> 00:02:48.747
+as a goal.
+
+00:02:49.867 --> 00:02:54.560
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:54.560 --> 00:02:56.357
+failure modes before moving on.
+
+00:02:57.533 --> 00:03:01.907
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:01.907 --> 00:03:03.273
+focus on / what to avoid?
+
+00:03:10.667 --> 00:03:15.213
+Focus on reading the English update date
+of the AZ-305 page and writing it beside
+
+00:03:15.213 --> 00:03:19.535
+the plan; turning the four ranges into
+hours and then moving hours toward the
+
+00:03:19.535 --> 00:03:20.097
+weak area.
+
+00:03:21.300 --> 00:03:26.112
+Close the page and answer from memory.
+What are the four skill areas of the
+
+00:03:26.112 --> 00:03:31.308
+AZ-305 page and the percentage range of
+each (identity, governance and monitoring
+
+00:03:31.308 --> 00:03:36.633
+25 to 30; data storage 20 to 25; business
+continuity 15 to 20; infrastructure 30 to
+
+00:03:36.633 --> 00:03:36.890
+35)?
+
+00:03:38.033 --> 00:03:44.158
+Which date governs what you study, and how
+old was it on 13 Nov 2026 (the English
+
+00:03:44.158 --> 00:03:46.653
+update of 17 Apr 2026; 210 days)?
+
+00:03:47.833 --> 00:03:52.581
+Lock 3.1 Azure Certifications in 2026 and
+the Well-Architected Framework: What to
+
+00:03:52.581 --> 00:03:57.152
+Study and What Changed in with the memory
+hook A, C, W, A. A stands for Azure:
+
+00:03:57.152 --> 00:04:02.016
+clarify the core workload requirements and
+boundaries. C stands for Certifications:
+
+00:04:02.016 --> 00:04:06.705
+compare the architectural trade-offs and
+failure modes. W stands for Well: trace
+
+00:04:06.705 --> 00:04:10.925
+the end-to-end request and data flow. A
+stands for Architected: validate
+
+00:04:10.925 --> 00:04:13.503
+reliability, security, and cost
+assumptions.
+
+00:04:14.100 --> 00:04:18.050
+Close your eyes and say A, C, W, A back to
+yourself before moving to the next
+
+00:04:18.050 --> 00:04:18.460
+chapter.
