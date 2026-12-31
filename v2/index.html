@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b6ef5">
+<meta name="robots" content="noindex">
+<title>Podcast Player v2 (Google Drive)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261231v2">
+<style>
+  .modeTabs{display:flex;gap:6px;margin:8px 0 12px}
+  .modeTabs button{flex:1;padding:8px 10px;border:1px solid var(--bd,#d0d7de);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+  .modeTabs button.on{background:#3b6ef5;border-color:#3b6ef5;color:#fff;font-weight:600}
+  .badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:600;background:#3b6ef520;color:#3b6ef5;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Library: books (folders) > chapters > sections -->
+  <section id="home" class="screen">
+    <header><h1 id="crumb">Library <span class="badge">v2 Drive</span></h1><button class="btnFs" aria-label="Full screen" title="Full screen">⛶</button><button id="btnSettings" aria-label="Settings">⚙</button></header>
+    <main>
+      <select id="ws" class="hidden" aria-label="Workspace" style="width:100%;margin:0 0 10px;padding:10px;font-size:16px"></select>
+      <div id="connect" class="card hidden">
+        <b>Connect to Google Drive (Secure Channel)</b>
+        <div class="modeTabs" role="tablist">
+          <button id="modeOAuth" class="on" role="tab" type="button">Google OAuth 2.0 (Direct)</button>
+          <button id="modeProxy" role="tab" type="button">Secure HTTPS Proxy</button>
+        </div>
+        <div id="paneOAuth">
+          <p class="muted">Signs in with Google using read-only <code>drive.readonly</code> scope. Short-lived OAuth tokens stay in session memory only and are sent directly over HTTPS to the Google Drive API.</p>
+          <label class="f" for="clientId">Google OAuth Client ID</label>
+          <input id="clientId" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your Web OAuth Client ID">
+          <label class="f" for="driveFolder">Google Drive Root Folder (name, folder ID, or link)</label>
+          <input id="driveFolder" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. PodcastLibrary, folder ID, or Drive folder link">
+          <label class="f" for="subPath">Optional Subfolder Path inside Drive Folder</label>
+          <input id="subPath" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Leave blank for auto-discovery, or e.g. Becoming-LLM-Engineer/book/podcast">
+          <div class="row"><button id="btnSignIn" class="primary" type="button">Sign in with Google &amp; load library</button><button id="btnForgetOAuth" type="button">Sign out &amp; clear cache</button></div>
+        </div>
+        <div id="paneProxy" class="hidden">
+          <p class="muted">Connects over HTTPS to your Cloudflare Worker proxy backed by a Google Drive Service Account (no Drive credentials ever touch the browser).</p>
+          <label class="f" for="proxyUrl">Secure Proxy HTTPS URL</label>
+          <input id="proxyUrl" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your HTTPS Worker proxy URL">
+          <label class="f" for="proxyFolder">Optional Subfolder Path</label>
+          <input id="proxyFolder" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Leave blank for auto-discovery">
+          <label class="f" for="proxyKey">Proxy Access Key (Bearer Token)</label>
+          <input id="proxyKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your private Bearer access key">
+          <div class="row"><button id="btnProxyConnect" class="primary" type="button">Connect &amp; load library</button><button id="btnForgetProxy" type="button">Forget key &amp; clear cache</button></div>
+        </div>
+      </div>
+      <div id="msg" class="muted" role="status"></div>
+      <div id="resume"></div>
+      <input id="q" type="search" placeholder="Search sections…" class="hidden" autocomplete="off">
+      <div id="library"></div>
+      <div id="diag" class="card muted hidden"></div>
+    </main>
+  </section>
+  <!-- A section: read it, listen to it -->
+  <section id="episode" class="screen hidden">
+    <header>
+      <button id="btnBack" aria-label="Back to the library">←</button>
+      <h1><span id="nowTitle"></span><span class="sub" id="nowSub"></span></h1>
+      <span class="nav"><button id="btnPrev" aria-label="Previous section">‹</button> <button id="btnNext" aria-label="Next section">›</button> <button class="btnFs" aria-label="Full screen" title="Full screen">⛶</button></span>
+    </header>
+    <div class="tabs" role="tablist"><button id="tabRead" class="on" role="tab">Read</button><button id="tabListen" role="tab">Listen</button><button id="btnVideo" class="vidbtn hidden" aria-label="Play the video full screen">🎬 Video</button><label class="fol"><input type="checkbox" id="follow" checked> Follow</label></div>
+    <div id="nowChap"></div>
+    <div id="loading" class="card hidden"><div id="loadTxt" class="muted"></div><progress id="loadBar" max="100" value="0"></progress></div>
+    <div id="read" class="md"></div>
+    <div id="caps" class="hidden"></div>
+    <div class="bar">
+      <div class="seekRow"><span id="tNow">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="tLen">0:00</span></div>
+      <div class="ctl">
+        <select id="speed" aria-label="Speed"><option value="0.5">50%</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.2">120%</option><option value="1.3">130%</option><option value="1.4">140%</option><option value="1.5">150%</option><option value="1.6">160%</option><option value="1.7">170%</option><option value="1.8">180%</option><option value="1.9">190%</option><option value="2">200%</option></select>
+        <button id="b15" aria-label="Back 15 seconds">−15</button><button id="play" class="play primary" aria-label="Play or pause">▶</button><button id="f30" aria-label="Forward 30 seconds">+30</button>
+        <button id="btnMore" aria-label="More: sleep timer and jump" aria-expanded="false">⋯</button>
+      </div>
+      <div id="more" class="more hidden">
+        <select id="sleep" aria-label="Sleep timer"><option value="0">Sleep timer: off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
+        <select id="jump" aria-label="Jump to a part of this section"><option value="">Jump to a part…</option></select>
+      </div>
+    </div>
+  </section>
+  <!-- A diagram or picture, full screen: pinch or the buttons to zoom, drag to move -->
+  <div id="dview" class="hidden"><div id="dstage"><div id="dcontent"></div></div>
+    <div class="dctl"><button id="dzo" aria-label="Zoom out">−</button><button id="dzr" aria-label="Fit to screen">⟲</button><button id="dzi" aria-label="Zoom in">+</button><button id="dclose" aria-label="Close">✕</button></div></div>
+  <div id="vwrap" class="hidden"><video id="vid" controls controlslist="nofullscreen" playsinline preload="none"></video><div id="vbar"><button id="vback" aria-label="Back 10 seconds">⏪ 10s</button><button id="vfwd" aria-label="Forward 10 seconds">10s ⏩</button><select id="vspeed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button id="vcc" class="hidden" aria-label="Captions">CC</button><button id="vzoom" aria-label="Zoom the paused video">Zoom</button><button id="vplay" class="hidden" aria-label="Play">▶ Play</button></div><button id="vclose" aria-label="Close the video">✕</button></div>
+</div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="app.js?v=20261231v2"></script>
+</body>
+</html>
