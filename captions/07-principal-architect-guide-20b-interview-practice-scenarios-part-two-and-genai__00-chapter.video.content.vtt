@@ -1,0 +1,296 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.405
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.31
+
+00:00:05.405 --> 00:00:10.186
+Interview Practice Scenarios, Part Two:
+Nine More Designs Including the GenAI
+
+00:00:10.186 --> 00:00:15.028
+Scenarios, Cross-Scenario Patterns and
+Principal Review. We cover all sections
+
+00:00:15.028 --> 00:00:20.120
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:20.120 --> 00:00:20.430
+hook.
+
+00:00:20.933 --> 00:00:25.191
+The Tuesday afternoon of the ninth week
+belonged to the second half of the design
+
+00:00:25.191 --> 00:00:25.453
+loop.
+
+00:00:26.267 --> 00:00:30.319
+Walk through this diagram: process flow:
+how each of the nine designs in this
+
+00:00:30.319 --> 00:00:34.318
+section is worked, from the prompt to the
+trap. Trace how each step connects
+
+00:00:34.318 --> 00:00:36.687
+directly to the chapter's design
+constraints.
+
+00:00:47.533 --> 00:00:51.326
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:51.326 --> 00:00:52.473
+modes before moving on.
+
+00:00:53.633 --> 00:00:57.564
+Walk through this diagram: the ranking
+funnel: each stage keeps fewer candidates
+
+00:00:57.564 --> 00:01:01.249
+and spends more per candidate. Trace how
+each step connects directly to the
+
+00:01:01.249 --> 00:01:02.673
+chapter's design constraints.
+
+00:01:13.167 --> 00:01:17.519
+Walk through this diagram: the metrics
+pipeline: ingest once, aggregate once,
+
+00:01:17.519 --> 00:01:22.041
+store in tiers, route queries by range.
+Trace how each step connects directly to
+
+00:01:22.041 --> 00:01:23.907
+the chapter's design constraints.
+
+00:01:34.400 --> 00:01:38.238
+Walk through this diagram: an order from
+placement to delivery: a saga with a
+
+00:01:38.238 --> 00:01:42.175
+compensating step at each failure. Trace
+how each step connects directly to the
+
+00:01:42.175 --> 00:01:43.620
+chapter's design constraints.
+
+00:01:54.133 --> 00:01:57.675
+Walk through this diagram: one
+authoritative tick: client prediction,
+
+00:01:57.675 --> 00:02:01.524
+server simulation, lag-compensated hit
+checks. Trace how each step connects
+
+00:02:01.524 --> 00:02:03.833
+directly to the chapter's design
+constraints.
+
+00:02:14.333 --> 00:02:19.028
+Walk through this diagram: the gateway
+path: authenticate, redact, budget, route,
+
+00:02:19.028 --> 00:02:23.781
+log, with a circuit breaker per provider.
+Trace how each step connects directly to
+
+00:02:23.781 --> 00:02:25.693
+the chapter's design constraints.
+
+00:02:36.200 --> 00:02:40.532
+Walk through this diagram: the migration:
+shadow, then test, then roll out, with a
+
+00:02:40.532 --> 00:02:44.706
+way back at every stage. Trace how each
+step connects directly to the chapter's
+
+00:02:44.706 --> 00:02:45.710
+design constraints.
+
+00:02:56.200 --> 00:03:00.574
+Walk through this diagram: the retrieval
+path: filter by client first, search two
+
+00:03:00.574 --> 00:03:04.624
+ways, re-rank, cite, validate. Trace how
+each step connects directly to the
+
+00:03:04.624 --> 00:03:06.190
+chapter's design constraints.
+
+00:03:16.700 --> 00:03:20.086
+Walk through this diagram: tiered
+autonomy: the action's reversibility
+
+00:03:20.086 --> 00:03:23.617
+decides who must approve it. Trace how
+each step connects directly to the
+
+00:03:23.617 --> 00:03:25.020
+chapter's design constraints.
+
+00:03:35.533 --> 00:03:40.080
+Walk through this diagram: model
+governance: inventory, gate, shadow run,
+
+00:03:40.080 --> 00:03:44.937
+approval, monitor, with rollback. Trace
+how each step connects directly to the
+
+00:03:44.937 --> 00:03:46.743
+chapter's design constraints.
+
+00:03:57.233 --> 00:04:01.448
+Walk through this diagram: the five habits
+and the question each one answers for the
+
+00:04:01.448 --> 00:04:05.161
+interviewer. Trace how each step connects
+directly to the chapter's design
+
+00:04:05.161 --> 00:04:05.763
+constraints.
+
+00:04:16.600 --> 00:04:19.550
+The second is the division into bounded
+contexts.
+
+00:04:20.733 --> 00:04:24.643
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:24.643 --> 00:04:25.633
+Plain-English first?
+
+00:04:33.033 --> 00:04:36.904
+The Tuesday afternoon of the ninth week
+belonged to the second half of the design
+
+00:04:36.904 --> 00:04:37.143
+loop.
+
+00:04:38.333 --> 00:04:42.772
+The code of this section is one block of
+original offline code that runs and exits
+
+00:04:42.772 --> 00:04:46.994
+with status 0, plus its printed output.
+The kit of Chapter 7 has no figure for
+
+00:04:46.994 --> 00:04:51.270
+interview scenarios, so nothing here is
+pasted from it; the block is written in
+
+00:04:51.270 --> 00:04:55.330
+the same style, with only the standard
+library, no clock, no network and no
+
+00:04:55.330 --> 00:04:56.033
+random draws.
+
+00:04:57.167 --> 00:05:01.107
+It recomputes the napkin figures of the
+nine designs from their declared inputs,
+
+00:05:01.107 --> 00:05:04.407
+so that every figure the text prints can
+be checked in a few lines.
+
+00:05:05.567 --> 00:05:09.504
+Focus on the order of the answer: the
+questions that change the design, the
+
+00:05:09.504 --> 00:05:13.652
+contexts a team could own, the trade-off
+with both options, the arithmetic that
+
+00:05:13.652 --> 00:05:17.694
+decides something, the failure at ten
+times the load and in a reorganisation,
+
+00:05:17.694 --> 00:05:18.377
+and the team.
+
+00:05:19.500 --> 00:05:23.478
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:23.478 --> 00:05:25.000
+failure modes before moving on.
+
+00:05:26.167 --> 00:05:30.517
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:30.517 --> 00:05:31.877
+focus on / what to avoid?
+
+00:05:39.267 --> 00:05:43.191
+Focus on the order of the answer: the
+questions that change the design, the
+
+00:05:43.191 --> 00:05:47.325
+contexts a team could own, the trade-off
+with both options, the arithmetic that
+
+00:05:47.325 --> 00:05:48.267
+decides something.
+
+00:05:49.467 --> 00:05:55.710
+Close the page and answer from memory.
+What are the four stages of the search
+
+00:05:55.710 --> 00:06:02.197
+ranking funnel, how many candidates does
+each keep and what do they add up to in
+
+00:06:02.197 --> 00:06:09.007
+milliseconds (BM25, 10,000 kept, 20; GBDT,
+1,000, 30; neural cross-encoder, 100, 50;
+
+00:06:09.007 --> 00:06:11.197
+rules, 10, 10; 110 of 200)?
+
+00:06:12.333 --> 00:06:17.754
+Why can percentiles not be averaged across
+hosts, and what replaces the average (a
+
+00:06:17.754 --> 00:06:21.853
+mergeable sketch such as DDSketch; merging
+replaces scanning)?
+
+00:06:23.033 --> 00:06:28.292
+Lock 7.31 Interview Practice Scenarios,
+Part Two: Nine More Designs Including the
+
+00:06:28.292 --> 00:06:33.486
+GenAI Scenarios, Cross-Scenario Patterns
+and Principal Review in with the memory
+
+00:06:33.486 --> 00:06:38.875
+hook I, P, S, P. I stands for Interview:
+clarify the core workload requirements and
+
+00:06:38.875 --> 00:06:44.264
+boundaries. P stands for Practice: compare
+the architectural trade-offs and failure
+
+00:06:44.264 --> 00:06:49.653
+modes. S stands for Scenarios: trace the
+end-to-end request and data flow. P stands
+
+00:06:49.653 --> 00:06:53.743
+for Part: validate reliability, security,
+and cost assumptions.
+
+00:06:54.333 --> 00:06:58.174
+Close your eyes and say I, P, S, P back to
+yourself before moving to the next
+
+00:06:58.174 --> 00:06:58.573
+chapter.

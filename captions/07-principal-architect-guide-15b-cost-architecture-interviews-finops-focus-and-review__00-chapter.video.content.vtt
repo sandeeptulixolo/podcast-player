@@ -1,0 +1,194 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.544
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.23
+
+00:00:05.544 --> 00:00:10.716
+Cost Architecture in the Interview Room:
+Question Bank, the FinOps and FOCUS Deep
+
+00:00:10.716 --> 00:00:16.016
+Dive and the Principal Architect Review.
+We cover all sections and diagrams in this
+
+00:00:16.016 --> 00:00:20.230
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:20.733 --> 00:00:25.643
+The end of that Friday in the eighth week
+was for Maya Chen the hour in which a
+
+00:00:25.643 --> 00:00:29.123
+design stops being a drawing and becomes a
+conversation.
+
+00:00:29.933 --> 00:00:34.188
+Walk through this diagram: process flow:
+how a cost question travels from the
+
+00:00:34.188 --> 00:00:38.167
+interviewer's mouth to a defensible
+answer. Trace how each step connects
+
+00:00:38.167 --> 00:00:40.653
+directly to the chapter's design
+constraints.
+
+00:00:51.167 --> 00:00:55.616
+Walk through this diagram: decision flow:
+the order of savings that every worked
+
+00:00:55.616 --> 00:00:59.844
+answer in this section follows. Trace how
+each step connects directly to the
+
+00:00:59.844 --> 00:01:01.457
+chapter's design constraints.
+
+00:01:12.300 --> 00:01:16.138
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:16.138 --> 00:01:17.300
+modes before moving on.
+
+00:01:18.467 --> 00:01:22.455
+Walk through this diagram: maturity
+ladder: what the organisation can say at
+
+00:01:22.455 --> 00:01:26.653
+each stage, and the question that tells
+you where it stands. Trace how each step
+
+00:01:26.653 --> 00:01:29.487
+connects directly to the chapter's design
+constraints.
+
+00:01:40.000 --> 00:01:44.227
+Walk through this diagram: decision flow:
+from three clouds' bills to one table a
+
+00:01:44.227 --> 00:01:48.194
+team can read. Trace how each step
+connects directly to the chapter's design
+
+00:01:48.194 --> 00:01:48.820
+constraints.
+
+00:01:59.667 --> 00:02:04.232
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:04.232 --> 00:02:06.047
+failure modes before moving on.
+
+00:02:07.200 --> 00:02:11.357
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:11.357 --> 00:02:12.410
+Plain-English first?
+
+00:02:19.800 --> 00:02:24.084
+The end of that Friday in the eighth week
+was for Maya Chen the hour in which a
+
+00:02:24.084 --> 00:02:27.120
+design stops being a drawing and becomes a
+conversation.
+
+00:02:28.333 --> 00:02:32.572
+The code of this section is one program of
+its own, standard library only, with no
+
+00:02:32.572 --> 00:02:36.913
+clock, no network and no random draws. It
+exits with status zero and prints a proof.
+
+00:02:38.033 --> 00:02:42.980
+This section owns no figure of the shared
+kit, since the figure on cost allocation
+
+00:02:42.980 --> 00:02:47.926
+and tag coverage, F8, belongs to section
+7.22, so the program is the section's own
+
+00:02:47.926 --> 00:02:49.373
+and defines no kit name.
+
+00:02:50.533 --> 00:02:54.578
+The things to focus on are the ones an
+interviewer scores. State the order of
+
+00:02:54.578 --> 00:02:56.153
+savings and the reason for it.
+
+00:02:57.300 --> 00:03:00.310
+Name the unit in which the business counts
+and divide by it.
+
+00:03:01.467 --> 00:03:06.610
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:06.610 --> 00:03:08.217
+focus on / what to avoid?
+
+00:03:15.600 --> 00:03:20.227
+The things to focus on are the ones an
+interviewer scores. State the order of
+
+00:03:20.227 --> 00:03:22.030
+savings and the reason for it.
+
+00:03:23.233 --> 00:03:28.127
+Close the page and answer from memory. In
+what order do the savings run, and why
+
+00:03:28.127 --> 00:03:32.899
+does commitment come after right-sizing,
+and what is the condition under which
+
+00:03:32.899 --> 00:03:34.673
+committing first is harmless?
+
+00:03:35.800 --> 00:03:41.309
+Why do four waves of fifteen, ten, ten and
+five percent not give forty percent when
+
+00:03:41.309 --> 00:03:44.760
+each applies to what remains, and what do
+they give?
+
+00:03:45.933 --> 00:03:51.137
+Lock 7.23 Cost Architecture in the
+Interview Room: Question Bank, the FinOps
+
+00:03:51.137 --> 00:03:56.477
+and FOCUS Deep Dive and the Principal
+Architect Review in with the memory hook
+
+00:03:56.477 --> 00:04:02.297
+C, I, R, Q. C stands for Cost: clarify the
+core workload requirements and boundaries.
+
+00:04:02.297 --> 00:04:07.227
+I stands for Interview: compare the
+architectural trade-offs and failure
+
+00:04:07.227 --> 00:04:12.910
+modes. R stands for Room: trace the end-
+to-end request and data flow. Q stands for
+
+00:04:12.910 --> 00:04:17.223
+Question: validate reliability, security,
+and cost assumptions.
+
+00:04:17.833 --> 00:04:21.901
+Close your eyes and say C, I, R, Q back to
+yourself before moving to the next
+
+00:04:21.901 --> 00:04:22.323
+chapter.

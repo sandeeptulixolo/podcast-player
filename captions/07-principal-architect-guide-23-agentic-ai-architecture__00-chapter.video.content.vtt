@@ -1,0 +1,235 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.186
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.35
+
+00:00:06.186 --> 00:00:11.080
+Agentic AI Architecture: Patterns,
+Protocols, Memory, Evaluation and
+
+00:00:11.080 --> 00:00:16.837
+Operating Agents. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.837 --> 00:00:20.220
+offs, recall checks, and a closing memory
+hook.
+
+00:00:20.733 --> 00:00:24.814
+Maya Chen's Thursday afternoon of the
+ninth week began with the exercises of the
+
+00:00:24.814 --> 00:00:28.946
+morning still on the whiteboard, and with
+a request that Priya, the director, had
+
+00:00:28.946 --> 00:00:32.873
+made the evening before. Nobody on the
+board had asked for an agent platform.
+
+00:00:33.667 --> 00:00:38.017
+Walk through this diagram: process flow:
+from one agent that did something nobody
+
+00:00:38.017 --> 00:00:42.474
+asked for to a platform that governs many.
+Trace how each step connects directly to
+
+00:00:42.474 --> 00:00:44.247
+the chapter's design constraints.
+
+00:00:55.067 --> 00:00:58.675
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.675 --> 00:00:59.767
+modes before moving on.
+
+00:01:00.933 --> 00:01:05.335
+Walk through this diagram: decision aid:
+which pattern for which task, simplest
+
+00:01:05.335 --> 00:01:09.125
+first. Trace how each step connects
+directly to the chapter's design
+
+00:01:09.125 --> 00:01:09.793
+constraints.
+
+00:01:20.300 --> 00:01:24.485
+Walk through this diagram: architecture:
+the control, data and observation planes
+
+00:01:24.485 --> 00:01:28.412
+between an agent and the world. Trace how
+each step connects directly to the
+
+00:01:28.412 --> 00:01:29.910
+chapter's design constraints.
+
+00:01:40.400 --> 00:01:44.942
+Walk through this diagram: decision flow:
+how one proposed action is allowed, held
+
+00:01:44.942 --> 00:01:49.318
+for a person or refused. Trace how each
+step connects directly to the chapter's
+
+00:01:49.318 --> 00:01:50.370
+design constraints.
+
+00:02:00.867 --> 00:02:04.922
+Walk through this diagram: pipeline: the
+gates an agent version passes before it
+
+00:02:04.922 --> 00:02:09.128
+holds real authority. Trace how each step
+connects directly to the chapter's design
+
+00:02:09.128 --> 00:02:09.737
+constraints.
+
+00:02:20.233 --> 00:02:24.268
+Walk through this diagram: data path:
+where personal data is stripped, scanned
+
+00:02:24.268 --> 00:02:28.303
+and logged between tool and user. Trace
+how each step connects directly to the
+
+00:02:28.303 --> 00:02:29.803
+chapter's design constraints.
+
+00:02:40.633 --> 00:02:44.333
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:44.333 --> 00:02:45.803
+failure modes before moving on.
+
+00:02:46.967 --> 00:02:50.965
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:50.965 --> 00:02:51.977
+Plain-English first?
+
+00:02:59.367 --> 00:03:03.112
+Maya Chen's Thursday afternoon of the
+ninth week began with the exercises of the
+
+00:03:03.112 --> 00:03:06.903
+morning still on the whiteboard, and with
+a request that Priya, the director, had
+
+00:03:06.903 --> 00:03:08.027
+made the evening before.
+
+00:03:09.233 --> 00:03:14.428
+The code of this section is one program,
+written for this section and not taken
+
+00:03:14.428 --> 00:03:19.688
+from the shared kit, because figure F12
+belongs to 7.36 and F13 to 7.37 and 7.35
+
+00:03:19.688 --> 00:03:24.949
+owns no kit figure. It uses the standard
+library only, with no clock, no network
+
+00:03:24.949 --> 00:03:30.275
+and no random draws, it exits with status
+zero and it prints four tables, each of
+
+00:03:30.275 --> 00:03:32.773
+which the text above has already read.
+
+00:03:33.900 --> 00:03:35.330
+Read it in five parts.
+
+00:03:36.500 --> 00:03:40.595
+Use an agent when the next step depends on
+what the last one found and the paths
+
+00:03:40.595 --> 00:03:44.741
+cannot be listed in advance, and use the
+patterns, the platform and the guards of
+
+00:03:44.741 --> 00:03:48.990
+this section when more than one team will
+build agents or when any agent can write.
+
+00:03:50.133 --> 00:03:54.711
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:54.711 --> 00:03:56.463
+failure modes before moving on.
+
+00:03:57.633 --> 00:04:02.570
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:02.570 --> 00:04:04.113
+focus on / what to avoid?
+
+00:04:11.500 --> 00:04:15.808
+Use an agent when the next step depends on
+what the last one found and the paths
+
+00:04:15.808 --> 00:04:18.500
+cannot be listed in advance, and use the
+patterns.
+
+00:04:19.700 --> 00:04:23.731
+Close the page and answer from memory.
+What are the five properties that
+
+00:04:23.731 --> 00:04:28.211
+distinguish an agent from traditional
+software, and which six failure modes does
+
+00:04:28.211 --> 00:04:32.914
+the earlier edition name (non-determinism,
+tool side effects, memory and state, cost
+
+00:04:32.914 --> 00:04:34.930
+unpredictability, new failure modes.
+
+00:04:36.067 --> 00:04:39.572
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:39.572 --> 00:04:40.367
+before moving on.
+
+00:04:41.533 --> 00:04:46.055
+Lock 7.35 Agentic AI Architecture:
+Patterns, Protocols, Memory, Evaluation
+
+00:04:46.055 --> 00:04:50.821
+and Operating Agents in with the memory
+hook A, P, P, M. A stands for Agentic:
+
+00:04:50.821 --> 00:04:56.015
+clarify the core workload requirements and
+boundaries. P stands for Patterns: compare
+
+00:04:56.015 --> 00:05:00.965
+the architectural trade-offs and failure
+modes. P stands for Protocols: trace the
+
+00:05:00.965 --> 00:05:05.609
+end-to-end request and data flow. M stands
+for Memory: validate reliability,
+
+00:05:05.609 --> 00:05:07.503
+security, and cost assumptions.
+
+00:05:08.100 --> 00:05:11.977
+Close your eyes and say A, P, P, M back to
+yourself before moving to the next
+
+00:05:11.977 --> 00:05:12.380
+chapter.

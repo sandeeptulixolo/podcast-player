@@ -1,0 +1,252 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.992
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.26
+
+00:00:05.992 --> 00:00:11.832
+Resilience Engineering: Chaos, Incidents,
+Postmortems, SRE Practice, Degradation and
+
+00:00:11.832 --> 00:00:17.672
+Recovery as an Organisational Capability.
+We cover all sections and diagrams in this
+
+00:00:17.672 --> 00:00:22.260
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:22.767 --> 00:00:27.193
+Later on the Monday of the ninth week,
+once the first section of the day had told
+
+00:00:27.193 --> 00:00:31.565
+her how a system should change, Maya Chen
+turned to the question of what it does
+
+00:00:31.565 --> 00:00:35.718
+when something breaks . Priya, the
+director, had asked for one answer that a
+
+00:00:35.718 --> 00:00:40.199
+principal could give to a board that had
+just read a headline about someone else's
+
+00:00:40.199 --> 00:00:44.517
+outage: how do we know we would survive
+it, and who is responsible for knowing.
+
+00:00:45.300 --> 00:00:49.339
+Walk through this diagram: process flow:
+the resilience loop that a Principal
+
+00:00:49.339 --> 00:00:53.483
+Architect keeps turning. Trace how each
+step connects directly to the chapter's
+
+00:00:53.483 --> 00:00:54.480
+design constraints.
+
+00:01:05.300 --> 00:01:08.916
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.916 --> 00:01:10.010
+modes before moving on.
+
+00:01:11.167 --> 00:01:15.357
+Walk through this diagram: decision: what
+the error budget policy tells a team to do
+
+00:01:15.357 --> 00:01:18.948
+this week. Trace how each step connects
+directly to the chapter's design
+
+00:01:18.948 --> 00:01:19.547
+constraints.
+
+00:01:30.033 --> 00:01:34.731
+Walk through this diagram: process flow:
+one chaos experiment from steady state to
+
+00:01:34.731 --> 00:01:39.086
+a tracked fix. Trace how each step
+connects directly to the chapter's design
+
+00:01:39.086 --> 00:01:39.773
+constraints.
+
+00:01:50.267 --> 00:01:54.298
+Walk through this diagram: process flow:
+an incident from detection to postmortem.
+
+00:01:54.298 --> 00:01:57.937
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:08.433 --> 00:02:12.821
+Walk through this diagram: memory aid: the
+degradation ladder from full service to a
+
+00:02:12.821 --> 00:02:16.687
+status page. Trace how each step connects
+directly to the chapter's design
+
+00:02:16.687 --> 00:02:17.313
+constraints.
+
+00:02:27.800 --> 00:02:31.749
+Walk through this diagram: failure chain:
+how one slow query became a platform
+
+00:02:31.749 --> 00:02:35.242
+outage. Trace how each step connects
+directly to the chapter's design
+
+00:02:35.242 --> 00:02:35.850
+constraints.
+
+00:02:46.333 --> 00:02:51.052
+Walk through this diagram: memory aid: the
+five recovery strategies, from cheapest to
+
+00:02:51.052 --> 00:02:54.937
+fastest. Trace how each step connects
+directly to the chapter's design
+
+00:02:54.937 --> 00:02:55.603
+constraints.
+
+00:03:06.433 --> 00:03:10.671
+The process leg holds incident management,
+postmortems, disaster recovery drills,
+
+00:03:10.671 --> 00:03:12.293
+runbooks and change management.
+
+00:03:13.467 --> 00:03:17.824
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:17.824 --> 00:03:18.927
+Plain-English first?
+
+00:03:26.333 --> 00:03:30.669
+Later on the Monday of the ninth week,
+once the first section of the day had told
+
+00:03:30.669 --> 00:03:34.952
+her how a system should change, Maya Chen
+turned to the question of what it does
+
+00:03:34.952 --> 00:03:36.183
+when something breaks .
+
+00:03:37.367 --> 00:03:42.406
+This section carries four programs and all
+of them are offline, use only the standard
+
+00:03:42.406 --> 00:03:46.794
+library, have no clock and no random
+draws, and exit with status zero. The
+
+00:03:46.794 --> 00:03:50.707
+first is figure F10 of the kit, pasted
+verbatim with its comments.
+
+00:03:51.833 --> 00:03:55.816
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:55.816 --> 00:03:56.673
+before moving on.
+
+00:03:57.833 --> 00:04:02.560
+Focus on the written objective and the
+signed policy that goes with it, on a tier
+
+00:04:02.560 --> 00:04:07.112
+for every service that the business has
+agreed, on a blast radius and an abort
+
+00:04:07.112 --> 00:04:11.313
+rule for every experiment, on one incident
+commander who does not debug.
+
+00:04:12.433 --> 00:04:16.816
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:16.816 --> 00:04:18.493
+failure modes before moving on.
+
+00:04:19.667 --> 00:04:24.429
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:24.429 --> 00:04:25.917
+focus on / what to avoid?
+
+00:04:33.333 --> 00:04:37.550
+Focus on the written objective and the
+signed policy that goes with it, on a tier
+
+00:04:37.550 --> 00:04:41.610
+for every service that the business has
+agreed, on a blast radius and an abort
+
+00:04:41.610 --> 00:04:42.963
+rule for every experiment.
+
+00:04:44.167 --> 00:04:51.242
+Close the page and answer from memory. How
+many minutes of error budget do 99.9,
+
+00:04:51.242 --> 00:04:58.317
+99.95 and 99.99 percent allow in 30 days,
+and what does the chain of four serial
+
+00:04:58.317 --> 00:05:03.447
+dependencies come to (43.2, 21.6 and 4.3;
+99.790 percent)?
+
+00:05:04.567 --> 00:05:13.194
+How long does a budget last at burn rates
+of 1.0, 2.0, 6.0 and 14.4 (720, 360, 120
+
+00:05:13.194 --> 00:05:14.667
+and 50 hours)?
+
+00:05:15.833 --> 00:05:21.772
+Lock 7.26 Resilience Engineering: Chaos,
+Incidents, Postmortems, SRE Practice,
+
+00:05:21.772 --> 00:05:26.950
+Degradation and Recovery as an
+Organisational Capability in with the
+
+00:05:26.950 --> 00:05:32.584
+memory hook R, E, C, I. R stands for
+Resilience: clarify the core workload
+
+00:05:32.584 --> 00:05:38.676
+requirements and boundaries. E stands for
+Engineering: compare the architectural
+
+00:05:38.676 --> 00:05:44.919
+trade-offs and failure modes. C stands for
+Chaos: trace the end-to-end request and
+
+00:05:44.919 --> 00:05:50.630
+data flow. I stands for Incidents:
+validate reliability, security, and cost
+
+00:05:50.630 --> 00:05:51.543
+assumptions.
+
+00:05:52.133 --> 00:05:56.853
+Close your eyes and say R, E, C, I back to
+yourself before moving to the next
+
+00:05:56.853 --> 00:05:57.343
+chapter.

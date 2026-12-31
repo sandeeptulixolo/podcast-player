@@ -1,0 +1,249 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.671
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.28
+
+00:00:05.671 --> 00:00:11.039
+Emerging Technology Assessment: Radars,
+Build against Buy, Proofs of Concept, Risk
+
+00:00:11.039 --> 00:00:16.406
+and Readiness. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:16.406 --> 00:00:19.090
+recall checks, and a closing memory hook.
+
+00:00:19.600 --> 00:00:23.993
+The second request of that Monday
+afternoon reached Maya Chen in the middle
+
+00:00:23.993 --> 00:00:28.562
+of the drawing of the guild structure of
+section 7.27. Helios is the fictional
+
+00:00:28.562 --> 00:00:32.780
+enterprise of this chapter, and every
+Helios number in this section is a
+
+00:00:32.780 --> 00:00:36.060
+teaching composite and not any real
+organisation's data.
+
+00:00:36.867 --> 00:00:41.722
+Walk through this diagram: process flow:
+from an exciting proposal to a decision
+
+00:00:41.722 --> 00:00:46.517
+that can be defended a year later. Trace
+how each step connects directly to the
+
+00:00:46.517 --> 00:00:48.277
+chapter's design constraints.
+
+00:00:59.100 --> 00:01:03.514
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:03.514 --> 00:01:04.850
+modes before moving on.
+
+00:01:06.033 --> 00:01:10.501
+Walk through this diagram: comparison: the
+adoption spectrum and where a principal
+
+00:01:10.501 --> 00:01:14.260
+stands. Trace how each step connects
+directly to the chapter's design
+
+00:01:14.260 --> 00:01:14.913
+constraints.
+
+00:01:25.400 --> 00:01:29.973
+Walk through this diagram: process flow:
+the four weeks of a quarterly radar cycle.
+
+00:01:29.973 --> 00:01:34.050
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:44.533 --> 00:01:49.116
+Walk through this diagram: decision aid:
+build, buy or partner, by the questions
+
+00:01:49.116 --> 00:01:53.526
+asked in order. Trace how each step
+connects directly to the chapter's design
+
+00:01:53.526 --> 00:01:54.213
+constraints.
+
+00:02:04.700 --> 00:02:08.756
+Walk through this diagram: process flow:
+the gates of a proof of concept, with the
+
+00:02:08.756 --> 00:02:12.317
+veto rule. Trace how each step connects
+directly to the chapter's design
+
+00:02:12.317 --> 00:02:12.910
+constraints.
+
+00:02:23.400 --> 00:02:27.356
+Walk through this diagram: decision aid:
+is a learned model the right answer?.
+
+00:02:27.356 --> 00:02:31.110
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:41.600 --> 00:02:45.621
+Walk through this diagram: comparison:
+three edge patterns and how much runs near
+
+00:02:45.621 --> 00:02:49.244
+the device. Trace how each step connects
+directly to the chapter's design
+
+00:02:49.244 --> 00:02:49.840
+constraints.
+
+00:03:00.667 --> 00:03:04.624
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:04.624 --> 00:03:06.197
+failure modes before moving on.
+
+00:03:07.367 --> 00:03:11.779
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:11.779 --> 00:03:12.897
+Plain-English first?
+
+00:03:20.300 --> 00:03:24.759
+The second request of that Monday
+afternoon reached Maya Chen in the middle
+
+00:03:24.759 --> 00:03:27.970
+of the drawing of the guild structure of
+section 7.27.
+
+00:03:29.167 --> 00:03:34.276
+The code of this section is one program,
+standard library only, with no clock, no
+
+00:03:34.276 --> 00:03:39.134
+network and no random draws, which exits
+with status zero and prints a proof.
+
+00:03:39.134 --> 00:03:44.307
+Section 7.28 has no figure of the shared
+kit, so the program is the section's own.
+
+00:03:45.433 --> 00:03:46.873
+Read it in seven parts.
+
+00:03:48.033 --> 00:03:52.432
+Focus on the two questions that precede
+every assessment, what problem this solves
+
+00:03:52.432 --> 00:03:56.831
+that we cannot already solve and what it
+costs to be wrong, since they remove most
+
+00:03:56.831 --> 00:04:01.283
+bad decisions before any effort is spent.
+Focus on mechanisms that make experiments
+
+00:04:01.283 --> 00:04:05.467
+cheap and adoption deliberate: a radar
+with dated entries and reasons, a time-
+
+00:04:05.467 --> 00:04:09.920
+boxed proof of concept with a charter and
+a veto rule, and a decision record with a
+
+00:04:09.920 --> 00:04:10.563
+review date.
+
+00:04:11.700 --> 00:04:16.415
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:16.415 --> 00:04:18.220
+failure modes before moving on.
+
+00:04:19.400 --> 00:04:24.413
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:24.413 --> 00:04:25.980
+focus on / what to avoid?
+
+00:04:33.367 --> 00:04:37.351
+Focus on the two questions that precede
+every assessment, what problem this solves
+
+00:04:37.351 --> 00:04:41.335
+that we cannot already solve and what it
+costs to be wrong, since they remove most
+
+00:04:41.335 --> 00:04:43.327
+bad decisions before any effort is spent.
+
+00:04:44.533 --> 00:04:49.126
+Close the page and answer from memory.
+What are the two questions that precede
+
+00:04:49.126 --> 00:04:53.718
+every technology assessment, and which of
+them is the one-way-door question of
+
+00:04:53.718 --> 00:04:54.483
+section 7.27?
+
+00:04:55.600 --> 00:04:59.749
+What do the Trial and Assess rings of a
+radar mean, and what is the earlier
+
+00:04:59.749 --> 00:05:04.285
+edition's fourth ring (Trial holds things
+worth pursuing that are not as proven as
+
+00:05:04.285 --> 00:05:06.830
+Adopt; Assess holds things to look at
+closely.
+
+00:05:08.000 --> 00:05:13.609
+Lock 7.28 Emerging Technology Assessment:
+Radars, Build against Buy, Proofs of
+
+00:05:13.609 --> 00:05:19.074
+Concept, Risk and Readiness in with the
+memory hook E, T, A, R. E stands for
+
+00:05:19.074 --> 00:05:24.611
+Emerging: clarify the core workload
+requirements and boundaries. T stands for
+
+00:05:24.611 --> 00:05:30.364
+Technology: compare the architectural
+trade-offs and failure modes. A stands for
+
+00:05:30.364 --> 00:05:35.829
+Assessment: trace the end-to-end request
+and data flow. R stands for Radars:
+
+00:05:35.829 --> 00:05:39.640
+validate reliability, security, and cost
+assumptions.
+
+00:05:40.233 --> 00:05:44.083
+Close your eyes and say E, T, A, R back to
+yourself before moving to the next
+
+00:05:44.083 --> 00:05:44.483
+chapter.

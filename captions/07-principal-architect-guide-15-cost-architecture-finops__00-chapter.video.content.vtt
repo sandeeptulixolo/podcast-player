@@ -1,0 +1,279 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.065
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.22
+
+00:00:06.065 --> 00:00:11.983
+Cost Architecture and FinOps: Governance,
+Allocation, Unit Cost, Sustainability Note
+
+00:00:11.983 --> 00:00:17.759
+and Investment ROI. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:17.759 --> 00:00:21.070
+offs, recall checks, and a closing memory
+hook.
+
+00:00:21.567 --> 00:00:26.442
+The last hours of the same Friday began,
+for Maya Chen , with the finance partner's
+
+00:00:26.442 --> 00:00:31.023
+second question, which had been on his
+list since the platform conversation of
+
+00:00:31.023 --> 00:00:31.787
+section 7.21.
+
+00:00:32.600 --> 00:00:36.856
+Walk through this diagram: process flow:
+from a cloud bill to a decision, in the
+
+00:00:36.856 --> 00:00:41.166
+order a Principal Architect designs the
+cost system. Trace how each step connects
+
+00:00:41.166 --> 00:00:43.560
+directly to the chapter's design
+constraints.
+
+00:00:54.400 --> 00:00:58.116
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.116 --> 00:00:59.240
+modes before moving on.
+
+00:01:00.400 --> 00:01:04.713
+Walk through this diagram: memory aid: the
+FinOps cadence, from a weekly triage to
+
+00:01:04.713 --> 00:01:08.763
+the annual contract, and what each loop
+decides. Trace how each step connects
+
+00:01:08.763 --> 00:01:11.130
+directly to the chapter's design
+constraints.
+
+00:01:21.633 --> 00:01:25.792
+Walk through this diagram: process flow:
+how a tag requirement is enforced,
+
+00:01:25.792 --> 00:01:30.062
+detected and corrected, so that the
+coverage number rises and stays up. Trace
+
+00:01:30.062 --> 00:01:33.833
+how each step connects directly to the
+chapter's design constraints.
+
+00:01:44.333 --> 00:01:48.364
+Walk through this diagram: memory aid: the
+four levels of unit economics, read from
+
+00:01:48.364 --> 00:01:51.861
+the bill down to a sentence a finance
+chief can use. Trace how each step
+
+00:01:51.861 --> 00:01:54.483
+connects directly to the chapter's design
+constraints.
+
+00:02:05.000 --> 00:02:09.197
+Walk through this diagram: decision flow:
+the spot-first pattern for a stateless
+
+00:02:09.197 --> 00:02:13.237
+service, and what happens when spare
+capacity disappears. Trace how each step
+
+00:02:13.237 --> 00:02:16.070
+connects directly to the chapter's design
+constraints.
+
+00:02:26.567 --> 00:02:30.292
+Walk through this diagram: decision flow:
+whether, and for how long, to commit
+
+00:02:30.292 --> 00:02:33.827
+capacity, as the earlier edition's
+decision tree runs. Trace how each step
+
+00:02:33.827 --> 00:02:36.407
+connects directly to the chapter's design
+constraints.
+
+00:02:46.900 --> 00:02:51.284
+Walk through this diagram: memory aid: the
+serverless crossover, and why a design
+
+00:02:51.284 --> 00:02:55.884
+reviewed at today's volume can be wrong at
+ten times it. Trace how each step connects
+
+00:02:55.884 --> 00:02:58.320
+directly to the chapter's design
+constraints.
+
+00:03:08.833 --> 00:03:12.775
+Walk through this diagram: process flow:
+the cost-per-transaction pipeline, from
+
+00:03:12.775 --> 00:03:16.766
+three sources of data to a number a team
+can act on. Trace how each step connects
+
+00:03:16.766 --> 00:03:18.983
+directly to the chapter's design
+constraints.
+
+00:03:29.500 --> 00:03:34.321
+Walk through this diagram: decision flow:
+the payback rule, from an estimate to a
+
+00:03:34.321 --> 00:03:38.784
+decision with a stated reason. Trace how
+each step connects directly to the
+
+00:03:38.784 --> 00:03:40.510
+chapter's design constraints.
+
+00:03:51.333 --> 00:03:55.727
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:55.727 --> 00:03:57.473
+failure modes before moving on.
+
+00:03:58.633 --> 00:04:03.134
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:03.134 --> 00:04:04.273
+Plain-English first?
+
+00:04:11.667 --> 00:04:16.508
+The last hours of the same Friday began,
+for Maya Chen , with the finance partner's
+
+00:04:16.508 --> 00:04:21.058
+second question, which had been on his
+list since the platform conversation of
+
+00:04:21.058 --> 00:04:21.817
+section 7.21.
+
+00:04:23.000 --> 00:04:27.197
+The code of this section has two blocks.
+The first is figure F8 of the kit, pasted
+
+00:04:27.197 --> 00:04:31.138
+verbatim with its comments: it uses only
+the standard library, reads Declared
+
+00:04:31.138 --> 00:04:35.489
+inputs for a shared cost, a service with a
+fixed part and a month of cloud spend, and
+
+00:04:35.489 --> 00:04:37.690
+prints the three tables the section
+quotes.
+
+00:04:38.833 --> 00:04:42.890
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:42.890 --> 00:04:43.763
+before moving on.
+
+00:04:44.933 --> 00:04:49.306
+Focus on the order of the work: allocation
+first, unit cost second, design third.
+
+00:04:49.306 --> 00:04:53.302
+Focus on the tags that make an owner real,
+and on the question of what the
+
+00:04:53.302 --> 00:04:55.083
+unallocated remainder is made of.
+
+00:04:56.233 --> 00:05:00.407
+Choose the allocation method by what it
+makes a team do, and pay for precision
+
+00:05:00.407 --> 00:05:02.333
+only where the shared cost is large.
+
+00:05:03.500 --> 00:05:07.995
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:07.995 --> 00:05:09.400
+focus on / what to avoid?
+
+00:05:16.800 --> 00:05:21.806
+Focus on the order of the work: allocation
+first, unit cost second, design third.
+
+00:05:21.806 --> 00:05:26.380
+Focus on the tags that make an owner real,
+and on the question of what the
+
+00:05:26.380 --> 00:05:28.420
+unallocated remainder is made of.
+
+00:05:29.633 --> 00:05:34.554
+Close the page and answer from memory.
+What is the difference between a solution
+
+00:05:34.554 --> 00:05:39.043
+architect's and a Principal's question
+about cost, and what are the three
+
+00:05:39.043 --> 00:05:44.148
+questions of the Principal's FinOps (can
+every team see its spend; is cost a first-
+
+00:05:44.148 --> 00:05:45.993
+class constraint in decisions.
+
+00:05:47.133 --> 00:05:51.103
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:51.103 --> 00:05:52.003
+before moving on.
+
+00:05:53.167 --> 00:05:57.855
+Lock 7.22 Cost Architecture and FinOps:
+Governance, Allocation, Unit Cost,
+
+00:05:57.855 --> 00:06:03.114
+Sustainability Note and Investment ROI in
+with the memory hook C, F, G, A. C stands
+
+00:06:03.114 --> 00:06:07.992
+for Cost: clarify the core workload
+requirements and boundaries. F stands for
+
+00:06:07.992 --> 00:06:12.870
+Finops: compare the architectural trade-
+offs and failure modes. G stands for
+
+00:06:12.870 --> 00:06:17.939
+Governance: trace the end-to-end request
+and data flow. A stands for Allocation:
+
+00:06:17.939 --> 00:06:21.297
+validate reliability, security, and cost
+assumptions.
+
+00:06:21.900 --> 00:06:26.203
+Close your eyes and say C, F, G, A back to
+yourself before moving to the next
+
+00:06:26.203 --> 00:06:26.650
+chapter.

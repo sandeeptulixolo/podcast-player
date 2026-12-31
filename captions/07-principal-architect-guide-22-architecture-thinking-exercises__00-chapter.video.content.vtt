@@ -1,0 +1,287 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.621
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.34
+
+00:00:05.621 --> 00:00:10.872
+Architecture Thinking Exercises: Practice
+Problems that Train Judgement. We cover
+
+00:00:10.872 --> 00:00:15.993
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:15.993 --> 00:00:17.290
+closing memory hook.
+
+00:00:17.800 --> 00:00:22.123
+Thursday of the ninth week began, as Maya
+Chen had written on her pad the evening
+
+00:00:22.123 --> 00:00:26.233
+before, with questions that nobody had
+prepared an answer for. On Tuesday the
+
+00:00:26.233 --> 00:00:30.610
+candidates had designed whole systems and
+on Wednesday they had told stories about
+
+00:00:30.610 --> 00:00:34.934
+people, and in both rooms there had been
+something to hold on to, a prompt that a
+
+00:00:34.934 --> 00:00:38.830
+candidate could recognise or an experience
+that a candidate could retell.
+
+00:00:39.633 --> 00:00:43.551
+Walk through this diagram: process flow:
+how each exercise of this section is
+
+00:00:43.551 --> 00:00:47.876
+worked, from the scenario to the plan that
+could start on Monday. Trace how each step
+
+00:00:47.876 --> 00:00:50.623
+connects directly to the chapter's design
+constraints.
+
+00:01:01.467 --> 00:01:05.359
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.359 --> 00:01:06.537
+modes before moving on.
+
+00:01:07.700 --> 00:01:11.809
+Walk through this diagram: process flow:
+the first year and the years after, from a
+
+00:01:11.809 --> 00:01:15.422
+facade over the mainframe to its
+retirement. Trace how each step connects
+
+00:01:15.422 --> 00:01:17.650
+directly to the chapter's design
+constraints.
+
+00:01:28.167 --> 00:01:32.452
+Walk through this diagram: process flow:
+the staged response, from diagnosis in
+
+00:01:32.452 --> 00:01:36.846
+week one to a load test before the peak.
+Trace how each step connects directly to
+
+00:01:36.846 --> 00:01:38.637
+the chapter's design constraints.
+
+00:01:49.133 --> 00:01:53.099
+Walk through this diagram: decision flow:
+sorting tenants into tiers so that one
+
+00:01:53.099 --> 00:01:57.066
+heavy user cannot degrade the rest. Trace
+how each step connects directly to the
+
+00:01:57.066 --> 00:01:58.503
+chapter's design constraints.
+
+00:02:09.000 --> 00:02:13.026
+Walk through this diagram: process flow:
+the layers of detection, from a business
+
+00:02:13.026 --> 00:02:16.654
+metric to the trace that explains the
+fault. Trace how each step connects
+
+00:02:16.654 --> 00:02:18.890
+directly to the chapter's design
+constraints.
+
+00:02:29.400 --> 00:02:33.308
+Walk through this diagram: decision flow:
+choose what the team can own today, keep
+
+00:02:33.308 --> 00:02:37.264
+the seam, and move when the evidence says
+so. Trace how each step connects directly
+
+00:02:37.264 --> 00:02:38.980
+to the chapter's design constraints.
+
+00:02:49.467 --> 00:02:53.672
+Walk through this diagram: process flow:
+the ninety days, from diagnosing the pain
+
+00:02:53.672 --> 00:02:57.724
+to measures that keep documents alive.
+Trace how each step connects directly to
+
+00:02:57.724 --> 00:02:59.417
+the chapter's design constraints.
+
+00:03:09.933 --> 00:03:14.725
+Walk through this diagram: process flow:
+from assessment to convergence, with the
+
+00:03:14.725 --> 00:03:19.398
+retention track running beside it. Trace
+how each step connects directly to the
+
+00:03:19.398 --> 00:03:21.113
+chapter's design constraints.
+
+00:03:31.600 --> 00:03:36.593
+Walk through this diagram: process flow:
+the thirty minutes, from five questions to
+
+00:03:36.593 --> 00:03:41.405
+a summary with the trade-off named. Trace
+how each step connects directly to the
+
+00:03:41.405 --> 00:03:43.150
+chapter's design constraints.
+
+00:03:54.000 --> 00:03:57.836
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:03:57.836 --> 00:03:59.360
+failure modes before moving on.
+
+00:04:00.533 --> 00:04:05.241
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:05.241 --> 00:04:06.433
+Plain-English first?
+
+00:04:13.833 --> 00:04:18.195
+Thursday of the ninth week began, as Maya
+Chen had written on her pad the evening
+
+00:04:18.195 --> 00:04:21.533
+before, with questions that nobody had
+prepared an answer for.
+
+00:04:22.733 --> 00:04:27.295
+The code of this section is one block of
+original offline code that runs and exits
+
+00:04:27.295 --> 00:04:31.634
+with status 0, plus its printed output.
+The kit of Chapter 7 has no figure for
+
+00:04:31.634 --> 00:04:35.973
+thinking exercises, so nothing here is
+pasted from it; the block is written in
+
+00:04:35.973 --> 00:04:40.200
+the kit's style, with only the standard
+library, no clock, no network and no
+
+00:04:40.200 --> 00:04:40.923
+random draws.
+
+00:04:42.067 --> 00:04:45.548
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:45.548 --> 00:04:46.297
+before moving on.
+
+00:04:47.467 --> 00:04:51.714
+Focus on the order of the answer in every
+exercise: the business statement of the
+
+00:04:51.714 --> 00:04:55.384
+problem, the diagnosis before the
+prescription, the options with their
+
+00:04:55.384 --> 00:04:59.527
+costs, the invariants, the choice with
+what you give up, the first ninety days.
+
+00:05:00.667 --> 00:05:04.449
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:04.449 --> 00:05:05.897
+failure modes before moving on.
+
+00:05:07.067 --> 00:05:11.554
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:11.554 --> 00:05:12.957
+focus on / what to avoid?
+
+00:05:20.367 --> 00:05:24.745
+Focus on the order of the answer in every
+exercise: the business statement of the
+
+00:05:24.745 --> 00:05:28.529
+problem, the diagnosis before the
+prescription, the options with their
+
+00:05:28.529 --> 00:05:31.557
+costs, the invariants, the choice with
+what you give up.
+
+00:05:32.767 --> 00:05:37.982
+Close the page and answer from memory.
+What are the eight steps of the method
+
+00:05:37.982 --> 00:05:43.603
+that every exercise shares (the business
+statement, diagnosis, options, invariants,
+
+00:05:43.603 --> 00:05:49.224
+the choice and its cost, the first ninety
+days, failure modes and the way back, and
+
+00:05:49.224 --> 00:05:50.037
+the people)?
+
+00:05:51.167 --> 00:05:55.448
+What is the first thing you do in Exercise
+1 before any building, and why (a
+
+00:05:55.448 --> 00:06:00.179
+behavioural test suite, because the three
+engineers who know the language are a risk
+
+00:06:00.179 --> 00:06:01.137
+with a deadline)?
+
+00:06:02.300 --> 00:06:07.890
+Lock 7.34 Architecture Thinking Exercises:
+Practice Problems that Train Judgement in
+
+00:06:07.890 --> 00:06:13.280
+with the memory hook T, E, P, P. T stands
+for Thinking: clarify the core workload
+
+00:06:13.280 --> 00:06:18.471
+requirements and boundaries. E stands for
+Exercises: compare the architectural
+
+00:06:18.471 --> 00:06:24.127
+trade-offs and failure modes. P stands for
+Practice: trace the end-to-end request and
+
+00:06:24.127 --> 00:06:29.051
+data flow. P stands for Problems: validate
+reliability, security, and cost
+
+00:06:29.051 --> 00:06:29.850
+assumptions.
+
+00:06:30.467 --> 00:06:34.887
+Close your eyes and say T, E, P, P back to
+yourself before moving to the next
+
+00:06:34.887 --> 00:06:35.347
+chapter.

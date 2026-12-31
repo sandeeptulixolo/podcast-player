@@ -1,0 +1,254 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.060
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.33
+
+00:00:06.060 --> 00:00:11.691
+Principal Architect Behavioral Questions,
+Part Two: People and Culture, Personal
+
+00:00:11.691 --> 00:00:17.252
+Effectiveness, Flags, Story Bank and
+Review. We cover all sections and diagrams
+
+00:00:17.252 --> 00:00:22.460
+in this chapter, key trade-offs, recall
+checks, and a closing memory hook.
+
+00:00:22.967 --> 00:00:27.501
+Wednesday afternoon of the ninth week was
+the quiet half of the loop, and Maya Chen
+
+00:00:27.501 --> 00:00:31.816
+had planned it that way. On Tuesday the
+candidates had drawn whole systems on a
+
+00:00:31.816 --> 00:00:35.367
+whiteboard, and the sessions had been loud
+with boxes and arrows.
+
+00:00:36.167 --> 00:00:40.674
+Walk through this diagram: process flow:
+how each behavioural question of this
+
+00:00:40.674 --> 00:00:45.066
+section is worked, from the intent to the
+trap. Trace how each step connects
+
+00:00:45.066 --> 00:00:47.667
+directly to the chapter's design
+constraints.
+
+00:00:58.500 --> 00:01:03.013
+The Wednesday morning had gone to
+direction, influence, governance and
+
+00:01:03.013 --> 00:01:07.590
+strategy, the questions of section 7.32,
+and had needed only a notepad.
+
+00:01:08.767 --> 00:01:13.210
+Walk through this diagram: memory aid: the
+four interventions that move architecture
+
+00:01:13.210 --> 00:01:17.336
+from a team to everyone, and what each one
+feeds. Trace how each step connects
+
+00:01:17.336 --> 00:01:19.717
+directly to the chapter's design
+constraints.
+
+00:01:30.233 --> 00:01:34.190
+Walk through this diagram: decision flow:
+how an interviewer, or a candidate
+
+00:01:34.190 --> 00:01:37.991
+checking their own story, scores one
+answer. Trace how each step connects
+
+00:01:37.991 --> 00:01:40.333
+directly to the chapter's design
+constraints.
+
+00:01:50.833 --> 00:01:55.173
+Walk through this diagram: process flow:
+building a story bank, from raw experience
+
+00:01:55.173 --> 00:01:59.407
+to answers that survive a follow-up. Trace
+how each step connects directly to the
+
+00:01:59.407 --> 00:02:00.923
+chapter's design constraints.
+
+00:02:11.433 --> 00:02:15.700
+Walk through this diagram: memory aid: the
+six personal effectiveness questions, and
+
+00:02:15.700 --> 00:02:19.510
+the constraint each one tests. Trace how
+each step connects directly to the
+
+00:02:19.510 --> 00:02:20.983
+chapter's design constraints.
+
+00:02:31.500 --> 00:02:35.730
+Walk through this diagram: decision flow:
+the two-track governance of a fast-moving
+
+00:02:35.730 --> 00:02:39.808
+technology, and where each track stops.
+Trace how each step connects directly to
+
+00:02:39.808 --> 00:02:41.490
+the chapter's design constraints.
+
+00:02:52.333 --> 00:02:56.856
+Mentoring leaves skill in individuals, a
+culture leaves habits in teams, a hard
+
+00:02:56.856 --> 00:03:00.863
+decision with cultural cost leaves trust
+or distrust in a whole group.
+
+00:03:02.033 --> 00:03:06.183
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:06.183 --> 00:03:07.233
+Plain-English first?
+
+00:03:14.633 --> 00:03:18.923
+Wednesday afternoon of the ninth week was
+the quiet half of the loop, and Maya Chen
+
+00:03:18.923 --> 00:03:20.163
+had planned it that way.
+
+00:03:21.367 --> 00:03:26.046
+The code of this section is one block of
+original offline code that runs and exits
+
+00:03:26.046 --> 00:03:30.496
+with status 0, plus its printed output.
+The kit of Chapter 7 has no figure for
+
+00:03:30.496 --> 00:03:35.118
+behavioural questions, so nothing here is
+pasted from it; the block is written in
+
+00:03:35.118 --> 00:03:39.455
+the kit's style, with only the standard
+library, no clock, no network and no
+
+00:03:39.455 --> 00:03:40.197
+random draws.
+
+00:03:41.333 --> 00:03:45.374
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:45.374 --> 00:03:46.243
+before moving on.
+
+00:03:47.400 --> 00:03:51.742
+Focus on the mechanism in every answer:
+the structure that another person could
+
+00:03:51.742 --> 00:03:55.864
+run without you, the number that moved,
+the cost that someone bore, and the
+
+00:03:55.864 --> 00:04:00.261
+sentence about what you would change.
+Focus on the pairs of the two flag tables,
+
+00:04:00.261 --> 00:04:04.493
+mandate against influence, hero against
+others, and I was right against I was
+
+00:04:04.493 --> 00:04:08.120
+wrong once, since they are quicker to
+carry than twenty-four rows.
+
+00:04:09.267 --> 00:04:13.490
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:13.490 --> 00:04:15.107
+failure modes before moving on.
+
+00:04:16.267 --> 00:04:20.602
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:20.602 --> 00:04:21.957
+focus on / what to avoid?
+
+00:04:29.367 --> 00:04:33.019
+Focus on the mechanism in every answer:
+the structure that another person could
+
+00:04:33.019 --> 00:04:36.486
+run without you, the number that moved,
+the cost that someone bore, and the
+
+00:04:36.486 --> 00:04:38.197
+sentence about what you would change.
+
+00:04:39.400 --> 00:04:43.902
+Close the page and answer from memory.
+What are the ten questions of the two
+
+00:04:43.902 --> 00:04:48.819
+categories, and which one test do five of
+them and both scenarios share (5.1 to 5.4
+
+00:04:48.819 --> 00:04:52.670
+and 6.1 to 6.6; would the organisation
+work if you were removed)?
+
+00:04:53.800 --> 00:04:58.182
+What were the four tracks or mechanisms of
+the mentoring, culture and community
+
+00:04:58.182 --> 00:05:02.786
+answers (shadowing, a ladder of four rungs
+and a reading session; decision records,
+
+00:05:02.786 --> 00:05:05.670
+office hours, a hiring question and a
+retrospective.
+
+00:05:06.833 --> 00:05:12.226
+Lock 7.33 Principal Architect Behavioral
+Questions, Part Two: People and Culture,
+
+00:05:12.226 --> 00:05:17.686
+Personal Effectiveness, Flags, Story Bank
+and Review in with the memory hook P, A,
+
+00:05:17.686 --> 00:05:23.279
+B, Q. P stands for Principal: clarify the
+core workload requirements and boundaries.
+
+00:05:23.279 --> 00:05:28.073
+A stands for Architect: compare the
+architectural trade-offs and failure
+
+00:05:28.073 --> 00:05:33.666
+modes. B stands for Behavioral: trace the
+end-to-end request and data flow. Q stands
+
+00:05:33.666 --> 00:05:38.193
+for Questions: validate reliability,
+security, and cost assumptions.
+
+00:05:38.800 --> 00:05:43.574
+Close your eyes and say P, A, B, Q back to
+yourself before moving to the next
+
+00:05:43.574 --> 00:05:44.070
+chapter.

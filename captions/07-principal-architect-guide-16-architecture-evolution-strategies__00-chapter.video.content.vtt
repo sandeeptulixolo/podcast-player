@@ -1,0 +1,201 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.863
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.25
+
+00:00:05.863 --> 00:00:10.752
+Architecture Evolution Strategies:
+Strangler, Parallel Change, Migration
+
+00:00:10.752 --> 00:00:15.979
+Paths, Debt and Fitness Over Time. We
+cover all sections and diagrams in this
+
+00:00:15.979 --> 00:00:20.460
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:20.967 --> 00:00:25.558
+On the Monday of the ninth week Maya Chen
+turned from money and carbon to time . The
+
+00:00:25.558 --> 00:00:29.766
+previous Friday had been about what the
+architecture costs and what it emits;
+
+00:00:29.766 --> 00:00:34.029
+Monday was about what it becomes, because
+every system the enterprise runs was
+
+00:00:34.029 --> 00:00:35.997
+designed for a year that has passed.
+
+00:00:36.800 --> 00:00:41.603
+Walk through this diagram: process flow:
+from a wish to rewrite to a migration that
+
+00:00:41.603 --> 00:00:46.406
+can stop at any step. Trace how each step
+connects directly to the chapter's design
+
+00:00:46.406 --> 00:00:47.100
+constraints.
+
+00:00:57.933 --> 00:01:01.380
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.380 --> 00:01:02.423
+modes before moving on.
+
+00:01:03.600 --> 00:01:08.199
+Walk through this diagram: memory aid: the
+three phases of a strangler migration and
+
+00:01:08.199 --> 00:01:12.470
+where the traffic goes. Trace how each
+step connects directly to the chapter's
+
+00:01:12.470 --> 00:01:13.510
+design constraints.
+
+00:01:24.000 --> 00:01:28.250
+Walk through this diagram: decision: which
+technique for which kind of change. Trace
+
+00:01:28.250 --> 00:01:31.690
+how each step connects directly to the
+chapter's design constraints.
+
+00:01:42.533 --> 00:01:46.903
+The earlier edition gives three reasons
+that a rewrite is almost always wrong.
+
+00:01:48.067 --> 00:01:52.424
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:52.424 --> 00:01:53.527
+Plain-English first?
+
+00:02:00.933 --> 00:02:05.593
+On the Monday of the ninth week Maya Chen
+turned from money and carbon to time .
+
+00:02:06.800 --> 00:02:10.742
+This section owns no kit figure, so its
+three programs are my own, written for
+
+00:02:10.742 --> 00:02:14.634
+this section and not part of the kit. Each
+is offline, uses only the standard
+
+00:02:14.634 --> 00:02:18.880
+library, has no clock and no random draws,
+exits with status zero and prints a proof
+
+00:02:18.880 --> 00:02:22.620
+line, and each number it prints is a
+Declared input with Arithmetic on it.
+
+00:02:23.767 --> 00:02:28.083
+The first orders modules for extraction
+and walks a traffic ramp against a written
+
+00:02:28.083 --> 00:02:28.347
+gate.
+
+00:02:29.500 --> 00:02:34.128
+Focus on the pain behind the wish before
+you choose a technique, on a first slice
+
+00:02:34.128 --> 00:02:38.813
+chosen for what it teaches, on a written
+rollback gate agreed before step one, and
+
+00:02:38.813 --> 00:02:43.670
+on the data plan, with one source of truth
+and a reconciliation that someone watches.
+
+00:02:43.670 --> 00:02:48.126
+Focus on completing the contract step of
+every parallel change, on pricing the
+
+00:02:48.126 --> 00:02:52.754
+facade and the two-system period as real
+operating cost, and on a review date for
+
+00:02:52.754 --> 00:02:54.640
+any remainder you decide to keep.
+
+00:02:55.767 --> 00:03:01.024
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:01.024 --> 00:03:03.037
+failure modes before moving on.
+
+00:03:04.200 --> 00:03:09.000
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:09.000 --> 00:03:10.500
+focus on / what to avoid?
+
+00:03:17.900 --> 00:03:22.760
+Focus on the pain behind the wish before
+you choose a technique, on a first slice
+
+00:03:22.760 --> 00:03:27.680
+chosen for what it teaches, on a written
+rollback gate agreed before step one, and
+
+00:03:27.680 --> 00:03:28.700
+on the data plan.
+
+00:03:29.900 --> 00:03:33.835
+Close the page and answer from memory.
+What are the four moves of a strangler
+
+00:03:33.835 --> 00:03:36.850
+fig, and which of the four is non-
+negotiable for rollback?
+
+00:03:37.967 --> 00:03:42.210
+What are the three phases of parallel
+change, and what does the Parallel Change
+
+00:03:42.210 --> 00:03:44.467
+page say happens if you skip the last one?
+
+00:03:45.633 --> 00:03:50.180
+Lock 7.25 Architecture Evolution
+Strategies: Strangler, Parallel Change,
+
+00:03:50.180 --> 00:03:55.294
+Migration Paths, Debt and Fitness Over
+Time in with the memory hook E, S, S, P. E
+
+00:03:55.294 --> 00:04:00.219
+stands for Evolution: clarify the core
+workload requirements and boundaries. S
+
+00:04:00.219 --> 00:04:04.702
+stands for Strategies: compare the
+architectural trade-offs and failure
+
+00:04:04.702 --> 00:04:09.943
+modes. S stands for Strangler: trace the
+end-to-end request and data flow. P stands
+
+00:04:09.943 --> 00:04:14.173
+for Parallel: validate reliability,
+security, and cost assumptions.
+
+00:04:14.767 --> 00:04:18.671
+Close your eyes and say E, S, S, P back to
+yourself before moving to the next
+
+00:04:18.671 --> 00:04:19.077
+chapter.

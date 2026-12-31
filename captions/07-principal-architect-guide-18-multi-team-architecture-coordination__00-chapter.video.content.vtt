@@ -1,0 +1,291 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.515
+Welcome to Cloud Solution Architecture
+Prep, 07-Principal-Architect-Guide: 7.27
+
+00:00:05.515 --> 00:00:10.403
+Multi-Team Architecture Coordination:
+Conway's Law, Team Topologies, Decision
+
+00:00:10.403 --> 00:00:15.735
+Rights and Shared Standards. We cover all
+sections and diagrams in this chapter, key
+
+00:00:15.735 --> 00:00:19.100
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:19.600 --> 00:00:24.632
+The afternoon of the ninth week's Monday
+began for Maya Chen with a queue. Helios
+
+00:00:24.632 --> 00:00:29.353
+is the fictional enterprise of this
+chapter, and every Helios number in this
+
+00:00:29.353 --> 00:00:33.640
+section is a teaching composite and not
+any real organisation's data.
+
+00:00:34.433 --> 00:00:38.810
+Walk through this diagram: process flow:
+from a stalled review queue to
+
+00:00:38.810 --> 00:00:43.679
+coordination that does not run through one
+person. Trace how each step connects
+
+00:00:43.679 --> 00:00:46.453
+directly to the chapter's design
+constraints.
+
+00:00:57.300 --> 00:01:01.645
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.645 --> 00:01:02.960
+modes before moving on.
+
+00:01:04.133 --> 00:01:09.169
+Walk through this diagram: comparison: all
+to all against groups with one lead each,
+
+00:01:09.169 --> 00:01:13.844
+for eight teams. Trace how each step
+connects directly to the chapter's design
+
+00:01:13.844 --> 00:01:14.563
+constraints.
+
+00:01:25.067 --> 00:01:29.429
+Walk through this diagram: memory aid: the
+four stages of coordination, and what
+
+00:01:29.429 --> 00:01:33.572
+replaces what. Trace how each step
+connects directly to the chapter's design
+
+00:01:33.572 --> 00:01:34.227
+constraints.
+
+00:01:44.733 --> 00:01:49.090
+Walk through this diagram: comparison:
+four shared-decision bodies by permanence
+
+00:01:49.090 --> 00:01:53.230
+and authority. Trace how each step
+connects directly to the chapter's design
+
+00:01:53.230 --> 00:01:53.883
+constraints.
+
+00:02:04.400 --> 00:02:08.330
+Walk through this diagram: decision aid:
+which weight of proposal does a change
+
+00:02:08.330 --> 00:02:11.713
+need?. Trace how each step connects
+directly to the chapter's design
+
+00:02:11.713 --> 00:02:12.310
+constraints.
+
+00:02:22.800 --> 00:02:27.150
+Walk through this diagram: process flow:
+the escalation ladder, with a clock on
+
+00:02:27.150 --> 00:02:31.169
+every rung. Trace how each step connects
+directly to the chapter's design
+
+00:02:31.169 --> 00:02:31.830
+constraints.
+
+00:02:42.333 --> 00:02:46.718
+Walk through this diagram: process flow:
+consumer-driven contract testing from the
+
+00:02:46.718 --> 00:02:51.049
+consumer's test to the provider's build.
+Trace how each step connects directly to
+
+00:02:51.049 --> 00:02:52.813
+the chapter's design constraints.
+
+00:03:03.300 --> 00:03:07.540
+Walk through this diagram: process flow:
+the life of a breaking change in four
+
+00:03:07.540 --> 00:03:11.834
+phases, with the standard signals. Trace
+how each step connects directly to the
+
+00:03:11.834 --> 00:03:13.410
+chapter's design constraints.
+
+00:03:23.900 --> 00:03:27.922
+Walk through this diagram: decision aid:
+choosing an integration model after an
+
+00:03:27.922 --> 00:03:31.689
+acquisition. Trace how each step connects
+directly to the chapter's design
+
+00:03:31.689 --> 00:03:32.300
+constraints.
+
+00:03:42.800 --> 00:03:47.535
+Walk through this diagram: decision aid:
+who decides a cross-team question. Trace
+
+00:03:47.535 --> 00:03:51.510
+how each step connects directly to the
+chapter's design constraints.
+
+00:04:02.333 --> 00:04:06.525
+When it has thirty teams, the number of
+possible pairs is not ten times three but
+
+00:04:06.525 --> 00:04:08.543
+one hundred and forty-five times three.
+
+00:04:09.700 --> 00:04:14.248
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:04:14.248 --> 00:04:15.400
+Plain-English first?
+
+00:04:22.800 --> 00:04:26.360
+The afternoon of the ninth week's Monday
+began for Maya Chen with a queue.
+
+00:04:27.567 --> 00:04:32.152
+The code of this section is two programs,
+both standard library only, with no clock,
+
+00:04:32.152 --> 00:04:36.683
+no network and no random draws, and each
+exits with status zero and prints a proof.
+
+00:04:36.683 --> 00:04:41.050
+The first is figure F11 of the shared kit,
+pasted verbatim with its comments: it
+
+00:04:41.050 --> 00:04:45.253
+declares four team counts and a group
+size, four teams with the services they
+
+00:04:45.253 --> 00:04:49.457
+own and a limit of seven, and prints the
+three tables the section has quoted.
+
+00:04:50.600 --> 00:04:54.032
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:04:54.032 --> 00:04:54.770
+before moving on.
+
+00:04:55.933 --> 00:04:59.825
+Focus on the mechanism that every part of
+this section serves, which is moving
+
+00:04:59.825 --> 00:05:03.966
+decisions to the lowest level that can see
+their consequences while keeping a short
+
+00:05:03.966 --> 00:05:08.108
+list of rules identical everywhere, and on
+being able to say which rules are on the
+
+00:05:08.108 --> 00:05:12.199
+list and why. Focus on the arithmetic that
+justifies the structure, the pair count
+
+00:05:12.199 --> 00:05:15.991
+and the load against a limit, because a
+structure argued from numbers can be
+
+00:05:15.991 --> 00:05:19.683
+changed when the numbers change, and a
+structure argued from taste cannot.
+
+00:05:20.800 --> 00:05:24.749
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:05:24.749 --> 00:05:26.260
+failure modes before moving on.
+
+00:05:27.433 --> 00:05:31.997
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:05:31.997 --> 00:05:33.423
+focus on / what to avoid?
+
+00:05:40.833 --> 00:05:44.383
+Focus on the mechanism that every part of
+this section serves, which is moving
+
+00:05:44.383 --> 00:05:48.160
+decisions to the lowest level that can see
+their consequences while keeping a short
+
+00:05:48.160 --> 00:05:49.753
+list of rules identical everywhere.
+
+00:05:50.967 --> 00:05:57.202
+Close the page and answer from memory.
+What is the formula for the number of
+
+00:05:57.202 --> 00:06:04.012
+pairs of n teams, and what are the counts
+at 3, 10, 30 and 50 teams (3, 45, 435 and
+
+00:06:04.012 --> 00:06:04.587
+1,225)?
+
+00:06:05.733 --> 00:06:11.901
+What does F11 print for 8, 20 and 40 teams
+all to all and in groups of five (28
+
+00:06:11.901 --> 00:06:18.302
+against 14, 190 against 46, 780 against
+108), and why does the grouped column grow
+
+00:06:18.302 --> 00:06:19.863
+so much more slowly?
+
+00:06:21.033 --> 00:06:25.099
+Lock 7.27 Multi-Team Architecture
+Coordination: Conway's Law, Team
+
+00:06:25.099 --> 00:06:30.089
+Topologies, Decision Rights and Shared
+Standards in with the memory hook M, T, C,
+
+00:06:30.089 --> 00:06:34.956
+C. M stands for Multi: clarify the core
+workload requirements and boundaries. T
+
+00:06:34.956 --> 00:06:40.193
+stands for Team: compare the architectural
+trade-offs and failure modes. C stands for
+
+00:06:40.193 --> 00:06:44.998
+Coordination: trace the end-to-end request
+and data flow. C stands for Conway:
+
+00:06:44.998 --> 00:06:48.263
+validate reliability, security, and cost
+assumptions.
+
+00:06:48.867 --> 00:06:52.590
+Close your eyes and say M, T, C, C back to
+yourself before moving to the next
+
+00:06:52.590 --> 00:06:52.977
+chapter.
