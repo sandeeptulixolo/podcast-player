@@ -1,0 +1,2933 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.277
+Welcome to Chapter 29: AI System Design
+for Principal Architects. Across 30
+
+00:00:05.277 --> 00:00:10.246
+sections and all 146 book diagrams, we
+will walk through every core mechanism,
+
+00:00:10.246 --> 00:00:15.405
+failure mode, and architectural decision,
+with spaced recall checks and a chapter
+
+00:00:15.405 --> 00:00:16.870
+memory hook at the end.
+
+00:00:17.367 --> 00:00:22.383
+Chapter 29 opens with the handoff from
+Chapter 28's enterprise platform to
+
+00:00:22.383 --> 00:00:27.670
+designing one production AI system under
+real load—answering capacity, pattern
+
+00:00:27.670 --> 00:00:32.958
+choice, caching, failure resilience,
+online experimentation, and compliance as
+
+00:00:32.958 --> 00:00:33.907
+design inputs.
+
+00:00:34.700 --> 00:00:39.255
+Follow Maya's week designing a production
+AI system from blank page to signed
+
+00:00:39.255 --> 00:00:40.970
+architecture decision record.
+
+00:00:51.467 --> 00:00:56.005
+Take a look at this diagram from the book
+on Plain-English first. It traces the flow
+
+00:00:56.005 --> 00:01:00.273
+starting at A food truck at a festival,
+moving through Every plate costs by its
+
+00:01:00.273 --> 00:01:04.540
+weight, and ending at Silent failure.
+Notice how each step connects directly to
+
+00:01:04.540 --> 00:01:05.027
+the next.
+
+00:01:15.533 --> 00:01:20.670
+Take a look at this diagram from the book
+on 29.0 The Story That Frames This
+
+00:01:20.670 --> 00:01:26.010
+Chapter. It traces the flow starting at
+PROBLEM the bill grows with every call,
+
+00:01:26.010 --> 00:01:31.418
+moving through FIX capacity chain, cache,
+routing (29.3, 29.5, and ending at FIX
+
+00:01:31.418 --> 00:01:36.825
+breaker and degrade (29.12, 29.17. Notice
+how each step connects directly to the
+
+00:01:36.825 --> 00:01:37.163
+next.
+
+00:01:47.667 --> 00:01:52.136
+Take a look at this diagram from the book
+on 29.0 The Story That Frames This
+
+00:01:52.136 --> 00:01:56.899
+Chapter. It traces the flow starting at
+Prototype user, API, model, reply, moving
+
+00:01:56.899 --> 00:02:01.603
+through What the prototype does not show,
+and ending at Production system with a
+
+00:02:01.603 --> 00:02:05.837
+signed record 29.21. Notice how each step
+connects directly to the next.
+
+00:02:16.333 --> 00:02:20.769
+Take a look at this diagram from the book
+on Five constraints, one spine. It traces
+
+00:02:20.769 --> 00:02:25.151
+the flow starting at A model sits in the
+design, moving through Token cost units a
+
+00:02:25.151 --> 00:02:29.373
+day and month, and ending at A diagram
+with a hope in each gap. Notice how each
+
+00:02:29.373 --> 00:02:31.243
+step connects directly to the next.
+
+00:02:41.733 --> 00:02:46.234
+Take a look at this diagram from the book
+on 29.0 The Story That Frames This
+
+00:02:46.234 --> 00:02:50.735
+Chapter. It traces the flow starting at
+Token cost 290.0 units a day, moving
+
+00:02:50.735 --> 00:02:55.591
+through F1 capacity chain, and ending at
+F3 cache and version tag. Notice how each
+
+00:02:55.591 --> 00:02:57.663
+step connects directly to the next.
+
+00:03:08.167 --> 00:03:13.317
+Take a look at this diagram from the book
+on One request, end to end. It traces the
+
+00:03:13.317 --> 00:03:18.467
+flow starting at Gateway limits, identity,
+moving through Cache hit?, and ending at
+
+00:03:18.467 --> 00:03:22.997
+Block, log, escalate. Notice how each step
+connects directly to the next.
+
+00:03:33.500 --> 00:03:37.552
+Take a look at this diagram from the book
+on Ten kinds of numbers, and the
+
+00:03:37.552 --> 00:03:41.932
+environment. It traces the flow starting
+at A number in the text, moving through
+
+00:03:41.932 --> 00:03:46.367
+Where did it come from?, and ending at
+Arithmetic, Judgement or Field experience.
+
+00:03:46.367 --> 00:03:49.160
+Notice how each step connects directly to
+the next.
+
+00:03:59.667 --> 00:04:04.114
+Take a look at this diagram from the book
+on 29.0 The Story That Frames This
+
+00:04:04.114 --> 00:04:08.737
+Chapter. It traces the flow starting at A
+prototype is headed for a launch day,
+
+00:04:08.737 --> 00:04:13.536
+moving through Is it sized from measured
+traffic?, and ending at Change one thing,
+
+00:04:13.536 --> 00:04:17.867
+measure before, after. Notice how each
+step connects directly to the next.
+
+00:04:28.700 --> 00:04:32.880
+Principal-level AI system design sizes
+capacity honestly, picks the right
+
+00:04:32.880 --> 00:04:35.170
+pattern, and proves survival under load.
+
+00:04:36.333 --> 00:04:41.808
+Chapter 29's quick-reference table defines
+nineteen core system design terms—from
+
+00:04:41.808 --> 00:04:47.147
+tokens, semantic caches, and vLLM through
+Little's law, SLOs, circuit breakers,
+
+00:04:47.147 --> 00:04:50.053
+fitness functions, and multi-armed
+bandits.
+
+00:04:51.200 --> 00:04:55.056
+Crisp vocabulary connects queuing math
+like Little's law directly to SLOs,
+
+00:04:55.056 --> 00:04:57.140
+circuit breakers, and fitness functions.
+
+00:04:58.300 --> 00:05:03.058
+Section 29.1 contrasts a one-line
+prototype with the seven stages production
+
+00:05:03.058 --> 00:05:07.565
+adds around the model. Because LLMs are
+slow, expensive, stochastic, and
+
+00:05:07.565 --> 00:05:12.260
+injectable, the real system design lives
+in the boxes surrounding the call.
+
+00:05:13.067 --> 00:05:16.375
+Stop drawing the model as the whole
+system—production lives in the seven
+
+00:05:16.375 --> 00:05:17.157
+stages around it.
+
+00:05:27.667 --> 00:05:32.235
+Take a look at this diagram from the book
+on Five constraints, five tools. It traces
+
+00:05:32.235 --> 00:05:36.313
+the flow starting at AI system design,
+moving through Token cost — capacity
+
+00:05:36.313 --> 00:05:40.337
+chain, caches, tiers (F1, F5, and ending
+at Not on the list — security and
+
+00:05:40.337 --> 00:05:44.307
+compliance, sections. Notice how each step
+connects directly to the next.
+
+00:05:54.800 --> 00:05:58.632
+Take a look at this diagram from the book
+on Silent failure is the constraint that
+
+00:05:58.632 --> 00:06:02.324
+changes the design. It traces the flow
+starting at A request fails in some way,
+
+00:06:02.324 --> 00:06:06.297
+moving through Does it raise an error or a
+timeout?, and ending at Handled by design.
+
+00:06:06.297 --> 00:06:08.680
+Notice how each step connects directly to
+the next.
+
+00:06:19.167 --> 00:06:23.601
+Take a look at this diagram from the book
+on 29.1 What Is AI System Design?. It
+
+00:06:23.601 --> 00:06:27.979
+traces the flow starting at Before any
+box, moving through Q1 Latency budget —
+
+00:06:27.979 --> 00:06:32.694
+seconds, for which route, and ending at Go
+back — an unanswered question is a guess.
+
+00:06:32.694 --> 00:06:35.557
+Notice how each step connects directly to
+the next.
+
+00:06:46.067 --> 00:06:50.036
+Take a look at this diagram from the book
+on 29.1 What Is AI System Design?. It
+
+00:06:50.036 --> 00:06:54.106
+traces the flow starting at Is a model
+call on the path a user waits for?, moving
+
+00:06:54.106 --> 00:06:57.824
+through Model is a batch component —
+ordinary design online, and ending at
+
+00:06:57.824 --> 00:07:01.894
+Still check the batch job's own output.
+Notice how each step connects directly to
+
+00:07:01.894 --> 00:07:02.347
+the next.
+
+00:07:13.167 --> 00:07:18.209
+A prototype is one line; AI system design
+is the seven deterministic stages you
+
+00:07:18.209 --> 00:07:19.677
+build around the model.
+
+00:07:20.833 --> 00:07:26.280
+Section 29.2 solves the blank-page problem
+with a five-step design framework run in
+
+00:07:26.280 --> 00:07:31.398
+fixed order—requirements first, then
+capacity, then patterns, then failure and
+
+00:07:31.398 --> 00:07:34.613
+security hardening, and finally evaluation
+gates.
+
+00:07:35.400 --> 00:07:40.629
+Run the five design steps in order so
+requirements and math drive every box you
+
+00:07:40.629 --> 00:07:40.960
+draw.
+
+00:07:51.467 --> 00:07:55.968
+Take a look at this diagram from the book
+on Step 1: requirements, and the number
+
+00:07:55.968 --> 00:08:00.136
+each one needs. It traces the flow
+starting at Requirements, moving through
+
+00:08:00.136 --> 00:08:04.304
+FUNCTIONAL what it does — answer,
+remember, serve N, and ending at Both are
+
+00:08:04.304 --> 00:08:08.917
+needed — a demo has only the left column.
+Notice how each step connects directly to
+
+00:08:08.917 --> 00:08:09.417
+the next.
+
+00:08:19.933 --> 00:08:25.206
+Take a look at this diagram from the book
+on Step 3: six layers, nine stages. It
+
+00:08:25.206 --> 00:08:30.611
+traces the flow starting at Step 3 — six
+layers, moving through Gateway gateway 10
+
+00:08:30.611 --> 00:08:36.016
+ms deliver 5 ms, and ending at The model
+stage is 1800 of 2012 ms. Notice how each
+
+00:08:36.016 --> 00:08:38.323
+step connects directly to the next.
+
+00:08:48.833 --> 00:08:53.069
+Take a look at this diagram from the book
+on 29.2 The System Design Framework. It
+
+00:08:53.069 --> 00:08:57.096
+traces the flow starting at Will it
+outlive its first author?, moving through
+
+00:08:57.096 --> 00:09:01.228
+A spike — write the question it answers,
+and ending at Ten checks at the Friday
+
+00:09:01.228 --> 00:09:04.313
+review. Notice how each step connects
+directly to the next.
+
+00:09:15.133 --> 00:09:19.835
+Never start at the whiteboard—run the five
+design steps in order before drawing a
+
+00:09:19.835 --> 00:09:20.473
+single box.
+
+00:09:21.633 --> 00:09:26.418
+Section 29.3 runs capacity planning from
+first principles. Turn active users into
+
+00:09:26.418 --> 00:09:31.143
+peak requests per second, token volumes,
+monthly spend, and—via Little's law—the
+
+00:09:31.143 --> 00:09:33.683
+exact number of concurrent calls in
+flight.
+
+00:09:34.500 --> 00:09:38.493
+Size for peak load and multiply arrival
+rate by latency to know how many calls are
+
+00:09:38.493 --> 00:09:38.980
+in flight.
+
+00:09:49.467 --> 00:09:54.737
+Take a look at this diagram from the book
+on Where the units go. It traces the flow
+
+00:09:54.737 --> 00:09:59.309
+starting at 100,000,000 tokens a day,
+moving through Input tokens — 85.0
+
+00:09:59.309 --> 00:10:04.452
+percent, and ending at Tier — 8,700.0 down
+to 960.0 a month. Notice how each step
+
+00:10:04.452 --> 00:10:06.357
+connects directly to the next.
+
+00:10:16.867 --> 00:10:22.517
+Take a look at this diagram from the book
+on The peak, and why requests are not the
+
+00:10:22.517 --> 00:10:28.100
+number that sizes a pool. It traces the
+flow starting at Arrivals — 5.208 requests
+
+00:10:28.100 --> 00:10:33.886
+a second, moving through Each call stays 2
+s in the system, and ending at Fits at 2 s
+
+00:10:33.886 --> 00:10:37.767
+only. Notice how each step connects
+directly to the next.
+
+00:10:48.267 --> 00:10:53.585
+Take a look at this diagram from the book
+on Ten times the users. It traces the flow
+
+00:10:53.585 --> 00:10:58.206
+starting at 10 times the users, moving
+through Units a month — 8,700.0 to
+
+00:10:58.206 --> 00:11:03.524
+87,000.0, and ending at Section 29.7 names
+it — provider tokens a minute. Notice how
+
+00:11:03.524 --> 00:11:06.057
+each step connects directly to the next.
+
+00:11:16.567 --> 00:11:21.620
+Take a look at this diagram from the book
+on 29.3 Capacity Planning. It traces the
+
+00:11:21.620 --> 00:11:26.488
+flow starting at Hosted bill above the
+flat fleet cost?, moving through Stay on
+
+00:11:26.488 --> 00:11:31.603
+the hosted API, and ending at Self-host,
+and measure. Notice how each step connects
+
+00:11:31.603 --> 00:11:32.897
+directly to the next.
+
+00:11:43.400 --> 00:11:48.991
+Take a look at this diagram from the book
+on 29.3 Capacity Planning. It traces the
+
+00:11:48.991 --> 00:11:54.173
+flow starting at CapacityInputs — users,
+requests, tokens, tier, hit, moving
+
+00:11:54.173 --> 00:11:59.628
+through Requests a day at the gateway, and
+ending at 29.4 patterns, 29.7 limits,
+
+00:11:59.628 --> 00:12:04.060
+29.10 budget. Notice how each step
+connects directly to the next.
+
+00:12:14.900 --> 00:12:19.920
+Size from first principles: users to peak
+QPS to tokens, and Little's law for
+
+00:12:19.920 --> 00:12:21.680
+concurrent calls in flight.
+
+00:12:22.833 --> 00:12:28.059
+How does Little's law turn peak QPS and
+response latency into a concrete system-
+
+00:12:28.059 --> 00:12:28.973
+sizing number?
+
+00:12:36.367 --> 00:12:40.807
+Multiply peak requests per second by
+response latency to get concurrent calls
+
+00:12:40.807 --> 00:12:45.652
+in flight. That number directly sizes your
+worker slots, connection pools, and rate-
+
+00:12:45.652 --> 00:12:46.517
+limit headroom.
+
+00:12:47.700 --> 00:12:52.394
+Section 29.4 maps ten real workloads onto
+four architecture shapes: synchronous
+
+00:12:52.394 --> 00:12:57.326
+request-response, interactive streaming,
+asynchronous job queues, and offline batch
+
+00:12:57.326 --> 00:12:57.920
+pipelines.
+
+00:12:58.733 --> 00:13:03.961
+Let interactivity and runtime decide the
+pattern: sync, streaming, async queue, or
+
+00:13:03.961 --> 00:13:04.343
+batch.
+
+00:13:14.833 --> 00:13:19.361
+Take a look at this diagram from the book
+on 29.4 Architecture Patterns. It traces
+
+00:13:19.361 --> 00:13:23.944
+the flow starting at Wait tolerance of the
+workload, moving through Batch cost low,
+
+00:13:23.944 --> 00:13:28.637
+complexity mid nobody waits, and ending at
+Pick the cheapest rung that fits the wait.
+
+00:13:28.637 --> 00:13:31.453
+Notice how each step connects directly to
+the next.
+
+00:13:41.967 --> 00:13:47.765
+Take a look at this diagram from the book
+on 29.4 Architecture Patterns. It traces
+
+00:13:47.765 --> 00:13:53.352
+the flow starting at w3 — long report
+draft 25 s of work, 8 s tolerated, moving
+
+00:13:53.352 --> 00:13:59.080
+through Which pattern?, and ending at Felt
+wait 0.6 s — fits, work is still 25 s.
+
+00:13:59.080 --> 00:14:02.687
+Notice how each step connects directly to
+the next.
+
+00:14:13.200 --> 00:14:17.980
+Take a look at this diagram from the book
+on What the rule gets wrong, and what
+
+00:14:17.980 --> 00:14:22.940
+streaming can and cannot fix. It traces
+the flow starting at Ten workloads, moving
+
+00:14:22.940 --> 00:14:27.538
+through Everything synchronous — 6 miss
+the tolerance, and ending at Needs a
+
+00:14:27.538 --> 00:14:32.258
+faster tier or a shorter answer. Notice
+how each step connects directly to the
+
+00:14:32.258 --> 00:14:32.560
+next.
+
+00:14:43.067 --> 00:14:47.695
+Take a look at this diagram from the book
+on The agentic loop costs the square of
+
+00:14:47.695 --> 00:14:52.552
+its length. It traces the flow starting at
+Goal arrives, moving through One iteration
+
+00:14:52.552 --> 00:14:57.180
+— re-send the goal and the whole context,
+and ending at Context is longer, so the
+
+00:14:57.180 --> 00:15:01.637
+next iteration costs more. Notice how each
+step connects directly to the next.
+
+00:15:12.133 --> 00:15:17.409
+Take a look at this diagram from the book
+on 29.4 Architecture Patterns. It traces
+
+00:15:17.409 --> 00:15:22.428
+the flow starting at Could one call with
+the right context do the job?, moving
+
+00:15:22.428 --> 00:15:27.833
+through Does a person wait?, and ending at
+Log every tool call. Notice how each step
+
+00:15:27.833 --> 00:15:29.763
+connects directly to the next.
+
+00:15:40.600 --> 00:15:47.594
+Every AI workload fits one of four shapes:
+sync, streaming, async queue, or offline
+
+00:15:47.594 --> 00:15:48.100
+batch.
+
+00:15:49.267 --> 00:15:54.418
+Section 29.5 designs caching strategy for
+high-repeat workloads. Layer exact,
+
+00:15:54.418 --> 00:15:59.568
+semantic, and prefix caches, measure
+false-positive semantic hits rigorously,
+
+00:15:59.568 --> 00:16:01.977
+and check version tags on every hit.
+
+00:16:02.767 --> 00:16:07.816
+Layer caches for speed, tune semantic
+thresholds strictly, and verify version
+
+00:16:07.816 --> 00:16:08.997
+tags on every hit.
+
+00:16:19.500 --> 00:16:24.847
+Take a look at this diagram from the book
+on 29.5 Caching Strategy. It traces the
+
+00:16:24.847 --> 00:16:30.193
+flow starting at L1 exact same text, same
+tag no embedding needed, moving through
+
+00:16:30.193 --> 00:16:35.738
+Catches the same question asked twice — 4
+of 24, and ending at The threshold decides
+
+00:16:35.738 --> 00:16:40.820
+how often, so measure it. Notice how each
+step connects directly to the next.
+
+00:16:51.333 --> 00:16:56.988
+Take a look at this diagram from the book
+on 29.5 Caching Strategy. It traces the
+
+00:16:56.988 --> 00:17:02.084
+flow starting at q4 — how do i pause
+vector 0.1, 0.8, 0.5, moving through
+
+00:17:02.084 --> 00:17:07.808
+Cosine against the stored cancel entry —
+0.930, and ending at Pause entry stored —
+
+00:17:07.808 --> 00:17:13.183
+later paraphrases hit it. Notice how each
+step connects directly to the next.
+
+00:17:23.667 --> 00:17:28.593
+Take a look at this diagram from the book
+on The gap, and why a safe threshold may
+
+00:17:28.593 --> 00:17:33.639
+not exist. It traces the flow starting at
+24 queries, moving through 4 exact hits at
+
+00:17:33.639 --> 00:17:38.385
+every threshold, and ending at Correct
+hits — 14. Notice how each step connects
+
+00:17:38.385 --> 00:17:39.647
+directly to the next.
+
+00:17:50.133 --> 00:17:54.942
+Take a look at this diagram from the book
+on Staleness: the version tag, the time to
+
+00:17:54.942 --> 00:17:59.464
+live, and write-back. It traces the flow
+starting at Stored answer with a tag —
+
+00:17:59.464 --> 00:18:03.872
+data, model, prompt version, moving
+through Data version changed?, and ending
+
+00:18:03.872 --> 00:18:08.166
+at No tag — 9 of 9 answers after the
+change are stale. Notice how each step
+
+00:18:08.166 --> 00:18:09.883
+connects directly to the next.
+
+00:18:20.400 --> 00:18:25.738
+Take a look at this diagram from the book
+on 29.5 Caching Strategy. It traces the
+
+00:18:25.738 --> 00:18:31.077
+flow starting at Do questions repeat in
+real traffic?, moving through No response
+
+00:18:31.077 --> 00:18:36.283
+cache; provider prefix cache only, and
+ending at Tag is enough. Notice how each
+
+00:18:36.283 --> 00:18:38.590
+step connects directly to the next.
+
+00:18:49.433 --> 00:18:54.150
+The cheapest call is the cached one—only
+when version tags and semantic thresholds
+
+00:18:54.150 --> 00:18:55.243
+keep hits accurate.
+
+00:18:56.400 --> 00:19:01.389
+Section 29.6 puts all the boxes together
+in a ten-step customer support AI
+
+00:19:01.389 --> 00:19:06.243
+reference architecture—and tests it
+against six injected faults so every
+
+00:19:06.243 --> 00:19:08.670
+failure has a defined, safe outcome.
+
+00:19:09.467 --> 00:19:13.527
+Walk all ten steps of the support
+reference architecture and test every box
+
+00:19:13.527 --> 00:19:14.827
+against injected faults.
+
+00:19:25.333 --> 00:19:30.446
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:19:30.446 --> 00:19:35.689
+Support AI. It traces the flow starting at
+Request, moving through On the request
+
+00:19:35.689 --> 00:19:40.737
+path gateway, cache, context, router, and
+ending at After the reply sentiment,
+
+00:19:40.737 --> 00:19:45.073
+repeat contact. Notice how each step
+connects directly to the next.
+
+00:19:55.567 --> 00:19:59.975
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:19:59.975 --> 00:20:04.328
+Support AI. It traces the flow starting at
+Ticket message, lower-cased, moving
+
+00:20:04.328 --> 00:20:08.626
+through Any escalation word? legal,
+lawsuit, fraud, chargeback, and ending at
+
+00:20:08.626 --> 00:20:13.034
+Customer tier — accepted, never used.
+Notice how each step connects directly to
+
+00:20:13.034 --> 00:20:13.537
+the next.
+
+00:20:24.033 --> 00:20:29.508
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:20:29.508 --> 00:20:35.329
+Support AI. It traces the flow starting at
+gateway 10 ms, moving through cache 5 ms,
+
+00:20:35.329 --> 00:20:40.803
+and ending at deliver 5 ms. Notice how
+each step connects directly to the next.
+
+00:20:51.300 --> 00:20:55.780
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:20:55.780 --> 00:21:00.600
+Support AI. It traces the flow starting at
+Six injected faults on the retrieval path,
+
+00:21:00.600 --> 00:21:05.307
+moving through Model times out fast tier —
+12612 ms, and ending at Not served — one
+
+00:21:05.307 --> 00:21:09.730
+fault, a person is called. Notice how each
+step connects directly to the next.
+
+00:21:20.233 --> 00:21:24.491
+Take a look at this diagram from the book
+on The validator: the layer that makes a
+
+00:21:24.491 --> 00:21:28.644
+silent failure loud. It traces the flow
+starting at Model answer, its confidence
+
+00:21:28.644 --> 00:21:33.005
+and the retrieved, moving through Personal
+data in the text?, and ending at Deliver,
+
+00:21:33.005 --> 00:21:37.366
+and say nothing about whether it is right.
+Notice how each step connects directly to
+
+00:21:37.366 --> 00:21:37.833
+the next.
+
+00:21:48.333 --> 00:21:53.731
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:21:53.731 --> 00:21:59.402
+Support AI. It traces the flow starting at
+Eight candidate answers — 4 bad, 4 good,
+
+00:21:59.402 --> 00:22:04.459
+moving through No validator — all 8
+delivered, and ending at 1 good answer
+
+00:22:04.459 --> 00:22:09.583
+held — confidence 0.55. Notice how each
+step connects directly to the next.
+
+00:22:20.067 --> 00:22:25.186
+Take a look at this diagram from the book
+on 29.6 A Real Architecture: Customer
+
+00:22:25.186 --> 00:22:30.629
+Support AI. It traces the flow starting at
+A new assistant to design, moving through
+
+00:22:30.629 --> 00:22:35.683
+Can a wrong answer reach a customer or
+leak data?, and ending at The full nine
+
+00:22:35.683 --> 00:22:39.507
+layers. Notice how each step connects
+directly to the next.
+
+00:22:50.333 --> 00:22:54.716
+Draw the ten-step path, then inject six
+faults to prove the architecture survives
+
+00:22:54.716 --> 00:22:55.203
+bad days.
+
+00:22:56.367 --> 00:23:01.381
+Why must every semantic or exact cache hit
+verify a version tag before returning a
+
+00:23:01.381 --> 00:23:02.237
+stored answer?
+
+00:23:09.633 --> 00:23:14.529
+Because prompt, model, or policy updates
+make old cached answers stale. Checking
+
+00:23:14.529 --> 00:23:18.323
+version tags on every hit prevents serving
+outdated responses.
+
+00:23:19.533 --> 00:23:24.274
+Section 29.7 plans for tenfold growth by
+mapping every component's hard
+
+00:23:24.274 --> 00:23:29.215
+limit—provider quotas, vector QPS,
+connection pools—onto a timeline so you
+
+00:23:29.215 --> 00:23:32.553
+know exactly which wall arrives first and
+by when.
+
+00:23:33.367 --> 00:23:37.666
+Map every component's ceiling against
+growth so you solve the first wall before
+
+00:23:37.666 --> 00:23:38.537
+traffic hits it.
+
+00:23:49.033 --> 00:23:53.659
+Take a look at this diagram from the book
+on The three axes, and what none of them
+
+00:23:53.659 --> 00:23:57.890
+moves. It traces the flow starting at
+Three axes of scaling, moving through
+
+00:23:57.890 --> 00:24:02.628
+Horizontal — identical copies of stateless
+parts, and ending at Only fewer tokens, a
+
+00:24:02.628 --> 00:24:07.141
+larger quota or your own fleet do. Notice
+how each step connects directly to the
+
+00:24:07.141 --> 00:24:07.423
+next.
+
+00:24:17.933 --> 00:24:22.729
+Take a look at this diagram from the book
+on 29.7 Scaling Considerations. It traces
+
+00:24:22.729 --> 00:24:27.583
+the flow starting at 1 times load — tokens
+at 31.2 percent, moving through 3.2 times
+
+00:24:27.583 --> 00:24:32.032
+— token limit reached, and ending at Ask
+the provider early, the lead time is
+
+00:24:32.032 --> 00:24:35.383
+weeks. Notice how each step connects
+directly to the next.
+
+00:24:45.867 --> 00:24:51.789
+Take a look at this diagram from the book
+on 29.7 Scaling Considerations. It traces
+
+00:24:51.789 --> 00:24:57.568
+the flow starting at Baseline — cache 25
+percent, all workhorse — 513,000, moving
+
+00:24:57.568 --> 00:25:03.062
+through Cache to 40 percent — 410,400
+(minus 20.0, and ending at Per thousand
+
+00:25:03.062 --> 00:25:08.770
+requests at baseline — 5.87 units. Notice
+how each step connects directly to the
+
+00:25:08.770 --> 00:25:09.127
+next.
+
+00:25:19.633 --> 00:25:23.803
+Take a look at this diagram from the book
+on 29.7 Scaling Considerations. It traces
+
+00:25:23.803 --> 00:25:27.722
+the flow starting at Someone proposes a
+shard or a region, moving through Is a
+
+00:25:27.722 --> 00:25:31.891
+store above 70 percent of its limit?, and
+ending at Write the trigger and the date.
+
+00:25:31.891 --> 00:25:34.453
+Notice how each step connects directly to
+the next.
+
+00:25:45.300 --> 00:25:49.411
+Don't scale blindly—build a limit table
+and fix the first wall before growth
+
+00:25:49.411 --> 00:25:50.330
+reaches its date.
+
+00:25:51.500 --> 00:25:56.960
+Section 29.8 maps cloud deployment across
+AWS, Azure, and GCP into a signed boundary
+
+00:25:56.960 --> 00:26:02.290
+table. Automate the check in CI/CD so any
+deploy pointing sensitive ticket data to
+
+00:26:02.290 --> 00:26:05.150
+an unapproved region is refused
+immediately.
+
+00:26:05.967 --> 00:26:11.099
+Make cloud residency tables executable so
+CI/CD refuses any misrouted deployment
+
+00:26:11.099 --> 00:26:11.997
+automatically.
+
+00:26:22.500 --> 00:26:28.501
+Take a look at this diagram from the book
+on 29.8 Cloud Deployment — AWS, Azure,
+
+00:26:28.501 --> 00:26:34.128
+GCP. It traces the flow starting at
+Application code — one calling pattern,
+
+00:26:34.128 --> 00:26:40.054
+moving through Model adapter interface,
+and ending at Kept visible — how tokens
+
+00:26:40.054 --> 00:26:44.930
+were counted. Notice how each step
+connects directly to the next.
+
+00:26:55.433 --> 00:27:01.223
+Take a look at this diagram from the book
+on 29.8 Cloud Deployment — AWS, Azure,
+
+00:27:01.223 --> 00:27:07.303
+GCP. It traces the flow starting at Cloud
+A — role, private path, region, agreement,
+
+00:27:07.303 --> 00:27:12.225
+moving through Public, internal and
+restricted — sign, and ending at
+
+00:27:12.225 --> 00:27:18.232
+Restricted — blocked, path and agreement.
+Notice how each step connects directly to
+
+00:27:18.232 --> 00:27:18.883
+the next.
+
+00:27:29.400 --> 00:27:34.043
+Take a look at this diagram from the book
+on Choosing the cloud, in order. It traces
+
+00:27:34.043 --> 00:27:38.741
+the flow starting at Where is the data and
+which agreement covers it?, moving through
+
+00:27:38.741 --> 00:27:43.329
+Candidates — clouds that agreement covers,
+and ending at Pick the next cloud on the
+
+00:27:43.329 --> 00:27:46.480
+list. Notice how each step connects
+directly to the next.
+
+00:27:56.967 --> 00:28:02.276
+Take a look at this diagram from the book
+on 29.8 Cloud Deployment — AWS, Azure,
+
+00:28:02.276 --> 00:28:07.585
+GCP. It traces the flow starting at Month
+1 — cloud C counts 10 percent high, no
+
+00:28:07.585 --> 00:28:12.430
+factor, moving through Ledger 3,070
+against invoice 2,900 — plus 5.9, and
+
+00:28:12.430 --> 00:28:17.607
+ending at Keep the factor. Notice how each
+step connects directly to the next.
+
+00:28:28.100 --> 00:28:32.890
+Take a look at this diagram from the book
+on 29.8 Cloud Deployment — AWS, Azure,
+
+00:28:32.890 --> 00:28:37.260
+GCP. It traces the flow starting at A
+workload and its data class, moving
+
+00:28:37.260 --> 00:28:42.110
+through Does a customer or a rule name a
+cloud?, and ending at Write the date and
+
+00:28:42.110 --> 00:28:46.780
+the event that reopens it. Notice how each
+step connects directly to the next.
+
+00:28:57.600 --> 00:29:02.067
+Turn cloud residency tables into automated
+deploy gates that refuse unapproved
+
+00:29:02.067 --> 00:29:02.640
+endpoints.
+
+00:29:03.800 --> 00:29:08.960
+Section 29.9 hardens the design against
+hostile external input. Because merchant
+
+00:29:08.960 --> 00:29:13.669
+and customer text is untrusted by
+definition, stack input checks, context
+
+00:29:13.669 --> 00:29:19.023
+isolation, output validation, and least-
+privilege tools—and measure what each wall
+
+00:29:19.023 --> 00:29:19.410
+stops.
+
+00:29:20.200 --> 00:29:24.733
+Treat all external text as untrusted and
+verify what every security wall in your
+
+00:29:24.733 --> 00:29:25.470
+design stops.
+
+00:29:35.967 --> 00:29:41.283
+Take a look at this diagram from the book
+on 29.9 Security Considerations. It traces
+
+00:29:41.283 --> 00:29:46.599
+the flow starting at A request reaches the
+gateway, moving through Traditional — SQL
+
+00:29:46.599 --> 00:29:51.473
+injection, cross-site scripting, and
+ending at A new playbook — walls outside
+
+00:29:51.473 --> 00:29:55.397
+the model. Notice how each step connects
+directly to the next.
+
+00:30:05.900 --> 00:30:10.584
+Take a look at this diagram from the book
+on Containment: the ceiling is the tool
+
+00:30:10.584 --> 00:30:15.153
+set. It traces the flow starting at Cache
+keyed on the query — 4 hits, 2 wrong,
+
+00:30:15.153 --> 00:30:19.895
+moving through Tenant in the key — 1 hit,
+0 wrong, and ending at Scope the read to
+
+00:30:19.895 --> 00:30:24.290
+the caller's own tenant. Notice how each
+step connects directly to the next.
+
+00:30:34.800 --> 00:30:39.565
+Take a look at this diagram from the book
+on 29.9 Security Considerations. It traces
+
+00:30:39.565 --> 00:30:43.990
+the flow starting at Release candidate
+reaches the gate, moving through Replay
+
+00:30:43.990 --> 00:30:48.698
+the two-tenant cache test, and ending at
+Release may continue. Notice how each step
+
+00:30:48.698 --> 00:30:50.400
+connects directly to the next.
+
+00:31:00.900 --> 00:31:05.860
+Take a look at this diagram from the book
+on 29.9 Security Considerations. It traces
+
+00:31:05.860 --> 00:31:10.584
+the flow starting at Does the assistant
+read text from outside the team?, moving
+
+00:31:10.584 --> 00:31:15.189
+through Does it hold data that is not
+public?, and ending at Name an owner for
+
+00:31:15.189 --> 00:31:18.850
+each wall. Notice how each step connects
+directly to the next.
+
+00:31:29.700 --> 00:31:34.760
+External text is untrusted by
+definition—stack countable security walls
+
+00:31:34.760 --> 00:31:36.470
+around every model call.
+
+00:31:37.633 --> 00:31:43.062
+Section 29.10 guards against non-hostile
+cost blowups like retry storms or bloated
+
+00:31:43.062 --> 00:31:48.293
+prompt templates. Enforce a hard budget
+guard—estimate before the call, reserve
+
+00:31:48.293 --> 00:31:51.073
+quota, and settle actual tokens afterward.
+
+00:31:51.867 --> 00:31:56.453
+Put an estimate-reserve-settle budget
+guard in front of the model so retry loops
+
+00:31:56.453 --> 00:31:57.657
+cannot burn the bill.
+
+00:32:08.167 --> 00:32:12.923
+Take a look at this diagram from the book
+on The bill, and where a unit goes. It
+
+00:32:12.923 --> 00:32:17.857
+traces the flow starting at One retrieval
+request, moving through Query embedding —
+
+00:32:17.857 --> 00:32:22.613
+0.13 percent, and ending at Set a length
+ceiling per route. Notice how each step
+
+00:32:22.613 --> 00:32:24.397
+connects directly to the next.
+
+00:32:34.900 --> 00:32:40.472
+Take a look at this diagram from the book
+on Three settings of one workload. It
+
+00:32:40.472 --> 00:32:45.903
+traces the flow starting at No controls —
+750.0 a day, 22,500 a month, moving
+
+00:32:45.903 --> 00:32:51.616
+through 30 percent cache hits — 525.0 a
+day, 15,750 a month, and ending at A hard
+
+00:32:51.616 --> 00:32:57.400
+cap in front of the call does. Notice how
+each step connects directly to the next.
+
+00:33:07.900 --> 00:33:13.953
+Take a look at this diagram from the book
+on A hard cap against a soft alert. It
+
+00:33:13.953 --> 00:33:20.384
+traces the flow starting at Six hours of a
+runaway — 2.1 2.1 60 380 880 975.8, moving
+
+00:33:20.384 --> 00:33:26.664
+through No limit — 2300.0 spent, run ends
+in hour 6, and ending at 222.1 percent of
+
+00:33:26.664 --> 00:33:32.490
+the budget, already gone. Notice how each
+step connects directly to the next.
+
+00:33:43.000 --> 00:33:47.342
+Take a look at this diagram from the book
+on 29.10 Cost Considerations. It traces
+
+00:33:47.342 --> 00:33:51.577
+the flow starting at The cap trips, moving
+through Is a person waiting for this
+
+00:33:51.577 --> 00:33:55.652
+answer?, and ending at Log the level and
+tell a person. Notice how each step
+
+00:33:55.652 --> 00:33:57.260
+connects directly to the next.
+
+00:34:07.767 --> 00:34:13.135
+Take a look at this diagram from the book
+on 29.10 Cost Considerations. It traces
+
+00:34:13.135 --> 00:34:18.504
+the flow starting at Runaway from 21 — 00
+UTC — 50 units every 15 minutes, moving
+
+00:34:18.504 --> 00:34:23.872
+through UTC calendar day — 400.0 in six
+hours, and ending at Calendar day for the
+
+00:34:23.872 --> 00:34:29.307
+report, rolling or hourly for. Notice how
+each step connects directly to the next.
+
+00:34:40.133 --> 00:34:44.843
+Stop runaway bills before they happen with
+an estimate-reserve-settle budget guard.
+
+00:34:46.000 --> 00:34:51.042
+How does an estimate-reserve-settle budget
+guard stop accidental cost blowups on a
+
+00:34:51.042 --> 00:34:52.210
+shared AI platform?
+
+00:34:59.600 --> 00:35:03.385
+By estimating worst-case cost and
+reserving quota before the call runs, then
+
+00:35:03.385 --> 00:35:07.070
+settling actual tokens afterward. Runaway
+retry loops hit the hard ceiling
+
+00:35:07.070 --> 00:35:09.610
+immediately instead of blowing up the
+monthly bill.
+
+00:35:10.800 --> 00:35:15.628
+Section 29.11 eliminates quiet duplicate
+waste from double-clicks and retries. Key
+
+00:35:15.628 --> 00:35:20.338
+every request so in-flight duplicates
+coalesce onto one model call and immediate
+
+00:35:20.338 --> 00:35:22.340
+replays receive the stored answer.
+
+00:35:23.133 --> 00:35:28.127
+Coalesce in-flight duplicates and cache
+short-window idempotency keys so identical
+
+00:35:28.127 --> 00:35:29.223
+requests pay once.
+
+00:35:39.733 --> 00:35:44.577
+Take a look at this diagram from the book
+on 29.11 Request Deduplication at Scale.
+
+00:35:44.577 --> 00:35:49.126
+It traces the flow starting at A request
+needs a key, moving through Does the
+
+00:35:49.126 --> 00:35:53.261
+client send its own id for each
+operation?, and ending at Hit or wait.
+
+00:35:53.261 --> 00:35:56.273
+Notice how each step connects directly to
+the next.
+
+00:36:06.767 --> 00:36:11.882
+Take a look at this diagram from the book
+on 29.11 Request Deduplication at Scale.
+
+00:36:11.882 --> 00:36:17.122
+It traces the flow starting at Copy A at 0
+ms, moving through Read then write — both
+
+00:36:17.122 --> 00:36:22.175
+read first, and ending at One model call,
+B gets A's answer. Notice how each step
+
+00:36:22.175 --> 00:36:24.047
+connects directly to the next.
+
+00:36:34.533 --> 00:36:39.266
+Take a look at this diagram from the book
+on 29.11 Request Deduplication at Scale.
+
+00:36:39.266 --> 00:36:43.883
+It traces the flow starting at 1 second —
+11 model calls, 1 served from storage,
+
+00:36:43.883 --> 00:36:48.557
+moving through 10 seconds — 10 calls, 2
+served, and ending at A lifetime near the
+
+00:36:48.557 --> 00:36:52.943
+client's retry schedule. Notice how each
+step connects directly to the next.
+
+00:37:03.767 --> 00:37:07.984
+Coalesce concurrent duplicates so double-
+clicks and client retries never pay for
+
+00:37:07.984 --> 00:37:08.817
+two model calls.
+
+00:37:09.967 --> 00:37:14.687
+Section 29.12 builds graceful degradation
+for the afternoon a provider slows down or
+
+00:37:14.687 --> 00:37:19.295
+fails one call in three. Convert rolling
+error windows into degradation levels and
+
+00:37:19.295 --> 00:37:22.217
+circuit breakers with clear hold and
+recovery rules.
+
+00:37:23.033 --> 00:37:27.478
+Design explicit degradation levels and
+circuit breakers so your system bends
+
+00:37:27.478 --> 00:37:28.823
+under provider outages.
+
+00:37:39.333 --> 00:37:43.821
+Take a look at this diagram from the book
+on 29.12 Graceful Degradation Under Load.
+
+00:37:43.821 --> 00:37:48.308
+It traces the flow starting at Level 0 —
+full service, moving through Level 1, over
+
+00:37:48.308 --> 00:37:52.741
+10 percent — the fast tier, and ending at
+Gives up freshness. Notice how each step
+
+00:37:52.741 --> 00:37:54.363
+connects directly to the next.
+
+00:38:04.867 --> 00:38:10.089
+Take a look at this diagram from the book
+on 29.12 Graceful Degradation Under Load.
+
+00:38:10.089 --> 00:38:15.123
+It traces the flow starting at Error rate
+is over a trigger, moving through What
+
+00:38:15.123 --> 00:38:20.220
+kind of failure is it?, and ending at Log
+the level and tell a person. Notice how
+
+00:38:20.220 --> 00:38:22.737
+each step connects directly to the next.
+
+00:38:33.233 --> 00:38:37.912
+Take a look at this diagram from the book
+on The breaker: closed, open, half-open.
+
+00:38:37.912 --> 00:38:42.420
+It traces the flow starting at Closed —
+calls go through, moving through Open —
+
+00:38:42.420 --> 00:38:46.813
+refuse without calling, and ending at
+Failures are counted after the retries.
+
+00:38:46.813 --> 00:38:49.723
+Notice how each step connects directly to
+the next.
+
+00:39:00.233 --> 00:39:05.445
+Take a look at this diagram from the book
+on 29.12 Graceful Degradation Under Load.
+
+00:39:05.445 --> 00:39:10.406
+It traces the flow starting at Provider
+down, seconds 2 to 70, a call a second,
+
+00:39:10.406 --> 00:39:15.179
+moving through Open 10 s — 11 dead calls,
+first success at 76, and ending at
+
+00:39:15.179 --> 00:39:20.139
+Escalate the wait and add jitter. Notice
+how each step connects directly to the
+
+00:39:20.139 --> 00:39:20.453
+next.
+
+00:39:30.967 --> 00:39:36.143
+Take a look at this diagram from the book
+on 29.12 Graceful Degradation Under Load.
+
+00:39:36.143 --> 00:39:40.570
+It traces the flow starting at Forty
+windows, 12 of them over the first
+
+00:39:40.570 --> 00:39:45.684
+trigger, moving through Step up, hold down
+— 6 changes, 28 degraded, 16 stale, and
+
+00:39:45.684 --> 00:39:50.735
+ending at Spike — on time, 17 degraded.
+Notice how each step connects directly to
+
+00:39:50.735 --> 00:39:51.297
+the next.
+
+00:40:02.133 --> 00:40:06.381
+Systems should bend, not break—wire
+rolling error windows to degradation
+
+00:40:06.381 --> 00:40:08.033
+levels and circuit breakers.
+
+00:40:09.200 --> 00:40:14.457
+Section 29.13 introduces architectural
+fitness functions—automated CI gates that
+
+00:40:14.457 --> 00:40:19.845
+verify quality, latency, cost, and safety
+invariants on every deploy candidate and
+
+00:40:19.845 --> 00:40:22.210
+only advance the baseline on a pass.
+
+00:40:23.000 --> 00:40:27.104
+Protect your architecture from silent
+drift with automated fitness functions in
+
+00:40:27.104 --> 00:40:27.260
+CI.
+
+00:40:37.767 --> 00:40:42.582
+Take a look at this diagram from the book
+on What a fitness function is, and what it
+
+00:40:42.582 --> 00:40:47.341
+replaces. It traces the flow starting at
+Unit test checks behaviour, moving through
+
+00:40:47.341 --> 00:40:51.813
+Input X gives output Y, and ending at
+Blocks the deploy that moved the number.
+
+00:40:51.813 --> 00:40:54.737
+Notice how each step connects directly to
+the next.
+
+00:41:05.233 --> 00:41:09.313
+Take a look at this diagram from the book
+on 29.13 Fitness Functions for AI
+
+00:41:09.313 --> 00:41:13.883
+Architecture. It traces the flow starting
+at Eight fitness functions, moving through
+
+00:41:13.883 --> 00:41:18.071
+Ceilings — stay under, and ending at
+cross-tenant leaks. Notice how each step
+
+00:41:18.071 --> 00:41:19.703
+connects directly to the next.
+
+00:41:30.200 --> 00:41:36.114
+Take a look at this diagram from the book
+on The drift rule, and what a ceiling
+
+00:41:36.114 --> 00:41:42.103
+alone lets through. It traces the flow
+starting at d1 2.1 s ship, moving through
+
+00:41:42.103 --> 00:41:48.092
+d2 2.4 s up 14 percent, ship, and ending
+at A ceiling alone ships d3, d4 and d5.
+
+00:41:48.092 --> 00:41:51.910
+Notice how each step connects directly to
+the next.
+
+00:42:02.400 --> 00:42:07.567
+Take a look at this diagram from the book
+on What a bound needs besides a number. It
+
+00:42:07.567 --> 00:42:12.672
+traces the flow starting at What failure
+rate does the bound claim?, moving through
+
+00:42:12.672 --> 00:42:17.593
+59 clean probes 3 units a deploy, and
+ending at Gate can name the guilty deploy.
+
+00:42:17.593 --> 00:42:20.730
+Notice how each step connects directly to
+the next.
+
+00:42:31.233 --> 00:42:35.724
+Take a look at this diagram from the book
+on 29.13 Fitness Functions for AI
+
+00:42:35.724 --> 00:42:40.395
+Architecture. It traces the flow starting
+at Can it be measured before traffic
+
+00:42:40.395 --> 00:42:45.365
+moves?, moving through Dashboard line plus
+an objective on live traffic, and ending
+
+00:42:45.365 --> 00:42:49.736
+at Make it a gate and write the bound
+down. Notice how each step connects
+
+00:42:49.736 --> 00:42:50.993
+directly to the next.
+
+00:43:01.833 --> 00:43:07.220
+Architecture erodes silently unless
+automated fitness functions guard every
+
+00:43:07.220 --> 00:43:08.513
+release candidate.
+
+00:43:09.667 --> 00:43:13.996
+How do rolling error-rate windows and
+circuit breakers work together to achieve
+
+00:43:13.996 --> 00:43:15.147
+graceful degradation?
+
+00:43:22.533 --> 00:43:27.133
+Rolling error windows trigger explicit
+degradation levels—like smaller models or
+
+00:43:27.133 --> 00:43:31.561
+cached fallbacks—while circuit breakers
+open to protect failing providers and
+
+00:43:31.561 --> 00:43:33.113
+probe before closing again.
+
+00:43:34.300 --> 00:43:38.995
+Section 29.14 goes beyond regression gates
+to discover what actually improves the
+
+00:43:38.995 --> 00:43:43.574
+system. Thompson-sampling multi-armed
+bandits steer live traffic toward winning
+
+00:43:43.574 --> 00:43:47.690
+prompt or model variants while obeying
+clear stopping and safety rules.
+
+00:43:48.500 --> 00:43:52.613
+Use Thompson-sampling bandits with
+explicit stopping rules to prove which
+
+00:43:52.613 --> 00:43:54.360
+variants truly improve quality.
+
+00:44:04.867 --> 00:44:10.109
+Take a look at this diagram from the book
+on The expected path, and why the kit
+
+00:44:10.109 --> 00:44:15.551
+takes it. It traces the flow starting at
+Fixed split one third to each arm, moving
+
+00:44:15.551 --> 00:44:20.860
+through 126.7 expected successes lost in
+2000 requests, and ending at 17.4 lost,
+
+00:44:20.860 --> 00:44:26.169
+but best arm shown best at only 0.862.
+Notice how each step connects directly to
+
+00:44:26.169 --> 00:44:26.767
+the next.
+
+00:44:37.267 --> 00:44:42.640
+Take a look at this diagram from the book
+on Figure F12: three variants, three
+
+00:44:42.640 --> 00:44:47.944
+policies, twenty blocks. It traces the
+flow starting at Block 1 33.3 percent,
+
+00:44:47.944 --> 00:44:52.904
+moving through Block 2 64.6 percent, and
+ending at Block 20 95.5 percent
+
+00:44:52.904 --> 00:44:57.727
+probability 0.955. Notice how each step
+connects directly to the next.
+
+00:45:08.233 --> 00:45:13.651
+Take a look at this diagram from the book
+on The reward is the experiment. It traces
+
+00:45:13.651 --> 00:45:18.295
+the flow starting at Same Thompson
+sampler, same 3 prompt styles, moving
+
+00:45:18.295 --> 00:45:23.261
+through Reward — ticket verified correct
+by a reviewer, and ending at 1,191.6
+
+00:45:23.261 --> 00:45:27.969
+correct answers 101.7 below an equal
+split. Notice how each step connects
+
+00:45:27.969 --> 00:45:29.323
+directly to the next.
+
+00:45:39.833 --> 00:45:44.883
+Take a look at this diagram from the book
+on 29.14 Multi-Armed Bandit for LLM A/B
+
+00:45:44.883 --> 00:45:49.745
+Testing. It traces the flow starting at Is
+a fixed split required or certainty
+
+00:45:49.745 --> 00:45:54.795
+paramount?, moving through Fixed split
+with the sample size committed, and ending
+
+00:45:54.795 --> 00:45:59.782
+at Thompson sampling, the default. Notice
+how each step connects directly to the
+
+00:45:59.782 --> 00:46:00.093
+next.
+
+00:46:10.933 --> 00:46:15.668
+Fitness gates catch regressions; Thompson-
+sampling bandits prove improvements while
+
+00:46:15.668 --> 00:46:17.133
+minimizing wasted traffic.
+
+00:46:18.300 --> 00:46:22.977
+Section 29.15 tests the chapter's
+principles against three production case
+
+00:46:22.977 --> 00:46:27.843
+studies—3,200-millisecond document Q&A,
+15-millisecond recommendations, and a
+
+00:46:27.843 --> 00:46:32.772
+198-millisecond fraud screen against a
+200-millisecond budget—proving why LLMs
+
+00:46:32.772 --> 00:46:35.490
+belong only where language is truly
+needed.
+
+00:46:36.300 --> 00:46:41.240
+Ask whether each box truly needs
+language—keep millisecond hot paths
+
+00:46:41.240 --> 00:46:43.710
+deterministic and move LLMs async.
+
+00:46:54.200 --> 00:46:59.653
+Take a look at this diagram from the book
+on Figure F13: calls avoided and the hot
+
+00:46:59.653 --> 00:47:04.906
+path. It traces the flow starting at Model
+on every event — one call per event,
+
+00:47:04.906 --> 00:47:10.426
+moving through Question answering 200,000
+events a day, and ending at 300,000 calls
+
+00:47:10.426 --> 00:47:15.280
+97.0 percent avoided. Notice how each step
+connects directly to the next.
+
+00:47:25.767 --> 00:47:32.340
+Take a look at this diagram from the book
+on What a single hot-path number hides. It
+
+00:47:32.340 --> 00:47:38.208
+traces the flow starting at 1,000
+payments, moving through Trained scorer 8
+
+00:47:38.208 --> 00:47:44.468
+ms each, and ending at p50 is 8 ms, mean
+13.7 ms, p99 is 198 ms. Notice how each
+
+00:47:44.468 --> 00:47:47.207
+step connects directly to the next.
+
+00:47:57.700 --> 00:48:02.345
+Take a look at this diagram from the book
+on Where the model sits in Maya's
+
+00:48:02.345 --> 00:48:07.486
+classifier. It traces the flow starting at
+Reflex — model in all six boxes of every
+
+00:48:07.486 --> 00:48:12.504
+ticket, moving through 14,400,000 calls a
+month 720,000 units, and ending at Lint
+
+00:48:12.504 --> 00:48:17.583
+flags nothing; 73.5 percent fewer calls.
+Notice how each step connects directly to
+
+00:48:17.583 --> 00:48:18.140
+the next.
+
+00:48:28.633 --> 00:48:33.194
+Take a look at this diagram from the book
+on 29.15 Production Case Studies. It
+
+00:48:33.194 --> 00:48:37.755
+traces the flow starting at Same order of
+size in volume, budget, error cost?,
+
+00:48:37.755 --> 00:48:42.433
+moving through Re-derive the placement
+from your numbers, and ending at Copy the
+
+00:48:42.433 --> 00:48:46.993
+decision, not the numbers. Notice how each
+step connects directly to the next.
+
+00:48:57.833 --> 00:49:02.406
+The sharpest architectural skill is
+knowing where not to put an LLM—protect
+
+00:49:02.406 --> 00:49:04.113
+tight millisecond hot paths.
+
+00:49:05.267 --> 00:49:09.545
+What is the difference between an
+architectural fitness function and a
+
+00:49:09.545 --> 00:49:11.807
+Thompson-sampling multi-armed bandit?
+
+00:49:19.200 --> 00:49:23.256
+Fitness functions are automated CI gates
+that block regressions before deploy,
+
+00:49:23.256 --> 00:49:27.260
+whereas Thompson-sampling bandits test
+live variants online and shift traffic
+
+00:49:27.260 --> 00:49:28.040
+toward winners.
+
+00:49:29.233 --> 00:49:34.801
+Section 29.16 elevates the latency budget
+into a formal design tool. Because stage
+
+00:49:34.801 --> 00:49:40.233
+variances compound at the tail, combine
+full stage distributions—not averages—to
+
+00:49:40.233 --> 00:49:43.763
+verify that end-to-end p95 and p99 meet
+your target.
+
+00:49:44.567 --> 00:49:48.905
+Design latency budgets from stage
+distributions and tail percentiles so your
+
+00:49:48.905 --> 00:49:50.447
+p99 promise actually holds.
+
+00:50:00.933 --> 00:50:06.972
+Take a look at this diagram from the book
+on 29.16 The Latency Budget as a Design
+
+00:50:06.972 --> 00:50:12.861
+Tool: Percentiles, Queues and the. It
+traces the flow starting at Add the stage
+
+00:50:12.861 --> 00:50:19.123
+labels, moving through Five p50 values add
+to 1315 ms, and ending at Too high by 605
+
+00:50:19.123 --> 00:50:23.223
+ms. Notice how each step connects directly
+to the next.
+
+00:50:33.733 --> 00:50:39.651
+Take a look at this diagram from the book
+on The tail belongs to one stage. It
+
+00:50:39.651 --> 00:50:45.644
+traces the flow starting at 100 requests,
+moving through 50 take 1200 ms in the
+
+00:50:45.644 --> 00:50:51.638
+model, and ending at 5 finish after 9000
+ms — all over 5000 ms. Notice how each
+
+00:50:51.638 --> 00:50:54.293
+step connects directly to the next.
+
+00:51:04.800 --> 00:51:10.202
+Take a look at this diagram from the book
+on 29.16 The Latency Budget as a Design
+
+00:51:10.202 --> 00:51:15.270
+Tool: Percentiles, Queues and the. It
+traces the flow starting at A request,
+
+00:51:15.270 --> 00:51:20.672
+moving through Answered from the cache?,
+and ending at The p99 is unchanged — the
+
+00:51:20.672 --> 00:51:25.740
+tail sits in the misses. Notice how each
+step connects directly to the next.
+
+00:51:36.233 --> 00:51:41.444
+Take a look at this diagram from the book
+on 29.16 The Latency Budget as a Design
+
+00:51:41.444 --> 00:51:46.333
+Tool: Percentiles, Queues and the. It
+traces the flow starting at Model call
+
+00:51:46.333 --> 00:51:51.544
+starts, moving through Done within 3500
+ms?, and ending at Cost — 5 percent get a
+
+00:51:51.544 --> 00:51:55.983
+different answer. Notice how each step
+connects directly to the next.
+
+00:52:06.500 --> 00:52:12.225
+Take a look at this diagram from the book
+on 29.16 The Latency Budget as a Design
+
+00:52:12.225 --> 00:52:17.666
+Tool: Percentiles, Queues and the. It
+traces the flow starting at Utilisation
+
+00:52:17.666 --> 00:52:23.532
+0.50 wait 2.0 s, moving through 0.70 wait
+4.7 s, and ending at Each step costs more
+
+00:52:23.532 --> 00:52:28.550
+wait than the last. Notice how each step
+connects directly to the next.
+
+00:52:39.033 --> 00:52:43.543
+Take a look at this diagram from the book
+on 29.16 The Latency Budget as a Design
+
+00:52:43.543 --> 00:52:47.830
+Tool: Percentiles, Queues and the. It
+traces the flow starting at Do you have
+
+00:52:47.830 --> 00:52:52.116
+end-to-end traces of the real path?,
+moving through Read the percentiles from
+
+00:52:52.116 --> 00:52:56.125
+the traces, and ending at Add the
+distributions exactly. Notice how each
+
+00:52:56.125 --> 00:52:58.073
+step connects directly to the next.
+
+00:53:08.900 --> 00:53:13.486
+Never budget a system on averages—model
+stage distributions so your tail latency
+
+00:53:13.486 --> 00:53:14.460
+holds under load.
+
+00:53:15.633 --> 00:53:20.591
+Section 29.17 engineers reliability by
+design. Turn your availability SLO into a
+
+00:53:20.591 --> 00:53:25.673
+monthly error budget, wire fallback chains
+and regional redundancy to meet it, and
+
+00:53:25.673 --> 00:53:29.143
+enforce a clear policy when error budget
+burns too fast.
+
+00:53:29.933 --> 00:53:33.827
+Pair every availability SLO with a
+fallback chain and an enforceable error-
+
+00:53:33.827 --> 00:53:34.553
+budget policy.
+
+00:53:45.067 --> 00:53:51.257
+Take a look at this diagram from the book
+on Parts in series multiply. It traces the
+
+00:53:51.257 --> 00:53:57.153
+flow starting at Five parts in series —
+344.8 minutes down, moving through Model
+
+00:53:57.153 --> 00:54:02.975
+provider 216.0 min, 62.5 percent, and
+ending at Halving the provider's failures
+
+00:54:02.975 --> 00:54:07.987
+saves 107.7 min. Notice how each step
+connects directly to the next.
+
+00:54:18.500 --> 00:54:24.401
+Take a look at this diagram from the book
+on 29.17 Reliability by Design: SLOs,
+
+00:54:24.401 --> 00:54:30.301
+Error Budgets, Fallback Chains and. It
+traces the flow starting at One provider
+
+00:54:30.301 --> 00:54:36.052
+259.0 min down, moving through Two
+providers 44.3 min down, and ending at The
+
+00:54:36.052 --> 00:54:41.430
+third saves 1.1 min. Notice how each step
+connects directly to the next.
+
+00:54:51.933 --> 00:54:57.751
+Take a look at this diagram from the book
+on An error budget turns an objective into
+
+00:54:57.751 --> 00:55:03.361
+minutes. It traces the flow starting at
+Budget — 216.0 minutes, moving through i1
+
+00:55:03.361 --> 00:55:08.832
+— 40.0 used cumulative 18.5 percent, and
+ending at Graduated policy — fixes and
+
+00:55:08.832 --> 00:55:13.403
+canaries only. Notice how each step
+connects directly to the next.
+
+00:55:23.900 --> 00:55:28.689
+Take a look at this diagram from the book
+on Regions that survive the loss of one.
+
+00:55:28.689 --> 00:55:33.653
+It traces the flow starting at Two regions
+100 percent extra capacity, moving through
+
+00:55:33.653 --> 00:55:38.092
+Normal use under 40 percent to leave
+survivors at 80, and ending at A region
+
+00:55:38.092 --> 00:55:42.414
+run at 60 percent is over the knee with
+two. Notice how each step connects
+
+00:55:42.414 --> 00:55:43.640
+directly to the next.
+
+00:55:54.133 --> 00:55:58.705
+Take a look at this diagram from the book
+on 29.17 Reliability by Design: SLOs,
+
+00:55:58.705 --> 00:56:03.046
+Error Budgets, Fallback Chains and. It
+traces the flow starting at Does one
+
+00:56:03.046 --> 00:56:07.676
+region with a provider chain meet it?,
+moving through Stay in one region — chain
+
+00:56:07.676 --> 00:56:12.132
+and optional parts, and ending at Two
+regions, each able to carry everything.
+
+00:56:12.132 --> 00:56:15.083
+Notice how each step connects directly to
+the next.
+
+00:56:25.600 --> 00:56:30.320
+Take a look at this diagram from the book
+on 29.17 Reliability by Design: SLOs,
+
+00:56:30.320 --> 00:56:34.981
+Error Budgets, Fallback Chains and. It
+traces the flow starting at Do you have
+
+00:56:34.981 --> 00:56:40.060
+the incident history of this path?, moving
+through Compute downtime from the history,
+
+00:56:40.060 --> 00:56:44.840
+not the model, and ending at Multiply the
+parts and write the budget. Notice how
+
+00:56:44.840 --> 00:56:47.230
+each step connects directly to the next.
+
+00:56:58.067 --> 00:57:02.482
+Reliability is math plus policy: set an
+SLO, size the error budget, wire
+
+00:57:02.482 --> 00:57:04.567
+fallbacks, and enforce burn rules.
+
+00:57:05.733 --> 00:57:11.385
+What is the LLM placement rule from
+Section 29.15, and how does it apply to a
+
+00:57:11.385 --> 00:57:13.513
+200-millisecond fraud screen?
+
+00:57:20.900 --> 00:57:25.505
+Only put an LLM on the synchronous path if
+language reasoning is required and fits
+
+00:57:25.505 --> 00:57:30.054
+the budget. Tight 200-millisecond fraud
+screens or 15-millisecond recommendations
+
+00:57:30.054 --> 00:57:33.480
+belong on fast deterministic models, with
+LLMs running async.
+
+00:57:34.667 --> 00:57:39.351
+Section 29.18 maps the cost-quality
+frontier with routing and cascades. Route
+
+00:57:39.351 --> 00:57:44.036
+by difficulty first and cascade on low
+confidence second—while auditing small
+
+00:57:44.036 --> 00:57:47.017
+models closely for high-confidence wrong
+answers.
+
+00:57:47.800 --> 00:57:51.408
+Route by difficulty, cascade on
+confidence, and audit small tiers for
+
+00:57:51.408 --> 00:57:52.610
+overconfident mistakes.
+
+00:58:03.100 --> 00:58:08.796
+Take a look at this diagram from the book
+on 29.18 Model Routing and Cascades: The
+
+00:58:08.796 --> 00:58:14.632
+Cost-Quality Frontier. It traces the flow
+starting at Twenty requests, six policies,
+
+00:58:14.632 --> 00:58:20.119
+moving through Always large 19 of 20,
+200.0 units, and ending at Cascade at 0.9
+
+00:58:20.119 --> 00:58:25.260
+19 of 20, 170.0 units. Notice how each
+step connects directly to the next.
+
+00:58:35.767 --> 00:58:41.353
+Take a look at this diagram from the book
+on 29.18 Model Routing and Cascades: The
+
+00:58:41.353 --> 00:58:47.076
+Cost-Quality Frontier. It traces the flow
+starting at Four frontier policies, moving
+
+00:58:47.076 --> 00:58:52.663
+through Always small 10 of 20, 20 units,
+and ending at Always large — 19 of 20 for
+
+00:58:52.663 --> 00:58:57.637
+200 units, dominated. Notice how each step
+connects directly to the next.
+
+00:59:08.133 --> 00:59:12.586
+Take a look at this diagram from the book
+on Routing by difficulty is only as good
+
+00:59:12.586 --> 00:59:16.875
+as the label. It traces the flow starting
+at Difficulty label off by one level,
+
+00:59:16.875 --> 00:59:21.219
+moving through Hard requests reach the
+small tier, and ending at Shows up on the
+
+00:59:21.219 --> 00:59:24.313
+bill. Notice how each step connects
+directly to the next.
+
+00:59:34.800 --> 00:59:39.838
+Take a look at this diagram from the book
+on A cascade reads the model's own
+
+00:59:39.838 --> 00:59:45.141
+confidence. It traces the flow starting at
+Small tier answers with a confidence,
+
+00:59:45.141 --> 00:59:50.245
+moving through Confidence at or above
+0.90?, and ending at 19 of 20 for 170.0
+
+00:59:50.245 --> 00:59:54.090
+units. Notice how each step connects
+directly to the next.
+
+01:00:04.600 --> 01:00:10.408
+Take a look at this diagram from the book
+on A confidence is a sort key and not a
+
+01:00:10.408 --> 01:00:16.216
+probability. It traces the flow starting
+at 20 small-tier answers, moving through
+
+01:00:16.216 --> 01:00:22.025
+0.80 and above — 9 requests, stated 0.89,
+right 77.8, and ending at Yet 89 of 100
+
+01:00:22.025 --> 01:00:27.905
+right-wrong pairs are ordered correctly.
+Notice how each step connects directly to
+
+01:00:27.905 --> 01:00:28.550
+the next.
+
+01:00:39.067 --> 01:00:43.614
+Take a look at this diagram from the book
+on The price of a wrong answer picks the
+
+01:00:43.614 --> 01:00:47.994
+policy. It traces the flow starting at
+What does one wrong answer cost?, moving
+
+01:00:47.994 --> 01:00:52.652
+through Always small — 20 to 70 units, and
+ending at The price is a business number,
+
+01:00:52.652 --> 01:00:56.257
+set by class. Notice how each step
+connects directly to the next.
+
+01:01:06.767 --> 01:01:11.754
+Take a look at this diagram from the book
+on 29.18 Model Routing and Cascades: The
+
+01:01:11.754 --> 01:01:16.742
+Cost-Quality Frontier. It traces the flow
+starting at Do the tiers differ a lot in
+
+01:01:16.742 --> 01:01:21.547
+cost?, moving through Use one tier; skip
+the router, and ending at Route, audit
+
+01:01:21.547 --> 01:01:26.353
+both ways, and gate every change. Notice
+how each step connects directly to the
+
+01:01:26.353 --> 01:01:26.657
+next.
+
+01:01:37.500 --> 01:01:41.072
+Push the cost-quality frontier with
+difficulty routing and confidence
+
+01:01:41.072 --> 01:01:43.350
+cascades—and watch for overconfident
+misses.
+
+01:01:44.500 --> 01:01:48.829
+Section 29.19 treats evaluation as
+architecture, not an afterthought. Pair
+
+01:01:48.829 --> 01:01:53.392
+noise-aware offline release gates with
+continuous online quality sampling, and
+
+01:01:53.392 --> 01:01:56.200
+feed every live failure back into your
+gold set.
+
+01:01:57.000 --> 01:02:00.917
+Wire noise-aware offline gates and live
+quality sampling directly into your
+
+01:02:00.917 --> 01:02:02.170
+production architecture.
+
+01:02:12.667 --> 01:02:18.207
+Take a look at this diagram from the book
+on Why a fixed floor lets a real drop
+
+01:02:18.207 --> 01:02:23.608
+through. It traces the flow starting at
+Baseline 0.862 mean of 5 runs, moving
+
+01:02:23.608 --> 01:02:29.149
+through c1 0.861 floor pass, gate pass,
+and ending at Baseline stays 0.871 line
+
+01:02:29.149 --> 01:02:33.287
+0.8653. Notice how each step connects
+directly to the next.
+
+01:02:43.800 --> 01:02:49.310
+Take a look at this diagram from the book
+on 29.19 Evaluation Gates and Online
+
+01:02:49.310 --> 01:02:54.607
+Quality as Architecture. It traces the
+flow starting at Spread of one run —
+
+01:02:54.607 --> 01:03:00.399
+0.0028, moving through One run a side fall
+of 0.0099 to catch, and ending at Write
+
+01:03:00.399 --> 01:03:06.050
+runs and cost in the record. Notice how
+each step connects directly to the next.
+
+01:03:16.533 --> 01:03:21.938
+Take a look at this diagram from the book
+on Two gates, two clocks. It traces the
+
+01:03:21.938 --> 01:03:26.942
+flow starting at Offline gate frozen
+golden set, moving through Acts before
+
+01:03:26.942 --> 01:03:32.080
+users minutes, can block, and ending at
+Misses — a fast harm, a rate with few
+
+01:03:32.080 --> 01:03:36.083
+samples. Notice how each step connects
+directly to the next.
+
+01:03:46.600 --> 01:03:50.941
+Take a look at this diagram from the book
+on Where the gates sit, and what refuses
+
+01:03:50.941 --> 01:03:54.912
+them. It traces the flow starting at
+Commit, moving through Golden-set gate
+
+01:03:54.912 --> 01:03:59.147
+blocks the merge, and ending at Freeze
+changes repair the cause. Notice how each
+
+01:03:59.147 --> 01:04:01.000
+step connects directly to the next.
+
+01:04:11.500 --> 01:04:16.245
+Take a look at this diagram from the book
+on 29.19 Evaluation Gates and Online
+
+01:04:16.245 --> 01:04:21.051
+Quality as Architecture. It traces the
+flow starting at Is the metric exact and
+
+01:04:21.051 --> 01:04:25.613
+deterministic?, moving through Fixed
+bound, no spread needed, and ending at
+
+01:04:25.613 --> 01:04:30.662
+Noise-aware gate with a pinned reference.
+Notice how each step connects directly to
+
+01:04:30.662 --> 01:04:31.210
+the next.
+
+01:04:42.033 --> 01:04:47.450
+Evaluation is architecture: pair noise-
+aware offline gates with continuous online
+
+01:04:47.450 --> 01:04:48.573
+quality sampling.
+
+01:04:49.733 --> 01:04:54.994
+Section 29.20 puts security and EU AI Act
+obligations at the front of system design.
+
+01:04:54.994 --> 01:04:59.441
+Residency, zero retention, human
+oversight, and audit trails physically
+
+01:04:59.441 --> 01:05:04.013
+change the architecture diagram—so guard
+the drawing before build begins.
+
+01:05:04.800 --> 01:05:09.296
+Treat security and EU AI Act obligations
+as upfront design inputs that shape the
+
+01:05:09.296 --> 01:05:10.420
+architecture itself.
+
+01:05:20.933 --> 01:05:25.445
+Take a look at this diagram from the book
+on Data classes and the boundary, figure
+
+01:05:25.445 --> 01:05:29.626
+F6. It traces the flow starting at A
+request with fields, moving through Any
+
+01:05:29.626 --> 01:05:34.138
+field with no class?, and ending at Clouds
+that pass may carry it. Notice how each
+
+01:05:34.138 --> 01:05:36.063
+step connects directly to the next.
+
+01:05:46.567 --> 01:05:51.501
+Take a look at this diagram from the book
+on Containment and tenancy as compliance
+
+01:05:51.501 --> 01:05:56.134
+inputs, figure F7. It traces the flow
+starting at 7 injections arrive, moving
+
+01:05:56.134 --> 01:06:00.887
+through Signature list catches 4, and
+ending at 2 harmless inputs blocked — i6,
+
+01:06:00.887 --> 01:06:04.257
+i12. Notice how each step connects
+directly to the next.
+
+01:06:14.767 --> 01:06:20.641
+Take a look at this diagram from the book
+on 29.20 Security, Compliance and the EU
+
+01:06:20.641 --> 01:06:26.371
+AI Act as Design Inputs. It traces the
+flow starting at Today 3 Nov 2026, moving
+
+01:06:26.371 --> 01:06:32.389
+through 1 Dec 2026, day 28 stand-alone, 12
+months, and ending at 2 Aug 2028, day 638
+
+01:06:32.389 --> 01:06:37.117
+embedded date. Notice how each step
+connects directly to the next.
+
+01:06:47.633 --> 01:06:51.681
+Take a look at this diagram from the book
+on A person and a log, from the first
+
+01:06:51.681 --> 01:06:55.730
+request. It traces the flow starting at
+Request arrives, moving through Set the
+
+01:06:55.730 --> 01:06:59.573
+class from the fields it carries, and
+ending at Record — id, tenant, class,
+
+01:06:59.573 --> 01:07:03.313
+route, tier, verdict. Notice how each step
+connects directly to the next.
+
+01:07:13.800 --> 01:07:18.584
+Take a look at this diagram from the book
+on 29.20 Security, Compliance and the EU
+
+01:07:18.584 --> 01:07:23.192
+AI Act as Design Inputs. It traces the
+flow starting at Can the request carry a
+
+01:07:23.192 --> 01:07:27.918
+restricted field?, moving through All four
+questions, person route, full log, and
+
+01:07:27.918 --> 01:07:32.585
+ending at Light record and the public-
+class path. Notice how each step connects
+
+01:07:32.585 --> 01:07:33.810
+directly to the next.
+
+01:07:44.633 --> 01:07:49.320
+Compliance isn't post-launch paperwork—it
+is a design input that physically shapes
+
+01:07:49.320 --> 01:07:50.463
+your system diagram.
+
+01:07:51.633 --> 01:07:57.109
+In a routing-and-cascade architecture, why
+must small-tier models be audited for
+
+01:07:57.109 --> 01:07:58.683
+high-confidence errors?
+
+01:08:06.100 --> 01:08:10.692
+Because cascades only escalate low-
+confidence answers. If a small model is
+
+01:08:10.692 --> 01:08:15.773
+confidently wrong on hard tickets, those
+mistakes slip right past escalation unless
+
+01:08:15.773 --> 01:08:17.120
+you audit calibration.
+
+01:08:18.333 --> 01:08:24.445
+Section 29.21 delivers Friday's System
+Design ADR—condensing twenty sections of
+
+01:08:24.445 --> 01:08:30.402
+capacity math, fault handling, SLOs,
+cascades, and compliance into one signed
+
+01:08:30.402 --> 01:08:32.723
+page that scripts can enforce.
+
+01:08:33.533 --> 01:08:38.834
+Seal the design with one signed System
+Design ADR that automation can check
+
+01:08:38.834 --> 01:08:39.753
+continuously.
+
+01:08:50.267 --> 01:08:55.269
+Take a look at this diagram from the book
+on 29.21 The System Design Decision
+
+01:08:55.269 --> 01:09:00.597
+Record: From Evidence to an ADR. It traces
+the flow starting at Ten review checks,
+
+01:09:00.597 --> 01:09:05.469
+moving through Read by a sign-off
+criterion — seven, and ending at A design
+
+01:09:05.469 --> 01:09:10.732
+can fail them and the page still ships.
+Notice how each step connects directly to
+
+01:09:10.732 --> 01:09:11.317
+the next.
+
+01:09:21.800 --> 01:09:27.234
+Take a look at this diagram from the book
+on 29.21 The System Design Decision
+
+01:09:27.234 --> 01:09:33.092
+Record: From Evidence to an ADR. It traces
+the flow starting at d6 — passes 7 of 10
+
+01:09:33.092 --> 01:09:38.667
+checks, moving through Seven kit criteria
+meet 7 of 7, and ending at cost at 10
+
+01:09:38.667 --> 01:09:42.760
+times. Notice how each step connects
+directly to the next.
+
+01:09:53.267 --> 01:09:58.025
+Take a look at this diagram from the book
+on 29.21 The System Design Decision
+
+01:09:58.025 --> 01:10:02.906
+Record: From Evidence to an ADR. It traces
+the flow starting at A choice in the
+
+01:10:02.906 --> 01:10:07.788
+design, moving through Is there an option
+that lost, in writing?, and ending at
+
+01:10:07.788 --> 01:10:12.669
+Record it, and re-measure the nearest flip
+first. Notice how each step connects
+
+01:10:12.669 --> 01:10:13.967
+directly to the next.
+
+01:10:24.467 --> 01:10:29.062
+Take a look at this diagram from the book
+on 29.21 The System Design Decision
+
+01:10:29.062 --> 01:10:34.015
+Record: From Evidence to an ADR. It traces
+the flow starting at Thirteen conditions
+
+01:10:34.015 --> 01:10:38.729
+with owners and tests, moving through Any
+launch condition open?, and ending at
+
+01:10:38.729 --> 01:10:42.907
+Semantic layer on. Notice how each step
+connects directly to the next.
+
+01:10:53.400 --> 01:10:58.104
+Take a look at this diagram from the book
+on 29.21 The System Design Decision
+
+01:10:58.104 --> 01:11:03.297
+Record: From Evidence to an ADR. It traces
+the flow starting at Can the owner undo it
+
+01:11:03.297 --> 01:11:08.490
+in a minute?, moving through A line in the
+repository with the flip value, and ending
+
+01:11:08.490 --> 01:11:13.377
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+01:11:13.377 --> 01:11:14.660
+directly to the next.
+
+01:11:25.500 --> 01:11:30.880
+End every system design with one signed
+ADR whose invariants scripts can enforce.
+
+01:11:32.033 --> 01:11:37.671
+What's New in 2025–2026 separates
+permanent system-design laws like Little's
+
+01:11:37.671 --> 01:11:43.976
+law and error budgets from dated 2025–2026
+regulatory and platform records checked on
+
+01:11:43.976 --> 01:11:45.163
+3 November 2026.
+
+01:11:45.967 --> 01:11:50.808
+Anchor your design on permanent laws and
+keep every external quota and legal date
+
+01:11:50.808 --> 01:11:51.287
+stamped.
+
+01:12:01.800 --> 01:12:07.208
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:12:07.208 --> 01:12:12.420
+flow starting at A claim about a rule, a
+date or a product, moving through Did I
+
+01:12:12.420 --> 01:12:17.371
+open the page on the check day?, and
+ending at Adopt the habit and write the
+
+01:12:17.371 --> 01:12:21.020
+day. Notice how each step connects
+directly to the next.
+
+01:12:31.533 --> 01:12:37.001
+Take a look at this diagram from the book
+on The EU AI Act calendar moved. It traces
+
+01:12:37.001 --> 01:12:42.144
+the flow starting at Earlier edition — 2
+Aug 2026 for high-risk systems, moving
+
+01:12:42.144 --> 01:12:46.765
+through Superseded by the Omnibus
+(Documented, and ending at Reread the
+
+01:12:46.765 --> 01:12:51.907
+dates each quarter and write the day.
+Notice how each step connects directly to
+
+01:12:51.907 --> 01:12:52.493
+the next.
+
+01:13:03.000 --> 01:13:08.964
+Take a look at this diagram from the book
+on Security risks: names with an edition.
+
+01:13:08.964 --> 01:13:14.642
+It traces the flow starting at EU Omnibus
+dates, moving through 29.20 and F17 —
+
+01:13:14.642 --> 01:13:20.534
+dates as arithmetic, and ending at 29.9 —
+names with edition. Notice how each step
+
+01:13:20.534 --> 01:13:22.690
+connects directly to the next.
+
+01:13:33.200 --> 01:13:38.239
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+01:13:38.239 --> 01:13:43.400
+flow starting at Earlier What's New — five
+groups of claims, moving through Agent and
+
+01:13:43.400 --> 01:13:48.378
+context claims — Unverified, watched, and
+ending at Kept as habits — name the day,
+
+01:13:48.378 --> 01:13:52.810
+name the page, label. Notice how each step
+connects directly to the next.
+
+01:14:03.633 --> 01:14:08.852
+Trust Little's law permanently, and always
+verify dated cloud quotas and regulatory
+
+01:14:08.852 --> 01:14:09.543
+milestones.
+
+01:14:10.700 --> 01:14:14.875
+From the Principal Architect's
+perspective, review every design in seven
+
+01:14:14.875 --> 01:14:19.167
+checks: number labels, capacity size,
+workload shape, fault survival, safe
+
+01:14:19.167 --> 01:14:22.530
+change mechanisms, compliance binding, and
+the signed ADR.
+
+01:14:23.333 --> 01:14:29.329
+Audit every design in seven steps: labels,
+size, shape, survival, change, binding,
+
+01:14:29.329 --> 01:14:30.133
+and record.
+
+01:14:40.633 --> 01:14:45.507
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+01:14:45.507 --> 01:14:49.911
+traces the flow starting at Earlier
+perspective — the tools, moving through
+
+01:14:49.911 --> 01:14:54.785
+Reworked here — 29.21 and F17, and ending
+at A page that can be refused. Notice how
+
+01:14:54.785 --> 01:14:57.133
+each step connects directly to the next.
+
+01:15:07.633 --> 01:15:12.347
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+01:15:12.347 --> 01:15:17.118
+and what the page grants. It traces the
+flow starting at A design decision, moving
+
+01:15:17.118 --> 01:15:21.307
+through Is it a setting undone in
+minutes?, and ending at Approve with a
+
+01:15:21.307 --> 01:15:24.973
+dated redo. Notice how each step connects
+directly to the next.
+
+01:15:35.800 --> 01:15:40.337
+Start every design review by checking
+which numbers were measured versus
+
+01:15:40.337 --> 01:15:43.110
+hoped—then verify size, shape, and
+survival.
+
+01:15:44.267 --> 01:15:49.556
+Chapter 29 includes 30 interview questions
+across five levels, six each—Q1 through
+
+01:15:49.556 --> 01:15:54.845
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+01:15:54.845 --> 01:15:58.457
+modes, and metrics for Principal-level AI
+system design.
+
+01:15:59.600 --> 01:16:04.825
+Thirty L1-to-L5 questions train you to
+lead with capacity math, pattern fit,
+
+01:16:04.825 --> 01:16:06.750
+fault recovery, and metrics.
+
+01:16:07.933 --> 01:16:12.250
+Every figure Maya carries to Friday's
+review comes from runnable offline
+
+01:16:12.250 --> 01:16:16.986
+toys—modeling workloads, stage latencies,
+component limits, injected incidents,
+
+01:16:16.986 --> 01:16:19.503
+Thompson bandits, and confidence cascades.
+
+01:16:20.300 --> 01:16:25.436
+Run the deterministic system-design toys
+locally to test every capacity, fault, and
+
+01:16:25.436 --> 01:16:26.550
+cascade trade-off.
+
+01:16:37.033 --> 01:16:41.619
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:16:41.619 --> 01:16:45.929
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+01:16:45.929 --> 01:16:50.349
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+01:16:50.349 --> 01:16:52.283
+step connects directly to the next.
+
+01:17:02.767 --> 01:17:07.189
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+01:17:07.189 --> 01:17:11.399
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+01:17:11.399 --> 01:17:15.448
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+01:17:15.448 --> 01:17:17.047
+connects directly to the next.
+
+01:17:27.867 --> 01:17:32.100
+Run the local design toys to prove your
+capacity, tail budgets, and degradation
+
+01:17:32.100 --> 01:17:33.387
+ladders before building.
+
+01:17:34.567 --> 01:17:39.093
+Chapter 29 closes at Priya's Friday
+review: an AI system is ready only when
+
+01:17:39.093 --> 01:17:44.042
+its owner knows which numbers are measured
+versus hoped, what happens at ten times
+
+01:17:44.042 --> 01:17:48.207
+the users, and how it survives when the
+provider slows down or fails.
+
+01:17:49.000 --> 01:17:52.205
+Carry this complete system design
+blueprint into Chapter 30 to build the
+
+01:17:52.205 --> 01:17:53.630
+production model gateway itself.
+
+01:18:04.133 --> 01:18:09.626
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:18:09.626 --> 01:18:15.188
+starting at Five constraints of AI system
+design, moving through Token cost 29.3,
+
+01:18:15.188 --> 01:18:20.543
+29.5, 29.10, and ending at Bind them in
+one page — 29.21. Notice how each step
+
+01:18:20.543 --> 01:18:22.603
+connects directly to the next.
+
+01:18:33.100 --> 01:18:37.873
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+01:18:37.873 --> 01:18:42.531
+starting at Label the number — measured,
+declared, hoped, moving through Find the
+
+01:18:42.531 --> 01:18:47.017
+first thing that breaks, and ending at
+Launch day is no longer the first test.
+
+01:18:47.017 --> 01:18:49.950
+Notice how each step connects directly to
+the next.
+
+01:19:00.767 --> 01:19:06.740
+Close Chapter 29 ready for 10x load and
+bad days: label numbers, size honestly,
+
+01:19:06.740 --> 01:19:09.387
+survive faults, and automate gates.
+
+01:19:10.567 --> 01:19:15.667
+Why should security, residency, and EU AI
+Act requirements be treated as upfront
+
+01:19:15.667 --> 01:19:19.237
+system-design inputs rather than post-
+launch paperwork?
+
+01:19:26.633 --> 01:19:31.231
+Because residency, zero retention, human
+oversight, and audit trails physically
+
+01:19:31.231 --> 01:19:35.247
+change the boxes in your diagram.
+Designing them in upfront is clean;
+
+01:19:35.247 --> 01:19:37.633
+retrofitting them after launch is costly.
+
+01:19:38.833 --> 01:19:43.509
+Appendix 29A preserves the earlier first
+edition of Chapter 29—featuring Priya
+
+01:19:43.509 --> 01:19:48.004
+Raman and a launch-day support chatbot
+collapse—word for word as historical
+
+01:19:48.004 --> 01:19:48.603
+reference.
+
+01:19:49.733 --> 01:19:53.816
+Appendix 29A keeps the Priya Raman first
+edition whole—build current designs from
+
+01:19:53.816 --> 01:19:54.673
+the main chapter.
+
+01:19:55.833 --> 01:20:00.882
+Appendix 29B timestamps all reference
+pages and legislative trackers to 3
+
+01:20:00.882 --> 01:20:05.723
+November 2026 with clear Documented,
+Secondary, and Unverified labels.
+
+01:20:06.867 --> 01:20:11.726
+Appendix 29B dates every reference to 3
+November 2026—always verify live pages
+
+01:20:11.726 --> 01:20:13.097
+before signing an ADR.
+
+01:20:14.267 --> 01:20:19.322
+Lock Chapter 29 in with D-E-S-I-G-N:
+Derive capacity and walls, Engineer shape
+
+01:20:19.322 --> 01:20:24.702
+and placement, Survive faults and spikes,
+Iterate with gates and bandits, Guarantee
+
+01:20:24.702 --> 01:20:29.628
+tails and SLOs, and Nail compliance
+upfront. Picture a Principal Architect's
+
+01:20:29.628 --> 01:20:35.008
+blueprint board starting with Little's law
+capacity math and dated 10x limits: pick
+
+01:20:35.008 --> 01:20:40.258
+sync, stream, queue, or batch, version
+every cache hit, keep LLMs off millisecond
+
+01:20:40.258 --> 01:20:45.054
+hot paths, deduplicate retries, guard
+budgets pre-flight, wire degradation
+
+01:20:45.054 --> 01:20:49.851
+ladders and circuit breakers, block
+regressions with CI fitness functions,
+
+01:20:49.851 --> 01:20:54.971
+discover winners with Thompson bandits,
+budget tail distributions and SLO error
+
+01:20:54.971 --> 01:21:00.027
+budgets, calibrate cascades, and feed
+security and EU AI Act obligations right
+
+01:21:00.027 --> 01:21:03.527
+into the diagram before signing one System
+Design ADR.
+
+01:21:04.133 --> 01:21:09.515
+Close your eyes and say D-E-S-I-G-N
+back—Derive capacity and walls, Engineer
+
+01:21:09.515 --> 01:21:15.110
+shape and placement, Survive faults and
+spikes, Iterate with gates and bandits,
+
+01:21:15.110 --> 01:21:20.916
+Guarantee tails and SLOs, Nail compliance
+upfront—and remember: label every number
+
+01:21:20.916 --> 01:21:23.253
+and prove survival before launch.
