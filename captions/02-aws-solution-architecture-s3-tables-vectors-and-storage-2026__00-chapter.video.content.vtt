@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.033
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.16
+
+00:00:06.033 --> 00:00:11.567
+S3 Tables, S3 Vectors and the 2026 Storage
+Additions. We cover all sections and
+
+00:00:11.567 --> 00:00:17.380
+diagrams in this chapter, key trade-offs,
+recall checks, and a closing memory hook.
+
+00:00:17.867 --> 00:00:22.118
+Wednesday afternoon of the third week
+brought Maya Chen two requests that looked
+
+00:00:22.118 --> 00:00:26.211
+unrelated and turned out to be the same
+decision . The task from the director
+
+00:00:26.211 --> 00:00:30.356
+Priya in the story so far was that the
+platform team settle two data questions
+
+00:00:30.356 --> 00:00:33.067
+before the architecture review board met
+on Friday.
+
+00:00:33.867 --> 00:00:38.427
+Walk through this diagram: process flow:
+which kind of bucket a new dataset belongs
+
+00:00:38.427 --> 00:00:42.823
+in, decided by how it will be read. Trace
+how each step connects directly to the
+
+00:00:42.823 --> 00:00:44.417
+chapter's design constraints.
+
+00:00:55.267 --> 00:00:59.138
+The first came from the analysts of
+Helios, the fictional order platform of
+
+00:00:59.138 --> 00:01:03.217
+the owner's books; every Helios figure in
+this section is a teaching composite.
+
+00:01:04.400 --> 00:01:08.654
+Walk through this diagram: worked example:
+what a stream of small commits does to a
+
+00:01:08.654 --> 00:01:12.754
+table, with and without compaction. Trace
+how each step connects directly to the
+
+00:01:12.754 --> 00:01:14.240
+chapter's design constraints.
+
+00:01:24.733 --> 00:01:29.152
+Walk through this diagram: memory aid: the
+four decisions a table bucket asks for at
+
+00:01:29.152 --> 00:01:33.518
+creation, and which of them can be undone.
+Trace how each step connects directly to
+
+00:01:33.518 --> 00:01:35.253
+the chapter's design constraints.
+
+00:01:45.767 --> 00:01:49.870
+Walk through this diagram: worked example:
+retrieval for a Helios search box with a
+
+00:01:49.870 --> 00:01:53.727
+vector bucket as the store, and where each
+piece is owned. Trace how each step
+
+00:01:53.727 --> 00:01:56.397
+connects directly to the chapter's design
+constraints.
+
+00:02:06.900 --> 00:02:11.013
+Walk through this diagram: decision: the
+question that sends a corpus to a vector
+
+00:02:11.013 --> 00:02:15.024
+bucket, a search engine or a database.
+Trace how each step connects directly to
+
+00:02:15.024 --> 00:02:16.700
+the chapter's design constraints.
+
+00:02:27.533 --> 00:02:31.319
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:31.319 --> 00:02:32.823
+failure modes before moving on.
+
+00:02:34.000 --> 00:02:38.365
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:38.365 --> 00:02:39.470
+Plain-English first?
+
+00:02:46.867 --> 00:02:50.676
+Wednesday afternoon of the third week
+brought Maya Chen two requests that looked
+
+00:02:50.676 --> 00:02:53.057
+unrelated and turned out to be the same
+decision .
+
+00:02:54.267 --> 00:02:58.488
+The three blocks below call no AWS service
+and are labelled by what they prove. The
+
+00:02:58.488 --> 00:03:02.607
+first is the kit's own figure, pasted with
+its comments, and it must print the F9
+
+00:03:02.607 --> 00:03:04.387
+lines of the expected-figures file.
+
+00:03:05.533 --> 00:03:10.088
+The other two reuse the kit's Declared
+constants and add Declared numbers of
+
+00:03:10.088 --> 00:03:14.763
+their own; every price is absent and every
+rate is a Declared teaching number.
+
+00:03:15.933 --> 00:03:21.103
+Decide the bucket type by how the data
+will be read: files, rows by SQL, nearest
+
+00:03:21.103 --> 00:03:25.884
+neighbours, or one-zone speed. For tables,
+say what the service takes over
+
+00:03:25.884 --> 00:03:30.989
+(compaction, snapshots, unreferenced
+files, all on by default and configurable)
+
+00:03:30.989 --> 00:03:36.029
+and what the team keeps (partitioning,
+commit rate, format version, retention,
+
+00:03:36.029 --> 00:03:39.583
+permissions, the storage class that cannot
+be changed).
+
+00:03:40.733 --> 00:03:45.217
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:45.217 --> 00:03:46.933
+failure modes before moving on.
+
+00:03:48.100 --> 00:03:52.930
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:52.930 --> 00:03:54.440
+focus on / what to avoid?
+
+00:04:01.833 --> 00:04:06.692
+Decide the bucket type by how the data
+will be read: files, rows by SQL, nearest
+
+00:04:06.692 --> 00:04:08.513
+neighbours, or one-zone speed.
+
+00:04:09.700 --> 00:04:14.003
+Close the page and answer from memory.
+Name the four bucket types and say which
+
+00:04:14.003 --> 00:04:16.400
+question about a dataset chooses among
+them.
+
+00:04:17.533 --> 00:04:21.823
+State what a table bucket does by default
+for a table, at which level each operation
+
+00:04:21.823 --> 00:04:24.733
+runs, and what it cannot change after a
+table is created.
+
+00:04:25.900 --> 00:04:31.225
+Lock 2.16 S3 Tables, S3 Vectors and the
+2026 Storage Additions in with the memory
+
+00:04:31.225 --> 00:04:36.484
+hook T, V, S, A. T stands for Tables:
+clarify the core workload requirements and
+
+00:04:36.484 --> 00:04:41.875
+boundaries. V stands for Vectors: compare
+the architectural trade-offs and failure
+
+00:04:41.875 --> 00:04:47.200
+modes. S stands for Storage: trace the
+end-to-end request and data flow. A stands
+
+00:04:47.200 --> 00:04:51.670
+for Additions: validate reliability,
+security, and cost assumptions.
+
+00:04:52.267 --> 00:04:56.696
+Close your eyes and say T, V, S, A back to
+yourself before moving to the next
+
+00:04:56.696 --> 00:04:57.157
+chapter.

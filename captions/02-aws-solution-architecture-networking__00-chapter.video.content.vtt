@@ -1,0 +1,234 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.524
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.11
+
+00:00:06.524 --> 00:00:12.853
+Networking on AWS: VPCs, Subnets, Routing,
+Gateways and the Mis-Configured NACL. We
+
+00:00:12.853 --> 00:00:18.877
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:18.877 --> 00:00:20.860
+and a closing memory hook.
+
+00:00:21.367 --> 00:00:25.858
+Tuesday afternoon of the third week found
+Maya Chen with the compute question
+
+00:00:25.858 --> 00:00:30.699
+answered and a new one open . The week's
+task, from the director Priya in the story
+
+00:00:30.699 --> 00:00:35.657
+so far, was to bring Helios, the fictional
+order platform of these books, onto an AWS
+
+00:00:35.657 --> 00:00:40.440
+design that the team could defend in front
+of the architecture review board and in
+
+00:00:40.440 --> 00:00:41.257
+the AWS exams.
+
+00:00:42.067 --> 00:00:46.544
+Walk through this diagram: process flow:
+how one customer request travels through
+
+00:00:46.544 --> 00:00:50.799
+the Helios network, and where each control
+sits. Trace how each step connects
+
+00:00:50.799 --> 00:00:53.287
+directly to the chapter's design
+constraints.
+
+00:01:04.133 --> 00:01:09.234
+Helios now had a place to run, containers
+on the cluster that section 2.9 chose and
+
+00:01:09.234 --> 00:01:11.753
+functions where section 2.5 allowed them.
+
+00:01:12.933 --> 00:01:17.464
+Walk through this diagram: memory aid: the
+prefix ladder and what each rung is for.
+
+00:01:17.464 --> 00:01:21.503
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:32.000 --> 00:01:36.644
+Walk through this diagram: decision: which
+firewall answers which question. Trace how
+
+00:01:36.644 --> 00:01:40.140
+each step connects directly to the
+chapter's design constraints.
+
+00:01:50.633 --> 00:01:55.071
+Walk through this diagram: decision: which
+way to join two networks, by how much you
+
+00:01:55.071 --> 00:01:59.139
+want to expose. Trace how each step
+connects directly to the chapter's design
+
+00:01:59.139 --> 00:01:59.773
+constraints.
+
+00:02:10.267 --> 00:02:14.870
+Walk through this diagram: worked example:
+the order in which to check why instance A
+
+00:02:14.870 --> 00:02:19.148
+cannot reach instance B. Trace how each
+step connects directly to the chapter's
+
+00:02:19.148 --> 00:02:20.177
+design constraints.
+
+00:02:30.667 --> 00:02:35.073
+Walk through this diagram: worked example:
+centralised egress for many VPCs through
+
+00:02:35.073 --> 00:02:39.480
+one inspection point. Trace how each step
+connects directly to the chapter's design
+
+00:02:39.480 --> 00:02:40.117
+constraints.
+
+00:02:50.933 --> 00:02:55.469
+Rules are two-way doors: a security group
+rule, a route, a DNS record with a short
+
+00:02:55.469 --> 00:03:00.116
+time to live, a load balancer listener can
+be changed in minutes and rolled back the
+
+00:03:00.116 --> 00:03:00.613
+same way.
+
+00:03:01.767 --> 00:03:06.187
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:06.187 --> 00:03:07.307
+Plain-English first?
+
+00:03:14.700 --> 00:03:18.681
+Tuesday afternoon of the third week found
+Maya Chen with the compute question
+
+00:03:18.681 --> 00:03:20.180
+answered and a new one open .
+
+00:03:21.367 --> 00:03:27.272
+The code of this section has six jobs, and
+nothing in it calls AWS. The first block
+
+00:03:27.272 --> 00:03:33.248
+reproduces the shared kit's figure F6, so
+that the usable-address table, the subnets
+
+00:03:33.248 --> 00:03:36.877
+of a /16 and the NAT saving are not taken
+on trust.
+
+00:03:38.000 --> 00:03:42.609
+The second carves a Declared Helios VPC
+into nine subnets by hand, checks that
+
+00:03:42.609 --> 00:03:46.923
+none overlap or fall outside the block,
+and tests whether a cluster's pod
+
+00:03:46.923 --> 00:03:47.750
+addresses fit.
+
+00:03:48.933 --> 00:03:53.588
+Learn that a subnet's character is its
+route table, that a security group
+
+00:03:53.588 --> 00:03:58.625
+remembers and a network ACL does not, and
+that the ephemeral port range is why.
+
+00:03:58.625 --> 00:04:03.279
+Learn the prefix ladder and the five
+reserved addresses, and size cluster
+
+00:04:03.279 --> 00:04:05.383
+subnets by pods and not by nodes.
+
+00:04:06.533 --> 00:04:11.027
+Learn the four ways to join networks by
+how much each exposes, and the mesh
+
+00:04:11.027 --> 00:04:13.303
+arithmetic that makes a hub necessary.
+
+00:04:14.467 --> 00:04:18.970
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:18.970 --> 00:04:20.377
+focus on / what to avoid?
+
+00:04:27.767 --> 00:04:31.921
+Learn that a subnet's character is its
+route table, that a security group
+
+00:04:31.921 --> 00:04:36.417
+remembers and a network ACL does not, and
+that the ephemeral port range is why.
+
+00:04:37.633 --> 00:04:41.907
+Close the page and answer from memory.
+What decides whether a subnet is public,
+
+00:04:41.907 --> 00:04:45.423
+and what is the effect of the auto-assign
+public address setting?
+
+00:04:46.567 --> 00:04:54.253
+How many addresses of each subnet are
+reserved, and what are the usable counts
+
+00:04:54.253 --> 00:05:00.757
+for /16, /20, /24, /26 and /28 in F6
+(65,531; 4,091; 251; 59; 11)?
+
+00:05:01.933 --> 00:05:07.398
+Lock 2.11 Networking on AWS: VPCs,
+Subnets, Routing, Gateways and the Mis-
+
+00:05:07.398 --> 00:05:13.602
+Configured NACL in with the memory hook N,
+V, S, R. N stands for Networking: clarify
+
+00:05:13.602 --> 00:05:19.288
+the core workload requirements and
+boundaries. V stands for Vpcs: compare the
+
+00:05:19.288 --> 00:05:24.827
+architectural trade-offs and failure
+modes. S stands for Subnets: trace the
+
+00:05:24.827 --> 00:05:30.514
+end-to-end request and data flow. R stands
+for Routing: validate reliability,
+
+00:05:30.514 --> 00:05:32.803
+security, and cost assumptions.
+
+00:05:33.400 --> 00:05:37.920
+Close your eyes and say N, V, S, R back to
+yourself before moving to the next
+
+00:05:37.920 --> 00:05:38.390
+chapter.

@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.096
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.26
+
+00:00:06.096 --> 00:00:11.762
+Security on AWS: Shared Responsibility,
+Detection, Protection and Zero Trust. We
+
+00:00:11.762 --> 00:00:17.358
+cover all sections and diagrams in this
+chapter, key trade-offs, recall checks,
+
+00:00:17.358 --> 00:00:19.200
+and a closing memory hook.
+
+00:00:19.700 --> 00:00:24.141
+Maya Chen's Thursday of the third week
+began with a pair of folders on her desk
+
+00:00:24.141 --> 00:00:27.570
+and a request from Priya, the director,
+relayed in narration.
+
+00:00:28.367 --> 00:00:33.390
+Walk through this diagram: process flow:
+from a request at the edge to a finding
+
+00:00:33.390 --> 00:00:38.601
+that a human acts on, and where each AWS
+control sits. Trace how each step connects
+
+00:00:38.601 --> 00:00:41.427
+directly to the chapter's design
+constraints.
+
+00:00:52.267 --> 00:00:55.959
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:55.959 --> 00:00:57.077
+modes before moving on.
+
+00:00:58.233 --> 00:01:02.652
+Walk through this diagram: memory aid: the
+shared responsibility line moves up the
+
+00:01:02.652 --> 00:01:07.125
+stack as the service becomes more managed.
+Trace how each step connects directly to
+
+00:01:07.125 --> 00:01:08.903
+the chapter's design constraints.
+
+00:01:19.400 --> 00:01:23.647
+Walk through this diagram: memory aid:
+envelope encryption, where the key that
+
+00:01:23.647 --> 00:01:28.003
+protects the data key never leaves KMS.
+Trace how each step connects directly to
+
+00:01:28.003 --> 00:01:29.800
+the chapter's design constraints.
+
+00:01:40.300 --> 00:01:44.535
+Walk through this diagram: memory aid:
+four exits an attacker can use to move
+
+00:01:44.535 --> 00:01:49.210
+data out, and the control that closes each
+one. Trace how each step connects directly
+
+00:01:49.210 --> 00:01:51.190
+to the chapter's design constraints.
+
+00:02:01.700 --> 00:02:06.116
+Walk through this diagram: worked example:
+tokenization keeps card numbers inside one
+
+00:02:06.116 --> 00:02:10.272
+small account and everything else sees
+only tokens. Trace how each step connects
+
+00:02:10.272 --> 00:02:12.610
+directly to the chapter's design
+constraints.
+
+00:02:23.100 --> 00:02:27.488
+Walk through this diagram: worked example:
+the three zero-trust layers and the single
+
+00:02:27.488 --> 00:02:31.463
+question each asks of a request. Trace how
+each step connects directly to the
+
+00:02:31.463 --> 00:02:32.960
+chapter's design constraints.
+
+00:02:43.800 --> 00:02:47.852
+The customer secures what they put in the
+cloud and how they configure it, which
+
+00:02:47.852 --> 00:02:50.840
+means data, identities, network rules and
+application code.
+
+00:02:52.000 --> 00:02:56.165
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:56.165 --> 00:02:57.220
+Plain-English first?
+
+00:03:04.633 --> 00:03:08.657
+Maya Chen's Thursday of the third week
+began with a pair of folders on her desk
+
+00:03:08.657 --> 00:03:11.763
+and a request from Priya, the director,
+relayed in narration.
+
+00:03:12.967 --> 00:03:17.989
+The code of this section has three jobs
+and nothing in it calls AWS. The first
+
+00:03:17.989 --> 00:03:23.268
+block reproduces the shared kit's figure
+F14, so that the claim that tuning trades
+
+00:03:23.268 --> 00:03:27.647
+triage hours against missed findings is a
+number and not an opinion.
+
+00:03:28.767 --> 00:03:32.766
+The second is a toy of envelope
+encryption, built only on the standard
+
+00:03:32.766 --> 00:03:37.451
+library hash function, that shows the one
+property an interviewer wants named: the
+
+00:03:37.451 --> 00:03:40.537
+key that protects the data key never
+touches the data.
+
+00:03:41.700 --> 00:03:46.314
+Focus on the questions an examiner
+converts into stems. Which layer fits the
+
+00:03:46.314 --> 00:03:51.354
+threat: the web application firewall for
+malicious requests, the shield service for
+
+00:03:51.354 --> 00:03:56.394
+floods, the network firewall for network-
+level and egress control, security groups
+
+00:03:56.394 --> 00:03:57.790
+for micro-segmentation.
+
+00:03:58.933 --> 00:04:03.613
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:03.613 --> 00:04:05.403
+failure modes before moving on.
+
+00:04:06.567 --> 00:04:11.435
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:11.435 --> 00:04:12.957
+focus on / what to avoid?
+
+00:04:20.367 --> 00:04:23.357
+Focus on the questions an examiner
+converts into stems.
+
+00:04:24.567 --> 00:04:28.881
+Close the page and answer from memory.
+What does AWS secure and what do you
+
+00:04:28.881 --> 00:04:33.541
+secure, and how does the line move between
+a virtual machine, a managed database,
+
+00:04:33.541 --> 00:04:35.267
+object storage and a function?
+
+00:04:36.400 --> 00:04:40.113
+Which eight layers does the earlier
+edition list in defence in depth, and
+
+00:04:40.113 --> 00:04:43.420
+which two controls would have caught the
+composite bucket breach?
+
+00:04:44.600 --> 00:04:49.589
+Lock 2.26 Security on AWS: Shared
+Responsibility, Detection, Protection and
+
+00:04:49.589 --> 00:04:54.978
+Zero Trust in with the memory hook S, S,
+R, D. S stands for Security: clarify the
+
+00:04:54.978 --> 00:04:59.967
+core workload requirements and boundaries.
+S stands for Shared: compare the
+
+00:04:59.967 --> 00:05:05.156
+architectural trade-offs and failure
+modes. R stands for Responsibility: trace
+
+00:05:05.156 --> 00:05:09.813
+the end-to-end request and data flow. D
+stands for Detection: validate
+
+00:05:09.813 --> 00:05:12.740
+reliability, security, and cost
+assumptions.
+
+00:05:13.333 --> 00:05:17.419
+Close your eyes and say S, S, R, D back to
+yourself before moving to the next
+
+00:05:17.419 --> 00:05:17.843
+chapter.

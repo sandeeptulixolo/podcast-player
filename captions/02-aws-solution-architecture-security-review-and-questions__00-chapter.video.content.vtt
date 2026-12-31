@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.871
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.27
+
+00:00:05.871 --> 00:00:11.515
+Security: Levels, Principal Review, What's
+New and Questions. We cover all sections
+
+00:00:11.515 --> 00:00:17.090
+and diagrams in this chapter, key trade-
+offs, recall checks, and a closing memory
+
+00:00:17.090 --> 00:00:17.430
+hook.
+
+00:00:17.933 --> 00:00:22.375
+By Thursday afternoon of the third week
+Maya Chen had the services, the design
+
+00:00:22.375 --> 00:00:26.531
+considerations and the scenarios of
+section 2.26 on one page, and, as the
+
+00:00:26.531 --> 00:00:31.086
+narration has it, Priya, the director, had
+asked for the second thing the review
+
+00:00:31.086 --> 00:00:33.933
+board would want. This section is that
+instrument.
+
+00:00:34.733 --> 00:00:38.771
+Walk through this diagram: process flow:
+how a security design moves from a
+
+00:00:38.771 --> 00:00:43.187
+question bank answer to a review verdict.
+Trace how each step connects directly to
+
+00:00:43.187 --> 00:00:44.963
+the chapter's design constraints.
+
+00:00:55.800 --> 00:00:59.301
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.301 --> 00:01:00.360
+modes before moving on.
+
+00:01:01.533 --> 00:01:05.475
+Walk through this diagram: worked example:
+the secure three-tier design, showing
+
+00:01:05.475 --> 00:01:09.072
+which group admits which tier and what
+stays private. Trace how each step
+
+00:01:09.072 --> 00:01:11.733
+connects directly to the chapter's design
+constraints.
+
+00:01:22.233 --> 00:01:26.661
+Walk through this diagram: memory aid: the
+three dimensions of a data perimeter, the
+
+00:01:26.661 --> 00:01:30.667
+question each asks and the policy type
+that enforces it. Trace how each step
+
+00:01:30.667 --> 00:01:33.513
+connects directly to the chapter's design
+constraints.
+
+00:01:44.000 --> 00:01:48.287
+Walk through this diagram: decision flow:
+the five sign-off criteria as a gate, with
+
+00:01:48.287 --> 00:01:52.420
+the red flags as automatic blockers. Trace
+how each step connects directly to the
+
+00:01:52.420 --> 00:01:53.900
+chapter's design constraints.
+
+00:02:04.733 --> 00:02:09.327
+The correct reasoning is a short, true
+statement, and the trap is a confident
+
+00:02:09.327 --> 00:02:13.563
+wrong one such as that AWS keeps you
+secure or that a NACL is stateful.
+
+00:02:14.733 --> 00:02:19.106
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:19.106 --> 00:02:20.213
+Plain-English first?
+
+00:02:27.600 --> 00:02:31.995
+By Thursday afternoon of the third week
+Maya Chen had the services, the design
+
+00:02:31.995 --> 00:02:36.109
+considerations and the scenarios of
+section 2.26 on one page, and, as the
+
+00:02:36.109 --> 00:02:38.250
+narration has it, Priya, the director.
+
+00:02:39.467 --> 00:02:44.117
+The code of this section has two jobs and
+nothing in it calls AWS. The first block
+
+00:02:44.117 --> 00:02:48.654
+takes the constants of the kit's figure
+F14, owned by section 2.26, and asks the
+
+00:02:48.654 --> 00:02:52.738
+question that section did not: what
+happens to the triage queue when the
+
+00:02:52.738 --> 00:02:55.347
+estate grows tenfold, with and without
+tuning.
+
+00:02:56.467 --> 00:03:00.729
+The second is a toy of the data perimeter
+of the L4 answer, which makes the
+
+00:03:00.729 --> 00:03:04.537
+correction about resource control policies
+checkable by running it.
+
+00:03:05.700 --> 00:03:10.307
+Focus on the habit of naming a level
+before answering and on the review script
+
+00:03:10.307 --> 00:03:14.972
+that sits above the answers: who is paged,
+which single mistake hurts, how each
+
+00:03:14.972 --> 00:03:19.638
+control fails and how a silent switch-off
+would be noticed. Focus on the three-
+
+00:03:19.638 --> 00:03:24.009
+dimension data perimeter and on which
+policy type reaches which dimension,
+
+00:03:24.009 --> 00:03:28.615
+including the correction that resource
+control policies protect your resources
+
+00:03:28.615 --> 00:03:32.100
+and do not stop your identities writing to
+foreign buckets.
+
+00:03:33.233 --> 00:03:37.978
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:37.978 --> 00:03:39.793
+failure modes before moving on.
+
+00:03:40.967 --> 00:03:45.614
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:45.614 --> 00:03:47.067
+focus on / what to avoid?
+
+00:03:54.467 --> 00:03:59.056
+Focus on the habit of naming a level
+before answering and on the review script
+
+00:03:59.056 --> 00:04:03.705
+that sits above the answers: who is paged,
+which single mistake hurts, how each
+
+00:04:03.705 --> 00:04:07.177
+control fails and how a silent switch-off
+would be noticed.
+
+00:04:08.367 --> 00:04:13.027
+Close the page and answer from memory.
+What does each of the five levels of the
+
+00:04:13.027 --> 00:04:16.507
+earlier edition test, and what is the
+typical trap at each?
+
+00:04:17.633 --> 00:04:21.522
+What are the six controls of the secure
+three-tier design that keep the database
+
+00:04:21.522 --> 00:04:23.563
+reachable only from the application group?
+
+00:04:24.733 --> 00:04:29.953
+Lock 2.27 Security: Levels, Principal
+Review, What's New and Questions in with
+
+00:04:29.953 --> 00:04:35.040
+the memory hook S, L, P, R. S stands for
+Security: clarify the core workload
+
+00:04:35.040 --> 00:04:40.528
+requirements and boundaries. L stands for
+Levels: compare the architectural trade-
+
+00:04:40.528 --> 00:04:45.614
+offs and failure modes. P stands for
+Principal: trace the end-to-end request
+
+00:04:45.614 --> 00:04:50.700
+and data flow. R stands for Review:
+validate reliability, security, and cost
+
+00:04:50.700 --> 00:04:51.503
+assumptions.
+
+00:04:52.100 --> 00:04:55.742
+Close your eyes and say S, L, P, R back to
+yourself before moving to the next
+
+00:04:55.742 --> 00:04:56.120
+chapter.

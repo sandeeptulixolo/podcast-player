@@ -1,0 +1,225 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.248
+Welcome to Cloud Solution Architecture
+Prep, 02-AWS-Solution-Architecture: 2.12
+
+00:00:06.248 --> 00:00:11.631
+Networking: Mistakes, Cross-Cloud
+Comparison, Enterprise Network, L5 Level
+
+00:00:11.631 --> 00:00:17.597
+and Questions. We cover all sections and
+diagrams in this chapter, key trade-offs,
+
+00:00:17.597 --> 00:00:20.580
+recall checks, and a closing memory hook.
+
+00:00:21.067 --> 00:00:25.933
+Tuesday evening of the third week was
+quiet on the platform floor, and Maya Chen
+
+00:00:25.933 --> 00:00:30.921
+spent it on the part of networking that no
+service page teaches . Section 2.11 had
+
+00:00:30.921 --> 00:00:35.727
+given her the pieces: addresses, subnets,
+routes, the two firewalls, endpoints,
+
+00:00:35.727 --> 00:00:39.377
+balancers, the edge, names and the ways of
+joining networks.
+
+00:00:40.167 --> 00:00:44.453
+Walk through this diagram: process flow:
+the order in which a Principal reviews a
+
+00:00:44.453 --> 00:00:48.792
+network design, from addresses to sign-
+off. Trace how each step connects directly
+
+00:00:48.792 --> 00:00:50.697
+to the chapter's design constraints.
+
+00:01:01.533 --> 00:01:05.630
+What she wanted now was the thing a
+Principal is paid for, which is to look at
+
+00:01:05.630 --> 00:01:09.253
+somebody else's design and say within ten
+minutes where it will fail.
+
+00:01:10.433 --> 00:01:14.533
+Walk through this diagram: memory aid: the
+fifteen mistakes sorted by the layer of
+
+00:01:14.533 --> 00:01:18.533
+the walk where an inspector finds them.
+Trace how each step connects directly to
+
+00:01:18.533 --> 00:01:20.183
+the chapter's design constraints.
+
+00:01:30.700 --> 00:01:34.267
+Walk through this diagram: memory aid:
+where a subnet lives is the first
+
+00:01:34.267 --> 00:01:37.983
+difference between the clouds. Trace how
+each step connects directly to the
+
+00:01:37.983 --> 00:01:39.420
+chapter's design constraints.
+
+00:01:49.933 --> 00:01:54.284
+Walk through this diagram: worked example:
+the enterprise hub with its spokes, shared
+
+00:01:54.284 --> 00:01:58.020
+services, inspection point and data
+centres. Trace how each step connects
+
+00:01:58.020 --> 00:02:00.323
+directly to the chapter's design
+constraints.
+
+00:02:10.833 --> 00:02:14.962
+Walk through this diagram: worked example:
+the network vending machine, from request
+
+00:02:14.962 --> 00:02:18.944
+to guarded network. Trace how each step
+connects directly to the chapter's design
+
+00:02:18.944 --> 00:02:19.533
+constraints.
+
+00:02:30.367 --> 00:02:34.167
+Where the earlier edition quoted an amount
+of money, the amount is not repeated.
+
+00:02:35.333 --> 00:02:39.451
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:39.451 --> 00:02:40.493
+Plain-English first?
+
+00:02:47.900 --> 00:02:51.608
+Tuesday evening of the third week was
+quiet on the platform floor, and Maya Chen
+
+00:02:51.608 --> 00:02:54.620
+spent it on the part of networking that no
+service page teaches .
+
+00:02:55.833 --> 00:03:00.400
+The code of this section has three jobs,
+and nothing in it calls AWS. The first
+
+00:03:00.400 --> 00:03:05.256
+block encodes the review walk as rules: it
+takes two Declared versions of the Helios
+
+00:03:05.256 --> 00:03:09.592
+network, a first draft and a revised
+design, fires the rules of the earlier
+
+00:03:09.592 --> 00:03:12.713
+edition's mistake table and review block
+against each.
+
+00:03:13.833 --> 00:03:17.652
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:17.652 --> 00:03:18.473
+before moving on.
+
+00:03:19.633 --> 00:03:24.024
+Learn the order of the walk, address plan,
+paths, firewalls, names and edge, then
+
+00:03:24.024 --> 00:03:28.468
+logs and cost, and rank findings by blast
+radius and reversibility so that you can
+
+00:03:28.468 --> 00:03:32.804
+name the one that blocks sign-off. Learn
+the fifteen mistakes as five layers and
+
+00:03:32.804 --> 00:03:34.213
+say the mechanism of each.
+
+00:03:35.333 --> 00:03:39.519
+Learn the three-step shape of a cross-
+cloud answer: the neutral idea, the three
+
+00:03:39.519 --> 00:03:42.553
+product names, the one difference that
+changes the design.
+
+00:03:43.733 --> 00:03:48.373
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:48.373 --> 00:03:49.823
+focus on / what to avoid?
+
+00:03:57.233 --> 00:04:01.855
+Learn the order of the walk, address plan,
+paths, firewalls, names and edge, then
+
+00:04:01.855 --> 00:04:06.533
+logs and cost, and rank findings by blast
+radius and reversibility so that you can
+
+00:04:06.533 --> 00:04:08.473
+name the one that blocks sign-off.
+
+00:04:09.667 --> 00:04:14.632
+Close the page and answer from memory. In
+what order does a Principal walk a network
+
+00:04:14.632 --> 00:04:19.301
+design, and which findings usually block
+sign-off (addresses, paths, firewalls,
+
+00:04:19.301 --> 00:04:22.907
+names and edge, logs and cost; one-way
+doors and open doors)?
+
+00:04:24.033 --> 00:04:28.033
+Name the five layers of the fifteen common
+mistakes and one mistake in each.
+
+00:04:29.200 --> 00:04:33.986
+Lock 2.12 Networking: Mistakes, Cross-
+Cloud Comparison, Enterprise Network, L5
+
+00:04:33.986 --> 00:04:38.832
+Level and Questions in with the memory
+hook N, M, C, C. N stands for Networking:
+
+00:04:38.832 --> 00:04:43.981
+clarify the core workload requirements and
+boundaries. M stands for Mistakes: compare
+
+00:04:43.981 --> 00:04:48.948
+the architectural trade-offs and failure
+modes. C stands for Cross: trace the end-
+
+00:04:48.948 --> 00:04:53.552
+to-end request and data flow. C stands for
+Comparison: validate reliability,
+
+00:04:53.552 --> 00:04:55.430
+security, and cost assumptions.
+
+00:04:56.033 --> 00:04:59.974
+Close your eyes and say N, M, C, C back to
+yourself before moving to the next
+
+00:04:59.974 --> 00:05:00.383
+chapter.
