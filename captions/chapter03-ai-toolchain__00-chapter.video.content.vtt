@@ -1,0 +1,2502 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.385
+Welcome to Chapter 3: The AI Engineering
+Toolchain. Across 22 sections and all 136
+
+00:00:06.385 --> 00:00:11.768
+book diagrams, we will walk through every
+core mechanism, failure mode, and
+
+00:00:11.768 --> 00:00:17.653
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.653 --> 00:00:17.940
+end.
+
+00:00:18.433 --> 00:00:22.995
+Chapter 3 opens with Maya Chen tasked with
+establishing one defensible AI toolchain
+
+00:00:22.995 --> 00:00:25.083
+standard before budget planning locks.
+
+00:00:25.900 --> 00:00:30.408
+Use this diagram to map each tool's
+responsibility and failure exit in 3.0 The
+
+00:00:30.408 --> 00:00:32.200
+Story That Frames This Chapter.
+
+00:00:42.700 --> 00:00:47.806
+Take a look at this diagram from the book
+on 3.0 The Story That Frames This Chapter.
+
+00:00:47.806 --> 00:00:52.609
+It traces the flow starting at Model a
+hosted API, moving through Orchestration
+
+00:00:52.609 --> 00:00:57.472
+LangChain chains AND raw API calls, and
+ending at November — relevance falls 78%
+
+00:00:57.472 --> 00:01:01.910
+to 61%, nine days to. Notice how each step
+connects directly to the next.
+
+00:01:12.400 --> 00:01:18.601
+Take a look at this diagram from the book
+on 3.0 The Story That Frames This Chapter.
+
+00:01:18.601 --> 00:01:24.507
+It traces the flow starting at Monday 3.1
+stack 3.2 OpenAI 3.3 Anthropic, Gemini
+
+00:01:24.507 --> 00:01:30.486
+3.4, moving through Tuesday 3.5 keys 3.6
+dev environment 3.7 versions, and ending
+
+00:01:30.486 --> 00:01:36.466
+at Weekend the decision record ADR-007.
+Notice how each step connects directly to
+
+00:01:36.466 --> 00:01:37.130
+the next.
+
+00:01:47.633 --> 00:01:52.406
+Take a look at this diagram from the book
+on 3.0 The Story That Frames This Chapter.
+
+00:01:52.406 --> 00:01:57.066
+It traces the flow starting at Two tools,
+one job — doubled operating cost, moving
+
+00:01:57.066 --> 00:02:00.987
+through Five-layer map, one owner per
+layer (3.1, and ending at Token
+
+00:02:00.987 --> 00:02:05.589
+arithmetic, caching, routing (3.10. Notice
+how each step connects directly to the
+
+00:02:05.589 --> 00:02:05.873
+next.
+
+00:02:16.367 --> 00:02:20.661
+Take a look at this diagram from the book
+on 3.0 The Story That Frames This Chapter.
+
+00:02:20.661 --> 00:02:24.751
+It traces the flow starting at A tool
+someone wants, moving through Which of the
+
+00:02:24.751 --> 00:02:28.687
+five layers?, and ending at Write the
+decision down — an ADR. Notice how each
+
+00:02:28.687 --> 00:02:30.477
+step connects directly to the next.
+
+00:02:40.967 --> 00:02:45.444
+Take a look at this diagram from the book
+on 3.0 The Story That Frames This Chapter.
+
+00:02:45.444 --> 00:02:49.868
+It traces the flow starting at NADIA — six
+tools, each in one layer, moving through
+
+00:02:49.868 --> 00:02:54.239
+audit — visit the five layers in order,
+and ending at OK] plan covers 14 sections;
+
+00:02:54.239 --> 00:02:58.397
+Data is owned by Chapters. Notice how each
+step connects directly to the next.
+
+00:03:09.233 --> 00:03:13.395
+Evaluate every toolchain layer by task
+fit, lock-in cost, and measured
+
+00:03:13.395 --> 00:03:14.643
+performance—not hype.
+
+00:03:15.800 --> 00:03:21.247
+The quick-reference table defines core
+toolchain terms from official provider
+
+00:03:21.247 --> 00:03:25.350
+SDKs to orchestration frameworks with
+plain-English hooks.
+
+00:03:26.500 --> 00:03:31.830
+Keep provider SDK terms sharp and avoid
+adopting deprecated client packages.
+
+00:03:33.000 --> 00:03:36.603
+The chapter diagrams present five
+Excalidraw views of the modern AI
+
+00:03:36.603 --> 00:03:39.830
+engineering stack with reading guides for
+durable structure.
+
+00:03:40.967 --> 00:03:45.221
+Read the five-layer stack diagram for
+boundaries and responsibilities rather
+
+00:03:45.221 --> 00:03:46.397
+than version numbers.
+
+00:03:47.567 --> 00:03:52.809
+Section 3.1 frames the AI stack like a
+newsroom: the model writes, orchestration
+
+00:03:52.809 --> 00:03:57.397
+edits, data grounds, and every pitched
+tool earns a recorded decision.
+
+00:03:58.200 --> 00:04:02.933
+Use this diagram to map each tool's
+responsibility and failure exit in 3.1 The
+
+00:04:02.933 --> 00:04:04.450
+Modern AI Stack Overview.
+
+00:04:14.933 --> 00:04:19.703
+Take a look at this diagram from the book
+on The five layers, one job each. It
+
+00:04:19.703 --> 00:04:24.840
+traces the flow starting at Caller app or
+user, moving through Serving API, gateway,
+
+00:04:24.840 --> 00:04:29.427
+containers, and ending at Operations
+traces, evals, cost, CI/CD. Notice how
+
+00:04:29.427 --> 00:04:31.873
+each step connects directly to the next.
+
+00:04:42.367 --> 00:04:46.367
+Take a look at this diagram from the book
+on Reading Nadia's whiteboard. It traces
+
+00:04:46.367 --> 00:04:50.271
+the flow starting at Nadia, Model one
+hosted API, moving through Maya, Model one
+
+00:04:50.271 --> 00:04:53.930
+adapter module, and ending at Maya,
+Operations trace in the adapter. Notice
+
+00:04:53.930 --> 00:04:56.077
+how each step connects directly to the
+next.
+
+00:05:06.567 --> 00:05:11.014
+Take a look at this diagram from the book
+on The request path, and the narrow waist.
+
+00:05:11.014 --> 00:05:14.879
+It traces the flow starting at User
+request, moving through Serving — API
+
+00:05:14.879 --> 00:05:19.168
+gateway auth and limits, and ending at
+Response to the user. Notice how each step
+
+00:05:19.168 --> 00:05:20.757
+connects directly to the next.
+
+00:05:31.267 --> 00:05:35.220
+Take a look at this diagram from the book
+on Abstraction layers: control against
+
+00:05:35.220 --> 00:05:39.173
+speed. It traces the flow starting at
+Application your classifier and its tests,
+
+00:05:39.173 --> 00:05:42.928
+moving through SDK or framework client
+library, orchestration, and ending at
+
+00:05:42.928 --> 00:05:46.782
+Infrastructure GPUs, cloud, network.
+Notice how each step connects directly to
+
+00:05:46.782 --> 00:05:47.227
+the next.
+
+00:05:57.733 --> 00:06:02.820
+Take a look at this diagram from the book
+on Deciding layer by layer, and in what
+
+00:06:02.820 --> 00:06:08.033
+order. It traces the flow starting at 1.
+Orchestration decide early, isolate behind
+
+00:06:08.033 --> 00:06:13.245
+an, moving through 2. Data choose once —
+re-indexing is the hidden bill, and ending
+
+00:06:13.245 --> 00:06:17.829
+at 5. Serving boring and portable —
+containers, one. Notice how each step
+
+00:06:17.829 --> 00:06:19.713
+connects directly to the next.
+
+00:06:30.533 --> 00:06:34.875
+Never debate two tools from different
+layers—place each tool on the stack map
+
+00:06:34.875 --> 00:06:35.213
+first.
+
+00:06:36.367 --> 00:06:41.939
+Section 3.2 traces the anatomy of one
+OpenAI API call—from your internal adapter
+
+00:06:41.939 --> 00:06:46.607
+out through the SDK and back with both
+content and a usage receipt.
+
+00:06:47.400 --> 00:06:52.993
+Use this diagram to map each tool's
+responsibility and failure exit in 3.2 LLM
+
+00:06:52.993 --> 00:06:54.570
+API Providers: OpenAI.
+
+00:07:05.067 --> 00:07:09.698
+Take a look at this diagram from the book
+on Two doors into the same building:
+
+00:07:09.698 --> 00:07:14.449
+Responses and Chat Completions. It traces
+the flow starting at Responses request
+
+00:07:14.449 --> 00:07:18.962
+instructions + input maxoutputtokens,
+moving through Provider, and ending at
+
+00:07:18.962 --> 00:07:23.415
+Chat reply first choice, message.content
+prompttokens. Notice how each step
+
+00:07:23.415 --> 00:07:25.197
+connects directly to the next.
+
+00:07:35.700 --> 00:07:40.029
+Take a look at this diagram from the book
+on 3.2 LLM API Providers: OpenAI. It
+
+00:07:40.029 --> 00:07:44.026
+traces the flow starting at A request
+fails, moving through What kind of
+
+00:07:44.026 --> 00:07:48.355
+failure?, and ending at Attempts left?
+default 2 retries. Notice how each step
+
+00:07:48.355 --> 00:07:50.020
+connects directly to the next.
+
+00:08:00.533 --> 00:08:05.930
+Take a look at this diagram from the book
+on 3.2 LLM API Providers: OpenAI. It
+
+00:08:05.930 --> 00:08:11.535
+traces the flow starting at Attempt 1 up
+to timeout, moving through Backoff about
+
+00:08:11.535 --> 00:08:16.724
+0.5 s, and ending at Worst case = 3 x
+timeout + 1.5 s with defaults and no.
+
+00:08:16.724 --> 00:08:20.253
+Notice how each step connects directly to
+the next.
+
+00:08:30.767 --> 00:08:35.295
+Take a look at this diagram from the book
+on Streaming: faster to look at, harder to
+
+00:08:35.295 --> 00:08:39.391
+trust. It traces the flow starting at
+Request sent, 200 OK returned at once,
+
+00:08:39.391 --> 00:08:43.811
+moving through Delta events text arrives
+piece by piece, and ending at Retry whole
+
+00:08:43.811 --> 00:08:48.232
+request or route to a human; never ship.
+Notice how each step connects directly to
+
+00:08:48.232 --> 00:08:48.717
+the next.
+
+00:08:59.233 --> 00:09:03.452
+Take a look at this diagram from the book
+on Structured outputs: one failure
+
+00:09:03.452 --> 00:09:07.781
+removed, three remain. It traces the flow
+starting at Structured call returns,
+
+00:09:07.781 --> 00:09:12.000
+moving through Outcome?, and ending at
+Only an evaluation set can catch this
+
+00:09:12.000 --> 00:09:15.163
+(3.9. Notice how each step connects
+directly to the next.
+
+00:09:25.667 --> 00:09:30.751
+Take a look at this diagram from the book
+on Prompt caching: the order of your
+
+00:09:30.751 --> 00:09:35.965
+prompt is a cost decision. It traces the
+flow starting at Layout A — stable text
+
+00:09:35.965 --> 00:09:41.114
+first, moving through Instructions +
+policy 1,300 tokens, identical, and ending
+
+00:09:41.114 --> 00:09:46.068
+at Prefix breaks at the second token — no
+hit. Notice how each step connects
+
+00:09:46.068 --> 00:09:47.437
+directly to the next.
+
+00:09:57.933 --> 00:10:02.875
+Take a look at this diagram from the book
+on The deprecation clock, and the model
+
+00:10:02.875 --> 00:10:07.206
+tiers that replace a price table. It
+traces the flow starting at A task
+
+00:10:07.206 --> 00:10:12.025
+arrives, moving through What does the
+evaluation set say is enough?, and ending
+
+00:10:12.025 --> 00:10:16.478
+at All three — tier constant in
+configuration, pinned id. Notice how each
+
+00:10:16.478 --> 00:10:18.613
+step connects directly to the next.
+
+00:10:29.433 --> 00:10:34.015
+Record exact model snapshots, token
+receipts, and latency on every single
+
+00:10:34.015 --> 00:10:34.893
+provider call.
+
+00:10:36.067 --> 00:10:40.968
+Section 3.3 compares Anthropic and Google
+Gemini against OpenAI using airport
+
+00:10:40.968 --> 00:10:45.614
+currency counters—highlighting why one
+unified adapter prevents mis-added
+
+00:10:45.614 --> 00:10:46.187
+receipts.
+
+00:10:47.000 --> 00:10:51.848
+Use this diagram to map each tool's
+responsibility and failure exit in 3.3 LLM
+
+00:10:51.848 --> 00:10:54.520
+API Providers: Anthropic and Google
+Gemini.
+
+00:11:05.033 --> 00:11:09.991
+Take a look at this diagram from the book
+on 3.3 LLM API Providers: Anthropic and
+
+00:11:09.991 --> 00:11:14.827
+Google Gemini. It traces the flow starting
+at messagestart empty message, input
+
+00:11:14.827 --> 00:11:19.662
+usage, moving through contentblockstart
+index 0, type text, and ending at error
+
+00:11:19.662 --> 00:11:24.742
+event mid-stream HTTP status already 200.
+Notice how each step connects directly to
+
+00:11:24.742 --> 00:11:25.293
+the next.
+
+00:11:35.800 --> 00:11:41.046
+Take a look at this diagram from the book
+on 3.3 LLM API Providers: Anthropic and
+
+00:11:41.046 --> 00:11:46.551
+Google Gemini. It traces the flow starting
+at OpenAI inputtokens = total cachedtokens
+
+00:11:46.551 --> 00:11:51.991
+is a subset, moving through Adapter record
+— inputtokens = total cachedtokens =, and
+
+00:11:51.991 --> 00:11:57.107
+ending at total = inputtokens + cacheread
++ cachecreation. Notice how each step
+
+00:11:57.107 --> 00:11:59.050
+connects directly to the next.
+
+00:12:09.533 --> 00:12:14.258
+Take a look at this diagram from the book
+on Gemini: the SDK changed, then the API
+
+00:12:14.258 --> 00:12:18.924
+changed again. It traces the flow starting
+at Which Gemini shape?, moving through
+
+00:12:18.924 --> 00:12:22.784
+Interactions API input, steps,
+previousinteractionid, and ending at
+
+00:12:22.784 --> 00:12:27.393
+Either way the adapter returns the same
+LLMResult. Notice how each step connects
+
+00:12:27.393 --> 00:12:28.603
+directly to the next.
+
+00:12:39.100 --> 00:12:43.778
+Take a look at this diagram from the book
+on One model, several doors. It traces the
+
+00:12:43.778 --> 00:12:48.122
+flow starting at The model your tier
+constant points at, moving through Direct
+
+00:12:48.122 --> 00:12:52.578
+API workspace-scoped caches, provider
+calendar, and ending at Register entry per
+
+00:12:52.578 --> 00:12:56.922
+door — endpoint, auth, calendar. Notice
+how each step connects directly to the
+
+00:12:56.922 --> 00:12:57.200
+next.
+
+00:13:07.700 --> 00:13:12.100
+Take a look at this diagram from the book
+on What the adapter hides, what it
+
+00:13:12.100 --> 00:13:16.674
+exposes, and when to choose which. It
+traces the flow starting at What does the
+
+00:13:16.674 --> 00:13:20.668
+workload need most?, moving through
+Shortlist OpenAI, and any OpenAI-
+
+00:13:20.668 --> 00:13:24.953
+compatible server, and ending at Fast tier
+of any vendor — test it on your
+
+00:13:24.953 --> 00:13:28.600
+evaluation. Notice how each step connects
+directly to the next.
+
+00:13:39.433 --> 00:13:44.974
+Normalize provider dialects and usage
+receipts inside one internal adapter
+
+00:13:44.974 --> 00:13:45.423
+layer.
+
+00:13:46.600 --> 00:13:51.284
+Section 3.4 compares buying bread from a
+bakery to running your own oven: self-
+
+00:13:51.284 --> 00:13:55.968
+hosting keeps recipes inside your walls,
+yet you now own hardware, updates, and
+
+00:13:55.968 --> 00:13:56.680
+reliability.
+
+00:13:57.467 --> 00:14:02.355
+Use this diagram to map each tool's
+responsibility and failure exit in 3.4
+
+00:14:02.355 --> 00:14:04.667
+Open-Source and Self-Hosted Models.
+
+00:14:15.167 --> 00:14:20.033
+Take a look at this diagram from the book
+on 3.4 Open-Source and Self-Hosted Models.
+
+00:14:20.033 --> 00:14:24.552
+It traces the flow starting at Weights a
+large file of numbers, moving through
+
+00:14:24.552 --> 00:14:29.187
+Licence on the model card, and ending at
+OpenAI-compatible HTTP endpoint. Notice
+
+00:14:29.187 --> 00:14:31.737
+how each step connects directly to the
+next.
+
+00:14:42.233 --> 00:14:47.413
+Take a look at this diagram from the book
+on 3.4 Open-Source and Self-Hosted Models.
+
+00:14:47.413 --> 00:14:52.531
+It traces the flow starting at probe six
+questions, moving through models — OK, and
+
+00:14:52.531 --> 00:14:57.648
+ending at caps.toolchoice = True adapter
+may send it. Notice how each step connects
+
+00:14:57.648 --> 00:14:58.943
+directly to the next.
+
+00:15:09.433 --> 00:15:13.935
+Take a look at this diagram from the book
+on Memory: weights, the cache that grows,
+
+00:15:13.935 --> 00:15:18.329
+and why "it fits" is two questions. It
+traces the flow starting at Weights params
+
+00:15:18.329 --> 00:15:22.451
+x bytes per param, moving through Raw
+total, and ending at Quantize, shorten
+
+00:15:22.451 --> 00:15:26.682
+context, cut users, or add GPUs. Notice
+how each step connects directly to the
+
+00:15:26.682 --> 00:15:26.953
+next.
+
+00:15:37.467 --> 00:15:41.955
+Take a look at this diagram from the book
+on Money: the shape of the break-even, not
+
+00:15:41.955 --> 00:15:46.123
+a price list. It traces the flow starting
+at Average traffic calls per second,
+
+00:15:46.123 --> 00:15:49.917
+moving through Peak = average x peak
+factor (3, and ending at Self-host
+
+00:15:49.917 --> 00:15:53.497
+economics hold. Notice how each step
+connects directly to the next.
+
+00:16:04.000 --> 00:16:07.578
+Take a look at this diagram from the book
+on Patterns that combine the two. It
+
+00:16:07.578 --> 00:16:11.339
+traces the flow starting at Application
+one adapter, moving through Router by data
+
+00:16:11.339 --> 00:16:15.192
+class and difficulty, and ending at Self-
+hosted endpoint inside our network. Notice
+
+00:16:15.192 --> 00:16:17.210
+how each step connects directly to the
+next.
+
+00:16:28.033 --> 00:16:32.221
+Decide self-hosting by data boundary,
+quality, and team capacity before
+
+00:16:32.221 --> 00:16:33.813
+comparing per-token prices.
+
+00:16:34.967 --> 00:16:39.847
+Why put a unified adapter in front of
+OpenAI, Anthropic, and Gemini?
+
+00:16:47.233 --> 00:16:52.601
+Normalizing dialects and token receipts
+once shields application logic and keeps
+
+00:16:52.601 --> 00:16:53.943
+switching costs low.
+
+00:16:55.133 --> 00:16:59.394
+Section 3.5 applies the corporate card
+rule: product services hold revocable
+
+00:16:59.394 --> 00:17:03.543
+virtual keys with spend limits while only
+the gateway holds provider keys.
+
+00:17:04.333 --> 00:17:08.977
+Use this diagram to map each tool's
+responsibility and failure exit in 3.5 API
+
+00:17:08.977 --> 00:17:10.643
+Key Management and Security.
+
+00:17:21.133 --> 00:17:26.292
+Take a look at this diagram from the book
+on Three numbers instead of one rule. It
+
+00:17:26.292 --> 00:17:31.577
+traces the flow starting at A. One shared
+key every laptop, CI, prod custody — many,
+
+00:17:31.577 --> 00:17:36.546
+moving through B. One key per environment
+dev, CI, staging, prod, and ending at
+
+00:17:36.546 --> 00:17:41.642
+Rotation touches one place, revocation
+touches one. Notice how each step connects
+
+00:17:41.642 --> 00:17:42.963
+directly to the next.
+
+00:17:53.467 --> 00:17:58.126
+Take a look at this diagram from the book
+on 3.5 API Key Management and Security. It
+
+00:17:58.126 --> 00:18:02.507
+traces the flow starting at Does the
+provider accept workload identity?, moving
+
+00:18:02.507 --> 00:18:06.889
+through Use federation — short-lived
+token, no stored key, and ending at Stored
+
+00:18:06.889 --> 00:18:11.548
+key in a manager, rotated by your own job.
+Notice how each step connects directly to
+
+00:18:11.548 --> 00:18:12.047
+the next.
+
+00:18:22.533 --> 00:18:27.359
+Take a look at this diagram from the book
+on The key lifecycle. It traces the flow
+
+00:18:27.359 --> 00:18:32.126
+starting at Create key — one project, one
+environment, expiry set, moving through
+
+00:18:32.126 --> 00:18:36.658
+Store in the manager, fingerprint in the
+inventory, and ending at Rotate with
+
+00:18:36.658 --> 00:18:41.484
+overlap — new key live, old key retired.
+Notice how each step connects directly to
+
+00:18:41.484 --> 00:18:42.013
+the next.
+
+00:18:52.500 --> 00:18:57.499
+Take a look at this diagram from the book
+on Rotation is code you own, and overlap
+
+00:18:57.499 --> 00:19:02.438
+is the whole design. It traces the flow
+starting at 1. Create v2 at the provider,
+
+00:19:02.438 --> 00:19:07.193
+moving through 2. Write v2 to the manager
+as a new version, and ending at Zero
+
+00:19:07.193 --> 00:19:12.010
+failed calls, old key dead. Notice how
+each step connects directly to the next.
+
+00:19:22.500 --> 00:19:27.132
+Take a look at this diagram from the book
+on A gateway concentrates custody, and
+
+00:19:27.132 --> 00:19:31.649
+concentrates risk. It traces the flow
+starting at Gateway holds every provider
+
+00:19:31.649 --> 00:19:36.223
+key, moving through Gain — one custody
+point, per-caller revoke, one place, and
+
+00:19:36.223 --> 00:19:40.913
+ending at Net — fewer places to guard, so
+guard them harder. Notice how each step
+
+00:19:40.913 --> 00:19:42.650
+connects directly to the next.
+
+00:19:53.167 --> 00:19:57.730
+Take a look at this diagram from the book
+on The LiteLLM compromise of 24 March
+
+00:19:57.730 --> 00:20:02.178
+2026. It traces the flow starting at
+Poisoned release published to the index,
+
+00:20:02.178 --> 00:20:06.800
+moving through Installed by an unpinned
+build or a manual upgrade, and ending at
+
+00:20:06.800 --> 00:20:11.537
+Control — default-deny egress. Notice how
+each step connects directly to the next.
+
+00:20:22.367 --> 00:20:27.236
+Keep raw vendor keys strictly inside the
+gateway and issue revocable virtual keys
+
+00:20:27.236 --> 00:20:27.717
+to apps.
+
+00:20:28.900 --> 00:20:33.395
+Section 3.6 borrows mise en place from
+professional kitchens: one lockfile and
+
+00:20:33.395 --> 00:20:37.832
+one check keep every developer station
+consistent while leaving editor choice
+
+00:20:37.832 --> 00:20:38.120
+free.
+
+00:20:38.933 --> 00:20:43.089
+Use this diagram to map each tool's
+responsibility and failure exit in 3.6
+
+00:20:43.089 --> 00:20:45.503
+Development Environments and Local
+Tooling.
+
+00:20:56.000 --> 00:21:02.180
+Take a look at this diagram from the book
+on The environment is five layers, and the
+
+00:21:02.180 --> 00:21:07.845
+editor is only the top one. It traces the
+flow starting at 1. Interpreter and
+
+00:21:07.845 --> 00:21:13.436
+packages uv.lock (Chapter 2, moving
+through 2. Configuration Settings object
+
+00:21:13.436 --> 00:21:19.027
+(section 2.6, and ending at 6. AI
+assistant governed, not banned. Notice how
+
+00:21:19.027 --> 00:21:21.970
+each step connects directly to the next.
+
+00:21:32.467 --> 00:21:37.437
+Take a look at this diagram from the book
+on Notebooks: a sketchbook, not a
+
+00:21:37.437 --> 00:21:42.607
+workshop. It traces the flow starting at
+Cell prints a key and shows a ticket,
+
+00:21:42.607 --> 00:21:47.976
+moving through Outputs stored inside the
+.ipynb JSON (44 lines, and ending at Key
+
+00:21:47.976 --> 00:21:53.477
+and card number now in history. Notice how
+each step connects directly to the next.
+
+00:22:03.967 --> 00:22:09.635
+Take a look at this diagram from the book
+on Dev containers: the station in a box.
+
+00:22:09.635 --> 00:22:15.372
+It traces the flow starting at Editor VS
+Code or Cursor, moving through Application
+
+00:22:15.372 --> 00:22:20.833
+on the project .venv, and ending at Fake
+model unit tests. Notice how each step
+
+00:22:20.833 --> 00:22:22.907
+connects directly to the next.
+
+00:22:33.400 --> 00:22:38.361
+Take a look at this diagram from the book
+on 3.6 Development Environments and Local
+
+00:22:38.361 --> 00:22:43.262
+Tooling. It traces the flow starting at
+Edit code or prompt, moving through Run on
+
+00:22:43.262 --> 00:22:47.983
+the fake model then the local model, and
+ending at CI — lint, tests, evaluation
+
+00:22:47.983 --> 00:22:51.390
+gate. Notice how each step connects
+directly to the next.
+
+00:23:01.900 --> 00:23:07.323
+Take a look at this diagram from the book
+on 3.6 Development Environments and Local
+
+00:23:07.323 --> 00:23:12.616
+Tooling. It traces the flow starting at
+Repository classification, moving through
+
+00:23:12.616 --> 00:23:17.582
+Regulated or customer data?, and ending at
+Same gates as human code — tests,
+
+00:23:17.582 --> 00:23:21.960
+scanners, eval. Notice how each step
+connects directly to the next.
+
+00:23:32.800 --> 00:23:36.788
+Standardize the project lockfile and
+verification command—not engineers'
+
+00:23:36.788 --> 00:23:37.730
+personal editors.
+
+00:23:38.900 --> 00:23:44.309
+Section 3.7 compares prompts to restaurant
+recipe cards: store them in git, gate
+
+00:23:44.309 --> 00:23:49.380
+changes with evals, and tag every
+production call with the exact prompt ID.
+
+00:23:50.167 --> 00:23:54.494
+Use this diagram to map each tool's
+responsibility and failure exit in 3.7
+
+00:23:54.494 --> 00:23:56.717
+Version Control and Prompt Management.
+
+00:24:07.233 --> 00:24:11.813
+Take a look at this diagram from the book
+on 3.7 Version Control and Prompt
+
+00:24:11.813 --> 00:24:16.698
+Management. It traces the flow starting at
+Git repository, moving through Prompt
+
+00:24:16.698 --> 00:24:21.827
+files and alias table, and ending at Trace
+and log lines carry the prompt id. Notice
+
+00:24:21.827 --> 00:24:24.513
+how each step connects directly to the
+next.
+
+00:24:35.000 --> 00:24:39.123
+Take a look at this diagram from the book
+on Identity: a version number is a
+
+00:24:39.123 --> 00:24:43.028
+promise, a hash is a fact. It traces the
+flow starting at Prompt version
+
+00:24:43.028 --> 00:24:47.368
+MAJOR.MINOR.PATCH, moving through MAJOR —
+output contract changes consumers must
+
+00:24:47.368 --> 00:24:51.870
+change, and ending at Hash changes in all
+three cases — the hash is the. Notice how
+
+00:24:51.870 --> 00:24:54.040
+each step connects directly to the next.
+
+00:25:04.533 --> 00:25:08.728
+Take a look at this diagram from the book
+on 3.7 Version Control and Prompt
+
+00:25:08.728 --> 00:25:13.202
+Management. It traces the flow starting at
+Who edits the prompt?, moving through
+
+00:25:13.202 --> 00:25:17.564
+Files in git are the source of truth
+production pins, and ending at Either way
+
+00:25:17.564 --> 00:25:22.150
+— the prompt id is logged on every call.
+Notice how each step connects directly to
+
+00:25:22.150 --> 00:25:22.653
+the next.
+
+00:25:33.167 --> 00:25:37.718
+Take a look at this diagram from the book
+on 3.7 Version Control and Prompt
+
+00:25:37.718 --> 00:25:42.876
+Management. It traces the flow starting at
+Prompt hash what was asked, moving through
+
+00:25:42.876 --> 00:25:47.792
+Receipt one score record, and ending at
+Not comparable — re-run production first.
+
+00:25:47.792 --> 00:25:50.887
+Notice how each step connects directly to
+the next.
+
+00:26:01.400 --> 00:26:07.675
+Take a look at this diagram from the book
+on Debugging Tuesday: from a complaint to
+
+00:26:07.675 --> 00:26:12.892
+a diff. It traces the flow starting at
+Complaint — tickets on Tuesday
+
+00:26:12.892 --> 00:26:19.091
+misclassified, moving through Log lookup —
+prompt id classifyticket@1.2.07c20e4b9,
+
+00:26:19.091 --> 00:26:25.064
+and ending at git log -p on the prompt
+folder — who, when, why. Notice how each
+
+00:26:25.064 --> 00:26:27.710
+step connects directly to the next.
+
+00:26:38.533 --> 00:26:43.330
+Every live prompt needs a git version, an
+eval gate, and its ID logged on every
+
+00:26:43.330 --> 00:26:43.633
+call.
+
+00:26:44.800 --> 00:26:50.201
+Section 3.8 uses parcel depot scans to
+show why observability matters: leave one
+
+00:26:50.201 --> 00:26:54.860
+record, one span, and one dashboard metric
+on every model invocation.
+
+00:26:55.667 --> 00:26:59.737
+Use this diagram to map each tool's
+responsibility and failure exit in 3.8
+
+00:26:59.737 --> 00:27:01.827
+Monitoring, Logging and Observability.
+
+00:27:12.333 --> 00:27:16.515
+Take a look at this diagram from the book
+on Three signals and one join key. It
+
+00:27:16.515 --> 00:27:20.432
+traces the flow starting at One
+classification request, moving through Log
+
+00:27:20.432 --> 00:27:24.560
+line what happened to this call, and
+ending at Three dashboards that cannot be
+
+00:27:24.560 --> 00:27:27.683
+joined. Notice how each step connects
+directly to the next.
+
+00:27:38.200 --> 00:27:42.580
+Take a look at this diagram from the book
+on 3.8 Monitoring, Logging and
+
+00:27:42.580 --> 00:27:47.263
+Observability. It traces the flow starting
+at One call record, moving through
+
+00:27:47.263 --> 00:27:51.765
+Identity requestid, traceid, ts, and
+ending at cost units, or None when no
+
+00:27:51.765 --> 00:27:55.840
+price is known. Notice how each step
+connects directly to the next.
+
+00:28:06.333 --> 00:28:11.677
+Take a look at this diagram from the book
+on 3.8 Monitoring, Logging and
+
+00:28:11.677 --> 00:28:17.763
+Observability. It traces the flow starting
+at classifyticket app.ticketid = T-1001
+
+00:28:17.763 --> 00:28:23.107
+app.promptid =, moving through chat SEE-
+book/MODELS.md app.tier = fast,
+
+00:28:23.107 --> 00:28:29.045
+app.attempt =, and ending at Answer —
+cardreissue. Notice how each step connects
+
+00:28:29.045 --> 00:28:30.603
+directly to the next.
+
+00:28:41.100 --> 00:28:44.892
+Take a look at this diagram from the book
+on 3.8 Monitoring, Logging and
+
+00:28:44.892 --> 00:28:49.210
+Observability. It traces the flow starting
+at Need to see every model call, moving
+
+00:28:49.210 --> 00:28:53.265
+through Prompts and outputs leave your
+network?, and ending at Backend can be
+
+00:28:53.265 --> 00:28:57.320
+swapped by configuration. Notice how each
+step connects directly to the next.
+
+00:29:07.833 --> 00:29:12.059
+Take a look at this diagram from the book
+on Coverage: the 60 percent lesson. It
+
+00:29:12.059 --> 00:29:16.338
+traces the flow starting at classify.py,
+moving through Instrumented wrapper (the
+
+00:29:16.338 --> 00:29:20.775
+only place that calls the SDK, and ending
+at Every call is recorded. Notice how each
+
+00:29:20.775 --> 00:29:22.623
+step connects directly to the next.
+
+00:29:33.133 --> 00:29:38.064
+Take a look at this diagram from the book
+on Alerts that mean something. It traces
+
+00:29:38.064 --> 00:29:43.116
+the flow starting at Call records replayed
+per hour, moving through Error rate above
+
+00:29:43.116 --> 00:29:47.926
+5 percent?, and ending at Prompt or model
+drift — roll back, rerun the eval set.
+
+00:29:47.926 --> 00:29:50.993
+Notice how each step connects directly to
+the next.
+
+00:30:01.833 --> 00:30:06.781
+Instrument every hop of a model call so
+failures show the exact depot where things
+
+00:30:06.781 --> 00:30:07.143
+broke.
+
+00:30:08.300 --> 00:30:10.990
+How do virtual keys protect an
+organization?
+
+00:30:18.400 --> 00:30:22.897
+Services hold revocable virtual keys with
+limits; only the gateway reads raw
+
+00:30:22.897 --> 00:30:24.140
+provider credentials.
+
+00:30:25.333 --> 00:30:30.517
+Section 3.9 reframes model selection
+around four constraints: which model is
+
+00:30:30.517 --> 00:30:35.632
+best for this exact task, inside this
+latency budget, at this cost, on this
+
+00:30:35.632 --> 00:30:35.973
+data.
+
+00:30:36.767 --> 00:30:41.707
+Use this diagram to map each tool's
+responsibility and failure exit in 3.9
+
+00:30:41.707 --> 00:30:43.777
+Model Evaluation and Selection.
+
+00:30:54.267 --> 00:30:58.930
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:30:58.930 --> 00:31:03.312
+traces the flow starting at The labelled
+set Is this the work we actually do?,
+
+00:31:03.312 --> 00:31:07.806
+moving through The harness Same cases,
+same code, every candidate, and ending at
+
+00:31:07.806 --> 00:31:12.301
+A decision that survives being re-run.
+Notice how each step connects directly to
+
+00:31:12.301 --> 00:31:12.807
+the next.
+
+00:31:23.300 --> 00:31:28.084
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:31:28.084 --> 00:31:32.752
+traces the flow starting at Random sample
+of the real queue, moving through Label
+
+00:31:32.752 --> 00:31:36.901
+with the guide two reviewers on a slice,
+and ending at CI gate and model
+
+00:31:36.901 --> 00:31:40.590
+comparisons. Notice how each step connects
+directly to the next.
+
+00:31:51.100 --> 00:31:55.798
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:31:55.798 --> 00:32:00.327
+traces the flow starting at What are you
+asking?, moving through Accuracy with a
+
+00:32:00.327 --> 00:32:04.969
+Wilson band, and ending at Cost per 1,000
+cases placeholder units. Notice how each
+
+00:32:04.969 --> 00:32:06.950
+step connects directly to the next.
+
+00:32:17.433 --> 00:32:23.073
+Take a look at this diagram from the book
+on Comparing two prompt versions: the
+
+00:32:23.073 --> 00:32:28.713
+paired view. It traces the flow starting
+at Same 150 tickets, prompt v1 and v2,
+
+00:32:28.713 --> 00:32:34.282
+moving through Accuracy 0.827 to 0.880
+change +0.053, and ending at Ship, with
+
+00:32:34.282 --> 00:32:39.493
+the band in the note. Notice how each step
+connects directly to the next.
+
+00:32:50.000 --> 00:32:54.686
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:32:54.686 --> 00:32:59.315
+traces the flow starting at Sample outputs
+100 to 150 items, moving through Humans
+
+00:32:59.315 --> 00:33:03.831
+label them the calibration set, and ending
+at Humans decide what blocks a merge.
+
+00:33:03.831 --> 00:33:06.710
+Notice how each step connects directly to
+the next.
+
+00:33:17.200 --> 00:33:22.596
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:33:22.596 --> 00:33:28.123
+traces the flow starting at Written floors
+— accuracy band, fraud recall, p95, moving
+
+00:33:28.123 --> 00:33:33.324
+through Score every tier on the same set,
+and ending at Re-run on every provider
+
+00:33:33.324 --> 00:33:37.940
+deprecation notice. Notice how each step
+connects directly to the next.
+
+00:33:48.433 --> 00:33:54.198
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:33:54.198 --> 00:33:59.685
+traces the flow starting at Candidate A
+90% accurate 200 ms 1 cost unit, moving
+
+00:33:59.685 --> 00:34:05.450
+through Which constraint binds first?, and
+ending at Choose A. Notice how each step
+
+00:34:05.450 --> 00:34:07.533
+connects directly to the next.
+
+00:34:18.033 --> 00:34:22.499
+Take a look at this diagram from the book
+on Leaderboards, benchmarks and where they
+
+00:34:22.499 --> 00:34:27.017
+fit. It traces the flow starting at Public
+leaderboards and vendor benchmarks, moving
+
+00:34:27.017 --> 00:34:31.323
+through Shortlist 2 to 4 candidates per
+tier, and ending at Drop it, whatever its
+
+00:34:31.323 --> 00:34:34.353
+rank. Notice how each step connects
+directly to the next.
+
+00:34:44.867 --> 00:34:50.130
+Take a look at this diagram from the book
+on 3.9 Model Evaluation and Selection. It
+
+00:34:50.130 --> 00:34:55.456
+traces the flow starting at Is the task a
+classifier or extractor with exact, moving
+
+00:34:55.456 --> 00:35:00.592
+through Own harness — a set, a scorer, a
+gate, and ending at Calibrate any model-
+
+00:35:00.592 --> 00:35:04.777
+graded metric. Notice how each step
+connects directly to the next.
+
+00:35:15.600 --> 00:35:20.466
+Replace leaderboard hype with a CI-
+enforced evaluation set built from your
+
+00:35:20.466 --> 00:35:21.050
+own task.
+
+00:35:22.200 --> 00:35:26.564
+Section 3.10 compares token pricing to a
+taxi meter: stakeholders care about the
+
+00:35:26.564 --> 00:35:30.710
+total fare to complete one customer
+outcome, not line-item token math alone.
+
+00:35:31.500 --> 00:35:36.208
+Use this diagram to map each tool's
+responsibility and failure exit in 3.10
+
+00:35:36.208 --> 00:35:38.280
+Cost Estimation and Optimization.
+
+00:35:48.767 --> 00:35:53.493
+Take a look at this diagram from the book
+on 3.10 Cost Estimation and Optimization.
+
+00:35:53.493 --> 00:35:58.106
+It traces the flow starting at One call —
+prompt and answer, moving through Input
+
+00:35:58.106 --> 00:36:02.718
+tokens, and ending at Times 0.50 if the
+call ran as a batch. Notice how each step
+
+00:36:02.718 --> 00:36:04.427
+connects directly to the next.
+
+00:36:14.933 --> 00:36:19.565
+Take a look at this diagram from the book
+on 3.10 Cost Estimation and Optimization.
+
+00:36:19.565 --> 00:36:24.030
+It traces the flow starting at Look at the
+cost record — where do the units go?,
+
+00:36:24.030 --> 00:36:28.272
+moving through Mostly input tokens, stable
+prefix?, and ending at Cascade on
+
+00:36:28.272 --> 00:36:32.401
+confidence, measure cost per correct
+answer. Notice how each step connects
+
+00:36:32.401 --> 00:36:33.573
+directly to the next.
+
+00:36:44.067 --> 00:36:50.677
+Take a look at this diagram from the book
+on 3.10 Cost Estimation and Optimization.
+
+00:36:50.677 --> 00:36:57.207
+It traces the flow starting at Baseline
+premium tier, no cache 3,720 units, moving
+
+00:36:57.207 --> 00:37:03.419
+through + prefix cache 90 percent hits
+1,365 units (-63%, and ending at + trim
+
+00:37:03.419 --> 00:37:09.790
+prefix 1,500 to 1,200 494 units (-87%.
+Notice how each step connects directly to
+
+00:37:09.790 --> 00:37:10.507
+the next.
+
+00:37:21.000 --> 00:37:25.381
+Take a look at this diagram from the book
+on Unit economics: cost per business
+
+00:37:25.381 --> 00:37:29.874
+transaction, not per call. It traces the
+flow starting at Cost records — one per
+
+00:37:29.874 --> 00:37:34.031
+attempt, moving through Group by team,
+feature, environment, and ending at
+
+00:37:34.031 --> 00:37:38.580
+Platform team sees the cause. Notice how
+each step connects directly to the next.
+
+00:37:49.067 --> 00:37:53.419
+Take a look at this diagram from the book
+on When the bill doubles and traffic did
+
+00:37:53.419 --> 00:37:57.824
+not. It traces the flow starting at Bill
+up, traffic flat?, moving through Business
+
+00:37:57.824 --> 00:38:02.230
+events changed?, and ending at Reconcile
+with the invoice; a gap is a coverage bug.
+
+00:38:02.230 --> 00:38:04.937
+Notice how each step connects directly to
+the next.
+
+00:38:15.767 --> 00:38:20.916
+Measure cost per successful business
+transaction so optimizations match real
+
+00:38:20.916 --> 00:38:21.187
+ROI.
+
+00:38:22.367 --> 00:38:28.226
+Section 3.11 expands environment parity
+for AI: dev, staging, and production must
+
+00:38:28.226 --> 00:38:34.157
+match on prompts, model snapshots, eval
+sets, and config—not just Python packages.
+
+00:38:34.967 --> 00:38:39.798
+Use this diagram to map each tool's
+responsibility and failure exit in 3.11
+
+00:38:39.798 --> 00:38:41.667
+Environment Parity and CI/CD.
+
+00:38:52.167 --> 00:38:56.930
+Take a look at this diagram from the book
+on 3.11 Environment Parity and CI/CD. It
+
+00:38:56.930 --> 00:39:00.937
+traces the flow starting at Every
+environment-dependent value, moving
+
+00:39:00.937 --> 00:39:05.177
+through Does it change what the system
+DOES?, and ending at Same decision
+
+00:39:05.177 --> 00:39:08.837
+everywhere. Notice how each step connects
+directly to the next.
+
+00:39:19.333 --> 00:39:24.049
+Take a look at this diagram from the book
+on Diagnosing "it passes on my laptop". It
+
+00:39:24.049 --> 00:39:28.539
+traces the flow starting at CI is red,
+laptop is green, moving through Print the
+
+00:39:28.539 --> 00:39:33.199
+fingerprint in both places, and ending at
+Re-run, record the cause. Notice how each
+
+00:39:33.199 --> 00:39:35.163
+step connects directly to the next.
+
+00:39:45.667 --> 00:39:50.298
+Take a look at this diagram from the book
+on 3.11 Environment Parity and CI/CD. It
+
+00:39:50.298 --> 00:39:55.098
+traces the flow starting at docker compose
+up, moving through redis container starts,
+
+00:39:55.098 --> 00:39:58.882
+and ending at Start-up order is
+deterministic. Notice how each step
+
+00:39:58.882 --> 00:40:00.577
+connects directly to the next.
+
+00:40:11.067 --> 00:40:15.843
+Take a look at this diagram from the book
+on 3.11 Environment Parity and CI/CD. It
+
+00:40:15.843 --> 00:40:20.502
+traces the flow starting at Pull request
+opened, moving through ci.yml — uv sync
+
+00:40:20.502 --> 00:40:25.336
+--locked, ruff, mypy, pytest, and ending
+at Upload recordings; author commits them.
+
+00:40:25.336 --> 00:40:28.307
+Notice how each step connects directly to
+the next.
+
+00:40:39.133 --> 00:40:43.335
+Treat model version, prompt template, and
+eval suite as first-class deployment
+
+00:40:43.335 --> 00:40:43.873
+artifacts.
+
+00:40:45.033 --> 00:40:47.323
+What makes a prompt change production-
+ready?
+
+00:40:54.733 --> 00:40:59.540
+Version it in git, review it, pass an eval
+gate, and log its prompt ID on every
+
+00:40:59.540 --> 00:41:00.513
+production call.
+
+00:41:01.700 --> 00:41:06.096
+Section 3.12 explains how Ollama turns
+local iteration into a cheap flight
+
+00:41:06.096 --> 00:41:10.848
+simulator—keeping most dev loops off paid
+APIs while validating final quality on
+
+00:41:10.848 --> 00:41:11.680
+target models.
+
+00:41:12.467 --> 00:41:16.645
+Use this diagram to map each tool's
+responsibility and failure exit in 3.12
+
+00:41:16.645 --> 00:41:18.317
+Local Development with Ollama.
+
+00:41:28.833 --> 00:41:34.887
+Take a look at this diagram from the book
+on 3.12 Local Development with Ollama. It
+
+00:41:34.887 --> 00:41:40.504
+traces the flow starting at Request on
+localhost — 11434, moving through Slot
+
+00:41:40.504 --> 00:41:45.902
+free? NUMPARALLEL = 1, and ending at
+Answer. Notice how each step connects
+
+00:41:45.902 --> 00:41:47.433
+directly to the next.
+
+00:41:57.933 --> 00:42:02.861
+Take a look at this diagram from the book
+on Two doors: the native API and the
+
+00:42:02.861 --> 00:42:08.104
+OpenAI-compatible one. It traces the flow
+starting at Fake model unit tests, moving
+
+00:42:08.104 --> 00:42:13.347
+through Your logic and parsing, and ending
+at Cost per run — real money. Notice how
+
+00:42:13.347 --> 00:42:15.873
+each step connects directly to the next.
+
+00:42:26.367 --> 00:42:31.806
+Take a look at this diagram from the book
+on 3.12 Local Development with Ollama. It
+
+00:42:31.806 --> 00:42:36.918
+traces the flow starting at 8 labelled
+tickets, moving through Local stand-in,
+
+00:42:36.918 --> 00:42:41.703
+and ending at Decide with the CI
+evaluation, not by feel. Notice how each
+
+00:42:41.703 --> 00:42:43.997
+step connects directly to the next.
+
+00:42:54.500 --> 00:42:59.157
+Take a look at this diagram from the book
+on Sharing a server across a team, and the
+
+00:42:59.157 --> 00:43:03.536
+claim that went missing. It traces the
+flow starting at Team wants to share one
+
+00:43:03.536 --> 00:43:07.805
+model server, moving through Is it only
+reachable from the same machine?, and
+
+00:43:07.805 --> 00:43:12.461
+ending at Shared dev box behind the proxy.
+Notice how each step connects directly to
+
+00:43:12.461 --> 00:43:12.960
+the next.
+
+00:43:23.800 --> 00:43:28.627
+Use local models like a flight simulator:
+great for drilling controls, never proof
+
+00:43:28.627 --> 00:43:29.510
+of live flight.
+
+00:43:30.667 --> 00:43:35.599
+Section 3.13 stitches the whole chapter
+together—mapping the control sitting at
+
+00:43:35.599 --> 00:43:40.157
+each hop of a live request and the exact
+exit taken when something fails.
+
+00:43:40.967 --> 00:43:46.311
+Use this diagram to map each tool's
+responsibility and failure exit in 3.13
+
+00:43:46.311 --> 00:43:51.727
+The Toolchain in Production: Practices,
+Trade-offs, Scaling, Security, Cost.
+
+00:44:02.233 --> 00:44:06.973
+Take a look at this diagram from the book
+on One incident, five lenses. It traces
+
+00:44:06.973 --> 00:44:11.829
+the flow starting at Provider returns 429s
+and timeouts for an hour, moving through
+
+00:44:11.829 --> 00:44:16.510
+Practice — bounded retries, timeouts,
+circuit breaker, and ending at One written
+
+00:44:16.510 --> 00:44:21.367
+decision — what the adapter does and who.
+Notice how each step connects directly to
+
+00:44:21.367 --> 00:44:21.893
+the next.
+
+00:44:32.400 --> 00:44:36.758
+Take a look at this diagram from the book
+on Trade-offs: six decisions, and the
+
+00:44:36.758 --> 00:44:41.171
+number that decides each. It traces the
+flow starting at Framework depth, moving
+
+00:44:41.171 --> 00:44:45.474
+through Do you need durable state or a
+human approval step?, and ending at Can
+
+00:44:45.474 --> 00:44:49.832
+the platform issue an identity instead of
+a key?. Notice how each step connects
+
+00:44:49.832 --> 00:44:50.990
+directly to the next.
+
+00:45:01.500 --> 00:45:06.408
+Take a look at this diagram from the book
+on 3.13 The Toolchain in Production:
+
+00:45:06.408 --> 00:45:11.567
+Practices, Trade-offs, Scaling. It traces
+the flow starting at Provider rate limit
+
+00:45:11.567 --> 00:45:16.853
+binds first, moving through Concurrency —
+calls in flight per replica, and ending at
+
+00:45:16.853 --> 00:45:21.824
+Fix — pooled async Postgres, pruning.
+Notice how each step connects directly to
+
+00:45:21.824 --> 00:45:22.390
+the next.
+
+00:45:32.900 --> 00:45:37.851
+Take a look at this diagram from the book
+on Security: the OWASP names, the key
+
+00:45:37.851 --> 00:45:43.052
+rules and the supply chain. It traces the
+flow starting at Gateway and port, moving
+
+00:45:43.052 --> 00:45:48.003
+through LLM01 Prompt Injection LLM02
+Sensitive Information, and ending at LLM03
+
+00:45:48.003 --> 00:45:53.017
+Supply Chain LLM09 Misinformation. Notice
+how each step connects directly to the
+
+00:45:53.017 --> 00:45:53.330
+next.
+
+00:46:03.833 --> 00:46:08.609
+Take a look at this diagram from the book
+on 3.13 The Toolchain in Production:
+
+00:46:08.609 --> 00:46:13.753
+Practices, Trade-offs, Scaling. It traces
+the flow starting at Lock file with hashes
+
+00:46:13.753 --> 00:46:18.713
+uv.lock, pip hashes, moving through Delay
+brand-new releases before adopting, and
+
+00:46:18.713 --> 00:46:23.366
+ending at Blast radius — one service,
+short-lived keys. Notice how each step
+
+00:46:23.366 --> 00:46:25.203
+connects directly to the next.
+
+00:46:35.700 --> 00:46:40.199
+Take a look at this diagram from the book
+on 3.13 The Toolchain in Production:
+
+00:46:40.199 --> 00:46:44.986
+Practices, Trade-offs, Scaling. It traces
+the flow starting at Attribute cost — tag
+
+00:46:44.986 --> 00:46:49.773
+every call with team and, moving through
+Find the top three endpoints by spend, and
+
+00:46:49.773 --> 00:46:54.041
+ending at Re-measure the bill, then
+consider self-hosting. Notice how each
+
+00:46:54.041 --> 00:46:56.060
+step connects directly to the next.
+
+00:47:06.900 --> 00:47:11.287
+Walk one request end to end on a bad day
+to prove your toolchain controls compose
+
+00:47:11.287 --> 00:47:11.720
+cleanly.
+
+00:47:12.900 --> 00:47:17.711
+Section 3.14 runs a Friday clinic like a
+home inspector—catching quiet failures,
+
+00:47:17.711 --> 00:47:21.860
+fixing them where every call passes, and
+installing automated guards.
+
+00:47:22.667 --> 00:47:27.427
+Use this diagram to map each tool's
+responsibility and failure exit in 3.14
+
+00:47:27.427 --> 00:47:28.697
+The Pitfalls Clinic.
+
+00:47:39.200 --> 00:47:43.588
+Take a look at this diagram from the book
+on Why these seven are quiet. It traces
+
+00:47:43.588 --> 00:47:48.084
+the flow starting at 1 Two tools, one job,
+moving through Orchestration, and ending
+
+00:47:48.084 --> 00:47:52.309
+at 5 Prompt change with no eval. Notice
+how each step connects directly to the
+
+00:47:52.309 --> 00:47:52.580
+next.
+
+00:48:03.067 --> 00:48:07.736
+Take a look at this diagram from the book
+on 3.14 The Pitfalls Clinic. It traces the
+
+00:48:07.736 --> 00:48:12.126
+flow starting at A symptom arrives, moving
+through Quality fell?, and ending at
+
+00:48:12.126 --> 00:48:16.239
+Pitfall 2 — scan the repository for
+secrets. Notice how each step connects
+
+00:48:16.239 --> 00:48:17.407
+directly to the next.
+
+00:48:27.900 --> 00:48:32.214
+Take a look at this diagram from the book
+on Two facts to know before the code. It
+
+00:48:32.214 --> 00:48:36.054
+traces the flow starting at One shared
+environment?, moving through pip —
+
+00:48:36.054 --> 00:48:40.525
+ResolutionImpossible (gateway needs openai
+below, and ending at Provider APIs. Notice
+
+00:48:40.525 --> 00:48:42.840
+how each step connects directly to the
+next.
+
+00:48:53.667 --> 00:48:57.177
+Fix quiet toolchain bugs at the shared
+choke point and lock the fix with an
+
+00:48:57.177 --> 00:48:58.067
+automated CI check.
+
+00:48:59.233 --> 00:49:05.317
+What's New in 2025–2026 watches Maya audit
+her toolchain notes before the ADR-007
+
+00:49:05.317 --> 00:49:10.273
+review, separating durable habits from
+fast-moving vendor changes.
+
+00:49:11.067 --> 00:49:16.178
+Use this diagram to map each tool's
+responsibility and failure exit in What's
+
+00:49:16.178 --> 00:49:17.307
+New in 2025-2026.
+
+00:49:27.800 --> 00:49:32.566
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:49:32.566 --> 00:49:36.931
+flow starting at A claim in last year's
+notes, moving through Does a primary
+
+00:49:36.931 --> 00:49:41.295
+source state it today?, and ending at
+Register entry — claim, label, status,
+
+00:49:41.295 --> 00:49:44.970
+date, owner. Notice how each step connects
+directly to the next.
+
+00:49:55.467 --> 00:50:00.258
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:50:00.258 --> 00:50:04.298
+flow starting at A package in the
+toolchain, moving through Which HTTP
+
+00:50:04.298 --> 00:50:08.916
+clients does it declare, and what do its,
+and ending at Pin the tree with a lock
+
+00:50:08.916 --> 00:50:13.477
+file; a transitive swap is. Notice how
+each step connects directly to the next.
+
+00:50:23.967 --> 00:50:28.744
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:50:28.744 --> 00:50:32.945
+flow starting at Your application code,
+moving through Your own adapter —
+
+00:50:32.945 --> 00:50:37.204
+runworkflow, and ending at Another
+orchestrator or plain SDK calls. Notice
+
+00:50:37.204 --> 00:50:39.737
+how each step connects directly to the
+next.
+
+00:50:50.233 --> 00:50:54.919
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:50:54.919 --> 00:50:59.548
+flow starting at I need schema-constrained
+output, moving through Which endpoint?,
+
+00:50:59.548 --> 00:51:03.895
+and ending at Add a contract test that
+sends one real request per. Notice how
+
+00:51:03.895 --> 00:51:06.153
+each step connects directly to the next.
+
+00:51:16.667 --> 00:51:21.626
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:51:21.626 --> 00:51:26.048
+flow starting at Pick a model size
+(billions of parameters, moving through
+
+00:51:26.048 --> 00:51:30.888
+Weights = parameters x bytes FP16 2, INT8
+1, INT4, and ending at Compare cost per
+
+00:51:30.888 --> 00:51:35.608
+ticket with the managed endpoint. Notice
+how each step connects directly to the
+
+00:51:35.608 --> 00:51:35.907
+next.
+
+00:51:46.400 --> 00:51:50.997
+Take a look at this diagram from the book
+on Security and the supply chain: three
+
+00:51:50.997 --> 00:51:55.765
+incidents and four corrections. It traces
+the flow starting at Maintainer publishing
+
+00:51:55.765 --> 00:52:00.135
+credentials stolen (reportedly, moving
+through Two malicious litellm releases
+
+00:52:00.135 --> 00:52:04.448
+pushed to PyPI on 24, and ending at
+Control 3. Notice how each step connects
+
+00:52:04.448 --> 00:52:05.640
+directly to the next.
+
+00:52:16.133 --> 00:52:22.179
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:52:22.179 --> 00:52:27.860
+flow starting at 2 Feb 2025 Prohibited
+practices and AI literacy apply, moving
+
+00:52:27.860 --> 00:52:33.395
+through 2 Aug 2025 General-purpose AI
+obligations apply, and ending at 2 Aug
+
+00:52:33.395 --> 00:52:39.368
+2028 Product-embedded high-risk systems.
+Notice how each step connects directly to
+
+00:52:39.368 --> 00:52:40.023
+the next.
+
+00:52:50.533 --> 00:52:55.973
+Take a look at this diagram from the book
+on What the audit changes: adopt first,
+
+00:52:55.973 --> 00:53:01.548
+watch second. It traces the flow starting
+at A new feature, release or tool, moving
+
+00:53:01.548 --> 00:53:07.055
+through Generally available, not preview,
+beta or pre-1.0?, and ending at Re-check
+
+00:53:07.055 --> 00:53:11.823
+on the review date. Notice how each step
+connects directly to the next.
+
+00:53:22.667 --> 00:53:27.567
+Never sign an architecture standard backed
+by unchecked year-old tooling assumptions.
+
+00:53:28.733 --> 00:53:33.412
+The Principal Architect's Perspective
+shows Priya reading behind Maya's
+
+00:53:33.412 --> 00:53:38.750
+standard—verifying gateways, offline test
+modes, CI gates, git-versioned prompts,
+
+00:53:38.750 --> 00:53:40.133
+and clean exit paths.
+
+00:53:40.933 --> 00:53:44.969
+Use this diagram to map each tool's
+responsibility and failure exit in The
+
+00:53:44.969 --> 00:53:46.823
+Principal Architect's Perspective.
+
+00:53:57.333 --> 00:54:02.446
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:54:02.446 --> 00:54:07.004
+It traces the flow starting at Twelve
+teams choose their own tools, moving
+
+00:54:07.004 --> 00:54:11.746
+through Five approaches to calling a
+model, and ending at The bill — $380K in
+
+00:54:11.746 --> 00:54:16.735
+the record , $1.2M and 14 weeks if. Notice
+how each step connects directly to the
+
+00:54:16.735 --> 00:54:17.043
+next.
+
+00:54:27.533 --> 00:54:32.106
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:54:32.106 --> 00:54:36.568
+It traces the flow starting at Proposed,
+moving through Accepted — owner and exit
+
+00:54:36.568 --> 00:54:41.031
+plan named, and ending at Supersede with a
+new numbered ADR. Notice how each step
+
+00:54:41.031 --> 00:54:42.683
+connects directly to the next.
+
+00:54:53.200 --> 00:54:57.561
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:54:57.561 --> 00:55:01.975
+It traces the flow starting at Application
+code, moving through Internal interface —
+
+00:55:01.975 --> 00:55:06.231
+Classifier, Workflow, and ending at Fix
+the leak in the boundary. Notice how each
+
+00:55:06.231 --> 00:55:08.070
+step connects directly to the next.
+
+00:55:18.567 --> 00:55:23.074
+Take a look at this diagram from the book
+on The four-phase roadmap. It traces the
+
+00:55:23.074 --> 00:55:27.142
+flow starting at Phase 1, months 1-2
+Discovery and mandate, moving through
+
+00:55:27.142 --> 00:55:31.539
+Inventory adds up? Mandate signed?, and
+ending at Done when more than 90 percent
+
+00:55:31.539 --> 00:55:35.497
+of traffic uses the. Notice how each step
+connects directly to the next.
+
+00:55:46.000 --> 00:55:50.276
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:55:50.276 --> 00:55:53.935
+It traces the flow starting at A
+capability the toolchain needs, moving
+
+00:55:53.935 --> 00:55:58.005
+through Is it a differentiator for the
+business?, and ending at Write the ADR —
+
+00:55:58.005 --> 00:56:02.230
+owner, exit cost, review date. Notice how
+each step connects directly to the next.
+
+00:56:12.733 --> 00:56:17.268
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:56:17.268 --> 00:56:21.694
+It traces the flow starting at Gateway
+share of traffic, moving through Quarterly
+
+00:56:21.694 --> 00:56:26.011
+scorecard, and ending at Investigate
+gaming before celebrating. Notice how each
+
+00:56:26.011 --> 00:56:27.923
+step connects directly to the next.
+
+00:56:38.433 --> 00:56:42.880
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:56:42.880 --> 00:56:47.272
+It traces the flow starting at Proposal
+arrives, moving through Decision checklist
+
+00:56:47.272 --> 00:56:51.718
+— ten questions, and ending at Return the
+open items with an owner. Notice how each
+
+00:56:51.718 --> 00:56:53.593
+step connects directly to the next.
+
+00:57:04.433 --> 00:57:08.856
+Judge every toolchain standard by its
+blast radius, observability, and cost to
+
+00:57:08.856 --> 00:57:09.763
+leave in a year.
+
+00:57:10.933 --> 00:57:14.856
+The interview section provides thirty
+L1-to-L5 interview questions with
+
+00:57:14.856 --> 00:57:18.613
+Principal Architect table-talk answers and
+explicit evidence labels.
+
+00:57:19.400 --> 00:57:23.640
+Use this diagram to map each tool's
+responsibility and failure exit in
+
+00:57:23.640 --> 00:57:25.820
+Interview Questions — From L1 to L5.
+
+00:57:36.333 --> 00:57:40.698
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:57:40.698 --> 00:57:45.115
+traces the flow starting at Workflow idea,
+moving through Steps fixed and under about
+
+00:57:45.115 --> 00:57:49.325
+ten?, and ending at Adopt the framework,
+behind your own adapter. Notice how each
+
+00:57:49.325 --> 00:57:51.143
+step connects directly to the next.
+
+00:58:01.633 --> 00:58:06.501
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:58:06.501 --> 00:58:10.963
+traces the flow starting at Read the CI
+failure text and the exact test name,
+
+00:58:10.963 --> 00:58:15.773
+moving through Python and lock identical?,
+and ending at Check keys, network, trust
+
+00:58:15.773 --> 00:58:19.713
+store, services. Notice how each step
+connects directly to the next.
+
+00:58:30.200 --> 00:58:34.593
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:58:34.593 --> 00:58:38.829
+traces the flow starting at Closed calls
+go to primary, moving through Open calls
+
+00:58:38.829 --> 00:58:42.908
+go to fallback, and ending at Closed
+again, restore traffic slowly. Notice how
+
+00:58:42.908 --> 00:58:45.000
+each step connects directly to the next.
+
+00:58:55.500 --> 00:59:00.018
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:59:00.018 --> 00:59:04.589
+traces the flow starting at Spend doubled,
+traffic unchanged, moving through Attempts
+
+00:59:04.589 --> 00:59:08.784
+per call up?, and ending at Check tier
+mix, output tokens, batch share. Notice
+
+00:59:08.784 --> 00:59:11.150
+how each step connects directly to the
+next.
+
+00:59:21.633 --> 00:59:26.151
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:59:26.151 --> 00:59:30.670
+traces the flow starting at Minutes 0-10 —
+name an owner, freeze builds and deploys,
+
+00:59:30.670 --> 00:59:34.919
+moving through Minutes 10-25 — scope.
+Search every lock file, image, and ending
+
+00:59:34.919 --> 00:59:39.329
+at Write the timeline while it is fresh.
+Notice how each step connects directly to
+
+00:59:39.329 --> 00:59:39.813
+the next.
+
+00:59:50.300 --> 00:59:55.331
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+00:59:55.331 --> 01:00:00.123
+traces the flow starting at Five-step
+workflow, moving through Pause for a human
+
+01:00:00.123 --> 01:00:04.615
+or survive restarts?, and ending at
+LangGraph workflow, fixed edges. Notice
+
+01:00:04.615 --> 01:00:07.250
+how each step connects directly to the
+next.
+
+01:00:17.767 --> 01:00:22.597
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:00:22.597 --> 01:00:26.967
+traces the flow starting at Workload
+requirements — region, private network,
+
+01:00:26.967 --> 01:00:31.509
+moving through Option meets every must-
+have?, and ending at Ollama, direct API
+
+01:00:31.509 --> 01:00:35.477
+usually end here. Notice how each step
+connects directly to the next.
+
+01:00:45.967 --> 01:00:50.508
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:00:50.508 --> 01:00:54.780
+traces the flow starting at Git — prompt
+file, version and placeholders, moving
+
+01:00:54.780 --> 01:00:58.889
+through Pull request — review and
+evaluation gate, and ending at Every trace
+
+01:00:58.889 --> 01:01:03.107
+carries name@versionhash8. Notice how each
+step connects directly to the next.
+
+01:01:13.600 --> 01:01:19.053
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:01:19.053 --> 01:01:24.182
+traces the flow starting at Answer pair,
+moving through Judge with A first, and
+
+01:01:24.182 --> 01:01:29.310
+ending at Send to a person. Notice how
+each step connects directly to the next.
+
+01:01:39.800 --> 01:01:45.069
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:01:45.069 --> 01:01:49.961
+traces the flow starting at Request from a
+team identity token, moving through
+
+01:01:49.961 --> 01:01:55.105
+Identity valid and mapped to a team?, and
+ending at Allowlisted log line no prompt
+
+01:01:55.105 --> 01:01:58.680
+text. Notice how each step connects
+directly to the next.
+
+01:02:09.167 --> 01:02:13.972
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:02:13.972 --> 01:02:18.434
+traces the flow starting at Prompt or
+model pull request, moving through Lint,
+
+01:02:18.434 --> 01:02:22.897
+types, unit tests prompt rendering, and
+ending at Revert config pointer target
+
+01:02:22.897 --> 01:02:26.787
+under 5 minutes. Notice how each step
+connects directly to the next.
+
+01:02:37.300 --> 01:02:42.663
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:02:42.663 --> 01:02:47.899
+traces the flow starting at Shortlist 2 to
+4 per tier, moving through Run our eval
+
+01:02:47.899 --> 01:02:53.071
+set same prompt, same rows, and ending at
+Exposure register start-by date. Notice
+
+01:02:53.071 --> 01:02:55.880
+how each step connects directly to the
+next.
+
+01:03:06.367 --> 01:03:11.344
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:03:11.344 --> 01:03:16.263
+traces the flow starting at Workload pod,
+CI job, function, moving through Provider
+
+01:03:16.263 --> 01:03:20.944
+supports federation or IAM role?, and
+ending at Revoke first target 15 minutes.
+
+01:03:20.944 --> 01:03:23.967
+Notice how each step connects directly to
+the next.
+
+01:03:34.467 --> 01:03:39.560
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:03:39.560 --> 01:03:44.714
+traces the flow starting at Developer runs
+a test or a prompt, moving through Layer 1
+
+01:03:44.714 --> 01:03:49.505
+— cassette replay zero cost, default, and
+ending at Paid-call share by identity
+
+01:03:49.505 --> 01:03:53.507
+weekly report. Notice how each step
+connects directly to the next.
+
+01:04:04.000 --> 01:04:09.567
+Take a look at this diagram from the book
+on Q24. Design cost attribution and unit
+
+01:04:09.567 --> 01:04:14.795
+economics for 180 million calls a month..
+It traces the flow starting at Call
+
+01:04:14.795 --> 01:04:20.159
+through gateway tags attached, moving
+through Ledger row tokens by kind, flags,
+
+01:04:20.159 --> 01:04:25.794
+and ending at Cost per 1,000 tickets trend
+and alert. Notice how each step connects
+
+01:04:25.794 --> 01:04:27.220
+directly to the next.
+
+01:04:37.733 --> 01:04:42.840
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:04:42.840 --> 01:04:47.947
+traces the flow starting at Context — five
+approaches, 12 teams, 180M calls a month,
+
+01:04:47.947 --> 01:04:52.750
+moving through Decision — gateway for
+every call, LangGraph 1.x for, and ending
+
+01:04:52.750 --> 01:04:57.249
+at Contained assets — gateway, state
+types, eval set. Notice how each step
+
+01:04:57.249 --> 01:04:59.073
+connects directly to the next.
+
+01:05:09.567 --> 01:05:14.601
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:05:14.601 --> 01:05:18.976
+traces the flow starting at New AI
+feature, moving through Can it use the
+
+01:05:18.976 --> 01:05:23.890
+paved road?, and ending at Deprecation —
+announce, freeze, migrate, remove. Notice
+
+01:05:23.890 --> 01:05:26.527
+how each step connects directly to the
+next.
+
+01:05:37.033 --> 01:05:41.366
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:05:41.366 --> 01:05:44.977
+traces the flow starting at Lock-in is a
+cost to leave, moving through
+
+01:05:44.977 --> 01:05:49.310
+Concentration — share and HHI by tier, and
+ending at Review next quarter. Notice how
+
+01:05:49.310 --> 01:05:51.373
+each step connects directly to the next.
+
+01:06:01.867 --> 01:06:06.982
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:06:06.982 --> 01:06:11.671
+traces the flow starting at Bad release
+published, moving through Cool-down —
+
+01:06:11.671 --> 01:06:16.421
+resolver ignores releases under N days,
+and ending at Rotate worklist, drilled
+
+01:06:16.421 --> 01:06:20.197
+quarterly. Notice how each step connects
+directly to the next.
+
+01:06:30.700 --> 01:06:35.844
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:06:35.844 --> 01:06:40.742
+traces the flow starting at Use case and
+role — deployer of a GPAI model, moving
+
+01:06:40.742 --> 01:06:45.396
+through Risk class?, and ending at
+Decision records, not prompt text. Notice
+
+01:06:45.396 --> 01:06:48.090
+how each step connects directly to the
+next.
+
+01:06:58.600 --> 01:07:03.612
+Take a look at this diagram from the book
+on Interview Questions — From L1 to L5. It
+
+01:07:03.612 --> 01:07:08.028
+traces the flow starting at Headline
+metric from telemetry, moving through
+
+01:07:08.028 --> 01:07:12.682
+Paired guard metric the cheap way to game
+it, and ending at Metric definitions
+
+01:07:12.682 --> 01:07:16.740
+reviewed yearly. Notice how each step
+connects directly to the next.
+
+01:07:27.567 --> 01:07:33.132
+Frame toolchain interview answers around
+adapters, evals, security custody, and
+
+01:07:33.132 --> 01:07:33.837
+exit cost.
+
+01:07:35.000 --> 01:07:40.035
+Chapter 3 wraps with Maya's concise Friday
+review: five boxes, one tool each,
+
+01:07:40.035 --> 01:07:44.940
+measured eval rankings, virtual keys, and
+an explicit cost-to-leave column.
+
+01:07:45.733 --> 01:07:49.942
+Use this diagram to map each tool's
+responsibility and failure exit in Chapter
+
+01:07:49.942 --> 01:07:50.373
+Summary.
+
+01:08:00.867 --> 01:08:05.216
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+01:08:05.216 --> 01:08:09.729
+starting at Can you draw the five layers
+and name one tool in each?, moving through
+
+01:08:09.729 --> 01:08:14.079
+Is any model name, version, or price hard-
+coded in the, and ending at Ready for
+
+01:08:14.079 --> 01:08:17.287
+review. Notice how each step connects
+directly to the next.
+
+01:08:28.133 --> 01:08:33.149
+One crisp page naming each layer's tool,
+traffic coverage, and exit cost aligns the
+
+01:08:33.149 --> 01:08:33.753
+whole org.
+
+01:08:34.933 --> 01:08:39.371
+Appendix 3A retains earlier versions of
+Chapter 3 verbatim for continuity while
+
+01:08:39.371 --> 01:08:42.853
+keeping the rewritten main chapter as the
+authoritative guide.
+
+01:08:44.000 --> 01:08:48.423
+Treat Appendix 3A as historical archive
+and build strictly from the verified main
+
+01:08:48.423 --> 01:08:48.860
+chapter.
+
+01:08:50.033 --> 01:08:57.426
+Lock Chapter 3 in with A, G, P, O, E:
+Adapters, Gateway virtual keys, Prompts in
+
+01:08:57.426 --> 01:09:02.323
+git, Observability on every hop, and Evals
+over hype.
+
+01:09:02.933 --> 01:09:11.983
+Say A, G, P, O, E back: Adapters, Gateway,
+Prompts, Observability, Evals.

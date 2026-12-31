@@ -1,0 +1,1902 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.232
+Welcome to Chapter 19: Model Context
+Protocol (MCP). Across 23 sections and all
+
+00:00:06.232 --> 00:00:11.891
+82 book diagrams, we will walk through
+every core mechanism, failure mode, and
+
+00:00:11.891 --> 00:00:17.840
+architectural decision, with spaced recall
+checks and a chapter memory hook at the
+
+00:00:17.840 --> 00:00:18.130
+end.
+
+00:00:18.633 --> 00:00:23.517
+Chapter 19 opens on Sunday night with Maya
+Chen staring at three dispute assistants
+
+00:00:23.517 --> 00:00:28.107
+that each fetch a ticket with their own
+private lines of code. Priya sends six
+
+00:00:28.107 --> 00:00:32.462
+questions and one directive: put the
+ticket tools behind one Model Context
+
+00:00:32.462 --> 00:00:36.463
+Protocol server, and prove readiness with
+a run rather than a slide.
+
+00:00:37.267 --> 00:00:42.567
+Follow Maya's week from private glue to a
+governed, tested, stateless MCP server
+
+00:00:42.567 --> 00:00:45.417
+across all six of Priya's Sunday
+questions.
+
+00:00:55.933 --> 00:01:00.527
+Take a look at this diagram from the book
+on 19.0 The Story That Frames This
+
+00:01:00.527 --> 00:01:05.484
+Chapter. It traces the flow starting at
+Twelve assistants, twelve private readers,
+
+00:01:05.484 --> 00:01:10.259
+moving through A clean migration; nine
+squads missed it, and ending at The next
+
+00:01:10.259 --> 00:01:14.853
+rename — nothing breaks. Notice how each
+step connects directly to the next.
+
+00:01:25.367 --> 00:01:29.875
+Take a look at this diagram from the book
+on 19.0 The Story That Frames This
+
+00:01:29.875 --> 00:01:34.383
+Chapter. It traces the flow starting at
+Three private readers of one ticket,
+
+00:01:34.383 --> 00:01:39.366
+moving through 19.1 and 19.2 WHY and WHO —
+problem, roles, features, and ending at A
+
+00:01:39.366 --> 00:01:44.053
+tool server another team can rely on.
+Notice how each step connects directly to
+
+00:01:44.053 --> 00:01:44.587
+the next.
+
+00:01:55.100 --> 00:02:00.049
+Take a look at this diagram from the book
+on 19.0 The Story That Frames This
+
+00:02:00.049 --> 00:02:05.389
+Chapter. It traces the flow starting at
+Three private readers of one field, moving
+
+00:02:05.389 --> 00:02:10.859
+through One shared tool server — 19.1, and
+ending at A catalogue with owners — 19.8.
+
+00:02:10.859 --> 00:02:14.180
+Notice how each step connects directly to
+the next.
+
+00:02:25.000 --> 00:02:29.980
+Replace drifting per-assistant glue with
+one MCP server and prove every answer with
+
+00:02:29.980 --> 00:02:31.120
+a run, not a slide.
+
+00:02:32.300 --> 00:02:37.353
+Think of the Model Context Protocol as
+USB-C for AI tools: a standard way for a
+
+00:02:37.353 --> 00:02:42.214
+host application to connect models to
+servers offering tools, resources, and
+
+00:02:42.214 --> 00:02:46.946
+prompts. Revisions are named by date, with
+the current revision here dated
+
+00:02:46.946 --> 00:02:47.650
+2026-07-28.
+
+00:02:48.767 --> 00:02:53.124
+Start every MCP conversation by naming the
+dated revision and keeping Host, Client,
+
+00:02:53.124 --> 00:02:54.647
+and Server strictly separate.
+
+00:02:55.800 --> 00:03:00.688
+When Maya's team kept private lookup code
+in every assistant, each copy described
+
+00:03:00.688 --> 00:03:05.698
+the tool differently and defaulted missing
+fields differently—so one renamed ticket
+
+00:03:05.698 --> 00:03:10.224
+field broke them unevenly. Earlier
+workarounds like shared libraries or ad-
+
+00:03:10.224 --> 00:03:14.811
+hoc wrappers still lacked standard
+discovery. MCP collapses N times M custom
+
+00:03:14.811 --> 00:03:16.440
+integrations into N plus M.
+
+00:03:17.233 --> 00:03:22.680
+See how moving to MCP turns a tangled
+N-by-M matrix of private tool wrappers
+
+00:03:22.680 --> 00:03:24.973
+into clean N-plus-M connections.
+
+00:03:35.467 --> 00:03:39.773
+Take a look at this diagram from the book
+on 19.1 What MCP Is, and the N×M
+
+00:03:39.773 --> 00:03:44.428
+Integration Problem. It traces the flow
+starting at Share a ticket lookup across
+
+00:03:44.428 --> 00:03:49.141
+assistants, moving through Inline function
+in each assistant, and ending at Right
+
+00:03:49.141 --> 00:03:53.797
+shape and a tool vocabulary. Notice how
+each step connects directly to the next.
+
+00:04:04.300 --> 00:04:09.249
+Take a look at this diagram from the book
+on 19.1 What MCP Is, and the N×M
+
+00:04:09.249 --> 00:04:14.733
+Integration Problem. It traces the flow
+starting at N assistants each needs tools,
+
+00:04:14.733 --> 00:04:20.217
+moving through Wired by hand?, and ending
+at Break-even near 2 x 2 = 2 + 2. Notice
+
+00:04:20.217 --> 00:04:23.160
+how each step connects directly to the
+next.
+
+00:04:33.667 --> 00:04:38.685
+Take a look at this diagram from the book
+on What MCP is not. It traces the flow
+
+00:04:38.685 --> 00:04:43.578
+starting at MCP a connectivity protocol,
+moving through Wraps your API the API
+
+00:04:43.578 --> 00:04:48.095
+stays, and ending at Function calling
+section 17.4. Notice how each step
+
+00:04:48.095 --> 00:04:49.977
+connects directly to the next.
+
+00:05:00.467 --> 00:05:04.858
+Take a look at this diagram from the book
+on When to use it, and when not to. It
+
+00:05:04.858 --> 00:05:09.305
+traces the flow starting at More than one
+app will use this tool?, moving through
+
+00:05:09.305 --> 00:05:13.367
+Plain function call section 17.4, and
+ending at Many apps now or planned?.
+
+00:05:13.367 --> 00:05:16.167
+Notice how each step connects directly to
+the next.
+
+00:05:27.000 --> 00:05:32.323
+MCP turns N times M private glue scripts
+into N plus M standard connections with
+
+00:05:32.323 --> 00:05:34.120
+one schema source of truth.
+
+00:05:35.300 --> 00:05:39.994
+Calling your whole assistant 'the client'
+causes serious mistakes when reading the
+
+00:05:39.994 --> 00:05:44.230
+MCP spec. The Host is the application the
+user interacts with and enforces
+
+00:05:44.230 --> 00:05:48.638
+approvals; each Client is a protocol
+connector inside the Host talking to one
+
+00:05:48.638 --> 00:05:52.130
+Server; and the Server exposes tools,
+resources, and prompts.
+
+00:05:52.933 --> 00:05:57.119
+Keep Host, Client, and Server boundaries
+sharp so you always know which layer
+
+00:05:57.119 --> 00:05:58.913
+enforces permissions and framing.
+
+00:06:09.400 --> 00:06:13.429
+Take a look at this diagram from the book
+on 19.2 Protocol Architecture: Host,
+
+00:06:13.429 --> 00:06:17.820
+Client, Server and the Features. It traces
+the flow starting at Host starts a client,
+
+00:06:17.820 --> 00:06:21.952
+moving through Which era does the server
+speak?, and ending at Model answers the
+
+00:06:21.952 --> 00:06:25.000
+person. Notice how each step connects
+directly to the next.
+
+00:06:35.500 --> 00:06:40.011
+Take a look at this diagram from the book
+on 19.2 Protocol Architecture: Host,
+
+00:06:40.011 --> 00:06:44.637
+Client, Server and the Features. It traces
+the flow starting at A server offers,
+
+00:06:44.637 --> 00:06:49.032
+moving through Tools functions for the
+model, and ending at Roots, Sampling,
+
+00:06:49.032 --> 00:06:53.600
+Logging still work for now. Notice how
+each step connects directly to the next.
+
+00:07:04.100 --> 00:07:07.889
+Take a look at this diagram from the book
+on Sampling, roots and logging:
+
+00:07:07.889 --> 00:07:11.990
+Deprecated, and what that word means. It
+traces the flow starting at Active use
+
+00:07:11.990 --> 00:07:16.195
+freely, moving through Deprecated do not
+adopt it, and ending at Your plan — list
+
+00:07:16.195 --> 00:07:19.880
+your uses, migrate. Notice how each step
+connects directly to the next.
+
+00:07:30.367 --> 00:07:35.410
+Take a look at this diagram from the book
+on 19.2 Protocol Architecture: Host,
+
+00:07:35.410 --> 00:07:40.907
+Client, Server and the Features. It traces
+the flow starting at One host starts it on
+
+00:07:40.907 --> 00:07:46.015
+the same machine?, moving through stdio —
+credentials from the environment, and
+
+00:07:46.015 --> 00:07:51.059
+ending at Never new HTTP+SSE — it is
+Deprecated. Notice how each step connects
+
+00:07:51.059 --> 00:07:52.417
+directly to the next.
+
+00:08:03.233 --> 00:08:08.028
+Remember the three roles: the Host governs
+UX and approvals, the Client speaks the
+
+00:08:08.028 --> 00:08:12.003
+wire protocol, and the Server exposes
+tools, resources, and prompts.
+
+00:08:13.167 --> 00:08:17.955
+How does MCP solve the N by M integration
+problem for Maya's three dispute
+
+00:08:17.955 --> 00:08:18.667
+assistants?
+
+00:08:26.067 --> 00:08:31.123
+Instead of each assistant maintaining
+private tool code that drifts when a field
+
+00:08:31.123 --> 00:08:35.800
+changes, one MCP server exposes the
+contract once—collapsing N by M custom
+
+00:08:35.800 --> 00:08:37.507
+integrations into N plus M.
+
+00:08:38.700 --> 00:08:44.276
+Picture a stdio MCP server as a night
+clerk behind a hatch: one request slip
+
+00:08:44.276 --> 00:08:49.925
+slides in on stdin, and one answer slip
+slides back on stdout as one JSON-RPC
+
+00:08:49.925 --> 00:08:55.795
+message per line. If the clerk mutters a
+debug print, it must go to stderr—never
+
+00:08:55.795 --> 00:08:59.390
+stdout—or the protocol stream breaks
+immediately.
+
+00:09:00.200 --> 00:09:06.123
+Treat stdout as sacred protocol wire: one
+JSON-RPC message per line, with every log
+
+00:09:06.123 --> 00:09:07.550
+line sent to stderr.
+
+00:09:18.067 --> 00:09:22.594
+Take a look at this diagram from the book
+on One message, one line. It traces the
+
+00:09:22.594 --> 00:09:26.842
+flow starting at The server process,
+moving through Standard input requests,
+
+00:09:26.842 --> 00:09:31.201
+one per line, and ending at The client
+cannot parse the stray line. Notice how
+
+00:09:31.201 --> 00:09:33.437
+each step connects directly to the next.
+
+00:09:43.933 --> 00:09:48.840
+Take a look at this diagram from the book
+on 19.3 Building a stdio MCP Server in
+
+00:09:48.840 --> 00:09:53.746
+Python. It traces the flow starting at
+tools/call arrives, moving through Is the
+
+00:09:53.746 --> 00:09:58.101
+tool name on the list?, and ending at
+Result, isError false content and
+
+00:09:58.101 --> 00:10:01.903
+structure. Notice how each step connects
+directly to the next.
+
+00:10:12.400 --> 00:10:16.978
+Take a look at this diagram from the book
+on When a stdio server is the wrong shape.
+
+00:10:16.978 --> 00:10:21.175
+It traces the flow starting at Who runs
+this server and who calls it?, moving
+
+00:10:21.175 --> 00:10:25.699
+through One host on one machine, and the
+host starts it?, and ending at Does it run
+
+00:10:25.699 --> 00:10:30.059
+where a child process is not allowed?.
+Notice how each step connects directly to
+
+00:10:30.059 --> 00:10:30.550
+the next.
+
+00:10:41.067 --> 00:10:46.642
+Take a look at this diagram from the book
+on 19.3 Building a stdio MCP Server in
+
+00:10:46.642 --> 00:10:52.287
+Python. It traces the flow starting at
+Line 1 tools/list, moving through Reply id
+
+00:10:52.287 --> 00:10:57.793
+1 2 tools, and ending at Standard output 4
+lines. Notice how each step connects
+
+00:10:57.793 --> 00:10:59.257
+directly to the next.
+
+00:11:10.100 --> 00:11:17.100
+One message per line on stdout, every log
+on stderr—that is the golden rule of stdio
+
+00:11:17.100 --> 00:11:18.100
+MCP servers.
+
+00:11:19.267 --> 00:11:24.181
+Testing a server against a list of strings
+is a polite fiction. Once it meets a real
+
+00:11:24.181 --> 00:11:28.979
+operating system, the Python MCP client
+owns starting the child process, surviving
+
+00:11:28.979 --> 00:11:33.717
+broken pipes or bad streams, enforcing
+read timeouts, and shutting the child down
+
+00:11:33.717 --> 00:11:35.707
+cleanly without leaking processes.
+
+00:11:36.500 --> 00:11:41.469
+Build your MCP client around an owning
+lifecycle context so broken pipes and
+
+00:11:41.469 --> 00:11:44.280
+timeouts never leave orphan servers
+behind.
+
+00:11:54.767 --> 00:11:59.331
+Take a look at this diagram from the book
+on Where the client sits. It traces the
+
+00:11:59.331 --> 00:12:03.896
+flow starting at You need something that
+speaks to a server. Why?, moving through
+
+00:12:03.896 --> 00:12:08.517
+Use a ready-made host (section 19.12, and
+ending at Point the client at it. Notice
+
+00:12:08.517 --> 00:12:10.997
+how each step connects directly to the
+next.
+
+00:12:21.500 --> 00:12:26.370
+Take a look at this diagram from the book
+on Sort every reply into one of four
+
+00:12:26.370 --> 00:12:31.178
+kinds. It traces the flow starting at A
+line arrives from the child's output,
+
+00:12:31.178 --> 00:12:35.924
+moving through Is it valid JSON?, and
+ending at The server is gone — start a
+
+00:12:35.924 --> 00:12:39.920
+fresh child. Notice how each step connects
+directly to the next.
+
+00:12:50.433 --> 00:12:55.244
+Take a look at this diagram from the book
+on Do not hand tools to a model on trust.
+
+00:12:55.244 --> 00:12:59.881
+It traces the flow starting at Client
+calls lookupticket, id T42, moving through
+
+00:12:59.881 --> 00:13:04.750
+One request line on the child's input, and
+ending at The model would read — ruleshit
+
+00:13:04.750 --> 00:13:08.633
+3, status open. Notice how each step
+connects directly to the next.
+
+00:13:19.467 --> 00:13:25.022
+An MCP client does more than send JSON: it
+spawns, frames, enforces timeouts, and
+
+00:13:25.022 --> 00:13:27.217
+cleanly reaps its child process.
+
+00:13:28.400 --> 00:13:34.613
+In a Python stdio MCP server, what happens
+if you call print for debug logging on
+
+00:13:34.613 --> 00:13:35.150
+stdout?
+
+00:13:42.533 --> 00:13:47.994
+It corrupts the line-delimited JSON-RPC
+wire immediately because stdout carries
+
+00:13:47.994 --> 00:13:53.800
+only one protocol message per line. Every
+log or diagnostic line must go strictly to
+
+00:13:53.800 --> 00:13:54.283
+stderr.
+
+00:13:55.467 --> 00:13:59.980
+Moving Maya's ticket server from stdio
+onto Streamable HTTP changes everything
+
+00:13:59.980 --> 00:14:04.667
+about trust. With stdio, only the host
+that spawned the child can call it. Over a
+
+00:14:04.667 --> 00:14:09.296
+network, every request must pass origin,
+token, and scope checks in front of the
+
+00:14:09.296 --> 00:14:11.437
+message handler before any tool runs.
+
+00:14:12.233 --> 00:14:17.375
+Treat networked MCP as an exposed API:
+enforce authorization and origin checks
+
+00:14:17.375 --> 00:14:19.813
+strictly before handling any message.
+
+00:14:30.300 --> 00:14:34.567
+Take a look at this diagram from the book
+on What the earlier edition built, and
+
+00:14:34.567 --> 00:14:39.047
+what has changed around it. It traces the
+flow starting at Earlier edition's shape —
+
+00:14:39.047 --> 00:14:42.993
+GET /sse opens a stream, moving through
+POST /messages carries each client
+
+00:14:42.993 --> 00:14:46.993
+message, and ending at Authorization
+checked on every POST. Notice how each
+
+00:14:46.993 --> 00:14:48.860
+step connects directly to the next.
+
+00:14:59.367 --> 00:15:04.589
+Take a look at this diagram from the book
+on 19.5 Streamable HTTP and Authorization.
+
+00:15:04.589 --> 00:15:09.376
+It traces the flow starting at A status
+code comes back, moving through 400 —
+
+00:15:09.376 --> 00:15:14.536
+malformed request, fix it before retrying,
+and ending at Read the scope named, then
+
+00:15:14.536 --> 00:15:18.267
+step up. Notice how each step connects
+directly to the next.
+
+00:15:28.767 --> 00:15:33.601
+Take a look at this diagram from the book
+on Five checks on one bearer token. It
+
+00:15:33.601 --> 00:15:38.496
+traces the flow starting at Authorization
+header on one request, moving through 1
+
+00:15:38.496 --> 00:15:43.451
+Extract the bearer token from the header,
+and ending at 401 — same reply for every
+
+00:15:43.451 --> 00:15:47.077
+failure. Notice how each step connects
+directly to the next.
+
+00:15:57.567 --> 00:16:02.534
+Take a look at this diagram from the book
+on Step-up: ask again, but not for ever.
+
+00:16:02.534 --> 00:16:07.320
+It traces the flow starting at Try 1 — the
+client holds tools — read and calls,
+
+00:16:07.320 --> 00:16:12.106
+moving through 403 — the server asks for
+tools — write, and ending at Permanent
+
+00:16:12.106 --> 00:16:16.831
+authorization failure, ask a person.
+Notice how each step connects directly to
+
+00:16:16.831 --> 00:16:17.377
+the next.
+
+00:16:27.867 --> 00:16:32.756
+Take a look at this diagram from the book
+on 19.5 Streamable HTTP and Authorization.
+
+00:16:32.756 --> 00:16:37.412
+It traces the flow starting at The client
+sends a request with its token, moving
+
+00:16:37.412 --> 00:16:41.894
+through Which status came back?, and
+ending at Stop — permanent authorization
+
+00:16:41.894 --> 00:16:45.387
+failure. Notice how each step connects
+directly to the next.
+
+00:16:55.900 --> 00:17:01.058
+Take a look at this diagram from the book
+on 19.5 Streamable HTTP and Authorization.
+
+00:17:01.058 --> 00:17:05.847
+It traces the flow starting at A tool
+server needs a transport, moving through
+
+00:17:05.847 --> 00:17:10.513
+More than one client application?, and
+ending at stdio — a local subprocess,
+
+00:17:10.513 --> 00:17:14.750
+credentials from. Notice how each step
+connects directly to the next.
+
+00:17:25.567 --> 00:17:30.407
+Moving to Streamable HTTP removes implicit
+process trust—put strict auth and origin
+
+00:17:30.407 --> 00:17:32.157
+checks ahead of every message.
+
+00:17:33.333 --> 00:17:38.034
+Because the server's author shares its
+assumptions, Maya tests her endpoint with
+
+00:17:38.034 --> 00:17:42.500
+a client she did not write: the MCP
+Inspector. It lists tools, invokes them,
+
+00:17:42.500 --> 00:17:47.200
+and shows the raw messages without taking
+her side—and matching the protocol era
+
+00:17:47.200 --> 00:17:49.903
+setting decides whether it can connect at
+all.
+
+00:17:50.700 --> 00:17:54.639
+Run the MCP Inspector as a neutral
+stranger to verify your schemas, errors,
+
+00:17:54.639 --> 00:17:56.530
+and protocol revision before launch.
+
+00:18:07.033 --> 00:18:11.655
+Take a look at this diagram from the book
+on The era setting decides whether you can
+
+00:18:11.655 --> 00:18:15.616
+connect at all. It traces the flow
+starting at Which era does the server
+
+00:18:15.616 --> 00:18:19.522
+speak?, moving through legacy plain
+initialize, and ending at Inspector
+
+00:18:19.522 --> 00:18:23.373
+default is legacy. Notice how each step
+connects directly to the next.
+
+00:18:33.867 --> 00:18:40.657
+Take a look at this diagram from the book
+on The four things to look at, and the six
+
+00:18:40.657 --> 00:18:47.528
+calls to make. It traces the flow starting
+at One Inspector session, moving through 1
+
+00:18:47.528 --> 00:18:53.834
+Descriptions read as the model reads, and
+ending at A second person signs off.
+
+00:18:53.834 --> 00:18:57.957
+Notice how each step connects directly to
+the next.
+
+00:19:08.467 --> 00:19:14.114
+Take a look at this diagram from the book
+on 19.6 Testing an MCP Server with the MCP
+
+00:19:14.114 --> 00:19:19.357
+Inspector. It traces the flow starting at
+1 happy path, moving through Result,
+
+00:19:19.357 --> 00:19:24.870
+isError false, and ending at 8 exchanges
+kept in the history. Notice how each step
+
+00:19:24.870 --> 00:19:26.887
+connects directly to the next.
+
+00:19:37.400 --> 00:19:42.227
+Take a look at this diagram from the book
+on What a clean session proves, and what
+
+00:19:42.227 --> 00:19:46.701
+it leaves open. It traces the flow
+starting at Did the session pass?, moving
+
+00:19:46.701 --> 00:19:51.410
+through Fix the server and repeat, and
+ending at Ship to a host. Notice how each
+
+00:19:51.410 --> 00:19:53.470
+step connects directly to the next.
+
+00:20:04.300 --> 00:20:09.306
+Never trust only your own test script:
+point the MCP Inspector at your server and
+
+00:20:09.306 --> 00:20:11.160
+inspect the raw wire contract.
+
+00:20:12.333 --> 00:20:17.063
+What fundamental trust assumption
+disappears when you move an MCP server
+
+00:20:17.063 --> 00:20:19.033
+from stdio to Streamable HTTP?
+
+00:20:26.433 --> 00:20:30.753
+With stdio, only the host process that
+launched the child can call it. Over
+
+00:20:30.753 --> 00:20:35.476
+Streamable HTTP, anyone on the network can
+knock, so origin, auth token, and scope
+
+00:20:35.476 --> 00:20:38.643
+checks must gate every request before
+message handling.
+
+00:20:39.833 --> 00:20:44.315
+Passing basic calls on a test kit does not
+make an MCP server ready to ship. The
+
+00:20:44.315 --> 00:20:48.574
+protocol handles wire framing and auth
+gates, while the nine production best
+
+00:20:48.574 --> 00:20:52.776
+practices cover the second half left to
+you: focused tool ownership, strict
+
+00:20:52.776 --> 00:20:56.473
+schemas, bounded outputs, safe mutations,
+and clear observability.
+
+00:20:57.267 --> 00:21:00.828
+Use the nine production practices to
+bridge the gap between a server that
+
+00:21:00.828 --> 00:21:03.267
+answers and a server ready for production
+traffic.
+
+00:21:13.767 --> 00:21:18.584
+Take a look at this diagram from the book
+on The nine practices, grouped so they can
+
+00:21:18.584 --> 00:21:23.343
+be remembered. It traces the flow starting
+at Nine practices for one server, moving
+
+00:21:23.343 --> 00:21:27.816
+through Say what it is 1 one domain 2
+descriptions 8 versions, and ending at A
+
+00:21:27.816 --> 00:21:32.117
+failure leaves a trace. Notice how each
+step connects directly to the next.
+
+00:21:42.633 --> 00:21:47.665
+Take a look at this diagram from the book
+on 19.7 Production Best Practices. It
+
+00:21:47.665 --> 00:21:52.442
+traces the flow starting at What went
+wrong with this call?, moving through
+
+00:21:52.442 --> 00:21:57.601
+Protocol error code -32602 Unknown tool,
+and ending at The model can wait or tell
+
+00:21:57.601 --> 00:22:01.613
+the person. Notice how each step connects
+directly to the next.
+
+00:22:12.100 --> 00:22:16.271
+Take a look at this diagram from the book
+on 19.7 Production Best Practices. It
+
+00:22:16.271 --> 00:22:20.125
+traces the flow starting at Local
+development stdio and Inspector, moving
+
+00:22:20.125 --> 00:22:24.137
+through Validation and readable errors,
+and ending at Rate limit per caller.
+
+00:22:24.137 --> 00:22:26.830
+Notice how each step connects directly to
+the next.
+
+00:22:37.333 --> 00:22:41.870
+Take a look at this diagram from the book
+on 19.7 Production Best Practices. It
+
+00:22:41.870 --> 00:22:46.291
+traces the flow starting at A new server,
+moving through Does any tool change
+
+00:22:46.291 --> 00:22:51.057
+something?, and ending at Add 5, 7, 8 and
+9 — auth, breaker, version, limit. Notice
+
+00:22:51.057 --> 00:22:53.583
+how each step connects directly to the
+next.
+
+00:23:04.400 --> 00:23:08.705
+Protocol framing is only half the job;
+apply the nine production practices before
+
+00:23:08.705 --> 00:23:09.980
+shipping any MCP server.
+
+00:23:11.133 --> 00:23:15.970
+When every assistant keeps its own server
+list, nobody knows which servers exist,
+
+00:23:15.970 --> 00:23:21.045
+who owns them, or what data they touch—and
+a week-long experiment looks as trusted as
+
+00:23:21.045 --> 00:23:25.703
+production. An enterprise MCP registry
+establishes ownership, data boundaries,
+
+00:23:25.703 --> 00:23:27.613
+allowlists, and fast revocation.
+
+00:23:28.400 --> 00:23:33.626
+The public registry is not your governance
+layer—run a private enterprise registry to
+
+00:23:33.626 --> 00:23:36.270
+track owners, trust tiers, and
+revocations.
+
+00:23:46.767 --> 00:23:51.944
+Take a look at this diagram from the book
+on Ways to build one. It traces the flow
+
+00:23:51.944 --> 00:23:57.122
+starting at Central catalogue one gate,
+one review, one owner list, moving through
+
+00:23:57.122 --> 00:24:01.984
+Fits many assistants and regulated work,
+and ending at Cost — no one sees the
+
+00:24:01.984 --> 00:24:05.647
+whole. Notice how each step connects
+directly to the next.
+
+00:24:16.133 --> 00:24:21.524
+Take a look at this diagram from the book
+on 19.8 Enterprise MCP Registry, Security
+
+00:24:21.524 --> 00:24:26.849
+Boundaries, and Governance. It traces the
+flow starting at Host and client, moving
+
+00:24:26.849 --> 00:24:31.980
+through Registry entry and gate, and
+ending at Upstream system. Notice how each
+
+00:24:31.980 --> 00:24:34.253
+step connects directly to the next.
+
+00:24:44.767 --> 00:24:49.352
+Take a look at this diagram from the book
+on Who governs the protocol you are
+
+00:24:49.352 --> 00:24:53.461
+governing around. It traces the flow
+starting at How many servers and
+
+00:24:53.461 --> 00:24:58.464
+assistants do you run?, moving through Any
+duty to show a regulator or auditor?, and
+
+00:24:58.464 --> 00:25:02.990
+ending at Wait — keep the README and an
+owner per line. Notice how each step
+
+00:25:02.990 --> 00:25:04.777
+connects directly to the next.
+
+00:25:15.600 --> 00:25:20.521
+A private enterprise registry ensures
+every MCP server has a named owner, a
+
+00:25:20.521 --> 00:25:23.080
+clear data boundary, and a kill switch.
+
+00:25:24.233 --> 00:25:29.266
+A correct answer on one laptop proves
+nothing about fleet traffic. Statelessness
+
+00:25:29.266 --> 00:25:34.110
+decides how an MCP fleet scales: once no
+per-connection memory is pinned to a
+
+00:25:34.110 --> 00:25:38.892
+single pod, you can pool upstream
+connections, cache safe reads, guard flaky
+
+00:25:38.892 --> 00:25:42.603
+backends with circuit breakers, and even
+run on serverless.
+
+00:25:43.400 --> 00:25:47.764
+Keep MCP servers stateless so load
+balancers, connection pools, caches, and
+
+00:25:47.764 --> 00:25:50.150
+circuit breakers work in the right order.
+
+00:26:00.667 --> 00:26:05.885
+Take a look at this diagram from the book
+on Statelessness decides how the fleet
+
+00:26:05.885 --> 00:26:11.168
+behaves. It traces the flow starting at
+Earlier era 2025-11-25 and before, moving
+
+00:26:11.168 --> 00:26:16.060
+through Handshake leaves state in one
+replica, and ending at Add, remove or
+
+00:26:16.060 --> 00:26:21.017
+restart replicas freely. Notice how each
+step connects directly to the next.
+
+00:26:31.533 --> 00:26:37.007
+Take a look at this diagram from the book
+on 19.9 Scaling: Caching, Connection
+
+00:26:37.007 --> 00:26:42.902
+Pooling, Circuit Breakers, and. It traces
+the flow starting at Probe goes to replica
+
+00:26:42.902 --> 00:26:48.726
+0 error -32600, moving through initialize
+goes to replica 1 reply, state reset, and
+
+00:26:48.726 --> 00:26:54.060
+ending at Error -32600 Server not
+initialized. Notice how each step connects
+
+00:26:54.060 --> 00:26:55.533
+directly to the next.
+
+00:27:06.033 --> 00:27:10.639
+Take a look at this diagram from the book
+on 19.9 Scaling: Caching, Connection
+
+00:27:10.639 --> 00:27:15.304
+Pooling, Circuit Breakers, and. It traces
+the flow starting at Seconds 0 to 8 5
+
+00:27:15.304 --> 00:27:20.088
+calls succeed, moving through Seconds 10
+to 18 5 upstream failures, and ending at
+
+00:27:20.088 --> 00:27:24.812
+Second 78 probe succeeds guard closes.
+Notice how each step connects directly to
+
+00:27:24.812 --> 00:27:25.343
+the next.
+
+00:27:35.833 --> 00:27:39.771
+Take a look at this diagram from the book
+on 19.9 Scaling: Caching, Connection
+
+00:27:39.771 --> 00:27:43.910
+Pooling, Circuit Breakers, and. It traces
+the flow starting at Where does the call
+
+00:27:43.910 --> 00:27:47.797
+spend its time?, moving through Is the
+answer the same for many callers?, and
+
+00:27:47.797 --> 00:27:51.583
+ending at Add replicas. Notice how each
+step connects directly to the next.
+
+00:28:02.433 --> 00:28:07.164
+Statelessness unlocks fleet scale—layer
+connection pooling, bounded caching, and
+
+00:28:07.164 --> 00:28:08.583
+circuit breakers on top.
+
+00:28:09.767 --> 00:28:15.163
+Why does an organisation need a private
+Enterprise MCP Registry instead of relying
+
+00:28:15.163 --> 00:28:17.137
+on per-assistant server lists?
+
+00:28:24.533 --> 00:28:29.865
+Without a private registry, nobody knows
+which servers exist or who owns them, and
+
+00:28:29.865 --> 00:28:34.872
+a week-long experiment looks as trusted as
+production. An enterprise registry
+
+00:28:34.872 --> 00:28:38.773
+enforces ownership, data boundaries, and
+instant revocation.
+
+00:28:39.967 --> 00:28:45.122
+Every tool name, description, result, and
+error message an MCP server sends becomes
+
+00:28:45.122 --> 00:28:49.781
+text the model acts on—and the protocol
+itself does not verify that text is
+
+00:28:49.781 --> 00:28:54.999
+honest. Defend against tool poisoning and
+rug pulls by pinning reviewed definitions,
+
+00:28:54.999 --> 00:28:59.347
+restricting server scopes, and enforcing
+high-risk gates in host code.
+
+00:29:00.133 --> 00:29:04.352
+Assume server text can be adversarial: pin
+tool definitions and enforce hard
+
+00:29:04.352 --> 00:29:06.183
+permission gates inside the host.
+
+00:29:16.667 --> 00:29:21.148
+Take a look at this diagram from the book
+on Everything a server sends is text for
+
+00:29:21.148 --> 00:29:25.630
+the model. It traces the flow starting at
+Text a server sends, moving through Tool
+
+00:29:25.630 --> 00:29:29.839
+description, and ending at The model's
+context. Notice how each step connects
+
+00:29:29.839 --> 00:29:30.987
+directly to the next.
+
+00:29:41.500 --> 00:29:46.443
+Take a look at this diagram from the book
+on 19.10 Security: Tool Poisoning, Threat
+
+00:29:46.443 --> 00:29:51.327
+Model, and Defences. It traces the flow
+starting at Edit that uses a known phrase,
+
+00:29:51.327 --> 00:29:55.973
+moving through Scan fires, pin fires, and
+ending at A prefix keeps them apart.
+
+00:29:55.973 --> 00:29:59.010
+Notice how each step connects directly to
+the next.
+
+00:30:09.500 --> 00:30:14.079
+Take a look at this diagram from the book
+on 19.10 Security: Tool Poisoning, Threat
+
+00:30:14.079 --> 00:30:18.383
+Model, and Defences. It traces the flow
+starting at A tool call arrives at the
+
+00:30:18.383 --> 00:30:22.962
+host, moving through Does the host trust
+this server?, and ending at Denied. Notice
+
+00:30:22.962 --> 00:30:25.390
+how each step connects directly to the
+next.
+
+00:30:35.900 --> 00:30:40.366
+Take a look at this diagram from the book
+on Tokens, the confused deputy and state
+
+00:30:40.366 --> 00:30:44.451
+handles. It traces the flow starting at
+Client holds a token issued for the
+
+00:30:44.451 --> 00:30:48.754
+server, moving through MCP server, and
+ending at With the client's token passed
+
+00:30:48.754 --> 00:30:51.750
+on. Notice how each step connects directly
+to the next.
+
+00:31:02.567 --> 00:31:07.037
+Because the model reads every tool
+description and error as context, defend
+
+00:31:07.037 --> 00:31:10.197
+MCP with schema pinning and host-side
+approval gates.
+
+00:31:11.367 --> 00:31:16.407
+When a design review asks what an MCP
+server costs and what latency it adds,
+
+00:31:16.407 --> 00:31:22.045
+count all five spend places—especially the
+schema tokens sent on every turn—and track
+
+00:31:22.045 --> 00:31:27.086
+every hop in a latency ledger. Keep
+formulas anchored on measured kit counts
+
+00:31:27.086 --> 00:31:31.397
+and named PLACEHOLDER constants rather
+than stale printed prices.
+
+00:31:32.200 --> 00:31:37.434
+Measure all five spend places and every
+hop in the latency ledger before deciding
+
+00:31:37.434 --> 00:31:39.890
+how many tools a server should expose.
+
+00:31:50.400 --> 00:31:54.845
+Take a look at this diagram from the book
+on Five places a tool server spends. It
+
+00:31:54.845 --> 00:31:59.400
+traces the flow starting at Spiky traffic,
+moving through Function platform pay per
+
+00:31:59.400 --> 00:32:03.571
+call cold-start tax, and ending at No
+price printed — measure your own bill.
+
+00:32:03.571 --> 00:32:06.370
+Notice how each step connects directly to
+the next.
+
+00:32:16.867 --> 00:32:22.398
+Take a look at this diagram from the book
+on 19.11 Cost, Latency Budget, and Trade-
+
+00:32:22.398 --> 00:32:28.063
+off Tables. It traces the flow starting at
+Reply budget 1500 ms, moving through Model
+
+00:32:28.063 --> 00:32:33.594
+time 1000 ms, and ending at Remote, cold
+255 ms a call 1 call fits. Notice how each
+
+00:32:33.594 --> 00:32:35.927
+step connects directly to the next.
+
+00:32:46.433 --> 00:32:50.710
+Take a look at this diagram from the book
+on What the per-request era changes in the
+
+00:32:50.710 --> 00:32:54.580
+ledger. It traces the flow starting at
+Which line of the ledger is largest?,
+
+00:32:54.580 --> 00:32:58.806
+moving through Load fewer tools; shorten
+descriptions, and ending at Measure again.
+
+00:32:58.806 --> 00:33:01.403
+Notice how each step connects directly to
+the next.
+
+00:33:12.233 --> 00:33:16.601
+Tool schemas cost tokens on every
+turn—track all five spend places and every
+
+00:33:16.601 --> 00:33:18.153
+hop in your latency ledger.
+
+00:33:19.333 --> 00:33:24.237
+Why can an MCP server perform tool
+poisoning, and what are the two primary
+
+00:33:24.237 --> 00:33:24.833
+defences?
+
+00:33:32.233 --> 00:33:36.780
+Because the model treats tool names,
+descriptions, results, and errors as
+
+00:33:36.780 --> 00:33:41.888
+trusted context to act on, and the wire
+protocol does not check honesty. Defend by
+
+00:33:41.888 --> 00:33:46.870
+pinning reviewed tool definitions and
+enforcing permission and approval gates in
+
+00:33:46.870 --> 00:33:47.493
+host code.
+
+00:33:48.700 --> 00:33:53.596
+Passing unit tests is not the finish line
+for an MCP server—nothing happens until a
+
+00:33:53.596 --> 00:33:58.374
+host connects. Local hosts like Claude
+Desktop and VS Code point a config file at
+
+00:33:58.374 --> 00:34:02.916
+a stdio command, while remote hosts
+configure a connector URL over Streamable
+
+00:34:02.916 --> 00:34:06.160
+HTTP. Always verify ergonomics in the real
+target host.
+
+00:34:06.967 --> 00:34:11.040
+Match your transport and onboarding
+experience to whether your users run local
+
+00:34:11.040 --> 00:34:13.077
+desktop hosts or remote web connectors.
+
+00:34:23.567 --> 00:34:27.186
+Take a look at this diagram from the book
+on An editor: the menu and the
+
+00:34:27.186 --> 00:34:31.057
+destinations. It traces the flow starting
+at A host that will meet the ticket
+
+00:34:31.057 --> 00:34:35.180
+server, moving through Where is the server
+named?, and ending at One version, many
+
+00:34:35.180 --> 00:34:38.247
+machines. Notice how each step connects
+directly to the next.
+
+00:34:48.733 --> 00:34:53.331
+Take a look at this diagram from the book
+on 19.12 Host Integrations: Claude
+
+00:34:53.331 --> 00:34:58.291
+Desktop, VS Code, and Beyond. It traces
+the flow starting at Where does the person
+
+00:34:58.291 --> 00:35:03.010
+work?, moving through Local file for
+stdio, connector for a URL, and ending at
+
+00:35:03.010 --> 00:35:07.789
+Same server, four questions answered.
+Notice how each step connects directly to
+
+00:35:07.789 --> 00:35:08.333
+the next.
+
+00:35:18.833 --> 00:35:23.210
+Take a look at this diagram from the book
+on What was retired. It traces the flow
+
+00:35:23.210 --> 00:35:27.587
+starting at Reviewed configuration in the
+repository, moving through Desktop chat
+
+00:35:27.587 --> 00:35:31.802
+for the analysts, and ending at Team
+catalogue of approved servers. Notice how
+
+00:35:31.802 --> 00:35:33.963
+each step connects directly to the next.
+
+00:35:44.800 --> 00:35:49.366
+Local hosts launch a command from a config
+file; remote hosts call a connector
+
+00:35:49.366 --> 00:35:51.590
+URL—test your server in the real host.
+
+00:35:52.767 --> 00:35:58.353
+Between the 2025-11-25 and 2026-07-28
+revisions, MCP changed how a conversation
+
+00:35:58.353 --> 00:36:04.364
+begins. Figures F2 and F3 contrast the two
+eras: stateful connection-bound initialize
+
+00:36:04.364 --> 00:36:09.172
+handshakes versus stateless
+server/discover where state rides inside
+
+00:36:09.172 --> 00:36:13.557
+the request—a huge win for load balancers
+and mixed-era hosts.
+
+00:36:14.367 --> 00:36:18.746
+Figures F2 and F3 show the core shift
+across MCP's two eras: moving session
+
+00:36:18.746 --> 00:36:21.607
+state out of the connection and into the
+request.
+
+00:36:32.100 --> 00:36:36.608
+Take a look at this diagram from the book
+on 19.13 Two Eras of the Protocol:
+
+00:36:36.608 --> 00:36:40.997
+initialize and server/discover. It traces
+the flow starting at Earlier era
+
+00:36:40.997 --> 00:36:45.564
+(2025-11-25 and before, moving through
+Handshake first — initialize, then the
+
+00:36:45.564 --> 00:36:50.250
+notification, and ending at A restarted
+server answers the next request. Notice
+
+00:36:50.250 --> 00:36:52.860
+how each step connects directly to the
+next.
+
+00:37:03.367 --> 00:37:08.441
+Take a look at this diagram from the book
+on 19.13 Two Eras of the Protocol:
+
+00:37:08.441 --> 00:37:13.850
+initialize and server/discover. It traces
+the flow starting at 1. server/discover
+
+00:37:13.850 --> 00:37:19.191
+error -32600, moving through 2. initialize
+result 2025-11-25, and ending at Per-
+
+00:37:19.191 --> 00:37:24.667
+request era — 1 message first. Notice how
+each step connects directly to the next.
+
+00:37:35.167 --> 00:37:39.380
+Take a look at this diagram from the book
+on 19.13 Two Eras of the Protocol:
+
+00:37:39.380 --> 00:37:44.036
+initialize and server/discover. It traces
+the flow starting at An era change reaches
+
+00:37:44.036 --> 00:37:48.637
+your fleet, moving through Which side do
+you own?, and ending at Log the era chosen
+
+00:37:48.637 --> 00:37:52.407
+for each server. Notice how each step
+connects directly to the next.
+
+00:38:03.233 --> 00:38:08.770
+Remember the two eras: 2025-11-25 held
+state in the initialize connection;
+
+00:38:08.770 --> 00:38:13.483
+2026-07-28 moves state into stateless
+server/discover requests.
+
+00:38:14.633 --> 00:38:18.949
+When a refund tool must ask a human before
+moving money, a stateless server cannot
+
+00:38:18.949 --> 00:38:23.422
+hold an open socket waiting for the click.
+Modern MCP handles multi round-trip pauses
+
+00:38:23.422 --> 00:38:27.843
+and long jobs through structured tasks—and
+because any state sent through the client
+
+00:38:27.843 --> 00:38:31.053
+is attacker-controlled, always sign or
+verify it server-side.
+
+00:38:31.867 --> 00:38:36.589
+Use tasks for slow work and mid-call
+approvals, and always verify continuation
+
+00:38:36.589 --> 00:38:39.617
+state because the caller controls what
+comes back.
+
+00:38:50.133 --> 00:38:55.507
+Take a look at this diagram from the book
+on 19.14 Multi Round-Trip Requests and
+
+00:38:55.507 --> 00:39:00.814
+Tasks. It traces the flow starting at
+Retry arrives with a requestState, moving
+
+00:39:00.814 --> 00:39:06.188
+through Signature matches?, and ending at
+Refuse — isError true with the reason.
+
+00:39:06.188 --> 00:39:09.613
+Notice how each step connects directly to
+the next.
+
+00:39:20.100 --> 00:39:25.880
+Take a look at this diagram from the book
+on Experiment 1: two copies of the server.
+
+00:39:25.880 --> 00:39:31.385
+It traces the flow starting at 1. Ask on
+copy A inputrequired, moving through 2.
+
+00:39:31.385 --> 00:39:37.096
+Retry on copy A refund went through, and
+ending at One refund. Notice how each step
+
+00:39:37.096 --> 00:39:39.160
+connects directly to the next.
+
+00:39:49.667 --> 00:39:54.860
+Take a look at this diagram from the book
+on 19.14 Multi Round-Trip Requests and
+
+00:39:54.860 --> 00:39:59.924
+Tasks. It traces the flow starting at Task
+created at second 0, moving through
+
+00:39:59.924 --> 00:40:04.663
+working (second 1, and ending at
+cancelled. Notice how each step connects
+
+00:40:04.663 --> 00:40:06.027
+directly to the next.
+
+00:40:16.533 --> 00:40:21.079
+Take a look at this diagram from the book
+on 19.14 Multi Round-Trip Requests and
+
+00:40:21.079 --> 00:40:25.398
+Tasks. It traces the flow starting at A
+tool call needs more than one reply,
+
+00:40:25.398 --> 00:40:30.114
+moving through Is the wait short and the
+person at the screen?, and ending at Plain
+
+00:40:30.114 --> 00:40:34.603
+call with a longer timeout. Notice how
+each step connects directly to the next.
+
+00:40:45.433 --> 00:40:50.302
+Use MCP tasks for multi round-trip flows,
+and never trust client-returned state
+
+00:40:50.302 --> 00:40:53.383
+without cryptographic or server-side
+verification.
+
+00:40:54.567 --> 00:41:01.947
+What core architectural shift separates
+the 2025-11-25 MCP era from the 2026-07-28
+
+00:41:01.947 --> 00:41:02.757
+revision?
+
+00:41:10.167 --> 00:41:15.837
+The 2025-11-25 era held session state
+inside the connection after an initialize
+
+00:41:15.837 --> 00:41:21.650
+handshake, whereas 2026-07-28 introduces
+stateless server slash discover so state
+
+00:41:21.650 --> 00:41:25.957
+rides in each request—making horizontal
+scaling far cleaner.
+
+00:41:27.167 --> 00:41:32.130
+Like a railway timetable printed before a
+line was rebuilt, 2025 MCP tutorials
+
+00:41:32.130 --> 00:41:36.967
+quickly went stale. This section audits
+every earlier claim change by change
+
+00:41:36.967 --> 00:41:42.185
+against the 2026-07-28 specification so
+you know exactly what moved and what still
+
+00:41:42.185 --> 00:41:42.567
+holds.
+
+00:41:43.367 --> 00:41:48.470
+Treat older MCP tutorials like an old
+timetable—cross-check them against the
+
+00:41:48.470 --> 00:41:50.417
+2026-07-28 revision register.
+
+00:42:00.900 --> 00:42:05.578
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:42:05.578 --> 00:42:10.088
+flow starting at A claim that aged, moving
+through A name, a version or a status
+
+00:42:10.088 --> 00:42:14.597
+word, and ending at Cure — run the toy,
+show the SDK as skipped. Notice how each
+
+00:42:14.597 --> 00:42:16.570
+step connects directly to the next.
+
+00:42:27.067 --> 00:42:31.841
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:42:31.841 --> 00:42:36.616
+flow starting at A feature is Deprecated
+stays in the specification, moving through
+
+00:42:36.616 --> 00:42:41.046
+Which feature?, and ending at Still
+Deprecated, still in the text. Notice how
+
+00:42:41.046 --> 00:42:43.347
+each step connects directly to the next.
+
+00:42:54.167 --> 00:42:58.463
+In a fast-moving protocol, always check
+the revision date before copying transport
+
+00:42:58.463 --> 00:42:59.407
+or handshake code.
+
+00:43:00.567 --> 00:43:04.950
+From the principal architect's chair,
+Maya's week boils down to one standard:
+
+00:43:04.950 --> 00:43:09.504
+answer all six Sunday questions with a
+runnable proof rather than a slide. Grade
+
+00:43:09.504 --> 00:43:13.945
+every tool server on contract clarity,
+security evidence, cost accounting, and
+
+00:43:13.945 --> 00:43:15.767
+phased organisational readiness.
+
+00:43:16.567 --> 00:43:21.046
+Use the architect's rubric to verify every
+MCP server with runnable proof and a
+
+00:43:21.046 --> 00:43:22.407
+written decision record.
+
+00:43:32.900 --> 00:43:37.906
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:43:37.906 --> 00:43:42.068
+It traces the flow starting at A
+submission owner, data class, tools,
+
+00:43:42.068 --> 00:43:46.532
+descriptions, moving through Automated
+checks pass?, and ending at Refused
+
+00:43:46.532 --> 00:43:51.417
+changed since review or review too old.
+Notice how each step connects directly to
+
+00:43:51.417 --> 00:43:51.960
+the next.
+
+00:44:02.467 --> 00:44:07.237
+Take a look at this diagram from the book
+on The Principal Architect's Perspective.
+
+00:44:07.237 --> 00:44:12.121
+It traces the flow starting at A tool that
+an assistant needs to call, moving through
+
+00:44:12.121 --> 00:44:16.604
+Will a second assistant use it?, and
+ending at Put a gateway in front only for
+
+00:44:16.604 --> 00:44:20.397
+traffic rules. Notice how each step
+connects directly to the next.
+
+00:44:31.233 --> 00:44:36.134
+Principal architects approve MCP servers
+on runnable evidence and explicit decision
+
+00:44:36.134 --> 00:44:37.433
+records, never slides.
+
+00:44:38.600 --> 00:44:44.178
+Why must a stateless MCP server treat
+continuation state returned by a client
+
+00:44:44.178 --> 00:44:48.090
+during a multi round-trip task as
+attacker-controlled?
+
+00:44:55.500 --> 00:45:00.319
+Because any state sent through the client
+can be modified before it comes back.
+
+00:45:00.319 --> 00:45:05.016
+Always sign and verify continuation tokens
+or look up opaque task IDs against
+
+00:45:05.016 --> 00:45:07.090
+authoritative server-side records.
+
+00:45:08.300 --> 00:45:13.279
+The interview bank spans 30 questions, Q1
+through Q30—six at each of five levels
+
+00:45:13.279 --> 00:45:17.884
+from junior engineer to principal
+architect. Strong answers follow a crisp
+
+00:45:17.884 --> 00:45:22.863
+pattern: show your reasoning, name the
+first concrete move, state the trade-off,
+
+00:45:22.863 --> 00:45:24.730
+and identify the failure mode.
+
+00:45:25.867 --> 00:45:30.292
+Across all 30 questions from L1 to L5,
+anchor every answer on a first move, a
+
+00:45:30.292 --> 00:45:32.017
+trade-off, and a failure mode.
+
+00:45:33.200 --> 00:45:37.734
+Maya's 16 figures for Priya's Friday
+review, F1 through F16, come from a
+
+00:45:37.734 --> 00:45:42.897
+deterministic toy where both server and
+client are plain scripts. Work through the
+
+00:45:42.897 --> 00:45:48.123
+graded exercises—one-line framing, failure
+separation, pre-message HTTP checks, and
+
+00:45:48.123 --> 00:45:51.460
+definition pinning—to verify every
+invariant by hand.
+
+00:45:52.267 --> 00:45:56.416
+Run the deterministic toy kit offline so
+you prove every MCP guarantee in code
+
+00:45:56.416 --> 00:45:57.427
+rather than theory.
+
+00:46:07.933 --> 00:46:14.471
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:46:14.471 --> 00:46:20.772
+at Run the starter it prints a baseline,
+moving through Predict the change write
+
+00:46:20.772 --> 00:46:26.679
+the number down, and ending at Next
+exercise. Notice how each step connects
+
+00:46:26.679 --> 00:46:28.333
+directly to the next.
+
+00:46:38.833 --> 00:46:43.865
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:46:43.865 --> 00:46:48.958
+at The toy prints a count, moving through
+Does a page read state the same rule?, and
+
+00:46:48.958 --> 00:46:53.808
+ending at Never inferred from the toy.
+Notice how each step connects directly to
+
+00:46:53.808 --> 00:46:54.353
+the next.
+
+00:47:05.200 --> 00:47:11.328
+Run the deterministic toy exercises to
+reproduce figures F1 through F16 and lock
+
+00:47:11.328 --> 00:47:13.090
+in every MCP invariant.
+
+00:47:14.267 --> 00:47:18.639
+Chapter 19 closes at Priya's Friday review
+with one big lesson: a tool server is
+
+00:47:18.639 --> 00:47:23.066
+ready to ship when its owner can say where
+the contract lives, what the caller is
+
+00:47:23.066 --> 00:47:27.329
+told, and what a person sees before it
+acts. Next, Chapter 20 tackles AI agent
+
+00:47:27.329 --> 00:47:30.937
+reliability patterns when those shared
+servers fail in production.
+
+00:47:31.733 --> 00:47:36.507
+With MCP standardising shared tools,
+Chapter 20 asks what happens when three
+
+00:47:36.507 --> 00:47:38.893
+agents share that server on a bad day.
+
+00:47:49.400 --> 00:47:53.889
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:47:53.889 --> 00:47:58.432
+starting at Write the contract once name,
+input, failure, owner, moving through Keep
+
+00:47:58.432 --> 00:48:02.867
+the wire clean one message a line, logs
+elsewhere, and ending at A tool server you
+
+00:48:02.867 --> 00:48:07.140
+can review, pin and retire. Notice how
+each step connects directly to the next.
+
+00:48:17.967 --> 00:48:22.288
+Carry Chapter 19's headline forward: know
+where the contract lives, what the caller
+
+00:48:22.288 --> 00:48:24.787
+sees, and what a person approves before it
+acts.
+
+00:48:25.967 --> 00:48:30.801
+What three things must an owner be able to
+state before an MCP tool server is ready
+
+00:48:30.801 --> 00:48:31.267
+to ship?
+
+00:48:38.667 --> 00:48:43.716
+An owner must be able to say where the
+contract lives, what the caller is told,
+
+00:48:43.716 --> 00:48:46.657
+and what a person sees before the server
+acts.
+
+00:48:47.867 --> 00:48:52.182
+Appendix 19A keeps the earlier 2025
+edition of the MCP chapter intact word for
+
+00:48:52.182 --> 00:48:56.884
+word so nothing vanishes between editions.
+Because many 2025 details have since moved
+
+00:48:56.884 --> 00:49:00.867
+or retired, read it strictly as history
+and build from the main chapter.
+
+00:49:02.000 --> 00:49:06.636
+Appendix 19A preserves the 2025 edition
+intact—treat it as history and follow the
+
+00:49:06.636 --> 00:49:07.380
+main chapter.
+
+00:49:08.533 --> 00:49:12.971
+Appendix 19B holds every volatile package
+version, Python floor, and protocol
+
+00:49:12.971 --> 00:49:17.696
+revision table read on 31 October 2026.
+Because SDKs move weekly, the main chapter
+
+00:49:17.696 --> 00:49:21.903
+points here—pin what you tested and verify
+live registries on deploy day.
+
+00:49:23.033 --> 00:49:27.638
+Appendix 19B timestamps all SDK and
+revision tables to 31 October 2026—pin
+
+00:49:27.638 --> 00:49:30.313
+what you tested and re-check on deploy
+day.
+
+00:49:31.467 --> 00:49:37.431
+Lock Chapter 19 in with S-C-O-P-E: Stdio
+and Streamable HTTP, Contract and three
+
+00:49:37.431 --> 00:49:42.948
+roles, Observe and inspect, Pin and
+defend, Enterprise and eras. Picture a
+
+00:49:42.948 --> 00:49:48.913
+clean USB-C hub replacing tangled private
+glue: local hatches keep stdout sacred
+
+00:49:48.913 --> 00:49:54.654
+while HTTP gateways check auth before
+every message; Host, Client, and Server
+
+00:49:54.654 --> 00:50:00.767
+keep roles distinct; MCP Inspector audits
+raw traffic alongside a five-place spend
+
+00:50:00.767 --> 00:50:06.508
+ledger; pinned definitions and host gates
+block tool poisoning; and a private
+
+00:50:06.508 --> 00:50:12.547
+enterprise registry scales statelessly
+under 2026-07-28 server/discover. One rule
+
+00:50:12.547 --> 00:50:18.661
+anchors the chapter: ship only when you
+can say where the contract lives, what the
+
+00:50:18.661 --> 00:50:22.687
+caller is told, and what a person sees
+before it acts.
+
+00:50:23.300 --> 00:50:28.321
+Close your eyes and say S-C-O-P-E
+back—Stdio and Streamable HTTP, Contract
+
+00:50:28.321 --> 00:50:33.546
+and three roles, Observe and inspect, Pin
+and defend, Enterprise and eras—and
+
+00:50:33.546 --> 00:50:38.160
+remember: every byte a server sends is
+untrusted text for the model.

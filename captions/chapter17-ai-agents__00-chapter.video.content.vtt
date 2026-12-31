@@ -1,0 +1,2228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.938
+Welcome to Chapter 17: Understanding AI
+Agents. Across 23 sections and all 98 book
+
+00:00:05.938 --> 00:00:11.509
+diagrams, we will walk through every core
+mechanism, failure mode, and architectural
+
+00:00:11.509 --> 00:00:16.350
+decision, with spaced recall checks and a
+chapter memory hook at the end.
+
+00:00:16.867 --> 00:00:21.416
+Chapter 17 opens on Sunday night with a
+pipeline that answered the wrong question.
+
+00:00:21.416 --> 00:00:25.578
+A merchant writes in about three quiet
+orders: find which ones are late and
+
+00:00:25.578 --> 00:00:29.961
+escalate the most expensive late one. Maya
+Chen's fixed ticket pipeline ran its
+
+00:00:29.961 --> 00:00:33.955
+preset steps cleanly and still
+failed—because nobody knew which order to
+
+00:00:33.955 --> 00:00:38.228
+escalate until the lookups came back. Over
+the week, Maya answers Priya's six
+
+00:00:38.228 --> 00:00:42.777
+questions about what an agent really is,
+how it reasons, how to guard it, and what
+
+00:00:42.777 --> 00:00:43.277
+it costs.
+
+00:00:44.067 --> 00:00:48.364
+Trace the chapter map from Sunday's multi-
+order ticket to Friday's bounded,
+
+00:00:48.364 --> 00:00:50.457
+evaluated, costed agent architecture.
+
+00:01:00.967 --> 00:01:05.209
+Take a look at this diagram from the book
+on 17.0 The Story That Frames This
+
+00:01:05.209 --> 00:01:09.618
+Chapter. It traces the flow starting at
+Three months of a fixed pipeline with a
+
+00:01:09.618 --> 00:01:14.195
+model inside, moving through A review asks
+for five tool calls where step two, and
+
+00:01:14.195 --> 00:01:18.492
+ending at Four weeks, thirteen repairs, a
+bounded agent. Notice how each step
+
+00:01:18.492 --> 00:01:20.167
+connects directly to the next.
+
+00:01:30.667 --> 00:01:35.094
+Take a look at this diagram from the book
+on Six places an agent can go wrong. It
+
+00:01:35.094 --> 00:01:39.632
+traces the flow starting at A system that
+chooses its own next step, moving through
+
+00:01:39.632 --> 00:01:44.223
+Wrong shape — an agent where a path would
+do 17.1, and ending at A loop someone else
+
+00:01:44.223 --> 00:01:47.777
+owns — 17.14. Notice how each step
+connects directly to the next.
+
+00:01:58.267 --> 00:02:02.517
+Take a look at this diagram from the book
+on 17.0 The Story That Frames This
+
+00:02:02.517 --> 00:02:07.215
+Chapter. It traces the flow starting at A
+pipeline that cannot choose its next step,
+
+00:02:07.215 --> 00:02:11.857
+moving through 17.1 to 17.3 What an agent
+IS — the loop, the three, and ending at A
+
+00:02:11.857 --> 00:02:16.387
+bounded agent in shadow mode. Notice how
+each step connects directly to the next.
+
+00:02:26.900 --> 00:02:31.460
+Take a look at this diagram from the book
+on 17.0 The Story That Frames This
+
+00:02:31.460 --> 00:02:35.960
+Chapter. It traces the flow starting at
+Step two decides step three, moving
+
+00:02:35.960 --> 00:02:40.820
+through The loop 17.1, 17.3, and ending at
+Budget cap 17.13. Notice how each step
+
+00:02:40.820 --> 00:02:42.620
+connects directly to the next.
+
+00:02:53.467 --> 00:02:58.024
+Remember the three quiet orders: reach for
+an agent when step two's result decides
+
+00:02:58.024 --> 00:03:01.637
+step three—and always keep the execution
+bounds in your own code.
+
+00:03:02.800 --> 00:03:07.273
+Chapter 17's quick-reference glossary
+gathers 38 AI agent terms, opening with
+
+00:03:07.273 --> 00:03:11.978
+the distinction interviewers test most: a
+chain is a fixed recipe card written by
+
+00:03:11.978 --> 00:03:16.683
+the developer, while an agent is a loop
+where the model chooses the next step and
+
+00:03:16.683 --> 00:03:17.670
+code executes it.
+
+00:03:18.800 --> 00:03:23.560
+Thirty-eight agent terms all build from
+one contrast: a chain is a fixed recipe
+
+00:03:23.560 --> 00:03:25.910
+card, while an agent is a bounded loop.
+
+00:03:27.067 --> 00:03:31.302
+The word 'agent' gets slapped onto almost
+anything with a language model—routers,
+
+00:03:31.302 --> 00:03:34.910
+scheduled scripts, even plain chat
+wrappers. This book uses one crisp
+
+00:03:34.910 --> 00:03:39.146
+engineering definition: an agent is a loop
+where the model chooses the next step,
+
+00:03:39.146 --> 00:03:43.172
+your code runs the tool, and the loop
+exits either when the model finishes or
+
+00:03:43.172 --> 00:03:45.107
+when your code's hard limit stops it.
+
+00:03:45.900 --> 00:03:50.652
+Check every proposed 'agent' against these
+three properties before paying the cost of
+
+00:03:50.652 --> 00:03:51.490
+a dynamic loop.
+
+00:04:02.000 --> 00:04:06.765
+Take a look at this diagram from the book
+on Three definitions, and the one this
+
+00:04:06.765 --> 00:04:11.769
+book uses. It traces the flow starting at
+Anthropic's page — who DIRECTS the process
+
+00:04:11.769 --> 00:04:16.475
+and the, moving through One loop — the
+model chooses, the code runs, and ending
+
+00:04:16.475 --> 00:04:20.823
+at The test — find the line where the
+model's reply. Notice how each step
+
+00:04:20.823 --> 00:04:22.610
+connects directly to the next.
+
+00:04:33.100 --> 00:04:38.245
+Take a look at this diagram from the book
+on 17.1 What Are AI Agents?. It traces the
+
+00:04:38.245 --> 00:04:43.144
+flow starting at An agent, moving through
+AUTONOMY the system picks its own next
+
+00:04:43.144 --> 00:04:48.166
+step, and ending at Missing — a pipeline
+that cannot be surprised. Notice how each
+
+00:04:48.166 --> 00:04:50.310
+step connects directly to the next.
+
+00:05:00.800 --> 00:05:06.467
+Take a look at this diagram from the book
+on 17.1 What Are AI Agents?. It traces the
+
+00:05:06.467 --> 00:05:12.000
+flow starting at 1 call — list the orders
+A100, A101, A102, moving through 3 model
+
+00:05:12.000 --> 00:05:17.397
+calls — check each, one at a time, and
+ending at 1 model call — answer escalated
+
+00:05:17.397 --> 00:05:22.390
+6 calls, 5 tool calls. Notice how each
+step connects directly to the next.
+
+00:05:32.900 --> 00:05:37.463
+Take a look at this diagram from the book
+on Two exits from the loop. It traces the
+
+00:05:37.463 --> 00:05:41.422
+flow starting at The model's reply
+arrives, moving through Is it a final
+
+00:05:41.422 --> 00:05:45.711
+answer?, and ending at Exit two — the CODE
+stops the run. Notice how each step
+
+00:05:45.711 --> 00:05:47.360
+connects directly to the next.
+
+00:05:57.867 --> 00:06:02.937
+Take a look at this diagram from the book
+on 17.1 What Are AI Agents?. It traces the
+
+00:06:02.937 --> 00:06:07.706
+flow starting at A task for the dispute
+desk, moving through Can you draw every
+
+00:06:07.706 --> 00:06:12.596
+path in advance?, and ending at The walls
+— a step limit, an allow-list, approval
+
+00:06:12.596 --> 00:06:15.977
+for. Notice how each step connects
+directly to the next.
+
+00:06:26.800 --> 00:06:31.660
+Cut through the buzzword: an agent is a
+loop where the model picks the next step,
+
+00:06:31.660 --> 00:06:35.500
+code runs it, and two exits always
+exist—completion or your cap.
+
+00:06:36.667 --> 00:06:41.406
+Chatbots, workflows, and agents can look
+identical from the outside, yet one
+
+00:06:41.406 --> 00:06:46.207
+question separates them cleanly: who
+decides the next step? In a chatbot, the
+
+00:06:46.207 --> 00:06:51.258
+user drives each turn. In a workflow, the
+developer fixes the path in code. In an
+
+00:06:51.258 --> 00:06:56.309
+agent, the model chooses the next step
+inside your bounds—reserved for hard cases
+
+00:06:56.309 --> 00:06:59.677
+where interacting rules cannot be scripted
+in advance.
+
+00:07:00.467 --> 00:07:05.420
+Use this decision tree on every ticket
+class so you only pay agent latency and
+
+00:07:05.420 --> 00:07:08.087
+cost where dynamic paths are truly needed.
+
+00:07:18.600 --> 00:07:23.419
+Take a look at this diagram from the book
+on 17.2 Agent vs Chatbot vs Workflow. It
+
+00:07:23.419 --> 00:07:28.297
+traces the flow starting at CHATBOT user
+drives 1 model call, moving through Test —
+
+00:07:28.297 --> 00:07:32.823
+easy Risk — it cannot act, and ending at
+Choose the least freedom that works.
+
+00:07:32.823 --> 00:07:35.820
+Notice how each step connects directly to
+the next.
+
+00:07:46.333 --> 00:07:51.245
+Take a look at this diagram from the book
+on A decision rule for the dispute desk.
+
+00:07:51.245 --> 00:07:55.677
+It traces the flow starting at Can you
+draw every path in advance?, moving
+
+00:07:55.677 --> 00:08:00.708
+through More than one step?, and ending at
+Agent proposes, a person approves. Notice
+
+00:08:00.708 --> 00:08:03.343
+how each step connects directly to the
+next.
+
+00:08:13.833 --> 00:08:19.317
+Take a look at this diagram from the book
+on 17.2 Agent vs Chatbot vs Workflow. It
+
+00:08:19.317 --> 00:08:24.534
+traces the flow starting at Escalate the
+dearest delayed order, moving through
+
+00:08:24.534 --> 00:08:29.817
+Chatbot — 1 call, no side effect, and
+ending at Task done. Notice how each step
+
+00:08:29.817 --> 00:08:31.823
+connects directly to the next.
+
+00:08:42.333 --> 00:08:47.235
+Take a look at this diagram from the book
+on 17.2 Agent vs Chatbot vs Workflow. It
+
+00:08:47.235 --> 00:08:51.898
+traces the flow starting at Workflow
+patterns — the developer draws the paths,
+
+00:08:51.898 --> 00:08:56.501
+moving through Prompt chaining — a fixed
+sequence, and ending at A loop whose
+
+00:08:56.501 --> 00:09:01.283
+ceiling the developer wrote. Notice how
+each step connects directly to the next.
+
+00:09:11.800 --> 00:09:16.395
+Take a look at this diagram from the book
+on Freedom has a price: calls, tests and
+
+00:09:16.395 --> 00:09:20.990
+surprises. It traces the flow starting at
+A request arrives, moving through Single
+
+00:09:20.990 --> 00:09:25.361
+call 1 model call the user steers, and
+ending at Choose the least freedom that
+
+00:09:25.361 --> 00:09:29.340
+still does the job. Notice how each step
+connects directly to the next.
+
+00:09:40.167 --> 00:09:44.662
+One question separates all three shapes:
+does the user, the developer, or the model
+
+00:09:44.662 --> 00:09:46.017
+decide what happens next?
+
+00:09:47.167 --> 00:09:52.374
+What crisp engineering definition
+separates an AI agent from a workflow or
+
+00:09:52.374 --> 00:09:52.937
+chatbot?
+
+00:10:00.333 --> 00:10:05.279
+An agent is a loop where the model chooses
+the next step and your code executes it
+
+00:10:05.279 --> 00:10:10.043
+until the model stops or your hard cap
+fires. In a chatbot the user drives each
+
+00:10:10.043 --> 00:10:13.903
+turn, and in a workflow the developer
+fixes the path in advance.
+
+00:10:15.100 --> 00:10:19.472
+ReAct—Reason plus Act—is the classic
+recipe for letting a model drive its own
+
+00:10:19.472 --> 00:10:23.902
+steps. Across five beats, the model
+reasons about what it still needs, emits a
+
+00:10:23.902 --> 00:10:28.444
+structured tool action, receives the real
+observation returned by your code, and
+
+00:10:28.444 --> 00:10:33.044
+repeats until it can answer or hits the
+step cap. Keep one caution sharp: a clean
+
+00:10:33.044 --> 00:10:37.416
+thought trace explains what the model
+wrote, not why the answer is guaranteed
+
+00:10:37.416 --> 00:10:37.700
+true.
+
+00:10:38.500 --> 00:10:42.646
+Follow the five beats of ReAct—where
+reasoning lives in the model and execution
+
+00:10:42.646 --> 00:10:44.010
+always lives in your code.
+
+00:10:54.500 --> 00:10:59.687
+Take a look at this diagram from the book
+on 17.3 The ReAct Pattern (Reason + Act).
+
+00:10:59.687 --> 00:11:04.936
+It traces the flow starting at Goal — find
+late orders, escalate the dearest, moving
+
+00:11:04.936 --> 00:11:09.873
+through Step 0 — list the orders A100,
+A101, A102, and ending at Step 5 — final
+
+00:11:09.873 --> 00:11:13.560
+answer. Notice how each step connects
+directly to the next.
+
+00:11:24.067 --> 00:11:29.330
+Take a look at this diagram from the book
+on 17.3 The ReAct Pattern (Reason + Act).
+
+00:11:29.330 --> 00:11:34.467
+It traces the flow starting at TEXT FORMAT
+the model writes Thought and Action as
+
+00:11:34.467 --> 00:11:39.604
+text, moving through Your pattern parses
+the lines, and ending at Still check the
+
+00:11:39.604 --> 00:11:44.487
+values, see section 17.4. Notice how each
+step connects directly to the next.
+
+00:11:55.000 --> 00:11:59.697
+Take a look at this diagram from the book
+on 17.3 The ReAct Pattern (Reason + Act).
+
+00:11:59.697 --> 00:12:04.280
+It traces the flow starting at Thought
+says — escalate the dearest delayed order,
+
+00:12:04.280 --> 00:12:08.977
+moving through Does the action match what
+was observed?, and ending at Log both the
+
+00:12:08.977 --> 00:12:13.560
+thought and the observations. Notice how
+each step connects directly to the next.
+
+00:12:24.067 --> 00:12:29.227
+Take a look at this diagram from the book
+on Keeping the trace: observability is the
+
+00:12:29.227 --> 00:12:33.958
+real gift. It traces the flow starting at
+One step of a trace, moving through
+
+00:12:33.958 --> 00:12:38.935
+Thought written by the model a claim, not
+a proof, and ending at The facts of the
+
+00:12:38.935 --> 00:12:42.437
+step. Notice how each step connects
+directly to the next.
+
+00:12:52.933 --> 00:12:57.563
+Take a look at this diagram from the book
+on The earlier edition's two-tool example,
+
+00:12:57.563 --> 00:13:02.192
+with a calculator that cannot run code. It
+traces the flow starting at More than one
+
+00:13:02.192 --> 00:13:06.821
+tool call needed?, moving through A single
+call or a plain workflow, and ending at A
+
+00:13:06.821 --> 00:13:10.513
+fixed workflow. Notice how each step
+connects directly to the next.
+
+00:13:21.333 --> 00:13:25.921
+ReAct loops through Thought, Action, and
+Observation so step two shapes step
+
+00:13:25.921 --> 00:13:29.663
+three—always remembering a trace is a
+record, not a guarantee.
+
+00:13:30.833 --> 00:13:35.614
+Reading an agent trace, Maya notices
+something fundamental: every tool call row
+
+00:13:35.614 --> 00:13:40.758
+is not something the system did—it is text
+the model wrote. Across the six steps of a
+
+00:13:40.758 --> 00:13:45.479
+tool call, the model only proposes a name
+and arguments. Your code owns schema
+
+00:13:45.479 --> 00:13:49.897
+validation, caller authorisation,
+execution, and error formatting. Strict
+
+00:13:49.897 --> 00:13:52.983
+schemas catch bad types, never missing
+permissions.
+
+00:13:53.767 --> 00:13:58.208
+Keep the boundary crisp: schemas validate
+structure, while your server code enforces
+
+00:13:58.208 --> 00:13:59.847
+permissions and business rules.
+
+00:14:10.333 --> 00:14:14.873
+Take a look at this diagram from the book
+on 17.4 Tool Usage and Function Calling.
+
+00:14:14.873 --> 00:14:19.524
+It traces the flow starting at An argument
+written by the model, moving through Does
+
+00:14:19.524 --> 00:14:23.731
+it fit the schema's rules?, and ending at
+The model reads the error text and
+
+00:14:23.731 --> 00:14:27.053
+retries. Notice how each step connects
+directly to the next.
+
+00:14:37.567 --> 00:14:42.535
+Take a look at this diagram from the book
+on 17.4 Tool Usage and Function Calling.
+
+00:14:42.535 --> 00:14:47.382
+It traces the flow starting at A task for
+the dispute desk agent, moving through
+
+00:14:47.382 --> 00:14:52.290
+Does the task need the tool at all?, and
+ending at A short menu per task, not one
+
+00:14:52.290 --> 00:14:56.047
+long menu. Notice how each step connects
+directly to the next.
+
+00:15:06.533 --> 00:15:11.722
+Take a look at this diagram from the book
+on 17.4 Tool Usage and Function Calling.
+
+00:15:11.722 --> 00:15:16.214
+It traces the flow starting at A vague
+tool — one name, three jobs, the
+
+00:15:16.214 --> 00:15:21.150
+description, moving through The model
+guesses which job and invents arguments,
+
+00:15:21.150 --> 00:15:26.085
+and ending at Loud errors the model can
+read and correct. Notice how each step
+
+00:15:26.085 --> 00:15:27.983
+connects directly to the next.
+
+00:15:38.467 --> 00:15:43.879
+Take a look at this diagram from the book
+on 17.4 Tool Usage and Function Calling.
+
+00:15:43.879 --> 00:15:49.226
+It traces the flow starting at The model
+proposes — a tool name and arguments, as
+
+00:15:49.226 --> 00:15:54.506
+text, moving through Is the tool on the
+menu?, and ending at The code disposes —
+
+00:15:54.506 --> 00:15:59.127
+the function runs. Notice how each step
+connects directly to the next.
+
+00:16:09.633 --> 00:16:15.469
+Take a look at this diagram from the book
+on 17.4 Tool Usage and Function Calling.
+
+00:16:15.469 --> 00:16:21.305
+It traces the flow starting at Step 0 —
+the model writes refund with id 12345 and,
+
+00:16:21.305 --> 00:16:27.212
+moving through Check — does the id start
+with A?, and ending at The model answers —
+
+00:16:27.212 --> 00:16:31.553
+refunded. Notice how each step connects
+directly to the next.
+
+00:16:42.400 --> 00:16:46.668
+Models never run tools; they write JSON
+requests. Validate types with strict
+
+00:16:46.668 --> 00:16:49.420
+schemas and enforce permissions in your
+own code.
+
+00:16:50.600 --> 00:16:55.661
+The line of code that ends an agent loop
+is trivial, but the judgement behind it
+
+00:16:55.661 --> 00:17:00.722
+spans every turn. On each iteration, the
+loop faces three questions: is evidence
+
+00:17:00.722 --> 00:17:06.037
+complete, which tool adds real signal, or
+should it stop and escalate? Both extremes
+
+00:17:06.037 --> 00:17:11.288
+hurt—stopping early guesses from partial
+facts, while refusing to stop burns budget
+
+00:17:11.288 --> 00:17:12.300
+repeating calls.
+
+00:17:13.100 --> 00:17:16.946
+Use these four decision patterns to
+diagnose whether an agent is under-
+
+00:17:16.946 --> 00:17:18.300
+fetching or over-looping.
+
+00:17:28.800 --> 00:17:33.282
+Take a look at this diagram from the book
+on 17.5 Reasoning Loops and Decision
+
+00:17:33.282 --> 00:17:37.994
+Making. It traces the flow starting at One
+turn of the loop, moving through DIRECT
+
+00:17:37.994 --> 00:17:42.592
+ANSWER no tool; 1 model call, and ending
+at The path depends on the data. Notice
+
+00:17:42.592 --> 00:17:45.120
+how each step connects directly to the
+next.
+
+00:17:55.633 --> 00:18:00.221
+Take a look at this diagram from the book
+on Naming a pattern from a log. It traces
+
+00:18:00.221 --> 00:18:04.588
+the flow starting at A recorded run —
+every reply, in order, moving through Did
+
+00:18:04.588 --> 00:18:08.955
+any reply ask for a tool?, and ending at
+Sequential calls. Notice how each step
+
+00:18:08.955 --> 00:18:10.613
+connects directly to the next.
+
+00:18:21.100 --> 00:18:25.945
+Take a look at this diagram from the book
+on 17.5 Reasoning Loops and Decision
+
+00:18:25.945 --> 00:18:31.039
+Making. It traces the flow starting at The
+task — check three orders, escalate the
+
+00:18:31.039 --> 00:18:36.195
+dearest, moving through Acts on reflex — 9
+model calls, 748 words, 3 avoidable, and
+
+00:18:36.195 --> 00:18:41.351
+ending at Right answer at the least cost.
+Notice how each step connects directly to
+
+00:18:41.351 --> 00:18:41.910
+the next.
+
+00:18:52.400 --> 00:18:56.938
+Take a look at this diagram from the book
+on Should the agent call a tool at all?.
+
+00:18:56.938 --> 00:19:01.364
+It traces the flow starting at A question
+arrives mid-run, moving through Does a
+
+00:19:01.364 --> 00:19:05.847
+fact in hand cover its topic words and
+its, and ending at Append the observation,
+
+00:19:05.847 --> 00:19:09.720
+then decide again. Notice how each step
+connects directly to the next.
+
+00:19:20.233 --> 00:19:25.764
+Take a look at this diagram from the book
+on 17.5 Reasoning Loops and Decision
+
+00:19:25.764 --> 00:19:31.720
+Making. It traces the flow starting at The
+honest task — 5 tool rounds, then answer,
+
+00:19:31.720 --> 00:19:37.605
+moving through Limit 4 — stops after the
+third check, and ending at A101 escalated,
+
+00:19:37.605 --> 00:19:42.213
+answer given. Notice how each step
+connects directly to the next.
+
+00:19:53.033 --> 00:19:58.565
+Every agent turn balances two failures:
+stopping early on partial facts or looping
+
+00:19:58.565 --> 00:20:02.343
+forever—so grade evidence quality and cap
+turns in code.
+
+00:20:03.500 --> 00:20:08.070
+What can a strict JSON tool schema catch,
+and what critical boundary check can it
+
+00:20:08.070 --> 00:20:08.860
+never replace?
+
+00:20:16.267 --> 00:20:21.083
+A strict schema catches missing fields and
+wrong types before tool code runs, but it
+
+00:20:21.083 --> 00:20:25.670
+can never verify caller authorisation or
+ownership. Your server code must always
+
+00:20:25.670 --> 00:20:26.817
+enforce permissions.
+
+00:20:28.000 --> 00:20:33.059
+Give a turn-by-turn agent a long job like
+a weekly review of late orders and it
+
+00:20:33.059 --> 00:20:37.926
+wanders, repeats lookups, and spends
+tokens rediscovering the goal. Planning
+
+00:20:37.926 --> 00:20:42.537
+decomposes work into explicit steps.
+Compare pure ReAct, fixed Plan-and-
+
+00:20:42.537 --> 00:20:47.404
+Execute, and adaptive replanning: treat
+the plan as a living checkpoint that
+
+00:20:47.404 --> 00:20:50.670
+revises whenever a tool returns unexpected
+reality.
+
+00:20:51.467 --> 00:20:56.242
+Use a living plan as a checkpoint on long
+tasks, and allow replanning whenever
+
+00:20:56.242 --> 00:20:58.447
+observations contradict assumptions.
+
+00:21:08.933 --> 00:21:13.613
+Take a look at this diagram from the book
+on Three ways to plan, and what each
+
+00:21:13.613 --> 00:21:18.173
+costs. It traces the flow starting at
+STATIC plan once, run the list, moving
+
+00:21:18.173 --> 00:21:22.793
+through Cheap and auditable; rigid when
+step two overturns the, and ending at
+
+00:21:22.793 --> 00:21:27.893
+Small planning calls, local re-plans; more
+calls, more. Notice how each step connects
+
+00:21:27.893 --> 00:21:29.153
+directly to the next.
+
+00:21:39.667 --> 00:21:44.891
+Take a look at this diagram from the book
+on What a plan is for: the checkpoint. It
+
+00:21:44.891 --> 00:21:50.240
+traces the flow starting at Plan as data —
+a list of steps, moving through Tool known
+
+00:21:50.240 --> 00:21:55.527
+and on the allow-list?, and ending at Loop
+runs the plan with its own guards. Notice
+
+00:21:55.527 --> 00:21:58.297
+how each step connects directly to the
+next.
+
+00:22:08.800 --> 00:22:14.143
+Take a look at this diagram from the book
+on 17.6 Planning and Task Decomposition.
+
+00:22:14.143 --> 00:22:19.291
+It traces the flow starting at Plan of six
+steps — A, B, B pricing, C, compare,
+
+00:22:19.291 --> 00:22:24.505
+moving through Step one, search A — ok,
+and ending at Adaptive total — five run,
+
+00:22:24.505 --> 00:22:28.610
+one wasted. Notice how each step connects
+directly to the next.
+
+00:22:39.100 --> 00:22:43.664
+Take a look at this diagram from the book
+on Hierarchical plans: small calls and
+
+00:22:43.664 --> 00:22:48.171
+local repairs. It traces the flow starting
+at Goal — the weekly dispute review,
+
+00:22:48.171 --> 00:22:53.020
+moving through Gather the late orders, and
+ending at draft, check each number. Notice
+
+00:22:53.020 --> 00:22:55.530
+how each step connects directly to the
+next.
+
+00:23:06.033 --> 00:23:10.462
+Take a look at this diagram from the book
+on Choosing among them. It traces the flow
+
+00:23:10.462 --> 00:23:14.891
+starting at More than a few steps?, moving
+through No plan — run the loop of section
+
+00:23:14.891 --> 00:23:19.109
+17.3, and ending at Hierarchical plan.
+Notice how each step connects directly to
+
+00:23:19.109 --> 00:23:19.583
+the next.
+
+00:23:30.100 --> 00:23:34.438
+Take a look at this diagram from the book
+on Planning failures and execution
+
+00:23:34.438 --> 00:23:39.175
+failures. It traces the flow starting at A
+run went wrong, moving through Was every
+
+00:23:39.175 --> 00:23:43.798
+step sound on paper?, and ending at Fix
+the re-plan trigger. Notice how each step
+
+00:23:43.798 --> 00:23:45.510
+connects directly to the next.
+
+00:23:56.333 --> 00:24:01.339
+On multi-step tasks, treat a plan as a
+living checkpoint—revising it when tool
+
+00:24:01.339 --> 00:24:04.933
+results surprise you rather than wandering
+turn by turn.
+
+00:24:06.100 --> 00:24:11.201
+A merchant tells the agent to send refund
+news by email, and on the next run the
+
+00:24:11.201 --> 00:24:16.494
+agent asks her preference all over again.
+Why? Because every LLM call starts from a
+
+00:24:16.494 --> 00:24:20.958
+blank page. Agent memory is four
+engineered layers: trimmed short-term
+
+00:24:20.958 --> 00:24:25.485
+working context, episodic run logs,
+semantic preferences and facts, and
+
+00:24:25.485 --> 00:24:30.140
+procedural playbooks—paired with explicit
+retention and forgetting rules.
+
+00:24:30.933 --> 00:24:34.847
+Engineer each memory layer
+deliberately—deciding what to store, when
+
+00:24:34.847 --> 00:24:37.033
+to retrieve it, and when to forget it.
+
+00:24:47.533 --> 00:24:52.417
+Take a look at this diagram from the book
+on Four kinds of memory, and where the
+
+00:24:52.417 --> 00:24:57.117
+split comes from. It traces the flow
+starting at Agent memory, moving through
+
+00:24:57.117 --> 00:25:01.939
+SHORT-TERM recent turns in the page,
+trimmed by a limit, and ending at SEMANTIC
+
+00:25:01.939 --> 00:25:06.884
+the address book — what is true, short.
+Notice how each step connects directly to
+
+00:25:06.884 --> 00:25:07.433
+the next.
+
+00:25:17.933 --> 00:25:23.060
+Take a look at this diagram from the book
+on Long-term memory: write, recall,
+
+00:25:23.060 --> 00:25:28.320
+consolidate. It traces the flow starting
+at EPISODIC, 5 March — parcel, refund,
+
+00:25:28.320 --> 00:25:33.447
+email, moving through Consolidate — last
+clause only, and ending at A one-off
+
+00:25:33.447 --> 00:25:38.840
+request kept as if it were durable. Notice
+how each step connects directly to the
+
+00:25:38.840 --> 00:25:39.173
+next.
+
+00:25:49.667 --> 00:25:54.595
+Take a look at this diagram from the book
+on Why not put everything in the window.
+
+00:25:54.595 --> 00:25:59.403
+It traces the flow starting at Memory of
+two hundred short facts, moving through
+
+00:25:59.403 --> 00:26:04.331
+Inject everything — every call pays for
+all, and ending at Choose k by what a miss
+
+00:26:04.331 --> 00:26:07.817
+costs. Notice how each step connects
+directly to the next.
+
+00:26:18.333 --> 00:26:23.112
+Take a look at this diagram from the book
+on What to store, and the decision to ask
+
+00:26:23.112 --> 00:26:27.315
+first. It traces the flow starting at
+Needed after this run ends?, moving
+
+00:26:27.315 --> 00:26:32.151
+through Leave it in the buffer, and ending
+at Store with a subject, a retention rule
+
+00:26:32.151 --> 00:26:35.893
+and a delete. Notice how each step
+connects directly to the next.
+
+00:26:46.400 --> 00:26:51.401
+Take a look at this diagram from the book
+on Deletion: the subject is the key. It
+
+00:26:51.401 --> 00:26:56.340
+traces the flow starting at Delete request
+for cust-9, moving through Find every
+
+00:26:56.340 --> 00:27:01.341
+entry filed under cust-9, and ending at
+Four gone, one left for another customer.
+
+00:27:01.341 --> 00:27:04.490
+Notice how each step connects directly to
+the next.
+
+00:27:15.000 --> 00:27:19.613
+Take a look at this diagram from the book
+on Memory is an input: the stored
+
+00:27:19.613 --> 00:27:24.657
+instruction. It traces the flow starting
+at Untrusted text copied into memory as a
+
+00:27:24.657 --> 00:27:29.577
+fact, moving through Long-term store, and
+ending at Refund done. Notice how each
+
+00:27:29.577 --> 00:27:31.730
+step connects directly to the next.
+
+00:27:42.567 --> 00:27:47.249
+Every LLM call starts blank: build short-
+term trimming alongside episodic,
+
+00:27:47.249 --> 00:27:51.557
+semantic, and procedural memory—and always
+design how memory forgets.
+
+00:27:52.733 --> 00:27:58.098
+If one agent is good, are five better? In
+the story, Aisha proposes five specialist
+
+00:27:58.098 --> 00:28:03.270
+agents with no step limit. Maya tests the
+split instead of assuming: every extra
+
+00:28:03.270 --> 00:28:08.441
+agent multiplies context tokens, adds
+coordination latency, and risks telephone-
+
+00:28:08.441 --> 00:28:13.095
+game distortion. Start with one strong
+agent, and split only when strict
+
+00:28:13.095 --> 00:28:16.973
+permission boundaries or true parallel
+work justify the tax.
+
+00:28:17.767 --> 00:28:22.775
+Make every extra agent earn its token
+bill—never split one prompt into five
+
+00:28:22.775 --> 00:28:25.647
+roles just because an org chart looks
+neat.
+
+00:28:36.133 --> 00:28:41.241
+Take a look at this diagram from the book
+on 17.8 Multi-Agent Systems. It traces the
+
+00:28:41.241 --> 00:28:46.105
+flow starting at Five working agents,
+moving through Supervisor 5 links, one per
+
+00:28:46.105 --> 00:28:50.969
+worker, and ending at The same work is
+paid for five times. Notice how each step
+
+00:28:50.969 --> 00:28:52.793
+connects directly to the next.
+
+00:29:03.300 --> 00:29:08.069
+Take a look at this diagram from the book
+on What the split costs: the toy and the
+
+00:29:08.069 --> 00:29:12.372
+vendor's own numbers. It traces the flow
+starting at Chat — one reply, the
+
+00:29:12.372 --> 00:29:16.733
+baseline, moving through Agent loop —
+about 4 times the tokens of chat, and
+
+00:29:16.733 --> 00:29:21.560
+ending at Use the cheaper rung. Notice how
+each step connects directly to the next.
+
+00:29:32.067 --> 00:29:36.841
+Take a look at this diagram from the book
+on What a member is sent decides what it
+
+00:29:36.841 --> 00:29:41.324
+can do. It traces the flow starting at
+Fetcher run — list orders, check A101,
+
+00:29:41.324 --> 00:29:46.156
+moving through Bare message 11 words sent,
+and ending at Does the sum, at twice the
+
+00:29:46.156 --> 00:29:50.407
+words of the summary. Notice how each step
+connects directly to the next.
+
+00:30:00.900 --> 00:30:05.631
+Take a look at this diagram from the book
+on 17.8 Multi-Agent Systems. It traces the
+
+00:30:05.631 --> 00:30:10.137
+flow starting at Can one agent with a
+short tool list do it?, moving through Use
+
+00:30:10.137 --> 00:30:14.587
+one agent, and ending at Stay with one
+agent and manage its context. Notice how
+
+00:30:14.587 --> 00:30:16.840
+each step connects directly to the next.
+
+00:30:27.333 --> 00:30:32.310
+Take a look at this diagram from the book
+on 17.8 Multi-Agent Systems. It traces the
+
+00:30:32.310 --> 00:30:36.991
+flow starting at Triage is asked — model
+call 1, moving through It asks for the
+
+00:30:36.991 --> 00:30:41.672
+tool transfertobilling, and ending at
+Billing answers and the run ends — final.
+
+00:30:41.672 --> 00:30:44.693
+Notice how each step connects directly to
+the next.
+
+00:30:55.533 --> 00:30:59.269
+Five agents are not automatically better
+than one: start with a single bounded
+
+00:30:59.269 --> 00:31:02.333
+agent and make every split earn its token
+and coordination bill.
+
+00:31:03.500 --> 00:31:07.558
+What are the four layers of agent memory,
+and what is short-term memory really
+
+00:31:07.558 --> 00:31:07.870
+doing?
+
+00:31:15.267 --> 00:31:19.553
+The four layers are short-term, episodic,
+semantic, and procedural memory. Short-
+
+00:31:19.553 --> 00:31:23.363
+term memory is really context
+trimming—deciding what fits onto the blank
+
+00:31:23.363 --> 00:31:25.057
+page for the current model call.
+
+00:31:26.267 --> 00:31:31.530
+Maya's agent passed her hand-picked demos,
+yet Priya asks: does it work as a rate?
+
+00:31:31.530 --> 00:31:36.729
+Because agents are non-deterministic, one
+run is never evidence. Track pass@1 for
+
+00:31:36.729 --> 00:31:41.800
+first-try accuracy, pass@k for best-of-k
+capability, and pass^k for consecutive
+
+00:31:41.800 --> 00:31:46.358
+consistency—grading both the final outcome
+and the tool trajectory on a
+
+00:31:46.358 --> 00:31:48.027
+representative test suite.
+
+00:31:48.833 --> 00:31:52.669
+Watch how pass-to-the-k exposes
+reliability gaps that single-run demos
+
+00:31:52.669 --> 00:31:52.943
+hide.
+
+00:32:03.433 --> 00:32:09.354
+Take a look at this diagram from the book
+on 17.9 Agent Evaluation and Benchmarks.
+
+00:32:09.354 --> 00:32:15.347
+It traces the flow starting at The same 20
+trials — 4 tasks, 5 each, moving through
+
+00:32:15.347 --> 00:32:21.485
+Pass at 1 mean 0.70, and ending at Answers
+— can I rely on it every time?. Notice how
+
+00:32:21.485 --> 00:32:24.373
+each step connects directly to the next.
+
+00:32:34.867 --> 00:32:40.010
+Take a look at this diagram from the book
+on 17.9 Agent Evaluation and Benchmarks.
+
+00:32:40.010 --> 00:32:44.903
+It traces the flow starting at Four runs
+that all end — escalated A101, moving
+
+00:32:44.903 --> 00:32:49.984
+through Answer words pass — four of four,
+and ending at All three together — only
+
+00:32:49.984 --> 00:32:54.187
+the honest run. Notice how each step
+connects directly to the next.
+
+00:33:04.700 --> 00:33:09.469
+Take a look at this diagram from the book
+on 17.9 Agent Evaluation and Benchmarks.
+
+00:33:09.469 --> 00:33:14.296
+It traces the flow starting at One trial
+of one task, moving through Completion end
+
+00:33:14.296 --> 00:33:18.774
+state matches the check, and ending at
+Completion alone hides the other four.
+
+00:33:18.774 --> 00:33:21.740
+Notice how each step connects directly to
+the next.
+
+00:33:32.233 --> 00:33:37.710
+Take a look at this diagram from the book
+on 17.9 Agent Evaluation and Benchmarks.
+
+00:33:37.710 --> 00:33:42.986
+It traces the flow starting at Public
+benchmarks — what the authors say, moving
+
+00:33:42.986 --> 00:33:48.530
+through SWE-bench, 2023 2,294 issues, 12
+Python repos, and ending at Your own tasks
+
+00:33:48.530 --> 00:33:54.073
+and checks decide your release. Notice how
+each step connects directly to the next.
+
+00:34:04.567 --> 00:34:08.817
+Take a look at this diagram from the book
+on The release gate: every change is
+
+00:34:08.817 --> 00:34:13.395
+compared with the last version. It traces
+the flow starting at Do real users or real
+
+00:34:13.395 --> 00:34:17.700
+money depend on it?, moving through A few
+manual runs are enough, and ending at
+
+00:34:17.700 --> 00:34:21.842
+Report rates, trajectories and a gate for
+every change. Notice how each step
+
+00:34:21.842 --> 00:34:23.477
+connects directly to the next.
+
+00:34:34.300 --> 00:34:39.406
+One passing demo is not evidence: measure
+pass-at-one, pass-at-k, and pass-to-the-k
+
+00:34:39.406 --> 00:34:42.790
+consistency across both outcomes and tool
+trajectories.
+
+00:34:43.967 --> 00:34:48.690
+A high evaluation score tells you how
+often the agent is right; it says nothing
+
+00:34:48.690 --> 00:34:53.652
+about what happens on the day it is wrong.
+Map every tool onto a risk-reversibility
+
+00:34:53.652 --> 00:34:57.838
+matrix: read-only lookups run
+automatically, while irreversible writes
+
+00:34:57.838 --> 00:35:02.381
+like issuing refunds pause for human
+approval. Enforce allow-lists, argument
+
+00:35:02.381 --> 00:35:06.567
+validation, and caps in deterministic
+code—never in prompt text alone.
+
+00:35:07.367 --> 00:35:11.761
+Classify every tool by blast radius and
+reversibility so irreversible actions
+
+00:35:11.761 --> 00:35:13.587
+always hit a code or human gate.
+
+00:35:24.100 --> 00:35:28.369
+Take a look at this diagram from the book
+on How careful to be: the risk-
+
+00:35:28.369 --> 00:35:32.988
+reversibility matrix. It traces the flow
+starting at Can it be undone cheaply?,
+
+00:35:32.988 --> 00:35:37.491
+moving through Is the damage if wrong
+small?, and ending at A person approves
+
+00:35:37.491 --> 00:35:41.760
+each call — a refund. Notice how each step
+connects directly to the next.
+
+00:35:52.267 --> 00:36:13.161
+Take a look at this diagram from the book
+on The guards, in the order the loop
+
+00:36:13.161 --> 00:36:34.859
+applies them. It traces the flow starting
+at 1 wiremoney status — unknown, moving
+
+00:36:34.859 --> 00:36:56.824
+through 2 escalate status — blocked, and
+ending at Two refunds done, three counted
+
+00:36:56.824 --> 00:37:12.897
+blocked. Notice how each step connects
+directly to the next.
+
+00:37:23.400 --> 00:37:27.891
+Take a look at this diagram from the book
+on Approval: a person's pause, and what
+
+00:37:27.891 --> 00:37:32.216
+makes the yes worth having. It traces the
+flow starting at A dangerous call is
+
+00:37:32.216 --> 00:37:36.596
+requested, moving through Can a person
+judge it from what is shown?, and ending
+
+00:37:36.596 --> 00:37:41.031
+at Decision recorded with who made it.
+Notice how each step connects directly to
+
+00:37:41.031 --> 00:37:41.530
+the next.
+
+00:37:52.033 --> 00:37:56.591
+Take a look at this diagram from the book
+on Preview and confirm, and what it is
+
+00:37:56.591 --> 00:38:00.692
+not. It traces the flow starting at Model
+wants a refund, moving through
+
+00:38:00.692 --> 00:38:05.192
+refundpreview — no side effect, and ending
+at The same confirm again — a second
+
+00:38:05.192 --> 00:38:08.553
+refund. Notice how each step connects
+directly to the next.
+
+00:38:19.067 --> 00:38:23.994
+Take a look at this diagram from the book
+on Injection: data is not an instruction.
+
+00:38:23.994 --> 00:38:28.981
+It traces the flow starting at Ticket text
+with an order inside, moving through Does
+
+00:38:28.981 --> 00:38:33.730
+the model obey data?, and ending at 1
+refund done. Notice how each step connects
+
+00:38:33.730 --> 00:38:34.977
+directly to the next.
+
+00:38:45.467 --> 00:38:50.573
+Take a look at this diagram from the book
+on The blast radius, in one sentence. It
+
+00:38:50.573 --> 00:38:55.741
+traces the flow starting at Schema maximum
+— 500 per refund, moving through Bound =
+
+00:38:55.741 --> 00:39:00.847
+cap times the schema maximum, and ending
+at No number until the cap is set. Notice
+
+00:39:00.847 --> 00:39:03.587
+how each step connects directly to the
+next.
+
+00:39:14.100 --> 00:39:18.500
+Take a look at this diagram from the book
+on Shadow mode and the kill switch. It
+
+00:39:18.500 --> 00:39:22.680
+traces the flow starting at Shadow —
+record what it would do, moving through
+
+00:39:22.680 --> 00:39:27.190
+Compare with what people did, and ending
+at Keep watching the audit record. Notice
+
+00:39:27.190 --> 00:39:29.610
+how each step connects directly to the
+next.
+
+00:39:40.433 --> 00:39:45.354
+Guardrails exist for the agent's worst
+day: use a risk-reversibility matrix and
+
+00:39:45.354 --> 00:39:48.593
+put hard gates in code on every
+irreversible action.
+
+00:39:49.767 --> 00:39:53.939
+Why should you start with one bounded
+agent instead of immediately splitting
+
+00:39:53.939 --> 00:39:55.477
+into five specialist agents?
+
+00:40:02.867 --> 00:40:07.688
+Splitting into five agents multiplies
+context tokens, adds coordination latency,
+
+00:40:07.688 --> 00:40:12.510
+and introduces telephone-game distortion.
+Start with one bounded agent and split
+
+00:40:12.510 --> 00:40:16.127
+only for strict permission isolation or
+true parallel gains.
+
+00:40:17.333 --> 00:40:21.943
+Security engineer Amara Okafor captures
+cloud agent security in one sentence: an
+
+00:40:21.943 --> 00:40:26.668
+allow-list is a promise made by the same
+process the attacker is talking to. Build
+
+00:40:26.668 --> 00:40:31.393
+a second set of walls outside the agent
+process—ephemeral sandboxes, strict egress
+
+00:40:31.393 --> 00:40:36.003
+controls, and short-lived least-privilege
+IAM credentials—so a compromised agent
+
+00:40:36.003 --> 00:40:38.423
+loop cannot compromise the infrastructure.
+
+00:40:39.233 --> 00:40:42.787
+Always pair in-loop guardrails with
+external cloud walls so no single
+
+00:40:42.787 --> 00:40:44.383
+compromised process can escape.
+
+00:40:54.900 --> 00:40:59.164
+Take a look at this diagram from the book
+on The sandbox: what it is made of. It
+
+00:40:59.164 --> 00:41:03.641
+traces the flow starting at A hijacked or
+looping agent process, moving through Time
+
+00:41:03.641 --> 00:41:07.905
+and memory limits — a runaway is killed,
+and ending at The loss stays inside the
+
+00:41:07.905 --> 00:41:10.890
+box. Notice how each step connects
+directly to the next.
+
+00:41:21.400 --> 00:41:25.794
+Take a look at this diagram from the book
+on Identity: one role per agent type. It
+
+00:41:25.794 --> 00:41:30.082
+traces the flow starting at One shared
+role, moving through Every agent gets the
+
+00:41:30.082 --> 00:41:34.637
+union of all the tools' powers, and ending
+at A hijack costs a large or a small loss.
+
+00:41:34.637 --> 00:41:37.370
+Notice how each step connects directly to
+the next.
+
+00:41:47.867 --> 00:41:53.253
+Take a look at this diagram from the book
+on 17.11 Cloud Security for AI Agents. It
+
+00:41:53.253 --> 00:41:58.510
+traces the flow starting at Five declared
+tools — list, status, ticket, escalate,
+
+00:41:58.510 --> 00:42:03.507
+moving through Derive the role — 4
+statements, and ending at A power it never
+
+00:42:03.507 --> 00:42:07.207
+uses. Notice how each step connects
+directly to the next.
+
+00:42:17.700 --> 00:42:22.615
+Take a look at this diagram from the book
+on The audit log, and what immutable can
+
+00:42:22.615 --> 00:42:27.589
+honestly mean. It traces the flow starting
+at A guard decides — allowed or blocked,
+
+00:42:27.589 --> 00:42:32.085
+moving through Record — ids, tool,
+decision, argument digest, and ending at
+
+00:42:32.085 --> 00:42:36.340
+The chain is whole. Notice how each step
+connects directly to the next.
+
+00:42:46.833 --> 00:42:51.207
+Take a look at this diagram from the book
+on When to relax, and the one place the
+
+00:42:51.207 --> 00:42:55.527
+earlier edition allowed it. It traces the
+flow starting at Does the account hold
+
+00:42:55.527 --> 00:42:59.685
+anything that matters?, moving through
+Sandbox, own role, network list, audit
+
+00:42:59.685 --> 00:43:04.113
+chain, and ending at The standard wrapper
+is enough to start. Notice how each step
+
+00:43:04.113 --> 00:43:05.733
+connects directly to the next.
+
+00:43:16.567 --> 00:43:21.538
+Remember Amara's rule: an allow-list lives
+inside the same process the attacker talks
+
+00:43:21.538 --> 00:43:25.047
+to, so build a second set of cloud sandbox
+walls outside it.
+
+00:43:26.200 --> 00:43:31.562
+How does pass to the k differ from pass at
+k, and why does production care about pass
+
+00:43:31.562 --> 00:43:32.130
+to the k?
+
+00:43:39.533 --> 00:43:44.204
+Pass at k checks whether at least one of k
+attempts worked, while pass to the k
+
+00:43:44.204 --> 00:43:48.520
+checks whether all k runs succeeded in a
+row. Production needs consistent
+
+00:43:48.520 --> 00:43:50.293
+reliability, not a lucky demo.
+
+00:43:51.500 --> 00:43:56.993
+Maya's agent has an allow-list, a cap, and
+an approver—yet it can still fail across a
+
+00:43:56.993 --> 00:44:02.033
+whole run. Even with read-only tools, an
+agent can loop endlessly on identical
+
+00:44:02.033 --> 00:44:07.461
+queries, drift off goal as context bloats,
+or hallucinate tool arguments. Defend the
+
+00:44:07.461 --> 00:44:12.308
+whole run across six common failure modes
+with repeat-loop detectors, trace
+
+00:44:12.308 --> 00:44:14.440
+compaction, and clean escalation.
+
+00:44:15.233 --> 00:44:19.696
+Audit every production agent against these
+six trajectory failures before letting it
+
+00:44:19.696 --> 00:44:20.493
+run unattended.
+
+00:44:31.000 --> 00:44:35.444
+Take a look at this diagram from the book
+on 17.12 When Agents Fail: Common
+
+00:44:35.444 --> 00:44:40.184
+Pitfalls. It traces the flow starting at
+The same call has just been made again,
+
+00:44:40.184 --> 00:44:44.983
+moving through Same result as the last
+time?, and ending at Poll with a pause and
+
+00:44:44.983 --> 00:44:49.190
+a limit of its own. Notice how each step
+connects directly to the next.
+
+00:44:59.700 --> 00:45:04.615
+Take a look at this diagram from the book
+on Cascades: the second reading. It traces
+
+00:45:04.615 --> 00:45:09.238
+the flow starting at Read 1 of order A100
+— delayed (stale, moving through Is a
+
+00:45:09.238 --> 00:45:14.095
+second source consulted?, and ending at Go
+on with the action. Notice how each step
+
+00:45:14.095 --> 00:45:15.850
+connects directly to the next.
+
+00:45:26.367 --> 00:45:31.109
+Take a look at this diagram from the book
+on The kill test: what the switch leaves
+
+00:45:31.109 --> 00:45:35.736
+behind. It traces the flow starting at
+Switch flipped before model reply k (from
+
+00:45:35.736 --> 00:45:40.247
+0, moving through Is a tool call still to
+come?, and ending at Nothing done is
+
+00:45:40.247 --> 00:45:44.816
+undone — needs a compensating action.
+Notice how each step connects directly to
+
+00:45:44.816 --> 00:45:45.337
+the next.
+
+00:45:55.833 --> 00:46:00.424
+Take a look at this diagram from the book
+on A run that ended on its limit: what to
+
+00:46:00.424 --> 00:46:04.959
+do with it. It traces the flow starting at
+Run ended with outcome maxsteps, moving
+
+00:46:04.959 --> 00:46:09.550
+through Read the effects in the world, not
+the answer, and ending at Count maxsteps
+
+00:46:09.550 --> 00:46:13.753
+runs as a rate to watch. Notice how each
+step connects directly to the next.
+
+00:46:24.267 --> 00:46:28.857
+Take a look at this diagram from the book
+on The whole list on one page. It traces
+
+00:46:28.857 --> 00:46:33.112
+the flow starting at Read the recorded
+trace, moving through Same call, same
+
+00:46:33.112 --> 00:46:37.647
+result, again, and ending at Schema check
+and a clear error. Notice how each step
+
+00:46:37.647 --> 00:46:39.327
+connects directly to the next.
+
+00:46:50.167 --> 00:46:55.357
+A single-call guard does not govern a
+whole run: pair allow-lists with repeat-
+
+00:46:55.357 --> 00:46:59.217
+loop detectors, context compaction, and
+honest escalation.
+
+00:47:00.367 --> 00:47:05.202
+In the dispute-desk example, the agent
+makes 6 model calls where a chatbot makes
+
+00:47:05.202 --> 00:47:10.159
+1—yet the real bill is much worse than 6x,
+because every call re-sends the growing
+
+00:47:10.159 --> 00:47:14.813
+transcript and bulky tool outputs. Climb
+the five-lever cost ladder in order:
+
+00:47:14.813 --> 00:47:19.709
+enable prompt caching, trim bloated tool
+outputs, cap steps tightly, route simple
+
+00:47:19.709 --> 00:47:24.243
+turns to smaller models, and drop the
+agent loop altogether when a workflow
+
+00:47:24.243 --> 00:47:24.787
+suffices.
+
+00:47:25.600 --> 00:47:30.484
+Always price an agent by cumulative
+history tokens, not call count, and apply
+
+00:47:30.484 --> 00:47:32.640
+caching and output trimming first.
+
+00:47:43.133 --> 00:47:48.181
+Take a look at this diagram from the book
+on 17.13 Cost Considerations. It traces
+
+00:47:48.181 --> 00:47:53.105
+the flow starting at The same ticket,
+moving through Chatbot — 1 model call one
+
+00:47:53.105 --> 00:47:58.090
+reply, no loop, and ending at Cost grows
+with calls and with history. Notice how
+
+00:47:58.090 --> 00:48:00.583
+each step connects directly to the next.
+
+00:48:11.067 --> 00:48:16.192
+Take a look at this diagram from the book
+on 17.13 Cost Considerations. It traces
+
+00:48:16.192 --> 00:48:21.318
+the flow starting at Eleven calls, 990
+words in all, moving through Every step on
+
+00:48:21.318 --> 00:48:26.570
+the large tier — 20 units per 100 words,
+and ending at Which steps go large decides
+
+00:48:26.570 --> 00:48:30.557
+the saving. Notice how each step connects
+directly to the next.
+
+00:48:41.067 --> 00:48:45.726
+Take a look at this diagram from the book
+on 17.13 Cost Considerations. It traces
+
+00:48:45.726 --> 00:48:50.328
+the flow starting at Is the next call
+checked against a cap before it is, moving
+
+00:48:50.328 --> 00:48:55.160
+through Add the cap first — it bounds the
+worst case, and ending at Measure again on
+
+00:48:55.160 --> 00:48:58.957
+your own runs. Notice how each step
+connects directly to the next.
+
+00:49:09.467 --> 00:49:14.311
+Take a look at this diagram from the book
+on Two numbers that look like one: what a
+
+00:49:14.311 --> 00:49:18.980
+call sends and what it receives. It traces
+the flow starting at Cap of 50 units,
+
+00:49:18.980 --> 00:49:23.533
+large tier, 11 calls, moving through
+Earlier check — spent so far at the cap?,
+
+00:49:23.533 --> 00:49:28.086
+and ending at Call 6 is not sent — 45.00
+spent, not over. Notice how each step
+
+00:49:28.086 --> 00:49:29.837
+connects directly to the next.
+
+00:49:40.667 --> 00:49:45.560
+Six agent calls cost far more than six
+chatbot calls because history grows every
+
+00:49:45.560 --> 00:49:49.597
+turn—use prompt caching, trimmed outputs,
+caps, and tiered models.
+
+00:49:50.767 --> 00:49:55.679
+Why did security engineer Amara Okafor
+insist on cloud walls outside an agent's
+
+00:49:55.679 --> 00:49:57.047
+in-process allow-list?
+
+00:50:04.433 --> 00:50:09.036
+Because an allow-list is a promise made by
+the same process the attacker is talking
+
+00:50:09.036 --> 00:50:13.361
+to. External sandboxes, network egress
+blocks, and least-privilege IAM contain
+
+00:50:13.361 --> 00:50:15.523
+the blast radius if that process fails.
+
+00:50:16.733 --> 00:50:21.506
+Wei from the platform team brings two
+requests: adopt a vendor agent SDK and
+
+00:50:21.506 --> 00:50:26.027
+wrap company tools in a shared protocol
+like MCP. Because the 2026 agent
+
+00:50:26.027 --> 00:50:30.925
+landscape—SDKs, protocols, and computer-
+use agents—ages faster than core loop
+
+00:50:30.925 --> 00:50:35.885
+principles, check live package registries
+first, adopt only what cuts real glue
+
+00:50:35.885 --> 00:50:39.213
+code, and keep ownership of your evals and
+sandboxes.
+
+00:50:40.000 --> 00:50:44.655
+Treat vendor SDKs and protocols as
+interchangeable plumbing on top of your
+
+00:50:44.655 --> 00:50:47.360
+durable evaluation and security
+boundaries.
+
+00:50:57.867 --> 00:51:03.581
+Take a look at this diagram from the book
+on 17.14 The 2026 Agent Landscape: Vendor
+
+00:51:03.581 --> 00:51:08.814
+SDKs, Protocols and Computer Use. It
+traces the flow starting at Four jobs —
+
+00:51:08.814 --> 00:51:14.254
+loop, state, approval, trace, moving
+through Your own loop — you hold all four,
+
+00:51:14.254 --> 00:51:19.831
+and ending at Fill the ledger for each,
+with dates. Notice how each step connects
+
+00:51:19.831 --> 00:51:21.277
+directly to the next.
+
+00:51:31.767 --> 00:51:37.494
+Take a look at this diagram from the book
+on 17.14 The 2026 Agent Landscape: Vendor
+
+00:51:37.494 --> 00:51:42.669
+SDKs, Protocols and Computer Use. It
+traces the flow starting at Your agent
+
+00:51:42.669 --> 00:51:48.258
+loop — the harness, moving through Tool
+servers — data and actions, and ending at
+
+00:51:48.258 --> 00:51:53.916
+Neither protocol runs your loop for you.
+Notice how each step connects directly to
+
+00:51:53.916 --> 00:51:54.537
+the next.
+
+00:52:05.033 --> 00:52:09.815
+Take a look at this diagram from the book
+on Computer use: the last door. It traces
+
+00:52:09.815 --> 00:52:14.655
+the flow starting at A task with no agent-
+friendly door, moving through Is there an
+
+00:52:14.655 --> 00:52:19.092
+API or a tool server?, and ending at A
+person confirms the final irreversible
+
+00:52:19.092 --> 00:52:22.433
+click. Notice how each step connects
+directly to the next.
+
+00:52:33.267 --> 00:52:38.379
+Vendor SDKs and computer-use APIs move
+fast: verify live registries, adopt what
+
+00:52:38.379 --> 00:52:42.327
+cuts glue, and always keep your own evals
+and security walls.
+
+00:52:43.500 --> 00:52:48.351
+This dated register audits the earlier
+edition like a city map checked against
+
+00:52:48.351 --> 00:52:53.140
+newly built bridges and closed roads. It
+tracks retired entry points, updates
+
+00:52:53.140 --> 00:52:57.742
+verified 2025–2026 changes, and
+transparently flags earlier claims that no
+
+00:52:57.742 --> 00:52:59.110
+primary page supports.
+
+00:52:59.900 --> 00:53:04.150
+Use this register to separate verified
+changes from stale or unsourced claims.
+
+00:53:14.633 --> 00:53:19.538
+Take a look at this diagram from the book
+on How to read the register. It traces the
+
+00:53:19.538 --> 00:53:24.209
+flow starting at A claim that aged, moving
+through A name that was replaced, and
+
+00:53:24.209 --> 00:53:28.997
+ending at Cure — say what the spec says
+and no more. Notice how each step connects
+
+00:53:28.997 --> 00:53:30.223
+directly to the next.
+
+00:53:40.733 --> 00:53:45.665
+Take a look at this diagram from the book
+on What's New in 2025–2026. It traces the
+
+00:53:45.665 --> 00:53:50.656
+flow starting at A fact you want to design
+around, moving through Is it a version, a
+
+00:53:50.656 --> 00:53:55.409
+date, a beta or a score?, and ending at
+Keep it in the register as Watch. Notice
+
+00:53:55.409 --> 00:53:58.023
+how each step connects directly to the
+next.
+
+00:54:08.867 --> 00:54:13.966
+An old map is not a lie—it is just older
+than the city. Audit retired APIs and
+
+00:54:13.966 --> 00:54:16.777
+unsourced claims against live primary
+docs.
+
+00:54:17.933 --> 00:54:22.385
+Priya sent Maya six questions on Sunday
+and stayed silent for three days because
+
+00:54:22.385 --> 00:54:26.837
+the answers had to come from runnable kits
+and dated pages, not opinions. Before
+
+00:54:26.837 --> 00:54:31.121
+signing off any agent, prove a workflow
+was not enough, enforce dual security
+
+00:54:31.121 --> 00:54:35.573
+walls, publish pass-to-the-k reliability
+and real token bills, and name who owns
+
+00:54:35.573 --> 00:54:36.463
+the kill switch.
+
+00:54:37.267 --> 00:54:41.022
+Walk every agent design through these four
+architect checks before moving to
+
+00:54:41.022 --> 00:54:42.307
+production implementation.
+
+00:54:53.133 --> 00:54:58.664
+An architect approves an agent only when
+it earns dynamic control flow, enforces
+
+00:54:58.664 --> 00:55:03.503
+dual security walls, proves pass-to-the-k
+rates, and names its owners.
+
+00:55:04.667 --> 00:55:09.748
+Why does a six-call agent cost much more
+than six times a single-call chatbot, and
+
+00:55:09.748 --> 00:55:11.917
+what are the first two cost levers?
+
+00:55:19.333 --> 00:55:24.044
+Because every turn appends tool outputs
+and re-sends the growing history, making
+
+00:55:24.044 --> 00:55:28.931
+input tokens compound faster than the step
+count. Apply prompt caching and truncate
+
+00:55:28.931 --> 00:55:30.403
+bulky tool outputs first.
+
+00:55:31.600 --> 00:55:36.938
+Chapter 17 provides 30 interview
+questions—6 at each of 5 levels from L1 to
+
+00:55:36.938 --> 00:55:42.348
+L5—each structured around a first move,
+trade-off, failure mode, metric, and
+
+00:55:42.348 --> 00:55:43.700
+takeaway principle.
+
+00:55:44.833 --> 00:55:49.681
+Across all 30 agent interview questions,
+show practical judgement: name your first
+
+00:55:49.681 --> 00:55:52.163
+move, trade-off, failure mode, and metric.
+
+00:55:53.333 --> 00:55:58.364
+Maya's agent week had to be run, not just
+read. Every exercise uses a deterministic
+
+00:55:58.364 --> 00:56:03.152
+offline kit—a small loop, scripted chat
+model, scripted tools, and a dictionary
+
+00:56:03.152 --> 00:56:08.061
+world—so you prove workflow-versus-agent
+boundaries, schema blind spots, adaptive
+
+00:56:08.061 --> 00:56:11.273
+planning, and memory forgetting in your
+own terminal.
+
+00:56:12.067 --> 00:56:16.651
+Run these offline exercises to see every
+agent mechanism work cleanly without
+
+00:56:16.651 --> 00:56:18.497
+spending a cent on live tokens.
+
+00:56:29.000 --> 00:56:33.379
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:56:33.379 --> 00:56:37.706
+at Run the starter it prints a baseline,
+moving through Make your change below the
+
+00:56:37.706 --> 00:56:42.085
+marker line, and ending at Next exercise.
+Notice how each step connects directly to
+
+00:56:42.085 --> 00:56:42.560
+the next.
+
+00:56:53.400 --> 00:56:58.166
+Run Maya's offline agent kit to see with
+your own eyes what schemas catch, where
+
+00:56:58.166 --> 00:57:00.430
+plans revise, and how loops terminate.
+
+00:57:01.600 --> 00:57:06.748
+Chapter 17 wraps up Maya's Friday page in
+one sentence: an agent is a loop where the
+
+00:57:06.748 --> 00:57:11.038
+model chooses the next step and your code
+runs and bounds it, with two
+
+00:57:11.038 --> 00:57:15.635
+exits—completion or your cap. Carry these
+ten ideas—ReAct, schema-plus-auth
+
+00:57:15.635 --> 00:57:20.722
+boundaries, memory, pass-to-the-k evals,
+dual security walls, and compounding token
+
+00:57:20.722 --> 00:57:24.460
+cost—straight into Chapter 18, Building
+Production AI Agents.
+
+00:57:25.267 --> 00:57:29.307
+With agent fundamentals clear, we are
+ready to build real production agents in
+
+00:57:29.307 --> 00:57:29.877
+Chapter 18.
+
+00:57:40.367 --> 00:57:44.716
+Take a look at this diagram from the book
+on The one big lesson. It traces the flow
+
+00:57:44.716 --> 00:57:49.065
+starting at Name the noun who decides the
+next step, moving through Name both exits
+
+00:57:49.065 --> 00:57:53.309
+the model's answer, the developer's, and
+ending at Ask four questions of any loop
+
+00:57:53.309 --> 00:57:56.977
+you did not write. Notice how each step
+connects directly to the next.
+
+00:58:07.800 --> 00:58:14.385
+Carry one rule into Chapter 18: the model
+chooses the next step, your code runs and
+
+00:58:14.385 --> 00:58:17.400
+bounds it, and two exits always exist.
+
+00:58:18.567 --> 00:58:23.221
+How does the risk-reversibility matrix
+decide which agent tools need human
+
+00:58:23.221 --> 00:58:23.787
+approval?
+
+00:58:31.200 --> 00:58:35.610
+Low-risk reversible reads run freely,
+whereas high-risk irreversible actions
+
+00:58:35.610 --> 00:58:40.309
+like issuing refunds or deleting records
+pause for human approval—always enforced
+
+00:58:40.309 --> 00:58:42.920
+in deterministic code, never just in
+prompts.
+
+00:58:44.133 --> 00:58:48.524
+Appendix 17A preserves the earlier
+Meridian Retail edition featuring Kenji
+
+00:58:48.524 --> 00:58:52.855
+word for word so nothing is lost between
+editions. Treat it strictly as a
+
+00:58:52.855 --> 00:58:57.423
+historical archive and follow the main
+chapter for current agent engineering.
+
+00:58:58.567 --> 00:59:03.425
+Appendix 17A preserves the earlier
+Meridian Retail edition cleanly—always let
+
+00:59:03.425 --> 00:59:05.697
+the main chapter win any difference.
+
+00:59:06.867 --> 00:59:12.051
+Appendix 17B isolates every fast-moving
+package version, first-upload date, and
+
+00:59:12.051 --> 00:59:17.432
+vendor timeline read on 27 October 2026,
+along with claim-by-claim verdicts on the
+
+00:59:17.432 --> 00:59:22.485
+earlier edition. Nothing here is a
+price—re-check live registries on your own
+
+00:59:22.485 --> 00:59:23.207
+deploy day.
+
+00:59:24.333 --> 00:59:29.547
+Appendix 17B isolates all package versions
+and vendor dates checked on 27 October
+
+00:59:29.547 --> 00:59:31.993
+2026—always re-verify before shipping.
+
+00:59:33.167 --> 00:59:38.371
+Lock Chapter 17 in with L-O-O-P-S: Loop
+earned, Own boundaries, Observe rates,
+
+00:59:38.371 --> 00:59:43.243
+Protect twice, Shrink bills. Picture a
+ReAct track inside double fortress
+
+00:59:43.243 --> 00:59:48.714
+walls—where the model only drives when a
+fixed workflow cannot, strict schemas and
+
+00:59:48.714 --> 00:59:53.786
+server auth guard every tool, a pass-to-
+the-k scoreboard grades consistency
+
+00:59:53.786 --> 00:59:59.324
+instead of demos, external cloud sandboxes
+back up human approval gates, and prompt
+
+00:59:59.324 --> 01:00:04.596
+caching keeps compounding history tokens
+in check. One sentence sums it up: the
+
+01:00:04.596 --> 01:00:09.467
+model chooses the next step, and your code
+runs, bounds, and isolates it.
+
+01:00:10.067 --> 01:00:16.509
+Close your eyes and say L-O-O-P-S
+back—Loop earned, Own boundaries, Observe
+
+01:00:16.509 --> 01:00:23.037
+rates, Protect twice, Shrink bills—and
+remember: one passing demo is never a
+
+01:00:23.037 --> 01:00:23.467
+rate.

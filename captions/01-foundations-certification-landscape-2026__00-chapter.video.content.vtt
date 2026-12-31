@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.225
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point one: The Twenty
+
+00:00:05.225 --> 00:00:09.647
+Twenty Six Certification and Interview
+Landscape — Exams, Roles, and What
+
+00:00:09.647 --> 00:00:14.372
+Changed. In this full chapter walkthrough,
+we cover all five sections, all six
+
+00:00:14.372 --> 00:00:19.279
+architecture diagrams, the Python study-
+hour and page-age scripts, spaced recall
+
+00:00:19.279 --> 00:00:21.460
+checks, and a five-step memory hook.
+
+00:00:21.967 --> 00:00:27.147
+Picture Monday morning on the Helios order
+platform. Priya, the engineering director,
+
+00:00:27.147 --> 00:00:32.205
+asks Principal Architect Maya Chen to set
+one certification plan and one hiring bar
+
+00:00:32.205 --> 00:00:37.203
+across AWS, Azure, and Google Cloud within
+four months. Most engineers immediately
+
+00:00:37.203 --> 00:00:41.530
+grab an old study guide and start
+memorizing service names. Maya pauses
+
+00:00:41.530 --> 00:00:45.857
+instead, because an exam page is a dated
+map, not a permanent rulebook.
+
+00:00:46.667 --> 00:00:50.782
+That distinction is where strong
+candidates pull ahead. A cloud exam tests
+
+00:00:50.782 --> 00:00:55.174
+a published domain list on a fixed form
+with one best provider-shaped answer. A
+
+00:00:55.174 --> 00:00:59.790
+real architecture interview hands you an
+open problem, interrupts with live follow-
+
+00:00:59.790 --> 00:01:04.350
+up questions, and scores how clearly you
+defend trade-offs under constraints. Same
+
+00:01:04.350 --> 00:01:07.297
+underlying knowledge, two completely
+different games.
+
+00:01:08.100 --> 00:01:12.037
+Look at this opening workflow from the
+chapter. Start from Priya's Monday
+
+00:01:12.037 --> 00:01:16.514
+request, name the exact target role, read
+the live exam page and note today's date,
+
+00:01:16.514 --> 00:01:20.936
+convert domain weights into study hours,
+adjust by your strong and weak areas, and
+
+00:01:20.936 --> 00:01:24.280
+lock in a future re-check date before you
+study a single hour.
+
+00:01:35.100 --> 00:01:39.998
+Remember: treat every exam guide like a
+dated map. Name the role first, record the
+
+00:01:39.998 --> 00:01:43.880
+page date, and never confuse exam recall
+with interview judgment.
+
+00:01:45.033 --> 00:01:49.613
+Now let's zoom into the four exam families
+as read on thirteen November twenty twenty
+
+00:01:49.613 --> 00:01:53.384
+six. Notice the discipline in this
+diagram: Azure AZ three oh five was
+
+00:01:53.384 --> 00:01:57.747
+updated on seventeen April twenty twenty
+six, Google Professional Cloud Architect
+
+00:01:57.747 --> 00:02:01.572
+carries case studies and two-year
+validity, while the AWS associate and
+
+00:02:01.572 --> 00:02:05.936
+professional exam codes are explicitly
+marked Unverified rather than guessed from
+
+00:02:05.936 --> 00:02:06.313
+memory.
+
+00:02:16.800 --> 00:02:20.757
+Take Azure AZ three oh five as our
+concrete anchor. On thirteen November
+
+00:02:20.757 --> 00:02:25.319
+twenty twenty six, the English study guide
+showed an update date of seventeen April
+
+00:02:25.319 --> 00:02:29.607
+twenty twenty six, making it two hundred
+ten days old, with localized versions
+
+00:02:29.607 --> 00:02:33.674
+lagging roughly eight weeks behind. The
+passing score is seven hundred, no
+
+00:02:33.674 --> 00:02:37.961
+retirement date was printed, and Maya
+marks the AZ one oh four prerequisite as
+
+00:02:37.961 --> 00:02:39.830
+Unverified until checked directly.
+
+00:02:40.633 --> 00:02:44.990
+Google's Professional Cloud Architect
+takes a noticeably different shape. The
+
+00:02:44.990 --> 00:02:49.572
+full exam runs two hours with fifty to
+sixty questions, and two of four published
+
+00:02:49.572 --> 00:02:53.985
+case studies make up roughly twenty to
+thirty percent of the test. Validity is
+
+00:02:53.985 --> 00:02:58.567
+two years, with no formal prerequisite,
+though three years of industry experience
+
+00:02:58.567 --> 00:03:03.093
+and one year on GCP are recommended. Even
+more striking is the renewal exam: one
+
+00:03:03.093 --> 00:03:07.336
+hour, twenty five questions, ninety to one
+hundred percent built around one
+
+00:03:07.336 --> 00:03:11.183
+generative AI case study, available in the
+sixty days before expiry.
+
+00:03:11.967 --> 00:03:16.653
+Look closely at the surrounding cloud
+frameworks and renames that quietly break
+
+00:03:16.653 --> 00:03:21.221
+old notes. AWS Well-Architected has six
+pillars published six November twenty
+
+00:03:21.221 --> 00:03:26.086
+twenty four, plus the Generative AI Lens
+published nineteen November twenty twenty
+
+00:03:26.086 --> 00:03:30.832
+five covering Amazon Bedrock and Amazon
+SageMaker AI. Azure Well-Architected was
+
+00:03:30.832 --> 00:03:35.637
+updated eleven September twenty twenty
+six, sixty three days before Maya's check,
+
+00:03:35.637 --> 00:03:40.501
+and has five pillars — sustainability is a
+workload guide, not a sixth pillar. And
+
+00:03:40.501 --> 00:03:45.069
+Azure Active Directory was renamed
+Microsoft Entra ID in twenty twenty three,
+
+00:03:45.069 --> 00:03:49.697
+while Azure AD B two C kept its name and
+ADAL was deprecated in favor of MSAL.
+
+00:03:50.500 --> 00:03:55.256
+This diagram shows why preparing for only
+one track leaves a gap. The same raw cloud
+
+00:03:55.256 --> 00:03:59.503
+knowledge splits into two distinct
+outputs: on the exam branch, a published
+
+00:03:59.503 --> 00:04:04.033
+list, fixed form, and one best answer; on
+the interview branch, an open problem,
+
+00:04:04.033 --> 00:04:07.260
+live follow-up questions, and clear trade-
+off reasoning.
+
+00:04:17.767 --> 00:04:21.983
+When engineers ask Maya which exam to sit
+first, she walks them through this
+
+00:04:21.983 --> 00:04:26.087
+decision tree. If your team runs on one
+cloud, sit that cloud's exam. If a
+
+00:04:26.087 --> 00:04:30.248
+customer or partner is asking for a
+specific badge, sit the asked-for exam.
+
+00:04:30.248 --> 00:04:34.519
+Otherwise, start with the freshest
+published blueprint, and always write down
+
+00:04:34.519 --> 00:04:35.407
+a re-check date.
+
+00:04:45.900 --> 00:04:50.293
+Here is the page-check loop applied
+directly to AZ three oh five. Read the
+
+00:04:50.293 --> 00:04:54.804
+page on thirteen November twenty twenty
+six, note the seventeen April twenty
+
+00:04:54.804 --> 00:04:59.731
+twenty six update date — two hundred ten
+days old — check whether any domain weight
+
+00:04:59.731 --> 00:05:04.540
+range moved, re-run Formula One if it did,
+and schedule your next check one month
+
+00:05:04.540 --> 00:05:05.430
+before sitting.
+
+00:05:15.933 --> 00:05:21.119
+Notice how the value of a certification
+shifts as seniority rises. For a Solutions
+
+00:05:21.119 --> 00:05:26.367
+Architect, loops are design-heavy and exam
+prep helps a lot. For a Cloud Architect,
+
+00:05:26.367 --> 00:05:31.110
+you need design plus deep provider
+mechanics, so the exam helps some. For a
+
+00:05:31.110 --> 00:05:35.663
+Principal Architect, loops test
+organizational direction and influence —
+
+00:05:35.663 --> 00:05:39.773
+the exam helps little, and real trade-off
+stories carry the room.
+
+00:05:50.267 --> 00:05:54.482
+To turn this into a hiring bar, Maya
+sketches a four-session loop of forty five
+
+00:05:54.482 --> 00:05:58.697
+minutes per session, within the typical
+four to six session industry range. Two
+
+00:05:58.697 --> 00:06:03.233
+thirds of the signal comes from design and
+trade-offs, and one third from behavioural
+
+00:06:03.233 --> 00:06:07.181
+stories, scored on a four to six line
+rubric with three clear levels. Each
+
+00:06:07.181 --> 00:06:11.343
+practice mock with two interviewers and
+one candidate costs one hundred thirty
+
+00:06:11.343 --> 00:06:15.879
+five person-minutes, roughly three person-
+hours, and bringing in an outside reviewer
+
+00:06:15.879 --> 00:06:18.387
+every third mock stops the panel from
+drifting.
+
+00:06:19.200 --> 00:06:23.742
+Finally, look at the three Helios
+interview scenarios Maya uses across all
+
+00:06:23.742 --> 00:06:28.591
+three clouds. First, invoices kept for
+seven years, rarely read after one year,
+
+00:06:28.591 --> 00:06:33.685
+yet retrievable for regulators within one
+business day — solved with object storage
+
+00:06:33.685 --> 00:06:38.595
+and lifecycle rules across S three, Azure
+Blob, or Google Cloud Storage. Second,
+
+00:06:38.595 --> 00:06:43.628
+preventing mobile double-charges when the
+backend slows down — solved with a queue
+
+00:06:43.628 --> 00:06:48.416
+and an idempotence key across SQS, Service
+Bus, or Pub Sub. Third, choosing an
+
+00:06:48.416 --> 00:06:53.019
+analytics region where residency,
+sovereignty, and compliance override pure
+
+00:06:53.019 --> 00:06:53.510
+latency.
+
+00:06:54.633 --> 00:06:59.404
+Verify every exam date live, weight your
+study hours by real weakness, and practice
+
+00:06:59.404 --> 00:07:02.163
+cloud-agnostic design trade-offs for
+interviews.
+
+00:07:03.333 --> 00:07:08.660
+Quick recall check from topic one: why
+should you treat a cloud exam guide as a
+
+00:07:08.660 --> 00:07:12.503
+dated map, and what dates should you
+record alongside it?
+
+00:07:19.900 --> 00:07:24.467
+Because blueprints and service names shift
+without warning, you always record the
+
+00:07:24.467 --> 00:07:28.864
+date you read the page, the guide's
+published update date, and a scheduled re-
+
+00:07:28.864 --> 00:07:30.330
+check date before you sit.
+
+00:07:31.533 --> 00:07:36.447
+In the code walkthrough, Maya turns the
+study plan into two tiny, auditable Python
+
+00:07:36.447 --> 00:07:40.762
+scripts. The first script, f one study
+hours dot py, takes each domain's
+
+00:07:40.762 --> 00:07:45.735
+percentage midpoint, computes a weakness
+factor of six minus your one-to-five self-
+
+00:07:45.735 --> 00:07:50.469
+rating, multiplies them together, and
+normalizes the result to your one hundred
+
+00:07:50.469 --> 00:07:54.964
+twenty hour budget — or four hundred
+eighty placeholder units for a team of
+
+00:07:54.964 --> 00:07:55.263
+four.
+
+00:07:56.067 --> 00:08:00.236
+Look at what the script produces for AZ
+three oh five, where the four domain
+
+00:08:00.236 --> 00:08:04.515
+midpoints sum to one hundred point zero
+percent. By raw weight alone, Identity
+
+00:08:04.515 --> 00:08:08.903
+gets thirty three point zero hours and
+Data Storage gets twenty seven point zero
+
+00:08:08.903 --> 00:08:13.346
+hours. Once you enter a strong four for
+Identity and a weak two for Data Storage,
+
+00:08:13.346 --> 00:08:17.680
+Identity drops to twenty two point four
+hours, Data Storage jumps to thirty six
+
+00:08:17.680 --> 00:08:21.959
+point six hours, Business Continuity lands
+at twenty one point four hours, and
+
+00:08:21.959 --> 00:08:24.757
+Infrastructure takes thirty nine point
+seven hours.
+
+00:08:25.567 --> 00:08:30.449
+The second script, page age dot py, guards
+against silent blueprint drift. Feed it
+
+00:08:30.449 --> 00:08:35.332
+the thirteen November twenty twenty six
+read date and AZ three oh five's seventeen
+
+00:08:35.332 --> 00:08:40.274
+April twenty twenty six update date, and
+it reports an age of two hundred ten days.
+
+00:08:40.274 --> 00:08:45.038
+With an exam sitting one hundred twenty
+days out and a thirty-day safety margin,
+
+00:08:45.038 --> 00:08:49.087
+it schedules your mandatory re-check
+exactly ninety days from today.
+
+00:08:50.233 --> 00:08:54.644
+Let two tiny scripts do the discipline for
+you: weight your hours by weakness, and
+
+00:08:54.644 --> 00:08:56.903
+set a thirty-day pre-exam blueprint check.
+
+00:08:58.067 --> 00:09:02.489
+Let's test the math from topic three: in
+Maya's one hundred twenty hour AZ three oh
+
+00:09:02.489 --> 00:09:06.645
+five plan, why does Data Storage get
+thirty six point six hours while Identity
+
+00:09:06.645 --> 00:09:08.297
+drops to twenty two point four?
+
+00:09:15.700 --> 00:09:20.346
+Because Formula One multiplies each domain
+midpoint by six minus your self-rating. A
+
+00:09:20.346 --> 00:09:24.881
+weak rating of two gives Data Storage a
+multiplier of four, lifting it from twenty
+
+00:09:24.881 --> 00:09:29.417
+seven point zero to thirty six point six
+hours, while a strong four trims Identity
+
+00:09:29.417 --> 00:09:32.680
+from thirty three point zero down to
+twenty two point four.
+
+00:09:33.867 --> 00:09:38.367
+Section four distills the entire chapter
+into sharp guardrails. Focus on reading
+
+00:09:38.367 --> 00:09:42.755
+live English blueprints, flagging anything
+Unverified instead of guessing, and
+
+00:09:42.755 --> 00:09:47.143
+explaining cloud-agnostic patterns like
+lifecycle rules, idempotence keys, and
+
+00:09:47.143 --> 00:09:51.869
+data residency. Avoid collecting badges as
+a substitute for real design stories, and
+
+00:09:51.869 --> 00:09:54.457
+never trust undated blog posts or stale
+dumps.
+
+00:09:55.267 --> 00:09:59.768
+In the Principal Architect's note, Maya
+frames certification as a deliberate tool,
+
+00:09:59.768 --> 00:10:04.050
+not a ritual. Sit an exam when you need
+rapid breadth on a new cloud or when a
+
+00:10:04.050 --> 00:10:08.333
+partner or customer requires it. Skip it —
+or keep it secondary — when you are
+
+00:10:08.333 --> 00:10:12.615
+preparing for a Principal loop where real
+trade-off stories and organizational
+
+00:10:12.615 --> 00:10:14.207
+influence carry the decision.
+
+00:10:15.333 --> 00:10:19.815
+Treat a certification as a deliberate
+tool, not a trophy: use it for breadth or
+
+00:10:19.815 --> 00:10:23.503
+customer trust, and win senior loops with
+real trade-off stories.
+
+00:10:24.667 --> 00:10:28.763
+Before we wrap, pause on the chapter's
+recall drill. Test yourself out loud
+
+00:10:28.763 --> 00:10:33.242
+without peeking: why do we log both the
+read date and the guide's update date, how
+
+00:10:33.242 --> 00:10:37.502
+does six minus your self-rating reshape
+one hundred twenty hours of study, and
+
+00:10:37.502 --> 00:10:41.817
+where does exam prep stop helping as you
+move toward Principal Architect loops?
+
+00:10:42.933 --> 00:10:47.064
+Close the notes, retrieve the core rules
+from memory first, and reread only the
+
+00:10:47.064 --> 00:10:48.423
+exact pieces that slipped.
+
+00:10:49.600 --> 00:10:54.753
+Final recall check from topic four: when
+is sitting a cloud exam worth the time,
+
+00:10:54.753 --> 00:10:57.780
+and when do real trade-off stories matter
+more?
+
+00:11:05.167 --> 00:11:09.009
+Sit the exam when you need structured
+breadth on a cloud or a customer or
+
+00:11:09.009 --> 00:11:13.010
+partner asks for the badge. Prioritize
+real trade-off stories when targeting
+
+00:11:13.010 --> 00:11:17.327
+Principal Architect loops, where technical
+direction and influence carry the room.
+
+00:11:18.533 --> 00:11:23.926
+Lock this whole chapter in with one memory
+hook: R, A, D, A, R. Picture a cockpit
+
+00:11:23.926 --> 00:11:29.385
+radar sweeping a dated cloud map before
+you invest one hundred twenty study hours.
+
+00:11:29.385 --> 00:11:34.844
+R is Role: name whether you are targeting
+Solutions, Cloud, or Principal Architect
+
+00:11:34.844 --> 00:11:39.903
+first. A is Age: log today's read date
+beside the blueprint's update date so
+
+00:11:39.903 --> 00:11:45.496
+stale guides never fool you. D is Domains:
+multiply blueprint midpoints by six minus
+
+00:11:45.496 --> 00:11:50.821
+your self-rating to put hours where you
+are weakest. A is Architecture: practice
+
+00:11:50.821 --> 00:11:55.548
+cloud-agnostic Helios trade-offs like
+lifecycle rules, idempotence, and
+
+00:11:55.548 --> 00:12:01.074
+residency. And R is Re-check: verify the
+live exam page thirty days before you sit.
+
+00:12:01.074 --> 00:12:06.133
+One clean loop that keeps both your exam
+plan and your interview prep sharp.
+
+00:12:06.733 --> 00:12:12.373
+Close your eyes for three seconds and say
+R, A, D, A, R back to yourself: Role, Age,
+
+00:12:12.373 --> 00:12:16.603
+Domains, Architecture, and Re-check thirty
+days before sitting.
