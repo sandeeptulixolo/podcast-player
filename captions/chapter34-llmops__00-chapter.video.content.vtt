@@ -1,0 +1,2254 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.204
+Welcome to Chapter 34: LLMOps — Operating
+AI in Production. Across 26 sections and
+
+00:00:06.204 --> 00:00:11.282
+all 105 book diagrams, we will walk
+through every core mechanism, failure
+
+00:00:11.282 --> 00:00:16.847
+mode, and architectural decision, with
+spaced recall checks and a chapter memory
+
+00:00:16.847 --> 00:00:17.960
+hook at the end.
+
+00:00:18.467 --> 00:00:23.637
+Chapter 34 opens on Monday morning with
+every panel Maya Chen owns shining green
+
+00:00:23.637 --> 00:00:28.808
+across 80,000 daily dispute tickets—yet
+merchants are writing in because refusal
+
+00:00:28.808 --> 00:00:33.526
+reasons make no sense. LLMOps exists to
+catch silent quality drops before
+
+00:00:33.526 --> 00:00:34.367
+customers do.
+
+00:00:35.167 --> 00:00:40.779
+Follow Maya's week turning a silent
+quality drop into a complete production
+
+00:00:40.779 --> 00:00:41.677
+LLMOps loop.
+
+00:00:52.167 --> 00:00:56.648
+Take a look at this diagram from the book
+on 34.0 The Story That Frames This
+
+00:00:56.648 --> 00:01:01.364
+Chapter. It traces the flow starting at
+The mill changes its grind, unannounced,
+
+00:01:01.364 --> 00:01:06.376
+moving through Taster — would a slice from
+a batch show it?, and ending at A loaf the
+
+00:01:06.376 --> 00:01:10.857
+bakery can stand behind. Notice how each
+step connects directly to the next.
+
+00:01:21.367 --> 00:01:26.305
+Take a look at this diagram from the book
+on 34.0 The Story That Frames This
+
+00:01:26.305 --> 00:01:30.984
+Chapter. It traces the flow starting at
+Day 11 — a provider-side change,
+
+00:01:30.984 --> 00:01:35.858
+unannounced, moving through Share
+classified right falls from 0.92 to 0.84,
+
+00:01:35.858 --> 00:01:41.187
+and ending at Fires on day 12. Notice how
+each step connects directly to the next.
+
+00:01:51.700 --> 00:01:56.706
+Take a look at this diagram from the book
+on 34.0 The Story That Frames This
+
+00:01:56.706 --> 00:02:01.909
+Chapter. It traces the flow starting at
+Error rate and latency never fire in 30
+
+00:02:01.909 --> 00:02:07.112
+days, moving through A judge on a sample,
+34.1 and 34.11, and ending at Flip an
+
+00:02:07.112 --> 00:02:12.250
+alias, 3.0 minutes, 34.14. Notice how each
+step connects directly to the next.
+
+00:02:22.767 --> 00:02:27.416
+Take a look at this diagram from the book
+on 34.0 The Story That Frames This
+
+00:02:27.416 --> 00:02:32.188
+Chapter. It traces the flow starting at
+Plan as data titles, questions, homes,
+
+00:02:32.188 --> 00:02:37.204
+moving through Check — no gap, no repeat,
+homes real, and ending at A reviewer, an
+
+00:02:37.204 --> 00:02:42.037
+incident and a bill decide. Notice how
+each step connects directly to the next.
+
+00:02:52.533 --> 00:02:56.884
+Take a look at this diagram from the book
+on 34.0 The Story That Frames This
+
+00:02:56.884 --> 00:03:01.693
+Chapter. It traces the flow starting at A
+service that calls a model, moving through
+
+00:03:01.693 --> 00:03:06.215
+Many prompts, owners, users or models?,
+and ending at Change one thing, measure
+
+00:03:06.215 --> 00:03:09.993
+before, after. Notice how each step
+connects directly to the next.
+
+00:03:20.833 --> 00:03:26.627
+A language model can fail silently while
+every ops panel stays green—monitor answer
+
+00:03:26.627 --> 00:03:27.813
+quality directly.
+
+00:03:28.967 --> 00:03:34.328
+Chapter 34's quick-reference table defines
+nineteen LLMOps terms—from Prompt
+
+00:03:34.328 --> 00:03:39.972
+Registry, RAGAS, LLM-as-Judge, and Golden
+Dataset through Canary Rollout, Shadow
+
+00:03:39.972 --> 00:03:44.981
+Mode, Behavioral Drift, Model Pinning,
+Langfuse, MLflow, and Eval-Gated
+
+00:03:44.981 --> 00:03:45.757
+Deployment.
+
+00:03:46.900 --> 00:03:51.836
+Master these nineteen LLMOps terms from
+prompt registries and shadow mode to judge
+
+00:03:51.836 --> 00:03:52.920
+drift and pinning.
+
+00:03:54.100 --> 00:03:58.546
+Chapter 34's four overview diagrams map
+the whole operating loop on one page:
+
+00:03:58.546 --> 00:04:03.223
+sixteen sections across five questions,
+where every guard sits on one change, the
+
+00:04:03.223 --> 00:04:05.360
+measured proofs, and Friday's review.
+
+00:04:06.167 --> 00:04:11.534
+Keep this five-question LLMOps map in view
+as every operational guard snaps into
+
+00:04:11.534 --> 00:04:11.937
+place.
+
+00:04:22.433 --> 00:04:27.512
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:27.512 --> 00:04:32.339
+starting at A change — prompt, model,
+judge, moving through Immutable version
+
+00:04:32.339 --> 00:04:37.167
+and alias, 34.3, and ending at Rollback,
+34.14. Notice how each step connects
+
+00:04:37.167 --> 00:04:38.483
+directly to the next.
+
+00:04:48.967 --> 00:04:53.692
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:04:53.692 --> 00:04:58.593
+starting at Would I know?, moving through
+No error or latency rule fires in 30 days,
+
+00:04:58.593 --> 00:05:03.435
+F1, and ending at Each number is declared,
+not a field measurement. Notice how each
+
+00:05:03.435 --> 00:05:05.477
+step connects directly to the next.
+
+00:05:15.967 --> 00:05:20.229
+Take a look at this diagram from the book
+on Chapter Diagrams. It traces the flow
+
+00:05:20.229 --> 00:05:24.385
+starting at A candidate design, moving
+through Ten review checks — does it pass
+
+00:05:24.385 --> 00:05:28.542
+all?, and ending at Fix the design, review
+again. Notice how each step connects
+
+00:05:28.542 --> 00:05:29.647
+directly to the next.
+
+00:05:40.467 --> 00:05:45.095
+Map every guard a change crosses on its
+way to users so silent regressions never
+
+00:05:45.095 --> 00:05:45.847
+slip through.
+
+00:05:47.000 --> 00:05:52.860
+Section 34.1 contrasts MLOps with LLMOps.
+On day 11 of Maya's 30-day view, a silent
+
+00:05:52.860 --> 00:05:58.509
+provider-side shift drops accuracy from
+0.92 to 0.84 across 80,000 daily tickets
+
+00:05:58.509 --> 00:06:04.086
+while latency and errors stay flat—proving
+why you must grade answers, not just
+
+00:06:04.086 --> 00:06:04.510
+calls.
+
+00:06:05.300 --> 00:06:10.119
+Traditional ops signals miss silent LLM
+shifts—only direct answer grading catches
+
+00:06:10.119 --> 00:06:11.130
+behavioral drift.
+
+00:06:21.633 --> 00:06:26.172
+Take a look at this diagram from the book
+on 34.1 From MLOps to LLMOps — What
+
+00:06:26.172 --> 00:06:30.652
+Changes and Why. It traces the flow
+starting at MLOps system, moving through
+
+00:06:30.652 --> 00:06:35.603
+Artifact you own — trained model weights,
+and ending at Output — varies from call to
+
+00:06:35.603 --> 00:06:38.963
+call. Notice how each step connects
+directly to the next.
+
+00:06:49.467 --> 00:06:55.641
+Take a look at this diagram from the book
+on 34.1 From MLOps to LLMOps — What
+
+00:06:55.641 --> 00:07:01.654
+Changes and Why. It traces the flow
+starting at Healthy day — expected pass
+
+00:07:01.654 --> 00:07:08.149
+rate 0.878, moving through Day 11 pool —
+days 9, 10, 11 mean 0.854, and ending at
+
+00:07:08.149 --> 00:07:14.163
+Alert on day 12 — 25600 wrong answers
+served. Notice how each step connects
+
+00:07:14.163 --> 00:07:15.847
+directly to the next.
+
+00:07:26.333 --> 00:07:31.442
+Take a look at this diagram from the book
+on 34.1 From MLOps to LLMOps — What
+
+00:07:31.442 --> 00:07:36.086
+Changes and Why. It traces the flow
+starting at Level 1 Ad-hoc edit in
+
+00:07:36.086 --> 00:07:41.659
+production, moving through Level 2 Managed
+config file, and ending at Maya's service
+
+00:07:41.659 --> 00:07:47.033
+on day 11 — no quality alert. Notice how
+each step connects directly to the next.
+
+00:07:57.533 --> 00:08:02.312
+Take a look at this diagram from the book
+on 34.1 From MLOps to LLMOps — What
+
+00:08:02.312 --> 00:08:06.966
+Changes and Why. It traces the flow
+starting at A service built on a hosted
+
+00:08:06.966 --> 00:08:11.930
+model, moving through Do real users or
+money depend on it?, and ending at Review
+
+00:08:11.930 --> 00:08:16.895
+it after every model or prompt change.
+Notice how each step connects directly to
+
+00:08:16.895 --> 00:08:17.453
+the next.
+
+00:08:28.300 --> 00:08:34.294
+On day 11, HTTP 200 stayed green while
+accuracy dropped—always grade live answers
+
+00:08:34.294 --> 00:08:34.960
+directly.
+
+00:08:36.133 --> 00:08:41.225
+Section 34.2 turns LLMOps from a one-way
+deployment line into a closed loop.
+
+00:08:41.225 --> 00:08:46.451
+Catching a drop on day 12 still ships
+25,600 bad answers—feed every production
+
+00:08:46.451 --> 00:08:50.203
+failure back into your golden set and pre-
+deploy gates.
+
+00:08:51.000 --> 00:08:55.866
+Close the LLMOps loop so every production
+failure becomes a permanent pre-deploy
+
+00:08:55.866 --> 00:08:56.170
+test.
+
+00:09:06.667 --> 00:09:11.933
+Take a look at this diagram from the book
+on 34.2 The LLMOps Lifecycle — A Loop, Not
+
+00:09:11.933 --> 00:09:16.634
+a Line. It traces the flow starting at
+develop can catch 1 catches first 1,
+
+00:09:16.634 --> 00:09:21.273
+moving through evaluate can catch 7
+catches first 6, and ending at 1 of 20
+
+00:09:21.273 --> 00:09:26.100
+caught by no phase — the judge becomes
+lenient. Notice how each step connects
+
+00:09:26.100 --> 00:09:27.417
+directly to the next.
+
+00:09:37.933 --> 00:09:49.016
+Take a look at this diagram from the book
+on 34.2 The LLMOps Lifecycle — A Loop, Not
+
+00:09:49.016 --> 00:09:59.308
+a Line. It traces the flow starting at A
+prompt edit drops one required label,
+
+00:09:59.308 --> 00:10:10.523
+moving through develop — cannot catch, and
+ending at next time evaluate catches it at
+
+00:10:10.523 --> 00:10:18.043
+0.00. Notice how each step connects
+directly to the next.
+
+00:10:28.533 --> 00:10:34.253
+Take a look at this diagram from the book
+on 34.2 The LLMOps Lifecycle — A Loop, Not
+
+00:10:34.253 --> 00:10:39.497
+a Line. It traces the flow starting at A
+change is ready, moving through Does
+
+00:10:39.497 --> 00:10:45.081
+anyone but its author depend on it?, and
+ending at Failures found by monitor go to
+
+00:10:45.081 --> 00:10:49.643
+the golden set. Notice how each step
+connects directly to the next.
+
+00:11:00.467 --> 00:11:05.811
+Build a closed LLMOps loop so every live
+failure hardens your pre-deploy gate
+
+00:11:05.811 --> 00:11:06.367
+forever.
+
+00:11:07.533 --> 00:11:12.584
+Why did Maya's dispute-ticket accuracy
+drop from 0.92 to 0.84 on day 11 while
+
+00:11:12.584 --> 00:11:15.273
+every operational dashboard stayed green?
+
+00:11:22.667 --> 00:11:26.596
+Because a hosted model provider shifted
+behavior silently behind an
+
+00:11:26.596 --> 00:11:31.347
+alias—degrading answer quality without
+raising HTTP errors or increasing latency.
+
+00:11:32.533 --> 00:11:37.283
+Section 34.3 treats prompts as deployable
+code. Never edit a live prompt in
+
+00:11:37.283 --> 00:11:42.160
+place—commit each change as an immutable
+version in a prompt registry, earn a
+
+00:11:42.160 --> 00:11:45.833
+passing eval score, and move the
+production alias cleanly.
+
+00:11:46.633 --> 00:11:51.696
+Version every prompt immutably and move
+environment aliases only after evaluation
+
+00:11:51.696 --> 00:11:52.133
+passes.
+
+00:12:02.633 --> 00:12:07.245
+Take a look at this diagram from the book
+on 34.3 Prompt Versioning — Treating
+
+00:12:07.245 --> 00:12:12.211
+Prompts as Deployable Code. It traces the
+flow starting at VERSION a name that never
+
+00:12:12.211 --> 00:12:17.178
+changes — v1.2.0, moving through Answers —
+which text do these scores describe?, and
+
+00:12:17.178 --> 00:12:21.790
+ending at Answers — is this string that
+registered text?. Notice how each step
+
+00:12:21.790 --> 00:12:23.563
+connects directly to the next.
+
+00:12:34.067 --> 00:12:38.857
+Take a look at this diagram from the book
+on 34.3 Prompt Versioning — Treating
+
+00:12:38.857 --> 00:12:43.770
+Prompts as Deployable Code. It traces the
+flow starting at Eight edits and three
+
+00:12:43.770 --> 00:12:48.560
+recorded scores, moving through Edit in
+place, same name, and ending at 0 of 3
+
+00:12:48.560 --> 00:12:53.350
+orphaned each text still exists. Notice
+how each step connects directly to the
+
+00:12:53.350 --> 00:12:53.657
+next.
+
+00:13:04.167 --> 00:13:08.740
+Take a look at this diagram from the book
+on Two layers: Git for history, a serving
+
+00:13:08.740 --> 00:13:12.541
+layer for speed. It traces the flow
+starting at GIT LAYER files, pull
+
+00:13:12.541 --> 00:13:16.839
+requests, permanent history, moving
+through Strength — review, audit, rollback
+
+00:13:16.839 --> 00:13:21.247
+by revert, and ending at Both layers — Git
+holds every version, the alias table.
+
+00:13:21.247 --> 00:13:24.057
+Notice how each step connects directly to
+the next.
+
+00:13:34.567 --> 00:13:38.832
+Take a look at this diagram from the book
+on The rollback is only as fast as the
+
+00:13:38.832 --> 00:13:43.205
+cache. It traces the flow starting at Prod
+alias points at the bad version, moving
+
+00:13:43.205 --> 00:13:47.577
+through Operator flips the alias to the
+previous version, and ending at Wait up to
+
+00:13:47.577 --> 00:13:51.257
+the time to live. Notice how each step
+connects directly to the next.
+
+00:14:01.767 --> 00:14:05.789
+Take a look at this diagram from the book
+on 34.3 Prompt Versioning — Treating
+
+00:14:05.789 --> 00:14:10.069
+Prompts as Deployable Code. It traces the
+flow starting at Does it serve production
+
+00:14:10.069 --> 00:14:14.091
+traffic?, moving through A file in the
+repo is enough, and ending at Immutable
+
+00:14:14.091 --> 00:14:18.423
+versions, an alias per environment, a log.
+Notice how each step connects directly to
+
+00:14:18.423 --> 00:14:18.887
+the next.
+
+00:14:29.733 --> 00:14:34.482
+Treat prompts like deployable artifacts:
+immutable versions, eval scores, and
+
+00:14:34.482 --> 00:14:35.653
+atomic alias moves.
+
+00:14:36.833 --> 00:14:43.186
+Section 34.4 walks changes into production
+gradually. Even after v1.3.0 passes
+
+00:14:43.186 --> 00:14:49.294
+staging, run shadow mode first so no
+merchant sees unverified replies, then
+
+00:14:49.294 --> 00:14:54.913
+climb a gated canary staircase with
+automated rollback at every rung.
+
+00:14:55.700 --> 00:15:00.160
+Climb a shadow-to-canary staircase with
+automated rollback rules at every rung.
+
+00:15:10.667 --> 00:15:15.899
+Take a look at this diagram from the book
+on 34.4 Shadow Mode and Canary Rollout —
+
+00:15:15.899 --> 00:15:21.067
+Meeting Reality Gradually. It traces the
+flow starting at SHADOW candidate sees a
+
+00:15:21.067 --> 00:15:26.235
+copy, its answers are discarded, moving
+through Risk to users — none Cost — extra
+
+00:15:26.235 --> 00:15:31.403
+calls for the, and ending at Use shadow
+first to find what the golden set missed.
+
+00:15:31.403 --> 00:15:34.657
+Notice how each step connects directly to
+the next.
+
+00:15:45.167 --> 00:15:50.393
+Take a look at this diagram from the book
+on 34.4 Shadow Mode and Canary Rollout —
+
+00:15:50.393 --> 00:15:55.555
+Meeting Reality Gradually. It traces the
+flow starting at Canary at 5 percent — 3
+
+00:15:55.555 --> 00:16:00.462
+requests a minute reach the, moving
+through Regression rate 0.16 — about 0.48
+
+00:16:00.462 --> 00:16:05.496
+wrong answers reach, and ending at 27
+wrong answers served before the rollback.
+
+00:16:05.496 --> 00:16:08.747
+Notice how each step connects directly to
+the next.
+
+00:16:19.233 --> 00:16:24.162
+Take a look at this diagram from the book
+on The same user, every time. It traces
+
+00:16:24.162 --> 00:16:29.213
+the flow starting at COIN PER REQUEST each
+request draws again, moving through Many
+
+00:16:29.213 --> 00:16:33.960
+users meet both versions, cohorts are
+blurred, and ending at Clean cohorts and
+
+00:16:33.960 --> 00:16:38.889
+exposure equal to the chosen share. Notice
+how each step connects directly to the
+
+00:16:38.889 --> 00:16:39.193
+next.
+
+00:16:49.700 --> 00:16:54.393
+Take a look at this diagram from the book
+on 34.4 Shadow Mode and Canary Rollout —
+
+00:16:54.393 --> 00:16:58.971
+Meeting Reality Gradually. It traces the
+flow starting at New observation on the
+
+00:16:58.971 --> 00:17:03.492
+new version, moving through Rollback
+already latched?, and ending at Successful
+
+00:17:03.492 --> 00:17:08.070
+— climb after the hold time. Notice how
+each step connects directly to the next.
+
+00:17:18.567 --> 00:17:23.380
+Take a look at this diagram from the book
+on 34.4 Shadow Mode and Canary Rollout —
+
+00:17:23.380 --> 00:17:28.251
+Meeting Reality Gradually. It traces the
+flow starting at Can a wrong answer cost a
+
+00:17:28.251 --> 00:17:32.771
+merchant money?, moving through Ship
+behind the gate and watch the dashboard,
+
+00:17:32.771 --> 00:17:37.349
+and ending at Shadow, canary, partial
+steps, a latched rollback, a. Notice how
+
+00:17:37.349 --> 00:17:39.697
+each step connects directly to the next.
+
+00:17:50.533 --> 00:17:55.420
+Meet live reality gradually: shadow mode
+first, then a gated canary staircase with
+
+00:17:55.420 --> 00:17:56.433
+instant rollback.
+
+00:17:57.600 --> 00:18:01.852
+How does treating prompts as immutable
+versioned artifacts with environment
+
+00:18:01.852 --> 00:18:03.440
+aliases make releases safer?
+
+00:18:10.833 --> 00:18:15.399
+Every edit creates an auditable immutable
+version that must earn an eval score
+
+00:18:15.399 --> 00:18:20.023
+before the production alias moves—making
+promotion and instant rollback atomic.
+
+00:18:21.233 --> 00:18:25.360
+Section 34.5 builds production drift
+monitoring for the weeks when nobody
+
+00:18:25.360 --> 00:18:30.052
+deploys a single line. Sample live tickets
+continuously for both answer quality and
+
+00:18:30.052 --> 00:18:33.783
+input topic drift so silent shifts open
+owning-team tickets early.
+
+00:18:34.600 --> 00:18:38.907
+Monitor both live answer quality and input
+topic drift so zero-deploy shifts never
+
+00:18:38.907 --> 00:18:39.590
+surprise you.
+
+00:18:50.100 --> 00:18:55.336
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:18:55.336 --> 00:19:00.508
+Drift Before It Catches You. It traces the
+flow starting at Quality signals judge
+
+00:19:00.508 --> 00:19:05.298
+pass rate thumbs-down, re-ask, moving
+through Gap — lag, judge error, and a
+
+00:19:05.298 --> 00:19:10.214
+stale golden set, and ending at Read the
+three together. Notice how each step
+
+00:19:10.214 --> 00:19:12.130
+connects directly to the next.
+
+00:19:22.633 --> 00:19:27.783
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:19:27.783 --> 00:19:32.996
+Drift Before It Catches You. It traces the
+flow starting at Golden set 200 labelled
+
+00:19:32.996 --> 00:19:37.894
+cases, moving through Golden centroid
+computed once, and ending at Drift alert
+
+00:19:37.894 --> 00:19:42.353
+read the topic mix. Notice how each step
+connects directly to the next.
+
+00:19:52.867 --> 00:19:57.405
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:19:57.405 --> 00:20:02.108
+Drift Before It Catches You. It traces the
+flow starting at Cosine rule fires, moving
+
+00:20:02.108 --> 00:20:06.480
+through Topic-share rule fires, and ending
+at Quiet, but still judge each topic
+
+00:20:06.480 --> 00:20:09.967
+separately. Notice how each step connects
+directly to the next.
+
+00:20:20.467 --> 00:20:27.509
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:20:27.509 --> 00:20:34.465
+Drift Before It Catches You. It traces the
+flow starting at Week 6 mix in percent
+
+00:20:34.465 --> 00:20:40.905
+33.3, 25.0, 16.7, 25.0, moving through
+Window centroid 0.667, 3.000, 1.333,
+
+00:20:40.905 --> 00:20:48.033
+2.000, and ending at Two weeks after the
+drift began. Notice how each step connects
+
+00:20:48.033 --> 00:20:49.837
+directly to the next.
+
+00:21:00.333 --> 00:21:05.248
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:21:05.248 --> 00:21:10.343
+Drift Before It Catches You. It traces the
+flow starting at Drift alert fires, moving
+
+00:21:10.343 --> 00:21:14.958
+through Did the judge pass rate on live
+traffic fall, and ending at Watch the
+
+00:21:14.958 --> 00:21:19.694
+topic mix and the per-topic rate. Notice
+how each step connects directly to the
+
+00:21:19.694 --> 00:21:19.993
+next.
+
+00:21:30.500 --> 00:21:34.857
+Take a look at this diagram from the book
+on 34.5 Production Monitoring — Catching
+
+00:21:34.857 --> 00:21:39.002
+Drift Before It Catches You. It traces the
+flow starting at observe one ticket
+
+00:21:39.002 --> 00:21:43.519
+vector, moving through Append to the deque
+oldest one drops out, and ending at Record
+
+00:21:43.519 --> 00:21:46.760
+an alert. Notice how each step connects
+directly to the next.
+
+00:21:57.600 --> 00:22:02.278
+Catch silent drift early by watching both
+input topic shifts and live answer
+
+00:22:02.278 --> 00:22:02.770
+quality.
+
+00:22:03.933 --> 00:22:08.347
+Section 34.6 operationalizes cost,
+security, and scale across 180 million
+
+00:22:08.347 --> 00:22:12.761
+model calls. Measure unit cost per
+thousand tickets and run every request
+
+00:22:12.761 --> 00:22:17.538
+through budget checks, caches, and routing
+so avoidable spend stays visible and
+
+00:22:17.538 --> 00:22:18.203
+controlled.
+
+00:22:19.000 --> 00:22:23.468
+Track cost per thousand tasks and put
+budget checks, caches, and routing ahead
+
+00:22:23.468 --> 00:22:24.270
+of every call.
+
+00:22:34.767 --> 00:22:39.671
+Take a look at this diagram from the book
+on 34.6 Operating the Platform — Cost,
+
+00:22:39.671 --> 00:22:44.820
+Security, Scale, and Cloud. It traces the
+flow starting at One frontier request 2.70
+
+00:22:44.820 --> 00:22:49.908
+units, moving through System prompt 0.50,
+18.5 percent, and ending at Nothing worth
+
+00:22:49.908 --> 00:22:53.587
+cutting. Notice how each step connects
+directly to the next.
+
+00:23:04.100 --> 00:23:10.249
+Take a look at this diagram from the book
+on 34.6 Operating the Platform — Cost,
+
+00:23:10.249 --> 00:23:16.552
+Security, Scale, and Cloud. It traces the
+flow starting at All frontier 2700.0 per
+
+00:23:16.552 --> 00:23:22.855
+1000, moving through 999.0, and ending at
+78.5 percent below the start. Notice how
+
+00:23:22.855 --> 00:23:25.930
+each step connects directly to the next.
+
+00:23:36.433 --> 00:23:41.887
+Take a look at this diagram from the book
+on A budget with a breaker. It traces the
+
+00:23:41.887 --> 00:23:47.012
+flow starting at Budget 1000 units a day
+one request costs 2.7, moving through
+
+00:23:47.012 --> 00:23:52.202
+Requests 1 to 370 spend 999.0 units, and
+ending at Same result on days 2 and 3.
+
+00:23:52.202 --> 00:23:55.553
+Notice how each step connects directly to
+the next.
+
+00:24:06.067 --> 00:24:11.205
+Take a look at this diagram from the book
+on 34.6 Operating the Platform — Cost,
+
+00:24:11.205 --> 00:24:16.408
+Security, Scale, and Cloud. It traces the
+flow starting at Untrusted ticket text,
+
+00:24:16.408 --> 00:24:21.611
+moving through Layer 1 input screen known
+phrases, and ending at Refused, logged.
+
+00:24:21.611 --> 00:24:24.887
+Notice how each step connects directly to
+the next.
+
+00:24:35.400 --> 00:24:40.725
+Take a look at this diagram from the book
+on The cloud as an operating choice. It
+
+00:24:40.725 --> 00:24:46.117
+traces the flow starting at What does the
+organisation already run, moving through
+
+00:24:46.117 --> 00:24:51.574
+Use that cloud's managed model access and
+identity, and ending at Run the lifecycle
+
+00:24:51.574 --> 00:24:56.110
+calendar of 34.9. Notice how each step
+connects directly to the next.
+
+00:25:06.600 --> 00:25:11.706
+Take a look at this diagram from the book
+on 34.6 Operating the Platform — Cost,
+
+00:25:11.706 --> 00:25:17.068
+Security, Scale, and Cloud. It traces the
+flow starting at Is the volume high or the
+
+00:25:17.068 --> 00:25:22.046
+spend growing fast, moving through Can a
+wrong action reach data or money, and
+
+00:25:22.046 --> 00:25:27.280
+ending at Review each quarter. Notice how
+each step connects directly to the next.
+
+00:25:38.100 --> 00:25:42.621
+Know your cost per thousand tickets and
+cut avoidable spend with budget gates,
+
+00:25:42.621 --> 00:25:43.780
+caches, and routing.
+
+00:25:44.933 --> 00:25:50.128
+Section 34.7 instruments generative
+systems with OpenTelemetry GenAI semantic
+
+00:25:50.128 --> 00:25:55.659
+conventions. Stamp prompt version, exact
+model ID, and token counts on every span,
+
+00:25:55.659 --> 00:26:00.853
+join async judge scores back to the trace,
+and redact PII on content capture.
+
+00:26:01.667 --> 00:26:06.471
+Use OpenTelemetry GenAI conventions and
+join async judge scores right onto the
+
+00:26:06.471 --> 00:26:07.827
+original ticket trace.
+
+00:26:18.333 --> 00:26:23.246
+Take a look at this diagram from the book
+on 34.7 Tracing Generative Systems:
+
+00:26:23.246 --> 00:26:28.415
+OpenTelemetry GenAI Conventions and. It
+traces the flow starting at Ten questions
+
+00:26:28.415 --> 00:26:33.519
+about one trace, moving through HTTP spans
+only 1 of 10, and ending at Names you
+
+00:26:33.519 --> 00:26:38.113
+choose and document. Notice how each step
+connects directly to the next.
+
+00:26:48.600 --> 00:26:53.500
+Take a look at this diagram from the book
+on 34.7 Tracing Generative Systems:
+
+00:26:53.500 --> 00:26:58.336
+OpenTelemetry GenAI Conventions and. It
+traces the flow starting at Choose a
+
+00:26:58.336 --> 00:27:03.681
+capture policy, moving through Is raw text
+needed to debug?, and ending at Write the
+
+00:27:03.681 --> 00:27:08.772
+expiry and who may open the store. Notice
+how each step connects directly to the
+
+00:27:08.772 --> 00:27:09.090
+next.
+
+00:27:19.600 --> 00:27:24.597
+Take a look at this diagram from the book
+on Finding the faulty span in an agent
+
+00:27:24.597 --> 00:27:29.719
+trace. It traces the flow starting at 12
+failing agent traces 12 to 25 spans each,
+
+00:27:29.719 --> 00:27:34.153
+moving through Read from the root 130
+spans opened, and ending at First
+
+00:27:34.153 --> 00:27:39.150
+divergence is not the fault. Notice how
+each step connects directly to the next.
+
+00:27:49.667 --> 00:27:54.471
+Take a look at this diagram from the book
+on 34.7 Tracing Generative Systems:
+
+00:27:54.471 --> 00:27:59.276
+OpenTelemetry GenAI Conventions and. It
+traces the flow starting at A service
+
+00:27:59.276 --> 00:28:04.455
+calls a model, moving through One call, no
+tool, no retrieval, no loop?, and ending
+
+00:28:04.455 --> 00:28:09.447
+at Write the capture policy. Notice how
+each step connects directly to the next.
+
+00:28:20.267 --> 00:28:24.887
+Instrument with OpenTelemetry GenAI
+conventions and join judge scores back to
+
+00:28:24.887 --> 00:28:26.027
+every ticket trace.
+
+00:28:27.200 --> 00:28:31.574
+What should an OpenTelemetry GenAI trace
+capture for every ticket, and how does the
+
+00:28:31.574 --> 00:28:33.050
+quality judge connect to it?
+
+00:28:40.467 --> 00:28:45.002
+Capture exact model ID, prompt version,
+token counts, and latency on each span
+
+00:28:45.002 --> 00:28:49.653
+with PII-safe content policies, and join
+asynchronous judge scores back onto the
+
+00:28:49.653 --> 00:28:50.467
+same trace ID.
+
+00:28:51.667 --> 00:28:56.999
+Section 34.8 builds trustworthy release
+gates. Pair non-negotiable must-pass cases
+
+00:28:56.999 --> 00:29:02.135
+with baseline comparisons on pinned golden
+sets, and handle judge variance with
+
+00:29:02.135 --> 00:29:05.647
+noise-aware margins so flaky judges never
+erode trust.
+
+00:29:06.433 --> 00:29:11.296
+Enforce must-pass cases alongside noise-
+aware baseline gates before any release
+
+00:29:11.296 --> 00:29:11.843
+promotes.
+
+00:29:22.333 --> 00:29:27.305
+Take a look at this diagram from the book
+on 34.8 Release Gates: Required Cases,
+
+00:29:27.305 --> 00:29:32.588
+Baselines and a Flaky Judge. It traces the
+flow starting at Three runs A, B, B with 2
+
+00:29:32.588 --> 00:29:37.436
+missing, moving through Aggregate at 0.90
+ships 2 of 3, and ending at A person
+
+00:29:37.436 --> 00:29:42.283
+decides — waive or repair. Notice how each
+step connects directly to the next.
+
+00:29:52.800 --> 00:29:56.783
+Take a look at this diagram from the book
+on 34.8 Release Gates: Required Cases,
+
+00:29:56.783 --> 00:30:00.865
+Baselines and a Flaky Judge. It traces the
+flow starting at An unchanged candidate
+
+00:30:00.865 --> 00:30:05.096
+gets different verdicts, moving through Is
+the threshold within noise of the expected
+
+00:30:05.096 --> 00:30:09.278
+rate?, and ending at Record attempts next
+to the verdict; stop at 3. Notice how each
+
+00:30:09.278 --> 00:30:11.020
+step connects directly to the next.
+
+00:30:21.533 --> 00:30:26.789
+Take a look at this diagram from the book
+on What figure F8 does not prove. It
+
+00:30:26.789 --> 00:30:31.707
+traces the flow starting at Approved
+baseline 5 failures — 7 19 33 41 52,
+
+00:30:31.707 --> 00:30:37.299
+moving through Candidate A 4 failures — 12
+21 33 46, and ending at Waive with owner
+
+00:30:37.299 --> 00:30:41.813
+and expiry day. Notice how each step
+connects directly to the next.
+
+00:30:52.300 --> 00:30:56.270
+Take a look at this diagram from the book
+on 34.8 Release Gates: Required Cases,
+
+00:30:56.270 --> 00:31:00.241
+Baselines and a Flaky Judge. It traces the
+flow starting at A change is ready to
+
+00:31:00.241 --> 00:31:04.261
+merge, moving through Do users depend on
+the feature?, and ending at Run hygiene,
+
+00:31:04.261 --> 00:31:08.380
+required, no regression, floor. Notice how
+each step connects directly to the next.
+
+00:31:19.200 --> 00:31:23.453
+Never let averages hide critical
+failures—pair must-pass cases with noise-
+
+00:31:23.453 --> 00:31:24.660
+aware baseline gates.
+
+00:31:25.833 --> 00:31:30.260
+Section 34.9 manages model deprecation as
+an operations calendar. Keep a live
+
+00:31:30.260 --> 00:31:34.744
+registry of every service using each
+model, and schedule prompt tuning, evals,
+
+00:31:34.744 --> 00:31:38.193
+shadow tests, and cutover backward from
+the retirement date.
+
+00:31:39.000 --> 00:31:43.805
+Track every pinned model in a registry and
+schedule deprecation migrations backward
+
+00:31:43.805 --> 00:31:44.500
+from sunset.
+
+00:31:55.000 --> 00:31:59.691
+Take a look at this diagram from the book
+on Three kinds of id, and which one has a
+
+00:31:59.691 --> 00:32:04.043
+date you can read. It traces the flow
+starting at Alias, moving through Moves
+
+00:32:04.043 --> 00:32:08.508
+without an announcement, and ending at
+Risk — no date visible at the call site.
+
+00:32:08.508 --> 00:32:11.390
+Notice how each step connects directly to
+the next.
+
+00:32:21.900 --> 00:32:26.997
+Take a look at this diagram from the book
+on 34.9 Retirement Clocks: Model
+
+00:32:26.997 --> 00:32:32.301
+Deprecation as an Operations Calendar. It
+traces the flow starting at Day 0 —
+
+00:32:32.301 --> 00:32:37.604
+inventory is current, moving through Day
+120 — notice, retire on day 180, and
+
+00:32:37.604 --> 00:32:43.184
+ending at Day 180 — the id stops, 5 days
+of outage. Notice how each step connects
+
+00:32:43.184 --> 00:32:44.630
+directly to the next.
+
+00:32:55.133 --> 00:32:59.750
+Take a look at this diagram from the book
+on 34.9 Retirement Clocks: Model
+
+00:32:59.750 --> 00:33:04.803
+Deprecation as an Operations Calendar. It
+traces the flow starting at Slack below
+
+00:33:04.803 --> 00:33:09.731
+0?, moving through Start by the slack
+date, and ending at Escalate — accept the
+
+00:33:09.731 --> 00:33:13.973
+risk in writing. Notice how each step
+connects directly to the next.
+
+00:33:24.467 --> 00:33:28.860
+Take a look at this diagram from the book
+on 34.9 Retirement Clocks: Model
+
+00:33:28.860 --> 00:33:33.787
+Deprecation as an Operations Calendar. It
+traces the flow starting at More than one
+
+00:33:33.787 --> 00:33:38.537
+call site or more than one team?, moving
+through One line in the README — the id
+
+00:33:38.537 --> 00:33:43.405
+and its date, and ending at Inventory with
+a slack column and a review day. Notice
+
+00:33:43.405 --> 00:33:46.017
+how each step connects directly to the
+next.
+
+00:33:56.833 --> 00:34:01.046
+Turn model deprecation notices into
+backwards-scheduled calendar milestones
+
+00:34:01.046 --> 00:34:02.113
+well before sunset.
+
+00:34:03.267 --> 00:34:07.837
+Section 34.10 solves comparing two
+nondeterministic models. Mirror identical
+
+00:34:07.837 --> 00:34:12.407
+live tickets to both versions in shadow
+mode and analyze the paired table of
+
+00:34:12.407 --> 00:34:16.797
+disagreements—cutting noise and proving
+whether the candidate truly wins.
+
+00:34:17.600 --> 00:34:21.600
+Compare nondeterministic models on
+identical live tickets and analyze their
+
+00:34:21.600 --> 00:34:22.720
+paired disagreements.
+
+00:34:33.233 --> 00:34:38.305
+Take a look at this diagram from the book
+on 34.10 Comparing Two Versions That Are
+
+00:34:38.305 --> 00:34:43.129
+Not Deterministic: Paired Shadow. It
+traces the flow starting at Same tickets,
+
+00:34:43.129 --> 00:34:48.262
+same two versions, moving through Unpaired
+— compare two overall correct rates, and
+
+00:34:48.262 --> 00:34:53.025
+ending at z 2.49 at 500 tickets — decides
+at 2. Notice how each step connects
+
+00:34:53.025 --> 00:34:54.323
+directly to the next.
+
+00:35:04.833 --> 00:35:10.719
+Take a look at this diagram from the book
+on 34.10 Comparing Two Versions That Are
+
+00:35:10.719 --> 00:35:16.174
+Not Deterministic: Paired Shadow. It
+traces the flow starting at 20000 pairs
+
+00:35:16.174 --> 00:35:21.628
+wanted — 12000.0 units in total, moving
+through 5 percent mirror — 5.0 days,
+
+00:35:21.628 --> 00:35:27.370
+2400.0 a day, and ending at Over the cap —
+doubles the day. Notice how each step
+
+00:35:27.370 --> 00:35:29.523
+connects directly to the next.
+
+00:35:40.033 --> 00:35:45.329
+Take a look at this diagram from the book
+on 34.10 Comparing Two Versions That Are
+
+00:35:45.329 --> 00:35:50.302
+Not Deterministic: Paired Shadow. It
+traces the flow starting at Request from
+
+00:35:50.302 --> 00:35:55.339
+user u, moving through Assign by what?,
+and ending at Mix the test name in, so
+
+00:35:55.339 --> 00:36:00.053
+arms differ per test. Notice how each step
+connects directly to the next.
+
+00:36:10.567 --> 00:36:15.560
+Take a look at this diagram from the book
+on 34.10 Comparing Two Versions That Are
+
+00:36:15.560 --> 00:36:20.004
+Not Deterministic: Paired Shadow. It
+traces the flow starting at Can both
+
+00:36:20.004 --> 00:36:24.936
+versions run on the same ticket?, moving
+through Assign users by hash and compare
+
+00:36:24.936 --> 00:36:29.381
+the two groups, and ending at Paired
+shadow, sized by the pairs you want.
+
+00:36:29.381 --> 00:36:32.487
+Notice how each step connects directly to
+the next.
+
+00:36:43.333 --> 00:36:48.461
+Use paired shadow testing on identical
+tickets so discordant pairs prove real
+
+00:36:48.461 --> 00:36:49.393
+quality gains.
+
+00:36:50.567 --> 00:36:55.930
+Why is paired shadow evaluation stronger
+than comparing unpaired averages for two
+
+00:36:55.930 --> 00:36:57.387
+nondeterministic LLMs?
+
+00:37:04.800 --> 00:37:09.110
+Running both versions on the exact same
+live tickets removes traffic-difficulty
+
+00:37:09.110 --> 00:37:13.639
+variance and focuses statistical testing
+on discordant pairs where the two versions
+
+00:37:13.639 --> 00:37:14.130
+disagree.
+
+00:37:15.333 --> 00:37:20.672
+Section 34.11 fixes a subtle monitoring
+blind spot. A uniform 1 percent sample—800
+
+00:37:20.672 --> 00:37:25.555
+of 80,000 daily tickets—starves rare
+intents of data; use stratified online
+
+00:37:25.555 --> 00:37:30.243
+sampling so every critical intent gets
+judged and alerted independently.
+
+00:37:31.033 --> 00:37:35.660
+Stratify your online evaluation samples so
+rare, high-risk intents never break
+
+00:37:35.660 --> 00:37:36.193
+silently.
+
+00:37:46.700 --> 00:37:51.337
+Take a look at this diagram from the book
+on 34.11 Stratified Online Sampling:
+
+00:37:51.337 --> 00:37:56.152
+Judging the Rare Intent. It traces the
+flow starting at Uniform 1 percent, moving
+
+00:37:56.152 --> 00:38:01.204
+through Sanctions — 4 a day, and ending at
+Alert on day 6, same cost as row 1. Notice
+
+00:38:01.204 --> 00:38:03.820
+how each step connects directly to the
+next.
+
+00:38:14.333 --> 00:38:19.609
+Take a look at this diagram from the book
+on The minimum count: why a rule has to be
+
+00:38:19.609 --> 00:38:24.822
+allowed to stay silent. It traces the flow
+starting at Window of 12 — spread 0.100,
+
+00:38:24.822 --> 00:38:29.847
+moving through Healthy intent alerts by
+chance 14 in 100, and ending at Rule may
+
+00:38:29.847 --> 00:38:34.683
+fire, quiet when healthy. Notice how each
+step connects directly to the next.
+
+00:38:45.200 --> 00:38:49.080
+Take a look at this diagram from the book
+on Strata have to be known before the
+
+00:38:49.080 --> 00:38:53.255
+model answers. It traces the flow starting
+at Ticket arrives, answer returned, moving
+
+00:38:53.255 --> 00:38:57.037
+through Stratum from a key known before
+the model, and ending at Quiet or too
+
+00:38:57.037 --> 00:39:00.180
+little data. Notice how each step connects
+directly to the next.
+
+00:39:10.667 --> 00:39:14.833
+Take a look at this diagram from the book
+on 34.11 Stratified Online Sampling:
+
+00:39:14.833 --> 00:39:18.945
+Judging the Rare Intent. It traces the
+flow starting at Is the smallest slice
+
+00:39:18.945 --> 00:39:22.951
+that matters under 1 percent?, moving
+through Uniform sample is enough, and
+
+00:39:22.951 --> 00:39:27.224
+ending at Floor on the label and on a pre-
+model attribute. Notice how each step
+
+00:39:27.224 --> 00:39:28.827
+connects directly to the next.
+
+00:39:39.667 --> 00:39:44.128
+Stratify online sampling so rare intents
+never drown inside high-volume traffic
+
+00:39:44.128 --> 00:39:44.637
+averages.
+
+00:39:45.800 --> 00:39:51.023
+Section 34.12 catches judge drift. When
+Maya's dashboard jumped from 0.83 to 0.89
+
+00:39:51.023 --> 00:39:56.247
+with zero product changes, the judge had
+drifted—pin judge versions and calibrate
+
+00:39:56.247 --> 00:39:59.600
+them every week against a human-labelled
+anchor set.
+
+00:40:00.400 --> 00:40:05.061
+Calibrate your LLM judge weekly on a
+human-labelled anchor set so judge drift
+
+00:40:05.061 --> 00:40:06.030
+never fools you.
+
+00:40:16.533 --> 00:40:21.680
+Take a look at this diagram from the book
+on 34.12 Judge Drift and the Anchor Set.
+
+00:40:21.680 --> 00:40:27.016
+It traces the flow starting at Anchor set,
+100 items, 2.0 units, moving through Fires
+
+00:40:27.016 --> 00:40:32.100
+week 5, and ending at Change cannot happen
+until retirement. Notice how each step
+
+00:40:32.100 --> 00:40:33.983
+connects directly to the next.
+
+00:40:44.467 --> 00:40:49.272
+Take a look at this diagram from the book
+on What to record about a judge, and what
+
+00:40:49.272 --> 00:40:53.903
+the pages say. It traces the flow starting
+at Reason to swap — a pinned judge is
+
+00:40:53.903 --> 00:40:58.592
+being retired, moving through Candidate
+judge chosen, and ending at Series marked
+
+00:40:58.592 --> 00:41:03.166
+at the swap, anchor labels unchanged.
+Notice how each step connects directly to
+
+00:41:03.166 --> 00:41:03.687
+the next.
+
+00:41:14.200 --> 00:41:18.670
+Take a look at this diagram from the book
+on 34.12 Judge Drift and the Anchor Set.
+
+00:41:18.670 --> 00:41:23.305
+It traces the flow starting at Does a team
+act on the judge's number?, moving through
+
+00:41:23.305 --> 00:41:27.339
+Record the judge's name and rubric,
+nothing more, and ending at Anchor run
+
+00:41:27.339 --> 00:41:30.610
+monthly. Notice how each step connects
+directly to the next.
+
+00:41:41.433 --> 00:41:46.636
+Who watches the judge? Pin its version and
+calibrate it every week on a human anchor
+
+00:41:46.636 --> 00:41:46.883
+set.
+
+00:41:48.033 --> 00:41:53.292
+Why does uniform 1% online sampling miss
+regressions in rare, high-stakes intents,
+
+00:41:53.292 --> 00:41:54.703
+and how do you fix it?
+
+00:42:02.100 --> 00:42:06.774
+Uniform sampling gives rare intents too
+few judged examples to trigger alerts. Use
+
+00:42:06.774 --> 00:42:11.278
+stratified online sampling to oversample
+rare slices deliberately and alert per
+
+00:42:11.278 --> 00:42:11.620
+slice.
+
+00:42:12.833 --> 00:42:17.551
+Section 34.13 designs quality alerting
+without pager fatigue. Use multi-window
+
+00:42:17.551 --> 00:42:22.390
+burn-rate rules so transient sample noise
+never wakes on-call while real quality
+
+00:42:22.390 --> 00:42:25.233
+regressions trigger one crisp, actionable
+page.
+
+00:42:26.033 --> 00:42:30.959
+Use multi-window burn-rate alerting so
+real quality regressions page once without
+
+00:42:30.959 --> 00:42:31.323
+noise.
+
+00:42:41.833 --> 00:42:46.967
+Take a look at this diagram from the book
+on 34.13 Alerting on Quality: Burn Rates,
+
+00:42:46.967 --> 00:42:51.916
+Windows and Noise. It traces the flow
+starting at Same 14 days 336 hourly rates,
+
+00:42:51.916 --> 00:42:56.926
+moving through Noise pages 3 regression
+pages 33 first page after 2 h, and ending
+
+00:42:56.926 --> 00:43:01.874
+at One page, two hours later than the 6
+hour rule. Notice how each step connects
+
+00:43:01.874 --> 00:43:03.173
+directly to the next.
+
+00:43:13.667 --> 00:43:18.288
+Take a look at this diagram from the book
+on How many tickets are enough. It traces
+
+00:43:18.288 --> 00:43:22.854
+the flow starting at True rate 0.82 line
+at 0.82, moving through Each hour is near
+
+00:43:22.854 --> 00:43:27.308
+a coin flip, and ending at 1 page. Notice
+how each step connects directly to the
+
+00:43:27.308 --> 00:43:27.587
+next.
+
+00:43:38.100 --> 00:43:43.631
+Take a look at this diagram from the book
+on 34.13 Alerting on Quality: Burn Rates,
+
+00:43:43.631 --> 00:43:48.696
+Windows and Noise. It traces the flow
+starting at Window holds enough judged
+
+00:43:48.696 --> 00:43:53.961
+tickets?, moving through Log it only, and
+ending at Investigate while it burns.
+
+00:43:53.961 --> 00:43:57.360
+Notice how each step connects directly to
+the next.
+
+00:44:08.200 --> 00:44:13.416
+Tame pager fatigue with multi-window burn-
+rate alerts tuned to real quality
+
+00:44:13.416 --> 00:44:14.240
+regressions.
+
+00:44:15.400 --> 00:44:19.744
+How can a production quality dashboard
+climb from 0.83 to 0.89 with zero code or
+
+00:44:19.744 --> 00:44:21.970
+traffic changes, and how do you catch it?
+
+00:44:29.367 --> 00:44:33.989
+The LLM-as-Judge itself drifted. Pin judge
+versions and calibrate the judge weekly
+
+00:44:33.989 --> 00:44:36.357
+against a fixed human-labelled anchor set.
+
+00:44:37.567 --> 00:44:43.400
+Section 34.14 engineers fast rollbacks.
+Measure detection, decision, and execution
+
+00:44:43.400 --> 00:44:48.879
+time across prompt aliases, gateway
+routes, and container images—and rehearse
+
+00:44:48.879 --> 00:44:51.867
+rollback drills before a real outage hits.
+
+00:44:52.667 --> 00:44:56.780
+Measure all three stretches of recovery
+time and rehearse alias and route
+
+00:44:56.780 --> 00:44:57.907
+rollbacks regularly.
+
+00:45:08.400 --> 00:45:14.165
+Take a look at this diagram from the book
+on 34.14 Rollback Mechanisms: Aliases,
+
+00:45:14.165 --> 00:45:20.219
+Routes, Windows and Images. It traces the
+flow starting at Four ways to undo, moving
+
+00:45:20.219 --> 00:45:25.768
+through 3.0 min of work limited by the
+decision, and ending at 20.5 automated
+
+00:45:25.768 --> 00:45:30.740
+28.0 by a person. Notice how each step
+connects directly to the next.
+
+00:45:41.233 --> 00:45:45.637
+Take a look at this diagram from the book
+on What limits each road. It traces the
+
+00:45:45.637 --> 00:45:49.932
+flow starting at What changed before the
+fall?, moving through Previous version
+
+00:45:49.932 --> 00:45:54.172
+kept and unedited?, and ending at Undo
+inside the window. Notice how each step
+
+00:45:54.172 --> 00:45:55.803
+connects directly to the next.
+
+00:46:06.300 --> 00:46:11.160
+Take a look at this diagram from the book
+on The road must be open on the day. It
+
+00:46:11.160 --> 00:46:16.020
+traces the flow starting at Alias flip 3.0
+needs unedited version, moving through
+
+00:46:16.020 --> 00:46:20.880
+Closed, and ending at 45.0 minutes. Notice
+how each step connects directly to the
+
+00:46:20.880 --> 00:46:21.180
+next.
+
+00:46:31.667 --> 00:46:36.920
+Take a look at this diagram from the book
+on Detection plus decision plus work. It
+
+00:46:36.920 --> 00:46:42.301
+traces the flow starting at Start — 6 hour
+rule person, image rebuild 148.0 minutes,
+
+00:46:42.301 --> 00:46:47.683
+moving through Alias flip saves 17.0 131.0
+minutes, and ending at All three together
+
+00:46:47.683 --> 00:46:51.847
+21.5 minutes. Notice how each step
+connects directly to the next.
+
+00:47:02.667 --> 00:47:06.836
+Don't just claim you can roll back—build
+instant alias and route flips and rehearse
+
+00:47:06.836 --> 00:47:07.087
+them.
+
+00:47:08.267 --> 00:47:12.889
+Section 34.15 caps cost and quota under
+failure. Stack spend circuit breakers,
+
+00:47:12.889 --> 00:47:17.511
+provider quotas, and retry budgets in
+front of every call so a runaway loop in
+
+00:47:17.511 --> 00:47:20.237
+another team never blows up your monthly
+bill.
+
+00:47:21.033 --> 00:47:25.782
+Stack spend breakers, provider quotas, and
+retry budgets so failures never trigger
+
+00:47:25.782 --> 00:47:26.593
+runaway bills.
+
+00:47:37.100 --> 00:47:43.214
+Take a look at this diagram from the book
+on 34.15 Budget Breakers and Retry
+
+00:47:43.214 --> 00:47:49.651
+Budgets: Cost and Quota Under Failure. It
+traces the flow starting at No control
+
+00:47:49.651 --> 00:47:55.926
+2080.0 units 293.9 percent over, moving
+through Shared pool 1600.0 units 580.0
+
+00:47:55.926 --> 00:48:02.684
+turned away, and ending at Overshoot is at
+most rate times interval. Notice how each
+
+00:48:02.684 --> 00:48:05.500
+step connects directly to the next.
+
+00:48:16.000 --> 00:48:20.731
+Take a look at this diagram from the book
+on 34.15 Budget Breakers and Retry
+
+00:48:20.731 --> 00:48:25.959
+Budgets: Cost and Quota Under Failure. It
+traces the flow starting at A team crosses
+
+00:48:25.959 --> 00:48:31.063
+its line somewhere inside a gap, moving
+through The next look finds it, and ending
+
+00:48:31.063 --> 00:48:36.230
+at Refuse before the incident, not after.
+Notice how each step connects directly to
+
+00:48:36.230 --> 00:48:36.790
+the next.
+
+00:48:47.300 --> 00:48:51.968
+Take a look at this diagram from the book
+on 34.15 Budget Breakers and Retry
+
+00:48:51.968 --> 00:48:57.004
+Budgets: Cost and Quota Under Failure. It
+traces the flow starting at Demand above
+
+00:48:57.004 --> 00:49:01.918
+the quota — 1000 calls, 800 accepted,
+moving through 200 calls answered 429, and
+
+00:49:01.918 --> 00:49:07.077
+ending at Retries cannot outgrow the work.
+Notice how each step connects directly to
+
+00:49:07.077 --> 00:49:07.630
+the next.
+
+00:49:18.133 --> 00:49:22.583
+Take a look at this diagram from the book
+on 34.15 Budget Breakers and Retry
+
+00:49:22.583 --> 00:49:27.500
+Budgets: Cost and Quota Under Failure. It
+traces the flow starting at Can the team's
+
+00:49:27.500 --> 00:49:32.301
+spend rise many times in an hour?, moving
+through A hard cap and a daily look, and
+
+00:49:32.301 --> 00:49:36.867
+ending at Retry budget, breaker, and a
+fast-fail message. Notice how each step
+
+00:49:36.867 --> 00:49:38.623
+connects directly to the next.
+
+00:49:49.467 --> 00:49:54.145
+Cap failure blast radius with spend
+circuit breakers, provider quotas, and
+
+00:49:54.145 --> 00:49:55.347
+hard retry budgets.
+
+00:49:56.500 --> 00:50:00.876
+Why do multi-window burn-rate alerts
+outperform single-hour threshold alerts
+
+00:50:00.876 --> 00:50:02.430
+for LLM quality monitoring?
+
+00:50:09.833 --> 00:50:14.585
+Because requiring both a short
+confirmation window and a longer burn-rate
+
+00:50:14.585 --> 00:50:19.793
+window filters out transient sample noise
+while paging once on real regressions.
+
+00:50:21.000 --> 00:50:25.992
+Section 34.16 delivers Friday's LLMOps
+Decision Record—turning Maya's week of
+
+00:50:25.992 --> 00:50:31.178
+prompt registries, release gates, paired
+shadow tests, anchor-calibrated judges,
+
+00:50:31.178 --> 00:50:36.040
+burn-rate alerts, and spend breakers into
+one signed, script-checkable ADR.
+
+00:50:36.833 --> 00:50:41.869
+Seal your LLMOps operating model in one
+signed ADR that scripts can verify
+
+00:50:41.869 --> 00:50:42.753
+continuously.
+
+00:50:53.267 --> 00:50:58.488
+Take a look at this diagram from the book
+on 34.16 The LLMOps Decision Record: From
+
+00:50:58.488 --> 00:51:03.144
+Evidence to an ADR. It traces the flow
+starting at Ten review checks, five
+
+00:51:03.144 --> 00:51:08.051
+designs, moving through Check 8, long
+windows — all 5 designs pass, and ending
+
+00:51:08.051 --> 00:51:13.147
+at Inventory every call site. Notice how
+each step connects directly to the next.
+
+00:51:23.633 --> 00:51:29.167
+Take a look at this diagram from the book
+on 34.16 The LLMOps Decision Record: From
+
+00:51:29.167 --> 00:51:34.433
+Evidence to an ADR. It traces the flow
+starting at A choice is proposed, moving
+
+00:51:34.433 --> 00:51:40.100
+through Write the option taken, and ending
+at Choice entered with its reading. Notice
+
+00:51:40.100 --> 00:51:43.033
+how each step connects directly to the
+next.
+
+00:51:53.533 --> 00:51:59.627
+Take a look at this diagram from the book
+on 34.16 The LLMOps Decision Record: From
+
+00:51:59.627 --> 00:52:05.354
+Evidence to an ADR. It traces the flow
+starting at 26.8 engineer-weeks to undo
+
+00:52:05.354 --> 00:52:11.081
+seven choices, moving through Hard — 12.0
+weeks 44.8 percent model family, and
+
+00:52:11.081 --> 00:52:16.441
+ending at 4 triggers have no reading —
+93.3 percent. Notice how each step
+
+00:52:16.441 --> 00:52:18.643
+connects directly to the next.
+
+00:52:29.133 --> 00:52:34.369
+Take a look at this diagram from the book
+on 34.16 The LLMOps Decision Record: From
+
+00:52:34.369 --> 00:52:39.226
+Evidence to an ADR. It traces the flow
+starting at Can the owner undo it in a
+
+00:52:39.226 --> 00:52:44.083
+day?, moving through A line in the
+repository with the flip value, and ending
+
+00:52:44.083 --> 00:52:49.129
+at A record with evidence, conditions and
+a guard. Notice how each step connects
+
+00:52:49.129 --> 00:52:50.453
+directly to the next.
+
+00:53:01.300 --> 00:53:06.780
+Lock your entire LLMOps operating loop
+into one signed, script-checkable ADR.
+
+00:53:07.933 --> 00:53:12.073
+What three stretches of time make up total
+rollback recovery, and which rollback
+
+00:53:12.073 --> 00:53:13.263
+mechanisms are fastest?
+
+00:53:20.667 --> 00:53:24.802
+Detection time, decision time, and
+execution time. Prompt alias flips and
+
+00:53:24.802 --> 00:53:29.391
+gateway route switches restore service in
+seconds—far faster than container image
+
+00:53:29.391 --> 00:53:31.317
+rebuilds—when rehearsed in drills.
+
+00:53:32.533 --> 00:53:37.904
+What's New in 2025–2026 compares LLMOps
+docs to a station timetable: permanent
+
+00:53:37.904 --> 00:53:43.344
+habits like pinning, paired evals, and
+anchor sets endure, while OTel GenAI and
+
+00:53:43.344 --> 00:53:47.613
+tool releases checked on 4 November 2026
+carry explicit dates.
+
+00:53:48.400 --> 00:53:52.891
+Keep permanent LLMOps habits steady and
+verify live dates on every tool and
+
+00:53:52.891 --> 00:53:53.550
+convention.
+
+00:54:04.067 --> 00:54:08.844
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:54:08.844 --> 00:54:13.564
+flow starting at A claim about a tool, a
+convention or a clock, moving through Did
+
+00:54:13.564 --> 00:54:18.053
+I open the page on the check day?, and
+ending at Adopt the habit and write the
+
+00:54:18.053 --> 00:54:21.277
+day. Notice how each step connects
+directly to the next.
+
+00:54:31.767 --> 00:54:37.487
+Take a look at this diagram from the book
+on What's New in 2025-2026. It traces the
+
+00:54:37.487 --> 00:54:42.586
+flow starting at OpenTelemetry GenAI
+conventions and OpenInference, moving
+
+00:54:42.586 --> 00:54:48.237
+through 34.7 Tracing Generative Systems,
+and ending at 34.6 Operating the Platform
+
+00:54:48.237 --> 00:54:53.337
+34.15 Budget Breakers. Notice how each
+step connects directly to the next.
+
+00:55:04.167 --> 00:55:09.110
+Build on durable LLMOps loops and date-
+stamp every package and specification you
+
+00:55:09.110 --> 00:55:09.477
+adopt.
+
+00:55:10.633 --> 00:55:14.846
+From the Principal Architect's
+perspective, audit every production AI
+
+00:55:14.846 --> 00:55:19.303
+service in five ordered checks: the
+quality signal, what changed, rollout
+
+00:55:19.303 --> 00:55:22.783
+exposure, the rehearsed way back, and cost
+under failure.
+
+00:55:23.600 --> 00:55:29.915
+Audit production LLMOps in five steps:
+signal, change, exposure, way back, and
+
+00:55:29.915 --> 00:55:30.320
+cost.
+
+00:55:40.833 --> 00:55:45.761
+Take a look at this diagram from the book
+on Where the earlier perspective went. It
+
+00:55:45.761 --> 00:55:50.391
+traces the flow starting at Earlier
+perspective — twelve tools, moving through
+
+00:55:50.391 --> 00:55:55.319
+Reworked here — 34.16 and F14, and ending
+at A page that can be refused. Notice how
+
+00:55:55.319 --> 00:55:57.693
+each step connects directly to the next.
+
+00:56:08.200 --> 00:56:12.481
+Take a look at this diagram from the book
+on The reversible and the irreversible,
+
+00:56:12.481 --> 00:56:16.656
+and what the page grants. It traces the
+flow starting at An operating decision,
+
+00:56:16.656 --> 00:56:20.936
+moving through A setting you can change in
+a minute?, and ending at Who reads the
+
+00:56:20.936 --> 00:56:24.160
+trigger?. Notice how each step connects
+directly to the next.
+
+00:56:35.000 --> 00:56:42.209
+Audit every LLMOps stack in five checks:
+signal, change, exposure, way back, and
+
+00:56:42.209 --> 00:56:42.660
+cost.
+
+00:56:43.833 --> 00:56:49.804
+Chapter 34 includes 30 interview questions
+across five levels, six each—Q1 through
+
+00:56:49.804 --> 00:56:55.774
+Q30—written as direct table-talk answers
+covering first moves, trade-offs, failure
+
+00:56:55.774 --> 00:56:59.123
+modes, and measurements for production
+LLMOps.
+
+00:57:00.267 --> 00:57:05.563
+Thirty L1-to-L5 questions sharpen your
+instincts on drift, paired evals, judge
+
+00:57:05.563 --> 00:57:07.397
+calibration, and rollbacks.
+
+00:57:08.567 --> 00:57:13.357
+Every figure Maya carries to Friday's
+review comes from runnable offline
+
+00:57:13.357 --> 00:57:18.680
+toys—simulating 30-day silent drops, four-
+stage rollouts, ten-week topic drift,
+
+00:57:18.680 --> 00:57:22.207
+60-case gates, eight intents, and week-5
+judge drift.
+
+00:57:23.000 --> 00:57:28.018
+Run the local LLMOps kit to test silent
+drops, gates, stratified sampling, and
+
+00:57:28.018 --> 00:57:28.790
+judge drift.
+
+00:57:39.300 --> 00:57:44.151
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:57:44.151 --> 00:57:48.709
+at Run the starter with python -I, moving
+through Do the figure rows equal the
+
+00:57:48.709 --> 00:57:53.385
+book's?, and ending at Write one sentence
+that names the figure. Notice how each
+
+00:57:53.385 --> 00:57:55.430
+step connects directly to the next.
+
+00:58:05.933 --> 00:58:10.511
+Take a look at this diagram from the book
+on Exercises. It traces the flow starting
+
+00:58:10.511 --> 00:58:14.868
+at A number on your screen, moving through
+Printed by a figure of the kit?, and
+
+00:58:14.868 --> 00:58:19.059
+ending at Quote it with its label and the
+toy's limits. Notice how each step
+
+00:58:19.059 --> 00:58:20.713
+connects directly to the next.
+
+00:58:31.533 --> 00:58:36.035
+Run the deterministic LLMOps kit locally
+to prove your monitoring and rollback
+
+00:58:36.035 --> 00:58:36.323
+math.
+
+00:58:37.500 --> 00:58:42.440
+Chapter 34 closes at Priya's Friday
+review: a model can degrade while every
+
+00:58:42.440 --> 00:58:47.577
+ops panel stays green, so pin versions,
+gate releases, stratify live sampling,
+
+00:58:47.577 --> 00:58:51.990
+calibrate judges weekly, rehearse
+rollbacks, and cap failure spend.
+
+00:58:52.800 --> 00:58:57.830
+Carry this complete LLMOps design into
+Chapter 35 as we scale it into an Internal
+
+00:58:57.830 --> 00:58:59.010
+Developer Platform.
+
+00:59:09.500 --> 00:59:15.631
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+00:59:15.631 --> 00:59:21.838
+starting at Five questions asked of every
+change, moving through Know 34.1, 34.5,
+
+00:59:21.838 --> 00:59:27.968
+34.7, 34.11, 34.13, and ending at One
+permission granted, three withheld. Notice
+
+00:59:27.968 --> 00:59:31.340
+how each step connects directly to the
+next.
+
+00:59:41.833 --> 00:59:46.510
+Take a look at this diagram from the book
+on Chapter Summary. It traces the flow
+
+00:59:46.510 --> 00:59:51.188
+starting at A signal you built — sample,
+window, floor, moving through A name on
+
+00:59:51.188 --> 00:59:56.040
+every change — version, digest, and ending
+at The first bad Monday is no longer the
+
+00:59:56.040 --> 00:59:59.723
+first test. Notice how each step connects
+directly to the next.
+
+01:00:10.567 --> 01:00:15.336
+Close Chapter 34 with five habits: pin
+versions, gate releases, stratify
+
+01:00:15.336 --> 01:00:18.317
+sampling, anchor judges, and drill
+rollbacks.
+
+01:00:19.500 --> 01:00:23.835
+Appendix 34A preserves the earlier first
+edition of Chapter 34—featuring Deepa
+
+01:00:23.835 --> 01:00:28.170
+Krishnan at Auria Health, whose clinical
+summaries drifted for 19 days after a
+
+01:00:28.170 --> 01:00:31.560
+silent provider change—word for word as
+historical reference.
+
+01:00:32.700 --> 01:00:37.481
+Appendix 34A keeps the Deepa Krishnan and
+Auria Health edition whole—build from the
+
+01:00:37.481 --> 01:00:38.230
+main chapter.
+
+01:00:39.400 --> 01:00:44.376
+Appendix 34B timestamps all LLMOps and
+OpenTelemetry GenAI references to 4
+
+01:00:44.376 --> 01:00:49.957
+November 2026 with Documented, Secondary,
+Observed, and Unverified labels. Pin your
+
+01:00:49.957 --> 01:00:51.840
+builds and verify live docs.
+
+01:00:52.967 --> 01:00:58.971
+Appendix 34B dates all LLMOps references
+to 4 November 2026—pin builds and verify
+
+01:00:58.971 --> 01:00:59.787
+live specs.
+
+01:01:00.967 --> 01:01:06.458
+Lock Chapter 34 in with W-A-T-C-H: Wire
+OTel GenAI traces and stratified quality
+
+01:01:06.458 --> 01:01:11.742
+monitors, Anchor-calibrate judges weekly
+and schedule retirement clocks, Test
+
+01:01:11.742 --> 01:01:17.439
+candidates via must-pass gates and paired
+shadow staircases, Cap runaway bills with
+
+01:01:17.439 --> 01:01:22.381
+spend and retry breakers, and Halt
+regressions fast with rehearsed alias
+
+01:01:22.381 --> 01:01:27.940
+rollbacks. Picture Maya's 80,000 daily
+tickets protected by one closed loop where
+
+01:01:27.940 --> 01:01:33.431
+every live failure hardens the golden set
+and every invariant is locked into one
+
+01:01:33.431 --> 01:01:34.667
+signed LLMOps ADR.
+
+01:01:35.267 --> 01:01:40.102
+Close your eyes and say W-A-T-C-H
+back—Wire traces and stratified monitors,
+
+01:01:40.102 --> 01:01:45.002
+Anchor-calibrate judges and retirement
+clocks, Test with must-pass gates and
+
+01:01:45.002 --> 01:01:49.967
+paired shadow, Cap bills with spend
+breakers, Halt regressions with rehearsed
+
+01:01:49.967 --> 01:01:54.287
+rollbacks—and remember: green infra panels
+never prove LLM quality.
