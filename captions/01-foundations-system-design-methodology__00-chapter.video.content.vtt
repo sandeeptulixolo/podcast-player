@@ -1,0 +1,274 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.390
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point five: System
+
+00:00:05.390 --> 00:00:10.411
+Design Interview Methodology — Five
+Phases, Time Budget, and Common Mistakes.
+
+00:00:10.411 --> 00:00:15.432
+We cover all five sections, all eight
+diagrams, the forty-five minute budget,
+
+00:00:15.432 --> 00:00:19.540
+the F five time audit script, recall
+checks, and a memory hook.
+
+00:00:20.033 --> 00:00:24.591
+In Thursday's mock design interview, Maya
+Chen faces a classic trap: a one-line
+
+00:00:24.591 --> 00:00:29.034
+prompt and a forty-five minute clock.
+Without a phase budget, candidates burn
+
+00:00:29.034 --> 00:00:33.822
+thirty minutes sketching boxes and run out
+of time before the deep dive or wrap-up.
+
+00:00:33.822 --> 00:00:37.919
+The fix is a five-phase clock: five
+minutes for requirements, three for
+
+00:00:37.919 --> 00:00:42.765
+estimation, fifteen for high-level design,
+ten for deep dive, and five for wrap-up —
+
+00:00:42.765 --> 00:00:44.553
+leaving seven minutes of slack.
+
+00:00:45.367 --> 00:00:50.113
+Follow this process flow from section one.
+Start with a one-line prompt and a running
+
+00:00:50.113 --> 00:00:54.636
+clock, move through requirements in five
+minutes, estimation in three, high-level
+
+00:00:54.636 --> 00:00:59.271
+design in fifteen, deep dive in ten, and
+wrap-up in five — keeping seven minutes of
+
+00:00:59.271 --> 00:01:00.947
+slack for follow-up questions.
+
+00:01:11.433 --> 00:01:15.663
+Use this memory aid to stay oriented under
+pressure. Every phase answers one crisp
+
+00:01:15.663 --> 00:01:19.376
+question and carries one anchor word so
+you never lose your place on the
+
+00:01:19.376 --> 00:01:19.943
+whiteboard.
+
+00:01:30.767 --> 00:01:34.727
+Run the five phases in order and announce
+every transition aloud.
+
+00:01:35.900 --> 00:01:40.208
+Unlike a coding interview, system design
+has no single right answer — interviewers
+
+00:01:40.208 --> 00:01:44.464
+score how you reason under constraints.
+This map shows what each phase proves and
+
+00:01:44.464 --> 00:01:48.614
+what skipping it costs. If high-level
+design runs five, ten, or fifteen minutes
+
+00:01:48.614 --> 00:01:52.660
+over, it first kills your wrap-up and then
+eats straight into your deep dive.
+
+00:02:03.167 --> 00:02:08.291
+Build from a canonical skeleton: clients,
+edge, stateless services, and data stores
+
+00:02:08.291 --> 00:02:12.984
+— and only add caches, queues, or search
+indexes when a specific requirement
+
+00:02:12.984 --> 00:02:13.787
+demands them.
+
+00:02:24.300 --> 00:02:28.426
+Before moving to wrap-up, walk your
+critical boxes with a failure-mode table:
+
+00:02:28.426 --> 00:02:32.660
+what breaks, what the user sees, and how
+the architecture detects and recovers.
+
+00:02:43.167 --> 00:02:47.442
+When the interviewer asks what happens at
+ten times scale, use this three-step
+
+00:02:47.442 --> 00:02:51.772
+pattern: name the exact bottleneck that
+breaks first, show the targeted change,
+
+00:02:51.772 --> 00:02:53.307
+and state the new trade-off.
+
+00:03:03.800 --> 00:03:08.233
+Here are fifteen common system design
+mistakes grouped into five families — from
+
+00:03:08.233 --> 00:03:12.943
+silent assumptions and unlabeled arrows to
+premature microservices — each paired with
+
+00:03:12.943 --> 00:03:13.830
+a one-line cure.
+
+00:03:24.333 --> 00:03:29.628
+Finally, choose your database by access
+pattern, never by habit: relational for
+
+00:03:29.628 --> 00:03:34.655
+transactions and joins, key-value for
+high-throughput lookups, document for
+
+00:03:34.655 --> 00:03:38.073
+flexible schemas, and append-only logs for
+streams.
+
+00:03:48.900 --> 00:03:53.910
+When time runs short, shrink the drawing —
+never cut requirements or the wrap-up.
+
+00:03:55.067 --> 00:03:59.906
+Quick recall check from topic one: what
+are the five phases and minute allocations
+
+00:03:59.906 --> 00:04:04.037
+in the forty-five minute budget, and how
+many minutes of slack remain?
+
+00:04:11.433 --> 00:04:16.547
+Requirements five minutes, estimation
+three, high-level design fifteen, deep
+
+00:04:16.547 --> 00:04:21.930
+dive ten, and wrap-up five — totaling
+thirty-eight minutes with seven minutes of
+
+00:04:21.930 --> 00:04:22.333
+slack.
+
+00:04:23.533 --> 00:04:27.802
+The code walkthrough has three offline
+jobs. First, it reproduces Figure F five
+
+00:04:27.802 --> 00:04:31.801
+so the forty-five minute budget, the
+overspend table, and the sixty-minute
+
+00:04:31.801 --> 00:04:36.124
+variant are verified directly. Second, a
+small audit script compares your actual
+
+00:04:36.124 --> 00:04:40.447
+mock-interview minutes per phase against
+the budget so you catch overruns before
+
+00:04:40.447 --> 00:04:41.203
+the real loop.
+
+00:04:42.333 --> 00:04:47.143
+Time every mock phase so overruns show up
+in practice, not in the interview.
+
+00:04:48.300 --> 00:04:52.762
+Focus on three habits in order: run all
+five phases and announce each transition
+
+00:04:52.762 --> 00:04:57.169
+in one sentence; protect Phases one and
+five first when the clock runs tight by
+
+00:04:57.169 --> 00:05:01.855
+shrinking the drawing rather than skipping
+the wrap-up; and name every box and label
+
+00:05:01.855 --> 00:05:04.030
+every arrow so there is zero ambiguity.
+
+00:05:05.167 --> 00:05:09.488
+Announce every phase, protect requirements
+and wrap-up, and label every box and
+
+00:05:09.488 --> 00:05:09.817
+arrow.
+
+00:05:10.967 --> 00:05:15.288
+Recall check from topic two: what gets cut
+when high-level design runs over, and
+
+00:05:15.288 --> 00:05:17.557
+which two phases should you protect first?
+
+00:05:24.967 --> 00:05:28.725
+An overrun cuts your wrap-up first and
+then eats your deep dive. Always protect
+
+00:05:28.725 --> 00:05:32.437
+Phase one requirements and Phase five
+wrap-up by shrinking the middle drawing.
+
+00:05:33.633 --> 00:05:37.695
+Pause for the closed-book recall drill.
+Without looking, recite the five phases
+
+00:05:37.695 --> 00:05:41.655
+and their minutes in a forty-five minute
+interview, how many minutes of slack
+
+00:05:41.655 --> 00:05:45.974
+remain, what breaks when high-level design
+runs over by five to fifteen minutes, and
+
+00:05:45.974 --> 00:05:47.773
+which two phases you protect first.
+
+00:05:48.900 --> 00:05:52.388
+If you cannot recite the phase clock from
+memory, you will not keep it under
+
+00:05:52.388 --> 00:05:53.260
+interview pressure.
+
+00:05:54.433 --> 00:05:59.755
+Lock Chapter one point five in with one
+memory hook: C, L, O, C, K. Picture a
+
+00:05:59.755 --> 00:06:05.008
+forty-five minute stopwatch with five
+colored arcs and a seven-minute safety
+
+00:06:05.008 --> 00:06:10.676
+wedge. C is Clarify requirements in five
+minutes. L is Load math in three minutes.
+
+00:06:10.676 --> 00:06:16.067
+O is Outline the high-level design in
+fifteen minutes. C is Core deep dive and
+
+00:06:16.067 --> 00:06:21.389
+failure modes in ten minutes. And K is
+Keep your five-minute wrap-up alive by
+
+00:06:21.389 --> 00:06:24.223
+shrinking the drawing if time gets tight.
+
+00:06:24.833 --> 00:06:30.993
+Close your eyes and say C, L, O, C, K back
+to yourself: Clarify, Load math, Outline,
+
+00:06:30.993 --> 00:06:33.413
+Core deep dive, and Keep wrap-up.

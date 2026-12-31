@@ -1,0 +1,299 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.340
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point seven:
+
+00:00:05.340 --> 00:00:11.092
+Availability, Composite SLAs, Nines, RTO,
+and RPO. We cover all five sections, all
+
+00:00:11.092 --> 00:00:16.984
+eight diagrams, composite multiplication,
+error budgets, recovery tiers, the F seven
+
+00:00:16.984 --> 00:00:19.930
+scripts, recall checks, and a memory hook.
+
+00:00:20.433 --> 00:00:25.150
+Later on Thursday, Maya revisits the
+hardest moment of her mock interview: when
+
+00:00:25.150 --> 00:00:30.165
+the business says 'never be down'. Senior
+architects translate that immediately into
+
+00:00:30.165 --> 00:00:34.941
+minutes and dollars. Ninety-nine point
+nine percent allows forty-three point two
+
+00:00:34.941 --> 00:00:39.777
+minutes in a thirty-day month and five
+hundred twenty-five point six minutes in a
+
+00:00:39.777 --> 00:00:44.673
+three-hundred-sixty-five-day year — and
+every extra nine divides that allowance by
+
+00:00:44.673 --> 00:00:46.523
+ten while multiplying the cost.
+
+00:00:47.333 --> 00:00:52.611
+Follow this opening flow. Start when the
+business asks for zero downtime, ask what
+
+00:00:52.611 --> 00:00:57.760
+an hour of outage actually costs, set SLO,
+RTO, and RPO per workload, and verify
+
+00:00:57.760 --> 00:01:01.493
+whether your hard dependencies multiply to
+hit the target.
+
+00:01:12.000 --> 00:01:17.367
+Keep these five terms distinct: SLI is the
+measurement, SLO is your internal target,
+
+00:01:17.367 --> 00:01:22.032
+SLA is the external contract with
+penalties, RTO is how fast you recover,
+
+00:01:22.032 --> 00:01:24.460
+and RPO is how much data you can lose.
+
+00:01:35.300 --> 00:01:39.990
+Convert every nine into minutes per month
+and year, and separate RTO from RPO.
+
+00:01:41.167 --> 00:01:44.824
+Look at the nines ladder: ninety-nine
+point nine percent gives five hundred
+
+00:01:44.824 --> 00:01:48.871
+twenty-five point six minutes a year; each
+extra nine divides that yearly allowance
+
+00:01:48.871 --> 00:01:52.724
+by ten — down to fifty-two point six
+minutes at four nines and five point three
+
+00:01:52.724 --> 00:01:53.797
+minutes at five nines.
+
+00:02:04.300 --> 00:02:08.513
+An SLO creates an error budget: when
+budget remains, ship features normally;
+
+00:02:08.513 --> 00:02:13.170
+when burn rate exhausts the budget, freeze
+risky launches and invest in reliability.
+
+00:02:23.667 --> 00:02:27.542
+Here is the composite trap: three hard
+dependencies in series at ninety-nine
+
+00:02:27.542 --> 00:02:31.824
+point nine percent each multiply together
+to roughly ninety-nine point seven percent
+
+00:02:31.824 --> 00:02:34.527
+— tripling your downtime compared to any
+single part.
+
+00:02:45.033 --> 00:02:48.476
+Adding parallel copies eliminates
+independent hardware failures, but it
+
+00:02:48.476 --> 00:02:52.063
+never protects against shared failure
+modes like a bad deployment, expired
+
+00:02:52.063 --> 00:02:53.663
+certificate, or corrupted schema.
+
+00:03:04.167 --> 00:03:08.389
+Match your RTO and RPO to the four
+recovery tiers: backup and restore is
+
+00:03:08.389 --> 00:03:13.139
+cheapest and slowest, pilot light keeps
+core data warm, warm standby runs scaled-
+
+00:03:13.139 --> 00:03:18.123
+down compute, and multi-site active-active
+delivers near-zero recovery at the highest
+
+00:03:18.123 --> 00:03:18.417
+cost.
+
+00:03:28.900 --> 00:03:33.217
+In the Helios worked example, trace which
+single dependency burns the most minutes
+
+00:03:33.217 --> 00:03:37.428
+and see how removing or decoupling that
+one hard link recovers more availability
+
+00:03:37.428 --> 00:03:39.060
+than over-engineering the rest.
+
+00:03:49.900 --> 00:03:53.990
+Draw hard dependencies first, multiply
+them, and watch for shared failure modes.
+
+00:03:55.167 --> 00:03:58.734
+Quick recall check from topic one: how
+many minutes in a thirty-day month and a
+
+00:03:58.734 --> 00:04:02.347
+three-hundred-sixty-five-day year does
+ninety-nine point nine percent allow, and
+
+00:04:02.347 --> 00:04:03.657
+what does each extra nine do?
+
+00:04:11.067 --> 00:04:15.550
+Forty-three point two minutes in a thirty-
+day month and five hundred twenty-five
+
+00:04:15.550 --> 00:04:19.646
+point six minutes in a three-hundred-
+sixty-five-day year. Each extra nine
+
+00:04:19.646 --> 00:04:21.307
+divides that allowance by ten.
+
+00:04:22.500 --> 00:04:27.380
+The code walkthrough runs four offline
+blocks with zero cloud calls. Block one
+
+00:04:27.380 --> 00:04:32.135
+reproduces Figure F seven unchanged so
+every availability table is verified;
+
+00:04:32.135 --> 00:04:36.891
+block two turns an SLO into an error
+budget and burn-rate exhaustion window;
+
+00:04:36.891 --> 00:04:41.020
+and the remaining blocks model redundancy
+and recovery trade-offs.
+
+00:04:42.167 --> 00:04:47.347
+Never promise four nines on top of a
+serial chain of three-nine dependencies.
+
+00:04:48.500 --> 00:04:52.489
+Focus on three habits: convert every
+target to minutes with its period
+
+00:04:52.489 --> 00:04:57.048
+convention — forty-three point two minutes
+per thirty-day month and five hundred
+
+00:04:57.048 --> 00:05:01.607
+twenty-five point six minutes per three-
+hundred-sixty-five-day year for ninety-
+
+00:05:01.607 --> 00:05:06.166
+nine point nine percent; draw and multiply
+your hard dependency chain first; and
+
+00:05:06.166 --> 00:05:08.560
+treat any untested failover as unverified.
+
+00:05:09.700 --> 00:05:14.414
+Every availability target needs a downtime
+cost, a composite check, and a real
+
+00:05:14.414 --> 00:05:15.320
+failover drill.
+
+00:05:16.500 --> 00:05:21.019
+Recall check from topic two: what happens
+when three hard dependencies at ninety-
+
+00:05:21.019 --> 00:05:25.537
+nine point nine percent sit in series, and
+what failure mode can redundant copies
+
+00:05:25.537 --> 00:05:26.430
+never eliminate?
+
+00:05:33.833 --> 00:05:38.095
+They multiply down to roughly ninety-nine
+point seven percent, allowing more
+
+00:05:38.095 --> 00:05:42.245
+downtime than any single part. And
+redundant copies never eliminate shared
+
+00:05:42.245 --> 00:05:45.553
+failure modes like bad deployments or
+expired certificates.
+
+00:05:46.767 --> 00:05:51.107
+Pause for the closed-book recall drill.
+Without looking, give the yearly and
+
+00:05:51.107 --> 00:05:55.846
+monthly minutes for ninety-nine point nine
+percent, what each extra nine does, what
+
+00:05:55.846 --> 00:06:00.300
+three hard dependencies at ninety-nine
+point nine percent multiply to, and why
+
+00:06:00.300 --> 00:06:03.327
+redundant copies cannot prevent shared
+failure modes.
+
+00:06:04.467 --> 00:06:12.020
+Anchor 99.9% at 43.2 minutes per month and
+525.6 per year, then divide by ten per
+
+00:06:12.020 --> 00:06:12.487
+nine.
+
+00:06:13.667 --> 00:06:19.442
+Lock Chapter one point seven in with one
+memory hook: N, I, N, E, S. Picture a
+
+00:06:19.442 --> 00:06:25.439
+three-link chain hanging beside a clock
+showing forty-three point two minutes and
+
+00:06:25.439 --> 00:06:31.362
+a failover test button. N is Numbers in
+minutes: forty-three point two per month
+
+00:06:31.362 --> 00:06:37.359
+and five hundred twenty-five point six per
+year for three nines. I is Independent
+
+00:06:37.359 --> 00:06:43.134
+versus shared faults: copies only cure
+independent ones. N is Networked series
+
+00:06:43.134 --> 00:06:49.206
+multiply: hard dependencies always lower
+composite availability. E is Error budget
+
+00:06:49.206 --> 00:06:54.611
+gates: freeze launches when burn rate
+exhausts budget. And S is Simulated
+
+00:06:54.611 --> 00:06:58.387
+failover tests: an untested RTO or RPO is
+not real.
+
+00:06:59.000 --> 00:07:05.021
+Close your eyes and say N, I, N, E, S back
+to yourself: Numbers in minutes,
+
+00:07:05.021 --> 00:07:11.203
+Independent versus shared, Networked
+series multiply, Error budget gates, and
+
+00:07:11.203 --> 00:07:13.210
+Simulated failover tests.

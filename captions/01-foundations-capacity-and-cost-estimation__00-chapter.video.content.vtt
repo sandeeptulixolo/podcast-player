@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.506
+Welcome to Cloud Solution Architecture
+Prep, Chapter one point six: Back-of-
+
+00:00:05.506 --> 00:00:10.446
+Envelope Capacity and Cost Estimation. We
+cover all five sections, all five
+
+00:00:10.446 --> 00:00:15.517
+diagrams, the 86,400-second rule, peak
+multipliers, the F six scripts, recall
+
+00:00:15.517 --> 00:00:17.230
+checks, and a memory hook.
+
+00:00:17.733 --> 00:00:22.540
+In the second half of Thursday's mock
+interview, Maya steps into the candidate's
+
+00:00:22.540 --> 00:00:27.226
+chair and turns a vague user count into
+concrete servers, storage, and a rough
+
+00:00:27.226 --> 00:00:31.852
+bill in three minutes. The chain is
+simple: daily active users times requests
+
+00:00:31.852 --> 00:00:36.598
+per user, divided by eighty-six thousand
+four hundred seconds for average rate,
+
+00:00:36.598 --> 00:00:40.983
+multiplied by three for peak, then
+translated into instances and storage.
+
+00:00:41.800 --> 00:00:46.639
+Follow this process flow from section one.
+Daily users and requests each give average
+
+00:00:46.639 --> 00:00:51.193
+requests per second; multiply by three for
+peak; multiply rate by latency to get
+
+00:00:51.193 --> 00:00:55.520
+requests in flight; and divide by per-
+instance capacity to size your fleet.
+
+00:01:06.367 --> 00:01:11.207
+Never size on averages — always compute
+peak load before picking instance counts.
+
+00:01:12.367 --> 00:01:16.746
+Look at the rate ladder. One million daily
+users at ten requests each gives one
+
+00:01:16.746 --> 00:01:21.180
+hundred fifteen point seven average and
+three hundred forty seven point two peak
+
+00:01:21.180 --> 00:01:25.670
+requests per second; ten million gives one
+thousand one hundred fifty seven point
+
+00:01:25.670 --> 00:01:29.828
+four average; and each rung up the ladder
+forces caching, read replicas, or
+
+00:01:29.828 --> 00:01:30.327
+sharding.
+
+00:01:40.833 --> 00:01:45.429
+Walk this worked F six example for ten
+million daily users end to end. Notice how
+
+00:01:45.429 --> 00:01:49.855
+using one hundred thousand seconds instead
+of eighty-six thousand four hundred
+
+00:01:49.855 --> 00:01:54.450
+undershoots by thirteen point six percent
+— so if you take the shortcut, name the
+
+00:01:54.450 --> 00:01:56.833
+error aloud and round peak up to cover it.
+
+00:02:07.333 --> 00:02:11.332
+Keep the latency ladder in your head:
+memory lookups are orders of magnitude
+
+00:02:11.332 --> 00:02:15.489
+faster than local disk, which is faster
+than same-zone network hops, which beat
+
+00:02:15.489 --> 00:02:17.383
+cross-region round trips every time.
+
+00:02:27.867 --> 00:02:32.396
+Say your estimate in a clean order —
+inputs, average, peak, storage, and rough
+
+00:02:32.396 --> 00:02:36.867
+cost — and stop the math the moment a
+number settles an architectural choice.
+
+00:02:47.700 --> 00:02:52.930
+Name the 13.6 percent shortcut error aloud
+and always size for peak, not average.
+
+00:02:54.100 --> 00:02:58.168
+Quick recall check from topic one: how
+many seconds are in a day, and by what
+
+00:02:58.168 --> 00:03:01.390
+percentage does the one-hundred-thousand
+shortcut undershoot?
+
+00:03:08.800 --> 00:03:13.626
+Eighty-six thousand four hundred seconds
+in a day. Dividing by one hundred thousand
+
+00:03:13.626 --> 00:03:18.220
+undershoots by thirteen point six percent,
+so name the error and round peak up.
+
+00:03:19.433 --> 00:03:23.995
+The code walkthrough runs three offline
+jobs. It reproduces Figure F six so every
+
+00:03:23.995 --> 00:03:28.612
+rate, storage figure, and instance count
+is verified; it builds a rough cost model
+
+00:03:28.612 --> 00:03:33.286
+in placeholder units with two sensitivity
+checks; and it checks the core estimation
+
+00:03:33.286 --> 00:03:34.243
+formulas cleanly.
+
+00:03:35.367 --> 00:03:39.227
+Check which input moves the fleet or bill
+most before locking in a design.
+
+00:03:40.400 --> 00:03:44.890
+Keep three habits sharp: always state
+whether you divide by eighty-six thousand
+
+00:03:44.890 --> 00:03:49.323
+four hundred or one hundred thousand with
+the thirteen point six percent error
+
+00:03:49.323 --> 00:03:53.870
+named; calculate peak separately after
+asking about burstiness in Phase one; and
+
+00:03:53.870 --> 00:03:58.190
+stop estimating as soon as the order of
+magnitude decides your architecture.
+
+00:03:59.333 --> 00:04:03.713
+State inputs, separate peak from average,
+and stop once the number chooses the
+
+00:04:03.713 --> 00:04:04.443
+architecture.
+
+00:04:05.600 --> 00:04:10.334
+Recall check from topic two: for one
+million daily users in Figure F six, what
+
+00:04:10.334 --> 00:04:14.582
+are the average and peak requests per
+second, and when should you stop
+
+00:04:14.582 --> 00:04:15.250
+estimating?
+
+00:04:22.667 --> 00:04:26.856
+One hundred fifteen point seven average
+and three hundred forty seven point two
+
+00:04:26.856 --> 00:04:30.727
+peak requests per second. Stop estimating
+the moment a number decides the
+
+00:04:30.727 --> 00:04:31.417
+architecture.
+
+00:04:32.600 --> 00:04:37.095
+Pause for the closed-book recall drill.
+Without looking, give the exact seconds in
+
+00:04:37.095 --> 00:04:41.590
+a day, the percentage undershoot of the
+one-hundred-thousand shortcut, the average
+
+00:04:41.590 --> 00:04:45.756
+and peak rates for one million and ten
+million daily users, and the order in
+
+00:04:45.756 --> 00:04:47.620
+which you speak an estimate aloud.
+
+00:04:48.767 --> 00:04:54.597
+Memorize 86,400 and the 1M/10M anchors so
+Phase 2 takes under three minutes.
+
+00:04:55.767 --> 00:05:00.465
+Lock Chapter one point six in with one
+memory hook: S, C, A, L, E. Picture a
+
+00:05:00.465 --> 00:05:05.658
+pocket calculator lighting up five buttons
+from users to servers in three minutes. S
+
+00:05:05.658 --> 00:05:10.418
+is Seconds: eighty-six thousand four
+hundred per day, or one hundred thousand
+
+00:05:10.418 --> 00:05:15.240
+with the thirteen point six percent error
+named. C is Concurrency: requests in
+
+00:05:15.240 --> 00:05:20.000
+flight equal rate times latency. A is
+Average versus three-times Peak: always
+
+00:05:20.000 --> 00:05:25.069
+size for peak. L is Latency ladder: keep
+memory, disk, and network speeds ordered.
+
+00:05:25.069 --> 00:05:30.077
+And E is End when it decides: stop the
+math once a number picks the architecture.
+
+00:05:30.667 --> 00:05:36.013
+Close your eyes and say S, C, A, L, E back
+to yourself: Seconds, Concurrency, Average
+
+00:05:36.013 --> 00:05:39.347
+versus Peak, Latency ladder, and End when
+it decides.
