@@ -1,0 +1,228 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.631
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.2 Cloud Security
+
+00:00:05.631 --> 00:00:11.022
+Posture Management Across Clouds: Why It
+Exists and the Native Stacks of AWS, Azure
+
+00:00:11.022 --> 00:00:16.217
+and Google Cloud. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.217 --> 00:00:19.270
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.767 --> 00:00:24.344
+On Tuesday of the sixth week Maya Chen
+turned from the question of whether Helios
+
+00:00:24.344 --> 00:00:28.751
+should use more than one cloud to a
+question that did not wait for the answer,
+
+00:00:28.751 --> 00:00:31.577
+because the answer so far was that it
+already did.
+
+00:00:32.367 --> 00:00:36.896
+Walk through this diagram: process flow:
+from a resource that someone created to a
+
+00:00:36.896 --> 00:00:41.204
+finding that someone owns and closes.
+Trace how each step connects directly to
+
+00:00:41.204 --> 00:00:43.027
+the chapter's design constraints.
+
+00:00:53.867 --> 00:00:58.296
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.296 --> 00:00:59.637
+modes before moving on.
+
+00:01:00.800 --> 00:01:05.052
+Walk through this diagram: process flow:
+the six stages every posture tool shares,
+
+00:01:05.052 --> 00:01:09.305
+and the two feedback loops. Trace how each
+step connects directly to the chapter's
+
+00:01:09.305 --> 00:01:10.290
+design constraints.
+
+00:01:20.800 --> 00:01:26.042
+Walk through this diagram: comparison: one
+concept at the centre and the product each
+
+00:01:26.042 --> 00:01:30.545
+cloud offers for it, as read on 14 Nov
+2026. Trace how each step connects
+
+00:01:30.545 --> 00:01:33.320
+directly to the chapter's design
+constraints.
+
+00:01:43.833 --> 00:01:47.781
+Walk through this diagram: worked example:
+the declared graph of F2, with the two
+
+00:01:47.781 --> 00:01:51.484
+regulated stores at the right and the
+paths the internet can take. Trace how
+
+00:01:51.484 --> 00:01:54.603
+each step connects directly to the
+chapter's design constraints.
+
+00:02:05.100 --> 00:02:09.442
+Walk through this diagram: decision: how
+to choose which finding to fix first, from
+
+00:02:09.442 --> 00:02:13.626
+the top of the list down. Trace how each
+step connects directly to the chapter's
+
+00:02:13.626 --> 00:02:14.620
+design constraints.
+
+00:02:25.467 --> 00:02:29.395
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:29.395 --> 00:02:30.957
+failure modes before moving on.
+
+00:02:32.133 --> 00:02:36.873
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:36.873 --> 00:02:38.073
+Plain-English first?
+
+00:02:45.467 --> 00:02:49.617
+On Tuesday of the sixth week Maya Chen
+turned from the question of whether Helios
+
+00:02:49.617 --> 00:02:53.614
+should use more than one cloud to a
+question that did not wait for the answer,
+
+00:02:53.614 --> 00:02:56.177
+because the answer so far was that it
+already did.
+
+00:02:57.367 --> 00:03:01.615
+The code of this section has two kinds of
+block, and the difference matters. Three
+
+00:03:01.615 --> 00:03:06.020
+blocks are offline kit code: they run with
+the standard library alone, call no cloud,
+
+00:03:06.020 --> 00:03:07.937
+print a proof and exit with status 0.
+
+00:03:09.067 --> 00:03:14.187
+They reproduce the three tables of F2 and
+add one original line of arithmetic each.
+
+00:03:15.367 --> 00:03:20.487
+Use a native posture stack from the first
+day of an account on each cloud, because
+
+00:03:20.487 --> 00:03:25.170
+it is included, cheap to switch on and
+fits the provider's own identity and
+
+00:03:25.170 --> 00:03:29.854
+policy model. Use the reachability idea
+whenever a list of findings must be
+
+00:03:29.854 --> 00:03:34.912
+ranked, the backlog arithmetic whenever a
+team is asked for a date, and the merge
+
+00:03:34.912 --> 00:03:37.847
+rule whenever two consoles describe one
+estate.
+
+00:03:38.967 --> 00:03:44.044
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:44.044 --> 00:03:45.987
+failure modes before moving on.
+
+00:03:47.167 --> 00:03:52.386
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:52.386 --> 00:03:54.017
+focus on / what to avoid?
+
+00:04:01.433 --> 00:04:05.857
+Use a native posture stack from the first
+day of an account on each cloud, because
+
+00:04:05.857 --> 00:04:09.902
+it is included, cheap to switch on and
+fits the provider's own identity and
+
+00:04:09.902 --> 00:04:10.603
+policy model.
+
+00:04:11.800 --> 00:04:16.989
+Close the page and answer from memory.
+What are posture, a misconfiguration, a
+
+00:04:16.989 --> 00:04:22.244
+finding, a control, a benchmark and drift,
+and what is the difference between a
+
+00:04:22.244 --> 00:04:23.840
+finding and a guardrail?
+
+00:04:24.967 --> 00:04:29.261
+What are the six stages that every posture
+tool shares, and which two feedback loops
+
+00:04:29.261 --> 00:04:29.977
+do they carry?
+
+00:04:31.133 --> 00:04:36.222
+Lock 5.2 Cloud Security Posture Management
+Across Clouds: Why It Exists and the
+
+00:04:36.222 --> 00:04:41.376
+Native Stacks of AWS, Azure and Google
+Cloud in with the memory hook S, P, M, A.
+
+00:04:41.376 --> 00:04:46.465
+S stands for Security: clarify the core
+workload requirements and boundaries. P
+
+00:04:46.465 --> 00:04:50.845
+stands for Posture: compare the
+architectural trade-offs and failure
+
+00:04:50.845 --> 00:04:56.256
+modes. M stands for Management: trace the
+end-to-end request and data flow. A stands
+
+00:04:56.256 --> 00:05:00.443
+for Across: validate reliability,
+security, and cost assumptions.
+
+00:05:01.033 --> 00:05:05.255
+Close your eyes and say S, P, M, A back to
+yourself before moving to the next
+
+00:05:05.255 --> 00:05:05.693
+chapter.

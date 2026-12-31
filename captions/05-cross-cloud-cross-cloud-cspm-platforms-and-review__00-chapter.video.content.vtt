@@ -1,0 +1,207 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.255
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.3 Multi-Cloud CSPM
+
+00:00:06.255 --> 00:00:11.939
+Platforms, Shift-Left IaC Scanning, Attack
+Paths, CNAPP, Questions and Principal
+
+00:00:11.939 --> 00:00:17.764
+Review. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:17.764 --> 00:00:20.180
+checks, and a closing memory hook.
+
+00:00:20.667 --> 00:00:25.667
+On the Tuesday of the sixth week Maya Chen
+sat down with the three piles of findings
+
+00:00:25.667 --> 00:00:30.310
+that section 5.2 had produced, one pile
+from each native security stack of the
+
+00:00:30.310 --> 00:00:34.833
+three clouds that Helios now runs on
+(Helios and every Helios number in this
+
+00:00:34.833 --> 00:00:35.667
+chapter are a.
+
+00:00:36.467 --> 00:00:40.904
+Walk through this diagram: Architecture
+diagram for Plain-English first. Trace how
+
+00:00:40.904 --> 00:00:44.367
+each step connects directly to the
+chapter's design constraints.
+
+00:00:55.200 --> 00:00:58.962
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:58.962 --> 00:01:00.100
+modes before moving on.
+
+00:01:01.267 --> 00:01:05.556
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:01:05.556 --> 00:01:09.427
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:19.933 --> 00:01:24.175
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:01:24.175 --> 00:01:28.003
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:38.500 --> 00:01:42.700
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:01:42.700 --> 00:01:46.490
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:57.000 --> 00:02:01.058
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:02:01.058 --> 00:02:04.720
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:15.233 --> 00:02:19.191
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:02:19.191 --> 00:02:22.763
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:33.600 --> 00:02:35.550
+The Microsoft stack is the widest.
+
+00:02:36.733 --> 00:02:40.939
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:40.939 --> 00:02:42.003
+Plain-English first?
+
+00:02:49.400 --> 00:02:53.887
+On the Tuesday of the sixth week Maya Chen
+sat down with the three piles of findings
+
+00:02:53.887 --> 00:02:55.490
+that section 5.2 had produced.
+
+00:02:56.700 --> 00:03:00.932
+The pipeline gate of Depth 4 is shown in
+three illustrations and one sketch. The
+
+00:03:00.932 --> 00:03:05.005
+first block is the earlier edition's
+workflow, kept almost line for line with
+
+00:03:05.005 --> 00:03:07.650
+its comments completed and its pitfalls
+annotated.
+
+00:03:08.767 --> 00:03:13.003
+It is a configuration file for a hosted
+pipeline service, so it is an illustration
+
+00:03:13.003 --> 00:03:14.037
+and nothing was run.
+
+00:03:15.200 --> 00:03:19.971
+Focus on the order of the decisions and on
+who owns each finding. The order is first
+
+00:03:19.971 --> 00:03:24.458
+to switch on the native posture tool of
+each cloud at the top of its hierarchy,
+
+00:03:24.458 --> 00:03:28.889
+then to fix the process that turns a
+finding into a ticket with an owner, then
+
+00:03:28.889 --> 00:03:32.240
+to add the gate on the code so that the
+pile stops growing.
+
+00:03:33.367 --> 00:03:37.945
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:37.945 --> 00:03:39.697
+failure modes before moving on.
+
+00:03:40.867 --> 00:03:45.857
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:45.857 --> 00:03:47.417
+focus on / what to avoid?
+
+00:03:54.800 --> 00:03:58.270
+Focus on the order of the decisions and on
+who owns each finding.
+
+00:03:59.467 --> 00:04:04.052
+Close the page and answer from memory.
+What are the four things a platform above
+
+00:04:04.052 --> 00:04:07.147
+the clouds adds, and the four reservations
+against it?
+
+00:04:08.267 --> 00:04:12.010
+Which of the three native stacks reaches
+the other clouds, and in which direction,
+
+00:04:12.010 --> 00:04:15.480
+and what happened to the Enterprise tier
+of Security Command Center that the
+
+00:04:15.480 --> 00:04:17.717
+earlier edition recommended, which is
+deprecated.
+
+00:04:18.867 --> 00:04:23.917
+Lock 5.3 Multi-Cloud CSPM Platforms,
+Shift-Left IaC Scanning, Attack Paths,
+
+00:04:23.917 --> 00:04:29.439
+CNAPP, Questions and Principal Review in
+with the memory hook M, C, P, S. M stands
+
+00:04:29.439 --> 00:04:34.691
+for Multi: clarify the core workload
+requirements and boundaries. C stands for
+
+00:04:34.691 --> 00:04:40.415
+Cspm: compare the architectural trade-offs
+and failure modes. P stands for Platforms:
+
+00:04:40.415 --> 00:04:45.264
+trace the end-to-end request and data
+flow. S stands for Shift: validate
+
+00:04:45.264 --> 00:04:48.227
+reliability, security, and cost
+assumptions.
+
+00:04:48.833 --> 00:04:52.991
+Close your eyes and say M, C, P, S back to
+yourself before moving to the next
+
+00:04:52.991 --> 00:04:53.423
+chapter.

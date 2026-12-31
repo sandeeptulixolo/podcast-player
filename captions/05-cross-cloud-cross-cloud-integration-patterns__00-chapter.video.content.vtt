@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.736
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.6 Cross-Cloud
+
+00:00:05.736 --> 00:00:11.455
+Integration Patterns: Events, Messaging,
+APIs, Data Movement and Mesh. We cover all
+
+00:00:11.455 --> 00:00:17.173
+sections and diagrams in this chapter, key
+trade-offs, recall checks, and a closing
+
+00:00:17.173 --> 00:00:18.000
+memory hook.
+
+00:00:18.500 --> 00:00:23.134
+On the Wednesday of the sixth week Maya
+Chen opened the day with the other half of
+
+00:00:23.134 --> 00:00:27.428
+Priya's question, which the director had
+again put in narration and not in a
+
+00:00:27.428 --> 00:00:32.118
+message. Tuesday had been about who may do
+what once identity arrives without long-
+
+00:00:32.118 --> 00:00:32.740
+lived keys.
+
+00:00:33.533 --> 00:00:38.002
+Walk through this diagram: process flow:
+one business fact leaving cloud A and
+
+00:00:38.002 --> 00:00:42.585
+arriving once in cloud B. Trace how each
+step connects directly to the chapter's
+
+00:00:42.585 --> 00:00:43.673
+design constraints.
+
+00:00:54.500 --> 00:00:58.570
+Wednesday was about the thing the
+enterprise would have to build if Helios
+
+00:00:58.570 --> 00:01:03.025
+ever ran on more than one cloud at the
+same time: the seams, the places where one
+
+00:01:03.025 --> 00:01:06.160
+cloud has to hand a fact, a request or a
+file to another.
+
+00:01:07.333 --> 00:01:11.237
+Walk through this diagram: decision aid:
+federate or standardise at a seam. Trace
+
+00:01:11.237 --> 00:01:14.513
+how each step connects directly to the
+chapter's design constraints.
+
+00:01:25.000 --> 00:01:28.843
+Walk through this diagram: architecture:
+one identity provider feeding three
+
+00:01:28.843 --> 00:01:32.534
+clouds, with workload exchange between
+them. Trace how each step connects
+
+00:01:32.534 --> 00:01:34.810
+directly to the chapter's design
+constraints.
+
+00:01:45.300 --> 00:01:49.126
+Walk through this diagram: architecture:
+events crossing clouds through a neutral
+
+00:01:49.126 --> 00:01:52.810
+backbone with a dead letter path. Trace
+how each step connects directly to the
+
+00:01:52.810 --> 00:01:54.180
+chapter's design constraints.
+
+00:02:04.667 --> 00:02:08.979
+Walk through this diagram: process flow:
+change data capture from a database in one
+
+00:02:08.979 --> 00:02:12.980
+cloud to a warehouse in another. Trace how
+each step connects directly to the
+
+00:02:12.980 --> 00:02:14.487
+chapter's design constraints.
+
+00:02:25.000 --> 00:02:28.928
+Walk through this diagram: decision aid:
+three ways to put one front door over
+
+00:02:28.928 --> 00:02:32.806
+several clouds. Trace how each step
+connects directly to the chapter's design
+
+00:02:32.806 --> 00:02:33.410
+constraints.
+
+00:02:44.233 --> 00:02:48.105
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:48.105 --> 00:02:49.643
+failure modes before moving on.
+
+00:02:50.800 --> 00:02:55.516
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:55.516 --> 00:02:56.710
+Plain-English first?
+
+00:03:04.100 --> 00:03:08.106
+On the Wednesday of the sixth week Maya
+Chen opened the day with the other half of
+
+00:03:08.106 --> 00:03:11.819
+Priya's question, which the director had
+again put in narration and not in a
+
+00:03:11.819 --> 00:03:12.210
+message.
+
+00:03:13.400 --> 00:03:17.477
+The code of this section is figure F4 of
+the kit, pasted verbatim with its
+
+00:03:17.477 --> 00:03:21.555
+comments. It uses only the standard
+library, calls no cloud and prints the
+
+00:03:21.555 --> 00:03:24.640
+three tables of the section, followed by
+one proof line.
+
+00:03:25.767 --> 00:03:30.736
+The kit helper that formats a number with
+a fixed number of decimals exists so that
+
+00:03:30.736 --> 00:03:34.987
+the output is identical on every run, and
+no raw float is ever printed.
+
+00:03:36.167 --> 00:03:40.742
+Use asynchronous messaging across clouds
+whenever the business can tolerate seconds
+
+00:03:40.742 --> 00:03:45.041
+of delay, and wrap every event in a
+standard envelope with a unique identifier
+
+00:03:45.041 --> 00:03:49.176
+and a source. Use the transactional
+outbox, or change data capture from the
+
+00:03:49.176 --> 00:03:51.877
+log, whenever a fact must be saved and
+announced.
+
+00:03:53.000 --> 00:03:57.370
+Use idempotent receivers with a key store
+sized by the arithmetic of F4.
+
+00:03:58.533 --> 00:04:03.950
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:03.950 --> 00:04:05.643
+focus on / what to avoid?
+
+00:04:13.033 --> 00:04:17.031
+Use asynchronous messaging across clouds
+whenever the business can tolerate seconds
+
+00:04:17.031 --> 00:04:20.787
+of delay, and wrap every event in a
+standard envelope with a unique identifier
+
+00:04:20.787 --> 00:04:21.413
+and a source.
+
+00:04:22.600 --> 00:04:26.931
+Close the page and answer from memory.
+What are the three promises a channel can
+
+00:04:26.931 --> 00:04:31.100
+give, and which one can no system give end
+to end across independent systems?
+
+00:04:32.233 --> 00:04:36.669
+With 1,000,000 messages a day, a half
+percent duplicate rate, a 64-byte key and
+
+00:04:36.669 --> 00:04:40.993
+a one-day window, how many duplicates a
+day and how large a key store (5,000.
+
+00:04:42.167 --> 00:04:47.758
+Lock 5.6 Cross-Cloud Integration Patterns:
+Events, Messaging, APIs, Data Movement and
+
+00:04:47.758 --> 00:04:52.824
+Mesh in with the memory hook C, I, P, E. C
+stands for Cross: clarify the core
+
+00:04:52.824 --> 00:04:57.758
+workload requirements and boundaries. I
+stands for Integration: compare the
+
+00:04:57.758 --> 00:05:02.758
+architectural trade-offs and failure
+modes. P stands for Patterns: trace the
+
+00:05:02.758 --> 00:05:07.757
+end-to-end request and data flow. E stands
+for Events: validate reliability,
+
+00:05:07.757 --> 00:05:09.797
+security, and cost assumptions.
+
+00:05:10.400 --> 00:05:14.467
+Close your eyes and say C, I, P, E back to
+yourself before moving to the next
+
+00:05:14.467 --> 00:05:14.890
+chapter.

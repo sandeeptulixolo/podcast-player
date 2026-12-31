@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.380
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.7
+
+00:00:06.380 --> 00:00:12.487
+TPUs, Axion Arm Processors and the 2026
+Accelerator and Silicon Choices. We cover
+
+00:00:12.487 --> 00:00:18.442
+all sections and diagrams in this chapter,
+key trade-offs, recall checks, and a
+
+00:00:18.442 --> 00:00:19.950
+closing memory hook.
+
+00:00:20.467 --> 00:00:24.574
+Maya Chen's Tuesday in the fifth week
+began with a ticket that was not about
+
+00:00:24.574 --> 00:00:25.547
+containers at all.
+
+00:00:26.333 --> 00:00:30.812
+Walk through this diagram: process flow:
+from a workload's shape to the silicon
+
+00:00:30.812 --> 00:00:35.403
+that should run it. Trace how each step
+connects directly to the chapter's design
+
+00:00:35.403 --> 00:00:36.083
+constraints.
+
+00:00:46.933 --> 00:00:50.611
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:50.611 --> 00:00:51.723
+modes before moving on.
+
+00:00:52.900 --> 00:00:56.905
+Walk through this diagram: decision tree:
+choosing a model-serving platform by
+
+00:00:56.905 --> 00:01:01.064
+utilisation and framework. Trace how each
+step connects directly to the chapter's
+
+00:01:01.064 --> 00:01:02.040
+design constraints.
+
+00:01:12.533 --> 00:01:16.376
+Walk through this diagram: memory aid:
+what each kind of chip is good for, and
+
+00:01:16.376 --> 00:01:20.267
+the price of leaving it. Trace how each
+step connects directly to the chapter's
+
+00:01:20.267 --> 00:01:21.203
+design constraints.
+
+00:01:32.033 --> 00:01:34.863
+The Machine families guide groups the
+generations by vendor.
+
+00:01:36.033 --> 00:01:40.430
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:01:40.430 --> 00:01:41.543
+Plain-English first?
+
+00:01:48.933 --> 00:01:52.467
+Maya Chen's Tuesday in the fifth week
+began with a ticket that was not about
+
+00:01:52.467 --> 00:01:53.303
+containers at all.
+
+00:01:54.500 --> 00:01:58.230
+The four code blocks of this section have
+one purpose, which is to make the
+
+00:01:58.230 --> 00:02:02.208
+arithmetic of silicon reproducible without
+anything running on Google Cloud. The
+
+00:02:02.208 --> 00:02:06.285
+first pastes the shared kit's figure F4,
+so that the cost-per-million-tokens table
+
+00:02:06.285 --> 00:02:09.070
+and the scaling-efficiency table are not
+taken on trust.
+
+00:02:10.200 --> 00:02:12.610
+The second sizes a day of serving demand
+three ways.
+
+00:02:13.767 --> 00:02:17.386
+Reach for an accelerator when the workload
+is machine learning that is large and
+
+00:02:17.386 --> 00:02:20.735
+steady enough to keep a chip busy, and
+make the choice in the order of the
+
+00:02:20.735 --> 00:02:21.097
+section.
+
+00:02:22.233 --> 00:02:26.131
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:02:26.131 --> 00:02:27.623
+failure modes before moving on.
+
+00:02:28.800 --> 00:02:32.952
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:02:32.952 --> 00:02:34.250
+focus on / what to avoid?
+
+00:02:41.667 --> 00:02:45.143
+Reach for an accelerator when the workload
+is machine learning that is large and
+
+00:02:45.143 --> 00:02:48.359
+steady enough to keep a chip busy, and
+make the choice in the order of the
+
+00:02:48.359 --> 00:02:48.707
+section.
+
+00:02:49.900 --> 00:02:56.882
+Close the page and answer from memory.
+Which series does the Arm instances page
+
+00:02:56.882 --> 00:03:03.599
+name, and which of them is the latest
+Axion series and which the first (N4A,
+
+00:03:03.599 --> 00:03:09.520
+C4A, A5X, A4X Max and A4X; N4A on Neoverse
+N3, C4A on Neoverse V2)?
+
+00:03:10.667 --> 00:03:17.396
+What must happen to code before it runs on
+a TPU, and what is the 256 in the v6e page
+
+00:03:17.396 --> 00:03:22.067
+(it must be compiled by XLA; a 256-chip
+footprint per Pod)?
+
+00:03:23.233 --> 00:03:28.872
+Lock 4.7 TPUs, Axion Arm Processors and
+the 2026 Accelerator and Silicon Choices
+
+00:03:28.872 --> 00:03:34.511
+in with the memory hook T, A, P, A. T
+stands for Tpus: clarify the core workload
+
+00:03:34.511 --> 00:03:40.221
+requirements and boundaries. A stands for
+Axion: compare the architectural trade-
+
+00:03:40.221 --> 00:03:45.648
+offs and failure modes. P stands for
+Processors: trace the end-to-end request
+
+00:03:45.648 --> 00:03:51.357
+and data flow. A stands for Accelerator:
+validate reliability, security, and cost
+
+00:03:51.357 --> 00:03:52.203
+assumptions.
+
+00:03:52.800 --> 00:03:56.641
+Close your eyes and say T, A, P, A back to
+yourself before moving to the next
+
+00:03:56.641 --> 00:03:57.040
+chapter.

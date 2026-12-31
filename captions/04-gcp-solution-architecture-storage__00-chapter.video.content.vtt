@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.216
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.15
+
+00:00:06.216 --> 00:00:12.004
+Storage on Google Cloud: Cloud Storage,
+Persistent Disk and Hyperdisk, Filestore
+
+00:00:12.004 --> 00:00:17.575
+and Lifecycle Design. We cover all
+sections and diagrams in this chapter, key
+
+00:00:17.575 --> 00:00:21.410
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:21.900 --> 00:00:25.994
+Wednesday of the fifth week began, for
+Maya Chen , with a story that her
+
+00:00:25.994 --> 00:00:30.430
+colleague Alex told over coffee, because
+Alex believed that nobody remembers a
+
+00:00:30.430 --> 00:00:34.865
+storage rule and everybody remembers a
+storage bill. The story is a composite,
+
+00:00:34.865 --> 00:00:39.244
+retold without names, places or amounts,
+and it comes from the opening of the
+
+00:00:39.244 --> 00:00:40.950
+earlier edition of this guide.
+
+00:00:41.767 --> 00:00:46.951
+Walk through this diagram: process flow:
+how Maya sorts a storage request into
+
+00:00:46.951 --> 00:00:52.268
+object, block, file or parallel file, and
+then into a class. Trace how each step
+
+00:00:52.268 --> 00:00:55.857
+connects directly to the chapter's design
+constraints.
+
+00:01:06.700 --> 00:01:10.761
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:10.761 --> 00:01:11.990
+modes before moving on.
+
+00:01:13.167 --> 00:01:17.618
+Walk through this diagram: memory aid: the
+age ladder of a lifecycle rule, and the
+
+00:01:17.618 --> 00:01:21.852
+one rule that goes the other way. Trace
+how each step connects directly to the
+
+00:01:21.852 --> 00:01:23.427
+chapter's design constraints.
+
+00:01:33.933 --> 00:01:38.459
+Walk through this diagram: memory aid: six
+rungs of object protection, each answering
+
+00:01:38.459 --> 00:01:42.399
+a different way to lose data. Trace how
+each step connects directly to the
+
+00:01:42.399 --> 00:01:43.943
+chapter's design constraints.
+
+00:01:54.433 --> 00:01:58.735
+Walk through this diagram: memory aid:
+five doors in front of an object, from the
+
+00:01:58.735 --> 00:02:03.196
+perimeter to the link. Trace how each step
+connects directly to the chapter's design
+
+00:02:03.196 --> 00:02:03.833
+constraints.
+
+00:02:14.333 --> 00:02:18.909
+Walk through this diagram: memory aid: how
+a block disk survives a mistake, a zone
+
+00:02:18.909 --> 00:02:23.094
+and a region. Trace how each step connects
+directly to the chapter's design
+
+00:02:23.094 --> 00:02:23.763
+constraints.
+
+00:02:34.267 --> 00:02:38.789
+Walk through this diagram: worked design:
+the regulated archive, from the ingestion
+
+00:02:38.789 --> 00:02:42.767
+identity to the audit trail. Trace how
+each step connects directly to the
+
+00:02:42.767 --> 00:02:44.347
+chapter's design constraints.
+
+00:02:55.167 --> 00:02:58.981
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:58.981 --> 00:03:00.497
+failure modes before moving on.
+
+00:03:01.667 --> 00:03:06.008
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:06.008 --> 00:03:07.107
+Plain-English first?
+
+00:03:14.500 --> 00:03:18.635
+Wednesday of the fifth week began, for
+Maya Chen , with a story that her
+
+00:03:18.635 --> 00:03:23.114
+colleague Alex told over coffee, because
+Alex believed that nobody remembers a
+
+00:03:23.114 --> 00:03:26.100
+storage rule and everybody remembers a
+storage bill.
+
+00:03:27.300 --> 00:03:31.839
+The first block is the kit's figure F8,
+pasted verbatim with its helpers. It
+
+00:03:31.839 --> 00:03:36.378
+prices a Declared 100 tebibytes in each of
+the four Cloud Storage classes at
+
+00:03:36.378 --> 00:03:41.096
+PLACEHOLDER rates, with and without reads,
+then charges for deletion before the
+
+00:03:41.096 --> 00:03:42.410
+Declared minimum days.
+
+00:03:43.533 --> 00:03:48.278
+Every input is declared and the rates are
+units, so the output proves a mechanism:
+
+00:03:48.278 --> 00:03:51.633
+it does not prove a Google Cloud price, a
+quota or a bill.
+
+00:03:52.800 --> 00:03:57.460
+Use Cloud Storage as the default home of
+any data that is whole files read in whole
+
+00:03:57.460 --> 00:04:02.063
+or in large ranges, with the baseline of
+uniform access, public access prevention,
+
+00:04:02.063 --> 00:04:06.666
+versioning and soft delete. Use a locked
+retention policy for records the law says
+
+00:04:06.666 --> 00:04:09.810
+must not change, and only after the period
+is confirmed.
+
+00:04:10.933 --> 00:04:15.265
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:15.265 --> 00:04:16.923
+failure modes before moving on.
+
+00:04:18.100 --> 00:04:22.854
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:22.854 --> 00:04:24.340
+focus on / what to avoid?
+
+00:04:31.733 --> 00:04:36.022
+Use Cloud Storage as the default home of
+any data that is whole files read in whole
+
+00:04:36.022 --> 00:04:40.258
+or in large ranges, with the baseline of
+uniform access, public access prevention,
+
+00:04:40.258 --> 00:04:41.653
+versioning and soft delete.
+
+00:04:42.867 --> 00:04:47.545
+Close the page and answer from memory.
+What are the three minimum storage
+
+00:04:47.545 --> 00:04:52.865
+durations of the colder classes, and where
+were they read (30, 90 and 365 days; the
+
+00:04:52.865 --> 00:04:55.237
+Storage classes page of 14 Nov 2026)?
+
+00:04:56.367 --> 00:05:02.835
+In F8, what does 100 tebibytes cost in
+Standard, and what does it cost in
+
+00:05:02.835 --> 00:05:09.746
+Nearline, Coldline and Archive when
+nothing is read (2048.0, 1024.0, 409.6 and
+
+00:05:09.746 --> 00:05:11.607
+122.9 units a month)?
+
+00:05:12.767 --> 00:05:18.004
+Lock 4.15 Storage on Google Cloud: Cloud
+Storage, Persistent Disk and Hyperdisk,
+
+00:05:18.004 --> 00:05:23.176
+Filestore and Lifecycle Design in with the
+memory hook S, G, P, D. S stands for
+
+00:05:23.176 --> 00:05:28.151
+Storage: clarify the core workload
+requirements and boundaries. G stands for
+
+00:05:28.151 --> 00:05:33.192
+Google: compare the architectural trade-
+offs and failure modes. P stands for
+
+00:05:33.192 --> 00:05:38.626
+Persistent: trace the end-to-end request
+and data flow. D stands for Disk: validate
+
+00:05:38.626 --> 00:05:41.507
+reliability, security, and cost
+assumptions.
+
+00:05:42.100 --> 00:05:46.783
+Close your eyes and say S, G, P, D back to
+yourself before moving to the next
+
+00:05:46.783 --> 00:05:47.270
+chapter.

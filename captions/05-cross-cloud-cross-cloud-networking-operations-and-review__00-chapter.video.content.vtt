@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.550
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.9 Cross-Cloud
+
+00:00:05.550 --> 00:00:10.467
+Networking Operations: DNS, Egress Cost,
+Network Observability, the Review
+
+00:00:10.467 --> 00:00:16.115
+Checklist, Questions and Principal Review.
+We cover all sections and diagrams in this
+
+00:00:16.115 --> 00:00:20.500
+chapter, key trade-offs, recall checks,
+and a closing memory hook.
+
+00:00:21.000 --> 00:00:25.368
+Maya Chen's Wednesday afternoon began
+where the morning had ended, with a road
+
+00:00:25.368 --> 00:00:29.511
+between the clouds that could carry the
+events of section 5.6 and a way of
+
+00:00:29.511 --> 00:00:33.935
+noticing when it lied, which was section
+5.8. Priya, the director, had asked in
+
+00:00:33.935 --> 00:00:38.471
+narration a question that sounded smaller
+than it was, namely whether the network
+
+00:00:38.471 --> 00:00:42.838
+Maya had drawn could be handed to an
+operations team on Monday, and Maya found
+
+00:00:42.838 --> 00:00:45.750
+that she could not answer it from the
+diagram alone.
+
+00:00:46.533 --> 00:00:50.622
+Walk through this diagram: process flow:
+from a call that names a service in
+
+00:00:50.622 --> 00:00:54.872
+another cloud to a network that passes its
+review. Trace how each step connects
+
+00:00:54.872 --> 00:00:57.293
+directly to the chapter's design
+constraints.
+
+00:01:08.133 --> 00:01:12.225
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:12.225 --> 00:01:13.463
+modes before moving on.
+
+00:01:14.633 --> 00:01:18.911
+Walk through this diagram: decision flow:
+where a question about a foreign name
+
+00:01:18.911 --> 00:01:22.917
+goes, and the one branch that must not
+exist. Trace how each step connects
+
+00:01:22.917 --> 00:01:25.353
+directly to the chapter's design
+constraints.
+
+00:01:35.867 --> 00:01:40.338
+Walk through this diagram: decision flow:
+the levers on egress, in the order they
+
+00:01:40.338 --> 00:01:44.754
+are worth pulling. Trace how each step
+connects directly to the chapter's design
+
+00:01:44.754 --> 00:01:45.417
+constraints.
+
+00:01:55.933 --> 00:02:00.383
+Walk through this diagram: dataflow: how
+three native toolsets become one view that
+
+00:02:00.383 --> 00:02:04.780
+a person can act on. Trace how each step
+connects directly to the chapter's design
+
+00:02:04.780 --> 00:02:05.423
+constraints.
+
+00:02:15.933 --> 00:02:20.305
+Walk through this diagram: change flow:
+how a network change travels from an idea
+
+00:02:20.305 --> 00:02:24.245
+to the routers, and where it can be
+stopped. Trace how each step connects
+
+00:02:24.245 --> 00:02:26.673
+directly to the chapter's design
+constraints.
+
+00:02:37.167 --> 00:02:41.239
+Walk through this diagram: gate flow: the
+five groups of the network review, and the
+
+00:02:41.239 --> 00:02:45.311
+rule that one failed gate stops the sign-
+off. Trace how each step connects directly
+
+00:02:45.311 --> 00:02:47.057
+to the chapter's design constraints.
+
+00:02:57.900 --> 00:03:02.012
+The neutral design that satisfies this has
+three parts, and the earlier edition's
+
+00:03:02.012 --> 00:03:04.500
+three-step implementation pattern maps
+onto them.
+
+00:03:05.667 --> 00:03:09.808
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:09.808 --> 00:03:10.857
+Plain-English first?
+
+00:03:18.267 --> 00:03:22.670
+Maya Chen's Wednesday afternoon began
+where the morning had ended, with a road
+
+00:03:22.670 --> 00:03:26.847
+between the clouds that could carry the
+events of section 5.6 and a way of
+
+00:03:26.847 --> 00:03:29.387
+noticing when it lied, which was section
+5.8.
+
+00:03:30.600 --> 00:03:34.786
+The code of this section does five jobs
+and calls no cloud. Three programs are
+
+00:03:34.786 --> 00:03:38.918
+runnable, standard-library Python that
+prints a proof and exits normally; two
+
+00:03:38.918 --> 00:03:43.157
+illustrations are text, labelled as not
+run, because real command-line and rule
+
+00:03:43.157 --> 00:03:45.250
+configuration cannot be proved offline.
+
+00:03:46.400 --> 00:03:50.218
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:50.218 --> 00:03:51.040
+before moving on.
+
+00:03:52.200 --> 00:03:56.475
+Use a private zone, an inbound address and
+one forwarding rule per foreign suffix
+
+00:03:56.475 --> 00:04:00.644
+whenever services in two clouds call each
+other by name over private paths, and
+
+00:04:00.644 --> 00:04:04.813
+generate the rules from a register. Use
+the egress arithmetic before the design
+
+00:04:04.813 --> 00:04:09.088
+review and not after the bill: convert
+every cross-cloud flow into a daily volume
+
+00:04:09.088 --> 00:04:12.940
+and a route, and spend effort only on the
+flows that are terabytes a day.
+
+00:04:14.067 --> 00:04:18.138
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:18.138 --> 00:04:19.697
+failure modes before moving on.
+
+00:04:20.867 --> 00:04:24.920
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:24.920 --> 00:04:26.187
+focus on / what to avoid?
+
+00:04:33.600 --> 00:04:37.895
+Use a private zone, an inbound address and
+one forwarding rule per foreign suffix
+
+00:04:37.895 --> 00:04:42.084
+whenever services in two clouds call each
+other by name over private paths, and
+
+00:04:42.084 --> 00:04:43.940
+generate the rules from a register.
+
+00:04:45.133 --> 00:04:49.201
+Close the page and answer from memory.
+What are the three parts of private DNS
+
+00:04:49.201 --> 00:04:53.425
+federation, and what does a question for a
+foreign suffix do when no rule matches
+
+00:04:53.425 --> 00:04:57.441
+(private zone, inbound address, forwarding
+rule; it falls through to a public
+
+00:04:57.441 --> 00:04:58.953
+resolver and the name leaks)?
+
+00:05:00.100 --> 00:05:04.900
+Which three tables did the toy resolver
+run and what did each show (good: answered
+
+00:05:04.900 --> 00:05:09.875
+in one hop; missing: fell through; looped:
+bounced from the first cloud to the second
+
+00:05:09.875 --> 00:05:10.460
+and back)?
+
+00:05:11.633 --> 00:05:16.228
+Lock 5.9 Cross-Cloud Networking
+Operations: DNS, Egress Cost, Network
+
+00:05:16.228 --> 00:05:21.489
+Observability, the Review Checklist,
+Questions and Principal Review in with the
+
+00:05:21.489 --> 00:05:26.085
+memory hook C, N, O, E. C stands for
+Cross: clarify the core workload
+
+00:05:26.085 --> 00:05:31.346
+requirements and boundaries. N stands for
+Networking: compare the architectural
+
+00:05:31.346 --> 00:05:36.873
+trade-offs and failure modes. O stands for
+Operations: trace the end-to-end request
+
+00:05:36.873 --> 00:05:41.934
+and data flow. E stands for Egress:
+validate reliability, security, and cost
+
+00:05:41.934 --> 00:05:42.733
+assumptions.
+
+00:05:43.333 --> 00:05:47.799
+Close your eyes and say C, N, O, E back to
+yourself before moving to the next
+
+00:05:47.799 --> 00:05:48.263
+chapter.

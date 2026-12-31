@@ -1,0 +1,233 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.060
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.28
+
+00:00:06.060 --> 00:00:11.410
+Security on Google Cloud: Defense in
+Depth, Security Command Center, KMS and
+
+00:00:11.410 --> 00:00:16.830
+VPC Service Controls. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.830 --> 00:00:20.560
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:21.067 --> 00:00:25.180
+The Thursday of the fifth week began for
+Maya Chen with a story that Priya, the
+
+00:00:25.180 --> 00:00:29.240
+director, had mentioned in narration as
+the one every candidate for a security
+
+00:00:29.240 --> 00:00:32.937
+round should be able to retell. The
+platform called Helios (a fictional
+
+00:00:32.937 --> 00:00:37.362
+teaching composite; every Helios number is
+invented) was now designed on Google Cloud
+
+00:00:37.362 --> 00:00:41.267
+from its compute to its agents, and nobody
+had yet asked who could read it.
+
+00:00:42.067 --> 00:00:46.098
+Walk through this diagram: process flow:
+the layers a request and its data pass
+
+00:00:46.098 --> 00:00:50.180
+through, from the internet edge to the
+audit trail. Trace how each step connects
+
+00:00:50.180 --> 00:00:52.477
+directly to the chapter's design
+constraints.
+
+00:01:03.300 --> 00:01:07.031
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:07.031 --> 00:01:08.160
+modes before moving on.
+
+00:01:09.333 --> 00:01:13.431
+Walk through this diagram: memory aid: the
+seven layers of the earlier edition's
+
+00:01:13.431 --> 00:01:17.682
+public application design, each tagged by
+the kind of control it is. Trace how each
+
+00:01:17.682 --> 00:01:20.703
+step connects directly to the chapter's
+design constraints.
+
+00:01:31.200 --> 00:01:35.179
+Walk through this diagram: process flow:
+from a finding to a fix, with the decision
+
+00:01:35.179 --> 00:01:38.870
+on who acts and what is learned. Trace how
+each step connects directly to the
+
+00:01:38.870 --> 00:01:40.260
+chapter's design constraints.
+
+00:01:50.767 --> 00:01:54.350
+Walk through this diagram: process flow:
+how logs and findings from three
+
+00:01:54.350 --> 00:01:57.836
+environments reach one detection and
+response loop. Trace how each step
+
+00:01:57.836 --> 00:02:00.487
+connects directly to the chapter's design
+constraints.
+
+00:02:11.000 --> 00:02:14.920
+Walk through this diagram: decision flow:
+choose how strong the key control should
+
+00:02:14.920 --> 00:02:18.219
+be for a data set, from default to
+external keys. Trace how each step
+
+00:02:18.219 --> 00:02:20.800
+connects directly to the chapter's design
+constraints.
+
+00:02:31.633 --> 00:02:35.505
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:35.505 --> 00:02:37.043
+failure modes before moving on.
+
+00:02:38.200 --> 00:02:42.541
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:42.541 --> 00:02:43.640
+Plain-English first?
+
+00:02:51.033 --> 00:02:54.727
+The Thursday of the fifth week began for
+Maya Chen with a story that Priya, the
+
+00:02:54.727 --> 00:02:58.374
+director, had mentioned in narration as
+the one every candidate for a security
+
+00:02:58.374 --> 00:02:59.823
+round should be able to retell.
+
+00:03:01.033 --> 00:03:06.008
+The code of this section has two jobs. The
+first block pastes the kit's figure F15
+
+00:03:06.008 --> 00:03:10.073
+unchanged, so that the tables of Depth 3
+can be reproduced offline.
+
+00:03:11.200 --> 00:03:15.310
+The second block is a small original
+program, an alert suppression check, that
+
+00:03:15.310 --> 00:03:18.630
+turns the section's central trade-off into
+something that runs.
+
+00:03:19.800 --> 00:03:24.686
+Use layered controls in the order prevent,
+detect, respond, and name an owner for
+
+00:03:24.686 --> 00:03:29.633
+each. Use organisation policies for what
+must never be possible, SCC for what must
+
+00:03:29.633 --> 00:03:32.830
+be noticed, and automation only for
+reversible fixes.
+
+00:03:33.967 --> 00:03:38.247
+Use VPC Service Controls when the threat
+is a valid credential used to move data to
+
+00:03:38.247 --> 00:03:41.497
+the wrong place, starting in dry run and
+ending in enforcement.
+
+00:03:42.667 --> 00:03:47.741
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:47.741 --> 00:03:49.327
+focus on / what to avoid?
+
+00:03:56.733 --> 00:04:01.515
+Use layered controls in the order prevent,
+detect, respond, and name an owner for
+
+00:04:01.515 --> 00:04:06.355
+each. Use organisation policies for what
+must never be possible, SCC for what must
+
+00:04:06.355 --> 00:04:09.483
+be noticed, and automation only for
+reversible fixes.
+
+00:04:10.667 --> 00:04:14.570
+Close the page and answer from memory.
+What are the three missing layers in the
+
+00:04:14.570 --> 00:04:18.077
+public-bucket story, and which
+organisation policy constraint and which
+
+00:04:18.077 --> 00:04:20.597
+free posture service would have closed two
+of them?
+
+00:04:21.733 --> 00:04:25.239
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:25.239 --> 00:04:26.033
+before moving on.
+
+00:04:27.200 --> 00:04:32.051
+Lock 4.28 Security on Google Cloud:
+Defense in Depth, Security Command Center,
+
+00:04:32.051 --> 00:04:36.839
+KMS and VPC Service Controls in with the
+memory hook S, G, D, D. S stands for
+
+00:04:36.839 --> 00:04:41.628
+Security: clarify the core workload
+requirements and boundaries. G stands for
+
+00:04:41.628 --> 00:04:46.416
+Google: compare the architectural trade-
+offs and failure modes. D stands for
+
+00:04:46.416 --> 00:04:51.454
+Defense: trace the end-to-end request and
+data flow. D stands for Depth: validate
+
+00:04:51.454 --> 00:04:54.190
+reliability, security, and cost
+assumptions.
+
+00:04:54.800 --> 00:04:58.659
+Close your eyes and say S, G, D, D back to
+yourself before moving to the next
+
+00:04:58.659 --> 00:04:59.060
+chapter.

@@ -1,0 +1,268 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.488
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.11
+
+00:00:06.488 --> 00:00:12.476
+Networking on Google Cloud: Global VPC,
+Subnets, Shared VPC, Load Balancing and
+
+00:00:12.476 --> 00:00:18.313
+Private Connectivity. We cover all
+sections and diagrams in this chapter, key
+
+00:00:18.313 --> 00:00:22.330
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:22.833 --> 00:00:27.760
+Maya Chen's Tuesday late afternoon in the
+fifth week began with a story, because the
+
+00:00:27.760 --> 00:00:31.866
+person she was learning from, her
+colleague Alex, believed that nobody
+
+00:00:31.866 --> 00:00:36.499
+remembers a network until it has hurt
+them. Alex's story was a composite, not a
+
+00:00:36.499 --> 00:00:39.373
+record of any real company, and it ran
+like this.
+
+00:00:40.167 --> 00:00:44.242
+Walk through this diagram: process flow:
+how a request travels from a user to
+
+00:00:44.242 --> 00:00:48.635
+Helios and how Helios travels back to the
+data centre. Trace how each step connects
+
+00:00:48.635 --> 00:00:51.017
+directly to the chapter's design
+constraints.
+
+00:01:01.833 --> 00:01:05.925
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:05.925 --> 00:01:07.163
+modes before moving on.
+
+00:01:08.333 --> 00:01:12.508
+Walk through this diagram: memory aid: the
+address plan as a ladder, from the company
+
+00:01:12.508 --> 00:01:16.634
+block down to the pod. Trace how each step
+connects directly to the chapter's design
+
+00:01:16.634 --> 00:01:17.223
+constraints.
+
+00:01:27.733 --> 00:01:32.068
+Walk through this diagram: decision flow:
+Shared VPC, peering or Private Service
+
+00:01:32.068 --> 00:01:36.295
+Connect for the next team or partner.
+Trace how each step connects directly to
+
+00:01:36.295 --> 00:01:38.083
+the chapter's design constraints.
+
+00:01:48.600 --> 00:01:52.579
+Walk through this diagram: decision flow:
+choosing a load balancer from three
+
+00:01:52.579 --> 00:01:56.300
+questions. Trace how each step connects
+directly to the chapter's design
+
+00:01:56.300 --> 00:01:56.920
+constraints.
+
+00:02:07.433 --> 00:02:11.645
+Walk through this diagram: flow: hybrid
+DNS in two arrows, one for each direction
+
+00:02:11.645 --> 00:02:15.389
+of lookup. Trace how each step connects
+directly to the chapter's design
+
+00:02:15.389 --> 00:02:16.013
+constraints.
+
+00:02:26.500 --> 00:02:30.839
+Walk through this diagram: topology: dual-
+attach Interconnect in two metros, with a
+
+00:02:30.839 --> 00:02:34.869
+VPN as the last resort. Trace how each
+step connects directly to the chapter's
+
+00:02:34.869 --> 00:02:35.850
+design constraints.
+
+00:02:46.367 --> 00:02:50.481
+Walk through this diagram: layers: four
+tiers of network security and the question
+
+00:02:50.481 --> 00:02:54.445
+each one answers. Trace how each step
+connects directly to the chapter's design
+
+00:02:54.445 --> 00:02:55.047
+constraints.
+
+00:03:05.533 --> 00:03:09.234
+Walk through this diagram: flow: what
+happens to the path when a circuit, a
+
+00:03:09.234 --> 00:03:13.033
+metro and then both metros fail. Trace how
+each step connects directly to the
+
+00:03:13.033 --> 00:03:14.463
+chapter's design constraints.
+
+00:03:25.300 --> 00:03:29.708
+The VPC is a global resource, and the
+pieces that live inside a region are its
+
+00:03:29.708 --> 00:03:30.160
+subnets.
+
+00:03:31.333 --> 00:03:35.954
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:35.954 --> 00:03:37.123
+Plain-English first?
+
+00:03:44.533 --> 00:03:49.403
+Maya Chen's Tuesday late afternoon in the
+fifth week began with a story, because the
+
+00:03:49.403 --> 00:03:53.461
+person she was learning from, her
+colleague Alex, believed that nobody
+
+00:03:53.461 --> 00:03:55.953
+remembers a network until it has hurt
+them.
+
+00:03:57.167 --> 00:04:02.326
+The first block is the kit's figure F6,
+pasted verbatim with its helpers. It sizes
+
+00:04:02.326 --> 00:04:07.233
+subnets with a Declared count of held-back
+addresses, tests every pair of four
+
+00:04:07.233 --> 00:04:12.266
+Declared networks for overlap, and counts
+the addresses that pods need under two
+
+00:04:12.266 --> 00:04:12.707
+models.
+
+00:04:13.833 --> 00:04:18.322
+Every input is declared, so the output
+proves a mechanism: it does not prove how
+
+00:04:18.322 --> 00:04:22.417
+Google's allocator behaves, any Google
+Cloud limit, or the true number of
+
+00:04:22.417 --> 00:04:23.483
+reserved addresses.
+
+00:04:24.633 --> 00:04:29.382
+Use the global VPC with Shared VPC as the
+default for any enterprise with a central
+
+00:04:29.382 --> 00:04:32.243
+platform team and more than a handful of
+projects.
+
+00:04:33.367 --> 00:04:37.887
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:37.887 --> 00:04:39.617
+failure modes before moving on.
+
+00:04:40.767 --> 00:04:45.430
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:45.430 --> 00:04:46.887
+focus on / what to avoid?
+
+00:04:54.300 --> 00:04:59.186
+Use the global VPC with Shared VPC as the
+default for any enterprise with a central
+
+00:04:59.186 --> 00:05:02.130
+platform team and more than a handful of
+projects.
+
+00:05:03.333 --> 00:05:08.136
+Close the page and answer from memory.
+What is global and what is regional in a
+
+00:05:08.136 --> 00:05:12.696
+Google Cloud VPC, and what does that
+remove from a multi-region design (the
+
+00:05:12.696 --> 00:05:17.499
+VPC, firewall rules and routes are global;
+subnets are regional; the peering or
+
+00:05:17.499 --> 00:05:19.383
+transit layer between regions)?
+
+00:05:20.533 --> 00:05:27.929
+In F6, how many usable addresses do a /29,
+a /28, a /27, a /24 and a /22 leave under
+
+00:05:27.929 --> 00:05:34.973
+four held back, and why is the loss a
+larger share of a small subnet (4, 12, 28,
+
+00:05:34.973 --> 00:05:38.583
+252 and 1,020; the loss is a fixed four)?
+
+00:05:39.733 --> 00:05:45.490
+Lock 4.11 Networking on Google Cloud:
+Global VPC, Subnets, Shared VPC, Load
+
+00:05:45.490 --> 00:05:51.860
+Balancing and Private Connectivity in with
+the memory hook N, G, G, S. N stands for
+
+00:05:51.860 --> 00:05:57.923
+Networking: clarify the core workload
+requirements and boundaries. G stands for
+
+00:05:57.923 --> 00:06:03.833
+Google: compare the architectural trade-
+offs and failure modes. G stands for
+
+00:06:03.833 --> 00:06:10.126
+Global: trace the end-to-end request and
+data flow. S stands for Subnets: validate
+
+00:06:10.126 --> 00:06:13.503
+reliability, security, and cost
+assumptions.
+
+00:06:14.100 --> 00:06:18.448
+Close your eyes and say N, G, G, S back to
+yourself before moving to the next
+
+00:06:18.448 --> 00:06:18.900
+chapter.

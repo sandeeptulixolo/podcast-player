@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.539
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.4 Cross-Cloud
+
+00:00:05.539 --> 00:00:10.711
+Identity and Access: Federation Without
+Keys, Human Identity and the Per-Cloud
+
+00:00:10.711 --> 00:00:16.214
+Governance Patterns. We cover all sections
+and diagrams in this chapter, key trade-
+
+00:00:16.214 --> 00:00:19.330
+offs, recall checks, and a closing memory
+hook.
+
+00:00:19.833 --> 00:00:24.661
+On the Tuesday afternoon of the sixth week
+Maya Chen returned to the one finding of
+
+00:00:24.661 --> 00:00:29.431
+the morning that was not a setting. Among
+the eight findings of the posture figure
+
+00:00:29.431 --> 00:00:34.143
+of section 5.2 was a service account in
+the Google Cloud project that Helios uses
+
+00:00:34.143 --> 00:00:38.680
+for deployment (Helios and every Helios
+number in this chapter are a fictional
+
+00:00:38.680 --> 00:00:39.843
+teaching composite).
+
+00:00:40.633 --> 00:00:45.020
+Walk through this diagram: Architecture
+diagram for Plain-English first. Trace how
+
+00:00:45.020 --> 00:00:48.443
+each step connects directly to the
+chapter's design constraints.
+
+00:00:58.933 --> 00:01:03.775
+Walk through this diagram: Architecture
+diagram for Plain-English first. Trace how
+
+00:01:03.775 --> 00:01:07.553
+each step connects directly to the
+chapter's design constraints.
+
+00:01:18.400 --> 00:01:21.816
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:21.816 --> 00:01:22.850
+modes before moving on.
+
+00:01:24.000 --> 00:01:28.731
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:01:28.731 --> 00:01:33.000
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:01:43.500 --> 00:01:47.495
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:01:47.495 --> 00:01:51.100
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:01.600 --> 00:02:05.758
+Walk through this diagram: Architecture
+diagram for Deeper conceptual explanation.
+
+00:02:05.758 --> 00:02:09.510
+Trace how each step connects directly to
+the chapter's design constraints.
+
+00:02:20.333 --> 00:02:23.890
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:23.890 --> 00:02:25.303
+failure modes before moving on.
+
+00:02:26.467 --> 00:02:30.816
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:30.816 --> 00:02:31.917
+Plain-English first?
+
+00:02:39.333 --> 00:02:43.357
+On the Tuesday afternoon of the sixth week
+Maya Chen returned to the one finding of
+
+00:02:43.357 --> 00:02:45.053
+the morning that was not a setting.
+
+00:02:46.267 --> 00:02:50.476
+The walkthrough has three parts. The first
+shows the federation configuration of each
+
+00:02:50.476 --> 00:02:54.340
+cloud, as the earlier edition gave it,
+with comments completed and corrections
+
+00:02:54.340 --> 00:02:54.637
+noted.
+
+00:02:55.767 --> 00:02:59.517
+All of it is configuration for real
+services, so it is shown in text fences
+
+00:02:59.517 --> 00:03:00.817
+labelled as illustrations.
+
+00:03:01.967 --> 00:03:06.824
+Focus on the three conditions of a trust
+rule and on writing the denied cases as
+
+00:03:06.824 --> 00:03:11.560
+tests. Focus on the one idea that turns a
+long-lived secret into a short-lived
+
+00:03:11.560 --> 00:03:16.599
+proof: a token that is minted on demand,
+checked against a rule and exchanged for a
+
+00:03:16.599 --> 00:03:18.057
+credential that expires.
+
+00:03:19.200 --> 00:03:23.825
+Focus on the single directory for people,
+the provisioning that removes a leaver
+
+00:03:23.825 --> 00:03:28.450
+everywhere, and the time-boxed grant with
+a recorded reason and a tested expiry.
+
+00:03:29.600 --> 00:03:34.819
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:34.819 --> 00:03:36.450
+focus on / what to avoid?
+
+00:03:43.867 --> 00:03:48.490
+Focus on the three conditions of a trust
+rule and on writing the denied cases as
+
+00:03:48.490 --> 00:03:48.837
+tests.
+
+00:03:50.033 --> 00:03:54.265
+Close the page and answer from memory.
+What are the three conditions of a
+
+00:03:54.265 --> 00:03:59.018
+federation trust rule, in the order the
+kit checks them, and which condition fails
+
+00:03:59.018 --> 00:04:03.829
+for a token from a feature branch, a token
+for another audience and a token from an
+
+00:04:03.829 --> 00:04:06.263
+unknown issuer (issuer, audience, subject.
+
+00:04:07.400 --> 00:04:11.044
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:04:11.044 --> 00:04:11.870
+before moving on.
+
+00:04:13.033 --> 00:04:18.256
+Lock 5.4 Cross-Cloud Identity and Access:
+Federation Without Keys, Human Identity
+
+00:04:18.256 --> 00:04:23.543
+and the Per-Cloud Governance Patterns in
+with the memory hook C, I, A, F. C stands
+
+00:04:23.543 --> 00:04:28.572
+for Cross: clarify the core workload
+requirements and boundaries. I stands for
+
+00:04:28.572 --> 00:04:33.666
+Identity: compare the architectural trade-
+offs and failure modes. A stands for
+
+00:04:33.666 --> 00:04:38.566
+Access: trace the end-to-end request and
+data flow. F stands for Federation:
+
+00:04:38.566 --> 00:04:41.983
+validate reliability, security, and cost
+assumptions.
+
+00:04:42.567 --> 00:04:46.562
+Close your eyes and say C, I, A, F back to
+yourself before moving to the next
+
+00:04:46.562 --> 00:04:46.977
+chapter.

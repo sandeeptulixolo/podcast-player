@@ -1,0 +1,259 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.688
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.7 Cross-Cloud
+
+00:00:05.688 --> 00:00:10.535
+Integration: Design Considerations,
+Scenarios, Question Bank, Mistakes,
+
+00:00:10.535 --> 00:00:16.269
+Comparison and Principal Review. We cover
+all sections and diagrams in this chapter,
+
+00:00:16.269 --> 00:00:20.160
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:20.667 --> 00:00:25.582
+By Wednesday afternoon Maya Chen had the
+mechanisms of section 5.6 laid out on one
+
+00:00:25.582 --> 00:00:30.317
+page: how an event leaves one cloud and
+arrives in another, how an interface is
+
+00:00:30.317 --> 00:00:35.173
+described, how data is moved, and how a
+mesh joins clusters. What she did not yet
+
+00:00:35.173 --> 00:00:39.968
+have was the judgement that surrounds the
+mechanisms, which is the part a design
+
+00:00:39.968 --> 00:00:41.347
+review is actually for.
+
+00:00:42.133 --> 00:00:46.763
+Walk through this diagram: process flow:
+from the mechanisms of section 5.6 to a
+
+00:00:46.763 --> 00:00:51.509
+review a platform team can run before a
+design ships. Trace how each step connects
+
+00:00:51.509 --> 00:00:54.113
+directly to the chapter's design
+constraints.
+
+00:01:04.933 --> 00:01:08.872
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:08.872 --> 00:01:10.063
+modes before moving on.
+
+00:01:11.233 --> 00:01:15.359
+Walk through this diagram: decision: the
+first question a reviewer asks about any
+
+00:01:15.359 --> 00:01:19.382
+cross-cloud call. Trace how each step
+connects directly to the chapter's design
+
+00:01:19.382 --> 00:01:19.993
+constraints.
+
+00:01:30.500 --> 00:01:34.601
+Walk through this diagram: memory aid:
+where the money goes when two clouds are
+
+00:01:34.601 --> 00:01:38.807
+joined, from cheapest to hardest to see.
+Trace how each step connects directly to
+
+00:01:38.807 --> 00:01:40.520
+the chapter's design constraints.
+
+00:01:51.033 --> 00:01:55.243
+Walk through this diagram: scenario one:
+change data and secrets flow from AWS to
+
+00:01:55.243 --> 00:01:59.296
+Azure so a standby can take over. Trace
+how each step connects directly to the
+
+00:01:59.296 --> 00:02:00.803
+chapter's design constraints.
+
+00:02:11.300 --> 00:02:15.364
+Walk through this diagram: scenario two:
+orders travel from Azure to BigQuery
+
+00:02:15.364 --> 00:02:19.638
+without leaving the EU or holding a key.
+Trace how each step connects directly to
+
+00:02:19.638 --> 00:02:21.380
+the chapter's design constraints.
+
+00:02:31.867 --> 00:02:35.832
+Walk through this diagram: scenario three:
+three phases in ninety days, each
+
+00:02:35.832 --> 00:02:40.005
+reversible and each unlocking the next.
+Trace how each step connects directly to
+
+00:02:40.005 --> 00:02:41.727
+the chapter's design constraints.
+
+00:02:52.233 --> 00:02:56.427
+Walk through this diagram: review ladder:
+four questions and an owner, in the order
+
+00:02:56.427 --> 00:03:00.368
+that stops a bad design earliest. Trace
+how each step connects directly to the
+
+00:03:00.368 --> 00:03:01.833
+chapter's design constraints.
+
+00:03:12.667 --> 00:03:15.007
+The first is cloud-hopping in the critical
+path.
+
+00:03:16.167 --> 00:03:20.683
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:20.683 --> 00:03:21.827
+Plain-English first?
+
+00:03:29.233 --> 00:03:34.559
+By Wednesday afternoon Maya Chen had the
+mechanisms of section 5.6 laid out on one
+
+00:03:34.559 --> 00:03:39.690
+page: how an event leaves one cloud and
+arrives in another, how an interface is
+
+00:03:39.690 --> 00:03:41.573
+described, how data is moved.
+
+00:03:42.767 --> 00:03:47.234
+The code of this section is two short
+sketches, both marked as not run, and
+
+00:03:47.234 --> 00:03:52.058
+neither calls a cloud. They are not kit
+code because this section owns no figure;
+
+00:03:52.058 --> 00:03:57.062
+the arithmetic it needs belongs to figure
+F4 of section 5.6 and figure F5 of section
+
+00:03:57.062 --> 00:03:59.087
+5.8, which print their own tables.
+
+00:04:00.233 --> 00:04:04.581
+The sketches turn two of the questions
+above into something a platform team could
+
+00:04:04.581 --> 00:04:04.903
+adapt.
+
+00:04:06.067 --> 00:04:10.602
+Use this section as a review you run on a
+design before it is built: the eight anti-
+
+00:04:10.602 --> 00:04:14.921
+patterns as the list of dependencies to
+look for, the cost model as the lines to
+
+00:04:14.921 --> 00:04:19.457
+count, the three scenarios as templates of
+requirement, steps, failures and metrics.
+
+00:04:20.600 --> 00:04:24.990
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:24.990 --> 00:04:26.670
+failure modes before moving on.
+
+00:04:27.833 --> 00:04:32.405
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:32.405 --> 00:04:33.833
+focus on / what to avoid?
+
+00:04:41.233 --> 00:04:46.071
+Use this section as a review you run on a
+design before it is built: the eight anti-
+
+00:04:46.071 --> 00:04:50.678
+patterns as the list of dependencies to
+look for, the cost model as the lines to
+
+00:04:50.678 --> 00:04:51.023
+count.
+
+00:04:52.233 --> 00:04:56.912
+Close the page and answer from memory.
+Name the eight anti-patterns and the
+
+00:04:56.912 --> 00:05:02.027
+dependency each creates, and say which one
+the F4 latency table makes vivid (time,
+
+00:05:02.027 --> 00:05:07.204
+data, identity, product, knowledge, trust,
+location, telemetry; cloud-hopping, with
+
+00:05:07.204 --> 00:05:10.073
+112 and 640 milliseconds for a chain of
+four).
+
+00:05:11.200 --> 00:05:14.697
+Anchor Recall drill directly to your
+workload constraints and failure modes
+
+00:05:14.697 --> 00:05:15.490
+before moving on.
+
+00:05:16.667 --> 00:05:21.943
+Lock 5.7 Cross-Cloud Integration: Design
+Considerations, Scenarios, Question Bank,
+
+00:05:21.943 --> 00:05:27.027
+Mistakes, Comparison and Principal Review
+in with the memory hook C, I, C, S. C
+
+00:05:27.027 --> 00:05:31.789
+stands for Cross: clarify the core
+workload requirements and boundaries. I
+
+00:05:31.789 --> 00:05:36.422
+stands for Integration: compare the
+architectural trade-offs and failure
+
+00:05:36.422 --> 00:05:41.635
+modes. C stands for Considerations: trace
+the end-to-end request and data flow. S
+
+00:05:41.635 --> 00:05:45.624
+stands for Scenarios: validate
+reliability, security, and cost
+
+00:05:45.624 --> 00:05:46.397
+assumptions.
+
+00:05:47.000 --> 00:05:50.877
+Close your eyes and say C, I, C, S back to
+yourself before moving to the next
+
+00:05:50.877 --> 00:05:51.280
+chapter.

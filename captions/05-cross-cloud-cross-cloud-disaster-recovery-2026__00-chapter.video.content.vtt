@@ -1,0 +1,267 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.732
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.15 Cross-Cloud
+
+00:00:05.732 --> 00:00:11.372
+Disaster Recovery in 2026: Recovery Tiers,
+Data Replication Across Clouds, Failover
+
+00:00:11.372 --> 00:00:17.147
+Mechanics and Provider Incidents. We cover
+all sections and diagrams in this chapter,
+
+00:00:17.147 --> 00:00:21.020
+key trade-offs, recall checks, and a
+closing memory hook.
+
+00:00:21.533 --> 00:00:25.754
+Friday of the sixth week was the last day
+of the chapter, and Maya Chen had spent
+
+00:00:25.754 --> 00:00:29.923
+the morning on two subjects that look
+unrelated to recovery until the afternoon.
+
+00:00:30.733 --> 00:00:35.184
+Walk through this diagram: process flow:
+from a named failure to a recovery that
+
+00:00:35.184 --> 00:00:39.300
+has been rehearsed and timed. Trace how
+each step connects directly to the
+
+00:00:39.300 --> 00:00:40.913
+chapter's design constraints.
+
+00:00:51.733 --> 00:00:55.541
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:55.541 --> 00:00:56.693
+modes before moving on.
+
+00:00:57.867 --> 00:01:02.130
+Walk through this diagram: decision flow:
+choosing a tier from the failure and the
+
+00:01:02.130 --> 00:01:06.133
+two objectives. Trace how each step
+connects directly to the chapter's design
+
+00:01:06.133 --> 00:01:06.757
+constraints.
+
+00:01:17.267 --> 00:01:21.668
+Walk through this diagram: decision flow:
+where the standby sits, and which failure
+
+00:01:21.668 --> 00:01:25.910
+each place covers. Trace how each step
+connects directly to the chapter's design
+
+00:01:25.910 --> 00:01:26.547
+constraints.
+
+00:01:37.033 --> 00:01:41.481
+Walk through this diagram: process flow:
+how a write travels to the copy and where
+
+00:01:41.481 --> 00:01:45.603
+the lag grows. Trace how each step
+connects directly to the chapter's design
+
+00:01:45.603 --> 00:01:46.253
+constraints.
+
+00:01:56.767 --> 00:02:00.981
+Walk through this diagram: process flow:
+the four stages of a failover and the
+
+00:02:00.981 --> 00:02:04.980
+minutes each adds in the kit. Trace how
+each step connects directly to the
+
+00:02:04.980 --> 00:02:06.547
+chapter's design constraints.
+
+00:02:17.033 --> 00:02:20.951
+Walk through this diagram: decision flow:
+whether a recovery step survives the
+
+00:02:20.951 --> 00:02:24.667
+failure it is meant to cover. Trace how
+each step connects directly to the
+
+00:02:24.667 --> 00:02:26.123
+chapter's design constraints.
+
+00:02:36.633 --> 00:02:40.991
+Walk through this diagram: process flow:
+backing up a cluster to a second place and
+
+00:02:40.991 --> 00:02:44.981
+restoring it into an empty one. Trace how
+each step connects directly to the
+
+00:02:44.981 --> 00:02:46.503
+chapter's design constraints.
+
+00:02:57.000 --> 00:03:01.314
+Walk through this diagram: decision flow:
+reading a provider incident for the design
+
+00:03:01.314 --> 00:03:05.064
+it exposes. Trace how each step connects
+directly to the chapter's design
+
+00:03:05.064 --> 00:03:05.680
+constraints.
+
+00:03:16.500 --> 00:03:20.316
+The recovery point is about the records:
+of the orders placed in the last hour
+
+00:03:20.316 --> 00:03:23.790
+before the failure, how many does the
+restored system still know about.
+
+00:03:24.967 --> 00:03:29.435
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:03:29.435 --> 00:03:30.567
+Plain-English first?
+
+00:03:37.967 --> 00:03:42.339
+Friday of the sixth week was the last day
+of the chapter, and Maya Chen had spent
+
+00:03:42.339 --> 00:03:46.657
+the morning on two subjects that look
+unrelated to recovery until the afternoon.
+
+00:03:47.867 --> 00:03:52.647
+The code of this section has two kinds of
+block, and the difference matters. Three
+
+00:03:52.647 --> 00:03:57.310
+blocks are offline kit code: they use the
+standard library alone, call no cloud,
+
+00:03:57.310 --> 00:03:59.467
+print a proof and exit with status 0.
+
+00:04:00.600 --> 00:04:05.468
+Each pastes the kit's definitions for
+figure F11 unchanged, with their comments,
+
+00:04:05.468 --> 00:04:09.970
+and adds its own original lines, and every
+amount is a Declared input or a
+
+00:04:09.970 --> 00:04:13.560
+PLACEHOLDER unit that proves a mechanism
+and never a price.
+
+00:04:14.733 --> 00:04:19.290
+Use the tier sum and the failover clock
+for every function that the business would
+
+00:04:19.290 --> 00:04:23.568
+call critical, and use them first in a
+design review, before a diagram of the
+
+00:04:23.568 --> 00:04:28.069
+standby is drawn. Use the lag alarm for
+every replicated store, the control-plane
+
+00:04:28.069 --> 00:04:32.625
+test for every step of every runbook, and
+the five-step ladder for every plan that
+
+00:04:32.625 --> 00:04:33.903
+claims a recovery time.
+
+00:04:35.033 --> 00:04:39.749
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:04:39.749 --> 00:04:41.553
+failure modes before moving on.
+
+00:04:42.733 --> 00:04:47.503
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:04:47.503 --> 00:04:48.993
+focus on / what to avoid?
+
+00:04:56.400 --> 00:05:00.300
+Use the tier sum and the failover clock
+for every function that the business would
+
+00:05:00.300 --> 00:05:03.962
+call critical, and use them first in a
+design review, before a diagram of the
+
+00:05:03.962 --> 00:05:04.770
+standby is drawn.
+
+00:05:05.967 --> 00:05:09.865
+Close the page and answer from memory.
+What are the two objectives, and why does
+
+00:05:09.865 --> 00:05:13.422
+a design review ask for each dial
+separately (the recovery time objective
+
+00:05:13.422 --> 00:05:17.223
+and the recovery point objective; one is
+bought with readiness, the other with
+
+00:05:17.223 --> 00:05:17.857
+replication)?
+
+00:05:19.000 --> 00:05:25.260
+What are the four tiers, in order of cost,
+and which one does the AWS guidance say
+
+00:05:25.260 --> 00:05:31.368
+suits data loss or corruption (backup and
+restore, pilot light, warm standby and
+
+00:05:31.368 --> 00:05:34.040
+active-active; backup and restore)?
+
+00:05:35.200 --> 00:05:40.893
+Lock 5.15 Cross-Cloud Disaster Recovery in
+2026: Recovery Tiers, Data Replication
+
+00:05:40.893 --> 00:05:46.515
+Across Clouds, Failover Mechanics and
+Provider Incidents in with the memory hook
+
+00:05:46.515 --> 00:05:51.716
+C, D, R, T. C stands for Cross: clarify
+the core workload requirements and
+
+00:05:51.716 --> 00:05:57.549
+boundaries. D stands for Disaster: compare
+the architectural trade-offs and failure
+
+00:05:57.549 --> 00:06:03.312
+modes. R stands for Recovery: trace the
+end-to-end request and data flow. T stands
+
+00:06:03.312 --> 00:06:07.810
+for Tiers: validate reliability, security,
+and cost assumptions.
+
+00:06:08.400 --> 00:06:12.504
+Close your eyes and say C, D, R, T back to
+yourself before moving to the next
+
+00:06:12.504 --> 00:06:12.930
+chapter.

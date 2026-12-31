@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:06.127
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.12 Multi-Cloud AI
+
+00:00:06.127 --> 00:00:11.684
+and Data Gravity in 2026: Open Table
+Formats, Model Access, Agent Protocols and
+
+00:00:11.684 --> 00:00:17.382
+Where Compute Should Sit. We cover all
+sections and diagrams in this chapter, key
+
+00:00:17.382 --> 00:00:21.110
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:21.600 --> 00:00:26.724
+By the end of Thursday afternoon Maya Chen
+had a billing vocabulary in section 5.10
+
+00:00:26.724 --> 00:00:31.910
+and a telemetry pipeline in section 5.11,
+and then the data science lead walked over
+
+00:00:31.910 --> 00:00:34.380
+with a request that sounded like a gift.
+
+00:00:35.167 --> 00:00:39.508
+Walk through this diagram: process flow:
+from a request to use data on another
+
+00:00:39.508 --> 00:00:43.683
+cloud to a placement decision. Trace how
+each step connects directly to the
+
+00:00:43.683 --> 00:00:45.297
+chapter's design constraints.
+
+00:00:56.133 --> 00:00:59.895
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:59.895 --> 00:01:01.033
+modes before moving on.
+
+00:01:02.200 --> 00:01:06.960
+Walk through this diagram: worked picture:
+a fixed cost against a cost that grows
+
+00:01:06.960 --> 00:01:11.426
+with use, and where they cross. Trace how
+each step connects directly to the
+
+00:01:11.426 --> 00:01:13.130
+chapter's design constraints.
+
+00:01:23.633 --> 00:01:27.669
+Walk through this diagram: comparison: the
+same answer with retrieval placed three
+
+00:01:27.669 --> 00:01:31.556
+ways, and the share the hop takes. Trace
+how each step connects directly to the
+
+00:01:31.556 --> 00:01:32.983
+chapter's design constraints.
+
+00:01:43.500 --> 00:01:47.620
+Walk through this diagram: decision flow:
+choosing and keeping a second model
+
+00:01:47.620 --> 00:01:51.418
+endpoint. Trace how each step connects
+directly to the chapter's design
+
+00:01:51.418 --> 00:01:52.060
+constraints.
+
+00:02:02.900 --> 00:02:06.878
+In the first month it is refreshed by a
+script written on the Friday, and the
+
+00:02:06.878 --> 00:02:10.597
+script copies only new files, not
+deletions and corrections, so the copy
+
+00:02:10.597 --> 00:02:12.250
+slowly diverges from the source.
+
+00:02:13.433 --> 00:02:17.487
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:17.487 --> 00:02:18.513
+Plain-English first?
+
+00:02:25.900 --> 00:02:31.225
+By the end of Thursday afternoon Maya Chen
+had a billing vocabulary in section 5.10
+
+00:02:31.225 --> 00:02:36.614
+and a telemetry pipeline in section 5.11,
+and then the data science lead walked over
+
+00:02:36.614 --> 00:02:39.180
+with a request that sounded like a gift.
+
+00:02:40.367 --> 00:02:44.711
+The code of this section does four jobs
+and calls no cloud. The first block pastes
+
+00:02:44.711 --> 00:02:48.949
+the kit's figure F8 unchanged, with its
+comments, so that the copy-against-query
+
+00:02:48.949 --> 00:02:53.028
+table, the retrieval-time table and the
+blended-price table can be reproduced
+
+00:02:53.028 --> 00:02:55.147
+offline with the standard library alone.
+
+00:02:56.267 --> 00:02:59.748
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:59.748 --> 00:03:00.497
+before moving on.
+
+00:03:01.667 --> 00:03:06.136
+Use query in place through an open table
+format when reads are few and broad, when
+
+00:03:06.136 --> 00:03:10.388
+the rule forbids a second collection, or
+when the data changes fast and a copy
+
+00:03:10.388 --> 00:03:14.422
+would always be stale. Use a copy, or
+better a curated extract of only the
+
+00:03:14.422 --> 00:03:18.510
+needed columns, when reads are many and
+narrow, when the consumer must keep
+
+00:03:18.510 --> 00:03:22.925
+working with the other cloud away, or when
+the loop time cannot afford sequential
+
+00:03:22.925 --> 00:03:23.907
+cross-cloud calls.
+
+00:03:25.033 --> 00:03:30.226
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:30.226 --> 00:03:32.213
+failure modes before moving on.
+
+00:03:33.367 --> 00:03:37.557
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:37.557 --> 00:03:38.867
+focus on / what to avoid?
+
+00:03:46.267 --> 00:03:50.168
+Use query in place through an open table
+format when reads are few and broad, when
+
+00:03:50.168 --> 00:03:53.880
+the rule forbids a second collection, or
+when the data changes fast and a copy
+
+00:03:53.880 --> 00:03:54.927
+would always be stale.
+
+00:03:56.133 --> 00:04:00.234
+Close the page and answer from memory.
+What three costs make up data gravity, and
+
+00:04:00.234 --> 00:04:04.131
+why does the rule outrank the price
+(money, time and law; because a rule that
+
+00:04:04.131 --> 00:04:07.573
+forbids moving the data decides the
+question before any arithmetic)?
+
+00:04:08.700 --> 00:04:14.422
+For the Declared inputs of F8, what do the
+copy and the query in place cost at 10,
+
+00:04:14.422 --> 00:04:20.075
+100, 1,000 and 10,000 queries a month, and
+where do they cross (1,275 against 50,
+
+00:04:20.075 --> 00:04:21.610
+500, 5,000 and 50,000.
+
+00:04:22.767 --> 00:04:27.852
+Lock 5.12 Multi-Cloud AI and Data Gravity
+in 2026: Open Table Formats, Model Access,
+
+00:04:27.852 --> 00:04:32.815
+Agent Protocols and Where Compute Should
+Sit in with the memory hook M, D, G, O. M
+
+00:04:32.815 --> 00:04:37.295
+stands for Multi: clarify the core
+workload requirements and boundaries. D
+
+00:04:37.295 --> 00:04:42.440
+stands for Data: compare the architectural
+trade-offs and failure modes. G stands for
+
+00:04:42.440 --> 00:04:47.283
+Gravity: trace the end-to-end request and
+data flow. O stands for Open: validate
+
+00:04:47.283 --> 00:04:49.947
+reliability, security, and cost
+assumptions.
+
+00:04:50.533 --> 00:04:54.863
+Close your eyes and say M, D, G, O back to
+yourself before moving to the next
+
+00:04:54.863 --> 00:04:55.313
+chapter.

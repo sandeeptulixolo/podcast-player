@@ -1,0 +1,231 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.486
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.8 Cross-Cloud
+
+00:00:05.486 --> 00:00:09.816
+Networking: the Native Connectivity
+Services of Each Cloud and the
+
+00:00:09.816 --> 00:00:14.933
+Connectivity Patterns. We cover all
+sections and diagrams in this chapter, key
+
+00:00:14.933 --> 00:00:18.410
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:18.900 --> 00:00:23.217
+Maya Chen's Wednesday had started with
+events and messages, and by the evening
+
+00:00:23.217 --> 00:00:27.810
+she had the thought that every mechanism
+of the morning shared a hidden assumption.
+
+00:00:28.600 --> 00:00:33.075
+Walk through this diagram: process flow:
+from two clouds that must talk to a path
+
+00:00:33.075 --> 00:00:37.218
+that is watched and practised. Trace how
+each step connects directly to the
+
+00:00:37.218 --> 00:00:38.820
+chapter's design constraints.
+
+00:00:49.667 --> 00:00:53.298
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:53.298 --> 00:00:54.397
+modes before moving on.
+
+00:00:55.567 --> 00:00:59.480
+Walk through this diagram: failure chain:
+how one filter change became a payment
+
+00:00:59.480 --> 00:01:03.540
+outage (a composite). Trace how each step
+connects directly to the chapter's design
+
+00:01:03.540 --> 00:01:04.127
+constraints.
+
+00:01:14.633 --> 00:01:19.293
+Walk through this diagram: memory aid: one
+neutral idea, hub and spokes, with three
+
+00:01:19.293 --> 00:01:23.110
+names. Trace how each step connects
+directly to the chapter's design
+
+00:01:23.110 --> 00:01:23.783
+constraints.
+
+00:01:34.300 --> 00:01:38.108
+Walk through this diagram: resilience
+rule: two circuits only help if their
+
+00:01:38.108 --> 00:01:42.018
+failures are different failures. Trace how
+each step connects directly to the
+
+00:01:42.018 --> 00:01:43.490
+chapter's design constraints.
+
+00:01:54.000 --> 00:01:58.648
+Walk through this diagram: decision: which
+of the four patterns, asked in the order a
+
+00:01:58.648 --> 00:02:02.804
+reviewer asks. Trace how each step
+connects directly to the chapter's design
+
+00:02:02.804 --> 00:02:03.460
+constraints.
+
+00:02:13.967 --> 00:02:17.811
+Walk through this diagram: memory aid:
+what the three tables of F5 tell you to
+
+00:02:17.811 --> 00:02:21.655
+check, in order. Trace how each step
+connects directly to the chapter's design
+
+00:02:21.655 --> 00:02:22.247
+constraints.
+
+00:02:33.067 --> 00:02:36.709
+Anchor Deeper conceptual explanation
+directly to your workload constraints and
+
+00:02:36.709 --> 00:02:38.157
+failure modes before moving on.
+
+00:02:39.333 --> 00:02:43.650
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:43.650 --> 00:02:44.743
+Plain-English first?
+
+00:02:52.133 --> 00:02:55.762
+Maya Chen's Wednesday had started with
+events and messages, and by the evening
+
+00:02:55.762 --> 00:02:59.623
+she had the thought that every mechanism
+of the morning shared a hidden assumption.
+
+00:03:00.833 --> 00:03:05.389
+The code of this section does two jobs and
+calls no cloud. The first block pastes the
+
+00:03:05.389 --> 00:03:09.462
+kit's figure F5 unchanged, with its
+comments, so that the overlap table, the
+
+00:03:09.462 --> 00:03:13.588
+transfer hours and the paired-circuit
+minutes above can be reproduced offline
+
+00:03:13.588 --> 00:03:15.303
+with the standard library alone.
+
+00:03:16.433 --> 00:03:20.095
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:03:20.095 --> 00:03:20.883
+before moving on.
+
+00:03:22.033 --> 00:03:26.921
+Use a private circuit or a provider-built
+path when the traffic is large or bursty,
+
+00:03:26.921 --> 00:03:31.809
+when delay must be steady, or when a rule
+says the traffic may not cross the public
+
+00:03:31.809 --> 00:03:36.579
+internet. Use a hub on each cloud and keep
+the rules of who may reach what in the
+
+00:03:36.579 --> 00:03:37.933
+hub, not in each spoke.
+
+00:03:39.067 --> 00:03:42.921
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:42.921 --> 00:03:44.397
+failure modes before moving on.
+
+00:03:45.567 --> 00:03:49.948
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:49.948 --> 00:03:51.317
+focus on / what to avoid?
+
+00:03:58.700 --> 00:04:03.481
+Use a private circuit or a provider-built
+path when the traffic is large or bursty,
+
+00:04:03.481 --> 00:04:08.262
+when delay must be steady, or when a rule
+says the traffic may not cross the public
+
+00:04:08.262 --> 00:04:08.780
+internet.
+
+00:04:09.967 --> 00:04:14.852
+Close the page and answer from memory. Why
+did a /28 announcement from the overlay
+
+00:04:14.852 --> 00:04:19.261
+beat the broad routes of three healthy
+circuits, and which rule of routing
+
+00:04:19.261 --> 00:04:21.287
+decides it (longest-prefix match)?
+
+00:04:22.433 --> 00:04:27.227
+How many links does a full mesh of ten
+networks need, and how many attachments
+
+00:04:27.227 --> 00:04:28.763
+does a hub need (45; 10)?
+
+00:04:29.933 --> 00:04:34.702
+Lock 5.8 Cross-Cloud Networking: the
+Native Connectivity Services of Each Cloud
+
+00:04:34.702 --> 00:04:39.410
+and the Connectivity Patterns in with the
+memory hook C, N, N, C. C stands for
+
+00:04:39.410 --> 00:04:43.877
+Cross: clarify the core workload
+requirements and boundaries. N stands for
+
+00:04:43.877 --> 00:04:48.706
+Networking: compare the architectural
+trade-offs and failure modes. N stands for
+
+00:04:48.706 --> 00:04:53.414
+Native: trace the end-to-end request and
+data flow. C stands for Connectivity:
+
+00:04:53.414 --> 00:04:56.613
+validate reliability, security, and cost
+assumptions.
+
+00:04:57.200 --> 00:05:01.023
+Close your eyes and say C, N, N, C back to
+yourself before moving to the next
+
+00:05:01.023 --> 00:05:01.420
+chapter.

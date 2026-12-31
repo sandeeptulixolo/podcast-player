@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.664
+Welcome to Cloud Solution Architecture
+Prep, 05-Cross-Cloud: 5.5 Cross-Cloud
+
+00:00:05.664 --> 00:00:10.828
+Access Control: ABAC, Policy as Code,
+Audit Logging, Questions and Principal
+
+00:00:10.828 --> 00:00:16.400
+Review. We cover all sections and diagrams
+in this chapter, key trade-offs, recall
+
+00:00:16.400 --> 00:00:18.710
+checks, and a closing memory hook.
+
+00:00:19.200 --> 00:00:23.371
+On the Tuesday afternoon of the sixth
+week, with the identity story of section
+
+00:00:23.371 --> 00:00:27.435
+5.4 behind her, Maya Chen had a clean
+answer to the first half of a question
+
+00:00:27.435 --> 00:00:30.750
+that would go to Priya, the director, and
+the review with her.
+
+00:00:31.567 --> 00:00:35.873
+Walk through this diagram: process flow:
+from the attributes of a person and a
+
+00:00:35.873 --> 00:00:40.345
+resource to a decision that is recorded.
+Trace how each step connects directly to
+
+00:00:40.345 --> 00:00:42.167
+the chapter's design constraints.
+
+00:00:53.000 --> 00:00:56.754
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:00:56.754 --> 00:00:57.890
+modes before moving on.
+
+00:00:59.067 --> 00:01:03.583
+Walk through this diagram: memory aid: the
+layers a request must pass, from the
+
+00:01:03.583 --> 00:01:07.929
+organisation down to the grant. Trace how
+each step connects directly to the
+
+00:01:07.929 --> 00:01:09.587
+chapter's design constraints.
+
+00:01:20.100 --> 00:01:24.451
+Walk through this diagram: process flow:
+where a policy check sits between a change
+
+00:01:24.451 --> 00:01:28.801
+and the three clouds. Trace how each step
+connects directly to the chapter's design
+
+00:01:28.801 --> 00:01:29.430
+constraints.
+
+00:01:39.933 --> 00:01:44.381
+Walk through this diagram: process flow:
+from three native audit logs to one place
+
+00:01:44.381 --> 00:01:48.612
+where rules run. Trace how each step
+connects directly to the chapter's design
+
+00:01:48.612 --> 00:01:49.263
+constraints.
+
+00:02:00.100 --> 00:02:04.746
+Suppose Helios has 40 product teams, three
+environments (development, staging and
+
+00:02:04.746 --> 00:02:09.622
+production) and four data classes (public,
+internal, confidential and personal data),
+
+00:02:09.622 --> 00:02:12.260
+all Declared inputs of the teaching
+composite.
+
+00:02:13.433 --> 00:02:18.046
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:18.046 --> 00:02:19.213
+Plain-English first?
+
+00:02:26.600 --> 00:02:30.554
+On the Tuesday afternoon of the sixth
+week, with the identity story of section
+
+00:02:30.554 --> 00:02:34.407
+5.4 behind her, Maya Chen had a clean
+answer to the first half of a question
+
+00:02:34.407 --> 00:02:37.550
+that would go to Priya, the director, and
+the review with her.
+
+00:02:38.733 --> 00:02:43.010
+The kit of Chapter 5 has no figure for
+this section, so the code is a small
+
+00:02:43.010 --> 00:02:47.629
+original toy that runs offline with the
+standard library alone and prints its own
+
+00:02:47.629 --> 00:02:52.134
+proof. It is not a policy engine of any
+cloud and nothing in it was run against
+
+00:02:52.134 --> 00:02:53.673
+AWS, Azure or Google Cloud.
+
+00:02:54.800 --> 00:02:58.322
+Anchor Code walkthrough directly to your
+workload constraints and failure modes
+
+00:02:58.322 --> 00:02:59.080
+before moving on.
+
+00:03:00.233 --> 00:03:04.993
+Use attribute-based rules when the number
+of teams, environments and data classes
+
+00:03:04.993 --> 00:03:09.460
+would make a role for every combination
+unmanageable, which in the section's
+
+00:03:09.460 --> 00:03:13.103
+arithmetic happens at 480 roles per cloud
+for a modest estate.
+
+00:03:14.233 --> 00:03:18.681
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:18.681 --> 00:03:20.383
+failure modes before moving on.
+
+00:03:21.567 --> 00:03:26.123
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:26.123 --> 00:03:27.547
+focus on / what to avoid?
+
+00:03:34.933 --> 00:03:39.001
+Use attribute-based rules when the number
+of teams, environments and data classes
+
+00:03:39.001 --> 00:03:41.663
+would make a role for every combination
+unmanageable.
+
+00:03:42.867 --> 00:03:49.080
+Close the page and answer from memory. Why
+does a role-per-team-per-environment-per-
+
+00:03:49.080 --> 00:03:55.145
+class design reach 480 roles on each cloud
+for 40 teams, 3 environments and 4 data
+
+00:03:55.145 --> 00:04:00.619
+classes, and how many definitions does
+that make across three clouds (480;
+
+00:04:00.619 --> 00:04:01.137
+1,440)?
+
+00:04:02.267 --> 00:04:06.518
+In an attribute design, which question
+replaces who may assume this role, and
+
+00:04:06.518 --> 00:04:08.617
+what must the answer be narrower than?
+
+00:04:09.800 --> 00:04:15.096
+Lock 5.5 Cross-Cloud Access Control: ABAC,
+Policy as Code, Audit Logging, Questions
+
+00:04:15.096 --> 00:04:19.945
+and Principal Review in with the memory
+hook C, A, C, A. C stands for Cross:
+
+00:04:19.945 --> 00:04:25.240
+clarify the core workload requirements and
+boundaries. A stands for Access: compare
+
+00:04:25.240 --> 00:04:30.281
+the architectural trade-offs and failure
+modes. C stands for Control: trace the
+
+00:04:30.281 --> 00:04:35.640
+end-to-end request and data flow. A stands
+for Abac: validate reliability, security,
+
+00:04:35.640 --> 00:04:36.980
+and cost assumptions.
+
+00:04:37.567 --> 00:04:40.565
+Close your eyes and say C, A, C, A back to
+yourself before moving to the next
+
+00:04:40.565 --> 00:04:40.877
+chapter.

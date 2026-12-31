@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.854
+Welcome to Cloud Solution Architecture
+Prep, 04-GCP-Solution-Architecture: 4.37
+
+00:00:05.854 --> 00:00:11.004
+Sovereign Cloud from Google, Data
+Boundary, Partner-Operated Clouds and Air-
+
+00:00:11.004 --> 00:00:16.358
+Gapped Options in 2026. We cover all
+sections and diagrams in this chapter, key
+
+00:00:16.358 --> 00:00:19.950
+trade-offs, recall checks, and a closing
+memory hook.
+
+00:00:20.467 --> 00:00:24.897
+On the Thursday evening of the fifth week,
+with the compliance sections behind her,
+
+00:00:24.897 --> 00:00:29.434
+Maya Chen was left with the one topic that
+the earlier compliance pages kept pointing
+
+00:00:29.434 --> 00:00:33.651
+at without ever naming: sovereignty.
+Helios is the fictional teaching composite
+
+00:00:33.651 --> 00:00:37.067
+platform of this book and every Helios
+number in it is invented.
+
+00:00:37.867 --> 00:00:42.043
+Walk through this diagram: process flow:
+from a sovereignty requirement to the rung
+
+00:00:42.043 --> 00:00:45.867
+of the portfolio that meets it. Trace how
+each step connects directly to the
+
+00:00:45.867 --> 00:00:47.327
+chapter's design constraints.
+
+00:00:58.167 --> 00:01:01.713
+Anchor Plain-English first directly to
+your workload constraints and failure
+
+00:01:01.713 --> 00:01:02.787
+modes before moving on.
+
+00:01:03.967 --> 00:01:08.576
+Walk through this diagram: memory aid: the
+controls of rung one, matched to the claim
+
+00:01:08.576 --> 00:01:12.806
+each one serves. Trace how each step
+connects directly to the chapter's design
+
+00:01:12.806 --> 00:01:13.457
+constraints.
+
+00:01:23.967 --> 00:01:27.846
+Walk through this diagram: memory aid:
+what each rung costs and what it can
+
+00:01:27.846 --> 00:01:31.466
+promise. Trace how each step connects
+directly to the chapter's design
+
+00:01:31.466 --> 00:01:32.087
+constraints.
+
+00:01:42.600 --> 00:01:46.936
+Walk through this diagram: decision flow:
+how Maya sorts a failing workload into a
+
+00:01:46.936 --> 00:01:50.585
+repair. Trace how each step connects
+directly to the chapter's design
+
+00:01:50.585 --> 00:01:51.220
+constraints.
+
+00:02:01.733 --> 00:02:05.955
+Walk through this diagram: worked example:
+the five declared workloads of F19 tested
+
+00:02:05.955 --> 00:02:10.026
+against the two clauses of the rule. Trace
+how each step connects directly to the
+
+00:02:10.026 --> 00:02:11.483
+chapter's design constraints.
+
+00:02:22.333 --> 00:02:26.762
+The first claim is residency: the customer
+content that the service stores, and the
+
+00:02:26.762 --> 00:02:29.323
+processing of it, stay within a named
+geography.
+
+00:02:30.500 --> 00:02:34.266
+Quick recall check from topic one: what is
+the core architectural takeaway from
+
+00:02:34.266 --> 00:02:35.220
+Plain-English first?
+
+00:02:42.633 --> 00:02:46.071
+On the Thursday evening of the fifth week,
+with the compliance sections behind her,
+
+00:02:46.071 --> 00:02:49.592
+Maya Chen was left with the one topic that
+the earlier compliance pages kept pointing
+
+00:02:49.592 --> 00:02:51.083
+at without ever naming: sovereignty.
+
+00:02:52.267 --> 00:02:57.110
+The code of this section has two jobs. The
+first block pastes the kit's figure F19
+
+00:02:57.110 --> 00:03:01.657
+unchanged, so that the residency and
+custody check of Depth 1 and Depth 6 can
+
+00:03:01.657 --> 00:03:02.957
+be reproduced offline.
+
+00:03:04.100 --> 00:03:08.590
+The second block is a small original
+program that turns the ladder of Depth 8
+
+00:03:08.590 --> 00:03:13.313
+into a rule: given the claims a tenant
+needs, find the lowest rung that meets all
+
+00:03:13.313 --> 00:03:13.780
+of them.
+
+00:03:14.933 --> 00:03:19.254
+Use this section whenever a scenario says
+that a regulator, a customer or a law
+
+00:03:19.254 --> 00:03:23.629
+constrains where data lives, who may touch
+it, who operates the platform or what
+
+00:03:23.629 --> 00:03:25.543
+happens if the platform is cut off.
+
+00:03:26.667 --> 00:03:31.187
+Anchor What to focus on / what to avoid
+directly to your workload constraints and
+
+00:03:31.187 --> 00:03:32.917
+failure modes before moving on.
+
+00:03:34.067 --> 00:03:38.539
+Recall check: what high-value habit or
+design rule should you apply from What to
+
+00:03:38.539 --> 00:03:39.937
+focus on / what to avoid?
+
+00:03:47.333 --> 00:03:51.491
+Use this section whenever a scenario says
+that a regulator, a customer or a law
+
+00:03:51.491 --> 00:03:55.701
+constrains where data lives, who may touch
+it, who operates the platform or what
+
+00:03:55.701 --> 00:03:57.543
+happens if the platform is cut off.
+
+00:03:58.733 --> 00:04:02.913
+Close the page and answer from memory.
+Name the four claims of a sovereignty
+
+00:04:02.913 --> 00:04:06.653
+requirement and say which of them a
+European region alone satisfies.
+
+00:04:07.800 --> 00:04:12.218
+Name the three rungs of the Google ladder
+by their page names, say who operates each
+
+00:04:12.218 --> 00:04:14.900
+and say which claim first requires the
+second rung.
+
+00:04:16.067 --> 00:04:21.008
+Lock 4.37 Sovereign Cloud from Google,
+Data Boundary, Partner-Operated Clouds and
+
+00:04:21.008 --> 00:04:25.584
+Air-Gapped Options in 2026 in with the
+memory hook S, G, D, B. S stands for
+
+00:04:25.584 --> 00:04:30.343
+Sovereign: clarify the core workload
+requirements and boundaries. G stands for
+
+00:04:30.343 --> 00:04:35.407
+Google: compare the architectural trade-
+offs and failure modes. D stands for Data:
+
+00:04:35.407 --> 00:04:39.982
+trace the end-to-end request and data
+flow. B stands for Boundary: validate
+
+00:04:39.982 --> 00:04:42.667
+reliability, security, and cost
+assumptions.
+
+00:04:43.267 --> 00:04:47.234
+Close your eyes and say S, G, D, B back to
+yourself before moving to the next
+
+00:04:47.234 --> 00:04:47.647
+chapter.
